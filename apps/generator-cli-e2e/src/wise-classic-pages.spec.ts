@@ -29,10 +29,10 @@ for (const banner of [false, true]) {
   const suffix = banner ? 'with the banner' : 'without the banner';
 
   // The first two pages hold fewer than 20 of these items, so every block meets the end of a page.
-  for (const firstCount of [1, 11]) {
-    const counts = Array.from({ length: 10 }, (_, index) => firstCount + index);
+  for (const firstCount of [1, 6, 11, 16]) {
+    const counts = Array.from({ length: 5 }, (_, index) => firstCount + index);
 
-    test(`invoices of ${String(firstCount)} to ${String(firstCount + 9)} items split no block ${suffix}`, async ({}, testInfo) => {
+    test(`invoices of ${String(firstCount)} to ${String(firstCount + 4)} items split no block ${suffix}`, async ({}, testInfo) => {
       for (const count of counts) {
         const file = testInfo.outputPath(String(count));
 
