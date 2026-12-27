@@ -16,3 +16,17 @@ describe('mistakes in a template', () => {
     expect(() => render(body, { text: '<b>' })).toThrow(message);
   });
 });
+
+describe('bundled fonts only', () => {
+  it.each([
+    { name: 'takes the name of the original that a font stands in for', standsInFor: 'Protected', family: 'Protected' },
+    { name: 'keeps the name of a font that stands in for no other', standsInFor: undefined, family: 'Free' },
+  ])('$name', ({ standsInFor, family }) => {
+    const fonts = [
+      { family: 'Free', weight: 400, woff2: '', ...(standsInFor !== undefined && { standsInFor }) },
+    ] as const;
+    const html = renderDocument({ body: '', styles: '', fonts }, { title: '', values: {} }, { bundledFontsOnly: true });
+
+    expect(html).toContain(`@font-face { font-family: "${family}"`);
+  });
+});

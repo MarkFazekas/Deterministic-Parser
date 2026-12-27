@@ -5,6 +5,11 @@ import type { TemplateId } from './template-id';
 /** A font file that the core inlines, so that a document looks the same on every machine. */
 export interface FontFace {
   readonly family: string;
+  /**
+   * The protected font with the same letter widths that the template names first. A document limited to bundled fonts
+   * gives this name to the bundled font, which hides an installed original.
+   */
+  readonly standsInFor?: string;
   readonly weight: 400 | 700;
   /** The WOFF2 file in Base64. */
   readonly woff2: string;

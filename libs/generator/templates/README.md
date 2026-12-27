@@ -33,8 +33,9 @@ The page is an Angular component with its own fields, built with [signal forms](
 
 1. Copy the project files of an existing model and change the name and the `template:` tag in `project.json`.
 2. Add its import path to `tsconfig.base.json`, and the template to the list in [`registry.ts`](../core/src/lib/registry.ts).
-3. Test calculation, formats and validation in the model, and the filled document in the core.
-4. For the UI, copy a `page` in the same way and add it to [`template-pages.ts`](../../../apps/generator-ui/src/app/template-pages.ts). Test it in the browser, in a folder of [`generator-ui-e2e`](../../../apps/generator-ui-e2e/src/invoice-wise-web-0001).
+3. Add at least one [sample pair](../../../README.md#sample-pairs) in `samples` next to `model`.
+4. Test calculation, formats and validation in the model, and the filled document in the core.
+5. For the UI, copy a `page` in the same way and add it to [`template-pages.ts`](../../../apps/generator-ui/src/app/template-pages.ts). Test it in the browser, in a folder of [`generator-ui-e2e`](../../../apps/generator-ui-e2e/src/invoice-wise-web-0001).
 
 ## Rules that are easy to miss
 
@@ -44,4 +45,4 @@ The page is an Angular component with its own fields, built with [signal forms](
 - Take decimals and symbols from [`currency.ts`](../shared/src/lib/currency.ts) in `shared`. Where the symbol goes is up to the template.
 - A value missing from the presentation and an unknown filter are errors. An empty string is true in Liquid: compare with `blank`.
 - Reject a field that the template does not print yet. Ignoring it would hide a mistake.
-- Name the original font first and the free one second. The free one needs the same letter widths, or lines break elsewhere.
+- Name the original font first and the free one second. The free one needs the same letter widths, or lines break elsewhere. Name the original in `standsInFor` too; otherwise an installed original gets into the PDFs of the CLI.

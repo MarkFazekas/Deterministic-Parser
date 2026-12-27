@@ -14,8 +14,8 @@ export const wiseWeb0001: Template<InvoiceInput> = {
   body,
   styles,
   fonts: [
-    { family: 'Arimo', weight: 400, woff2: arimoRegular },
-    { family: 'Arimo', weight: 700, woff2: arimoBold },
+    { family: 'Arimo', standsInFor: 'Arial', weight: 400, woff2: arimoRegular },
+    { family: 'Arimo', standsInFor: 'Arial', weight: 700, woff2: arimoBold },
   ],
   present: presentInvoice,
 };

@@ -22,10 +22,13 @@ function decimalSchema(maxIntegerDigits: number): z.ZodString {
     });
 }
 
-/** Free text. HTML cannot carry control characters other than tabs and line breaks, nor half surrogate pairs. */
-const textSchema = z
-  .string({ error: 'Must be text in quotes' })
-  .regex(/^(?:[^\p{Cc}\p{Cs}]|[\t\n\r])*$/u, { error: 'Must not contain control characters or broken Unicode' });
+/** HTML cannot carry control characters other than tabs and line breaks, nor half surrogate pairs. */
+const forbiddenCharacter = /(?![\t\n\r])[\p{Cc}\p{Cs}]/u;
+
+/** Free text. The search for one bad character needs no stack, unlike a pattern that repeats over a long text. */
+const textSchema = z.string({ error: 'Must be text in quotes' }).refine((text) => !forbiddenCharacter.test(text), {
+  error: 'Must not contain control characters or broken Unicode',
+});
 
 const dateSchema = z.iso.date({ error: 'Must be an existing date in the form "2026-12-27"' });
 

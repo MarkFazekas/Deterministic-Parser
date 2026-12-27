@@ -1,114 +1,131 @@
-import { fillDocument, type Problem } from '@generator/core';
+import { stripVTControlCharacters } from 'node:util';
+
 import { formatTemplateId, type TemplateId } from '@generator/shared';
+
+import { CliError, type ExitCode, exitCodes } from './cli-error';
+import { fillTemplate, parseDocument } from './document';
 
 /** What the CLI needs from its surroundings, so that it can run inside a test. */
 export interface CliContext {
   readonly templates: readonly TemplateId[];
   /** Returns the text of a file, or throws an error that says why it cannot be read. */
   readonly readFile: (file: string) => string;
+  /** Writes a file, or throws an error that says why it cannot be written. */
+  readonly writeFile: (file: string, bytes: Uint8Array) => void;
+  /** Turns an HTML document into a PDF, or fails with an error that says why. */
+  readonly renderPdf: (html: string) => Promise<Uint8Array>;
   readonly writeOutput: (text: string) => void;
   readonly writeError: (text: string) => void;
 }
 
-/** Exit codes of the CLI; scripts rely on them, so an existing code never changes its meaning. */
-export const exitCodes = { success: 0, usageError: 2, invalidInput: 3 } as const;
-
-/** One of {@link exitCodes}. */
-export type ExitCode = (typeof exitCodes)[keyof typeof exitCodes];
-
 const usage = `Usage: npm run -s cli -- <command>
 
 Commands:
-  list           List the available templates, one per line
-  fill <file>    Fill the template named in a JSON file and print the HTML document
-  help           Show this help
-`;
+  list                   List the available templates, one per line
+  fill <file>            Fill the template named in a JSON file and print the HTML document
+  render <file> <pdf>    Fill the template named in a JSON file and write the PDF
+  help                   Show this help`;
 
 /** Runs one command and returns the exit code of the process. */
-export function runCli(args: readonly string[], context: CliContext): ExitCode {
-  const [command, ...rest] = args;
+export async function runCli(args: readonly string[], context: CliContext): Promise<ExitCode> {
+  try {
+    await runCommand(args, context);
+  } catch (error) {
+    if (!(error instanceof CliError)) {
+      throw error;
+    }
+    context.writeError(`${error.message}\n`);
+    return error.exitCode;
+  }
+  return exitCodes.success;
+}
+
+async function runCommand([command, ...rest]: readonly string[], context: CliContext): Promise<void> {
   switch (command) {
     case undefined: {
-      return reportUsageError('Missing command.', context);
+      throw usageError('Missing command.');
     }
     case 'list': {
-      return rest.length > 0 ? reportUnexpected(rest, context) : listCommand(context);
+      takeArguments(rest, []);
+      listTemplates(context);
+      return;
     }
     case 'fill': {
-      return fillCommand(rest, context);
+      const [file] = takeArguments(rest, ['file']);
+      context.writeOutput(fillTemplate(readDocument(file, context)));
+      return;
+    }
+    case 'render': {
+      const [file, pdfFile] = takeArguments(rest, ['file', 'PDF file']);
+      await renderFile(file, pdfFile, context);
+      return;
     }
     case 'help':
     case '--help': {
-      return rest.length > 0 ? reportUnexpected(rest, context) : helpCommand(context);
+      takeArguments(rest, []);
+      context.writeOutput(`${usage}\n`);
+      return;
     }
     default: {
-      return reportUsageError(`Unknown command: ${command}`, context);
+      throw usageError(`Unknown command: ${command}`);
     }
   }
 }
 
-function listCommand({ templates, writeOutput }: CliContext): ExitCode {
+function listTemplates({ templates, writeOutput }: CliContext): void {
   for (const template of templates) {
     writeOutput(`${formatTemplateId(template)}\n`);
   }
-  return exitCodes.success;
 }
 
-function helpCommand({ writeOutput }: CliContext): ExitCode {
-  writeOutput(usage);
-  return exitCodes.success;
+async function renderFile(file: string, pdfFile: string, context: CliContext): Promise<void> {
+  // Two swapped or equal names would otherwise overwrite the input.
+  if (!/\.pdf$/i.test(pdfFile)) {
+    throw usageError(`The name of the PDF file must end with .pdf: ${pdfFile}`);
+  }
+  const html = fillTemplate(readDocument(file, context), { bundledFontsOnly: true });
+  const pdf = await makePdf(html, context);
+  try {
+    context.writeFile(pdfFile, pdf);
+  } catch (error) {
+    throw new CliError(exitCodes.usageError, `Cannot write the file: ${String(error)}`);
+  }
 }
 
-function fillCommand([file, ...rest]: readonly string[], context: CliContext): ExitCode {
-  if (file === undefined) {
-    return reportUsageError('Missing file.', context);
+async function makePdf(html: string, { renderPdf }: CliContext): Promise<Uint8Array> {
+  try {
+    return await renderPdf(html);
+  } catch (error) {
+    // Playwright colours its messages.
+    throw new CliError(exitCodes.renderingFailure, `Cannot make the PDF: ${stripVTControlCharacters(String(error))}`);
   }
-  if (rest.length > 0) {
-    return reportUnexpected(rest, context);
-  }
+}
+
+function readDocument(file: string, { readFile }: CliContext): unknown {
   let text: string;
   try {
-    text = context.readFile(file);
+    text = readFile(file);
   } catch (error) {
-    context.writeError(`Cannot read the file: ${String(error)}\n`);
-    return exitCodes.usageError;
+    throw new CliError(exitCodes.usageError, `Cannot read the file: ${String(error)}`);
   }
-  let document: unknown;
-  try {
-    document = JSON.parse(text);
-  } catch (error) {
-    context.writeError(`Not a JSON file: ${String(error)}\n`);
-    return exitCodes.invalidInput;
+  return parseDocument(text);
+}
+
+/** Returns exactly the named arguments; a missing or an extra one is a usage error. */
+function takeArguments<const Names extends readonly string[]>(
+  args: readonly string[],
+  names: Names,
+): { [Index in keyof Names]: string } {
+  const missing = names[args.length];
+  if (missing !== undefined) {
+    throw usageError(`Missing ${missing}.`);
   }
-  return fillAndPrint(document, context);
-}
-
-function fillAndPrint(document: unknown, { writeOutput, writeError }: CliContext): ExitCode {
-  const outcome = fillDocument(document);
-  if (!outcome.ok) {
-    writeError(outcome.problems.map((problem) => `${formatProblem(problem)}\n`).join(''));
-    return exitCodes.invalidInput;
+  if (args.length > names.length) {
+    throw usageError(`Unexpected argument: ${args.slice(names.length).join(' ')}`);
   }
-  writeOutput(outcome.html);
-  return exitCodes.success;
+  return args as { [Index in keyof Names]: string };
 }
 
-/** Writes a problem as `items[0].unitCost: message`. */
-function formatProblem({ path, message }: Problem): string {
-  const field = path.map((key) => (typeof key === 'number' ? `[${String(key)}]` : `.${formatKey(String(key))}`));
-  return `${field.join('').replace(/^\./, '') || 'document'}: ${message}`;
-}
-
-/** Quotes an unusual key, so that a hostile file cannot send control characters to the terminal. */
-function formatKey(key: string): string {
-  return /^\w+$/.test(key) ? key : JSON.stringify(key);
-}
-
-function reportUnexpected(args: readonly string[], context: CliContext): ExitCode {
-  return reportUsageError(`Unexpected argument: ${args.join(' ')}`, context);
-}
-
-function reportUsageError(message: string, { writeError }: CliContext): ExitCode {
-  writeError(`${message}\n\n${usage}`);
-  return exitCodes.usageError;
+function usageError(message: string): CliError {
+  return new CliError(exitCodes.usageError, `${message}\n\n${usage}`);
 }

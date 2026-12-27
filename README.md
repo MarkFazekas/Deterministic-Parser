@@ -4,7 +4,7 @@ Turns born-digital (not scanned) PDF files into structured data with a library o
 
 A separate generator fills HTML + CSS templates to make PDF invoices, both for real use and as test data for the parser.
 
-The generator is under construction. Its command line fills the first template, Wise Web, and prints an HTML document. Its [web page](https://markfazekas.github.io/Deterministic-Parser/) has the form of that template and shows the amounts while you type. The PDF comes next.
+The generator is under construction. Its command line turns a JSON file into a PDF with the first template, Wise Web. Its [web page](https://markfazekas.github.io/Deterministic-Parser/) has the form of that template and shows the amounts while you type; it cannot make the PDF yet.
 
 ## Set up
 
@@ -13,18 +13,20 @@ The repository pins its Node version in `.nvmrc`; Node 24.15 or later in the 24 
 ```sh
 nvm install
 npm ci
+npx playwright install --only-shell chromium
 ```
 
-In a new terminal, run `nvm use` first. `npm ci` refuses an unsupported Node version.
+In a new terminal, run `nvm use` first. `npm ci` refuses an unsupported Node version. The last command downloads the Chromium version that belongs to the installed Playwright; repeat it after an update of Playwright.
 
 ## Run the CLI
 
 ```sh
 npm run -s cli -- list
+npm run -s cli -- render invoice.json invoice.pdf
 npm run -s cli -- fill invoice.json > invoice.html
 ```
 
-The first command lists the available templates, one per line. The second fills the template named in a JSON file, for example:
+The first command lists the available templates, one per line. The second makes a PDF with the template named in a JSON file. The third prints the filled HTML document. An example of a JSON file:
 
 ```json
 {
@@ -46,7 +48,7 @@ The first command lists the available templates, one per line. The second fills 
 }
 ```
 
-Only `template` and `currency` are required, and a missing number counts as 0. Numbers are written as strings, so that they stay exact. The template offers the [active currencies](libs/generator/shared/src/lib/currency.ts) of the original. `discount` and `shipping` cannot have more decimals than the currency; `unitCost` can.
+Only `template` and `currency` are required, and a missing number counts as 0. Numbers are written as strings, so that they stay exact. A file has at most 10 million characters. The template offers the [active currencies](libs/generator/shared/src/lib/currency.ts) of the original. `discount` and `shipping` cannot have more decimals than the currency; `unitCost` can.
 
 `logo` is a PNG or JPEG image of up to 5 MB and 5000 x 5000 pixels, written as a data URL: `data:image/png;base64,...`. It prints at the top right with its longer side at 40 mm.
 
@@ -63,11 +65,14 @@ The settings start as in the original:
 
 `npm run -s cli -- help` shows all commands. The CLI is built first if needed. Results go to the standard output, messages to the standard error.
 
-| Exit code | Meaning                                                              |
-| --------- | -------------------------------------------------------------------- |
-| 0         | Success                                                              |
-| 2         | Wrong command, or a file that cannot be read                         |
-| 3         | Invalid input; each problem is on its own line with the field's path |
+| Exit code | Meaning                                                                       |
+| --------- | ----------------------------------------------------------------------------- |
+| 0         | Success                                                                       |
+| 2         | Wrong command, or a file that cannot be read or written                       |
+| 3         | Invalid input; each problem is on its own line with the field's path          |
+| 4         | The PDF could not be made, for example because it took longer than 30 seconds |
+
+A PDF from the CLI uses the bundled free font even where the original, such as Arial, is installed. Characters that the bundled font lacks, such as Chinese, Hebrew or emoji, come from the fonts of the machine, so they can look different elsewhere. The HTML document prefers the original font where it is installed.
 
 ## Run the UI
 
@@ -81,35 +86,43 @@ A push to `main` that changes `apps/generator-ui`, `libs/generator`, the depende
 
 ## Check a change
 
-| Command                | What it does                                                 |
-| ---------------------- | ------------------------------------------------------------ |
-| `npm run check`        | Everything below but `e2e`; CI also scans for secrets        |
-| `npm run format:check` | Prettier; `npm run format` fixes the files                   |
-| `npm run lint`         | Type-checked ESLint and the project boundaries               |
-| `npm run lint:styles`  | Stylelint                                                    |
-| `npm run typecheck`    | TypeScript                                                   |
-| `npm test`             | Vitest; fails below 95% coverage in any project              |
-| `npm run build`        | Builds into `dist/`                                          |
-| `npm run e2e`          | Playwright and axe on the built UI                           |
-| `npm run knip`         | Unused files, exports and dependencies                       |
-| `npm run spell`        | Spelling; add a new correct word to `cspell.json`            |
-| `npm run suppressions` | Reasons of suppression comments outside TypeScript           |
-| `npm run audit`        | Fails on high and critical vulnerabilities in any dependency |
+| Command                | What it does                                                          |
+| ---------------------- | --------------------------------------------------------------------- |
+| `npm run check`        | Everything below but `e2e`; CI also scans the git history for secrets |
+| `npm run format:check` | Prettier; `npm run format` fixes the files                            |
+| `npm run lint`         | Type-checked ESLint and the project boundaries                        |
+| `npm run lint:styles`  | Stylelint                                                             |
+| `npm run typecheck`    | TypeScript                                                            |
+| `npm test`             | Vitest; fails below 95% coverage in any project                       |
+| `npm run build`        | Builds into `dist/`                                                   |
+| `npm run e2e`          | Every sample pair with the built CLI; Playwright and axe on the UI    |
+| `npm run knip`         | Unused files, exports and dependencies                                |
+| `npm run spell`        | Spelling; add a new correct word to `cspell.json`                     |
+| `npm run suppressions` | Reasons of suppression comments outside TypeScript                    |
+| `npm run audit`        | Fails on high and critical vulnerabilities in any dependency          |
 
-The browser tests need `npx playwright install chromium` once, and again after an update of Playwright. Import `test` from `apps/generator-ui-e2e/src/test.ts`: it fails any test whose page contacts another origin, leaves something in the browser or reports an error.
+The tests of the renderer, the CLI and the UI need the Chromium of the [setup](#set-up). In the browser tests, import `test` from `apps/generator-ui-e2e/src/test.ts`: it fails any test whose page contacts another origin, leaves something in the browser or reports an error.
 
 Lint only through Nx: `npm run lint`, or `npx nx lint generator-core` for one project. Plain `eslint` can silently skip the boundary rule.
 
 A comment that switches a rule off must state its reason after `--`, for example `// eslint-disable-next-line no-console -- the CLI has no other output`. Prettier obeys only a bare `prettier-ignore`, so its reason goes in a comment on the line above.
+
+## Sample pairs
+
+`npm run samples` makes the PDF of every sample pair again, and leaves a file alone when only its date would change. Run it after a change that alters a PDF, look at the new files and commit them. It prints what changed in each sample: text, page count, paper size, fonts, or only the layout. The end-to-end test compares text, page count, paper size and embedded fonts with the committed PDF.
+
+To add a sample, write `samples/<name>/input.json` in the folder of the template version, next to `model`, and run the command. It becomes a test by itself. Use fictional data only.
 
 ## Layout
 
 | Folder                     | Content                                                                                |
 | -------------------------- | -------------------------------------------------------------------------------------- |
 | `apps/generator-cli`       | The command line, a thin adapter over the core                                         |
+| `apps/generator-cli-e2e`   | Tests of the built CLI with the sample pairs, and the command that makes them          |
 | `apps/generator-ui`        | The UI shell: template picker and the frame around each page                           |
 | `apps/generator-ui-e2e`    | Browser tests of the UI                                                                |
 | `libs/generator/core`      | Validates a document and fills its template, free of any framework, DOM or Node API    |
+| `libs/generator/renderer`  | Turns an HTML document into a PDF with Chromium                                        |
 | `libs/generator/shared`    | The template contract                                                                  |
 | `libs/generator/templates` | The templates, with a [guide for template authors](libs/generator/templates/README.md) |
 | `tools`                    | Our own lint rules and the project boundaries                                          |
@@ -120,20 +133,21 @@ The picker offers the templates that have a page in `apps/generator-ui/src/app/t
 
 The tags in `project.json` decide which rules a project gets and what it may import. Lint fails on a missing or wrong tag.
 
-| Tag           | Project                                               | May import               |
-| ------------- | ----------------------------------------------------- | ------------------------ |
-| `type:shared` | Template contract and shared helpers                  | `shared`                 |
-| `type:model`  | Input schema, calculation, HTML and CSS of a template | `shared`                 |
-| `type:core`   | Template registry and filling                         | `shared`, `model`        |
-| `type:page`   | Angular page of a template                            | `shared`, `model`        |
-| `type:cli`    | Command line                                          | `shared`, `core`         |
-| `type:app`    | UI shell                                              | `shared`, `core`, `page` |
-| `type:e2e`    | Browser and CLI end-to-end tests                      | `shared`, `core`         |
-| `type:tool`   | Workspace tooling                                     | nothing                  |
+| Tag             | Project                                               | May import                   |
+| --------------- | ----------------------------------------------------- | ---------------------------- |
+| `type:shared`   | Template contract and shared helpers                  | `shared`                     |
+| `type:model`    | Input schema, calculation, HTML and CSS of a template | `shared`                     |
+| `type:core`     | Template registry and filling                         | `shared`, `model`            |
+| `type:renderer` | HTML to PDF                                           | nothing                      |
+| `type:page`     | Angular page of a template                            | `shared`, `model`            |
+| `type:cli`      | Command line                                          | `shared`, `core`, `renderer` |
+| `type:app`      | UI shell                                              | `shared`, `core`, `page`     |
+| `type:e2e`      | Browser and CLI end-to-end tests                      | `shared`, `core`             |
+| `type:tool`     | Workspace tooling                                     | nothing                      |
 
 A model and a page also carry the tag of their template version, such as `template:invoice/wise-web/0001`, and cannot import another template.
 
-- `shared`, `model`, `core` and `cli` cannot import Angular or RxJS.
+- `shared`, `model`, `core`, `renderer` and `cli` cannot import Angular or RxJS.
 - `shared`, `model` and `core` cannot use `Number`, `parseFloat`, `Intl`, `Date`, locale methods or the native `toFixed`.
 - The CSS of a `model` may use its own colours and `!important`, but no `@import` and no URL other than `data:`.
 
