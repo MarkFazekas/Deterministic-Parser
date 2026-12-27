@@ -4,7 +4,7 @@ Turns born-digital (not scanned) PDF files into structured data with a library o
 
 A separate generator fills HTML + CSS templates to make PDF invoices, both for real use and as test data for the parser.
 
-The generator is under construction. Its command line works, but no template exists yet.
+The generator is under construction. Its command line fills the first template, Wise Web, with basic fields in US dollars, and prints an HTML document. The PDF comes next.
 
 ## Set up
 
@@ -21,9 +21,36 @@ In a new terminal, run `nvm use` first. `npm ci` refuses an unsupported Node ver
 
 ```sh
 npm run -s cli -- list
+npm run -s cli -- fill invoice.json > invoice.html
 ```
 
-This builds the CLI if needed and lists the available templates, one per line. `npm run -s cli -- help` shows all commands. Results go to the standard output, messages to the standard error. The exit code is 0 on success and 2 for a wrong command.
+The first command lists the available templates, one per line. The second fills the template named in a JSON file, for example:
+
+```json
+{
+  "template": "invoice/wise-web/0001",
+  "currency": "USD",
+  "invoiceNumber": "INV-2026-0417",
+  "purchaseOrder": "PO-88231",
+  "issueDate": "2026-12-27",
+  "dueDate": "2027-01-11",
+  "companyDetails": "Brightwater Widgets LLC\nbilling@brightwater.example.com",
+  "billTo": "Northfield Test Industries Inc.\n200 Sample Avenue",
+  "items": [{ "description": "Consulting services (hourly)", "unitCost": "95", "quantity": "7.5" }],
+  "terms": "Payment is due within 15 days.",
+  "bankDetails": "Example Bank (fictional)\nAccount number: 000000000000"
+}
+```
+
+Only `template` and `currency` are required, and `unitCost` and `quantity` in each item. Numbers are written as strings, so that they stay exact.
+
+`npm run -s cli -- help` shows all commands. The CLI is built first if needed. Results go to the standard output, messages to the standard error.
+
+| Exit code | Meaning                                                              |
+| --------- | -------------------------------------------------------------------- |
+| 0         | Success                                                              |
+| 2         | Wrong command, or a file that cannot be read                         |
+| 3         | Invalid input; each problem is on its own line with the field's path |
 
 ## Check a change
 
@@ -47,11 +74,13 @@ A comment that switches a rule off must state its reason after `--`, for example
 
 ## Layout
 
-| Folder                | Content                                                       |
-| --------------------- | ------------------------------------------------------------- |
-| `apps/generator-cli`  | The command line, a thin adapter over the core                |
-| `libs/generator/core` | The template registry, free of any framework, DOM or Node API |
-| `tools`               | Our own lint rules and the project boundaries                 |
+| Folder                     | Content                                                                                |
+| -------------------------- | -------------------------------------------------------------------------------------- |
+| `apps/generator-cli`       | The command line, a thin adapter over the core                                         |
+| `libs/generator/core`      | Validates a document and fills its template, free of any framework, DOM or Node API    |
+| `libs/generator/shared`    | The template contract                                                                  |
+| `libs/generator/templates` | The templates, with a [guide for template authors](libs/generator/templates/README.md) |
+| `tools`                    | Our own lint rules and the project boundaries                                          |
 
 ## Project tags
 

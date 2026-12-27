@@ -15,7 +15,7 @@
       "executor": "nx:run-commands",
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "options": {
-        "command": "esbuild {projectRoot}/src/main.ts --bundle --platform=node --target=node24.15 --format=esm --packages=external --sourcemap --outfile=dist/{projectRoot}/main.mjs"
+        "command": "esbuild {projectRoot}/src/main.ts --bundle --platform=node --target=node24.15 --format=esm --packages=external --loader:.liquid=text --loader:.css=text --loader:.woff2=base64 --sourcemap --outfile=dist/{projectRoot}/main.mjs"
       }
     }
   }
