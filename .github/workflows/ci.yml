@@ -55,6 +55,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run format:check
+      # Without this edge, Nx serves stale cached results and misses import cycles.
+      - name: The project graph links the CLI to the core
+        run: npx nx show projects --affected --files=libs/generator/core/src/index.ts --json | grep '"generator-cli"'
       # Not `affected`: the workspace is small, and a full run cannot miss anything.
       - run: npx nx run-many -t lint typecheck test build
       - name: Run the built CLI
