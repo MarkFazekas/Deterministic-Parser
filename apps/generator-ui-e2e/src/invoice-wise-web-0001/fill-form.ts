@@ -28,6 +28,11 @@ export function item(page: Page, position: number): Locator {
   return page.getByRole('group', { name: `Item ${String(position)}`, exact: true });
 }
 
+/** The field alone, because its open list of currencies has the same label. */
+export function currencyField(page: Page): Locator {
+  return page.getByRole('combobox', { name: 'Currency' });
+}
+
 /** Fills in one item. */
 export async function fillItem(row: Locator, description: string, unitCost: string, quantity: string): Promise<void> {
   await row.getByLabel('Description').fill(description);
@@ -40,7 +45,7 @@ export async function fillForm(page: Page, invoice: SampleInvoice): Promise<void
   for (const field of Object.keys(labels) as (keyof typeof labels)[]) {
     await page.getByLabel(labels[field], { exact: true }).fill(invoice[field] ?? '');
   }
-  const currency = page.getByRole('combobox', { name: 'Currency' });
+  const currency = currencyField(page);
   await currency.fill(invoice.currency);
   await currency.press('Tab');
   await chooseSettings(page, invoice.settings);
