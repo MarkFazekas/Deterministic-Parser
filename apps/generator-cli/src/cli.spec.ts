@@ -1,9 +1,15 @@
 import type { TemplateId } from '@generator/core';
 import { describe, expect, it } from 'vitest';
 
-import { runCli } from './cli';
+import { type ExitCode, runCli } from './cli';
 
-function run(args: readonly string[], templates: readonly TemplateId[] = []) {
+interface Outcome {
+  exitCode: ExitCode;
+  output: string;
+  error: string;
+}
+
+function run(args: readonly string[], templates: readonly TemplateId[] = []): Outcome {
   let output = '';
   let error = '';
   const exitCode = runCli(args, {
