@@ -61,20 +61,30 @@ describe('a file that cannot be loaded', () => {
   it('is not even read when it is much larger', async () => {
     const file = new File([], 'march.json');
     vi.spyOn(file, 'size', 'get').mockReturnValue(30_000_001);
-    const readText = vi.spyOn(file, 'text');
+    const readBytes = vi.spyOn(file, 'arrayBuffer');
 
     await expect(readDocumentFile(file, templates)).resolves.toStrictEqual(
       refusal('It is too large for a saved document.'),
     );
-    expect(readText).not.toHaveBeenCalled();
+    expect(readBytes).not.toHaveBeenCalled();
   });
 
   it('has disappeared since it was chosen', async () => {
     const file = new File([], 'march.json');
-    vi.spyOn(file, 'text').mockRejectedValue(new Error('deleted'));
+    vi.spyOn(file, 'arrayBuffer').mockRejectedValue(new Error('deleted'));
 
     await expect(readDocumentFile(file, templates)).resolves.toStrictEqual(
       refusal('Your browser could not read it. Choose it again.'),
+    );
+  });
+
+  it('is not in UTF-8, so its letters would be lost', async () => {
+    const json = JSON.stringify({ template: 'invoice/example/0001', texts: ['Café'] });
+    // Latin-1 has one byte for each of these characters.
+    const latin1 = Uint8Array.from(json, (character) => character.codePointAt(0) ?? 0);
+
+    await expect(readDocumentFile(new File([latin1], 'march.json'), templates)).resolves.toStrictEqual(
+      refusal('Its text is not in UTF-8. Save the file again with the encoding UTF-8.'),
     );
   });
 

@@ -4,6 +4,7 @@ import { MatButton } from '@angular/material/button';
 import { Router } from '@angular/router';
 
 import { offeredTemplates } from '../../offered-template';
+import { LatestLoad } from '../latest-load';
 import { LoadedDocument } from '../loaded-document';
 import { readDocumentFile } from '../read-document-file';
 import { type Refusal, RefusalMessage } from '../refusal/refusal';
@@ -17,6 +18,7 @@ import { type Refusal, RefusalMessage } from '../refusal/refusal';
 })
 export class LoadButton {
   private readonly announcer = inject(LiveAnnouncer);
+  private readonly latestLoad = inject(LatestLoad);
   private readonly router = inject(Router);
   private readonly templates = inject(offeredTemplates);
 
@@ -30,7 +32,11 @@ export class LoadButton {
     // Otherwise the browser would not report the same file again.
     picker.value = '';
     this.refusal.set(undefined);
+    const isLatest = this.latestLoad.start(file);
     const reading = await readDocumentFile(file, this.templates);
+    if (!isLatest()) {
+      return;
+    }
     if (!reading.ok) {
       this.refusal.set(reading.refusal);
       return;

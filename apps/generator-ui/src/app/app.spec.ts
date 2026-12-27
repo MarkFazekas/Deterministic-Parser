@@ -155,15 +155,49 @@ async function answer(name: string): Promise<void> {
   });
 }
 
-async function load(app: HTMLElement, document: object): Promise<void> {
+function createFile(document: object): File {
+  return new File([JSON.stringify(document)], 'march.json');
+}
+
+function chooseFile(app: HTMLElement, file: File): void {
   const picker = app.querySelector<HTMLInputElement>(':scope gen-load-button input')!;
-  const files = [new File([JSON.stringify(document)], 'march.json')];
-  Object.defineProperty(picker, 'files', { value: files, configurable: true });
+  Object.defineProperty(picker, 'files', { value: [file], configurable: true });
   picker.dispatchEvent(new Event('change'));
+}
+
+async function load(app: HTMLElement, document: object): Promise<void> {
+  chooseFile(app, createFile(document));
   await vi.waitFor(() => {
     expect(app.querySelector('gen-example-page')).not.toBeNull();
   });
 }
+
+it('keeps the file that was chosen last, although an earlier one from another page is read later', async () => {
+  const app = await openApp([example]);
+  const slowFile = createFile({ template: 'invoice/example/0001', text: 'first' });
+  const bytes = await slowFile.arrayBuffer();
+  const reading = Promise.withResolvers<ArrayBuffer>();
+  vi.spyOn(slowFile, 'arrayBuffer').mockReturnValue(reading.promise);
+  chooseFile(app, slowFile);
+  await TestBed.inject(Router).navigateByUrl('/invoice/example/0001');
+  await vi.waitFor(() => {
+    expect(app.querySelector('gen-file-panel')).not.toBeNull();
+  });
+  chooseFile(app, createFile({ template: 'invoice/example/0001', text: 'second' }));
+  await vi.waitFor(() => {
+    expect(page(app).text()).toBe('second');
+  });
+
+  const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl');
+  reading.resolve(bytes);
+  // Longer than reading takes.
+  await new Promise((resolve) => {
+    setTimeout(resolve, 100);
+  });
+
+  expect(navigate).not.toHaveBeenCalled();
+  expect(page(app).text()).toBe('second');
+});
 
 describe('unsaved changes', () => {
   const other = offerTemplates({ 'invoice/other/0001': loadForm });

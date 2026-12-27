@@ -15,15 +15,25 @@ const maxBytes = maxFileLength * 3;
 /** Longer than any name of a template. */
 const maxNameLength = 80;
 
+const tooLarge = 'It is too large for a saved document.';
+
 /** Reads a saved document and checks it with the template that it names. */
 export async function readDocumentFile(file: File, templates: readonly OfferedTemplate[]): Promise<FileReading> {
-  const text = file.size > maxBytes ? undefined : await orUndefined(file.text());
-  if (file.size > maxBytes || (text !== undefined && text.length > maxFileLength)) {
-    return refuse(file, 'It is too large for a saved document.');
+  if (file.size > maxBytes) {
+    return refuse(file, tooLarge);
   }
-  if (text === undefined) {
+  const bytes = await orUndefined(file.arrayBuffer());
+  if (bytes === undefined) {
     return refuse(file, 'Your browser could not read it. Choose it again.');
   }
+  const text = decode(bytes);
+  if (text === undefined) {
+    return refuse(file, 'Its text is not in UTF-8. Save the file again with the encoding UTF-8.');
+  }
+  return text.length > maxFileLength ? refuse(file, tooLarge) : readText(file, text, templates);
+}
+
+async function readText(file: File, text: string, templates: readonly OfferedTemplate[]): Promise<FileReading> {
   const document = parse(text);
   const name = readTemplateName(document);
   if (name === undefined) {
@@ -48,6 +58,15 @@ async function check(file: File, document: unknown, { path, loadForm }: OfferedT
 
 function refuse({ name }: File, reason: string, details: readonly string[] = []): FileReading {
   return { ok: false, refusal: { message: `“${name}” was not loaded. ${reason}`, details } };
+}
+
+/** Unlike `File.text`, does not put a replacement for a character that it cannot read. */
+function decode(bytes: ArrayBuffer): string | undefined {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    return undefined;
+  }
 }
 
 function parse(text: string): unknown {

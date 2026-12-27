@@ -12,6 +12,8 @@ it.each([
   { path: ['items', 1, 'unitCost'], name: 'Item 2, Unit cost' },
   { path: ['items', 0, 'price'], name: 'Item 1, “price”' },
   { path: ['colours', 2], name: 'Entry 3' },
+  { path: ['constructor'], name: '“constructor”' },
+  { path: ['__proto__'], name: '“__proto__”' },
 ])('names $path as "$name"', ({ path, name }) => {
   expect(nameField(labels, path)).toBe(name);
 });
