@@ -1,5 +1,11 @@
 /** Exit codes of the CLI; scripts rely on them, so an existing code never changes its meaning. */
-export const exitCodes = { success: 0, usageError: 2, invalidInput: 3, renderingFailure: 4 } as const;
+export const exitCodes = {
+  success: 0,
+  usageError: 2,
+  invalidInput: 3,
+  renderingFailure: 4,
+  unknownTemplate: 5,
+} as const;
 
 /** One of {@link exitCodes}. */
 export type ExitCode = (typeof exitCodes)[keyof typeof exitCodes];

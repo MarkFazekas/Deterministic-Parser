@@ -22,11 +22,13 @@ In a new terminal, run `nvm use` first. `npm ci` refuses an unsupported Node ver
 
 ```sh
 npm run -s cli -- list
+npm run -s cli -- schema invoice/wise-web/0001
+npm run -s cli -- validate invoice.json
 npm run -s cli -- render invoice.json invoice.pdf
 npm run -s cli -- fill invoice.json > invoice.html
 ```
 
-The first command lists the available templates, one per line. The second makes a PDF with the template named in a JSON file. The third prints the filled HTML document. An example of a JSON file:
+The commands list the available templates, print what a template accepts, check a JSON file without making a PDF, make a PDF with the template named in the file, and print the filled HTML document. An example of a JSON file:
 
 ```json
 {
@@ -69,10 +71,27 @@ The settings start as in the original:
 | --------- | ----------------------------------------------------------------------------- |
 | 0         | Success                                                                       |
 | 2         | Wrong command, or a file that cannot be read or written                       |
-| 3         | Invalid input; each problem is on its own line with the field's path          |
+| 3         | Invalid input, also a file that is too long or not JSON                       |
 | 4         | The PDF could not be made, for example because it took longer than 30 seconds |
+| 5         | Unknown template; the message lists the valid ones                            |
 
 A PDF from the CLI uses the bundled free font even where the original, such as Arial, is installed. Characters that the bundled font lacks, such as Chinese, Hebrew or emoji, come from the fonts of the machine, so they can look different elsewhere. The HTML document prefers the original font where it is installed.
+
+### For scripts and AI
+
+`schema <template>` prints the input schema as [JSON Schema](https://json-schema.org/) 2020-12, with the meaning, the format and the default of every field. JSON Schema cannot express every rule. The descriptions name the others, so a file that matches the JSON Schema can still be invalid; `validate` decides.
+
+`validate <file>` prints every problem on its own line, and nothing for a valid file. With `--json` it prints the same problems to the standard output, on one line:
+
+```json
+{ "problems": [{ "path": ["items", 0, "unitCost"], "message": "Must be a decimal number in quotes, ..." }] }
+```
+
+- `path` holds the keys and the list positions, counted from 0, that lead to the field. It is empty when the problem is the whole document. The text form writes it as `items[0].unitCost`, or `document` when it is empty.
+- `message` is for reading and may change. The exit code is the same with and without `--json`, and a valid file gives an empty list.
+- With exit code 2 there is no JSON, only a message on the standard error.
+- Rules that need several fields, such as the limit of the discount, are checked once every field is right by itself. Validate again after a correction.
+- Of a key written twice in one object, the last value counts, and no problem is reported.
 
 ## Run the UI
 
