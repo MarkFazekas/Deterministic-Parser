@@ -84,8 +84,16 @@ describe('amounts', () => {
     await type(field('Unit cost', rows()[1]), 'ten');
 
     expect(rows()[1]?.querySelector('mat-error')?.textContent).toContain('Must be a number');
+    expect(rows()[1]?.querySelector('.amount-value')?.textContent).toBe('–');
     expect(rows()[0]?.querySelector('mat-error')).toBeNull();
   });
+});
+
+it('calls the totals final although a text is wrong', async () => {
+  await type(field('Description', rows()[0]), String.fromCodePoint(1));
+
+  expect(page.textContent).toContain('1 value needs correction.');
+  expect(page.textContent).not.toContain('Not final');
 });
 
 describe('items', () => {
@@ -128,6 +136,14 @@ describe('items', () => {
     expect(document.activeElement).toBe(field('Description', rows()[2]));
   });
 
+  it.each([1, 2])('come back to their place after removing item %i', async (position) => {
+    await click(`Remove item ${String(position)}`);
+    await click(`Undo removing item ${String(position)}`);
+
+    expect(descriptions()).toStrictEqual(['first', 'second']);
+    expect(document.activeElement).toBe(field('Description', rows()[position - 1]));
+  });
+
   it('leave one empty row when the last is removed', async () => {
     await click('Remove item 1');
     expect(descriptions()).toStrictEqual(['second']);
@@ -135,6 +151,9 @@ describe('items', () => {
     await click('Remove item 1');
     expect(descriptions()).toStrictEqual(['']);
     expect(document.activeElement).toBe(field('Description', rows()[0]));
+
+    await click('Undo removing item 1');
+    expect(descriptions()).toStrictEqual(['second']);
   });
 });
 

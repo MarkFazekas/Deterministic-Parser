@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { LiveAnnouncer } from '@angular/cdk/a11y';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import type { FieldTree } from '@angular/forms/signals';
 import { MatAutocomplete, MatAutocompleteTrigger, MatOption } from '@angular/material/autocomplete';
 import { MatFormField, MatHint, MatInput, MatLabel } from '@angular/material/input';
@@ -15,9 +16,13 @@ import { findCurrencies, labelCurrency } from '../currencies';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CurrencyField {
+  private readonly announcer = inject(LiveAnnouncer);
+
   readonly field = input.required<FieldTree<CurrencyCode>>();
 
   protected readonly query = signal('');
+  /** Text that the user left without choosing a currency. */
+  protected readonly unmatched = signal('');
   protected readonly options = computed(() => findCurrencies(this.query()));
   protected readonly selectedLabel = computed(() => labelCurrency(this.field()().value()));
   protected readonly labelCurrency = labelCurrency;
@@ -25,14 +30,21 @@ export class CurrencyField {
   protected select(code: CurrencyCode): void {
     this.field()().value.set(code);
     this.query.set('');
+    this.unmatched.set('');
   }
 
   /** Takes a complete code or the only match, so that typing `eur` and Tab is enough. */
   protected leave(textField: HTMLInputElement): void {
-    const typed = this.query().trim().toUpperCase();
+    const text = this.query().trim();
+    const typed = text.toUpperCase();
     const options = this.options();
     const match = options.length === 1 ? options[0] : options.find(({ code }) => code === typed);
     this.select(match?.code ?? this.field()().value());
     textField.value = this.selectedLabel();
+    if (match !== undefined || text === '') {
+      return;
+    }
+    this.unmatched.set(text);
+    void this.announcer.announce(`No currency chosen for ${text}. It is still ${this.selectedLabel()}.`);
   }
 }

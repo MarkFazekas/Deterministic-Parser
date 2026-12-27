@@ -1,17 +1,19 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { CdkDrag, type CdkDragDrop, CdkDragHandle, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
-import { afterNextRender, ChangeDetectionStrategy, Component, inject, Injector, input } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { afterNextRender, ChangeDetectionStrategy, Component, inject, Injector, input, signal } from '@angular/core';
 import type { FieldTree } from '@angular/forms/signals';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatMenu, MatMenuContent, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 
-import { createItem, type ItemData } from '../invoice-data';
+import { createItem, isItemUsed, type ItemData } from '../invoice-data';
 import { InvoiceField } from '../invoice-field/invoice-field';
 
 /** The items of the invoice. There is always at least one row to type in. */
 @Component({
   selector: 'gen-items-editor',
   imports: [
+    NgTemplateOutlet,
     CdkDrag,
     CdkDragHandle,
     CdkDropList,
@@ -35,6 +37,9 @@ export class ItemsEditor {
   /** The printed amount of each item; empty for an unused one. */
   readonly amounts = input.required<readonly string[]>();
 
+  /** The item removed last, which the user can bring back. */
+  protected readonly removed = signal<{ readonly index: number; readonly item: ItemData } | undefined>(undefined);
+
   protected add(): void {
     this.items()().value.update((items) => [...items, createItem()]);
     this.focusDescription(this.items().length - 1);
@@ -51,13 +56,26 @@ export class ItemsEditor {
   }
 
   protected remove(index: number): void {
+    const item = this.items()[index]?.().value();
+    this.removed.set(item && isItemUsed(item) ? { index, item } : undefined);
     this.items()().value.update((items) => (items.length > 1 ? items.toSpliced(index, 1) : [createItem()]));
     this.focusDescription(Math.min(index, this.items().length - 1));
     this.announce(`Item ${String(index + 1)} removed`);
   }
 
+  protected restore({ index, item }: { readonly index: number; readonly item: ItemData }): void {
+    this.removed.set(undefined);
+    this.items()().value.update((items) =>
+      // The empty row that took the place of the only item.
+      items.some((other) => isItemUsed(other)) ? items.toSpliced(index, 0, item) : [item],
+    );
+    this.focusDescription(Math.min(index, this.items().length - 1));
+    this.announce(`Item ${String(index + 1)} restored`);
+  }
+
   /** Moves an item and keeps the focus on its button, which the browser drops when the row changes its place. */
   protected move(from: number, to: number, moveButton: MatIconButton): void {
+    this.removed.set(undefined);
     this.items()().value.update((items) => {
       const moved = [...items];
       moveItemInArray(moved, from, to);

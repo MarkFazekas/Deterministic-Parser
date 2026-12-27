@@ -11,7 +11,11 @@
     (input)="query.set(textField.value)"
     (blur)="leave(textField)"
   />
+  @if (unmatched()) {
+  <mat-hint class="unmatched">No currency chosen for “{{ unmatched() }}”. Pick one from the list.</mat-hint>
+  } @else {
   <mat-hint>Search by code or name</mat-hint>
+  }
   <!-- Without a query, Enter must not choose the first currency of the whole list. -->
   <mat-autocomplete
     #currencies="matAutocomplete"

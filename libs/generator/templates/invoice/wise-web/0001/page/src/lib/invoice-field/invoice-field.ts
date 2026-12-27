@@ -18,8 +18,8 @@ export class InvoiceField {
   readonly label = input.required<string>();
   readonly field = input.required<FieldTree<string>>();
   readonly kind = input<FieldKind>('text');
-  /** Height at the start, for `lines` only. */
-  readonly rows = input(3);
+  /** Whether `lines` start with the height of a single one. */
+  readonly compact = input(false);
   /** A unit after the value. */
   readonly unit = input('');
   readonly hint = input('');

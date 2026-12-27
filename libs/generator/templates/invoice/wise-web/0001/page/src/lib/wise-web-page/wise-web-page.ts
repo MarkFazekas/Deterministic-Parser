@@ -79,14 +79,24 @@ export class WiseWebPage {
   protected readonly amounts = computed(() => this.review().amounts);
   protected readonly dates = computed(() => this.review().dates);
 
+  private readonly wrongRows = computed(() =>
+    this.invoice().items.map((_, index) => {
+      const item = this.form.items[index];
+      return item !== undefined && (item.unitCost().invalid() || item.quantity().invalid());
+    }),
+  );
+
+  /** Empty for an unused item and for one with a wrong number, whose amount nobody knows. */
   protected readonly itemAmounts = computed(() => {
     const printed = this.amounts().items;
     const usedRows = this.usedRows();
-    return this.invoice().items.map((_, index) => printed[usedRows.indexOf(index)]?.amount ?? '');
+    return this.wrongRows().map((isWrong, index) => (isWrong ? '' : (printed[usedRows.indexOf(index)]?.amount ?? '')));
   });
 
-  protected readonly hasWrongNumber = computed(() =>
-    [this.form.items, this.form.discount, this.form.taxRate, this.form.shipping].some((field) => field().invalid()),
+  protected readonly hasWrongNumber = computed(
+    () =>
+      this.wrongRows().includes(true) ||
+      [this.form.discount, this.form.taxRate, this.form.shipping].some((field) => field().invalid()),
   );
 
   protected readonly roundingChoices = Object.entries(roundingChoices);

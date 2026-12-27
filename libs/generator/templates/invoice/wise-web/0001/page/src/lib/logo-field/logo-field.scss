@@ -51,6 +51,7 @@
   margin: 0.5rem 0 0;
   font: var(--mat-sys-body-small);
   color: var(--mat-sys-error);
+  overflow-wrap: anywhere;
 
   &:empty {
     display: none;

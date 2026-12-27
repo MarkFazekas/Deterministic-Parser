@@ -1,7 +1,7 @@
 <mat-form-field class="field">
   <mat-label>{{ label() }}</mat-label>
   @if (kind() === 'lines') {
-  <textarea matInput cdkTextareaAutosize [cdkAutosizeMinRows]="rows()" [formField]="field()"></textarea>
+  <textarea matInput cdkTextareaAutosize [formField]="field()" [class.tall]="!compact()"></textarea>
   } @else {
   <input
     matInput

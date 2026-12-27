@@ -1,5 +1,9 @@
 <ol class="items" cdkDropList cdkDropListLockAxis="y" (cdkDropListDropped)="drop($event)">
   @for (item of items(); track item) {
+  <!-- In the place of the removed item, just before the row that gets the focus. -->
+  @if (removed(); as last) { @if (last.index === $index) {
+  <ng-container [ngTemplateOutlet]="undo" [ngTemplateOutletContext]="{ last }" />
+  } }
   <li class="item" cdkDrag [cdkDragData]="moveButton" [cdkDragDisabled]="$count === 1">
     <div class="row" role="group" [attr.aria-label]="`Item ${$index + 1}`">
       <button
@@ -17,7 +21,13 @@
           <path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" />
         </svg>
       </button>
-      <gen-invoice-field class="description" kind="lines" label="Description" [field]="item.description" [rows]="1" />
+      <gen-invoice-field
+        class="description"
+        kind="lines"
+        label="Description"
+        [field]="item.description"
+        [compact]="true"
+      />
       <gen-invoice-field
         class="unit-cost"
         kind="number"
@@ -49,8 +59,20 @@
       </button>
     </div>
   </li>
-  }
+  } @if (removed(); as last) { @if (last.index >= items().length) {
+  <ng-container [ngTemplateOutlet]="undo" [ngTemplateOutletContext]="{ last }" />
+  } }
 </ol>
+
+<ng-template #undo let-last="last">
+  <li class="removed">
+    <span>Item {{ last.index + 1 }} removed</span>
+    <button matButton type="button" [attr.aria-label]="`Undo removing item ${last.index + 1}`" (click)="restore(last)">
+      Undo
+    </button>
+  </li>
+</ng-template>
+
 <div class="footer">
   <button matButton="tonal" type="button" (click)="add()">Add item</button>
   <p class="tip">Press Enter in a cost or quantity to go to the next item.</p>

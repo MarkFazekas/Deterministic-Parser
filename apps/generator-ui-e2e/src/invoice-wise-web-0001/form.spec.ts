@@ -128,6 +128,14 @@ test('moves and removes items with the keyboard, keeps the focus and tells scree
   await expectOrder(page, ['First', 'Third']);
   await expect(item(page, 2).getByLabel('Description')).toBeFocused();
   await expect(page.locator('.cdk-live-announcer-element')).toHaveText('Item 2 removed');
+
+  // Back over the button that moves the focused item.
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.getByRole('button', { name: 'Undo removing item 2' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expectOrder(page, ['First', 'Second', 'Third']);
+  await expect(item(page, 2).getByLabel('Description')).toBeFocused();
 });
 
 test('moves an item by dragging', async ({ page }) => {
@@ -165,6 +173,15 @@ test('keeps the currency when Enter is pressed without a search', async ({ page 
   await page.keyboard.press('Tab');
 
   await expect(page.getByLabel('Currency')).toHaveValue('USD - US Dollar');
+});
+
+test('says when a search leaves the currency as it was', async ({ page }) => {
+  await page.getByLabel('Currency').click();
+  await page.keyboard.type('pound');
+  await page.keyboard.press('Tab');
+
+  await expect(page.getByLabel('Currency')).toHaveValue('USD - US Dollar');
+  await expect(page.getByLabel('Currency')).toHaveAccessibleDescription(/^No currency chosen for “pound”/);
 });
 
 test('chooses, replaces and removes a logo', async ({ page }) => {
@@ -247,10 +264,20 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 }
 
+test('opens a box for several lines in its full height', async ({ page }) => {
+  const height = await page.getByLabel('Billed to').evaluate((box) => box.clientHeight);
+
+  expect(height).toBeGreaterThanOrEqual(72);
+});
+
 test('fits a narrow phone with long texts and amounts', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await fillItem(item(page, 1), 'W'.repeat(80), '999999999999.999999', '999999999.999999');
   await expect(total(page, 'Subtotal')).toHaveText('$ 999,999,999,999,998,999,000.00');
+  await page
+    .getByLabel('Logo file')
+    .setInputFiles({ name: `${'w'.repeat(120)}.svg`, mimeType: 'image/svg+xml', buffer: Buffer.from('<svg/>') });
+  await expect(page.getByRole('alert')).toBeVisible();
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 
