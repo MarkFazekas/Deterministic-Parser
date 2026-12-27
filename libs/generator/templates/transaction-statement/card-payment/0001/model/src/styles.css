@@ -123,6 +123,10 @@ dl {
   grid-column: 2;
 }
 
+dt {
+  white-space: nowrap;
+}
+
 dl div {
   display: grid;
   grid-template-columns: 66.49pt 1fr;
@@ -146,7 +150,7 @@ table {
 }
 
 th {
-  padding-bottom: 2.59pt;
+  padding-bottom: 1.84pt;
   vertical-align: top;
   text-align: left;
   border-bottom: 0.75pt solid #000;
@@ -161,7 +165,7 @@ th:last-child {
 }
 
 td {
-  padding-top: 3.4pt;
+  padding-top: 4.15pt;
   vertical-align: top;
 }
 

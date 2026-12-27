@@ -93,6 +93,17 @@ describe('fill', () => {
     expect(error).toMatch(/^document: Not a JSON file: SyntaxError: /);
   });
 
+  it.each([
+    { text: '{ "cardNumber": 4000000000000002x }', place: 'position 32 (line 1 column 33)' },
+    { text: '{\n  "cardNumber": trxe, "iban": "4000000000000002"\n}', place: 'position 20 (line 2 column 19)' },
+    { text: 'x4000000000000002', place: 'position 0 (line 1 column 1)' },
+  ])('says where $text is not JSON without repeating it', async ({ text, place }) => {
+    const { error } = await fill(text);
+
+    expect(error).toContain(place);
+    expect(error).not.toMatch(/0000|iban/);
+  });
+
   it('has its own exit code for an unknown template and lists the valid ones', async () => {
     expect(await fill('{ "template": "invoice/other/0001" }')).toStrictEqual({
       exitCode: 5,
