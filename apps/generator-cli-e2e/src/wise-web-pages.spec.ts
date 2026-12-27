@@ -8,10 +8,13 @@ import { findSamples } from './samples.ts';
 
 const samples = findSamples().filter(({ name }) => name.startsWith('invoice/wise-web/0001/'));
 
-/** Renders an invoice whose items have two lines each, and returns the text of each page. */
+/**
+ * Renders an invoice and returns the text of each page. Its items have four lines each, because Chromium keeps shorter
+ * ones together even without a rule.
+ */
 async function renderItems(count: number, file: string, terms = 'Pay soon.'): Promise<string[]> {
   const items = Array.from({ length: count }, (_, index) => ({
-    description: `Item ${String(index + 1)} starts\nItem ${String(index + 1)} ends`,
+    description: `Item ${String(index + 1)} starts\nsecond line\nthird line\nItem ${String(index + 1)} ends`,
     unitCost: '10',
     quantity: '2',
   }));
@@ -28,7 +31,7 @@ async function renderItems(count: number, file: string, terms = 'Pay soon.'): Pr
 /** Reduces the text of a page to its blocks in reading order; a split or incomplete block is missing from it. */
 function findBlocks(page: string): string[] {
   const blocks =
-    /^Description Unit cost QTY Amount$|^Item (\d+) starts\nItem \1 ends\n10 2 20$|^TERMS\nPay soon\.$|^SUBTOTAL [^]*\nINVOICE TOTAL\nUS\$ .*$|^BANK ACCOUNT DETAILS\nAccount 000$/gm;
+    /^Description Unit cost QTY Amount$|^Item (\d+) starts\nsecond line\nthird line\nItem \1 ends\n10 2 20$|^TERMS\nPay soon\.$|^SUBTOTAL [^]*\nINVOICE TOTAL\nUS\$ .*$|^BANK ACCOUNT DETAILS\nAccount 000$/gm;
   return Array.from(page.matchAll(blocks), ([block, item]) => item ?? block.split(/[ \n]/, 1)[0] ?? '');
 }
 

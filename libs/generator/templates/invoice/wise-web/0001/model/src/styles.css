@@ -25,6 +25,9 @@ body {
   print-color-adjust: exact;
 }
 
+/* The rules for page breaks (`break-*`, `box-decoration-break`) are explained under "Pages" in the README of the
+   templates. */
+
 h1,
 h2,
 dt,
@@ -43,7 +46,7 @@ h2 {
   margin-bottom: 0.7mm;
   font-size: 10pt;
   line-height: 6mm;
-  break-after: avoid;
+  break-after: avoid; /* A heading stays with its text. */
 }
 
 dd,
@@ -56,7 +59,7 @@ td {
 .band,
 .bank {
   padding: 0 19mm;
-  box-decoration-break: clone;
+  box-decoration-break: clone; /* The padding repeats on each page. */
 }
 
 .header {
@@ -100,6 +103,7 @@ table {
   border-collapse: collapse;
 }
 
+/* Rows and totals move to the next page as a whole; only a row taller than a page is split. */
 tr,
 .totals {
   break-inside: avoid;
