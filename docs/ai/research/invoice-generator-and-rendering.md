@@ -6,6 +6,8 @@ Labels: **[doc]** stated by the linked source. **[test]** measured in a throwawa
 
 ## Recommendations
 
+The owner has decided some of these differently; see [Open decisions](#open-decisions-for-the-owner).
+
 1. **Render with one pinned Chromium build through Playwright.** Templates are HTML+CSS, and it combined native print CSS, a TypeScript API and repeatable output in our tests. Pin the Playwright version, use the same browser binary everywhere, bundle the fonts, and launch with `--font-render-hinting=none`.
 2. **Do not aim for a purely client-side UI in v1.** A browser page cannot silently produce the same PDF as the CLI. Let the UI edit and preview HTML locally, and get the PDF from a small stateless render endpoint that calls the same core. Keep the core behind a `renderPdf(html, options)` port so the browser-free parts run anywhere.
 3. **Define "same result" as same normalised bytes within one pinned environment, and same extracted text across environments.** Chromium writes the current time into the PDF; overwrite both dates with a fixed value after rendering.
@@ -231,7 +233,7 @@ Mitigation:
 
 ## Open decisions for the owner
 
-Decided since, and binding in [product requirements](../../human/product.md): the UI works standalone and can also use the CLI's renderer, templates keep company names and designs, the UI has no template upload, and byte equality is not needed. Where the recommendations above differ, the requirements win.
+Decided since, and binding in [product requirements](../../human/product.md): the UI works standalone and can also use the CLI's renderer, templates keep company names and designs, the UI has no template upload, no SAMPLE mark is added, and byte equality is not needed. Where the recommendations above differ, the requirements win.
 
 1. **Hungarian scope in v1:** full mandatory content with dual-currency VAT (recommended), or simple international invoices first?
 2. **Rounding default:** EN 16931 line-then-total (recommended) or Wise-style total-only, with the other as an option?

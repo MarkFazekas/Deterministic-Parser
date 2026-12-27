@@ -47,10 +47,12 @@ These come from the owner's rules or are proposals, and need their own setup: st
 
 7. **Which UI framework?** The TypeScript reference uses Angular. Proposal: Angular, so that its lint setup carries over.
 8. **Licence.** The repository is public and has none, so nobody else may reuse the code. The Python reference uses MIT.
-9. **Fonts.** What replaces a protected font, given that a different font moves the characters?
+9. **Fonts.** If a protected font turns up, what replaces it, given that a different font moves the characters? Segoe UI, common in Word invoices, is a likely first case; check whether Selawik is a free match with the same widths.
+10. **Missing data.** Proposal: the currency is mandatory, and the UI warns when seller tax number, tax or payment details are missing.
+11. **OCR later.** Neural OCR would put AI into the product. Proposal: keep it a separate, optional step in front of the parser.
 
 ### Tooling
 
-10. **Exceptions to the TypeScript style rules.** The reference bans hex colours and `!important`, which suits an app but not document templates, especially uploaded ones.
-11. **Coverage gate.** The brief does not ask for one. Is a minimum wanted?
-12. **Commit suffix.** The TypeScript reference requires a ticket suffix. The brief asks only for Conventional Commits, so none is used now.
+12. **Exceptions to the TypeScript style rules.** The reference bans hex colours and `!important`, which suits an app but not document templates.
+13. **Coverage gate.** The brief does not ask for one. Is a minimum wanted?
+14. **Commit suffix.** The TypeScript reference requires a ticket suffix. The brief asks only for Conventional Commits, so none is used now.
