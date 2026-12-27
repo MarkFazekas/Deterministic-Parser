@@ -42,7 +42,7 @@ The first command lists the available templates, one per line. The second fills 
 }
 ```
 
-Only `template` and `currency` are required, and `unitCost` and `quantity` in each item. Numbers are written as strings, so that they stay exact.
+Only `template` and `currency` are required. A missing `unitCost` or `quantity` counts as 0. Numbers are written as strings, so that they stay exact.
 
 `npm run -s cli -- help` shows all commands. The CLI is built first if needed. Results go to the standard output, messages to the standard error.
 

@@ -20,10 +20,11 @@ const textSchema = z
 
 const dateSchema = z.iso.date({ error: 'Must be an existing date in the form "2026-12-27"' });
 
+/** Like the original, an unfinished item counts a missing number as zero. */
 const itemSchema = z.strictObject({
   description: textSchema.default(''),
-  unitCost: decimalSchema(12),
-  quantity: decimalSchema(9),
+  unitCost: decimalSchema(12).default('0'),
+  quantity: decimalSchema(9).default('0'),
 });
 
 /** The input document of this template version. */
@@ -41,5 +42,5 @@ export const invoiceInputSchema = z.strictObject({
   bankDetails: textSchema.default(''),
 });
 
-/** A validated input document, with an empty value for each text that was left out. */
+/** A validated input document, with a default for each text, number and list that was left out. */
 export type InvoiceInput = z.output<typeof invoiceInputSchema>;

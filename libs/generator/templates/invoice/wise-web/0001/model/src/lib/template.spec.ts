@@ -113,6 +113,19 @@ describe('presentation', () => {
     });
   });
 
+  it('counts and prints a missing number of an item as zero', () => {
+    expect(present({ items: [{}, { unitCost: '5' }, { quantity: '2' }] })).toMatchObject({
+      values: {
+        items: [
+          { description: '', unitCost: '0', quantity: '0', amount: '0' },
+          { unitCost: '5', quantity: '0', amount: '0' },
+          { unitCost: '0', quantity: '2', amount: '0' },
+        ],
+        subtotal: '$ 0',
+      },
+    });
+  });
+
   it.each([
     { unitCost: '1.005', quantity: '1', amount: '1.005', subtotal: '$ 1.01' },
     { unitCost: '0.1', quantity: '0.2', amount: '0.02', subtotal: '$ 0.02' },
