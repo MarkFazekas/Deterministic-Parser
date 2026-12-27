@@ -12,6 +12,14 @@
       "{workspaceRoot}/vitest.base.mts"
     ],
     "rootConfigs": ["{workspaceRoot}/*.mjs", "{workspaceRoot}/*.mts", "{workspaceRoot}/tsconfig.json"],
+    "python": [
+      "{workspaceRoot}/.flake8",
+      "{workspaceRoot}/.python-version",
+      "{workspaceRoot}/pyproject.toml",
+      "{workspaceRoot}/uv.lock",
+      "{workspaceRoot}/whitelist.txt",
+      { "env": "UV_PYTHON" }
+    ],
     "production": [
       "default",
       "!{projectRoot}/**/*.spec.ts",

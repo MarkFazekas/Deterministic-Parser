@@ -1,0 +1,124 @@
+# The uv workspace of the parser: one lock file, one environment and one lint configuration for every Python project.
+[project]
+name = "deterministic-parser-workspace"
+version = "0.0.0"
+description = "Development environment of the parser; not a package"
+requires-python = ">=3.11,<3.15"
+# So that a plain `uv run` installs every project of the workspace.
+dependencies = ["deterministic-parser", "deterministic-parser-api"]
+
+[dependency-groups]
+dev = [
+    # Lint tools
+    "ruff==0.17.8",
+    "flake8==7.5.0",
+    "mypy==2.5.0",
+    # Plugins of flake8
+    "wemake-python-styleguide==1.9.1",
+    "flake8-annotations==3.3.2",
+    "flake8-assertive==2.3.0",
+    "flake8-bugbear==26.12.27",
+    "flake8-builtins==3.2.0",
+    "flake8-comprehensions==3.17.0",
+    "flake8-eradicate==1.5.0",
+    "flake8-print==5.0.0",
+    "flake8-pydantic==0.4.0",
+    "flake8-spellcheck==0.28.0",
+    "pep8-naming==0.15.1",
+    # Tests
+    "coverage==7.18.1",
+    "pypdf[crypto]==7.4.2",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+]
+
+[tool.uv]
+package = false
+required-version = ">=0.11.8"
+
+[tool.uv.workspace]
+members = ["libs/parser", "apps/parser-api"]
+
+[tool.uv.sources]
+deterministic-parser = { workspace = true }
+deterministic-parser-api = { workspace = true }
+
+[tool.pytest.ini_options]
+# Warnings are errors, so that a deprecation surfaces before the version that removes the feature.
+filterwarnings = ["error"]
+strict = true
+
+[tool.coverage.run]
+branch = true
+# The parser reads each PDF in a process of its own.
+patch = ["subprocess"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.mypy]
+# No `python_version`: CI checks with the oldest and the newest version that we support.
+strict = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_any_generics = true
+check_untyped_defs = true
+no_implicit_reexport = true
+disallow_untyped_defs = true
+plugins = ["pydantic.mypy"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["ALL"]
+external = ["WPS"]
+ignore = [
+    # Avoid enforcing line-length violations (`E501`), because the formatter decides.
+    "E501",
+    # Avoid enforcing no-blank-line-before-class violations (`D211`)
+    "D211",
+    # Avoid enforcing multi-line-summary-second-line violations (`D213`)
+    "D213",
+    # Avoid enforcing Missing docstring in public package (`D104`) because nobody will read it.
+    "D104",
+    # Avoid enforcing Missing copyright notice at top of file (`CPY001`).
+    "CPY001",
+    # Avoid enforcing Use of assert detected (`S101`), because it can be useful for internal APIs, and we do not optimise it away.
+    "S101",
+    # Avoid enforcing an Error suffix, because we use Information and Warning level Exceptions as well.
+    "N818",
+    # The following rules may cause conflicts when used with the formatter: `COM812`
+    "COM812",
+]
+# Fix isort violations (I)
+# Fix flake8-type-checking violations (TC)
+fixable = ["I", "TC"]
+# Avoid trying to fix flake8-bugbear (`B`) violations.
+unfixable = ["B"]
+# Allow unused variables when underscore-prefixed.
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*" = [
+    # Avoid enforcing docstrings in tests, because the name of a test says what it proves.
+    "D103",
+    # Avoid enforcing a package (`INP001`), because pytest imports the tests without one.
+    "INP001",
+    # Avoid enforcing named numbers (`PLR2004`), because a test states the expected value.
+    "PLR2004",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pydocstyle]
+# Use Google-style docstrings.
+convention = "google"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
