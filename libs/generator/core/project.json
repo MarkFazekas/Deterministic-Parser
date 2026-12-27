@@ -1,0 +1,15 @@
+{
+  "name": "generator-core",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/generator/core/src",
+  "projectType": "library",
+  "tags": ["type:core"],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["tsc -p {projectRoot}/tsconfig.lib.json", "tsc -p {projectRoot}/tsconfig.spec.json"]
+      }
+    }
+  }
+}
