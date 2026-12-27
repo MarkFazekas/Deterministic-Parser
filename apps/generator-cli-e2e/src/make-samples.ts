@@ -1,14 +1,12 @@
-import { existsSync, globSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import path from 'node:path';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { runCli } from './cli.ts';
 import { drawPdf, type PageSummary, readPdf } from './read-pdf.ts';
-import { findSamples, pageImage, type SamplePair, templatesFolder } from './samples.ts';
+import { findSamples, type SamplePair } from './samples.ts';
 
 for (const sample of findSamples()) {
   // One after the other, so that the report keeps its order.
   process.stdout.write(`${sample.name}: ${await makePdf(sample)}\n`);
-  await makeImages(sample);
 }
 
 /** Makes the PDF of a sample again, keeps the old file when only its date would change, and says what changed. */
@@ -19,25 +17,24 @@ async function makePdf({ input, pdf }: SamplePair): Promise<string> {
   }
   const oldBytes = readFileSync(pdf);
   const oldPages = await readPdf(pdf);
+  const oldImages = await drawPdf(pdf);
   runCli(['render', input, pdf]);
   if (withoutDates(oldBytes) === withoutDates(readFileSync(pdf))) {
     writeFileSync(pdf, oldBytes);
     return 'unchanged';
   }
-  return `CHANGED: ${changedParts(oldPages, await readPdf(pdf)).join(', ') || 'layout only'}`;
+  const changes = [...changedParts(oldPages, await readPdf(pdf)), ...changedLook(oldImages, await drawPdf(pdf))];
+  return `CHANGED: ${changes.join(', ') || 'nothing visible'}`;
 }
 
-/** Stores an image of each page and removes those of pages that no longer exist. */
-async function makeImages(sample: SamplePair): Promise<void> {
-  const folder = path.dirname(sample.pdf);
-  const oldImages = globSync('page-*.png', { cwd: folder });
-  for (const oldImage of oldImages) {
-    rmSync(path.join(folder, oldImage));
-  }
-  const images = await drawPdf(sample.pdf);
-  for (const [index, image] of images.entries()) {
-    writeFileSync(path.join(templatesFolder, ...pageImage(sample, index)), image);
-  }
+/** Names the pages that look different; an added or removed page counts too. */
+function changedLook(oldImages: readonly Buffer[], newImages: readonly Buffer[]): string[] {
+  const pageCount = Math.max(oldImages.length, newImages.length);
+  const pages = Array.from({ length: pageCount }, (_, index) => index).filter((index) => {
+    const newImage = newImages[index];
+    return newImage === undefined || oldImages[index]?.equals(newImage) !== true;
+  });
+  return pages.length === 0 ? [] : [`look of page ${pages.map((index) => index + 1).join(', ')}`];
 }
 
 function changedParts(oldPages: readonly PageSummary[], newPages: readonly PageSummary[]): string[] {

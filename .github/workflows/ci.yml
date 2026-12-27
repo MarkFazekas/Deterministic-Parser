@@ -81,6 +81,13 @@ jobs:
       - run: npm ci
       - uses: ./.github/actions/install-chromium
       - run: npx nx e2e generator-cli-e2e
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sample-differences
+          path: dist/test-results/generator-cli-e2e/**/*.png
+          if-no-files-found: ignore
+          retention-days: 7
 
   ui-e2e:
     runs-on: ubuntu-24.04

@@ -128,7 +128,7 @@ A comment that switches a rule off must state its reason after `--`, for example
 
 ## Sample pairs
 
-`npm run samples` makes the PDF of every sample pair again, with an image of each page beside it (`page-1.png`). It leaves a PDF alone when only its date would change. Run it after a change that alters a PDF, look at the new images and commit all files. It prints what changed in each sample: text, page count, paper size, fonts, or only the layout. The end-to-end test compares text, page count, paper size and embedded fonts with the committed PDF, and every pixel with the images. The images are made and compared on Linux; another system may draw an edge differently.
+`npm run samples` makes the PDF of every sample pair again. It leaves a PDF alone when only its date would change. Run it after a change that alters a PDF, look at the new files and commit them. It prints what changed in each sample: text, page count, paper size, fonts, and which pages look different. The end-to-end test compares text, page count, paper size and embedded fonts with the committed PDF. It also draws both and compares every pixel. For a page that differs it saves the expected image, the actual one and their difference in `dist/test-results`; CI keeps them as the artifact `sample-differences`.
 
 To add a sample, write `samples/<name>/input.json` in the folder of the template version, next to `model`, and run the command. It becomes a test by itself. Use fictional data only.
 
