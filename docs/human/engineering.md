@@ -74,4 +74,4 @@ The owner's rules for how the project is built, condensed from the kickoff brief
 
 ## Licence
 
-- The repository deliberately has no licence, because the owner may sell the project later.
+- The repository is proprietary, all rights reserved, because the owner may sell the project later. The text is in [LICENSE](../../LICENSE).
