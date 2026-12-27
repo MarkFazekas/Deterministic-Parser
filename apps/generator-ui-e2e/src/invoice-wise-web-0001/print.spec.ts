@@ -62,16 +62,18 @@ for (const file of samples) {
 }
 
 test('prints from the keyboard under the invoice number, and leaves the form as it was', async ({ page }) => {
-  await page.getByLabel('Invoice number').fill('2026/12');
+  // Two spaces around a character that nobody sees.
+  const invoiceNumber = `2026/12 ${String.fromCodePoint(0x20_0b)} 7`;
+  await page.getByLabel('Invoice number').fill(invoiceNumber);
   await fillItem(item(page, 1), 'Widget', '100', '1');
 
   const { titles } = await printForm(page);
 
-  expect(titles).toEqual(['Invoice 2026-12', 'Invoice 2026-12']);
+  expect(titles).toEqual(['Invoice 2026-12 7', 'Invoice 2026-12 7']);
   await expect(page.locator('iframe')).toHaveCount(0);
   await expect(page).toHaveTitle(/^Invoice \/ Wise Web \/ 0001 - /);
   await expect(page.getByRole('button', { name: 'Print or save as PDF' })).toBeFocused();
-  await expect(page.getByLabel('Invoice number')).toHaveValue('2026/12');
+  await expect(page.getByLabel('Invoice number')).toHaveValue(invoiceNumber);
 });
 
 test('leads to a date that is half typed instead of printing the old one', async ({ page }) => {

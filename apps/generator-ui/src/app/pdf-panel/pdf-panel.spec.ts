@@ -141,6 +141,16 @@ describe('printing', () => {
     expect(countFrames()).toBe(1);
   });
 
+  it('restores the title of the page after a name with several spaces', async () => {
+    await openPanel('a   b');
+    await openPrintDialog();
+    expect(document.title).toBe('Example- a b');
+    document.body.click();
+    await waitForCleanPage();
+
+    expect(document.title).toBe('Page');
+  });
+
   it('keeps the title of a page opened in the meantime', async () => {
     await openPanel();
     await openPrintDialog();
