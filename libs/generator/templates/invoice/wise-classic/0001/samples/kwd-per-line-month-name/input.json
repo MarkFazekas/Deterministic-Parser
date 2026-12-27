@@ -1,0 +1,37 @@
+{
+  "template": "invoice/wise-classic/0001",
+  "currency": "KWD",
+  "settings": {
+    "rounding": "per-line",
+    "dateFormat": "DD MMM YYYY"
+  },
+  "logo": "data:image/jpeg;base64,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",
+  "sellerName": "Block Tower Supplies",
+  "sellerAddress": "5 Example Quay\nSample Harbour",
+  "sellerEmail": "sales@blocktower.example.com",
+  "clientName": "Fictional Contracting W.L.L.",
+  "clientAddress": "Sample Street 12\nKuwait City 00000\nKuwait",
+  "invoiceNumber": "KW-0032",
+  "issueDate": "2026-02-03",
+  "items": [
+    {
+      "description": "Steel bolts, box of 100",
+      "unitCost": "1.2345",
+      "quantity": "3"
+    },
+    {
+      "description": "Washers, box of 100",
+      "unitCost": "0.4175",
+      "quantity": "5"
+    },
+    {
+      "description": "Delivery note printing",
+      "unitCost": "2",
+      "quantity": "1"
+    }
+  ],
+  "discount": "0.25",
+  "taxRate": "5",
+  "accountHolder": "Block Tower Supplies",
+  "otherBankDetails": "Example Bank (fictional)\nIBAN: KW00 XXXX 0000 0000 0000 0000 0000 00"
+}

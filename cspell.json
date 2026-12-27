@@ -50,6 +50,7 @@
     "pypdfium",
     "pypdfplumber",
     "pytest",
+    "roboto",
     "segoe",
     "selawik",
     "skia",

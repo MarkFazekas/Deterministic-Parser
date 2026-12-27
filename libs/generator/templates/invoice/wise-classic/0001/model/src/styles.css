@@ -1,0 +1,306 @@
+/* The widths are the columns of the original's table; the heights are measured in its PDF. All lengths are in pt. */
+
+@page {
+  size: letter;
+
+  /* No side margin: Chromium would clip the full-width banner. */
+  margin: 55.9pt 0 57.6pt;
+}
+
+/* The banner takes the place of the bottom margin, where nothing else can be printed. */
+@page banner {
+  margin-bottom: 0;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font:
+    10pt/13.2pt Arial,
+    Arimo,
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+/* The rules for page breaks (`break-*`, `box-decoration-break`) are explained under "Pages" in the README of the
+   templates. */
+
+.with-banner {
+  padding-bottom: 67.6pt; /* The banner and a gap above it. */
+  page: banner;
+  box-decoration-break: clone; /* It keeps this space free on each page. */
+}
+
+/* A fixed box is printed on every page. */
+footer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: baseline;
+  height: 57.6pt;
+  padding-top: 20.9pt;
+  padding-left: 373pt;
+  color: #0e0f0c;
+  background: #efefef;
+}
+
+footer p {
+  width: 132pt;
+  font-size: 8.05pt;
+  font-weight: 700;
+}
+
+footer img {
+  width: 54pt;
+}
+
+h1,
+h2,
+dt {
+  color: #5d7079;
+}
+
+h2,
+dt {
+  font-size: 9pt;
+  font-weight: 700;
+}
+
+h2 {
+  margin-bottom: 8.6pt;
+  break-after: avoid; /* A heading stays with its text. */
+}
+
+dd,
+p,
+td {
+  white-space: pre-wrap;
+}
+
+header {
+  display: grid;
+  grid-template-rows: auto minmax(72.8pt, auto) minmax(123.8pt, auto);
+  grid-template-columns: 182.7pt 1fr 84.4pt;
+  padding: 0 50.6pt 0 69.4pt;
+  line-height: 16.35pt;
+}
+
+.name {
+  grid-column: 1 / -1;
+  min-height: 33.5pt;
+  margin-right: 19.4pt;
+  margin-bottom: 0.7pt;
+  font-size: 24pt;
+  font-weight: 700;
+  line-height: 33.5pt;
+  color: #4fb8f9;
+}
+
+.address,
+.client {
+  grid-column: 1;
+  margin-right: 10pt;
+}
+
+.client {
+  padding-bottom: 10pt; /* Before the table, also after a long address. */
+}
+
+.client dt {
+  line-height: 15.2pt;
+}
+
+.contact {
+  margin-right: 10pt;
+}
+
+.website {
+  text-decoration: underline;
+}
+
+.logo {
+  grid-row: 2 / span 2;
+  grid-column: 3;
+  width: 84.4pt;
+  height: 99.2pt;
+  margin-top: 60.7pt;
+  object-fit: contain;
+  object-position: top;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 182.7pt 294.5pt;
+  align-items: start;
+  padding-left: 67.1pt;
+}
+
+h1 {
+  margin-top: 21.4pt;
+  margin-bottom: 14.7pt;
+  font-size: 18pt;
+  font-weight: 400;
+  line-height: 22pt;
+}
+
+.numbers dt {
+  margin-bottom: 5pt;
+}
+
+.numbers dd {
+  min-height: 13.2pt;
+  margin-bottom: 22.6pt;
+}
+
+.numbers,
+h1,
+.notes {
+  margin-right: 5pt;
+  margin-left: 2.3pt;
+}
+
+table {
+  width: 100%;
+  border-spacing: 0;
+}
+
+/* Rows and totals move to the next page as a whole; only a row taller than a page is split. */
+tr,
+.totals {
+  break-inside: avoid;
+}
+
+th {
+  vertical-align: bottom;
+  color: #fff;
+  overflow-wrap: normal;
+  background: #4fb8f9;
+  background-clip: padding-box;
+  border-bottom: 16.3pt solid #fff;
+}
+
+th,
+td {
+  padding: 1.5pt 2.25pt;
+  text-align: right;
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+/* The widths of the original; a longer number takes its space from the other columns. */
+th:nth-child(2) {
+  width: 56.05pt;
+}
+
+th:nth-child(3) {
+  width: 71.05pt;
+}
+
+th:nth-child(4) {
+  width: 48.4pt;
+}
+
+td {
+  height: 27.4pt;
+  vertical-align: middle;
+  background: #f2f5f7;
+  background-clip: padding-box;
+}
+
+tr + tr td {
+  border-top: 2.25pt solid #fff;
+}
+
+/* A number stays on one line up to a width that leaves the description enough room. */
+td span {
+  display: inline-block;
+  width: max-content;
+  max-width: 76pt;
+  overflow-wrap: break-word;
+}
+
+td:nth-child(3) span {
+  max-width: 42pt;
+}
+
+td:last-child span {
+  max-width: 90pt;
+}
+
+td:nth-child(3),
+.number {
+  font-family: Roboto, Arial, Arimo, sans-serif;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: 1fr minmax(48.2pt, max-content);
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: end;
+  min-width: 119.3pt;
+  padding-top: 18.6pt;
+  line-height: 17.55pt;
+  color: #5d7079;
+  text-align: right;
+}
+
+.totals dt {
+  padding-right: 8pt;
+}
+
+.totals dd {
+  padding-right: 2.25pt;
+}
+
+.totals .last {
+  border-bottom: 0.5pt solid #000;
+}
+
+.totals .total-label,
+.totals .total {
+  grid-column: 1 / -1;
+  padding-right: 2.25pt;
+}
+
+.total-label {
+  padding-top: 10.8pt;
+}
+
+.total {
+  padding-top: 17.8pt;
+  font-size: 24pt;
+  line-height: 31.7pt;
+  color: #4e535c;
+  overflow-wrap: break-word;
+}
+
+.notes {
+  grid-row: 1;
+  grid-column: 1;
+  padding-top: 38.4pt;
+}
+
+.terms {
+  margin-bottom: 3.9pt;
+  color: #5d7079;
+}
+
+.bank {
+  padding-top: 6.9pt;
+  font-size: 9pt;
+  line-height: 11.9pt;
+}

@@ -1,0 +1,68 @@
+{
+  "template": "invoice/wise-classic/0001",
+  "currency": "USD",
+  "settings": {
+    "rounding": "per-line",
+    "dateFormat": "MM/DD/YYYY",
+    "banner": true
+  },
+  "logo": "data:image/png;base64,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",
+  "sellerName": "Your Company name",
+  "sellerAddress": "Building name\n123 Your Street\nCity, State, Country\nZIP Code",
+  "sellerPhone": "1 564-555-1234",
+  "sellerEmail": "your@example.com",
+  "sellerWebsite": "www.example.com",
+  "clientName": "Client Name",
+  "clientAddress": "Street address\nCity, State, Country\nZIP Code",
+  "clientPhone": "Phone",
+  "invoiceNumber": "00001",
+  "issueDate": "2026-12-27",
+  "items": [
+    {
+      "description": "Your item name",
+      "unitCost": "1",
+      "quantity": "1"
+    },
+    {
+      "description": "Your item name",
+      "unitCost": "1",
+      "quantity": "1"
+    },
+    {
+      "description": "Your item name",
+      "unitCost": "1",
+      "quantity": "1"
+    },
+    {
+      "description": "Your item name",
+      "unitCost": "1",
+      "quantity": "1"
+    },
+    {
+      "description": "Your item name",
+      "unitCost": "1",
+      "quantity": "1"
+    },
+    {
+      "description": "Your item name",
+      "unitCost": "1",
+      "quantity": "1"
+    },
+    {
+      "description": "Your item name",
+      "unitCost": "1",
+      "quantity": "1"
+    },
+    {
+      "description": "Your item name",
+      "unitCost": "1",
+      "quantity": "1"
+    }
+  ],
+  "discount": "1",
+  "terms": "E.g. Please pay invoice by MM/DD/YYYY",
+  "accountHolder": "Example Holder",
+  "accountNumber": "000000000000",
+  "abaRoutingNumber": "000000000",
+  "wireRoutingNumber": "000000000"
+}

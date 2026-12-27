@@ -5,6 +5,10 @@ import { defineConfig, type Plugin } from 'vitest/config';
 
 const assetPrefix = '\0asset:';
 
+function exportFile(file: string, encoding: 'base64' | 'utf8'): string {
+  return `export default ${JSON.stringify(readFileSync(file, encoding))};`;
+}
+
 /** Loads the assets of a template as `libs/generator/shared/src/assets.d.ts` declares them. */
 const templateAssets: Plugin = {
   name: 'template-assets',
@@ -16,11 +20,14 @@ const templateAssets: Plugin = {
       : undefined;
   },
   load(id) {
+    if (id.endsWith('.svg')) {
+      return exportFile(id, 'base64');
+    }
     if (!id.startsWith(assetPrefix)) {
       return;
     }
     const file = id.slice(assetPrefix.length, -'.js'.length);
-    return `export default ${JSON.stringify(readFileSync(file, file.endsWith('.woff2') ? 'base64' : 'utf8'))};`;
+    return exportFile(file, file.endsWith('.woff2') ? 'base64' : 'utf8');
   },
 };
 

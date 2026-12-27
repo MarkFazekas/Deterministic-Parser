@@ -1,0 +1,94 @@
+<main{% if banner %} class="with-banner"{% endif %}>
+  <header>
+    <p class="name">{{ sellerName }}</p>
+    <p class="address">{{ sellerAddress }}</p>
+    <div class="contact">
+      <p>{{ sellerPhone }}</p>
+      <p>{{ sellerEmail }}</p>
+      <p class="website">{{ sellerWebsite }}</p>
+    </div>
+    {%- if logo != blank %}
+    <img class="logo" src="{{ logo }}" alt="Logo">
+    {%- endif %}
+    <dl class="client">
+      <dt>BILLED TO</dt>
+      <dd>{{ clientName }}</dd>
+      <dd>{{ clientAddress }}</dd>
+      <dd>{{ clientPhone }}</dd>
+    </dl>
+  </header>
+  <div class="content">
+    <div>
+      <h1>Invoice</h1>
+      <dl class="numbers">
+        <div><dt>INVOICE NUMBER</dt><dd>{{ invoiceNumber }}</dd></div>
+        <div><dt>DATE OF ISSUE</dt><dd>{{ issueDate }}</dd></div>
+      </dl>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">DESCRIPTION</th>
+          <th scope="col">UNIT COST</th>
+          <th scope="col">QTY/HR RATE</th>
+          <th scope="col">AMOUNT</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for item in items %}
+        <tr>
+          <td>{{ item.description }}</td>
+          <td><span>{{ item.unitCost }}</span></td>
+          <td><span>{{ item.quantity }}</span></td>
+          <td><span>{{ item.amount }}</span></td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="content">
+    <dl class="totals">
+      <dt>SUBTOTAL</dt><dd>{{ subtotal }}</dd>
+      {%- if discount != blank %}
+      <dt>DISCOUNT</dt><dd class="number">{{ discount }}</dd>
+      {%- endif %}
+      <dt>(TAX RATE)</dt><dd class="number">{{ taxRate }}</dd>
+      <dt class="last">TAX</dt><dd class="number last">{{ tax }}</dd>
+      <dt class="total-label">INVOICE TOTAL</dt><dd class="total">{{ total }}</dd>
+    </dl>
+    <div class="notes">
+      {%- if terms != blank %}
+      <h2>TERMS</h2>
+      <p class="terms">{{ terms }}</p>
+      {%- endif %}
+      {%- if accountHolder != blank or accountNumber != blank or abaRoutingNumber != blank or wireRoutingNumber != blank or otherBankDetails != blank %}
+      <h2>BANK ACCOUNT DETAILS</h2>
+      <div class="bank">
+        {%- if accountHolder != blank %}
+        <p>Account holder: {{ accountHolder }}</p>
+        {%- endif %}
+        {%- if accountNumber != blank %}
+        <p>Account number: {{ accountNumber }}</p>
+        {%- endif %}
+        {%- if abaRoutingNumber != blank %}
+        <p>ABA rtn: {{ abaRoutingNumber }}</p>
+        {%- endif %}
+        {%- if wireRoutingNumber != blank %}
+        <p>Wire rtn: {{ wireRoutingNumber }}</p>
+        {%- endif %}
+        {%- if otherBankDetails != blank %}
+        <p>{{ otherBankDetails }}</p>
+        {%- endif %}
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+  {%- if banner %}
+  <footer>
+    <p>Send money abroad with Wise.</p>
+    {%- if bannerLogo != blank %}
+    <img src="{{ bannerLogo }}" alt="Wise">
+    {%- endif %}
+  </footer>
+  {%- endif %}
+</main>

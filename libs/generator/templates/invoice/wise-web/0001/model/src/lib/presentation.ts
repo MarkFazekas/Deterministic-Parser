@@ -1,8 +1,9 @@
 import { getCurrency, type Presentation } from '@generator/shared';
+import { formatDate, formatNumber } from '@generator/shared/model';
 import type Big from 'big.js';
 
 import { calculateAmounts } from './calculation';
-import { addCurrency, formatDate, formatNumber, getAmountFormats } from './format';
+import { addCurrency, getAmountFormats } from './format';
 import type { InvoiceInput } from './input';
 
 /** An item with its numbers as they are printed. */
