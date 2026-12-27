@@ -38,11 +38,12 @@ This builds the CLI if needed and lists the available templates, one per line. `
 | `npm run build`        | Builds into `dist/`                                          |
 | `npm run knip`         | Unused files, exports and dependencies                       |
 | `npm run spell`        | Spelling; add a new correct word to `cspell.json`            |
+| `npm run suppressions` | Reasons of suppression comments outside TypeScript           |
 | `npm run audit`        | Fails on high and critical vulnerabilities in any dependency |
 
 Lint only through Nx: `npm run lint`, or `npx nx lint generator-core` for one project. Plain `eslint` can silently skip the boundary rule.
 
-A comment that switches a rule off must state its reason after `--`, for example `// eslint-disable-next-line no-console -- the CLI has no other output`.
+A comment that switches a rule off must state its reason after `--`, for example `// eslint-disable-next-line no-console -- the CLI has no other output`. Prettier obeys only a bare `prettier-ignore`, so its reason goes in a comment on the line above.
 
 ## Layout
 

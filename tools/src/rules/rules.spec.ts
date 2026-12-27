@@ -86,13 +86,13 @@ typedTester.run('no-native-number-formatting', noNativeNumberFormatting, {
 
 tester.run('require-suppression-reason', requireSuppressionReason, {
   valid: [
-    '/* v8 ignore next -- @preserve cannot happen, the input is validated */',
-    '// prettier-ignore -- the table is easier to read',
-    '// The v8 ignore comment is explained here.',
+    '/* v8 ignore start -- @preserve the input is validated */ f(); /* v8 ignore stop */',
+    '// The table is easier to read.\n// prettier-ignore\nf();',
+    "f('// prettier-ignore');",
   ],
   invalid: [
-    { code: '/* v8 ignore next -- @preserve */', errors: [{ messageId: 'missing' }] },
-    { code: '// prettier-ignore', errors: [{ messageId: 'missing' }] },
-    { code: '// cspell:disable-next-line', errors: [{ messageId: 'missing' }] },
+    { code: '/* v8 ignore next */', errors: [{ messageId: 'missing' }] },
+    { code: 'f();\n// prettier-ignore', errors: [{ messageId: 'missing' }] },
+    { code: '/*\n * spell-checker:disable\n */', errors: [{ messageId: 'missing' }] },
   ],
 });

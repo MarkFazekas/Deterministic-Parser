@@ -18,8 +18,9 @@
     "build": "nx run-many -t build",
     "knip": "knip",
     "spell": "cspell --no-progress --show-suggestions .",
+    "suppressions": "git ls-files -z --cached --others --exclude-standard | xargs -0 node tools/src/check-suppressions.ts",
     "audit": "npm audit --audit-level=high",
-    "check": "npm run format:check && nx run-many -t lint typecheck test build && npm run lint:styles && npm run knip && npm run spell && npm run audit"
+    "check": "npm run format:check && nx run-many -t lint typecheck test build && npm run lint:styles && npm run knip && npm run spell && npm run suppressions && npm run audit"
   },
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",

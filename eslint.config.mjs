@@ -115,6 +115,8 @@ export default defineConfig([
       '@typescript-eslint/explicit-function-return-type': ['error', { allowExpressions: true }],
       '@typescript-eslint/explicit-member-accessibility': ['error', { accessibility: 'no-public' }],
       '@typescript-eslint/prefer-readonly': 'error',
+      // A static method such as `Validators.required` is often passed on.
+      '@typescript-eslint/unbound-method': ['error', { ignoreStatic: true }],
       '@typescript-eslint/switch-exhaustiveness-check': ['error', { considerDefaultExhaustiveForUnions: true }],
       eqeqeq: 'error',
       'no-console': 'error',
@@ -135,9 +137,11 @@ export default defineConfig([
       'workspace/require-suppression-reason': 'error',
 
       // Against the style of this workspace: null is a normal value, `id-*` covers the abbreviations, one-line JSDoc
-      // comments keep their form, and the Boolean rule takes other values for Booleans.
+      // comments keep their form, the Boolean rule takes other values for Booleans, and the member order can break
+      // the initialisation of class fields.
       ...off('unicorn', [
         'consistent-boolean-name',
+        'consistent-class-member-order',
         'name-replacements',
         'no-asterisk-prefix-in-documentation-comments',
         'no-null',

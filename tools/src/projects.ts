@@ -71,7 +71,7 @@ export function boundaryConstraints(projects: readonly Project[]): BoundaryConst
     ...projectTypes.map((type) => ({
       sourceTag: `type:${type}`,
       onlyDependOnLibsWithTags: allowedImports[type].map((target) => `type:${target}`),
-      ...(frameworkFree.has(type) && { bannedExternalImports: ['@angular/*', 'rxjs'] }),
+      ...(frameworkFree.has(type) && { bannedExternalImports: ['@angular/*', 'rxjs', 'rxjs/*'] }),
     })),
     ...Array.from(templates, (template) => ({
       sourceTag: template,
