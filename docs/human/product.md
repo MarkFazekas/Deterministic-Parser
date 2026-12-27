@@ -35,7 +35,8 @@ Order of work: the generator first, then the parser once the generator produces 
   2. Invoice / Wise Web / 0001, from the Wise web generator.
   3. Stripe.
   4. Templates recreated from invoices the owner received, translated to English where needed, with fictional data.
-- Each template has its own fields, language, tax handling, document type, calculation and full UI page. There is no common invoice model; see [ADR 0002](../adr/0002-each-template-owns-its-whole-stack.md).
+- Templates found online are a later source.
+- Each template has its own fields, language, tax handling, invoice kind (normal, credit note and so on), calculation and full UI page. There is no common invoice model; see [ADR 0002](../adr/0002-each-template-owns-its-whole-stack.md).
 - A new design is a new template version. A field that is only sometimes shown on the same design is a setting.
 - The layout of a released version changes only to fix a wrong copy of the original.
 - Templates do not copy the defects of the original.

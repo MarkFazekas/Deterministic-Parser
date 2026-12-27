@@ -15,7 +15,7 @@ Researched 2026-12-27. **[M]** = measured in the benchmark below, **[D]** = from
 
 **Fallback if speed becomes a problem:** `playa-pdf`. It returned the same number of characters as pdfplumber in every benchmark PDF at about 2.4 times the speed [M], but it is a small project. The adapter keeps this switch cheap.
 
-**Do not use PyMuPDF**, including in development tools that ship with the repository. The owner may sell the project later, which AGPL would obstruct without a commercial licence. It is technically strong and roughly 29 times faster than pdfplumber here. [M]
+**Avoid PyMuPDF while its licence question is open.** The owner may sell the project later, and its AGPL or commercial licence may conflict with that. [J] It is technically strong and roughly 29 times faster than pdfplumber here. [M]
 
 `pypdfplumber` does not exist on PyPI: its [JSON endpoint](https://pypi.org/pypi/pypdfplumber/json) returned no project. The intended package is `pdfplumber`.
 
@@ -137,7 +137,8 @@ The accented letters survived in every library.
 1. **What does "every character" cover?** Suggested: all non-whitespace characters in `page.chars`, with hidden ones reported separately, plus a warning when form fields or annotations exist.
 2. **Should hidden text block a match?** Suggested: yes, unless the schema explicitly allows it.
 3. **Are images and unmatched graphics part of "no leftovers"?** Text in a logo is invisible to every library here. Suggested: report images, but do not fail on them in version 1.
-4. **Is about 70 ms per page acceptable?** If not, decide on a target before switching to playa-pdf.
+4. **Is PyMuPDF ruled out?** Its AGPL or commercial licence may conflict with a possible sale of the project. [J] Suggested: keep it out, including from development tools that ship with the repository.
+5. **Is about 70 ms per page acceptable?** If not, decide on a target before switching to playa-pdf.
 
 [plumber]: https://github.com/jsvine/pdfplumber
 [plumber-pypi]: https://pypi.org/project/pdfplumber/

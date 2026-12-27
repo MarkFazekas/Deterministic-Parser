@@ -1,6 +1,6 @@
 # Each template owns its whole stack
 
-There is no common invoice model in the generator. Each template owns its input schema (Zod), its calculation (TypeScript), its HTML + CSS and its full Angular UI page, because fields, language, tax and document type differ from template to template, and a later terms and conditions template needs something else entirely, such as a Markdown editor. A common model would grow with every template and cost more work than the repetition it saves.
+There is no common invoice model in the generator. Each template owns its input schema (Zod), its calculation (TypeScript), its HTML + CSS and its full Angular UI page, because fields, language, tax and invoice kind differ from template to template, and a later terms and conditions template needs something else entirely, such as a Markdown editor. A common model would grow with every template and cost more work than the repetition it saves.
 
 ## Consequences
 

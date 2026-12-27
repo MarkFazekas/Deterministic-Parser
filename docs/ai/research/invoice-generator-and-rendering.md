@@ -35,10 +35,16 @@ Statements in its FAQ **[doc]**: no data is saved, recurring invoices are not po
 Calculation behaviour **[test]**:
 
 - `total = (subtotal - discount) * (1 + tax%) + shipping`. Tax applies after the discount; shipping is not taxed.
-- Lines are not rounded before totals. 10.555 x 3 shows 31.67, and with 10% tax, 5 discount and 7 shipping the total is 36.33. Rounding the line first would give 36.34.
+- Lines are not rounded before totals. 10.555 x 3 shows 31.67 in the form, while the generated PDF prints 31.665. In the form, with 10% tax, 5 discount and 7 shipping the total is 36.33. Rounding the line first would give 36.34.
 - Fractional quantities work. Entering `-4` as unit cost behaved as `4`.
 
-**Not covered here:** the generated PDF, because the create button was not pressed, and validation on submit. The full currency list was not captured, because only the first 12 entries were rendered.
+Generated PDF **[test]**, measured separately from the form:
+
+- jsPDF makes it in the browser.
+- It is A4 and always one page, with at most 8 items.
+- Descriptions are cut after two lines. Other long text overlaps or runs off the page.
+
+**Not covered here:** validation on submit and the full currency list, of which only the first 12 entries were rendered.
 
 **What it lacks [inference]:** structured addresses and tax numbers, tax per line, several tax rates, unit of measure, supply date, line discounts, prepaid amount, exchange rate, template choice and show/hide options.
 
