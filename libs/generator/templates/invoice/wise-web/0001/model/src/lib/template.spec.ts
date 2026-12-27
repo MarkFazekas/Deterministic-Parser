@@ -64,6 +64,13 @@ describe('input', () => {
     expect(problemPaths({ terms: `é ő Ω Ж 😀\t1\r\n2\n${'x'.repeat(10_000)}` })).toStrictEqual([]);
   });
 
+  it('checks a text of several million characters', () => {
+    const terms = '😀\n'.repeat(3_000_000);
+
+    expect(problemPaths({ terms })).toStrictEqual([]);
+    expect(problemPaths({ terms: `${terms}\0` })).toStrictEqual(['terms']);
+  });
+
   it.each(['discount', 'taxRate', 'shipping', 'logo', 'settings'])('rejects %s until it is supported', (field) => {
     expect(wiseWeb0001.inputSchema.safeParse({ ...required, [field]: '1' }).success).toBe(false);
   });
