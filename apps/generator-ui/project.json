@@ -15,6 +15,7 @@
         "index": "apps/generator-ui/src/index.html",
         "tsConfig": "apps/generator-ui/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
+        "loader": { ".liquid": "text", ".css": "text", ".woff2": "base64" },
         "assets": [{ "glob": "**/*", "input": "apps/generator-ui/public" }],
         "styles": ["apps/generator-ui/src/styles.scss"]
       },
@@ -24,6 +25,16 @@
           "budgets": [
             { "type": "initial", "maximumWarning": "500kB", "maximumError": "600kB" },
             { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+          ]
+        },
+        "example": {
+          "outputPath": "dist/apps/generator-ui-example",
+          "namedChunks": true,
+          "fileReplacements": [
+            {
+              "replace": "apps/generator-ui/src/app/template-pages.ts",
+              "with": "apps/generator-ui/src/example/template-pages.ts"
+            }
           ]
         },
         "development": {

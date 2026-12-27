@@ -1,5 +1,5 @@
 import type { Type } from '@angular/core';
-import type { TemplateId } from '@generator/core';
+import { formatTemplateId, type TemplateId } from '@generator/shared';
 
 /** Downloads the code of one template page. */
 export type PageLoader = () => Promise<Type<unknown>>;
@@ -17,14 +17,19 @@ export interface OfferedTemplate {
 /** Keeps the registered templates that have a page; one without a page works in the CLI only. */
 export function offerTemplates(templates: readonly TemplateId[], pages: TemplatePages): OfferedTemplate[] {
   const offered: OfferedTemplate[] = [];
-  for (const { documentType, name, version } of templates) {
-    const path = `${documentType}/${name}/${version}`;
+  for (const template of templates) {
+    const path = formatTemplateId(template);
     const loadPage = pages[path];
     if (loadPage) {
-      offered.push({ path, label: `${toTitle(documentType)} / ${toTitle(name)} / ${version}`, loadPage });
+      offered.push({ path, label: labelOf(template), loadPage });
     }
   }
   return offered;
+}
+
+/** Names a template version for people, such as `Invoice / Wise Web / 0001`. */
+function labelOf({ documentType, name, version }: TemplateId): string {
+  return `${toTitle(documentType)} / ${toTitle(name)} / ${version}`;
 }
 
 /** Turns `wise-web` into `Wise Web`. */

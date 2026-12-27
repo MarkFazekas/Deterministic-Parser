@@ -7,6 +7,12 @@ on:
     paths:
       - apps/generator-ui/**
       - libs/generator/**
+      - package.json
+      - package-lock.json
+      - .nvmrc
+      - tsconfig.base.json
+      - nx.json
+      - .github/workflows/pages.yml
       - '!**/*.spec.ts'
 
 permissions:

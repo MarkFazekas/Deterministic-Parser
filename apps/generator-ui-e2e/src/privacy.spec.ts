@@ -37,6 +37,8 @@ test('everything left in the browser is noticed', async ({ context, page }) => {
     localStorage.setItem('local', '1');
     sessionStorage.setItem('session', '1');
     await caches.open('cache');
+    const directory = await navigator.storage.getDirectory();
+    await directory.getFileHandle('file', { create: true });
     await new Promise((resolve) => {
       indexedDB.open('database').addEventListener('success', resolve);
     });
@@ -48,5 +50,6 @@ test('everything left in the browser is noticed', async ({ context, page }) => {
     'session storage: session',
     'IndexedDB: database',
     'cache: cache',
+    'private file: file',
   ]);
 });

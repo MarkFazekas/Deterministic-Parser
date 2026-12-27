@@ -3,7 +3,7 @@
 @if (templates().length > 0) {
 <mat-nav-list aria-label="Templates" class="templates">
   @for (template of templates(); track template.path) {
-  <a mat-list-item [routerLink]="template.path">{{ template.label }}</a>
+  <a mat-list-item class="template" [routerLink]="template.path">{{ template.label }}</a>
   }
 </mat-nav-list>
 } @else {

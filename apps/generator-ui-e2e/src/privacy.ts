@@ -16,18 +16,25 @@ export async function blockForeignRequests(context: BrowserContext, ownUrl = '')
   return blocked;
 }
 
-/** Names everything the page has left in the browser. */
+/**
+ * Names everything the page has left in the browser.
+ *
+ * What a worker does on its own and a beacon sent while the page closes are not covered.
+ */
 export async function findStoredData(page: Page): Promise<string[]> {
   const cookies = await page.context().cookies();
   const stored = await page.evaluate(async () => {
     const databases = await indexedDB.databases();
     const caches = await globalThis.caches.keys();
     const workers = await navigator.serviceWorker.getRegistrations();
+    const directory = await navigator.storage.getDirectory();
+    const files = await Array.fromAsync(directory.keys());
     return [
       ...Object.keys(localStorage).map((key) => `local storage: ${key}`),
       ...Object.keys(sessionStorage).map((key) => `session storage: ${key}`),
       ...databases.map(({ name = '' }) => `IndexedDB: ${name}`),
       ...caches.map((name) => `cache: ${name}`),
+      ...files.map((name) => `private file: ${name}`),
       ...workers.map(({ scope }) => `service worker: ${scope}`),
     ];
   });
