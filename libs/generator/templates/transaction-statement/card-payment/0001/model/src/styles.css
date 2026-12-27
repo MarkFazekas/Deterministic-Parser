@@ -1,0 +1,238 @@
+/* Lengths are in pt, measured from the original; type sizes are its CSS pixels, 0.75 pt each. */
+
+/* The bottom margin only holds the page number, which the margin box below lifts to the line of the copyright. */
+@page {
+  size: a4;
+  margin: 39.68pt 39.68pt 6pt;
+
+  @bottom-right {
+    height: 12.375pt;
+    margin-top: -41.81pt;
+    font:
+      700 8.25pt/12.375pt Roboto,
+      sans-serif;
+    font-kerning: none;
+    font-variant-ligatures: none;
+    vertical-align: top;
+    color: #191c1f;
+    white-space: nowrap;
+    content: 'Page ' counter(page) ' of ' counter(pages);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* Only the regular weight of Roboto is bundled. Like the original, the browser makes the bold text from it, which
+   keeps the letter widths. */
+body {
+  font:
+    8.25pt/12.375pt Roboto,
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #191c1f;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+p,
+dd {
+  white-space: pre-wrap;
+}
+
+h1,
+h2,
+dt,
+th,
+.bank-name,
+.holder,
+.copyright {
+  font-weight: 700;
+}
+
+h2,
+.bank-name,
+.name {
+  font-size: 12.375pt;
+  line-height: 18.5625pt;
+}
+
+/* As high as a page, so that the footer is at its bottom. The padding, repeated on each page, keeps the space of the
+   copyright and the page number free. */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 796.2pt;
+  padding-bottom: 46.05pt;
+  box-decoration-break: clone;
+}
+
+.header {
+  display: flex;
+  gap: 12pt;
+  justify-content: space-between;
+  padding-top: 34pt;
+}
+
+/* The size of the original's logo; a logo of another shape is as large as fits. */
+.logo {
+  flex: none;
+  width: 95pt;
+  height: 20.93pt;
+  margin-top: 12.12pt;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.bank-name {
+  margin-top: 12.12pt;
+}
+
+.title {
+  flex: none;
+  text-align: right;
+}
+
+h1 {
+  font-size: 20.625pt;
+  line-height: 22.344pt;
+}
+
+/* The two columns are independent, so their lines are at different heights. */
+.account {
+  display: grid;
+  grid-template-columns: 299.32pt 1fr;
+  column-gap: 14pt;
+  align-items: start;
+  margin-top: 29.48pt;
+}
+
+.account:not(:has(p, dl)) {
+  margin-top: 0;
+}
+
+.name {
+  margin: 2.58pt 0 8.86pt;
+}
+
+dl {
+  grid-column: 2;
+}
+
+dl div {
+  display: grid;
+  grid-template-columns: 66.49pt 1fr;
+}
+
+.account-number:not(:first-child) {
+  margin-top: 9.75pt;
+}
+
+h2 {
+  margin: 25.05pt 0 11.85pt;
+  break-after: avoid;
+}
+
+table {
+  width: 512.93pt;
+  margin-left: 3pt;
+  table-layout: fixed;
+  border-collapse: collapse;
+  break-inside: avoid;
+}
+
+th {
+  padding-bottom: 2.59pt;
+  vertical-align: top;
+  text-align: left;
+  border-bottom: 0.75pt solid #000;
+}
+
+th:first-child {
+  width: 112.39pt;
+}
+
+th:last-child {
+  width: 112.46pt;
+}
+
+td {
+  padding-top: 3.4pt;
+  vertical-align: top;
+}
+
+th:last-child,
+td:last-child {
+  text-align: right;
+}
+
+.detail {
+  font-size: 4.5pt;
+  line-height: 5.25pt;
+}
+
+.merchant + .detail {
+  margin-top: -1.3pt;
+}
+
+/* At the bottom of the first page if everything fits there, otherwise after the text. It moves to the next page as a
+   whole; only one that is taller than a page is split. */
+.footer {
+  display: flex;
+  align-items: start;
+  padding-top: 12pt;
+  margin-top: auto;
+  break-inside: avoid;
+}
+
+.qr {
+  flex: none;
+  width: 28.5pt;
+  height: 28.5pt;
+  margin: 2.43pt 6.76pt 0 1.5pt;
+  object-fit: contain;
+}
+
+.contacts {
+  flex: none;
+  width: 102.82pt;
+  padding-right: 3pt;
+  line-height: 8.5pt;
+  list-style: none;
+}
+
+.contacts li:not(:first-child) {
+  margin-top: 1.21pt;
+}
+
+.contact-detail {
+  font-size: 6.1875pt;
+  line-height: 9.79pt;
+}
+
+.legal {
+  flex: 1;
+  font-size: 6.1875pt;
+  line-height: 6.1875pt;
+}
+
+.link {
+  color: #00f;
+  text-decoration: underline;
+  text-decoration-thickness: 0.64pt;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.94pt;
+}
+
+/* On every page, beside the page number. It comes last, so its text does too. */
+.copyright {
+  position: fixed;
+  top: 754.4pt;
+  right: 65pt;
+  left: 0;
+  white-space: normal;
+}

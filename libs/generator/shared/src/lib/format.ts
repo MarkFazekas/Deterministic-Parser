@@ -11,7 +11,7 @@ export function formatFixed(value: Big, decimals: number): string {
 }
 
 /** How dates can be printed. A template offers one of the formats with slashes at most, so that nobody mixes them up. */
-export type DateFormat = 'DD/MM/YYYY' | 'MM/DD/YYYY' | 'YYYY-MM-DD' | 'DD MMM YYYY';
+export type DateFormat = 'DD/MM/YYYY' | 'MM/DD/YYYY' | 'YYYY-MM-DD' | 'DD MMM YYYY' | 'MMM D, YYYY';
 
 const monthNames = {
   '01': 'Jan',
@@ -35,7 +35,9 @@ export function formatDate(isoDate: string | undefined, format: DateFormat): str
   }
   const [year = '', month = '', day = ''] = isoDate.split('-', 3);
   const parts = { YYYY: year, MMM: monthNames[month as keyof typeof monthNames], MM: month, DD: day };
-  return format.replaceAll(/YYYY|MMM|MM|DD/g, (part) => parts[part as keyof typeof parts]);
+  return format
+    .replace(/\bD\b/, () => day.replace(/^0/, ''))
+    .replaceAll(/YYYY|MMM|MM|DD/g, (part) => parts[part as keyof typeof parts]);
 }
 
 function groupThousands(digits: string): string {
