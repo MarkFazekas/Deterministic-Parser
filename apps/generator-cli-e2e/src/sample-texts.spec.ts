@@ -18,6 +18,11 @@ const otherFields = new Set([
   'discount',
   'taxRate',
   'shipping',
+  'bankName', // only without a logo
+  'qrImage',
+  'generatedDate',
+  'valueDate',
+  'amount',
 ]);
 
 /** Collects the texts of an input document. */
@@ -32,7 +37,8 @@ function findTexts(value: unknown): string[] {
 for (const { name, input, pdf } of findSamples()) {
   test(`${name} prints its texts completely`, async () => {
     const lines = findTexts(JSON.parse(readFileSync(input, 'utf8'))).flatMap((text) =>
-      text.replaceAll(/[^\S\n]/g, '').split('\n'),
+      // Square brackets mark a link of a legal text and are not printed.
+      text.replaceAll(/[^\S\n]|[[\]]/g, '').split('\n'),
     );
 
     const pages = await readPdf(pdf);

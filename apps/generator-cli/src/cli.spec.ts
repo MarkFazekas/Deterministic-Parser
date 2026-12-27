@@ -41,6 +41,8 @@ function failToAccess(): never {
   throw new Error('no such file');
 }
 
+const validTemplates =
+  'Valid templates: invoice/wise-classic/0001, invoice/wise-web/0001, transaction-statement/card-payment/0001';
 const invoice = { template: 'invoice/wise-web/0001', currency: 'USD' };
 
 describe('list', () => {
@@ -91,12 +93,22 @@ describe('fill', () => {
     expect(error).toMatch(/^document: Not a JSON file: SyntaxError: /);
   });
 
+  it.each([
+    { text: '{ "cardNumber": 4000000000000002x }', place: 'position 32 (line 1 column 33)' },
+    { text: '{\n  "cardNumber": tree, "iban": "4000000000000002"\n}', place: 'position 20 (line 2 column 19)' },
+    { text: 'x4000000000000002', place: 'position 0 (line 1 column 1)' },
+  ])('says where $text is not JSON without repeating it', async ({ text, place }) => {
+    const { error } = await fill(text);
+
+    expect(error).toContain(place);
+    expect(error).not.toMatch(/0000|iban/);
+  });
+
   it('has its own exit code for an unknown template and lists the valid ones', async () => {
     expect(await fill('{ "template": "invoice/other/0001" }')).toStrictEqual({
       exitCode: 5,
       output: '',
-      error:
-        'template: Unknown template "invoice/other/0001". Valid templates: invoice/wise-classic/0001, invoice/wise-web/0001\n',
+      error: `template: Unknown template "invoice/other/0001". ${validTemplates}\n`,
     });
   });
 
@@ -239,7 +251,7 @@ describe('schema', () => {
     expect(await run(['schema', 'other'])).toStrictEqual({
       exitCode: 5,
       output: '',
-      error: 'template: Unknown template "other". Valid templates: invoice/wise-classic/0001, invoice/wise-web/0001\n',
+      error: `template: Unknown template "other". ${validTemplates}\n`,
     });
   });
 

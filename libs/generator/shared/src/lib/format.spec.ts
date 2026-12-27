@@ -22,8 +22,13 @@ describe('formatDate', () => {
     ['MM/DD/YYYY', '01/05/2027'],
     ['YYYY-MM-DD', '2027-01-05'],
     ['DD MMM YYYY', '05 Jan 2027'],
+    ['MMM D, YYYY', 'Jan 5, 2027'],
   ] as const)('prints %s as %s', (format, printed) => {
     expect(formatDate('2027-01-05', format)).toBe(printed);
+  });
+
+  it('keeps both digits of a day without a leading zero', () => {
+    expect(formatDate('2026-12-20', 'MMM D, YYYY')).toBe('Dec 20, 2026');
   });
 
   it('prints a missing date as nothing', () => {

@@ -222,7 +222,7 @@ describe('problems', () => {
 
   it('tells an unknown template from invalid input and lists the valid ones', () => {
     const message =
-      'Unknown template "invoice/other/0001". Valid templates: invoice/wise-classic/0001, invoice/wise-web/0001';
+      'Unknown template "invoice/other/0001". Valid templates: invoice/wise-classic/0001, invoice/wise-web/0001, transaction-statement/card-payment/0001';
 
     expect(fillDocument({ template: 'invoice/other/0001' })).toStrictEqual({
       ok: false,
