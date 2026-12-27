@@ -27,9 +27,9 @@ Order of work: the generator first, then the parser once the generator produces 
 
 - Templates follow the design of the real invoices and carry the company's name, because the parser has to recognise those layouts. The CSS is our own work, rebuilt from the extracted PDF data.
 - The logo can be chosen in the UI with a file picker. A company's logo is one separate file, so it can be deleted if the company objects. Anything else a company objects to is removed as well.
-- A template names the original font first and the closest freely available font second. Only the free font is in the repository. On a machine that has the original installed, such as Segoe UI on Windows, the local font is used.
+- For a protected font, the generator uses the closest available one. Run locally on Windows, with the UI alone or with the backend renderer, it can use the installed original, such as Segoe UI.
 - No "SAMPLE" mark is added, because it would get in the way of a later OCR step. The exception is a template whose real source document carries one.
-- The UI shows only this notice: "Not certified invoicing software."
+- The UI's disclaimer is only: "Not certified invoicing software."
 - The templates folder gets a `NOTES.md` with this text:
 
 > - These templates produce test data for the parser. They are not affiliated with or endorsed by the companies they are named after.
@@ -42,7 +42,7 @@ Order of work: the generator first, then the parser once the generator produces 
 - Expected scale: 1,000 to 10,000 schemas per document type.
 - The first deliverable is a Python core only. A FastAPI service with its own UI, independent of the generator, comes later, and so does an MCP server.
 - Schemas live in this repository at first. Much later the engine and the schemas are separated.
-- OCR may come later, outside the core. The core stays unchanged: when it returns an error, the service that calls it sends the file to OCR and tries again.
+- OCR may come later, outside the core. The core stays unchanged: when it returns an error, the service that calls it sends the file to OCR, parses it again and returns the result.
 - The owner proposed pdfplumber but is not attached to it if another library is better.
 
 Processing levels:

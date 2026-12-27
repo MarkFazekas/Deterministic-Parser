@@ -47,9 +47,9 @@ These come from the owner's rules or are proposals, and need their own setup: st
 
 7. **Which UI framework?** The TypeScript reference uses Angular. Proposal: Angular, so that its lint setup carries over.
 8. **Licence.** The repository is public and has none, so nobody else may reuse the code. The Python reference uses MIT.
-9. **Fonts.** Which free font stands in for each protected one? Check whether Selawik has the same widths as Segoe UI. A renderer in WSL or a container does not see the Windows fonts unless it is given access. Proposal: CI and committed test PDFs use only the free font.
+9. **Fonts.** Which free font stands in for each protected one? Check whether Selawik has the same widths as Segoe UI. A renderer in WSL or a container does not see the Windows fonts unless it is given access. Proposal: templates name the original font first and the free one second, only the free font is in the repository, and CI and committed test PDFs use only the free font.
 10. **Missing data.** Proposal: the currency is mandatory, and the UI warns when seller tax number, tax or payment details are missing.
-11. **Error kinds.** The calling service will send failed files to OCR, which helps only when the text is missing or unreadable, not when the layout is unknown. Proposal: the core's error says which of these happened, and results that went through OCR are marked.
+11. **Error kinds.** The calling service will send failed files to OCR, which helps only when the text is missing or unreadable, not when the layout is unknown. Proposal: from its first version the core's error says which of these happened, and results that went through OCR are marked.
 
 ### Tooling
 
