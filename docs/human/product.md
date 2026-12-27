@@ -24,7 +24,7 @@ Order of work: the generator first, then the parser once the generator produces 
 ### First milestone
 
 - A fully working, stateless invoice generator UI, better than the [Wise invoice generator](https://wise.com/us/invoice-generator/). Business partners should be able to send a proper PDF from it instead of a Word file.
-- It makes normal invoices only, no other invoice types.
+- It makes normal invoices only, no other invoice kinds.
 - Hungarian invoice rules are not part of it. The fields of a template for the Hungarian tax authority's online invoicing tool are worked out when the owner brings an example.
 - Later: a full terms and conditions editor with pagination.
 
