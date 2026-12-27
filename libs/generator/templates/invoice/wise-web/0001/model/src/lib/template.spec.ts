@@ -85,8 +85,8 @@ describe('input', () => {
   it('allows a discount up to the subtotal', () => {
     const items = [{ unitCost: '10.555', quantity: '3' }];
 
-    expect(problemPaths({ items, discount: '31.665' })).toStrictEqual([]);
-    expect(problemPaths({ items, discount: '31.665001' })).toStrictEqual(['discount']);
+    expect(problemPaths({ items, currency: 'KWD', discount: '31.665' })).toStrictEqual([]);
+    expect(problemPaths({ items, currency: 'KWD', discount: '31.666' })).toStrictEqual(['discount']);
   });
 
   it('compares the discount with the subtotal of the chosen rounding', () => {
@@ -95,6 +95,22 @@ describe('input', () => {
 
     expect(outcome.error?.issues[0]?.message).toBe('Must not be larger than the subtotal, which is 31.665');
     expect(problemPaths({ items, discount: '31.67', settings: { rounding: 'per-line' } })).toStrictEqual([]);
+  });
+
+  it.each([
+    { currency: 'JPY', accepted: '5.00', rejected: '5.5', decimals: 0 },
+    { currency: 'USD', accepted: '5.550', rejected: '5.555', decimals: 2 },
+    { currency: 'KWD', accepted: '5.555', rejected: '5.5555', decimals: 3 },
+  ])('rejects a discount and shipping of $rejected in $currency', ({ currency, accepted, rejected, decimals }) => {
+    const document = { ...required, currency, items: [{ unitCost: '10.5555', quantity: '1' }] };
+    const { error } = wiseWeb0001.inputSchema.safeParse({ ...document, discount: rejected, shipping: rejected });
+    const message = `Must not have more than ${String(decimals)} decimals, like every amount in ${currency}`;
+
+    expect(problemPaths({ ...document, discount: accepted, shipping: accepted })).toStrictEqual([]);
+    expect(error?.issues).toMatchObject([
+      { path: ['discount'], message },
+      { path: ['shipping'], message },
+    ]);
   });
 
   it('does not calculate with invalid numbers', () => {
@@ -264,21 +280,21 @@ describe('currencies', () => {
   const amounts = {
     items: [{ unitCost: '1234.5', quantity: '1' }],
     discount: '10',
-    shipping: '0.0625',
+    shipping: '0',
   };
 
   it.each([
     { currency: 'JPY', rounding: 'match-wise', subtotal: '¥ 1,235', discount: '¥ -10', total: '¥ 1,225' },
     { currency: 'JPY', rounding: 'per-line', subtotal: '¥ 1,235', discount: '¥ -10', total: '¥ 1,225' },
-    { currency: 'EUR', rounding: 'at-end', subtotal: '€ 1,234.50', discount: '€ -10.00', total: '€ 1,224.56' },
-    { currency: 'CHF', rounding: 'match-wise', subtotal: '1,234.50 CHF', discount: '-10 CHF', total: '1,224.56 CHF' },
-    { currency: 'KWD', rounding: 'at-end', subtotal: '1,234.500 KWD', discount: '-10.000 KWD', total: '1,224.563 KWD' },
+    { currency: 'EUR', rounding: 'at-end', subtotal: '€ 1,234.50', discount: '€ -10.00', total: '€ 1,224.50' },
+    { currency: 'CHF', rounding: 'match-wise', subtotal: '1,234.50 CHF', discount: '-10 CHF', total: '1,224.50 CHF' },
+    { currency: 'KWD', rounding: 'at-end', subtotal: '1,234.500 KWD', discount: '-10.000 KWD', total: '1,224.500 KWD' },
     {
       currency: 'KWD',
       rounding: 'per-line',
       subtotal: '1,234.500 KWD',
       discount: '-10.000 KWD',
-      total: '1,224.563 KWD',
+      total: '1,224.500 KWD',
     },
   ])('prints $total with $rounding', ({ currency, rounding, ...totals }) => {
     expect(present({ ...amounts, currency, settings: { rounding } })).toMatchObject({ values: totals });

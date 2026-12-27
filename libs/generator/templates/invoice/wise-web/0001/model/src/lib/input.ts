@@ -1,4 +1,5 @@
-import { currencyCodes, formatTemplateId, type TemplateId } from '@generator/shared';
+import { currencyCodes, formatTemplateId, getCurrency, type TemplateId } from '@generator/shared';
+import Big from 'big.js';
 import * as z from 'zod';
 
 import { calculateAmounts } from './calculation';
@@ -72,6 +73,12 @@ export const invoiceInputSchema = fieldsSchema.superRefine((input, context) => {
   if (context.issues.length > 0) {
     return;
   }
+  const { decimals } = getCurrency(input.currency);
+  const tooPrecise = (['discount', 'shipping'] as const).filter((field) => countDecimals(input[field]) > decimals);
+  for (const field of tooPrecise) {
+    const message = `Must not have more than ${String(decimals)} decimals, like every amount in ${input.currency}`;
+    context.addIssue({ code: 'custom', path: [field], message });
+  }
   const { discount, subtotal } = calculateAmounts(input);
   if (discount.lte(subtotal)) {
     return;
@@ -82,3 +89,8 @@ export const invoiceInputSchema = fieldsSchema.superRefine((input, context) => {
 
 /** A validated input document, with a default for each setting, text, number and list that was left out. */
 export type InvoiceInput = z.output<typeof invoiceInputSchema>;
+
+/** Trailing zeros do not count. */
+function countDecimals(value: string): number {
+  return new Big(value).toFixed().split('.', 2)[1]?.length ?? 0;
+}

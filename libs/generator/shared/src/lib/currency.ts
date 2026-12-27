@@ -9,17 +9,16 @@ export interface Currency {
 }
 
 /**
- * The 151 currencies that the Wise invoice generator offers, with their number of decimals in ISO 4217.
+ * The active ISO 4217 currencies that the Wise invoice generator offers, with their number of decimals.
  *
  * Source: list one of https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html,
- * published on 2026-09-17. ANG, BGN, CUC, HRK, MRO, SLL and STD are withdrawn and no longer in it; they had 2 decimals.
+ * published on 2026-09-17.
  */
 const decimalsByCode = {
   AED: 2,
   AFN: 2,
   ALL: 2,
   AMD: 2,
-  ANG: 2,
   AOA: 2,
   ARS: 2,
   AUD: 2,
@@ -28,7 +27,6 @@ const decimalsByCode = {
   BAM: 2,
   BBD: 2,
   BDT: 2,
-  BGN: 2,
   BHD: 3,
   BIF: 0,
   BMD: 2,
@@ -46,7 +44,6 @@ const decimalsByCode = {
   CNY: 2,
   COP: 2,
   CRC: 2,
-  CUC: 2,
   CUP: 2,
   CVE: 2,
   CZK: 2,
@@ -70,7 +67,6 @@ const decimalsByCode = {
   GYD: 2,
   HKD: 2,
   HNL: 2,
-  HRK: 2,
   HTG: 2,
   HUF: 2,
   IDR: 2,
@@ -104,7 +100,6 @@ const decimalsByCode = {
   MMK: 2,
   MNT: 2,
   MOP: 2,
-  MRO: 2,
   MUR: 2,
   MWK: 2,
   MXN: 2,
@@ -136,10 +131,8 @@ const decimalsByCode = {
   SEK: 2,
   SGD: 2,
   SHP: 2,
-  SLL: 2,
   SOS: 2,
   SRD: 2,
-  STD: 2,
   SYP: 2,
   SZL: 2,
   THB: 2,
