@@ -1,6 +1,6 @@
 # PDF extraction library for the deterministic parser
 
-Researched 2026-12-27. **[M]** = measured in the benchmark below, **[D]** = from the linked source, **[J]** = judgement.
+Researched 2026-12-27. The owner accepted the recommendation; the rules for a complete parse are in the [product requirements](../../human/product.md#complete-parse). **[M]** = measured in the benchmark below, **[D]** = from the linked source, **[J]** = judgement.
 
 ## Recommendation
 
@@ -131,14 +131,6 @@ The accented letters survived in every library.
 - **PDFium is not thread-safe** ([README][pdfium]). Use processes for parallel work.
 - **Untrusted uploads** need page, size and time limits. No hostile files were tested.
 - **Markdown for long text** needs our own reading-order logic on top of characters. No library was evaluated for it.
-
-## Open decisions for the owner
-
-1. **What does "every character" cover?** Suggested: all non-whitespace characters in `page.chars`, with hidden ones reported separately, plus a warning when form fields or annotations exist.
-2. **Should hidden text block a match?** Suggested: yes, unless the schema explicitly allows it.
-3. **Are images and unmatched graphics part of "no leftovers"?** Text in a logo is invisible to every library here. Suggested: report images, but do not fail on them in version 1.
-4. **Is PyMuPDF ruled out?** Its AGPL or commercial licence may conflict with a possible sale of the project. [J] Suggested: keep it out, including from development tools that ship with the repository.
-5. **Is about 70 ms per page acceptable?** If not, decide on a target before switching to playa-pdf.
 
 [plumber]: https://github.com/jsvine/pdfplumber
 [plumber-pypi]: https://pypi.org/project/pdfplumber/

@@ -54,6 +54,34 @@ _Avoid_: Reader, extractor
 The parser's recogniser and parser for one document layout. "Schema" alone always means this; the JSON Schema standard is always written in full.
 _Avoid_: Template, parser model
 
+**Output model**:
+The definition of the data one schema returns. It inherits from the model of its document type.
+_Avoid_: Parsed schema, output schema, invoice model
+
+**Candidate**:
+A schema whose cheap check says that the file might be its own.
+_Avoid_: Match
+
+**Complete parse**:
+A parse in which every visible non-whitespace character is accounted for exactly once.
+_Avoid_: Full match, perfect parse
+
+**Leftover**:
+A visible non-whitespace character that a candidate could not account for.
+_Avoid_: Remainder, unmatched text
+
+**Best match**:
+The candidate with the fewest leftovers when no parse is complete.
+_Avoid_: Closest schema
+
+**Fixed text**:
+Text that is the same in every document of a layout, such as a label.
+_Avoid_: Static text, boilerplate
+
+**Variable text**:
+Text that is not a data field but may differ between documents of the same layout, such as a legal notice.
+_Avoid_: Boilerplate, free text
+
 **Original PDF**:
 A PDF made by the real producer of a design, not by the generator.
 _Avoid_: Real PDF, source PDF
