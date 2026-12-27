@@ -2,3 +2,14 @@
 contrib=contrib-title-conventional-commits
 ignore=body-is-missing
 regex-style-search=True
+
+# Titles end with the issue number, optionally followed by the pull request
+# number that GitHub adds on squash merge. `docs` titles may leave it out.
+[title-match-regex]
+regex=^docs(\([^)]+\))?!?: | - #[1-9][0-9]*( \(#[1-9][0-9]*\))?$
+
+# Dependabot titles have no issue number, and the bodies have long lines.
+# This `ignore` replaces the general one.
+[ignore-by-title]
+regex=^(build|chore|ci)\(deps(-dev)?\): ([Bb]ump|[Uu]pdate)\b
+ignore=body-is-missing,body-max-line-length,title-match-regex
