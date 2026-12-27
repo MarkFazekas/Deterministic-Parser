@@ -51,6 +51,7 @@ Order of work: the generator first, then the parser once the generator produces 
 ### UI and output
 
 - The UI is a static site. It works standalone: the browser's print dialog makes the PDF. When the CLI's renderer runs locally, the UI makes the PDF with it in one click. The parser must read the PDFs of both.
+- These are the only two ways to make a PDF in the first version: Chromium through the CLI's renderer, and the browser's own print. More engines (jsPDF, WeasyPrint, Word and others) are reconsidered once the parser exists. Coordinate-based PDF generation is started only if its output really differs and that helps to test the parser.
 - Nothing is stored on a server, and the browser stores nothing automatically. The user can save the invoice as a JSON file and load it again. The same file is the input of the CLI.
 - Settings are separate from the invoice data in the JSON.
 - The same JSON gives the same content everywhere. Pagination may differ in a PDF printed by a browser, and PDFs do not have to be byte-identical.
