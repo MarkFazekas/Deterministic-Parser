@@ -1,0 +1,54 @@
+<header class="header">
+  <h1>Invoice</h1>
+  <dl class="fields">
+    <div><dt>INVOICE NUMBER</dt><dd>{{ invoiceNumber }}</dd></div>
+    <div><dt>DATE OF ISSUE</dt><dd>{{ issueDate }}</dd></div>
+    <div><dt>DUE DATE</dt><dd>{{ dueDate }}</dd></div>
+    <div><dt>BILLED TO</dt><dd>{{ billTo }}</dd></div>
+    <div><dt>FROM</dt><dd>{{ companyDetails }}</dd></div>
+    <div><dt>PURCHASE ORDER</dt><dd>{{ purchaseOrder }}</dd></div>
+  </dl>
+</header>
+<main class="band">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Description</th>
+        <th scope="col">Unit cost</th>
+        <th scope="col">QTY</th>
+        <th scope="col">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for item in items %}
+      <tr>
+        <td>{{ item.description }}</td>
+        <td>{{ item.unitCost }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.amount }}</td>
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  <div class="summary">
+    <div>
+      {%- if terms != blank %}
+      <h2>TERMS</h2>
+      <p>{{ terms }}</p>
+      {%- endif %}
+    </div>
+    <dl class="totals">
+      <div><dt>SUBTOTAL</dt><dd>{{ subtotal }}</dd></div>
+      <div><dt>(TAX RATE)</dt><dd>0 %</dd></div>
+      <div><dt>TAX</dt><dd>$ 0</dd></div>
+      <div><dt>SHIPPING</dt><dd>$ 0</dd></div>
+      <div class="total"><dt>INVOICE TOTAL</dt><dd>{{ total }}</dd></div>
+    </dl>
+  </div>
+</main>
+{%- if bankDetails != blank %}
+<section class="bank">
+  <h2>BANK ACCOUNT DETAILS</h2>
+  <p>{{ bankDetails }}</p>
+</section>
+{%- endif %}

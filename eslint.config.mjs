@@ -76,7 +76,7 @@ export default defineConfig([
       'workspace/max-try-body-length': ['error', { max: 2 }],
 
       // Names
-      'id-length': ['error', { min: 2, max: 50, exceptions: ['_'] }],
+      'id-length': ['error', { min: 2, max: 50, exceptions: ['_', 'z'] }],
       'id-denylist': [
         'error',
         'result',
@@ -227,6 +227,7 @@ export default defineConfig([
   ...forFiles(filesOf(projects, ['app', 'page'], 'ts'), [
     ...angular.configs.tsAll,
     {
+      languageOptions: { globals: globals.browser },
       rules: {
         // The linter checks HTML files only, so every template is in one.
         '@angular-eslint/component-max-inline-declarations': ['error', { template: 0, styles: 0, animations: 0 }],

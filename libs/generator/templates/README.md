@@ -1,0 +1,33 @@
+# Templates
+
+Each template version is one Nx project in `<document type>/<name>/<version>/model` and shares nothing with the others; see [ADR 0002](../../../docs/adr/0002-each-template-owns-its-whole-stack.md). [`invoice/wise-web/0001`](invoice/wise-web/0001/model) is the example to follow.
+
+## Parts of a model
+
+| File in `src`         | Content                                                                                             |
+| --------------------- | --------------------------------------------------------------------------------------------------- |
+| `lib/input.ts`        | The input schema (Zod): fields, limits and error messages                                           |
+| `lib/calculation.ts`  | Exact decimal arithmetic with Big.js; it rounds only where the specification says so                |
+| `lib/format.ts`       | Numbers, money and dates as the original prints them                                                |
+| `lib/presentation.ts` | Calculates and formats: turns the input into the finished values of the body                        |
+| `body.liquid`         | The content of `<body>` in [Liquid](https://liquidjs.com). It only places values, repeats and hides |
+| `styles.css`          | The design, measured from the original                                                              |
+| `fonts/`              | Free fonts as WOFF2, with their licence and origin                                                  |
+| `lib/template.ts`     | Puts the parts together as a `Template`, the contract in [`shared`](../shared/src/lib/template.ts)  |
+
+The core does the rest: it finds the template by the `template` field of the document, validates, inlines the CSS and fonts, and escapes every value.
+
+## Add a template version
+
+1. Copy the project files of an existing model and change the name and the `template:` tag in `project.json`.
+2. Add its import path to `tsconfig.base.json`, and the template to the list in [`registry.ts`](../core/src/lib/registry.ts).
+3. Test calculation, formats and validation in the model, and the filled document in the core.
+
+## Rules that are easy to miss
+
+- Lint bans `Number`, `Intl`, `Date` and similar, because the output must not depend on the machine.
+- A model also runs in the browser, so it cannot use Node APIs.
+- The body has no script and the CSS no web address. A value never goes into a style or a URL.
+- A value missing from the presentation and an unknown filter are errors. An empty string is true in Liquid: compare with `blank`.
+- Reject a field that the template does not print yet. Ignoring it would hide a mistake.
+- Name the original font first and the free one second. The free one needs the same letter widths, or lines break elsewhere.
