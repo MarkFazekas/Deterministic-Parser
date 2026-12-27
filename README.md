@@ -4,7 +4,7 @@ Turns born-digital (not scanned) PDF files into structured data with a library o
 
 A separate generator fills HTML + CSS templates to make PDF invoices, both for real use and as test data for the parser.
 
-The generator is under construction. Its command line fills the first template, Wise Web, and prints an HTML document. The PDF comes next.
+The generator is under construction. Its command line fills the first template, Wise Web, and prints an HTML document. The PDF comes next. Its [web page](https://markfazekas.github.io/Deterministic-Parser/) has no form yet.
 
 ## Set up
 
@@ -69,21 +69,34 @@ The settings start as in the original:
 | 2         | Wrong command, or a file that cannot be read                         |
 | 3         | Invalid input; each problem is on its own line with the field's path |
 
+## Run the UI
+
+```sh
+npm start
+```
+
+This serves the UI at <http://localhost:4200> and reloads it on every change.
+
+A push to `main` that changes `apps/generator-ui`, `libs/generator`, the dependencies or the shared build configuration publishes the UI to GitHub Pages; a change to unit tests alone does not. Paths in the build are relative, so the same files work under any address.
+
 ## Check a change
 
 | Command                | What it does                                                 |
 | ---------------------- | ------------------------------------------------------------ |
-| `npm run check`        | Everything below; CI also scans the git history for secrets  |
+| `npm run check`        | Everything below but `e2e`; CI also scans for secrets        |
 | `npm run format:check` | Prettier; `npm run format` fixes the files                   |
 | `npm run lint`         | Type-checked ESLint and the project boundaries               |
 | `npm run lint:styles`  | Stylelint                                                    |
 | `npm run typecheck`    | TypeScript                                                   |
 | `npm test`             | Vitest; fails below 95% coverage in any project              |
 | `npm run build`        | Builds into `dist/`                                          |
+| `npm run e2e`          | Playwright and axe on the built UI                           |
 | `npm run knip`         | Unused files, exports and dependencies                       |
 | `npm run spell`        | Spelling; add a new correct word to `cspell.json`            |
 | `npm run suppressions` | Reasons of suppression comments outside TypeScript           |
 | `npm run audit`        | Fails on high and critical vulnerabilities in any dependency |
+
+The browser tests need `npx playwright install chromium` once, and again after an update of Playwright. Import `test` from `apps/generator-ui-e2e/src/test.ts`: it fails any test whose page contacts another origin, leaves something in the browser or reports an error.
 
 Lint only through Nx: `npm run lint`, or `npx nx lint generator-core` for one project. Plain `eslint` can silently skip the boundary rule.
 
@@ -94,10 +107,14 @@ A comment that switches a rule off must state its reason after `--`, for example
 | Folder                     | Content                                                                                |
 | -------------------------- | -------------------------------------------------------------------------------------- |
 | `apps/generator-cli`       | The command line, a thin adapter over the core                                         |
+| `apps/generator-ui`        | The UI shell: template picker and the frame around each page                           |
+| `apps/generator-ui-e2e`    | Browser tests of the UI                                                                |
 | `libs/generator/core`      | Validates a document and fills its template, free of any framework, DOM or Node API    |
 | `libs/generator/shared`    | The template contract                                                                  |
 | `libs/generator/templates` | The templates, with a [guide for template authors](libs/generator/templates/README.md) |
 | `tools`                    | Our own lint rules and the project boundaries                                          |
+
+The picker offers a registered template once `apps/generator-ui/src/app/template-pages.ts` has a loader for its page. The shell moves the focus to the `h1` of an opened page, so every page needs one from the start.
 
 ## Project tags
 
@@ -124,4 +141,4 @@ The rules are in `tools/src/projects.ts`, `eslint.config.mjs` and `stylelint.con
 
 ## Licence
 
-There is deliberately no licence. The code is public to read, but no permission to reuse it is given.
+Proprietary, all rights reserved; see [LICENSE](LICENSE). The code is public to read, but no permission to reuse it is given.

@@ -1,0 +1,46 @@
+.heading {
+  margin: 0 0 0.5rem;
+  font: var(--mat-sys-headline-large);
+}
+
+.introduction {
+  margin: 0 0 2rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.templates {
+  padding: 0.5rem;
+  background-color: var(--mat-sys-surface-container-low);
+  border-radius: var(--mat-sys-corner-large);
+}
+
+// Angular Material removes the global outline from list items.
+.template:focus-visible {
+  outline: 3px solid var(--mat-sys-primary);
+}
+
+.empty {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  border: 1px dashed var(--mat-sys-outline);
+  border-radius: var(--mat-sys-corner-large);
+}
+
+.empty-icon {
+  width: 3rem;
+  height: 3rem;
+  fill: none;
+  stroke: var(--mat-sys-primary);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.empty-heading {
+  margin: 0.75rem 0 0.25rem;
+  font: var(--mat-sys-title-large);
+}
+
+.empty-text {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+}

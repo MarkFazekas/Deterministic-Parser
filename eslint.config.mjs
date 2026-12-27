@@ -3,6 +3,7 @@ import eslint from '@eslint/js';
 import comments from '@eslint-community/eslint-plugin-eslint-comments/configs';
 import nx from '@nx/eslint-plugin';
 import vitest from '@vitest/eslint-plugin';
+import angular from 'angular-eslint';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import prettier from 'eslint-config-prettier/flat';
 import { createNodeResolver, importX } from 'eslint-plugin-import-x';
@@ -12,6 +13,7 @@ import rxjsX from 'eslint-plugin-rxjs-x';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import unicorn from 'eslint-plugin-unicorn';
 import zod from 'eslint-plugin-zod';
+import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 import { forFiles, off, sonarRecommended } from './tools/src/eslint-config.ts';
@@ -22,7 +24,7 @@ const projects = readProjects(import.meta.dirname);
 
 export default defineConfig([
   ...nx.configs['flat/base'],
-  globalIgnores(['**/dist', '**/coverage', '**/.nx', '**/node_modules']),
+  globalIgnores(['**/dist', '**/coverage', '**/.angular', '**/.nx', '**/node_modules']),
   { linterOptions: { reportUnusedDisableDirectives: 'error' } },
   comments.recommended,
   { rules: { '@eslint-community/eslint-comments/require-description': ['error', { ignore: ['eslint-enable'] }] } },
@@ -222,9 +224,45 @@ export default defineConfig([
     { rules: { 'no-restricted-globals': ['error', 'event', 'name', 'status', 'length'] } },
   ]),
 
+  ...forFiles(filesOf(projects, ['app', 'page'], 'ts'), [
+    ...angular.configs.tsAll,
+    {
+      languageOptions: { globals: globals.browser },
+      rules: {
+        // The linter checks HTML files only, so every template is in one.
+        '@angular-eslint/component-max-inline-declarations': ['error', { template: 0, styles: 0, animations: 0 }],
+        '@angular-eslint/component-selector': ['error', { type: 'element', prefix: 'gen', style: 'kebab-case' }],
+        '@angular-eslint/directive-selector': ['error', { type: 'attribute', prefix: 'gen', style: 'camelCase' }],
+        // The class of a component without any logic is empty.
+        '@typescript-eslint/no-extraneous-class': ['error', { allowWithDecorator: true }],
+        ...off('@angular-eslint', [
+          // The Angular style guide dropped these suffixes.
+          'component-class-suffix',
+          'directive-class-suffix',
+          // The UI is English only.
+          'require-localize-metadata',
+          'runtime-localize',
+        ]),
+      },
+    },
+  ]),
+  ...forFiles(filesOf(projects, ['app', 'page'], 'html'), [
+    ...angular.configs.templateAll,
+    {
+      rules: {
+        '@angular-eslint/template/cyclomatic-complexity': ['error', { maxComplexity: 8 }],
+        ...off('@angular-eslint/template', [
+          'i18n', // The UI is English only.
+          'no-call-expression', // Reading a signal is a call.
+        ]),
+      },
+    },
+  ]),
+
   {
     files: ['**/*.spec.ts'],
     rules: {
+      '@angular-eslint/component-max-inline-declarations': 'off',
       'import-x/max-dependencies': 'off',
       'max-lines': 'off',
       'max-nested-callbacks': 'off',
@@ -261,6 +299,7 @@ export default defineConfig([
   ...forFiles(filesOf(projects, ['e2e'], 'ts'), [
     playwright.configs['flat/recommended'],
     { rules: { 'sonarjs/no-fixed-wait-in-tests': 'off' } }, // playwright/no-wait-for-timeout
+    { languageOptions: { globals: globals.browser } }, // For unicorn/isolated-functions, in `page.evaluate`.
   ]),
 
   // JavaScript has its types in JSDoc.

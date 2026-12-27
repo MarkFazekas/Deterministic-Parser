@@ -1,0 +1,73 @@
+{
+  "name": "generator-ui",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/generator-ui/src",
+  "projectType": "application",
+  "prefix": "gen",
+  "tags": ["type:app"],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/generator-ui",
+        "browser": "apps/generator-ui/src/main.ts",
+        "index": "apps/generator-ui/src/index.html",
+        "tsConfig": "apps/generator-ui/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "loader": { ".liquid": "text", ".css": "text", ".woff2": "base64" },
+        "assets": [{ "glob": "**/*", "input": "apps/generator-ui/public" }],
+        "styles": ["apps/generator-ui/src/styles.scss"]
+      },
+      "configurations": {
+        "production": {
+          "outputHashing": "all",
+          "budgets": [
+            { "type": "initial", "maximumWarning": "500kB", "maximumError": "600kB" },
+            { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+          ]
+        },
+        "example": {
+          "outputPath": "dist/apps/generator-ui-example",
+          "namedChunks": true,
+          "fileReplacements": [
+            {
+              "replace": "apps/generator-ui/src/app/template-pages.ts",
+              "with": "apps/generator-ui/src/example/template-pages.ts"
+            }
+          ]
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular/build:dev-server",
+      "continuous": true,
+      "options": { "buildTarget": "generator-ui:build:development" }
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "cache": true,
+      "inputs": ["default", "^default"],
+      "options": {
+        "buildTarget": "generator-ui:build:development",
+        "tsConfig": "apps/generator-ui/tsconfig.spec.json",
+        "watch": false,
+        "coverage": true,
+        "coverageInclude": ["apps/generator-ui/src/**/*.ts"],
+        "coverageThresholds": { "statements": 95, "branches": 95, "functions": 95, "lines": 95 }
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["ngc -p {projectRoot}/tsconfig.app.json", "ngc -p {projectRoot}/tsconfig.spec.json"]
+      }
+    }
+  }
+}
