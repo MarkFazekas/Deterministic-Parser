@@ -1,7 +1,8 @@
 import type { Type } from '@angular/core';
+import type { TemplatePage } from '@generator/shared';
 
 /** Downloads the code of one template page. */
-export type PageLoader = () => Promise<Type<unknown>>;
+export type PageLoader = () => Promise<Type<TemplatePage>>;
 
 /** Page loaders by the name of the template version, such as `invoice/wise-web/0001`. */
 export type TemplatePages = Readonly<Record<string, PageLoader>>;

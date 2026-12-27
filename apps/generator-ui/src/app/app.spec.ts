@@ -2,19 +2,35 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { provideRouter, Router, withComponentInputBinding } from '@angular/router';
+import type { Template, TemplatePage } from '@generator/shared';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import * as z from 'zod';
 
 import { App } from './app';
 import { createRoutes } from './app.routes';
 import { type OfferedTemplate, offerTemplates, type PageLoader } from './offered-template';
 import { templatePages } from './template-pages';
 
+const exampleTemplate: Template = {
+  id: { documentType: 'invoice', name: 'example', version: '0001' },
+  inputSchema: z.unknown(),
+  body: '',
+  styles: '',
+  fonts: [],
+  present: () => ({ title: 'Example', values: {} }),
+};
+
 @Component({
   selector: 'gen-example-page',
   template: '<h1>Example form</h1>',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-class ExamplePage {}
+class ExamplePage implements TemplatePage {
+  readonly template = exampleTemplate;
+  readonly countErrors = (): number => 0;
+  readonly focusFirstError = vi.fn<() => void>();
+  readonly toDocument = vi.fn<() => unknown>();
+}
 
 const loadPage = vi.fn<PageLoader>();
 const [example] = offerTemplates({ 'invoice/example/0001': loadPage }) as [OfferedTemplate];
@@ -90,6 +106,7 @@ describe('with a template', () => {
       expect(document.activeElement?.textContent).toBe('Example form');
     });
     expect(loadPage).toHaveBeenCalledOnce();
+    expect(app.querySelector(':scope gen-pdf-panel button')?.textContent).toBe('Print or save as PDF');
     expect(TestBed.inject(Title).getTitle()).toBe('Invoice / Example / 0001 - Document Generator');
   });
 
