@@ -9,7 +9,7 @@ beforeEach(() => {
   };
 });
 
-async function runMain(...args: string[]) {
+async function runMain(...args: string[]): Promise<{ output: string; error: string }> {
   vi.spyOn(process, 'argv', 'get').mockReturnValue(['node', 'main.mjs', ...args]);
   const output = vi.spyOn(process.stdout, 'write').mockReturnValue(true);
   const error = vi.spyOn(process.stderr, 'write').mockReturnValue(true);

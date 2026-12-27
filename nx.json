@@ -11,6 +11,7 @@
       "{workspaceRoot}/tsconfig.base.json",
       "{workspaceRoot}/vitest.base.mts"
     ],
+    "rootConfigs": ["{workspaceRoot}/*.mjs", "{workspaceRoot}/*.mts", "{workspaceRoot}/tsconfig.json"],
     "production": [
       "default",
       "!{projectRoot}/**/*.spec.ts",
@@ -33,6 +34,8 @@
   ],
   "targetDefaults": {
     "lint": {
+      "cache": true,
+      "inputs": ["default", "^default", "rootConfigs", "{workspaceRoot}/tools/src/**/*"],
       "options": { "max-warnings": 0 }
     },
     "typecheck": {

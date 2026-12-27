@@ -54,7 +54,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run format:check
       # Without this edge, Nx serves stale cached results and misses import cycles.
       - name: The project graph links the CLI to the core
         run: npx nx show projects --affected --files=libs/generator/core/src/index.ts --json | grep '"generator-cli"'
@@ -63,10 +62,60 @@ jobs:
       - name: Run the built CLI
         run: npm run -s cli -- list
 
+  # Checks of the whole repository that need no Nx project.
+  repository:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint:styles
+      - run: npm run knip
+      - run: npm run spell
+      - run: npm run suppressions
+
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      # Reads the lock file only, so nothing is installed.
+      - run: npm run audit
+
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # The whole history, because a secret removed by a later commit is still public.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: docker://ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+        env:
+          # The checkout belongs to another user than the container's, which git refuses to read otherwise.
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: safe.directory
+          GIT_CONFIG_VALUE_0: /github/workspace
+        with:
+          args: git --redact --verbose
+
   # The only required status check: new jobs are added to `needs`.
   ci-ok:
     if: always()
-    needs: [commits, typescript]
+    needs: [commits, typescript, repository, audit, secrets]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

@@ -30,14 +30,17 @@ export function runCli(args: readonly string[], context: CliContext): ExitCode {
     return reportUsageError(`Unexpected argument: ${rest.join(' ')}`, context);
   }
   switch (command) {
-    case 'list':
+    case 'list': {
       return listCommand(context);
+    }
     case 'help':
-    case '--help':
+    case '--help': {
       context.writeOutput(usage);
       return exitCodes.success;
-    default:
+    }
+    default: {
       return reportUsageError(`Unknown command: ${command}`, context);
+    }
   }
 }
 

@@ -27,16 +27,23 @@ This builds the CLI if needed and lists the available templates, one per line. `
 
 ## Check a change
 
-| Command                | What it does                                    |
-| ---------------------- | ----------------------------------------------- |
-| `npm run check`        | Everything below, as CI runs it                 |
-| `npm run format:check` | Prettier; `npm run format` fixes the files      |
-| `npm run lint`         | Type-checked ESLint and the project boundaries  |
-| `npm run typecheck`    | TypeScript                                      |
-| `npm test`             | Vitest; fails below 95% coverage in any project |
-| `npm run build`        | Builds into `dist/`                             |
+| Command                | What it does                                                 |
+| ---------------------- | ------------------------------------------------------------ |
+| `npm run check`        | Everything below; CI also scans the git history for secrets  |
+| `npm run format:check` | Prettier; `npm run format` fixes the files                   |
+| `npm run lint`         | Type-checked ESLint and the project boundaries               |
+| `npm run lint:styles`  | Stylelint                                                    |
+| `npm run typecheck`    | TypeScript                                                   |
+| `npm test`             | Vitest; fails below 95% coverage in any project              |
+| `npm run build`        | Builds into `dist/`                                          |
+| `npm run knip`         | Unused files, exports and dependencies                       |
+| `npm run spell`        | Spelling; add a new correct word to `cspell.json`            |
+| `npm run suppressions` | Reasons of suppression comments outside TypeScript           |
+| `npm run audit`        | Fails on high and critical vulnerabilities in any dependency |
 
 Lint only through Nx: `npm run lint`, or `npx nx lint generator-core` for one project. Plain `eslint` can silently skip the boundary rule.
+
+A comment that switches a rule off must state its reason after `--`, for example `// eslint-disable-next-line no-console -- the CLI has no other output`. Prettier obeys only a bare `prettier-ignore`, so its reason goes in a comment on the line above.
 
 ## Layout
 
@@ -44,6 +51,30 @@ Lint only through Nx: `npm run lint`, or `npx nx lint generator-core` for one pr
 | --------------------- | ------------------------------------------------------------- |
 | `apps/generator-cli`  | The command line, a thin adapter over the core                |
 | `libs/generator/core` | The template registry, free of any framework, DOM or Node API |
+| `tools`               | Our own lint rules and the project boundaries                 |
+
+## Project tags
+
+The tags in `project.json` decide which rules a project gets and what it may import. Lint fails on a missing or wrong tag.
+
+| Tag           | Project                                               | May import               |
+| ------------- | ----------------------------------------------------- | ------------------------ |
+| `type:shared` | Template contract and shared helpers                  | `shared`                 |
+| `type:model`  | Input schema, calculation, HTML and CSS of a template | `shared`                 |
+| `type:core`   | Template registry and filling                         | `shared`, `model`        |
+| `type:page`   | Angular page of a template                            | `shared`, `model`        |
+| `type:cli`    | Command line                                          | `shared`, `core`         |
+| `type:app`    | UI shell                                              | `shared`, `core`, `page` |
+| `type:e2e`    | Browser and CLI end-to-end tests                      | `shared`, `core`         |
+| `type:tool`   | Workspace tooling                                     | nothing                  |
+
+A model and a page also carry the tag of their template version, such as `template:invoice/wise-web/0001`, and cannot import another template.
+
+- `shared`, `model`, `core` and `cli` cannot import Angular or RxJS.
+- `shared`, `model` and `core` cannot use `Number`, `parseFloat`, `Intl`, `Date`, locale methods or the native `toFixed`.
+- The CSS of a `model` may use its own colours and `!important`, but no `@import` and no URL other than `data:`.
+
+The rules are in `tools/src/projects.ts`, `eslint.config.mjs` and `stylelint.config.mjs`.
 
 ## Licence
 
