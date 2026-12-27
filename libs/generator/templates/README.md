@@ -1,6 +1,6 @@
 # Templates
 
-Each template version is one Nx project in `<document type>/<name>/<version>/model` and shares nothing with the others; see [ADR 0002](../../../docs/adr/0002-each-template-owns-its-whole-stack.md). [`invoice/wise-web/0001`](invoice/wise-web/0001/model) is the example to follow.
+Each template version has two Nx projects in `<document type>/<name>/<version>`: the `model`, which the CLI uses too, and the `page`, its form in the UI. It shares nothing with the others; see [ADR 0002](../../../docs/adr/0002-each-template-owns-its-whole-stack.md). [`invoice/wise-web/0001`](invoice/wise-web/0001) is the example to follow.
 
 ## Parts of a model
 
@@ -12,6 +12,7 @@ Each template version is one Nx project in `<document type>/<name>/<version>/mod
 | `lib/calculation.ts`  | Exact decimal arithmetic with Big.js; it rounds only where the specification says so                |
 | `lib/format.ts`       | Numbers, money and dates as the original or the settings want them                                  |
 | `lib/presentation.ts` | Calculates and formats: turns the input into the finished values of the body                        |
+| `lib/review.ts`       | For the page: the amounts and all problems of an unfinished document, although a field is wrong     |
 | `body.liquid`         | The content of `<body>` in [Liquid](https://liquidjs.com). It only places values, repeats and hides |
 | `styles.css`          | The design, measured from the original                                                              |
 | `fonts/`              | Free fonts as WOFF2, with their licence and origin                                                  |
@@ -19,11 +20,21 @@ Each template version is one Nx project in `<document type>/<name>/<version>/mod
 
 The core does the rest: it finds the template by the `template` field of the document, validates, inlines the CSS and fonts, and escapes every value.
 
+## Parts of a page
+
+The page is an Angular component with its own fields, built with [signal forms](https://angular.dev/guide/forms/signals/overview) and Angular Material.
+
+- It keeps the fields as typed and turns them into an input document without the empty ones (`lib/invoice-data.ts`).
+- It does not calculate, format or check anything itself: amounts, printed dates and messages come from the model.
+- An important field that is empty gets a warning, never an error.
+- It has one `h1`, and its component prefix is `gen`.
+
 ## Add a template version
 
 1. Copy the project files of an existing model and change the name and the `template:` tag in `project.json`.
 2. Add its import path to `tsconfig.base.json`, and the template to the list in [`registry.ts`](../core/src/lib/registry.ts).
 3. Test calculation, formats and validation in the model, and the filled document in the core.
+4. For the UI, copy a `page` in the same way and add it to [`template-pages.ts`](../../../apps/generator-ui/src/app/template-pages.ts). Test it in the browser, in a folder of [`generator-ui-e2e`](../../../apps/generator-ui-e2e/src/invoice-wise-web-0001).
 
 ## Rules that are easy to miss
 

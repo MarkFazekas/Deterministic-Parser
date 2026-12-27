@@ -1,11 +1,10 @@
 import type { Type } from '@angular/core';
-import { formatTemplateId, type TemplateId } from '@generator/shared';
 
 /** Downloads the code of one template page. */
 export type PageLoader = () => Promise<Type<unknown>>;
 
-/** Page loaders by the path of the template version, such as `invoice/wise-web/0001`. */
-export type TemplatePages = Readonly<Partial<Record<string, PageLoader>>>;
+/** Page loaders by the name of the template version, such as `invoice/wise-web/0001`. */
+export type TemplatePages = Readonly<Record<string, PageLoader>>;
 
 /** A template version the user can open. */
 export interface OfferedTemplate {
@@ -14,22 +13,17 @@ export interface OfferedTemplate {
   readonly loadPage: PageLoader;
 }
 
-/** Keeps the registered templates that have a page; one without a page works in the CLI only. */
-export function offerTemplates(templates: readonly TemplateId[], pages: TemplatePages): OfferedTemplate[] {
-  const offered: OfferedTemplate[] = [];
-  for (const template of templates) {
-    const path = formatTemplateId(template);
-    const loadPage = pages[path];
-    if (loadPage) {
-      offered.push({ path, label: labelOf(template), loadPage });
-    }
-  }
-  return offered;
+/** Names the template versions that have a page; one without a page works in the CLI only. */
+export function offerTemplates(pages: TemplatePages): OfferedTemplate[] {
+  return Object.entries(pages).map(([path, loadPage]) => ({ path, label: labelOf(path), loadPage }));
 }
 
 /** Names a template version for people, such as `Invoice / Wise Web / 0001`. */
-function labelOf({ documentType, name, version }: TemplateId): string {
-  return `${toTitle(documentType)} / ${toTitle(name)} / ${version}`;
+function labelOf(path: string): string {
+  return path
+    .split('/')
+    .map((slug) => toTitle(slug))
+    .join(' / ');
 }
 
 /** Turns `wise-web` into `Wise Web`. */

@@ -1,0 +1,21 @@
+<div class="logo" role="group" aria-label="Logo">
+  @if (logo()) {
+  <!-- eslint-disable-next-line @angular-eslint/template/prefer-ngsrc -- it refuses data URLs -->
+  <img class="image" alt="Chosen logo" [src]="logo()" />
+  } @else {
+  <p class="placeholder">No logo</p>
+  }
+  <div class="side">
+    <div class="actions">
+      <button #chooseButton="matButton" matButton="outlined" type="button" (click)="picker.click()">
+        {{ logo() ? 'Replace logo' : 'Choose logo' }}
+      </button>
+      @if (logo()) {
+      <button matButton type="button" (click)="remove(chooseButton)">Remove logo</button>
+      }
+    </div>
+    <p class="hint">PNG or JPEG, up to 5 MB. Prints at the top right.</p>
+  </div>
+  <input #picker hidden type="file" accept="image/png,image/jpeg" aria-label="Logo file" (change)="choose(picker)" />
+</div>
+<p class="problem" role="alert">{{ problem() }}</p>

@@ -4,7 +4,7 @@ Turns born-digital (not scanned) PDF files into structured data with a library o
 
 A separate generator fills HTML + CSS templates to make PDF invoices, both for real use and as test data for the parser.
 
-The generator is under construction. Its command line fills the first template, Wise Web, and prints an HTML document. The PDF comes next. Its [web page](https://markfazekas.github.io/Deterministic-Parser/) has no form yet.
+The generator is under construction. Its command line fills the first template, Wise Web, and prints an HTML document. Its [web page](https://markfazekas.github.io/Deterministic-Parser/) has the form of that template and shows the amounts while you type. The PDF comes next.
 
 ## Set up
 
@@ -114,7 +114,7 @@ A comment that switches a rule off must state its reason after `--`, for example
 | `libs/generator/templates` | The templates, with a [guide for template authors](libs/generator/templates/README.md) |
 | `tools`                    | Our own lint rules and the project boundaries                                          |
 
-The picker offers a registered template once `apps/generator-ui/src/app/template-pages.ts` has a loader for its page. The shell moves the focus to the `h1` of an opened page, so every page needs one from the start.
+The picker offers the templates that have a page in `apps/generator-ui/src/app/template-pages.ts`. The names there are all that the start page downloads; a page and its model come when the user opens it. So the shell must not import `@generator/core`, which holds every template. The shell moves the focus to the `h1` of an opened page, so every page needs one from the start.
 
 ## Project tags
 

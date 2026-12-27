@@ -29,3 +29,6 @@ export type Rounding = z.output<typeof roundingSchema>;
 
 /** How dates are printed. */
 export type DateFormat = z.output<typeof dateFormatSchema>;
+
+/** The settings of a new invoice. */
+export const defaultSettings = settingsSchema.parse({});

@@ -21,7 +21,7 @@ export function findLogoProblem(dataUrl: string): string | undefined {
 function findImageProblem(bytes: Base64Bytes, type: ImageType): string | undefined {
   const size = readImageSize(bytes, type);
   if (size === undefined) {
-    return `Must be a real, complete ${type.toUpperCase()} file, as its beginning says`;
+    return `Must be a real ${type.toUpperCase()} file; this one is damaged, incomplete or of another type`;
   }
   const hasSaneSize = [size.width, size.height].every((side) => side >= 1 && side <= maxSide);
   return hasSaneSize ? undefined : `Must be from 1 to ${String(maxSide)} pixels wide and high`;

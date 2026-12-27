@@ -13,13 +13,7 @@
     "e2e": {
       "executor": "nx:run-commands",
       "dependsOn": ["generator-ui:build"],
-      "options": {
-        "commands": [
-          "nx build generator-ui --configuration=example",
-          "playwright test -c {projectRoot}/playwright.config.mts"
-        ],
-        "parallel": false
-      }
+      "options": { "command": "playwright test -c {projectRoot}/playwright.config.mts" }
     }
   }
 }

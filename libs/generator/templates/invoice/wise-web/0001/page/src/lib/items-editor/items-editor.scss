@@ -1,0 +1,120 @@
+.items {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.item {
+  background-color: var(--mat-sys-surface-container-low);
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+
+  // The placeholder that shows where the dragged item would land.
+  &.cdk-drag-placeholder {
+    opacity: 0.3;
+  }
+
+  &.cdk-drag-preview {
+    border-radius: var(--mat-sys-corner-medium);
+    box-shadow: var(--mat-sys-level3);
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-areas:
+    'handle description description'
+    '. unit-cost quantity'
+    '. amount remove';
+  grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem 0.5rem;
+  align-items: start;
+  padding: 1rem 0;
+}
+
+.handle {
+  grid-area: handle;
+  margin-top: 0.25rem;
+  cursor: grab;
+}
+
+.description {
+  grid-area: description;
+}
+
+.unit-cost {
+  grid-area: unit-cost;
+}
+
+.quantity {
+  grid-area: quantity;
+}
+
+.amount {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: amount;
+  gap: 0 0.75rem;
+  align-items: baseline;
+  align-self: center;
+  margin: 0;
+}
+
+.amount-label {
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.amount-value {
+  font: var(--mat-sys-title-medium);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.remove {
+  grid-area: remove;
+  justify-self: end;
+}
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding-top: 1rem;
+}
+
+.tip {
+  margin: 0;
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+@media (width >= 48rem) {
+  .row {
+    grid-template-areas: 'handle description unit-cost quantity amount remove';
+    grid-template-columns: 3rem minmax(0, 1fr) 9rem 7rem 8rem 3rem;
+    padding: 0.75rem 0;
+  }
+
+  .amount {
+    flex-direction: column;
+    align-items: end;
+    align-self: start;
+    padding-top: 0.25rem;
+    text-align: end;
+  }
+
+  .remove {
+    margin-top: 0.25rem;
+  }
+}
