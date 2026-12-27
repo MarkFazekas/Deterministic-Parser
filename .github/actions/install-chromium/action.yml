@@ -1,0 +1,13 @@
+name: Install Chromium
+description: Installs the Chromium that belongs to the Playwright version of the lock file. Run it after `npm ci`.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/ms-playwright
+        key: ms-playwright-${{ runner.os }}-${{ hashFiles('node_modules/playwright-core/browsers.json') }}
+    # Does nothing after a cache hit. The runner image already has the system libraries.
+    - run: npx playwright install --only-shell chromium
+      shell: bash

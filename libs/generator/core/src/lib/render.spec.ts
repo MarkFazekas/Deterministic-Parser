@@ -16,3 +16,13 @@ describe('mistakes in a template', () => {
     expect(() => render(body, { text: '<b>' })).toThrow(message);
   });
 });
+
+describe('bundled fonts only', () => {
+  it('keeps the name of a font that stands in for no other', () => {
+    const fonts = [{ family: 'Free', weight: 400, woff2: '' }] as const;
+
+    expect(
+      renderDocument({ body: '', styles: '', fonts }, { title: '', values: {} }, { bundledFontsOnly: true }),
+    ).toContain('@font-face { font-family: "Free"');
+  });
+});

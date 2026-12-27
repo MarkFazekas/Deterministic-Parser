@@ -1,0 +1,24 @@
+{
+  "name": "generator-cli-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/generator-cli-e2e/src",
+  "projectType": "application",
+  "tags": ["type:e2e"],
+  "implicitDependencies": ["generator-cli"],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": { "command": "tsc -p {projectRoot}/tsconfig.json" }
+    },
+    "e2e": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["generator-cli:build"],
+      "options": { "command": "playwright test -c {projectRoot}/playwright.config.mts" }
+    },
+    "samples": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["generator-cli:build"],
+      "options": { "command": "node {projectRoot}/src/make-samples.ts" }
+    }
+  }
+}

@@ -21,7 +21,8 @@ The core does the rest: it finds the template by the `template` field of the doc
 
 1. Copy the project files of an existing model and change the name and the `template:` tag in `project.json`.
 2. Add its import path to `tsconfig.base.json`, and the template to the list in [`registry.ts`](../core/src/lib/registry.ts).
-3. Test calculation, formats and validation in the model, and the filled document in the core.
+3. Add at least one [sample pair](../../../README.md#sample-pairs) in `samples` next to `model`.
+4. Test calculation, formats and validation in the model, and the filled document in the core.
 
 ## Rules that are easy to miss
 
@@ -30,4 +31,4 @@ The core does the rest: it finds the template by the `template` field of the doc
 - The body has no script and the CSS no web address. A value never goes into a style or a URL.
 - A value missing from the presentation and an unknown filter are errors. An empty string is true in Liquid: compare with `blank`.
 - Reject a field that the template does not print yet. Ignoring it would hide a mistake.
-- Name the original font first and the free one second. The free one needs the same letter widths, or lines break elsewhere.
+- Name the original font first and the free one second. The free one needs the same letter widths, or lines break elsewhere. List the pair in `originalFonts` of [`render.ts`](../core/src/lib/render.ts); otherwise an installed original gets into the PDFs of the CLI.

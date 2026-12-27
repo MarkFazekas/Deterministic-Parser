@@ -127,6 +127,14 @@ describe('a filled Wise Web invoice', () => {
     );
   });
 
+  it('can hide an installed Arial behind the bundled font', () => {
+    const outcome = fillDocument(minimal, { bundledFontsOnly: true });
+    const html = outcome.ok ? outcome.html : '';
+
+    expect(html.match(/@font-face { font-family: "Arial"/g)).toHaveLength(2);
+    expect(html).not.toContain('"Arimo"');
+  });
+
   it('does not depend on the clock or the locale of the machine', () => {
     vi.useFakeTimers({ now: 0 });
     const early = fill(full);

@@ -16,6 +16,8 @@
     "typecheck": "nx run-many -t typecheck",
     "test": "nx run-many -t test",
     "build": "nx run-many -t build",
+    "e2e": "nx run-many -t e2e",
+    "samples": "nx run generator-cli-e2e:samples",
     "knip": "knip",
     "spell": "cspell --no-progress --show-suggestions .",
     "suppressions": "git ls-files -z --cached --others --exclude-standard | xargs -0 node tools/src/check-suppressions.ts",
@@ -28,6 +30,7 @@
     "@nx/eslint": "24.2.1",
     "@nx/eslint-plugin": "24.2.1",
     "@nx/vitest": "24.2.1",
+    "@playwright/test": "1.66.1",
     "@types/big.js": "7.0.0",
     "@types/node": "26.6.12",
     "@typescript-eslint/rule-tester": "8.77.0",
@@ -49,6 +52,7 @@
     "html-validate": "11.30.0",
     "knip": "6.59.0",
     "nx": "24.2.1",
+    "pdfjs-dist": "6.5.438",
     "prettier": "3.10.3",
     "stylelint": "18.3.0",
     "stylelint-config-recess-order": "7.10.2",
@@ -68,6 +72,7 @@
   "dependencies": {
     "big.js": "7.0.1",
     "liquidjs": "10.31.1",
+    "playwright-core": "1.66.1",
     "zod": "4.6.7"
   }
 }

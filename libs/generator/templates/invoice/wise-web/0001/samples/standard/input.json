@@ -1,0 +1,22 @@
+{
+  "template": "invoice/wise-web/0001",
+  "currency": "USD",
+  "invoiceNumber": "INV-2026-0417",
+  "purchaseOrder": "PO-88231",
+  "issueDate": "2026-12-27",
+  "dueDate": "2027-01-11",
+  "companyDetails": "Brightwater Widgets LLC\n14 Example Street\nSample City, OR 00000\nUnited States\nbilling@brightwater.example.com",
+  "billTo": "Northfield Test Industries Inc.\nAccounts Payable\n200 Sample Avenue\nTest Springs, NY 00000\nUnited States",
+  "items": [
+    { "description": "Consulting services (hourly)", "unitCost": "95", "quantity": "7.5" },
+    { "description": "Blue widget, standard size", "unitCost": "12.50", "quantity": "40" },
+    {
+      "description": "Café table with a scratch-resistant top, delivered and assembled",
+      "unitCost": "1249.99",
+      "quantity": "3"
+    },
+    { "description": "Packing foam, per foot", "unitCost": "10.555", "quantity": "3" }
+  ],
+  "terms": "Payment is due within 15 days.\nPlease quote the invoice number with your payment.",
+  "bankDetails": "Account holder: Brightwater Widgets LLC\nBank: Example Bank (fictional)\nAccount number: 000000000000\nRouting number: 000000000"
+}
