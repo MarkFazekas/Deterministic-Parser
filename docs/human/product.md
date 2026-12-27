@@ -14,6 +14,7 @@ Order of work: the generator first, then the parser once the generator produces 
 
 - A TypeScript core, usable from a CLI and from a UI, by a human or by an AI.
 - Templates are organised as type / template / version, for example Invoice / Stripe / 0001, Invoice / Wise / 0001, Bank statement / Wise / 0001.
+- A template is filled with data: a user does it in the UI, an AI through the CLI or another interface.
 - New templates are added to the repository in the dev loop, by a developer or an AI session. The UI offers the templates that exist, with their settings; it has no template upload.
 - The UI works standalone: a user can generate an invoice PDF with the UI alone. It can also use the CLI's renderer. The parser must read the PDFs of both.
 - PDFs from the same input do not have to be byte-identical.
@@ -43,7 +44,7 @@ Order of work: the generator first, then the parser once the generator produces 
 - Expected scale: 1,000 to 10,000 schemas per document type.
 - The first deliverable is a Python core only. A FastAPI service with its own UI, independent of the generator, comes later, and so does an MCP server.
 - Schemas live in this repository at first. Much later the engine and the schemas are separated.
-- OCR may come later, outside the core. The core stays unchanged: when it returns an error, the service that calls it sends the file to OCR, parses it again and returns the result.
+- OCR may come later, outside the core. The core stays unchanged: when it returns an error, the service that calls it sends the file to OCR, parses it again and returns the result. The core's error tells two cases apart: no readable text, where OCR helps, and an unknown layout, which needs a new schema.
 - The owner proposed pdfplumber but is not attached to it if another library is better.
 
 Processing levels:
