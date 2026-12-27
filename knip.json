@@ -2,6 +2,7 @@
   "$schema": "./node_modules/knip/schema.json",
   "ignoreExportsUsedInFile": true,
   "vitest": {
-    "config": ["**/vitest.config.mts"]
+    "config": ["**/vitest.config.mts"],
+    "entry": ["**/*.spec.ts"]
   }
 }
