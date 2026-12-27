@@ -1,6 +1,6 @@
-import type { Currency } from '@generator/shared';
 import Big from 'big.js';
 
+import type { Currency } from './currency';
 import type { DateFormat, Rounding } from './settings';
 
 /** Prints a number with all its decimals but no trailing zeros, such as `1,249.5`. */

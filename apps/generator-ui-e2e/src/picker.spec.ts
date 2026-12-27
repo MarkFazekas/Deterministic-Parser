@@ -2,7 +2,7 @@ import { expect, test } from './test';
 
 test('opens a template by keyboard, with a visible focus that moves to the new heading', async ({ page }) => {
   await page.goto('./');
-  const link = page.getByRole('link', { name: 'Invoice / Wise Web / 0001' });
+  const link = page.getByRole('link', { name: 'Wise Web / 0001' });
   await expect(link).toBeVisible();
 
   await page.keyboard.press('Tab');
@@ -26,7 +26,7 @@ test('downloads the code of a template only when it is opened', async ({ page })
   const hasTemplate = (): boolean => scripts.some((script) => script.includes('Must not be larger than the subtotal'));
 
   await page.goto('./');
-  const link = page.getByRole('link', { name: 'Invoice / Wise Web / 0001' });
+  const link = page.getByRole('link', { name: 'Wise Web / 0001' });
   await expect(link).toBeVisible();
   await expect.poll(() => scripts.length).toBeGreaterThan(0);
   expect(hasTemplate()).toBe(false);

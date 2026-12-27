@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import type { FieldTree } from '@angular/forms/signals';
 import { MatAutocomplete, MatAutocompleteTrigger, MatOption } from '@angular/material/autocomplete';
 import { MatFormField, MatHint, MatInput, MatLabel } from '@angular/material/input';
-import type { CurrencyCode } from '@generator/shared';
+import type { CurrencyCode } from '@generator/invoice-wise-web-0001-model';
 
 import { findCurrencies, labelCurrency } from '../currencies';
 

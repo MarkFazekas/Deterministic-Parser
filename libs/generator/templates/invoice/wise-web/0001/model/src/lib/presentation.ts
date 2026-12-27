@@ -1,7 +1,8 @@
-import { getCurrency, type Presentation } from '@generator/shared';
+import type { Presentation } from '@generator/shared';
 import type Big from 'big.js';
 
 import { calculateAmounts } from './calculation';
+import { getCurrency } from './currency';
 import { addCurrency, formatDate, formatNumber, getAmountFormats } from './format';
 import type { InvoiceInput } from './input';
 

@@ -1,11 +1,12 @@
 import {
+  type CurrencyCode,
   type DateFormat,
   defaultSettings,
   type InvoiceDraft,
   type Rounding,
   templateId,
 } from '@generator/invoice-wise-web-0001-model';
-import { type CurrencyCode, formatTemplateId } from '@generator/shared';
+import { formatTemplateId } from '@generator/shared';
 
 import { readTypedNumber } from './typed-number';
 

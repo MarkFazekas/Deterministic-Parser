@@ -1,8 +1,9 @@
-import { currencyCodes, formatTemplateId, getCurrency, type TemplateId } from '@generator/shared';
+import { formatTemplateId, type TemplateId } from '@generator/shared';
 import Big from 'big.js';
 import * as z from 'zod';
 
 import { calculateAmounts } from './calculation';
+import { currencyCodes, getCurrency } from './currency';
 import { findLogoProblem, logoPrefix } from './logo';
 import { settingsSchema } from './settings';
 

@@ -1,4 +1,4 @@
-import { type CurrencyCode, currencyCodes } from '@generator/shared';
+import { type CurrencyCode, currencyCodes } from '@generator/invoice-wise-web-0001-model';
 
 /** A currency in the picker, such as `USD - US Dollar`. */
 export interface CurrencyOption {

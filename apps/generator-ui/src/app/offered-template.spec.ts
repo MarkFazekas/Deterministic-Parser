@@ -7,9 +7,9 @@ import { templatePages } from './template-pages';
 
 const loadPage: PageLoader = () => Promise.reject(new Error('Offering a template must not load its page'));
 
-it('gives a template with a page its path and a readable label', () => {
+it('gives a template with a page its path and readable names', () => {
   expect(offerTemplates({ 'invoice/some-design/0001': loadPage })).toStrictEqual([
-    { path: 'invoice/some-design/0001', label: 'Invoice / Some Design / 0001', loadPage },
+    { path: 'invoice/some-design/0001', documentType: 'Invoice', name: 'Some Design / 0001', loadPage },
   ]);
 });
 

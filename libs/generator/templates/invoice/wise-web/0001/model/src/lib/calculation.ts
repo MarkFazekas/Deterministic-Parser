@@ -1,6 +1,6 @@
-import { type CurrencyCode, getCurrency } from '@generator/shared';
 import Big from 'big.js';
 
+import { type CurrencyCode, getCurrency } from './currency';
 import type { Rounding } from './settings';
 
 /** What the calculation needs from an input document; every number is a decimal string. */
