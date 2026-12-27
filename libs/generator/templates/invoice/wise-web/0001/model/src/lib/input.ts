@@ -1,5 +1,10 @@
-import { formatTemplateId, type TemplateId } from '@generator/shared';
+import { currencyCodes, formatTemplateId, getCurrency, type TemplateId } from '@generator/shared';
+import Big from 'big.js';
 import * as z from 'zod';
+
+import { calculateAmounts } from './calculation';
+import { findLogoProblem, logoPrefix } from './logo';
+import { settingsSchema } from './settings';
 
 /** The name of this template version. */
 export const templateId: TemplateId = { documentType: 'invoice', name: 'wise-web', version: '0001' };
@@ -17,33 +22,82 @@ function decimalSchema(maxIntegerDigits: number): z.ZodString {
 const forbiddenCharacter = /(?![\t\n\r])[\p{Cc}\p{Cs}]/u;
 
 /** Free text. The search for one bad character needs no stack, unlike a pattern that repeats over a long text. */
-const textSchema = z.string().refine((text) => !forbiddenCharacter.test(text), {
+const textSchema = z.string({ error: 'Must be text in quotes' }).refine((text) => !forbiddenCharacter.test(text), {
   error: 'Must not contain control characters or broken Unicode',
 });
 
 const dateSchema = z.iso.date({ error: 'Must be an existing date in the form "2026-12-27"' });
 
 /** Like the original, an unfinished item counts a missing number as zero. */
-const itemSchema = z.strictObject({
-  description: textSchema.default(''),
-  unitCost: decimalSchema(12).default('0'),
-  quantity: decimalSchema(9).default('0'),
-});
+const itemSchema = z.strictObject(
+  {
+    description: textSchema.default(''),
+    unitCost: decimalSchema(12).default('0'),
+    quantity: decimalSchema(9).default('0'),
+  },
+  { error: 'Must be an item in curly brackets, such as { "description": "Widget", "unitCost": "5" }' },
+);
 
-/** The input document of this template version. */
-export const invoiceInputSchema = z.strictObject({
+const logoFormatError =
+  'Must be a PNG or JPEG image that starts with "data:image/png;base64," or "data:image/jpeg;base64,"';
+
+/** An image as a data URL, so that one file holds the whole invoice. */
+const logoSchema = z
+  .string({ error: logoFormatError })
+  .regex(logoPrefix, { error: logoFormatError, abort: true })
+  .superRefine((dataUrl, context) => {
+    const message = findLogoProblem(dataUrl);
+    if (message === undefined) {
+      return;
+    }
+    context.addIssue({ code: 'custom', message });
+  });
+
+/** Every field of the input document, before the check that needs more than one of them. */
+const fieldsSchema = z.strictObject({
   template: z.literal(formatTemplateId(templateId)),
-  currency: z.literal('USD'),
+  currency: z.enum(currencyCodes, { error: 'Must be the code of a supported currency, such as "USD"' }),
+  settings: settingsSchema.prefault({}),
+  logo: logoSchema.optional(),
   invoiceNumber: textSchema.default(''),
   purchaseOrder: textSchema.default(''),
   issueDate: dateSchema.optional(),
   dueDate: dateSchema.optional(),
   companyDetails: textSchema.default(''),
   billTo: textSchema.default(''),
-  items: z.array(itemSchema).default([]),
+  items: z.array(itemSchema, { error: 'Must be a list of items in square brackets' }).default([]),
+  discount: decimalSchema(12).default('0'),
+  taxRate: decimalSchema(3).default('0'),
+  shipping: decimalSchema(12).default('0'),
   terms: textSchema.default(''),
   bankDetails: textSchema.default(''),
 });
 
-/** A validated input document, with a default for each text, number and list that was left out. */
+/** The input document of this template version. */
+export const invoiceInputSchema = fieldsSchema.superRefine((input, context) => {
+  // Zod gets here even with a wrong number, which cannot be calculated.
+  if (context.issues.length > 0) {
+    return;
+  }
+  const { decimals } = getCurrency(input.currency);
+  const tooPrecise = (['discount', 'shipping'] as const).filter((field) => countDecimals(input[field]) > decimals);
+  for (const field of tooPrecise) {
+    const message = `Must not have more than ${String(decimals)} decimals, like every amount in ${input.currency}`;
+    context.addIssue({ code: 'custom', path: [field], message });
+  }
+  const { discount, subtotal } = calculateAmounts(input);
+  const printedSubtotal = subtotal.round(decimals, Big.roundHalfUp);
+  if (discount.lte(printedSubtotal)) {
+    return;
+  }
+  const message = `Must not be larger than the subtotal, which is ${printedSubtotal.toFixed(decimals)}`;
+  context.addIssue({ code: 'custom', path: ['discount'], message });
+});
+
+/** A validated input document, with a default for each setting, text, number and list that was left out. */
 export type InvoiceInput = z.output<typeof invoiceInputSchema>;
+
+/** Trailing zeros do not count. */
+function countDecimals(value: string): number {
+  return new Big(value).toFixed().split('.', 2)[1]?.length ?? 0;
+}

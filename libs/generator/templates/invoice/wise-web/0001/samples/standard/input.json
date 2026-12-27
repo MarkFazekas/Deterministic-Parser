@@ -17,6 +17,9 @@
     },
     { "description": "Packing foam, per foot", "unitCost": "10.555", "quantity": "3" }
   ],
+  "discount": "50",
+  "taxRate": "8.25",
+  "shipping": "25",
   "terms": "Payment is due within 15 days.\nPlease quote the invoice number with your payment.",
   "bankDetails": "Account holder: Brightwater Widgets LLC\nBank: Example Bank (fictional)\nAccount number: 000000000000\nRouting number: 000000000"
 }

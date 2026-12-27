@@ -71,8 +71,87 @@ describe('input', () => {
     expect(problemPaths({ terms: `${terms}\0` })).toStrictEqual(['terms']);
   });
 
-  it.each(['discount', 'taxRate', 'shipping', 'logo', 'settings'])('rejects %s until it is supported', (field) => {
-    expect(wiseWeb0001.inputSchema.safeParse({ ...required, [field]: '1' }).success).toBe(false);
+  it.each(['discount', 'taxRate', 'shipping'])('takes only a decimal number as %s', (field) => {
+    expect(problemPaths({ items: [{ unitCost: '1', quantity: '1' }], [field]: '0.5' })).toStrictEqual([]);
+    expect(problemPaths({ [field]: '-1' })).toStrictEqual([field]);
+    expect(problemPaths({ [field]: 1 })).toStrictEqual([field]);
+  });
+
+  it.each(['usd', 'XXX', ''])('rejects %j as a currency', (currency) => {
+    expect(problemPaths({ currency })).toStrictEqual(['currency']);
+  });
+
+  it('rejects unknown settings, and the date format of the other Wise template', () => {
+    expect(problemPaths({ settings: { rounding: 'up', dateFormat: 'MM/DD/YYYY' } })).toStrictEqual([
+      'settings.rounding',
+      'settings.dateFormat',
+    ]);
+    expect(problemPaths({ settings: { banner: true } })).toStrictEqual(['settings']);
+  });
+
+  it.each([
+    { fields: { terms: null }, message: 'Must be text in quotes' },
+    { fields: { items: {} }, message: 'Must be a list of items in square brackets' },
+    {
+      fields: { items: ['Widget'] },
+      message: 'Must be an item in curly brackets, such as { "description": "Widget", "unitCost": "5" }',
+    },
+    { fields: { logo: 1 }, message: expect.stringContaining('Must be a PNG or JPEG image') as string },
+    {
+      fields: { settings: 'per-line' },
+      message: 'Must be settings in curly brackets, such as { "rounding": "per-line" }',
+    },
+    { fields: { settings: { rounding: null } }, message: 'Must be "match-wise", "per-line" or "at-end"' },
+    { fields: { settings: { dateFormat: 1 } }, message: 'Must be "DD/MM/YYYY", "YYYY-MM-DD" or "DD MMM YYYY"' },
+  ])('says what belongs in $fields', ({ fields, message }) => {
+    expect(wiseWeb0001.inputSchema.safeParse({ ...required, ...fields }).error?.issues).toMatchObject([{ message }]);
+  });
+
+  it('allows a discount up to the subtotal', () => {
+    const items = [{ unitCost: '10.555', quantity: '3' }];
+
+    expect(problemPaths({ items, currency: 'KWD', discount: '31.665' })).toStrictEqual([]);
+    expect(problemPaths({ items, currency: 'KWD', discount: '31.666' })).toStrictEqual(['discount']);
+  });
+
+  it.each([
+    { rounding: 'match-wise', tax: '$ 0', cents: '' },
+    { rounding: 'at-end', tax: '$ 0.00', cents: '.00' },
+    { rounding: 'per-line', tax: '$ 0.00', cents: '.00' },
+  ])('allows a discount of the whole printed subtotal with $rounding', ({ rounding, tax, cents }) => {
+    const items = [{ unitCost: '10.555', quantity: '3' }];
+    const outcome = wiseWeb0001.inputSchema.safeParse({
+      ...required,
+      items,
+      discount: '31.68',
+      settings: { rounding },
+    });
+
+    expect(outcome.error?.issues[0]?.message).toBe('Must not be larger than the subtotal, which is 31.67');
+    expect(present({ items, discount: '31.67', taxRate: '10', shipping: '7', settings: { rounding } })).toMatchObject({
+      values: { subtotal: '$ 31.67', tax, total: `US$ 7${cents}` },
+    });
+  });
+
+  it.each([
+    { currency: 'JPY', accepted: '5.00', rejected: '5.5', decimals: 0 },
+    { currency: 'USD', accepted: '5.550', rejected: '5.555', decimals: 2 },
+    { currency: 'KWD', accepted: '5.555', rejected: '5.5555', decimals: 3 },
+  ])('rejects a discount and shipping of $rejected in $currency', ({ currency, accepted, rejected, decimals }) => {
+    const document = { ...required, currency, items: [{ unitCost: '10.5555', quantity: '1' }] };
+    const { error } = wiseWeb0001.inputSchema.safeParse({ ...document, discount: rejected, shipping: rejected });
+    const message = `Must not have more than ${String(decimals)} decimals, like every amount in ${currency}`;
+
+    expect(problemPaths({ ...document, discount: accepted, shipping: accepted })).toStrictEqual([]);
+    expect(error?.issues).toMatchObject([
+      { path: ['discount'], message },
+      { path: ['shipping'], message },
+    ]);
+  });
+
+  it('does not calculate with invalid numbers', () => {
+    expect(problemPaths({ items: [{ unitCost: 'ten' }], discount: '5' })).toStrictEqual(['items.0.unitCost']);
+    expect(problemPaths({ items: [{ unitCost: '1', quantity: '1' }], discount: 'x' })).toStrictEqual(['discount']);
   });
 });
 
@@ -93,6 +172,7 @@ describe('presentation', () => {
     ).toStrictEqual({
       title: 'Invoice INV-1',
       values: {
+        logo: '',
         invoiceNumber: 'INV-1',
         purchaseOrder: '',
         issueDate: '27/12/2026',
@@ -108,6 +188,10 @@ describe('presentation', () => {
         terms: '',
         bankDetails: '',
         subtotal: '$ 4,994.14',
+        discount: '',
+        taxRate: '0 %',
+        tax: '$ 0',
+        shipping: '$ 0',
         total: 'US$ 4,994.14',
       },
     });
@@ -137,7 +221,7 @@ describe('presentation', () => {
     { unitCost: '1.005', quantity: '1', amount: '1.005', subtotal: '$ 1.01' },
     { unitCost: '0.1', quantity: '0.2', amount: '0.02', subtotal: '$ 0.02' },
     { unitCost: '0.000001', quantity: '0.000001', amount: '0.000000000001', subtotal: '$ 0.00' },
-    { unitCost: '1000000', quantity: '1', amount: '1,000,000', subtotal: '$ 1,000,000.00' },
+    { unitCost: '1000000', quantity: '1', amount: '1,000,000', subtotal: '$ 1,000,000' },
     {
       unitCost: '999999999999.999999',
       quantity: '999999999.999999',
@@ -146,5 +230,126 @@ describe('presentation', () => {
     },
   ])('calculates $unitCost x $quantity exactly', ({ unitCost, quantity, amount, subtotal }) => {
     expect(present({ items: [{ unitCost, quantity }] })).toMatchObject({ values: { items: [{ amount }], subtotal } });
+  });
+});
+
+describe('rounding', () => {
+  const checkValues = { items: [{ unitCost: '10.555', quantity: '3' }], discount: '5', taxRate: '10', shipping: '7' };
+
+  it('matches Wise by default', () => {
+    const expected = {
+      values: {
+        items: [{ unitCost: '10.555', amount: '31.665' }],
+        subtotal: '$ 31.67',
+        discount: '$ -5',
+        taxRate: '10 %',
+        tax: '$ 2.67',
+        shipping: '$ 7',
+        total: 'US$ 36.33',
+      },
+    };
+
+    expect(present(checkValues)).toMatchObject(expected);
+    expect(present({ ...checkValues, settings: { rounding: 'match-wise' } })).toMatchObject(expected);
+  });
+
+  it.each([
+    { rounding: 'per-line', total: 'US$ 36.34' },
+    { rounding: 'at-end', total: 'US$ 36.33' },
+  ])('$rounding prints every amount with cents and gives $total', ({ rounding, total }) => {
+    expect(present({ ...checkValues, settings: { rounding } })).toMatchObject({
+      values: {
+        items: [{ unitCost: '10.555', amount: '31.67' }],
+        subtotal: '$ 31.67',
+        discount: '$ -5.00',
+        taxRate: '10 %',
+        tax: '$ 2.67',
+        shipping: '$ 7.00',
+        total,
+      },
+    });
+  });
+
+  it.each([
+    { rounding: 'match-wise', subtotal: '$ 0.01' },
+    { rounding: 'at-end', subtotal: '$ 0.01' },
+    { rounding: 'per-line', subtotal: '$ 0.00' },
+  ])('$rounding makes $subtotal of three lines of 0.004', ({ rounding, subtotal }) => {
+    const line = { unitCost: '0.004', quantity: '1' };
+
+    expect(present({ settings: { rounding }, items: [line, line, line] })).toMatchObject({ values: { subtotal } });
+  });
+
+  it('prints totals like Wise: whole without decimals, others with cents', () => {
+    expect(
+      present({ items: [{ unitCost: '500', quantity: '1' }], discount: '50.50', taxRate: '8.250', shipping: '24.90' }),
+    ).toMatchObject({
+      values: {
+        subtotal: '$ 500',
+        discount: '$ -50.50',
+        taxRate: '8.25 %',
+        tax: '$ 37.08',
+        shipping: '$ 24.90',
+        total: 'US$ 511.48',
+      },
+    });
+  });
+
+  it.each(['per-line', 'at-end'])('%s prints a unit cost with cents and without losing digits', (rounding) => {
+    const unitCosts = ['12.5', '1000', '10.555', '0'];
+    const items = unitCosts.map((unitCost) => ({ unitCost, quantity: '1.50' }));
+
+    expect(present({ settings: { rounding }, items })).toMatchObject({
+      values: {
+        items: [
+          { unitCost: '12.50', quantity: '1.5', amount: '18.75' },
+          { unitCost: '1,000.00', quantity: '1.5', amount: '1,500.00' },
+          { unitCost: '10.555', quantity: '1.5', amount: '15.83' },
+          { unitCost: '0.00', quantity: '1.5', amount: '0.00' },
+        ],
+      },
+    });
+  });
+});
+
+describe('currencies', () => {
+  const amounts = {
+    items: [{ unitCost: '1234.5', quantity: '1' }],
+    discount: '10',
+    shipping: '0',
+  };
+
+  it.each([
+    { currency: 'JPY', rounding: 'match-wise', subtotal: '¥ 1,235', discount: '¥ -10', total: '¥ 1,225' },
+    { currency: 'JPY', rounding: 'per-line', subtotal: '¥ 1,235', discount: '¥ -10', total: '¥ 1,225' },
+    { currency: 'EUR', rounding: 'at-end', subtotal: '€ 1,234.50', discount: '€ -10.00', total: '€ 1,224.50' },
+    { currency: 'CHF', rounding: 'match-wise', subtotal: '1,234.50 CHF', discount: '-10 CHF', total: '1,224.50 CHF' },
+    { currency: 'KWD', rounding: 'at-end', subtotal: '1,234.500 KWD', discount: '-10.000 KWD', total: '1,224.500 KWD' },
+    {
+      currency: 'KWD',
+      rounding: 'per-line',
+      subtotal: '1,234.500 KWD',
+      discount: '-10.000 KWD',
+      total: '1,224.500 KWD',
+    },
+  ])('prints $total with $rounding', ({ currency, rounding, ...totals }) => {
+    expect(present({ ...amounts, currency, settings: { rounding } })).toMatchObject({ values: totals });
+  });
+});
+
+describe('date format', () => {
+  it.each([
+    { dateFormat: undefined, issueDate: '27/12/2026', dueDate: '05/01/2027' },
+    { dateFormat: 'DD/MM/YYYY', issueDate: '27/12/2026', dueDate: '05/01/2027' },
+    { dateFormat: 'YYYY-MM-DD', issueDate: '2026-12-27', dueDate: '2027-01-05' },
+    { dateFormat: 'DD MMM YYYY', issueDate: '27 Dec 2026', dueDate: '05 Jan 2027' },
+  ])('$dateFormat prints $issueDate and $dueDate', ({ dateFormat, issueDate, dueDate }) => {
+    expect(present({ issueDate: '2026-12-27', dueDate: '2027-01-05', settings: { dateFormat } })).toMatchObject({
+      values: { issueDate, dueDate },
+    });
+  });
+
+  it('prints a missing date as nothing', () => {
+    expect(present({ settings: { dateFormat: 'DD MMM YYYY' } })).toMatchObject({ values: { issueDate: '' } });
   });
 });
