@@ -46,7 +46,7 @@ The first command lists the available templates, one per line. The second fills 
 }
 ```
 
-Only `template` and `currency` are required, and a missing number counts as 0. Numbers are written as strings, so that they stay exact. The template offers the [151 currencies](libs/generator/shared/src/lib/currency.ts) of the original.
+Only `template` and `currency` are required, and a missing number counts as 0. Numbers are written as strings, so that they stay exact. The template offers the [active currencies](libs/generator/shared/src/lib/currency.ts) of the original. `discount` and `shipping` cannot have more decimals than the currency; `unitCost` can.
 
 `logo` is a PNG or JPEG image of up to 5 MB and 5000 x 5000 pixels, written as a data URL: `data:image/png;base64,...`. It prints at the top right with its longer side at 40 mm.
 

@@ -14,8 +14,8 @@ describe('getCurrency', () => {
 });
 
 describe('currencyCodes', () => {
-  it('lists the 151 currencies of the Wise invoice generator by code', () => {
-    expect(currencyCodes).toHaveLength(151);
+  it('lists the 144 active currencies of the Wise invoice generator by code', () => {
+    expect(currencyCodes).toHaveLength(144);
     expect(currencyCodes.every((code) => /^[A-Z]{3}$/.test(code))).toBe(true);
   });
 });
