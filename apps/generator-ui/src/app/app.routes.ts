@@ -12,7 +12,11 @@ export function createRoutes(templates: readonly OfferedTemplate[]): Routes {
     ...templates.map(({ path, documentType, name, loadPage }) => ({
       path,
       title: `${documentType} / ${name} - ${appTitle}`,
-      loadComponent: loadPage,
+      loadComponent: async () => {
+        const view = await import('./template-view/template-view');
+        return view.TemplateView;
+      },
+      children: [{ path: '', loadComponent: loadPage }],
     })),
     { path: '**', redirectTo: '' },
   ];

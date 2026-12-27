@@ -1,6 +1,6 @@
 # The generator and the parser are independent
 
-The generator and the parser describe the same documents, so sharing one invoice model, or generating one side's code from the other, looks natural. We keep them fully separate instead: the generator validates its input with Zod, the parser has its own Pydantic model, and only a human or an AI carries data from one to the other. An error in a shared model would pass on both sides unnoticed, and the parser must also read documents the generator never made.
+The generator and the parser describe the same documents, so sharing one invoice model, or generating one side's code from the other, looks natural. We keep them fully separate instead: the generator validates its input with Zod, the parser has its own Pydantic models, and only a human or an AI carries data from one to the other. An error in a shared model would pass on both sides unnoticed, and the parser must also read documents the generator never made.
 
 ## Consequences
 

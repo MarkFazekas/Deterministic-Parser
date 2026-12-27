@@ -1,0 +1,4 @@
+<router-outlet (activate)="page.set($event)" />
+@if (page(); as openPage) {
+<gen-pdf-panel [page]="openPage" />
+}

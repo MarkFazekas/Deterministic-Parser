@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { form, FormField, FormRoot, validateTree } from '@angular/forms/signals';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { MatFormField, MatHint, MatInput, MatLabel } from '@angular/material/input';
-import { type DateFormat, reviewInvoice, type Rounding } from '@generator/invoice-wise-web-0001-model';
+import { type DateFormat, reviewInvoice, type Rounding, wiseWeb0001 } from '@generator/invoice-wise-web-0001-model';
+import type { Template, TemplatePage } from '@generator/shared';
 
 import { CurrencyField } from '../currency-field/currency-field';
 import { createInvoice, isItemUsed, toDocument } from '../invoice-data';
@@ -55,7 +56,9 @@ const dateFormatChoices: Readonly<Record<DateFormat, string>> = {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WiseWebPage {
+export class WiseWebPage implements TemplatePage {
+  readonly template: Template = wiseWeb0001;
+
   private readonly invoice = signal(createInvoice(new Date()));
 
   /** Without the logo, which has been checked when it was chosen and takes too long for every key press. */
@@ -102,4 +105,19 @@ export class WiseWebPage {
   protected readonly roundingChoices = Object.entries(roundingChoices);
   protected readonly roundingHint = computed(() => roundingChoices[this.invoice().settings.rounding].hint);
   protected readonly dateFormatChoices = Object.entries(dateFormatChoices);
+
+  /** Counts the wrong values, also an unfinished date, which the data does not show. */
+  countErrors(): number {
+    return this.form().errorSummary().length;
+  }
+
+  /** Leads to the first wrong value. */
+  focusFirstError(): void {
+    this.form().errorSummary()[0]?.fieldTree().focusBoundControl();
+  }
+
+  /** Writes the input document of the invoice as filled in. */
+  toDocument(): unknown {
+    return toDocument(this.invoice());
+  }
 }

@@ -3,7 +3,7 @@
 /* The bottom margin only holds the page number, which the margin box below lifts to the line of the copyright. */
 @page {
   size: a4;
-  margin: 39.68pt 39.68pt 6pt;
+  margin: 39.75pt 39.75pt 6pt; /* Whole pixels. With fractions, pages can drift. */
 
   @bottom-right {
     height: 12.375pt;
@@ -66,8 +66,8 @@ h2,
 .page {
   display: flex;
   flex-direction: column;
-  min-height: 796.2pt;
-  padding-bottom: 46.05pt;
+  min-height: 796.1pt;
+  padding-bottom: 46pt;
   box-decoration-break: clone;
 }
 
@@ -75,7 +75,7 @@ h2,
   display: flex;
   gap: 12pt;
   justify-content: space-between;
-  padding-top: 34pt;
+  padding-top: 33.93pt;
 }
 
 /* The size of the original's logo; a logo of another shape is as large as fits. */
@@ -235,7 +235,7 @@ td:last-child {
 /* On every page, beside the page number. It comes last, so its text does too. */
 .copyright {
   position: fixed;
-  top: 754.4pt;
+  top: 754.33pt;
   right: 65pt;
   left: 0;
   white-space: normal;

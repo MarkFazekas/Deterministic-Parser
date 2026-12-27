@@ -1,11 +1,9 @@
 import * as z from 'zod';
 
-import { type Failure, toFailure } from './problem';
+import { type FillOutcome, fillTemplate } from './fill-template';
+import { toFailure } from './problem';
 import { findTemplate } from './registry';
-import { renderDocument, type RenderOptions } from './render';
-
-/** A complete HTML document, or every problem of the input. */
-export type FillOutcome = Failure | { readonly ok: true; readonly html: string };
+import type { RenderOptions } from './render';
 
 /** The only part that all input documents share; the named template checks the rest. */
 const envelopeSchema = z.looseObject(
@@ -20,12 +18,5 @@ export function fillDocument(document: unknown, options: RenderOptions = {}): Fi
     return toFailure(envelope.error);
   }
   const found = findTemplate(envelope.data.template);
-  if (!found.ok) {
-    return found;
-  }
-  const { template } = found;
-  const input = template.inputSchema.safeParse(document);
-  return input.success
-    ? { ok: true, html: renderDocument(template, template.present(input.data), options) }
-    : toFailure(input.error);
+  return found.ok ? fillTemplate(found.template, document, options) : found;
 }

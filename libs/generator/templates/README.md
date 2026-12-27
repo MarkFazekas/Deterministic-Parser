@@ -29,6 +29,7 @@ The page is an Angular component with its own fields, built with [signal forms](
 - It keeps the fields as typed and turns them into an input document without the empty ones (`lib/invoice-data.ts`).
 - It does not calculate, format or check anything itself: amounts, printed dates and messages come from the model.
 - An important field that is empty gets a warning, never an error.
+- It implements [`TemplatePage`](../shared/src/lib/template-page.ts), through which the shell makes the PDF: the template, the errors and the input document.
 - It has one `h1`, and its component prefix is `gen`.
 
 ## Add a template version
@@ -45,7 +46,7 @@ The page is an Angular component with its own fields, built with [signal forms](
 - Look for mixed fonts: Wise Classic prints some numbers in Roboto and the others in Arial.
 - Give an optional part a minimum height where the rest must keep its place without it.
 - Decide what happens to the longest number that the input schema allows, because a column of the original may be only 48 pt wide.
-- A company's logo is one file that can be deleted without a change of code; see the [banner](invoice/wise-classic/0001/model/src/banner/README.md) of Wise Classic. An `.svg` file is imported as Base64, like a font.
+- A company's logo is one file that can be deleted without a change of code; see the [banner](invoice/wise-classic/0001/model/src/banner/README.md) of Wise Classic. Give the file its own entry under `paths` in `tsconfig.base.json`, with an empty stand-in file as second path, and import it by that name: only such a name falls back when the first file is missing. Lint wants a relative path inside a project, so the import needs an exception from `@nx/enforce-module-boundaries` with this reason. An `.svg` file is imported as Base64, like a font.
 
 ## Pages
 
@@ -56,6 +57,7 @@ A document has no length limit, so a template must break well anywhere. [`styles
 - `box-decoration-break: clone` repeats the padding of a filled block on each page.
 - A footer on every page is a `position: fixed` box at the end of the body. It needs a page without bottom margin and a repeated padding that keeps its space free. A margin box of `@page` looks the same, but its text comes first in the text of the PDF. Use one only for the page number, which nothing else can print; Card Payment lifts it beside its footer with a negative margin.
 - No `position: relative` on a block with text. Chromium paints it after everything else, and the text of the PDF follows the order of painting.
+- `@page` margins in whole pixels, which are 0.75 pt each. With fractions, the start of the pages can drift in a long document, until the edge of one page shows on another.
 - `print-color-adjust: exact` on the body, because browsers print no fills by default.
 
 ## Rules that are easy to miss

@@ -83,14 +83,25 @@ Order of work: the generator first, then the parser once the generator produces 
 
 - Invoices first. Later bank transactions and statements, terms and conditions, bank notices and other unstructured but not scanned PDFs.
 - Recognition is optimised for foreign invoices, because Hungarian ones can be synced as XML from the tax authority's system.
+- Later input formats: TSV, CSV, XSL, XML, XLS, XLSX, DOC, DOCX and others, with the same loop.
 - Expected scale: 1,000 to 10,000 schemas per document type.
-- The first deliverable is a Python core only. A FastAPI service with its own UI, independent of the generator, comes later, and so does an MCP server.
+- A Python core, usable as a function, from a CLI and through a FastAPI service with its own UI, independent of the generator. An MCP server comes later.
 - Schemas live in this repository at first. Much later the engine and the schemas are separated.
-- OCR may come later, outside the core. The core stays unchanged: when it returns an error, the service that calls it sends the file to OCR, parses it again and returns the result. The core's error tells two cases apart: no readable text, where OCR helps, and an unknown layout, which needs a new schema.
-- The parser has its own Pydantic model of the output.
-- The owner proposed pdfplumber but is not attached to it if another library is better.
+- OCR may come later, outside the core. The core stays unchanged: when it reports that the file has no readable text, the service that calls it sends the file to OCR, parses it again and returns the result. The core's error tells the cases apart: no readable text, where OCR helps; an unknown layout or leftovers, which need a new or changed schema; and an ambiguous result. The service that ran the OCR marks the result; the core does not know about it.
+- pdfplumber is the only source of characters, behind an adapter so that it can be replaced. About 70 ms per page is acceptable. pypdfium2 is a helper only. PyMuPDF is not used, not even as a development tool, because its AGPL licence may get in the way of a sale.
+- Each schema has its own output model, which inherits from the model of its document type; see [ADR 0003](../adr/0003-each-schema-owns-its-output-model.md).
+- One schema may cover several generator templates, if it recognises them reliably. A new layout is a new schema version; a fix for the same layout stays in the version.
 
-Processing levels:
+### First milestone
+
+- The core with one schema, Wise Web, which reads the PDFs of the generator and of the original Wise generator. Wise Classic, the template first called Wise Word, comes next.
+- The FastAPI service and the UI are part of it, so that the work can run in parallel and the project is set up only once.
+- The UI takes a PDF and gives back the result as JSON. It shows only whether the parse succeeded, and the schema or the error. It does not display the data.
+- As with the generator, one UI build runs on GitHub Pages and locally, and the user enters the address of the server. The server can run on the user's own machine.
+- The server neither stores nor logs an uploaded PDF or its content.
+- The code is in the same Nx workspace as the generator, in projects of its own: `libs/parser` (core and CLI), `apps/parser-api` and `apps/parser-ui`. The Python projects form one uv workspace with one lint configuration, and `npm run check` covers them.
+
+### Processing levels
 
 | Level | Step | Cost |
 | --- | --- | --- |
@@ -99,20 +110,34 @@ Processing levels:
 | 2 | Recognise the document type; several types may match | cheap, regex or similar |
 | 3 | Each schema of those types says whether the file might be its own | cheap, regex or similar |
 | 4 | A candidate schema parses the file; Python code is allowed | full parse |
-| 5 | If characters are left over, try the next candidate; if none succeeds, return an error with the data of the best match | |
+| 5 | Every candidate is tried. Exactly one complete parse is a success; otherwise return an error, with the data of the best match, if there is one, when none was complete | |
+
+### Complete parse
+
+- A parse is complete when every visible non-whitespace character is accounted for exactly once, as data, fixed text or variable text, and no filled form field is left unhandled. Repeated headers and page numbers count too. A character that cannot be decoded is an error.
+- Text that looks fixed is not always fixed. Legal text, for example, may differ between two documents of the same layout. The schema recognises such variable text by its place and surroundings, and returns it.
+- What is visible counts. Text that a reader cannot see, such as text outside the page, does not prevent a success and is not data; a warning reports it.
+- Images and links are listed in the result and do not prevent a success.
+- If more than one schema parses the file completely, the result is an "ambiguous" error with the data of each.
+- If none does, the result is an error with the data that the best match could read and the leftover characters with their positions, and any unhandled form fields. The best match is the candidate with the fewest leftovers. If there was no candidate, there is no best match, and the error says so. The text of the PDF is not added to it, because the dev loop reads the PDF anyway.
+
+### Output
 
 - Invoice output is well-structured data. Terms and conditions output is probably Markdown.
-- Later input formats: TSV, CSV, XSL, XML, XLS, XLSX, DOC, DOCX and others, with the same loop.
+- A value that spans several lines keeps its line breaks, because the PDF does not always tell whether a space was there. A schema joins lines only where that is certainly right.
+- If the amounts do not add up, the result has a warning. The parser never corrects a value.
+- There is no conversion from the parser's output to the generator's input.
 
 ### Test PDFs
 
 - The generator commits sample pairs, each an `input.json` and its PDF. A human or an AI copies the PDF to the parser's tests and writes the expected result there, in the parser's own structure.
-- The tests also need original PDFs from the real producer. The Wise web generator makes its PDFs with jsPDF, so their internals differ from ours even when they look alike.
+- The tests also need original PDFs from the real producer. The Wise web generator makes its PDFs with jsPDF, so their internals differ from ours even when they look alike. The three made for this project, with fictional data, may be committed.
 - Originals in the repository contain only fictional data. The rules for [private documents](#private-documents) still apply.
 
 ## Dev loop
 
-- A developer takes the failed PDF and the best-match data and runs a skill in this repository (working name `update-schema-library`). The session reads the PDF both as an image and as parsed data, then creates or changes the generator template and the schema.
+- A developer takes the failed PDF and the error result, with the best-match data if there is any, and runs a skill in this repository (working name `update-schema-library`). The session reads the PDF both as an image and as parsed data, then creates or changes the generator template and the schema.
+- The loop takes a whole pile of documents at once and makes them work. The owner does not answer questions for each document; general questions can be discussed.
 - The product code never calls an AI and contains none.
 - Any human can do the same work by hand.
 
