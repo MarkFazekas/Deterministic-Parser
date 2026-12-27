@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-import { getDocument, type PDFPageProxy } from 'pdfjs-dist/legacy/build/pdf.mjs';
+import { getDocument, type PDFDocumentProxy, type PDFPageProxy } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
 /** What a reader or a parser gets from one page. */
 export interface PageSummary {
@@ -13,12 +13,41 @@ export interface PageSummary {
 
 /** Reads the pages of a PDF. */
 export async function readPdf(file: string): Promise<PageSummary[]> {
+  return mapPages(file, summarize);
+}
+
+/** Draws each page of a PDF as a PNG image, in which a CSS pixel is one pixel. */
+export async function drawPdf(file: string): Promise<Buffer[]> {
+  return mapPages(file, draw);
+}
+
+async function mapPages<Outcome>(
+  file: string,
+  read: (page: PDFPageProxy, pdf: PDFDocumentProxy) => Promise<Outcome>,
+): Promise<Outcome[]> {
   const loading = getDocument({ data: new Uint8Array(readFileSync(file)), fontExtraProperties: true });
   const pdf = await loading.promise;
   const pages = await Promise.all(Array.from({ length: pdf.numPages }, (_, index) => pdf.getPage(index + 1)));
-  const summaries = await Promise.all(pages.map((page) => summarize(page)));
+  const outcomes = await Promise.all(pages.map((page) => read(page, pdf)));
   await loading.destroy();
-  return summaries;
+  return outcomes;
+}
+
+/** The part of the canvas that PDF.js uses in Node which its types leave open. */
+interface NodeCanvas extends HTMLCanvasElement {
+  readonly toBuffer: (type: 'image/png') => Buffer;
+}
+
+async function draw(page: PDFPageProxy, pdf: PDFDocumentProxy): Promise<Buffer> {
+  const viewport = page.getViewport({ scale: 96 / 72 });
+  const { canvas } = (pdf.canvasFactory as CanvasFactory).create(viewport.width, viewport.height);
+  await page.render({ canvas, viewport }).promise;
+  return canvas.toBuffer('image/png');
+}
+
+/** Makes canvases without a browser. */
+interface CanvasFactory {
+  readonly create: (width: number, height: number) => { readonly canvas: NodeCanvas };
 }
 
 async function summarize(page: PDFPageProxy): Promise<PageSummary> {

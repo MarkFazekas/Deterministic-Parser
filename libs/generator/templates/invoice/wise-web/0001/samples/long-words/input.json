@@ -1,0 +1,32 @@
+{
+  "template": "invoice/wise-web/0001",
+  "currency": "EUR",
+  "invoiceNumber": "Number0001Number0002Number0003Number0004Number0005Number0006Number0007Number0008",
+  "purchaseOrder": "Order0001Order0002Order0003Order0004Order0005Order0006Order0007Order0008Order0009Order0010Order0011Order0012",
+  "issueDate": "2026-12-27",
+  "dueDate": "2027-01-11",
+  "companyDetails": "Brightwater Widgets LLC\nCompany0001Company0002Company0003Company0004Company0005Company0006Company0007Company0008Company0009Company0010Company0011Company0012Company0013Company0014Company0015Company0016Company0017Company0018Company0019Company0020\nbilling@department0001department0002department0003department0004department0005department0006.example.com",
+  "billTo": "Customer0001Customer0002Customer0003Customer0004Customer0005Customer0006Customer0007Customer0008Customer0009Customer0010Customer0011Customer0012Customer0013Customer0014Customer0015Customer0016Customer0017Customer0018Customer0019Customer0020\nSample City",
+  "items": [
+    {
+      "description": "https://shop.example.com/product0001product0002product0003product0004product0005product0006product0007product0008product0009product0010product0011product0012product0013product0014product0015product0016product0017product0018product0019product0020product0021product0022product0023product0024product0025product0026product0027product0028product0029product0030",
+      "unitCost": "95",
+      "quantity": "7.5"
+    },
+    {
+      "description": "Item taller than a page\nPart 01: blue widget, see drawing BW-01\nPart 02: blue widget, see drawing BW-02\nPart 03: blue widget, see drawing BW-03\nPart 04: blue widget, see drawing BW-04\nPart 05: blue widget, see drawing BW-05\nPart 06: blue widget, see drawing BW-06\nPart 07: blue widget, see drawing BW-07\nPart 08: blue widget, see drawing BW-08\nPart 09: blue widget, see drawing BW-09\nPart 10: blue widget, see drawing BW-10\nPart 11: blue widget, see drawing BW-11\nPart 12: blue widget, see drawing BW-12\nPart 13: blue widget, see drawing BW-13\nPart 14: blue widget, see drawing BW-14\nPart 15: blue widget, see drawing BW-15\nPart 16: blue widget, see drawing BW-16\nPart 17: blue widget, see drawing BW-17\nPart 18: blue widget, see drawing BW-18\nPart 19: blue widget, see drawing BW-19\nPart 20: blue widget, see drawing BW-20\nPart 21: blue widget, see drawing BW-21\nPart 22: blue widget, see drawing BW-22\nPart 23: blue widget, see drawing BW-23\nPart 24: blue widget, see drawing BW-24\nPart 25: blue widget, see drawing BW-25\nPart 26: blue widget, see drawing BW-26\nPart 27: blue widget, see drawing BW-27\nPart 28: blue widget, see drawing BW-28\nPart 29: blue widget, see drawing BW-29\nPart 30: blue widget, see drawing BW-30\nPart 31: blue widget, see drawing BW-31\nPart 32: blue widget, see drawing BW-32\nPart 33: blue widget, see drawing BW-33\nPart 34: blue widget, see drawing BW-34\nPart 35: blue widget, see drawing BW-35\nPart 36: blue widget, see drawing BW-36\nPart 37: blue widget, see drawing BW-37\nPart 38: blue widget, see drawing BW-38\nPart 39: blue widget, see drawing BW-39\nPart 40: blue widget, see drawing BW-40\nPart 41: blue widget, see drawing BW-41\nPart 42: blue widget, see drawing BW-42\nPart 43: blue widget, see drawing BW-43\nPart 44: blue widget, see drawing BW-44\nPart 45: blue widget, see drawing BW-45\nPart 46: blue widget, see drawing BW-46\nPart 47: blue widget, see drawing BW-47\nPart 48: blue widget, see drawing BW-48\nPart 49: blue widget, see drawing BW-49\nPart 50: blue widget, see drawing BW-50\nPart 51: blue widget, see drawing BW-51\nPart 52: blue widget, see drawing BW-52\nPart 53: blue widget, see drawing BW-53\nPart 54: blue widget, see drawing BW-54\nPart 55: blue widget, see drawing BW-55\nPart 56: blue widget, see drawing BW-56\nPart 57: blue widget, see drawing BW-57\nPart 58: blue widget, see drawing BW-58\nPart 59: blue widget, see drawing BW-59\nPart 60: blue widget, see drawing BW-60\nPart 61: blue widget, see drawing BW-61\nPart 62: blue widget, see drawing BW-62\nPart 63: blue widget, see drawing BW-63\nPart 64: blue widget, see drawing BW-64\nPart 65: blue widget, see drawing BW-65\nPart 66: blue widget, see drawing BW-66\nPart 67: blue widget, see drawing BW-67\nPart 68: blue widget, see drawing BW-68\nPart 69: blue widget, see drawing BW-69\nPart 70: blue widget, see drawing BW-70\nPart 71: blue widget, see drawing BW-71\nPart 72: blue widget, see drawing BW-72\nPart 73: blue widget, see drawing BW-73\nPart 74: blue widget, see drawing BW-74\nPart 75: blue widget, see drawing BW-75",
+      "unitCost": "12.50",
+      "quantity": "40"
+    },
+    {
+      "description": "Spare parts",
+      "unitCost": "1249.99",
+      "quantity": "3"
+    }
+  ],
+  "discount": "50",
+  "taxRate": "8.25",
+  "shipping": "25",
+  "terms": "See https://www.example.com/terms0001terms0002terms0003terms0004terms0005terms0006terms0007terms0008terms0009terms0010terms0011terms0012terms0013terms0014terms0015terms0016terms0017terms0018terms0019terms0020terms0021terms0022terms0023terms0024terms0025terms0026terms0027terms0028terms0029terms0030terms0031terms0032terms0033terms0034terms0035terms0036terms0037terms0038terms0039terms0040terms0041terms0042terms0043terms0044terms0045terms0046terms0047terms0048terms0049terms0050terms0051terms0052terms0053terms0054terms0055terms0056terms0057terms0058terms0059terms0060",
+  "bankDetails": "Example Bank (fictional)\nReference: Bank0001Bank0002Bank0003Bank0004Bank0005Bank0006Bank0007Bank0008Bank0009Bank0010Bank0011Bank0012Bank0013Bank0014Bank0015Bank0016Bank0017Bank0018Bank0019Bank0020Bank0021Bank0022Bank0023Bank0024Bank0025Bank0026Bank0027Bank0028Bank0029Bank0030Bank0031Bank0032Bank0033Bank0034Bank0035Bank0036Bank0037Bank0038Bank0039Bank0040Bank0041Bank0042Bank0043Bank0044Bank0045Bank0046Bank0047Bank0048Bank0049Bank0050Bank0051Bank0052Bank0053Bank0054Bank0055Bank0056Bank0057Bank0058Bank0059Bank0060"
+}
