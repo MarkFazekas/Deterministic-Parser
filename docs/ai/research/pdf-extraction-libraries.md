@@ -6,7 +6,7 @@ Researched 2026-12-27. **[M]** = measured in the benchmark below, **[D]** = from
 
 **Use `pdfplumber` as the only source of extracted characters, reading `page.chars` and never `extract_text()` for accounting.** Keep it behind a small adapter that returns our own character, rectangle and image records.
 
-- It returned every visible character in all test PDFs, invented no spaces, and kept off-page, clipped and overprinted text. [M]
+- It returned every visible character of the benchmark invoices (order not checked), invented no spaces, and kept off-page, clipped and overprinted text. [M]
 - An unmapped glyph becomes a visible `(cid:N)` marker, not a plausible wrong letter. [M]
 - It is MIT licensed, and includes rectangles, lines, images and table finding. [D]
 - It is the slowest candidate at about 70 ms per page. That is acceptable because extraction runs once per document, not once per schema. [J]

@@ -1,6 +1,6 @@
 # Engineering requirements
 
-The owner's rules for how the project is built, condensed from the kickoff brief of 2026-12-27.
+The owner's rules for how the project is built, condensed from the kickoff brief of 2026-12-27 and later decisions.
 
 ## Quality
 

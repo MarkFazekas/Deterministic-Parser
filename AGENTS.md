@@ -13,7 +13,7 @@ The project is at the planning stage: there is no code, build or test command ye
 
 ## Always
 
-- Delegate research, implementation and review to sub-agents; the main session coordinates and keeps its context small.
+- If you are the main session: delegate research, implementation and review to sub-agents, coordinate them, and keep your own context small. If you are a sub-agent: do the assigned work yourself.
 - Talk to the owner in Hungarian. Write everything in the repository in English.
 - This repository is public. Never commit a real invoice, personal data, or content from the owner's private or employer projects. Private files go in `private/`, which git ignores; check `git status` before every commit.
 - Work on a branch and open a pull request. A sub-agent reviews it before merge. Never force push.

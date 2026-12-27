@@ -140,7 +140,7 @@ Suggested layout **[inference]**: `templates/invoice/<name>/<version>/` with `te
 
 EN 16931 is the European semantic invoice model; Peppol BIS Billing 3.0 is a freely readable usage specification of it with UBL syntax ([doc](https://docs.peppol.eu/poacc/billing/3.0/bis)). Use its *concepts*, not UBL's XML structure. Factur-X embeds invoice XML in a PDF and is worth a later look as an export; it was not researched further.
 
-A new edition, EN 16931-1:2026, was approved in March 2026 and is not backward compatible, while Peppol stays on the 2017 edition for now. Reported changes include decimals by currency instead of a fixed two, half-up rounding, and an exchange-rate field. This comes from a vendor article, not the standard itself: <https://econnect.eu/en/docs/knowledge/document-formats/formats/en-16931-2026-wijzigingen>. **Consequence:** store a schema version and a rounding policy, and do not hard-code two decimals.
+A new edition, EN 16931-1:2026, was approved in March 2026 and is not backward compatible, while Peppol stays on the 2017 edition for now; the article expects Peppol BIS 4.0 in production in 2027. Reported changes include decimals by currency instead of a fixed two, half-up rounding, and an exchange-rate field. This comes from a vendor article, not the standard itself: <https://econnect.eu/en/docs/knowledge/document-formats/formats/en-16931-2026-wijzigingen>. **Consequence:** store a schema version and a rounding policy, and do not hard-code two decimals.
 
 ### 4.2 Concepts to adopt
 
@@ -186,12 +186,12 @@ A hidden field exists in `Invoice` but not on the PDF, so the parser cannot retu
 
 Source unless noted: VAT Act (2007. evi CXXVII. torveny), text dated 2026-12-01, <https://njt.jog.gov.hu/jogszabaly/2007-127-00-00>.
 
-- **Mandatory content (section 169):** issue date; unique serial number; seller tax number; names and addresses of both parties; description and quantity; supply date if different from the issue date; taxable amount, net unit price and any discount not in the unit price; VAT rate; VAT charged.
+- **Mandatory content (section 169):** issue date; unique serial number; seller tax number; names and addresses of both parties; description and quantity; supply date if different from the issue date; taxable amount, net unit price and any discount not in the unit price (quantity and unit price only where a natural unit exists); VAT rate; VAT charged; the fiscal representative's name, address and tax number where there is one. New vehicles need extra data.
 - **Buyer tax number:** the first eight digits for a domestic taxable buyer when the seller is established in Hungary; the buyer's tax number also for reverse charge and intra-Community supply.
 - **Mandatory phrases where they apply:** "pénzforgalmi elszámolás" (cash accounting), "önszámlázás" (self-billing), "fordított adózás" (reverse charge), margin-scheme phrases, and a reference for exemption.
 - **Dual currency (section 172):** on domestic supplies the VAT charged must be shown in HUF even when everything else is in a foreign currency. Only the VAT amount is required in HUF.
 - **Exchange rate (sections 80 and 80/A):** a licensed domestic bank's foreign-currency selling rate, or by prior notice the MNB rate, or the ECB rate. Store rate, source and date; the generator must not fetch rates.
-- **Simplified invoice (section 176):** allowed in listed cases, including up to the equivalent of EUR 100. It shows the gross amount and a percentage contained in it, and in that case VAT must *not* be shown. The model needs a `simplified` mode.
+- **Simplified invoice (section 176):** allowed in listed cases, including up to the equivalent of EUR 100. In cases (1) a, b and d it shows the gross amount and a percentage contained in it, and VAT must *not* be shown. Cases c and e show the consideration without a percentage. Some supplies are excluded from the EUR 100 case. The model needs the simplified case, not just one flag.
 - **Language (section 178):** Hungarian or any living foreign language.
 - **Tax number format:** 8-digit core number, 1-digit VAT code, 2-digit county code ([NAV schema](https://github.com/nav-gov-hu/Online-Invoice/blob/master/src/schemas/nav/gov/hu/OSA/invoiceBase.xsd)), usually printed `12345678-2-41`. Store the parts, plus a separate EU VAT number (`HU12345678`) and group number. A check-digit rule was not verified.
 - **Precision:** NAV allows up to 18 digits with 2 decimals for amounts, and 6 decimals for the exchange rate ([data schema](https://github.com/nav-gov-hu/Online-Invoice/blob/master/src/schemas/nav/gov/hu/OSA/invoiceData.xsd)).
@@ -233,7 +233,7 @@ Mitigation:
 
 1. **UI delivery:** is a local or hosted render endpoint acceptable (recommended), or is a static site without a server a hard requirement? The latter means giving up HTML templates or CLI parity.
 2. **Template naming:** neutral names in the public repo (recommended), or `stripe` / `wise` with the risk above?
-3. **Uploads in v1:** only repository templates and local CLI files (recommended), or uploads through a hosted UI, which needs the full isolation in 3.2?
+3. **Uploads in v1:** only repository templates and local CLI files (recommended), or uploads through a hosted UI, which needs the full isolation in 3.2? The recommendation would postpone the owner's requirement to upload templates from the UI.
 4. **Reproducibility target:** normalised byte equality in one pinned container plus text equality elsewhere (recommended), or text and position equality only?
 5. **Hungarian scope in v1:** full mandatory content with dual-currency VAT (recommended), or simple international invoices first?
 6. **Rounding default:** EN 16931 line-then-total (recommended) or Wise-style total-only, with the other as an option?

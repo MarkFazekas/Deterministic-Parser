@@ -30,10 +30,17 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: uvx gitlint@0.19.1 --commits "$BASE..$HEAD"
       # Pull requests are squash-merged, so the title becomes the commit title on main.
+      # gitlint skips merge, revert and fixup titles unless told otherwise.
       - name: Lint the pull request title
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
-        run: printf '%s\n' "$PR_TITLE" | uvx gitlint@0.19.1
+        run: >-
+          printf '%s\n' "$PR_TITLE" | uvx gitlint@0.19.1
+          -c general.ignore-merge-commits=false
+          -c general.ignore-revert-commits=false
+          -c general.ignore-fixup-commits=false
+          -c general.ignore-fixup-amend-commits=false
+          -c general.ignore-squash-commits=false
 
   # The only required status check: new jobs are added to `needs`.
   ci-ok:
