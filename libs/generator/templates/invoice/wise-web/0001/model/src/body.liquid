@@ -1,5 +1,8 @@
 <header class="header">
   <h1>Invoice</h1>
+  {%- if logo != blank %}
+  <img class="logo" src="{{ logo }}" alt="Logo">
+  {%- endif %}
   <dl class="fields">
     <div><dt>INVOICE NUMBER</dt><dd>{{ invoiceNumber }}</dd></div>
     <div><dt>DATE OF ISSUE</dt><dd>{{ issueDate }}</dd></div>
@@ -22,7 +25,7 @@
     <tbody>
       {%- for item in items %}
       <tr>
-        <td>{{ item.description }}</td>
+        <td><span>{{ item.description }}</span></td>
         <td>{{ item.unitCost }}</td>
         <td>{{ item.quantity }}</td>
         <td>{{ item.amount }}</td>
@@ -38,11 +41,14 @@
       {%- endif %}
     </div>
     <dl class="totals">
-      <div><dt>SUBTOTAL</dt><dd>{{ subtotal }}</dd></div>
-      <div><dt>(TAX RATE)</dt><dd>0 %</dd></div>
-      <div><dt>TAX</dt><dd>$ 0</dd></div>
-      <div><dt>SHIPPING</dt><dd>$ 0</dd></div>
-      <div class="total"><dt>INVOICE TOTAL</dt><dd>{{ total }}</dd></div>
+      <div><dt>SUBTOTAL</dt><dd class="money">{{ subtotal }}</dd></div>
+      {%- if discount != blank %}
+      <div><dt>DISCOUNT</dt><dd class="money">{{ discount }}</dd></div>
+      {%- endif %}
+      <div><dt>(TAX RATE)</dt><dd>{{ taxRate }}</dd></div>
+      <div><dt>TAX</dt><dd class="money">{{ tax }}</dd></div>
+      <div><dt>SHIPPING</dt><dd class="money">{{ shipping }}</dd></div>
+      <div class="total"><dt>INVOICE TOTAL</dt><dd class="money">{{ total }}</dd></div>
     </dl>
   </div>
 </main>

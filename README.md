@@ -4,7 +4,7 @@ Turns born-digital (not scanned) PDF files into structured data with a library o
 
 A separate generator fills HTML + CSS templates to make PDF invoices, both for real use and as test data for the parser.
 
-The generator is under construction. Its command line fills the first template, Wise Web, with basic fields in US dollars, and prints an HTML document. The PDF comes next. Its [web page](https://markfazekas.github.io/Deterministic-Parser/) has no form yet.
+The generator is under construction. Its command line fills the first template, Wise Web, and prints an HTML document. The PDF comes next. Its [web page](https://markfazekas.github.io/Deterministic-Parser/) has no form yet.
 
 ## Set up
 
@@ -30,6 +30,7 @@ The first command lists the available templates, one per line. The second fills 
 {
   "template": "invoice/wise-web/0001",
   "currency": "USD",
+  "settings": { "rounding": "match-wise", "dateFormat": "DD/MM/YYYY" },
   "invoiceNumber": "INV-2026-0417",
   "purchaseOrder": "PO-88231",
   "issueDate": "2026-12-27",
@@ -37,12 +38,28 @@ The first command lists the available templates, one per line. The second fills 
   "companyDetails": "Brightwater Widgets LLC\nbilling@brightwater.example.com",
   "billTo": "Northfield Test Industries Inc.\n200 Sample Avenue",
   "items": [{ "description": "Consulting services (hourly)", "unitCost": "95", "quantity": "7.5" }],
+  "discount": "50",
+  "taxRate": "8.25",
+  "shipping": "24.90",
   "terms": "Payment is due within 15 days.",
   "bankDetails": "Example Bank (fictional)\nAccount number: 000000000000"
 }
 ```
 
-Only `template` and `currency` are required. A missing `unitCost` or `quantity` counts as 0. Numbers are written as strings, so that they stay exact.
+Only `template` and `currency` are required, and a missing number counts as 0. Numbers are written as strings, so that they stay exact. The template offers the [active currencies](libs/generator/shared/src/lib/currency.ts) of the original. `discount` and `shipping` cannot have more decimals than the currency; `unitCost` can.
+
+`logo` is a PNG or JPEG image of up to 5 MB and 5000 x 5000 pixels, written as a data URL: `data:image/png;base64,...`. It prints at the top right with its longer side at 40 mm.
+
+The settings start as in the original:
+
+| Setting      | Value         | Effect                                                                                                        |
+| ------------ | ------------- | ------------------------------------------------------------------------------------------------------------- |
+| `rounding`   | `match-wise`  | The default. Rounds only when printing, and prints like Wise: line amounts unrounded, whole amounts as `$ 50` |
+|              | `per-line`    | Rounds each line and the tax, then adds the rounded amounts                                                   |
+|              | `at-end`      | Rounds only when printing, so printed amounts can differ from the total by a cent                             |
+| `dateFormat` | `DD/MM/YYYY`  | The default, `27/12/2026`                                                                                     |
+|              | `YYYY-MM-DD`  | `2026-12-27`                                                                                                  |
+|              | `DD MMM YYYY` | `27 Dec 2026`                                                                                                 |
 
 `npm run -s cli -- help` shows all commands. The CLI is built first if needed. Results go to the standard output, messages to the standard error.
 

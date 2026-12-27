@@ -7,8 +7,10 @@ Each template version is one Nx project in `<document type>/<name>/<version>/mod
 | File in `src`         | Content                                                                                             |
 | --------------------- | --------------------------------------------------------------------------------------------------- |
 | `lib/input.ts`        | The input schema (Zod): fields, limits and error messages                                           |
+| `lib/settings.ts`     | The settings, each with the original's way as its default                                           |
+| `lib/logo.ts`         | Checks an embedded image: real file type, size and dimensions                                       |
 | `lib/calculation.ts`  | Exact decimal arithmetic with Big.js; it rounds only where the specification says so                |
-| `lib/format.ts`       | Numbers, money and dates as the original prints them                                                |
+| `lib/format.ts`       | Numbers, money and dates as the original or the settings want them                                  |
 | `lib/presentation.ts` | Calculates and formats: turns the input into the finished values of the body                        |
 | `body.liquid`         | The content of `<body>` in [Liquid](https://liquidjs.com). It only places values, repeats and hides |
 | `styles.css`          | The design, measured from the original                                                              |
@@ -27,7 +29,8 @@ The core does the rest: it finds the template by the `template` field of the doc
 
 - Lint bans `Number`, `Intl`, `Date` and similar, because the output must not depend on the machine.
 - A model also runs in the browser, so it cannot use Node APIs.
-- The body has no script and the CSS no web address. A value never goes into a style or a URL.
+- The body has no script and the CSS no web address. A value never goes into a style or a URL, except an image that the input schema has checked.
+- Take decimals and symbols from [`currency.ts`](../shared/src/lib/currency.ts) in `shared`. Where the symbol goes is up to the template.
 - A value missing from the presentation and an unknown filter are errors. An empty string is true in Liquid: compare with `blank`.
 - Reject a field that the template does not print yet. Ignoring it would hide a mistake.
 - Name the original font first and the free one second. The free one needs the same letter widths, or lines break elsewhere.
