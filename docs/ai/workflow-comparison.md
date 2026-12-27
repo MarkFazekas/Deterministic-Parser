@@ -31,7 +31,7 @@ These come from the owner's rules or are proposals, and need their own setup: st
 ### Contracts
 
 1. **Which side owns the JSON contract?** The generator core is TypeScript, but the brief asks for Pydantic JSON input. Proposal: Pydantic is the source, a contract file is exported and committed, the Zod schemas are generated from it, and CI fails on drift. Then generator input and parser output can share one invoice model. The cost is a small Python package during the generator phase.
-2. **How does the UI make its PDF?** The owner wants it to work standalone and to be able to use the CLI's renderer. Proposal: the shared core fills the template in both cases; standalone, the browser's own print function makes the PDF. Browser and print settings then shift the layout, so test PDFs must come from both paths. See [invoice generator and rendering](research/invoice-generator-and-rendering.md).
+2. **How does the UI make its PDF?** The owner wants it to work standalone and to be able to use the CLI's renderer. Proposal: the shared core fills the template in both cases; standalone, the browser's own print function makes the PDF. Browser and print settings then shift the layout, so test PDFs must come from both paths. Proposal: Playwright produces the print variants (paper size, margins, scale, browser header and footer) in CI, and a few PDFs printed by hand confirm that they are realistic. See [invoice generator and rendering](research/invoice-generator-and-rendering.md).
 
 ### Vocabulary
 
@@ -47,9 +47,9 @@ These come from the owner's rules or are proposals, and need their own setup: st
 
 7. **Which UI framework?** The TypeScript reference uses Angular. Proposal: Angular, so that its lint setup carries over.
 8. **Licence.** The repository is public and has none, so nobody else may reuse the code. The Python reference uses MIT.
-9. **Fonts.** If a protected font turns up, what replaces it, given that a different font moves the characters? Segoe UI, common in Word invoices, is a likely first case; check whether Selawik is a free match with the same widths.
+9. **Fonts.** Which free font stands in for each protected one? Check whether Selawik has the same widths as Segoe UI. A renderer in WSL or a container does not see the Windows fonts unless it is given access. Proposal: templates name the original font first and the free one second, only the free font is in the repository, and CI and committed test PDFs use only the free font.
 10. **Missing data.** Proposal: the currency is mandatory, and the UI warns when seller tax number, tax or payment details are missing.
-11. **OCR later.** Neural OCR would put AI into the product. Proposal: keep it a separate, optional step in front of the parser.
+11. **Error kinds.** The calling service will send failed files to OCR, which helps only when the text is missing or unreadable, not when the layout is unknown. Proposal: from its first version the core's error says which of these happened, and results that went through OCR are marked.
 
 ### Tooling
 
