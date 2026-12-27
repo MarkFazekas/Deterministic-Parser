@@ -1,0 +1,17 @@
+<h1 class="heading">Choose a template</h1>
+<p class="introduction">Fill in a template and get a proper invoice PDF. Your data never leaves your computer.</p>
+@if (templates().length > 0) {
+<mat-nav-list aria-label="Templates" class="templates">
+  @for (template of templates(); track template.path) {
+  <a mat-list-item [routerLink]="template.path">{{ template.label }}</a>
+  }
+</mat-nav-list>
+} @else {
+<section class="empty">
+  <svg aria-hidden="true" class="empty-icon" viewBox="0 0 24 24">
+    <path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 15h6M9 18h3" />
+  </svg>
+  <h2 class="empty-heading">No templates yet</h2>
+  <p class="empty-text">The first invoice template will appear here soon.</p>
+</section>
+}

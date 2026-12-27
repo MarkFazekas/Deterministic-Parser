@@ -1,0 +1,19 @@
+{
+  "name": "generator-ui-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/generator-ui-e2e/src",
+  "projectType": "application",
+  "tags": ["type:e2e"],
+  "implicitDependencies": ["generator-ui"],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": { "command": "tsc -p {projectRoot}/tsconfig.json" }
+    },
+    "e2e": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["generator-ui:build"],
+      "options": { "command": "playwright test -c {projectRoot}/playwright.config.mts" }
+    }
+  }
+}
