@@ -20,25 +20,28 @@ function decimalSchema(maxIntegerDigits: number): z.ZodString {
 
 /** Free text. HTML cannot carry control characters other than tabs and line breaks, nor half surrogate pairs. */
 const textSchema = z
-  .string()
+  .string({ error: 'Must be text in quotes' })
   .regex(/^(?:[^\p{Cc}\p{Cs}]|[\t\n\r])*$/u, { error: 'Must not contain control characters or broken Unicode' });
 
 const dateSchema = z.iso.date({ error: 'Must be an existing date in the form "2026-12-27"' });
 
 /** Like the original, an unfinished item counts a missing number as zero. */
-const itemSchema = z.strictObject({
-  description: textSchema.default(''),
-  unitCost: decimalSchema(12).default('0'),
-  quantity: decimalSchema(9).default('0'),
-});
+const itemSchema = z.strictObject(
+  {
+    description: textSchema.default(''),
+    unitCost: decimalSchema(12).default('0'),
+    quantity: decimalSchema(9).default('0'),
+  },
+  { error: 'Must be an item in curly brackets, such as { "description": "Widget", "unitCost": "5" }' },
+);
+
+const logoFormatError =
+  'Must be a PNG or JPEG image that starts with "data:image/png;base64," or "data:image/jpeg;base64,"';
 
 /** An image as a data URL, so that one file holds the whole invoice. */
 const logoSchema = z
-  .string()
-  .regex(logoPrefix, {
-    error: 'Must be a PNG or JPEG image that starts with "data:image/png;base64," or "data:image/jpeg;base64,"',
-    abort: true,
-  })
+  .string({ error: logoFormatError })
+  .regex(logoPrefix, { error: logoFormatError, abort: true })
   .superRefine((dataUrl, context) => {
     const message = findLogoProblem(dataUrl);
     if (message === undefined) {
@@ -59,7 +62,7 @@ const fieldsSchema = z.strictObject({
   dueDate: dateSchema.optional(),
   companyDetails: textSchema.default(''),
   billTo: textSchema.default(''),
-  items: z.array(itemSchema).default([]),
+  items: z.array(itemSchema, { error: 'Must be a list of items in square brackets' }).default([]),
   discount: decimalSchema(12).default('0'),
   taxRate: decimalSchema(3).default('0'),
   shipping: decimalSchema(12).default('0'),
@@ -80,10 +83,11 @@ export const invoiceInputSchema = fieldsSchema.superRefine((input, context) => {
     context.addIssue({ code: 'custom', path: [field], message });
   }
   const { discount, subtotal } = calculateAmounts(input);
-  if (discount.lte(subtotal)) {
+  const printedSubtotal = subtotal.round(decimals, Big.roundHalfUp);
+  if (discount.lte(printedSubtotal)) {
     return;
   }
-  const message = `Must not be larger than the subtotal, which is ${subtotal.toFixed()}`;
+  const message = `Must not be larger than the subtotal, which is ${printedSubtotal.toFixed(decimals)}`;
   context.addIssue({ code: 'custom', path: ['discount'], message });
 });
 

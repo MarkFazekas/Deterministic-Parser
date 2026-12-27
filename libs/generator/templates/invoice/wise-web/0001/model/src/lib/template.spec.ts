@@ -82,6 +82,24 @@ describe('input', () => {
     expect(problemPaths({ settings: { banner: true } })).toStrictEqual(['settings']);
   });
 
+  it.each([
+    { fields: { terms: null }, message: 'Must be text in quotes' },
+    { fields: { items: {} }, message: 'Must be a list of items in square brackets' },
+    {
+      fields: { items: ['Widget'] },
+      message: 'Must be an item in curly brackets, such as { "description": "Widget", "unitCost": "5" }',
+    },
+    { fields: { logo: 1 }, message: expect.stringContaining('Must be a PNG or JPEG image') as string },
+    {
+      fields: { settings: 'per-line' },
+      message: 'Must be settings in curly brackets, such as { "rounding": "per-line" }',
+    },
+    { fields: { settings: { rounding: null } }, message: 'Must be "match-wise", "per-line" or "at-end"' },
+    { fields: { settings: { dateFormat: 1 } }, message: 'Must be "DD/MM/YYYY", "YYYY-MM-DD" or "DD MMM YYYY"' },
+  ])('says what belongs in $fields', ({ fields, message }) => {
+    expect(wiseWeb0001.inputSchema.safeParse({ ...required, ...fields }).error?.issues).toMatchObject([{ message }]);
+  });
+
   it('allows a discount up to the subtotal', () => {
     const items = [{ unitCost: '10.555', quantity: '3' }];
 
@@ -89,12 +107,23 @@ describe('input', () => {
     expect(problemPaths({ items, currency: 'KWD', discount: '31.666' })).toStrictEqual(['discount']);
   });
 
-  it('compares the discount with the subtotal of the chosen rounding', () => {
+  it.each([
+    { rounding: 'match-wise', tax: '$ 0', cents: '' },
+    { rounding: 'at-end', tax: '$ 0.00', cents: '.00' },
+    { rounding: 'per-line', tax: '$ 0.00', cents: '.00' },
+  ])('allows a discount of the whole printed subtotal with $rounding', ({ rounding, tax, cents }) => {
     const items = [{ unitCost: '10.555', quantity: '3' }];
-    const outcome = wiseWeb0001.inputSchema.safeParse({ ...required, items, discount: '31.67' });
+    const outcome = wiseWeb0001.inputSchema.safeParse({
+      ...required,
+      items,
+      discount: '31.68',
+      settings: { rounding },
+    });
 
-    expect(outcome.error?.issues[0]?.message).toBe('Must not be larger than the subtotal, which is 31.665');
-    expect(problemPaths({ items, discount: '31.67', settings: { rounding: 'per-line' } })).toStrictEqual([]);
+    expect(outcome.error?.issues[0]?.message).toBe('Must not be larger than the subtotal, which is 31.67');
+    expect(present({ items, discount: '31.67', taxRate: '10', shipping: '7', settings: { rounding } })).toMatchObject({
+      values: { subtotal: '$ 31.67', tax, total: `US$ 7${cents}` },
+    });
   });
 
   it.each([

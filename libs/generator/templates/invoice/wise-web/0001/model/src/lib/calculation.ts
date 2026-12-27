@@ -52,7 +52,9 @@ export function calculateAmounts(input: CalculationInput): InvoiceAmounts {
   const discount = new Big(input.discount);
   const taxRate = new Big(input.taxRate);
   const shipping = new Big(input.shipping);
-  const taxable = subtotal.minus(discount);
+  const afterDiscount = subtotal.minus(discount);
+  // A discount of the whole printed subtotal can exceed the exact one by a fraction of a cent.
+  const taxable = afterDiscount.lt(0) ? new Big(0) : afterDiscount;
   // Big.js rounds divisions, so the percentage is a multiplication.
   const tax = round(taxable.times(taxRate).times('0.01'));
   return { items, subtotal, discount, taxRate, tax, shipping, total: taxable.plus(tax).plus(shipping) };

@@ -17,6 +17,8 @@
     "fpdf",
     "gitlint",
     "htmlcov",
+    "idat",
+    "iend",
     "ihdr",
     "knip",
     "liquidjs",
