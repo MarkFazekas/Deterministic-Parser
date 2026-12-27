@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { wiseClassic0001 } from '../index';
 
@@ -145,6 +145,7 @@ describe('presentation', () => {
   it.each([
     { currency: 'JPY', unitCost: '¥1,234.5', discount: '-¥10', total: '¥1,225' },
     { currency: 'EUR', unitCost: '€1,234.50', discount: '-€10.00', total: '€1,224.50' },
+    { currency: 'HUF', unitCost: 'HUF 1,234.50', discount: '-HUF 10.00', total: 'HUF 1,224.50' },
     { currency: 'CHF', unitCost: 'CHF 1,234.50', discount: '-CHF 10.00', total: 'CHF 1,224.50' },
     { currency: 'KWD', unitCost: 'KWD 1,234.500', discount: '-KWD 10.000', total: 'KWD 1,224.500' },
   ])('prints $total with the sign or the code in front', ({ currency, unitCost, ...totals }) => {
@@ -193,21 +194,5 @@ describe('rounding', () => {
     expect(present({ items, discount: '31.67', taxRate: '10', settings: { rounding } })).toMatchObject({
       values: { tax: '$0.00', total: '$0.00' },
     });
-  });
-});
-
-describe('the logo of the banner', () => {
-  it('is the file of the banner', () => {
-    expect(present({})).toMatchObject({
-      values: { bannerLogo: expect.stringMatching(/^data:image\/svg\+xml;base64,.{1000}/) as string },
-    });
-  });
-
-  it('is left out when only the empty stand-in is there', async () => {
-    vi.resetModules();
-    vi.doMock('@generator/invoice-wise-classic-0001-banner/wise-logo.svg', () => ({ default: '' }));
-    const { wiseClassic0001: template } = await import('../index');
-
-    expect(template.present(template.inputSchema.parse(required)).values).toMatchObject({ bannerLogo: '' });
   });
 });

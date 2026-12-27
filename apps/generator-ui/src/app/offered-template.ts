@@ -9,21 +9,19 @@ export type TemplatePages = Readonly<Record<string, PageLoader>>;
 /** A template version the user can open. */
 export interface OfferedTemplate {
   readonly path: string;
-  readonly label: string;
+  /** The document type for people, such as `Bank Statement`. */
+  readonly documentType: string;
+  /** Name and version for people, such as `Wise Web / 0001`. */
+  readonly name: string;
   readonly loadPage: PageLoader;
 }
 
 /** Names the template versions that have a page; one without a page works in the CLI only. */
 export function offerTemplates(pages: TemplatePages): OfferedTemplate[] {
-  return Object.entries(pages).map(([path, loadPage]) => ({ path, label: labelOf(path), loadPage }));
-}
-
-/** Names a template version for people, such as `Invoice / Wise Web / 0001`. */
-function labelOf(path: string): string {
-  return path
-    .split('/')
-    .map((slug) => toTitle(slug))
-    .join(' / ');
+  return Object.entries(pages).map(([path, loadPage]) => {
+    const [documentType = '', ...name] = path.split('/').map((slug) => toTitle(slug));
+    return { path, documentType, name: name.join(' / '), loadPage };
+  });
 }
 
 /** Turns `wise-web` into `Wise Web`. */

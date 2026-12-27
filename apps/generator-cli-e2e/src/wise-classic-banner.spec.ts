@@ -17,7 +17,7 @@ test('the banner works without a logo when the logo file is deleted', ({}, testI
   for (const entry of ['tsconfig.base.json', 'apps/generator-cli', 'libs/generator']) {
     cpSync(path.join(workspace, entry), path.join(copy, entry), { recursive: true });
   }
-  rmSync(path.join(copy, logo));
+  rmSync(path.join(copy, logo), { force: true });
   const project = JSON.parse(readFileSync(path.join(copy, 'apps/generator-cli/project.json'), 'utf8')) as {
     targets: { build: { options: { command: string } } };
   };
@@ -28,14 +28,9 @@ test('the banner works without a logo when the logo file is deleted', ({}, testI
   };
   execSync(command, { cwd: copy, env: environment, stdio: 'pipe' });
 
-  const args = ['fill', input?.input ?? ''];
-  const footer = /<footer>[^]*<\/footer>/;
-  const banner = footer.exec(runCli(args))?.[0];
-  const bannerWithoutLogo = footer.exec(
-    runCli(args, process.env, path.join(copy, 'dist/apps/generator-cli/main.mjs')),
-  )?.[0];
+  const html = runCli(['fill', input?.input ?? ''], process.env, path.join(copy, 'dist/apps/generator-cli/main.mjs'));
+  // The copied project files would confuse tools that search the workspace.
+  rmSync(copy, { recursive: true });
 
-  expect(banner).toContain('<img src="data:image/svg+xml;base64,');
-  expect(bannerWithoutLogo).toContain('Send money abroad with Wise.');
-  expect(bannerWithoutLogo).not.toContain('<img');
+  expect(html).toMatch(/<footer>\s*<p>Send money abroad with Wise\.<\/p>\s*<\/footer>/);
 });

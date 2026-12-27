@@ -22,9 +22,11 @@ const otherFields = new Set([
 
 /** Collects the texts of an input document. */
 function findTexts(value: unknown): string[] {
-  return typeof value === 'string' ? [value] : Object.entries(value as object)
-    .filter(([key]) => !otherFields.has(key))
-    .flatMap(([, entry]) => findTexts(entry));
+  return typeof value === 'string'
+    ? [value]
+    : Object.entries(value as object)
+        .filter(([key]) => !otherFields.has(key))
+        .flatMap(([, entry]) => findTexts(entry));
 }
 
 for (const { name, input, pdf } of findSamples()) {

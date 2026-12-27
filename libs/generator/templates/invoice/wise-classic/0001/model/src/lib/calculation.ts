@@ -1,6 +1,7 @@
-import { type CurrencyCode, getCurrency } from '@generator/shared';
+import { currencyDecimals } from '@generator/shared';
 import Big from 'big.js';
 
+import type { CurrencyCode } from './currency';
 import type { Rounding } from './settings';
 
 /** What the calculation needs from an input document; every number is a decimal string. */
@@ -26,7 +27,7 @@ export interface InvoiceAmounts {
  * the amounts are exact, because Big.js multiplies and adds without rounding.
  */
 export function calculateAmounts(input: CalculationInput): InvoiceAmounts {
-  const { decimals } = getCurrency(input.currency);
+  const decimals = currencyDecimals[input.currency];
   const round = (amount: Big): Big =>
     input.settings.rounding === 'per-line' ? amount.round(decimals, Big.roundHalfUp) : amount;
   const items = input.items.map((item) => ({ ...item, amount: round(new Big(item.unitCost).times(item.quantity)) }));

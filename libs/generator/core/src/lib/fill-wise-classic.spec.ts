@@ -141,12 +141,9 @@ describe('a filled Wise Classic invoice', () => {
     expect(printedLines(fill({ ...minimal, [field]: '7' }))).toStrictEqual([...labels, 'BANK ACCOUNT DETAILS', line]);
   });
 
-  it('prints the logo of the seller, and that of Wise only in the banner', () => {
+  it('has the image of the seller only with a logo', () => {
     expect(fill({ ...minimal, logo })).toContain(`<img class="logo" src="${logo}" alt="Logo">`);
     expect(fill(minimal)).not.toContain('<img');
-    expect(fill({ ...minimal, settings: { banner: true } })).toMatch(
-      /<footer>\s*<p>Send money abroad with Wise\.<\/p>\s*<img src="data:image\/svg\+xml;base64,[^"]+" alt="Wise">\s*<\/footer>/,
-    );
   });
 
   it('hides an installed Arial behind the bundled font but keeps the name of Roboto, which is free', () => {

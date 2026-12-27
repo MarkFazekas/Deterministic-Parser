@@ -28,7 +28,7 @@ export default {
     'selector-pseudo-element-disallowed-list': ['ng-deep'],
   },
   overrides: [
-    // An invoice template copies the colours of its original and loads nothing.
+    // A template copies the colours of its original and loads nothing.
     ...(templateStyles.length > 0
       ? [
           {

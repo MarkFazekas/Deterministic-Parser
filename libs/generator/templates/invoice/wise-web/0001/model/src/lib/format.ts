@@ -1,7 +1,7 @@
-import type { Currency } from '@generator/shared';
 import { formatFixed, formatNumber } from '@generator/shared/model';
 import Big from 'big.js';
 
+import type { Currency } from './currency';
 import type { Rounding } from './settings';
 
 /** Puts the symbol before formatted digits, as in `$ 24.90`, and a code that stands in for it after them. */

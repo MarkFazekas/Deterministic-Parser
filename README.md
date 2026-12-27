@@ -2,9 +2,9 @@
 
 Turns born-digital (not scanned) PDF files into structured data with a library of versioned schemas. No AI runs in the product: the same file always gives the same answer.
 
-A separate generator fills HTML + CSS templates to make PDF invoices, both for real use and as test data for the parser.
+A separate generator fills HTML + CSS templates to make PDF documents, both for real use and as test data for the parser. Invoices come first; other document types follow.
 
-The generator is under construction. Its command line turns a JSON file into a PDF with two templates, Wise Web and Wise Classic. Its [web page](https://markfazekas.github.io/Deterministic-Parser/) has the form of Wise Web and shows the amounts while you type; it cannot make the PDF yet.
+The generator is under construction. Its command line turns a JSON file into a PDF with two templates, Wise Web and Wise Classic. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the form of Wise Web and shows the amounts while you type; it cannot make the PDF yet.
 
 ## Set up
 
@@ -50,7 +50,7 @@ The commands list the available templates, print what a template accepts, check 
 }
 ```
 
-Only `template` and `currency` are required, and a missing number counts as 0. Numbers are written as strings, so that they stay exact. A file has at most 10 million characters. The template offers the [active currencies](libs/generator/shared/src/lib/currency.ts) of the original. `discount` and `shipping` cannot have more decimals than the currency; `unitCost` can.
+Only `template` and `currency` are required, and a missing number counts as 0. Numbers are written as strings, so that they stay exact. A file has at most 10 million characters. The template offers the [active currencies](libs/generator/templates/invoice/wise-web/0001/model/src/lib/currency.ts) of the original. `discount` and `shipping` cannot have more decimals than the currency; `unitCost` can.
 
 `logo` is a PNG or JPEG image of up to 5 MB and 5000 x 5000 pixels, written as a data URL: `data:image/png;base64,...`. It prints at the top right with its longer side at 40 mm.
 
@@ -125,7 +125,11 @@ npm start
 
 This serves the UI at <http://localhost:4200> and reloads it on every change.
 
-A push to `main` that changes `apps/generator-ui`, `libs/generator`, the dependencies or the shared build configuration publishes the UI to GitHub Pages; a change to unit tests alone does not. Paths in the build are relative, so the same files work under any address.
+## Publish
+
+`npx nx build site` puts the published site together in `dist/apps/site`: a start page, and each app in its own folder, such as `generator/`. All paths are relative, so the same files work under any address. A push to `main` that changes `apps/site`, `apps/generator-ui`, `libs/generator`, the dependencies or the shared build configuration publishes the site to GitHub Pages; a change to unit tests alone does not.
+
+To add an app, change only `apps/site` (copy the build in `project.json`, link it on the start page) and the paths that start [`pages.yml`](.github/workflows/pages.yml).
 
 ## Check a change
 
@@ -163,14 +167,15 @@ To add a sample, write `samples/<name>/input.json` in the folder of the template
 | `apps/generator-cli`       | The command line, a thin adapter over the core                                         |
 | `apps/generator-cli-e2e`   | Tests of the built CLI with the sample pairs, and the command that makes them          |
 | `apps/generator-ui`        | The UI shell: template picker and the frame around each page                           |
-| `apps/generator-ui-e2e`    | Browser tests of the UI                                                                |
+| `apps/generator-ui-e2e`    | Browser tests of the UI, as a part of the published site                               |
+| `apps/site`                | The published site: its start page, and the build that puts the apps beside it         |
 | `libs/generator/core`      | Validates a document and fills its template, free of any framework, DOM or Node API    |
 | `libs/generator/renderer`  | Turns an HTML document into a PDF with Chromium                                        |
 | `libs/generator/shared`    | The template contract, and building blocks for template models                         |
 | `libs/generator/templates` | The templates, with a [guide for template authors](libs/generator/templates/README.md) |
 | `tools`                    | Our own lint rules and the project boundaries                                          |
 
-The picker offers the templates that have a page in `apps/generator-ui/src/app/template-pages.ts`. The names there are all that the start page downloads; a page and its model come when the user opens it. So the shell must not import `@generator/core`, which holds every template. The shell moves the focus to the `h1` of an opened page, so every page needs one from the start.
+The picker offers the templates that have a page in `apps/generator-ui/src/app/template-pages.ts`, grouped by document type. The names there are all that the start page downloads; a page and its model come when the user opens it. So the shell must not import `@generator/core`, which holds every template. The shell moves the focus to the `h1` of an opened page, so every page needs one from the start.
 
 ## Project tags
 
@@ -185,6 +190,7 @@ The tags in `project.json` decide which rules a project gets and what it may imp
 | `type:page`     | Angular page of a template                            | `shared`, `model`            |
 | `type:cli`      | Command line                                          | `shared`, `core`, `renderer` |
 | `type:app`      | UI shell                                              | `shared`, `core`, `page`     |
+| `type:site`     | Published site                                        | nothing                      |
 | `type:e2e`      | Browser and CLI end-to-end tests                      | `shared`, `core`             |
 | `type:tool`     | Workspace tooling                                     | nothing                      |
 

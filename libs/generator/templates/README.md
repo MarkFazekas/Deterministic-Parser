@@ -9,6 +9,8 @@ Each template version has two Nx projects in `<document type>/<name>/<version>`:
 | `lib/input.ts`        | The input schema (Zod): fields, limits, error messages and descriptions                             |
 | `lib/settings.ts`     | The settings, each with the original's way as its default                                           |
 | `lib/calculation.ts`  | Exact decimal arithmetic with Big.js; it rounds only where the specification says so                |
+| `lib/currency.ts`     | The currencies that the template offers, with its symbols                                           |
+| `lib/format.ts`       | Only formats that the original has and `shared` lacks                                               |
 | `lib/presentation.ts` | Calculates and formats: turns the input into the finished values of the body                        |
 | `lib/review.ts`       | Only with a page: the amounts and all problems of an unfinished document, although a field is wrong |
 | `body.liquid`         | The content of `<body>` in [Liquid](https://liquidjs.com). It only places values, repeats and hides |
@@ -32,7 +34,7 @@ The page is an Angular component with its own fields, built with [signal forms](
 ## Add a template version
 
 1. Copy the project files of an existing model. Change the name in `project.json` and `vitest.config.mts`, and the `template:` tag in `project.json`.
-2. Add its import path to `tsconfig.base.json`, and the template to the list in [`registry.ts`](../core/src/lib/registry.ts).
+2. Add its import path to `tsconfig.base.json`, and the template to the list in [`templates.ts`](../core/src/lib/templates.ts).
 3. Add [sample pairs](../../../README.md#sample-pairs) in `samples` next to `model`: only required fields, every field with a logo, long unbroken words, each setting, currencies with 0, 2 and 3 decimals, and one named `several-pages`, which is also printed without backgrounds.
 4. Test calculation, formats and validation in the model, and the filled document in the core, with its order, hostile text and valid HTML. Test the page breaks in [`generator-cli-e2e`](../../../apps/generator-cli-e2e/src/wise-classic-pages.spec.ts). The tests of the core and the CLI that list all templates need the new name.
 5. For the UI, copy a `page` in the same way and add it to [`template-pages.ts`](../../../apps/generator-ui/src/app/template-pages.ts). Test it in the browser, in a folder of [`generator-ui-e2e`](../../../apps/generator-ui-e2e/src/invoice-wise-web-0001).
@@ -43,11 +45,11 @@ The page is an Angular component with its own fields, built with [signal forms](
 - Look for mixed fonts: Wise Classic prints some numbers in Roboto and the others in Arial.
 - Give an optional part a minimum height where the rest must keep its place without it.
 - Decide what happens to the longest number that the input schema allows, because a column of the original may be only 48 pt wide.
-- A company's logo is one file that can be deleted without another change; see the [banner](invoice/wise-classic/0001/model/src/banner/README.md) of Wise Classic. An `.svg` file is imported as Base64, like a font.
+- A company's logo is one file that can be deleted without a change of code; see the [banner](invoice/wise-classic/0001/model/src/banner/README.md) of Wise Classic. An `.svg` file is imported as Base64, like a font.
 
 ## Pages
 
-An invoice has no length limit, so a template must break well anywhere. [`styles.css`](invoice/wise-web/0001/model/src/styles.css) of Wise Web shows how, with print CSS only:
+A document has no length limit, so a template must break well anywhere. [`styles.css`](invoice/wise-web/0001/model/src/styles.css) of Wise Web shows how, with print CSS only:
 
 - `break-inside: avoid` on table rows and on the totals. A block that is taller than a page is still split. Chromium repeats the `thead` by itself.
 - A block beside a longer one, such as the totals beside the terms, needs `align-items: start`. Stretched, it would be as long as its neighbour and could not stay together.
@@ -61,7 +63,7 @@ An invoice has no length limit, so a template must break well anywhere. [`styles
 - Lint bans `Number`, `Intl`, `Date` and similar, because the output must not depend on the machine.
 - A model also runs in the browser, so it cannot use Node APIs.
 - The body has no script and the CSS no web address. A value never goes into a style or a URL, except an image that the input schema has checked.
-- Take decimals and symbols from [`currency.ts`](../shared/src/lib/currency.ts) in `shared`. Where the symbol goes is up to the template.
+- Take the decimals of a currency from [`currency.ts`](../shared/src/lib/currency.ts) in `shared`. Which currencies a template offers, their symbols and where these go is up to the template.
 - A value missing from the presentation and an unknown filter are errors. An empty string is true in Liquid: compare with `blank`.
 - Describe the document and every field with `.meta()`, for a reader who has never seen the template: meaning, format, an example, and what is printed without it. The CLI prints this as JSON Schema, which leaves out every `refine` and `superRefine` without a warning, so state such a rule in the description of its field.
 - Reject a field that the template does not print yet. Ignoring it would hide a mistake.

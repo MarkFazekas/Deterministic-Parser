@@ -7,11 +7,11 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('shows the templates and the disclaimer', async ({ page }) => {
-  await expect(page).toHaveTitle('Invoice generator');
+  await expect(page).toHaveTitle('Document Generator');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose a template');
-  await expect(page.getByRole('navigation', { name: 'Templates' }).getByRole('link')).toHaveText([
-    'Invoice / Wise Web / 0001',
-  ]);
+  const templates = page.getByRole('navigation', { name: 'Templates' });
+  await expect(templates.getByRole('heading', { level: 2 })).toHaveText(['Invoice']);
+  await expect(templates.getByRole('link')).toHaveText(['Wise Web / 0001']);
   await expect(page.locator('footer')).toHaveText('Not certified invoicing software.');
 });
 
@@ -28,7 +28,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
 test('opens the start page by keyboard, with a visible focus', async ({ page }) => {
   await page.goto('./#/unknown');
-  const home = page.getByRole('link', { name: 'Invoice generator' });
+  const home = page.getByRole('link', { name: 'Document Generator' });
 
   await page.keyboard.press('Tab');
   await expect(home).toBeFocused();

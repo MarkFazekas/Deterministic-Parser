@@ -1,10 +1,7 @@
-import { wiseClassic0001 } from '@generator/invoice-wise-classic-0001-model';
-import { wiseWeb0001 } from '@generator/invoice-wise-web-0001-model';
 import { formatTemplateId, type Template, type TemplateId } from '@generator/shared';
 
 import type { Failure } from './problem';
-
-const templates: readonly Template[] = [wiseClassic0001, wiseWeb0001];
+import { templates } from './templates';
 
 /** Every template version the generator can fill. */
 export function listTemplates(): readonly TemplateId[] {

@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { App } from './app';
 import { createRoutes } from './app.routes';
-import type { OfferedTemplate, PageLoader } from './offered-template';
+import { type OfferedTemplate, offerTemplates, type PageLoader } from './offered-template';
 import { templatePages } from './template-pages';
 
 @Component({
@@ -17,7 +17,7 @@ import { templatePages } from './template-pages';
 class ExamplePage {}
 
 const loadPage = vi.fn<PageLoader>();
-const example: OfferedTemplate = { path: 'invoice/example/0001', label: 'Invoice / Example / 0001', loadPage };
+const [example] = offerTemplates({ 'invoice/example/0001': loadPage }) as [OfferedTemplate];
 
 beforeEach(() => {
   loadPage.mockReset().mockResolvedValue(ExamplePage);
@@ -41,11 +41,42 @@ describe('without templates', () => {
   });
 });
 
+describe('with several document types', () => {
+  const templates = offerTemplates({
+    'invoice/example/0001': loadPage,
+    'terms-of-service/example/0001': loadPage,
+    'invoice/example/0002': loadPage,
+  });
+
+  it('groups the templates by document type', async () => {
+    const app = await openApp(templates);
+    const entries = Array.from(app.querySelectorAll(':scope main h2, :scope main a'), (entry) => [
+      entry.tagName,
+      entry.textContent.trim(),
+    ]);
+
+    expect(entries).toStrictEqual([
+      ['H2', 'Invoice'],
+      ['A', 'Example / 0001'],
+      ['A', 'Example / 0002'],
+      ['H2', 'Terms Of Service'],
+      ['A', 'Example / 0001'],
+    ]);
+  });
+
+  it('opens a template that is not an invoice', async () => {
+    const app = await openApp(templates, '/terms-of-service/example/0001');
+
+    expect(app.querySelector('h1')?.textContent).toBe('Example form');
+    expect(TestBed.inject(Title).getTitle()).toBe('Terms Of Service / Example / 0001 - Document Generator');
+  });
+});
+
 describe('with a template', () => {
   it('lists it without loading its page', async () => {
     const app = await openApp([example]);
 
-    expect(app.querySelector(':scope main a')?.textContent.trim()).toBe('Invoice / Example / 0001');
+    expect(app.querySelector(':scope main a')?.textContent.trim()).toBe('Example / 0001');
     expect(app.textContent).not.toContain('No templates yet');
     expect(loadPage).not.toHaveBeenCalled();
   });
@@ -59,7 +90,7 @@ describe('with a template', () => {
       expect(document.activeElement?.textContent).toBe('Example form');
     });
     expect(loadPage).toHaveBeenCalledOnce();
-    expect(TestBed.inject(Title).getTitle()).toBe('Invoice / Example / 0001 - Invoice generator');
+    expect(TestBed.inject(Title).getTitle()).toBe('Invoice / Example / 0001 - Document Generator');
   });
 
   it('returns to the list from an unknown address', async () => {
@@ -82,7 +113,7 @@ describe('with a template', () => {
 });
 
 it.each(Object.entries(templatePages))('loads the page of %s, with a heading', async (path, loadRealPage) => {
-  const app = await openApp([{ path, label: path, loadPage: loadRealPage }], `/${path}`);
+  const app = await openApp(offerTemplates({ [path]: loadRealPage }), `/${path}`);
 
   expect(app.querySelectorAll('h1')).toHaveLength(1);
 });

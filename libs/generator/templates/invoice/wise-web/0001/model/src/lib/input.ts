@@ -1,9 +1,10 @@
-import { currencyCodes, formatTemplateId, getCurrency, type TemplateId } from '@generator/shared';
+import { formatTemplateId, type TemplateId } from '@generator/shared';
 import { countDecimals, dateSchema, decimalSchema, logoSchema, textSchema } from '@generator/shared/model';
 import Big from 'big.js';
 import * as z from 'zod';
 
 import { calculateAmounts } from './calculation';
+import { currencyCodes, getCurrency } from './currency';
 import { settingsSchema } from './settings';
 
 /** The name of this template version. */

@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const url = 'http://127.0.0.1:4300/Deterministic-Parser/';
+const url = 'http://127.0.0.1:4300/Deterministic-Parser/generator/';
 const isCi = process.env['CI'] !== undefined;
 
 export default defineConfig({

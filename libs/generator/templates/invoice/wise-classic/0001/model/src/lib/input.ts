@@ -1,9 +1,10 @@
-import { currencyCodes, formatTemplateId, getCurrency, type TemplateId } from '@generator/shared';
+import { currencyDecimals, formatTemplateId, type TemplateId } from '@generator/shared';
 import { countDecimals, dateSchema, decimalSchema, logoSchema, textSchema } from '@generator/shared/model';
 import Big from 'big.js';
 import * as z from 'zod';
 
 import { calculateAmounts } from './calculation';
+import { currencyCodes } from './currency';
 import { settingsSchema } from './settings';
 
 /** The name of this template version. */
@@ -177,7 +178,7 @@ export type InvoiceInput = z.output<typeof invoiceInputSchema>;
 
 /** Checks the decimals of the discount, and compares it with the subtotal as it is printed. */
 function findDiscountProblems(input: InvoiceInput): string[] {
-  const { decimals } = getCurrency(input.currency);
+  const decimals = currencyDecimals[input.currency];
   const subtotal = calculateAmounts(input).subtotal.round(decimals, Big.roundHalfUp);
   return [
     ...(countDecimals(input.discount) > decimals
