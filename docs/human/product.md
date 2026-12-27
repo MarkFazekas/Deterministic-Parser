@@ -28,6 +28,11 @@ Order of work: the generator first, then the parser once the generator produces 
 - Hungarian invoice rules are not part of it. The fields of a template for the Hungarian tax authority's online invoicing tool are worked out when the owner brings an example.
 - Later: a full terms and conditions editor with pagination.
 
+### Second milestone
+
+- The second document type is the transaction statement, after a real example the owner supplied.
+- The bank's name is input and its logo is picked by the user, so that a statement of any bank can be made, Revolut's included.
+
 ### Templates
 
 - Templates are organised as type / template / version. The order of work:
