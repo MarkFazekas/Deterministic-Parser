@@ -1,0 +1,14 @@
+<header>
+  <mat-toolbar class="toolbar">
+    <a class="product-name" routerLink="/">Invoice generator</a>
+  </mat-toolbar>
+</header>
+<main #main class="page">
+  @if (failedUrl(); as url) {
+  <gen-load-error [url]="url" />
+  }
+  <router-outlet (activate)="focusHeading()" />
+</main>
+<footer class="footer">
+  <p class="disclaimer">Not certified invoicing software.</p>
+</footer>
