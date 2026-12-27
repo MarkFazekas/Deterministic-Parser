@@ -55,7 +55,7 @@ Only `template` and `currency` are required. A missing `unitCost` or `quantity` 
 | 3         | Invalid input; each problem is on its own line with the field's path          |
 | 4         | The PDF could not be made, for example because it took longer than 30 seconds |
 
-A PDF from the CLI always embeds the bundled free font, so it looks the same on every machine. The HTML document prefers the original font, such as Arial, where it is installed.
+A PDF from the CLI uses the bundled free font even where the original, such as Arial, is installed. Characters that the bundled font lacks, such as Chinese, Hebrew or emoji, come from the fonts of the machine, so they can look different elsewhere. The HTML document prefers the original font where it is installed.
 
 ## Check a change
 
@@ -80,7 +80,7 @@ A comment that switches a rule off must state its reason after `--`, for example
 
 ## Sample pairs
 
-`npm run samples` makes the PDF of every sample pair again, and leaves a file alone when only its date would change. Run it after a change that alters a PDF, look at the new files and commit them. The end-to-end test compares text, page count, paper size and embedded fonts with the committed PDF.
+`npm run samples` makes the PDF of every sample pair again, and leaves a file alone when only its date would change. Run it after a change that alters a PDF, look at the new files and commit them. It prints what changed in each sample: text, page count, paper size, fonts, or only the layout. The end-to-end test compares text, page count, paper size and embedded fonts with the committed PDF.
 
 To add a sample, write `samples/<name>/input.json` in the folder of the template version, next to `model`, and run the command. It becomes a test by itself. Use fictional data only.
 

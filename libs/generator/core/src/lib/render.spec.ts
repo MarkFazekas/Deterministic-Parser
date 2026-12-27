@@ -18,11 +18,15 @@ describe('mistakes in a template', () => {
 });
 
 describe('bundled fonts only', () => {
-  it('keeps the name of a font that stands in for no other', () => {
-    const fonts = [{ family: 'Free', weight: 400, woff2: '' }] as const;
+  it.each([
+    { name: 'takes the name of the original that a font stands in for', standsInFor: 'Protected', family: 'Protected' },
+    { name: 'keeps the name of a font that stands in for no other', standsInFor: undefined, family: 'Free' },
+  ])('$name', ({ standsInFor, family }) => {
+    const fonts = [
+      { family: 'Free', weight: 400, woff2: '', ...(standsInFor !== undefined && { standsInFor }) },
+    ] as const;
+    const html = renderDocument({ body: '', styles: '', fonts }, { title: '', values: {} }, { bundledFontsOnly: true });
 
-    expect(
-      renderDocument({ body: '', styles: '', fonts }, { title: '', values: {} }, { bundledFontsOnly: true }),
-    ).toContain('@font-face { font-family: "Free"');
+    expect(html).toContain(`@font-face { font-family: "${family}"`);
   });
 });

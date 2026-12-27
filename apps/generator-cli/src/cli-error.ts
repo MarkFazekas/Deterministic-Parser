@@ -8,9 +8,6 @@ export type ExitCode = (typeof exitCodes)[keyof typeof exitCodes];
 export class CliError extends Error {
   readonly exitCode: ExitCode;
 
-  /**
-   *
-   */
   /** Takes the exit code of the process and the message to print. */
   constructor(exitCode: ExitCode, message: string) {
     super(message);

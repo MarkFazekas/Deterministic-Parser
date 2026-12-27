@@ -31,4 +31,4 @@ The core does the rest: it finds the template by the `template` field of the doc
 - The body has no script and the CSS no web address. A value never goes into a style or a URL.
 - A value missing from the presentation and an unknown filter are errors. An empty string is true in Liquid: compare with `blank`.
 - Reject a field that the template does not print yet. Ignoring it would hide a mistake.
-- Name the original font first and the free one second. The free one needs the same letter widths, or lines break elsewhere. List the pair in `originalFonts` of [`render.ts`](../core/src/lib/render.ts); otherwise an installed original gets into the PDFs of the CLI.
+- Name the original font first and the free one second. The free one needs the same letter widths, or lines break elsewhere. Name the original in `standsInFor` too; otherwise an installed original gets into the PDFs of the CLI.

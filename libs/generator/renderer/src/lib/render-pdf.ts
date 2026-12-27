@@ -5,7 +5,7 @@ const maxLength = 20_000_000;
 
 /** Limits that a caller may tighten. */
 export interface PdfOptions {
-  /** Milliseconds for starting the browser, and again for making the PDF. */
+  /** Milliseconds for the whole rendering, from the start of the browser. */
   readonly timeLimit?: number;
 }
 
@@ -17,15 +17,19 @@ export async function renderPdf(html: string, { timeLimit = 30_000 }: PdfOptions
   if (html.length > maxLength) {
     throw new Error(`The document is longer than ${String(maxLength)} characters`);
   }
+  const start = performance.now();
   const browser = await chromium.launch({
     // Hinting depends on the machine, moves the letters and so changes the line breaks.
     args: ['--font-render-hinting=none'],
     timeout: timeLimit,
   });
   const { promise: tooLate, reject } = Promise.withResolvers<never>();
-  const timer = setTimeout(() => {
-    reject(new Error(`Making the PDF took longer than ${String(timeLimit / 1000)} s`));
-  }, timeLimit);
+  const timer = setTimeout(
+    () => {
+      reject(new Error(`Making the PDF took longer than ${String(timeLimit / 1000)} s`));
+    },
+    timeLimit - (performance.now() - start),
+  );
   try {
     return await Promise.race([printDocument(browser, html), tooLate]);
   } finally {

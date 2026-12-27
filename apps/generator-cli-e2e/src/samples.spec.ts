@@ -7,7 +7,7 @@ import { findSamples } from './samples.ts';
 const samples = findSamples();
 
 test('every template has a sample pair', () => {
-  const templates = runCli('list').trimEnd().split('\n');
+  const templates = runCli(['list']).trimEnd().split('\n');
   const templatesWithSample = samples.map(({ name }) => name.replace(/\/samples\/.*/, ''));
 
   expect(new Set(templatesWithSample)).toEqual(new Set(templates));
@@ -16,7 +16,7 @@ test('every template has a sample pair', () => {
 for (const { name, input, pdf } of samples) {
   test(`${name} has the committed text, pages, paper size and fonts`, async ({}, testInfo) => {
     const newPdf = testInfo.outputPath('output.pdf');
-    runCli('render', input, newPdf);
+    runCli(['render', input, newPdf]);
 
     expect(await readPdf(newPdf)).toEqual(await readPdf(pdf));
   });

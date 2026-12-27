@@ -14,12 +14,6 @@ const engine = new Liquid({
 // It would switch the escaping off; without it, a template that uses it fails.
 delete engine.filters['raw'];
 
-/**
- * The protected fonts that the bundled ones stand in for. A template names the original first, so that a machine that
- * has it uses it.
- */
-const originalFonts: Readonly<Record<string, string>> = { Arimo: 'Arial' };
-
 /** How a document is put together. */
 export interface RenderOptions {
   /**
@@ -35,7 +29,9 @@ export function renderDocument(
   { title, values }: Presentation,
   { bundledFontsOnly = false }: RenderOptions = {},
 ): string {
-  const fontFaces = bundledFontsOnly ? fonts.map((font) => underOriginalName(font)) : fonts;
+  const fontFaces = bundledFontsOnly
+    ? fonts.map((font) => ({ ...font, family: font.standsInFor ?? font.family }))
+    : fonts;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -53,10 +49,6 @@ ${fillLiquid(body, values)}</body>
 
 function fillLiquid(source: string, values: object): string {
   return String(engine.parseAndRenderSync(source, values));
-}
-
-function underOriginalName(font: FontFace): FontFace {
-  return { ...font, family: originalFonts[font.family] ?? font.family };
 }
 
 function fontFaceRule({ family, weight, woff2 }: FontFace): string {
