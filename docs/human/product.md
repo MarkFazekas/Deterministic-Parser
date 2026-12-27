@@ -1,6 +1,6 @@
 # Product requirements
 
-What the owner asked for, condensed from the kickoff brief of 2026-12-27. Only the owner's decisions and wishes belong here; findings and proposals live in [`docs/ai`](../ai/).
+What the owner asked for, condensed from the kickoff brief of 2026-12-27 and later decisions. Only the owner's decisions and wishes belong here; findings and proposals live in [`docs/ai`](../ai/).
 
 ## The parts
 
@@ -14,12 +14,26 @@ Order of work: the generator first, then the parser once the generator produces 
 
 - A TypeScript core, usable from a CLI and from a UI, by a human or by an AI.
 - Templates are organised as type / template / version, for example Invoice / Stripe / 0001, Invoice / Wise / 0001, Bank statement / Wise / 0001.
-- Users can upload an HTML + CSS template from the UI and from the CLI.
+- New templates are added to the repository in the dev loop, by a developer or an AI session. The UI offers the templates that exist, with their settings; it has no template upload.
+- The UI works standalone: a user can generate an invoice PDF with the UI alone. It can also use the CLI's renderer. The parser must read the PDFs of both.
+- PDFs from the same input do not have to be byte-identical.
 - A template can have settings that show or hide parts of the document.
 - Output is PDF only at first.
-- **First milestone:** a fully working, stateless invoice generator UI, comparable to the [Wise invoice generator](https://wise.com/us/invoice-generator/).
+- **First milestone:** a fully working, stateless invoice generator UI, better than the [Wise invoice generator](https://wise.com/us/invoice-generator/). Business partners should be able to send a proper PDF from it instead of a Word file.
 - Templates come from the Wise Word template the owner supplied, from templates found online, and from sanitised recreations of the owner's own invoices.
 - Later: a full terms and conditions editor with pagination. Not part of the first milestone.
+
+### Company designs
+
+- Templates follow the design of the real invoices and carry the company's name, because the parser has to recognise those layouts. The CSS is our own work, rebuilt from the extracted PDF data.
+- The logo can be chosen in the UI with a file picker. A company's logo is one separate file, so it can be deleted if the company objects. Anything else a company objects to is removed as well.
+- Protected fonts are dealt with when one actually turns up.
+- No "SAMPLE" mark is added, because it would get in the way of a later OCR step. The exception is a template whose real source document carries one.
+- The templates folder gets a `NOTES.md` with this text:
+
+> - These templates produce test data for the parser. They are not affiliated with or endorsed by the companies they are named after.
+> - They imitate the layout of real invoices but are not identical. Logos and proprietary fonts are replaced where they cannot be used, and all sample data is fictional.
+> - This is not certified invoicing software. It does not report to the Hungarian tax authority (NAV).
 
 ## Deterministic parser
 
