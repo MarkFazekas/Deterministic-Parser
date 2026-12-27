@@ -42,13 +42,14 @@ describe('input', () => {
     ]);
   });
 
-  it('says how to write a number', () => {
-    const { error } = wiseWeb0001.inputSchema.safeParse({ ...required, items: [{ unitCost: 5, quantity: '1' }] });
+  it.each([
+    [5, 'Must be a decimal number in quotes, such as "1249.50"'],
+    ['1,000', 'Must be a number such as 1249.50, without sign or thousands separator'],
+    ['1234567890', 'Must have at most 9 digits before the point and 6 after it'],
+  ])('says what is wrong with %j as a number', (quantity, message) => {
+    const { error } = wiseWeb0001.inputSchema.safeParse({ ...required, items: [{ quantity }] });
 
-    expect(error?.issues[0]?.message).toBe(
-      'Must be a decimal number in quotes, such as "1249.50", without sign, exponent or thousands separator, ' +
-        'with at most 12 digits before the point and 6 after it',
-    );
+    expect(error?.issues).toMatchObject([{ message }]);
   });
 
   it.each(['2026-02-29', '27/12/2026', '2026-12-27T00:00:00Z', '26-12-27', ''])('rejects %j as a date', (value) => {

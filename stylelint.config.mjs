@@ -20,7 +20,7 @@ export default {
     'max-nesting-depth': [3, { ignore: ['pseudo-classes'] }],
     'scale-unlimited/declaration-strict-value': [
       ['/color$/', 'fill', 'stroke', 'z-index', 'font', 'font-family', 'border-radius', 'box-shadow'],
-      { ignoreValues: ['currentColor', 'inherit', 'initial', 'unset', 'transparent', 'none', '0'] },
+      { ignoreValues: ['currentcolor', 'inherit', 'initial', 'unset', 'transparent', 'none', '0'] },
     ],
     'selector-max-compound-selectors': 3,
     'selector-max-id': 0,

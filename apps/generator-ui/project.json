@@ -27,16 +27,6 @@
             { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
           ]
         },
-        "example": {
-          "outputPath": "dist/apps/generator-ui-example",
-          "namedChunks": true,
-          "fileReplacements": [
-            {
-              "replace": "apps/generator-ui/src/app/template-pages.ts",
-              "with": "apps/generator-ui/src/example/template-pages.ts"
-            }
-          ]
-        },
         "development": {
           "optimization": false,
           "extractLicenses": false,

@@ -1,0 +1,59 @@
+.logo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.image,
+.placeholder {
+  box-sizing: border-box;
+  width: 7rem;
+  height: 5rem;
+  margin: 0;
+  border-radius: var(--mat-sys-corner-small);
+}
+
+// Shows the image on paper, because the invoice is white in the dark colours too.
+.image {
+  padding: 0.25rem;
+  color-scheme: light;
+  object-fit: contain;
+  background-color: var(--mat-sys-surface-bright);
+  border: 1px solid var(--mat-sys-outline-variant);
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+  border: 1px dashed var(--mat-sys-outline);
+}
+
+.side {
+  flex: 1 1 12rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hint {
+  margin: 0.5rem 0 0;
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.problem {
+  margin: 0.5rem 0 0;
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-error);
+  overflow-wrap: anywhere;
+
+  &:empty {
+    display: none;
+  }
+}

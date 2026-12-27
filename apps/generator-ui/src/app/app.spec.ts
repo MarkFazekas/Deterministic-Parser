@@ -1,20 +1,26 @@
-import type { Type } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { provideRouter, Router, withComponentInputBinding } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ExamplePage } from '../example/example-page';
-import { templatePages } from '../example/template-pages';
 import { App } from './app';
 import { createRoutes } from './app.routes';
-import { type OfferedTemplate, offerTemplates, type PageLoader } from './offered-template';
+import type { OfferedTemplate, PageLoader } from './offered-template';
+import { templatePages } from './template-pages';
+
+@Component({
+  selector: 'gen-example-page',
+  template: '<h1>Example form</h1>',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class ExamplePage {}
 
 const loadPage = vi.fn<PageLoader>();
 const example: OfferedTemplate = { path: 'invoice/example/0001', label: 'Invoice / Example / 0001', loadPage };
 
 beforeEach(() => {
-  loadPage.mockReset().mockResolvedValue(ExamplePage satisfies Type<unknown>);
+  loadPage.mockReset().mockResolvedValue(ExamplePage);
 });
 
 async function openApp(templates: readonly OfferedTemplate[], url = '/'): Promise<HTMLElement> {
@@ -75,10 +81,8 @@ describe('with a template', () => {
   });
 });
 
-it('offers the registered template of the example build', async () => {
-  const { listTemplates } = await import('@generator/core');
-  const [template] = offerTemplates(listTemplates(), templatePages);
+it.each(Object.entries(templatePages))('loads the page of %s, with a heading', async (path, loadRealPage) => {
+  const app = await openApp([{ path, label: path, loadPage: loadRealPage }], `/${path}`);
 
-  expect(template?.label).toBe('Invoice / Wise Web / 0001');
-  expect(await template?.loadPage()).toBe(ExamplePage);
+  expect(app.querySelectorAll('h1')).toHaveLength(1);
 });

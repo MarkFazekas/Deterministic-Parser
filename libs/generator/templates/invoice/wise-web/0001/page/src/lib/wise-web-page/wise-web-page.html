@@ -1,0 +1,113 @@
+<h1 class="title">Wise Web invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="invoice-heading">
+    <h2 id="invoice-heading" class="heading">Invoice</h2>
+    <div class="fields">
+      <gen-invoice-field label="Invoice number" [field]="form.invoiceNumber" [important]="true" />
+      <gen-invoice-field label="Purchase order" [field]="form.purchaseOrder" />
+      <gen-invoice-field
+        kind="date"
+        label="Date of issue"
+        [field]="form.issueDate"
+        [hint]="dates().issueDate && `Prints as ${dates().issueDate}`"
+      />
+      <gen-invoice-field
+        kind="date"
+        label="Due date"
+        [field]="form.dueDate"
+        [hint]="dates().dueDate && `Prints as ${dates().dueDate}`"
+      />
+      <gen-currency-field [field]="form.currency" />
+      <gen-logo-field [field]="form.logo" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="parties-heading">
+    <h2 id="parties-heading" class="heading">Parties</h2>
+    <div class="fields">
+      <gen-invoice-field
+        hint="Your name, address and contact"
+        kind="lines"
+        label="From"
+        [field]="form.companyDetails"
+        [important]="true"
+      />
+      <gen-invoice-field
+        hint="Your customer's name and address"
+        kind="lines"
+        label="Billed to"
+        [field]="form.billTo"
+        [important]="true"
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <gen-items-editor [amounts]="itemAmounts()" [items]="form.items" />
+  </section>
+
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">Totals</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-invoice-field kind="number" label="Discount" [field]="form.discount" [unit]="form.currency().value()" />
+        <gen-invoice-field
+          hint="Applies after the discount, not to shipping"
+          kind="number"
+          label="Tax rate"
+          unit="%"
+          [field]="form.taxRate"
+        />
+        <gen-invoice-field kind="number" label="Shipping" [field]="form.shipping" [unit]="form.currency().value()" />
+      </div>
+      <gen-invoice-totals [amounts]="amounts()" [preliminary]="hasWrongNumber()" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="payment-heading">
+    <h2 id="payment-heading" class="heading">Payment</h2>
+    <div class="fields">
+      <gen-invoice-field kind="lines" label="Terms" [field]="form.terms" />
+      <gen-invoice-field
+        hint="Bank, account number, IBAN or anything your customer needs to pay"
+        kind="lines"
+        label="Bank account details"
+        [field]="form.bankDetails"
+        [important]="true"
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="settings-heading">
+    <h2 id="settings-heading" class="heading">Settings</h2>
+    <div class="fields">
+      <mat-form-field>
+        <mat-label>Rounding</mat-label>
+        <select matNativeControl [formField]="form.settings.rounding">
+          @for (choice of roundingChoices; track choice[0]) {
+          <option [value]="choice[0]">{{ choice[1].label }}</option>
+          }
+        </select>
+        <mat-hint>{{ roundingHint() }}</mat-hint>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Date format</mat-label>
+        <select matNativeControl [formField]="form.settings.dateFormat">
+          @for (choice of dateFormatChoices; track choice[0]) {
+          <option [value]="choice[0]">{{ choice[1] }}</option>
+          }
+        </select>
+        @if (dates().issueDate) {
+        <mat-hint>Prints as {{ dates().issueDate }}</mat-hint>
+        }
+      </mat-form-field>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points [form]="form" />
+  </section>
+</form>

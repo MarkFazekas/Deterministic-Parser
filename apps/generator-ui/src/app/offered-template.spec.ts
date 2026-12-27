@@ -1,21 +1,20 @@
-import { describe, expect, it } from 'vitest';
+import { listTemplates } from '@generator/core';
+import { formatTemplateId } from '@generator/shared';
+import { expect, it } from 'vitest';
 
 import { offerTemplates, type PageLoader } from './offered-template';
+import { templatePages } from './template-pages';
 
 const loadPage: PageLoader = () => Promise.reject(new Error('Offering a template must not load its page'));
 
-describe('offerTemplates', () => {
-  it('gives a registered template with a page its path and a readable label', () => {
-    const templates = [{ documentType: 'invoice', name: 'some-design', version: '0001' }];
+it('gives a template with a page its path and a readable label', () => {
+  expect(offerTemplates({ 'invoice/some-design/0001': loadPage })).toStrictEqual([
+    { path: 'invoice/some-design/0001', label: 'Invoice / Some Design / 0001', loadPage },
+  ]);
+});
 
-    expect(offerTemplates(templates, { 'invoice/some-design/0001': loadPage })).toStrictEqual([
-      { path: 'invoice/some-design/0001', label: 'Invoice / Some Design / 0001', loadPage },
-    ]);
-  });
+it('offers only templates that the core can fill', () => {
+  const registered = listTemplates().map((template) => formatTemplateId(template));
 
-  it('leaves out a template without a page', () => {
-    const templates = [{ documentType: 'invoice', name: 'some-design', version: '0002' }];
-
-    expect(offerTemplates(templates, { 'invoice/some-design/0001': loadPage })).toStrictEqual([]);
-  });
+  expect(registered).toStrictEqual(expect.arrayContaining(Object.keys(templatePages)));
 });

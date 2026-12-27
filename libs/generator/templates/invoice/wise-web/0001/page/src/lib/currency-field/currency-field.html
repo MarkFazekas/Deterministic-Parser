@@ -1,0 +1,32 @@
+<mat-form-field class="field">
+  <mat-label>Currency</mat-label>
+  <input
+    #textField
+    matInput
+    type="text"
+    spellcheck="false"
+    [matAutocomplete]="currencies"
+    [value]="selectedLabel()"
+    (focus)="textField.select()"
+    (input)="query.set(textField.value)"
+    (blur)="leave(textField)"
+  />
+  @if (unmatched()) {
+  <mat-hint class="unmatched">No currency chosen for “{{ unmatched() }}”. Pick one from the list.</mat-hint>
+  } @else {
+  <mat-hint>Search by code or name</mat-hint>
+  }
+  <!-- Without a query, Enter must not choose the first currency of the whole list. -->
+  <mat-autocomplete
+    #currencies="matAutocomplete"
+    [autoActiveFirstOption]="query() !== ''"
+    [displayWith]="labelCurrency"
+    (optionSelected)="select($event.option.value)"
+  >
+    @for (option of options(); track option.code) {
+    <mat-option [value]="option.code">{{ option.label }}</mat-option>
+    } @empty {
+    <mat-option disabled>No such currency</mat-option>
+    }
+  </mat-autocomplete>
+</mat-form-field>

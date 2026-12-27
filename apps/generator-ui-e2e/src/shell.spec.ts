@@ -6,16 +6,19 @@ test.beforeEach(async ({ page }) => {
   await page.goto('./');
 });
 
-test('shows the empty template picker and the disclaimer', async ({ page }) => {
+test('shows the templates and the disclaimer', async ({ page }) => {
   await expect(page).toHaveTitle('Invoice generator');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose a template');
-  await expect(page.getByRole('heading', { name: 'No templates yet' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Templates' }).getByRole('link')).toHaveText([
+    'Invoice / Wise Web / 0001',
+  ]);
   await expect(page.locator('footer')).toHaveText('Not certified invoicing software.');
 });
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`has no accessibility violation in the ${colorScheme} colours`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
+    await expect(page.getByRole('navigation', { name: 'Templates' })).toBeVisible();
 
     const { violations } = await new AxeBuilder({ page }).analyze();
 

@@ -75,7 +75,7 @@ describe('logo', () => {
     { name: 'a PNG file cut inside its end', logo: dataUrl('png', png(4, 4).subarray(0, -1)) },
     { name: 'no bytes', logo: 'data:image/png;base64,' },
   ])('rejects $name', ({ logo }) => {
-    expect(problem(logo)).toBe('logo: Must be a real, complete PNG file, as its beginning says');
+    expect(problem(logo)).toBe('logo: Must be a real PNG file; this one is damaged, incomplete or of another type');
   });
 
   it.each([
@@ -83,7 +83,7 @@ describe('logo', () => {
     { name: 'a truncated JPEG file', logo: dataUrl('jpeg', jpeg(4, 4).subarray(0, -2)) },
     { name: 'a JPEG file without a frame', logo: jpegWithoutFrame },
   ])('rejects $name', ({ logo }) => {
-    expect(problem(logo)).toBe('logo: Must be a real, complete JPEG file, as its beginning says');
+    expect(problem(logo)).toBe('logo: Must be a real JPEG file; this one is damaged, incomplete or of another type');
   });
 
   it.each([png(0, 10), png(5001, 10), png(10, 4_294_967_295), jpeg(10, 0)])('rejects a senseless size', (file) => {
