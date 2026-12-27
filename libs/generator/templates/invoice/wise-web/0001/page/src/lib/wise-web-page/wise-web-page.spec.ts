@@ -246,15 +246,37 @@ describe('for the shell', () => {
     await type(field('Invoice number'), 'INV-1');
 
     expect(component().toDocument()).toMatchObject({ template: 'invoice/wise-web/0001', invoiceNumber: 'INV-1' });
-    expect(component().countErrors()).toBe(0);
+    expect(component().listErrors()).toStrictEqual([]);
   });
 
-  it('counts the errors and leads to the first', async () => {
+  it('lists the errors by the rows of the form, and leads to the first', async () => {
     await type(field('Shipping'), 'x');
     await type(field('Tax rate'), 'x');
+    await click('Add item');
+    await type(field('Unit cost', rows()[1]), 'x');
 
-    expect(component().countErrors()).toBe(2);
+    expect(component().listErrors()).toStrictEqual([['items', 1, 'unitCost'], ['taxRate'], ['shipping']]);
     component().focusFirstError();
-    expect(document.activeElement).toBe(field('Tax rate'));
+    expect(document.activeElement).toBe(field('Unit cost', rows()[1]));
+  });
+
+  it('fills in every field from a document', async () => {
+    const saved = {
+      template: 'invoice/wise-web/0001',
+      currency: 'EUR',
+      settings: { rounding: 'per-line', dateFormat: 'YYYY-MM-DD' },
+      logo: `data:image/png;base64,${pixel}`,
+      invoiceNumber: 'INV-1',
+      items: [{ description: 'Widget', unitCost: '12.50', quantity: '4' }],
+      taxRate: '8.25',
+    };
+    component().loadDocument(saved);
+    await settle();
+
+    expect(component().toDocument()).toStrictEqual(saved);
+    expect(field('Currency').value).toBe('EUR - Euro');
+    expect(field('Unit cost', rows()[0]).value).toBe('12.50');
+    expect(field('Date of issue').value).toBe('');
+    expect(page.querySelector('img')?.src).toBe(saved.logo);
   });
 });

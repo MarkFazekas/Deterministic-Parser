@@ -1,16 +1,16 @@
-import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { globSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import type { Page } from '@playwright/test';
 
 import { type Printout, recordPrintouts } from '../record-printouts';
+import { runCli } from '../run-cli';
+import { listSamples } from '../samples';
 import { expect, test } from '../test';
 import { fillForm, fillItem, item, type SampleInvoice } from './fill-form';
 
-const root = path.join(import.meta.dirname, '../../../..');
-const samples = globSync('libs/generator/templates/invoice/wise-web/0001/samples/*/input.json', { cwd: root });
+const samples = listSamples('invoice/wise-web/0001');
 
 // The trace recorder puts a script into every frame, which the frame for printing refuses with an error.
 test.use({ trace: 'off' });
@@ -26,12 +26,6 @@ async function printForm(page: Page): Promise<Printout> {
   await expect.poll(() => printouts.evaluate(({ length }) => length)).toBe(1);
   const [printout = { html: '', titles: [] }] = await printouts.jsonValue();
   return printout;
-}
-
-/** Fills the sample with the core, through the CLI. */
-function fillWithCore(file: string): string {
-  const program = path.join(root, 'dist/apps/generator-cli/main.mjs');
-  return execFileSync(process.execPath, [program, 'fill', path.join(root, file)], { encoding: 'utf8' });
 }
 
 /** Writes an HTML document as the browser does after reading it. */
@@ -51,12 +45,12 @@ function condense(html: string): string {
 
 for (const file of samples) {
   test(`prints ${path.basename(path.dirname(file))} exactly as the core fills it`, async ({ page }) => {
-    const invoice = JSON.parse(readFileSync(path.join(root, file), 'utf8')) as SampleInvoice;
+    const invoice = JSON.parse(readFileSync(file, 'utf8')) as SampleInvoice;
     test.slow((invoice.items?.length ?? 0) > 20, 'types many items');
     await fillForm(page, invoice);
 
     const { html } = await printForm(page);
-    const expected = await normalize(page, fillWithCore(file));
+    const expected = await normalize(page, runCli('fill', file));
     expect(condense(html)).toBe(condense(expected));
   });
 }

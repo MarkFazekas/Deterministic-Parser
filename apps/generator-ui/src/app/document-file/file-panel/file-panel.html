@@ -1,0 +1,14 @@
+<section class="panel" aria-labelledby="file-heading">
+  <h2 id="file-heading" class="heading">Continue later</h2>
+  <button matButton="filled" type="button" (click)="save()">Save to a file</button>
+  <p class="note" role="status">{{ savedAs() && `Saved as “${savedAs()}” in the downloads of your browser.` }}</p>
+  <gen-refusal [refusal]="refusal()" />
+  @if (hasErrors()) {
+  <button matButton type="button" (click)="page().focusFirstError()">Go to the first</button>
+  }
+  <p class="hint">
+    This page forgets everything when you leave it, and a PDF cannot be loaded again. The file keeps every field,
+    setting and image.
+  </p>
+  <gen-load-button class="load" />
+</section>

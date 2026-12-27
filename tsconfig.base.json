@@ -25,6 +25,7 @@
 
     "paths": {
       "@generator/core": ["./libs/generator/core/src/index.ts"],
+      "@generator/core/check-document": ["./libs/generator/core/src/lib/check-document.ts"],
       "@generator/core/fill-template": ["./libs/generator/core/src/lib/fill-template.ts"],
       "@generator/invoice-wise-web-0001-model": ["./libs/generator/templates/invoice/wise-web/0001/model/src/index.ts"],
       "@generator/invoice-wise-web-0001-page": ["./libs/generator/templates/invoice/wise-web/0001/page/src/index.ts"],

@@ -28,7 +28,9 @@ The page is an Angular component with its own fields, built with [signal forms](
 - It keeps the fields as typed and turns them into an input document without the empty ones (`lib/invoice-data.ts`).
 - It does not calculate, format or check anything itself: amounts, printed dates and messages come from the model.
 - An important field that is empty gets a warning, never an error.
-- It implements [`TemplatePage`](../shared/src/lib/template-page.ts), through which the shell makes the PDF: the template, the errors and the input document.
+- It implements [`TemplatePage`](../shared/src/lib/template-page.ts), through which the shell prints, saves and loads: the errors, the input document, and filling in the form from one.
+- What a loaded document leaves out stays empty in the form, also a date. Saving it again must give a document that prints the same.
+- Its `index.ts` exports the page, the template and the labels of all fields (`lib/labels.ts`), which the shell needs before the page is open. The form takes its labels from there too, so that a message names a field as the user sees it. A test of the shell fails when a field of the input schema has no label.
 - It has one `h1`, and its component prefix is `gen`.
 
 ## Add a template version

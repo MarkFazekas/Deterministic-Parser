@@ -25,6 +25,21 @@
   }
 }
 
+// Never hidden, because screen readers would miss the first text of a hidden status.
+.note {
+  margin: 0;
+  overflow-wrap: anywhere;
+
+  &:not(:empty) {
+    margin-top: 0.75rem;
+  }
+}
+
+.load {
+  display: block;
+  margin-top: 1rem;
+}
+
 @media (width >= 48rem) {
   .panel {
     padding: 1.5rem;

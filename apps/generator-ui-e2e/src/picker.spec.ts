@@ -16,21 +16,25 @@ test('opens a template by keyboard, with a visible focus that moves to the new h
 });
 
 test('downloads the code of a template only when it is opened', async ({ page }) => {
-  const scripts: string[] = [];
-  page.on('response', async (response) => {
+  const scripts: Promise<string>[] = [];
+  page.on('response', (response) => {
     if (response.url().endsWith('.js')) {
-      scripts.push(await response.text());
+      scripts.push(response.text());
     }
   });
-  // A message of the model.
-  const hasTemplate = (): boolean => scripts.some((script) => script.includes('Must not be larger than the subtotal'));
+  const hasTemplate = async (): Promise<boolean> => {
+    const texts = await Promise.all(scripts);
+    // A message of the model.
+    return texts.some((script) => script.includes('Must not be larger than the subtotal'));
+  };
 
   await page.goto('./');
   const link = page.getByRole('link', { name: 'Wise Web / 0001' });
   await expect(link).toBeVisible();
   await expect.poll(() => scripts.length).toBeGreaterThan(0);
-  expect(hasTemplate()).toBe(false);
+  expect(await hasTemplate()).toBe(false);
 
   await link.click();
-  await expect.poll(hasTemplate).toBe(true);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wise Web invoice');
+  expect(await hasTemplate()).toBe(true);
 });

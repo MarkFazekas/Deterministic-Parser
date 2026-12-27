@@ -1,14 +1,15 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, type DebugElement, getDebugNode, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
-import { provideRouter, Router, withComponentInputBinding } from '@angular/router';
-import type { Template, TemplatePage } from '@generator/shared';
+import { provideRouter, Router, RouteReuseStrategy, withComponentInputBinding } from '@angular/router';
+import type { FieldPath, Template, TemplatePage } from '@generator/shared';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as z from 'zod';
 
 import { App } from './app';
 import { createRoutes } from './app.routes';
-import { type OfferedTemplate, offerTemplates, type PageLoader } from './offered-template';
+import { NewPageStrategy } from './new-page-strategy';
+import { type FormLoader, type OfferedTemplate, offeredTemplates, offerTemplates } from './offered-template';
 import { templatePages } from './template-pages';
 
 const exampleTemplate: Template = {
@@ -26,21 +27,30 @@ const exampleTemplate: Template = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class ExamplePage implements TemplatePage {
-  readonly template = exampleTemplate;
-  readonly countErrors = (): number => 0;
+  readonly listErrors = (): readonly FieldPath[] => [];
   readonly focusFirstError = vi.fn<() => void>();
-  readonly toDocument = vi.fn<() => unknown>();
+  readonly text = signal('');
+  readonly toDocument = (): unknown => ({ template: 'invoice/example/0001', text: this.text() });
+  loadDocument(document: unknown): void {
+    this.text.set((document as { readonly text: string }).text);
+  }
 }
 
-const loadPage = vi.fn<PageLoader>();
-const [example] = offerTemplates({ 'invoice/example/0001': loadPage }) as [OfferedTemplate];
+const loadForm = vi.fn<FormLoader>();
+const [example] = offerTemplates({ 'invoice/example/0001': loadForm }) as [OfferedTemplate];
 
 beforeEach(() => {
-  loadPage.mockReset().mockResolvedValue(ExamplePage);
+  loadForm.mockReset().mockResolvedValue({ page: ExamplePage, template: exampleTemplate, labels: {} });
 });
 
 async function openApp(templates: readonly OfferedTemplate[], url = '/'): Promise<HTMLElement> {
-  TestBed.configureTestingModule({ providers: [provideRouter(createRoutes(templates), withComponentInputBinding())] });
+  TestBed.configureTestingModule({
+    providers: [
+      { provide: offeredTemplates, useValue: templates },
+      { provide: RouteReuseStrategy, useExisting: NewPageStrategy },
+      provideRouter(createRoutes(templates), withComponentInputBinding()),
+    ],
+  });
   const fixture = TestBed.createComponent(App);
   document.body.append(fixture.nativeElement as HTMLElement);
   await Promise.allSettled([TestBed.inject(Router).navigateByUrl(url)]);
@@ -59,14 +69,14 @@ describe('without templates', () => {
 
 describe('with several document types', () => {
   const templates = offerTemplates({
-    'invoice/example/0001': loadPage,
-    'terms-of-service/example/0001': loadPage,
-    'invoice/example/0002': loadPage,
+    'invoice/example/0001': loadForm,
+    'terms-of-service/example/0001': loadForm,
+    'invoice/example/0002': loadForm,
   });
 
   it('groups the templates by document type', async () => {
     const app = await openApp(templates);
-    const entries = Array.from(app.querySelectorAll(':scope main h2, :scope main a'), (entry) => [
+    const entries = Array.from(app.querySelectorAll(':scope mat-nav-list h2, :scope mat-nav-list a'), (entry) => [
       entry.tagName,
       entry.textContent.trim(),
     ]);
@@ -94,7 +104,7 @@ describe('with a template', () => {
 
     expect(app.querySelector(':scope main a')?.textContent.trim()).toBe('Example / 0001');
     expect(app.textContent).not.toContain('No templates yet');
-    expect(loadPage).not.toHaveBeenCalled();
+    expect(loadForm).not.toHaveBeenCalled();
   });
 
   it('loads its page when the user chooses it, and moves the focus to the heading', async () => {
@@ -105,7 +115,6 @@ describe('with a template', () => {
     await vi.waitFor(() => {
       expect(document.activeElement?.textContent).toBe('Example form');
     });
-    expect(loadPage).toHaveBeenCalledOnce();
     expect(app.querySelector(':scope gen-pdf-panel button')?.textContent).toBe('Print or save as PDF');
     expect(TestBed.inject(Title).getTitle()).toBe('Invoice / Example / 0001 - Document Generator');
   });
@@ -117,20 +126,91 @@ describe('with a template', () => {
   });
 
   it('says that its page could not be loaded until the next page opens', async () => {
-    loadPage.mockRejectedValue(new Error('missing file'));
+    loadForm.mockRejectedValue(new Error('missing file'));
     const app = await openApp([example], '/invoice/example/0001');
 
     expect(app.querySelector('[role="alert"]')?.textContent).toContain('This page could not be loaded');
 
     await TestBed.inject(Router).navigateByUrl('/');
     await vi.waitFor(() => {
-      expect(app.querySelector('[role="alert"]')).toBeNull();
+      expect(app.querySelector('gen-load-error')).toBeNull();
     });
   });
 });
 
-it.each(Object.entries(templatePages))('loads the page of %s, with a heading', async (path, loadRealPage) => {
-  const app = await openApp(offerTemplates({ [path]: loadRealPage }), `/${path}`);
+/** The open page of the example. */
+function page(app: HTMLElement): ExamplePage {
+  return (getDebugNode(app.querySelector('gen-example-page')) as DebugElement).componentInstance as ExamplePage;
+}
+
+function leave(): boolean {
+  return dispatchEvent(new Event('beforeunload', { cancelable: true }));
+}
+
+async function answer(name: string): Promise<void> {
+  await vi.waitFor(() => {
+    const buttons = [...document.querySelectorAll<HTMLElement>('gen-leave-dialog button')];
+    expect(buttons).toHaveLength(2);
+    buttons.find(({ textContent }) => textContent.trim() === name)?.click();
+  });
+}
+
+async function load(app: HTMLElement, document: object): Promise<void> {
+  const picker = app.querySelector<HTMLInputElement>(':scope gen-load-button input')!;
+  const files = [new File([JSON.stringify(document)], 'march.json')];
+  Object.defineProperty(picker, 'files', { value: files, configurable: true });
+  picker.dispatchEvent(new Event('change'));
+  await vi.waitFor(() => {
+    expect(app.querySelector('gen-example-page')).not.toBeNull();
+  });
+}
+
+describe('unsaved changes', () => {
+  const other = offerTemplates({ 'invoice/other/0001': loadForm });
+
+  it('do not exist in a new or loaded form', async () => {
+    const app = await openApp([example, ...other]);
+    await load(app, { template: 'invoice/other/0001', text: 'loaded' });
+
+    expect(page(app).text()).toBe('loaded');
+    expect(leave()).toBe(true);
+    await expect(TestBed.inject(Router).navigateByUrl('/')).resolves.toBe(true);
+  });
+
+  it('are kept or given up as the user answers, also when a file is loaded', async () => {
+    const app = await openApp([example, ...other], '/invoice/example/0001');
+    page(app).text.set('typed');
+    expect(leave()).toBe(false);
+
+    await load(app, { template: 'invoice/other/0001', text: 'loaded' });
+    await answer('Keep editing');
+    await vi.waitFor(() => {
+      expect(document.querySelector('gen-leave-dialog')).toBeNull();
+    });
+    expect(page(app).text()).toBe('typed');
+
+    await load(app, { template: 'invoice/example/0001', text: 'loaded' });
+    await answer('Discard changes');
+    await vi.waitFor(() => {
+      expect(page(app).text()).toBe('loaded');
+    });
+    expect(leave()).toBe(true);
+  });
+
+  it('are asked about once, although the user leaves twice', async () => {
+    const app = await openApp([example], '/invoice/example/0001');
+    page(app).text.set('typed');
+    const router = TestBed.inject(Router);
+    const attempts = [router.navigateByUrl('/'), router.navigateByUrl('/unknown')];
+    await answer('Discard changes');
+
+    await expect(Promise.all(attempts)).resolves.toStrictEqual([false, true]);
+    expect(app.querySelector('h1')?.textContent).toBe('Choose a template');
+  });
+});
+
+it.each(Object.entries(templatePages))('loads the page of %s, with a heading', async (path, loadRealForm) => {
+  const app = await openApp(offerTemplates({ [path]: loadRealForm }), `/${path}`);
 
   expect(app.querySelectorAll('h1')).toHaveLength(1);
 });

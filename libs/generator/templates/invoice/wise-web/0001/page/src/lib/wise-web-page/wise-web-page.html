@@ -4,17 +4,17 @@
   <section class="section" aria-labelledby="invoice-heading">
     <h2 id="invoice-heading" class="heading">Invoice</h2>
     <div class="fields">
-      <gen-invoice-field label="Invoice number" [field]="form.invoiceNumber" [important]="true" />
-      <gen-invoice-field label="Purchase order" [field]="form.purchaseOrder" />
+      <gen-invoice-field [label]="labels.invoiceNumber" [field]="form.invoiceNumber" [important]="true" />
+      <gen-invoice-field [label]="labels.purchaseOrder" [field]="form.purchaseOrder" />
       <gen-invoice-field
         kind="date"
-        label="Date of issue"
+        [label]="labels.issueDate"
         [field]="form.issueDate"
         [hint]="dates().issueDate && `Prints as ${dates().issueDate}`"
       />
       <gen-invoice-field
         kind="date"
-        label="Due date"
+        [label]="labels.dueDate"
         [field]="form.dueDate"
         [hint]="dates().dueDate && `Prints as ${dates().dueDate}`"
       />
@@ -29,14 +29,14 @@
       <gen-invoice-field
         hint="Your name, address and contact"
         kind="lines"
-        label="From"
+        [label]="labels.companyDetails"
         [field]="form.companyDetails"
         [important]="true"
       />
       <gen-invoice-field
         hint="Your customer's name and address"
         kind="lines"
-        label="Billed to"
+        [label]="labels.billTo"
         [field]="form.billTo"
         [important]="true"
       />
@@ -52,15 +52,25 @@
     <h2 id="totals-heading" class="heading">Totals</h2>
     <div class="fields">
       <div class="column">
-        <gen-invoice-field kind="number" label="Discount" [field]="form.discount" [unit]="form.currency().value()" />
+        <gen-invoice-field
+          kind="number"
+          [label]="labels.discount"
+          [field]="form.discount"
+          [unit]="form.currency().value()"
+        />
         <gen-invoice-field
           hint="Applies after the discount, not to shipping"
           kind="number"
-          label="Tax rate"
           unit="%"
+          [label]="labels.taxRate"
           [field]="form.taxRate"
         />
-        <gen-invoice-field kind="number" label="Shipping" [field]="form.shipping" [unit]="form.currency().value()" />
+        <gen-invoice-field
+          kind="number"
+          [label]="labels.shipping"
+          [field]="form.shipping"
+          [unit]="form.currency().value()"
+        />
       </div>
       <gen-invoice-totals [amounts]="amounts()" [preliminary]="hasWrongNumber()" />
     </div>
@@ -69,11 +79,11 @@
   <section class="section" aria-labelledby="payment-heading">
     <h2 id="payment-heading" class="heading">Payment</h2>
     <div class="fields">
-      <gen-invoice-field kind="lines" label="Terms" [field]="form.terms" />
+      <gen-invoice-field kind="lines" [label]="labels.terms" [field]="form.terms" />
       <gen-invoice-field
         hint="Bank, account number, IBAN or anything your customer needs to pay"
         kind="lines"
-        label="Bank account details"
+        [label]="labels.bankDetails"
         [field]="form.bankDetails"
         [important]="true"
       />
@@ -84,7 +94,7 @@
     <h2 id="settings-heading" class="heading">Settings</h2>
     <div class="fields">
       <mat-form-field>
-        <mat-label>Rounding</mat-label>
+        <mat-label>{{ labels['settings.rounding'] }}</mat-label>
         <select matNativeControl [formField]="form.settings.rounding">
           @for (choice of roundingChoices; track choice[0]) {
           <option [value]="choice[0]">{{ choice[1].label }}</option>
@@ -93,7 +103,7 @@
         <mat-hint>{{ roundingHint() }}</mat-hint>
       </mat-form-field>
       <mat-form-field>
-        <mat-label>Date format</mat-label>
+        <mat-label>{{ labels['settings.dateFormat'] }}</mat-label>
         <select matNativeControl [formField]="form.settings.dateFormat">
           @for (choice of dateFormatChoices; track choice[0]) {
           <option [value]="choice[0]">{{ choice[1] }}</option>
