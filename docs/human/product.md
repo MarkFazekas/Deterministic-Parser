@@ -36,7 +36,7 @@ Order of work: the generator first, then the parser once the generator produces 
 ### Templates
 
 - Templates are organised as type / template / version. The order of work:
-  1. Invoice / Wise Word / 0001, from the Word file the owner supplied.
+  1. Invoice / Wise Classic / 0001. It comes from the Word file the owner supplied; the output is a PDF like that of every template.
   2. Invoice / Wise Web / 0001, from the Wise web generator.
   3. Stripe.
   4. Templates recreated from invoices the owner received, translated to English where needed, with fictional data.
@@ -45,8 +45,8 @@ Order of work: the generator first, then the parser once the generator produces 
 - A new design is a new template version. A field that is only sometimes shown on the same design is a setting.
 - The layout of a released version changes only to fix a wrong copy of the original.
 - Templates do not copy the defects of the original.
-- Dates in both Wise templates print in the original's format by default, 27/12/2026 for Wise Web and 12/27/2026 for Wise Word. The user can choose another format, but a template never offers the other's slash format, because the parser must be able to read a date in only one way. The paper size stays the original's: A4 for Wise Web, US Letter for Wise Word.
-- **Wise Word:** the "Send money abroad with Wise." banner is a setting, off by default.
+- Dates in both Wise templates print in the original's format by default, 27/12/2026 for Wise Web and 12/27/2026 for Wise Classic. The user can choose another format, but a template never offers the other's slash format, because the parser must be able to read a date in only one way. The paper size stays the original's: A4 for Wise Web, US Letter for Wise Classic.
+- **Wise Classic:** the "Send money abroad with Wise." banner is a setting, off by default. The Wise logo in it is in the repository, so that the original can be reproduced as it is.
 - **Wise Web:** follows the original layout while the content fits. It has no 8-item limit, never cuts text, and continues on new pages with a repeated table header.
 
 ### Calculation
@@ -137,6 +137,7 @@ Order of work: the generator first, then the parser once the generator produces 
 ## Dev loop
 
 - A developer takes the failed PDF and the error result, with the best-match data if there is any, and runs a skill in this repository (working name `update-schema-library`). The session reads the PDF both as an image and as parsed data, then creates or changes the generator template and the schema.
+- The loop takes a whole pile of documents at once and makes them work. The owner does not answer questions for each document; general questions can be discussed.
 - The product code never calls an AI and contains none.
 - Any human can do the same work by hand.
 

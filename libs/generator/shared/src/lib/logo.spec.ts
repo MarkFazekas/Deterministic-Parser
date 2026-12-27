@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { wiseWeb0001 } from '../index';
+import { logoSchema } from '../model';
 
 const pngSignature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 const maxBytes = 5 * 1024 * 1024;
@@ -40,8 +40,10 @@ const jpegWithExtraBytes = Buffer.concat([jpeg(4, 4), Buffer.from('extra')]);
 const jpegWithoutFrame = dataUrl('jpeg', Buffer.from([0xff, 0xd8, 0xff, 0xda, 0, 2, 1, 2, ...jpegEnd]));
 
 function problem(logo: unknown): string | undefined {
-  const { error } = wiseWeb0001.inputSchema.safeParse({ template: 'invoice/wise-web/0001', currency: 'USD', logo });
-  return error?.issues.map(({ path, message }) => `${path.join('.')}: ${message}`).join('\n');
+  return logoSchema
+    .safeParse(logo)
+    .error?.issues.map(({ message }) => message)
+    .join('\n');
 }
 
 describe('logo', () => {
@@ -63,7 +65,7 @@ describe('logo', () => {
     { name: 'a hidden attribute', logo: `x" onerror="a()" ${dataUrl('png', png(1, 1))}` },
   ])('rejects $name, naming the accepted types', ({ logo }) => {
     expect(problem(logo)).toBe(
-      'logo: Must be a PNG or JPEG image that starts with "data:image/png;base64," or "data:image/jpeg;base64,"',
+      'Must be a PNG or JPEG image that starts with "data:image/png;base64," or "data:image/jpeg;base64,"',
     );
   });
 
@@ -75,7 +77,7 @@ describe('logo', () => {
     { name: 'a PNG file cut inside its end', logo: dataUrl('png', png(4, 4).subarray(0, -1)) },
     { name: 'no bytes', logo: 'data:image/png;base64,' },
   ])('rejects $name', ({ logo }) => {
-    expect(problem(logo)).toBe('logo: Must be a real PNG file; this one is damaged, incomplete or of another type');
+    expect(problem(logo)).toBe('Must be a real PNG file; this one is damaged, incomplete or of another type');
   });
 
   it.each([
@@ -83,22 +85,22 @@ describe('logo', () => {
     { name: 'a truncated JPEG file', logo: dataUrl('jpeg', jpeg(4, 4).subarray(0, -2)) },
     { name: 'a JPEG file without a frame', logo: jpegWithoutFrame },
   ])('rejects $name', ({ logo }) => {
-    expect(problem(logo)).toBe('logo: Must be a real JPEG file; this one is damaged, incomplete or of another type');
+    expect(problem(logo)).toBe('Must be a real JPEG file; this one is damaged, incomplete or of another type');
   });
 
   it.each([png(0, 10), png(5001, 10), png(10, 4_294_967_295), jpeg(10, 0)])('rejects a senseless size', (file) => {
     const type = file.at(1) === 0x50 ? 'png' : 'jpeg';
 
-    expect(problem(dataUrl(type, file))).toBe('logo: Must be from 1 to 5000 pixels wide and high');
+    expect(problem(dataUrl(type, file))).toBe('Must be from 1 to 5000 pixels wide and high');
   });
 
   it('rejects a file larger than 5 MB', () => {
     const logo = dataUrl('png', png(1, 1, maxBytes + 1));
 
-    expect(problem(logo)).toBe('logo: Must not be larger than 5 MB');
+    expect(problem(logo)).toBe('Must not be larger than 5 MB');
   });
 
   it.each(['A', 'AAAAA===', 'AA=A', 'AAA', 'AA\nA', '"><script>', 'AAA_'])('rejects %j as Base64', (text) => {
-    expect(problem(`data:image/png;base64,${text}`)).toMatch(/^logo: Must be valid Base64/);
+    expect(problem(`data:image/png;base64,${text}`)).toMatch(/^Must be valid Base64/);
   });
 });

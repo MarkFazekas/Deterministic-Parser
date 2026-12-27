@@ -1,0 +1,47 @@
+import { readFileSync } from 'node:fs';
+
+import { expect, test } from '@playwright/test';
+
+import { readPdf } from './read-pdf.ts';
+import { findSamples } from './samples.ts';
+
+/** Fields that are not printed as they are written. */
+const otherFields = new Set([
+  'template',
+  'currency',
+  'settings',
+  'logo',
+  'issueDate',
+  'dueDate',
+  'unitCost',
+  'quantity',
+  'discount',
+  'taxRate',
+  'shipping',
+]);
+
+/** Collects the texts of an input document. */
+function findTexts(value: unknown): string[] {
+  return typeof value === 'string'
+    ? [value]
+    : Object.entries(value as object)
+        .filter(([key]) => !otherFields.has(key))
+        .flatMap(([, entry]) => findTexts(entry));
+}
+
+for (const { name, input, pdf } of findSamples()) {
+  test(`${name} prints its texts completely`, async () => {
+    const lines = findTexts(JSON.parse(readFileSync(input, 'utf8'))).flatMap((text) =>
+      text.replaceAll(/[^\S\n]/g, '').split('\n'),
+    );
+
+    const pages = await readPdf(pdf);
+    // A long word is broken into lines without a hyphen.
+    const printed = pages
+      .flatMap((page) => page.lines)
+      .join('')
+      .replaceAll(/\s/g, '');
+
+    expect(lines.filter((line) => !printed.includes(line))).toEqual([]);
+  });
+}

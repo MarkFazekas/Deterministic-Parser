@@ -17,3 +17,9 @@ declare module '*.woff2' {
   const base64: string;
   export default base64;
 }
+
+declare module '*.svg' {
+  /** The bytes of the file in Base64. */
+  const base64: string;
+  export default base64;
+}
