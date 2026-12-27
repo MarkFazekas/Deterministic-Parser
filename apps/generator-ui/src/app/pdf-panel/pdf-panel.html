@@ -1,0 +1,9 @@
+<section class="panel" aria-labelledby="pdf-heading">
+  <h2 id="pdf-heading" class="heading">Make the PDF</h2>
+  <button matButton="filled" type="button" (click)="print()">{{ label() }}</button>
+  <p class="problem" role="alert">{{ problem() }}</p>
+  <p class="hint">
+    In the print dialog, choose “Save as PDF”. Under “More settings”, switch off “Headers and footers”, or the browser
+    prints lines of its own on every page, such as the date.
+  </p>
+</section>

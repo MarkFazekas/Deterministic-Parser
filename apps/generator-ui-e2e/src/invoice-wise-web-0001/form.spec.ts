@@ -2,6 +2,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import type { Locator, Page } from '@playwright/test';
 
 import { expect, test } from '../test';
+import { currencyField, fillItem, item } from './fill-form';
 
 // The smallest PNG file: one transparent pixel.
 const pixel = Buffer.from(
@@ -19,10 +20,6 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wise Web invoice');
 });
 
-function item(page: Page, position: number): Locator {
-  return page.getByRole('group', { name: `Item ${String(position)}`, exact: true });
-}
-
 async function centerOf(locator: Locator): Promise<readonly [number, number]> {
   const box = await locator.boundingBox();
   if (!box) {
@@ -34,12 +31,6 @@ async function centerOf(locator: Locator): Promise<readonly [number, number]> {
 /** The value beside a label in the totals. */
 function total(page: Page, label: string): Locator {
   return page.getByRole('definition').and(page.locator(`dt:text-is("${label}") + dd`));
-}
-
-async function fillItem(row: Locator, description: string, unitCost: string, quantity: string): Promise<void> {
-  await row.getByLabel('Description').fill(description);
-  await row.getByLabel('Unit cost').fill(unitCost);
-  await row.getByLabel('Quantity').fill(quantity);
 }
 
 async function fillThreeItems(page: Page): Promise<void> {
@@ -62,7 +53,7 @@ async function expectOrder(page: Page, descriptions: readonly string[]): Promise
 test('starts with today, a due date 15 days later, US dollar and the settings of Wise', async ({ page }) => {
   await expect(page.getByLabel('Date of issue')).toHaveValue('2026-12-27');
   await expect(page.getByLabel('Due date')).toHaveValue('2027-01-11');
-  await expect(page.getByLabel('Currency')).toHaveValue('USD - US Dollar');
+  await expect(currencyField(page)).toHaveValue('USD - US Dollar');
   await expect(page.getByLabel('Rounding')).toHaveValue('match-wise');
   await expect(page.getByLabel('Date format')).toHaveValue('DD/MM/YYYY');
   await expect(page.getByText('Prints as 11/01/2027')).toBeVisible();
@@ -157,31 +148,31 @@ test('moves an item by dragging', async ({ page }) => {
 
 test('finds a currency by its name', async ({ page }) => {
   await page.getByLabel('Unit cost').fill('1234.5');
-  await page.getByLabel('Currency').click();
+  await currencyField(page).click();
   await page.keyboard.type('swiss');
   await expect(page.getByRole('listbox').getByRole('option')).toHaveText(['CHF - Swiss Franc']);
   await page.keyboard.press('Enter');
 
-  await expect(page.getByLabel('Currency')).toHaveValue('CHF - Swiss Franc');
+  await expect(currencyField(page)).toHaveValue('CHF - Swiss Franc');
   await expect(total(page, 'Invoice total')).toHaveText('1,234.50 CHF');
 });
 
 test('keeps the currency when Enter is pressed without a search', async ({ page }) => {
-  await page.getByLabel('Currency').click();
+  await currencyField(page).click();
   await expect(page.getByRole('listbox')).toBeVisible();
   await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
 
-  await expect(page.getByLabel('Currency')).toHaveValue('USD - US Dollar');
+  await expect(currencyField(page)).toHaveValue('USD - US Dollar');
 });
 
 test('says when a search leaves the currency as it was', async ({ page }) => {
-  await page.getByLabel('Currency').click();
+  await currencyField(page).click();
   await page.keyboard.type('pound');
   await page.keyboard.press('Tab');
 
-  await expect(page.getByLabel('Currency')).toHaveValue('USD - US Dollar');
-  await expect(page.getByLabel('Currency')).toHaveAccessibleDescription(/^No currency chosen for “pound”/);
+  await expect(currencyField(page)).toHaveValue('USD - US Dollar');
+  await expect(currencyField(page)).toHaveAccessibleDescription(/^No currency chosen for “pound”/);
 });
 
 test('chooses, replaces and removes a logo', async ({ page }) => {
