@@ -137,6 +137,7 @@ Order of work: the generator first, then the parser once the generator produces 
 ## Dev loop
 
 - A developer takes the failed PDF and the error result, with the best-match data if there is any, and runs a skill in this repository (working name `update-schema-library`). The session reads the PDF both as an image and as parsed data, then creates or changes the generator template and the schema.
+- The loop takes a whole pile of documents at once and makes them work. The owner does not answer questions for each document; general questions can be discussed.
 - The product code never calls an AI and contains none.
 - Any human can do the same work by hand.
 
