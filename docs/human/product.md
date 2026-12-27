@@ -40,7 +40,7 @@ Order of work: the generator first, then the parser once the generator produces 
 - A new design is a new template version. A field that is only sometimes shown on the same design is a setting.
 - The layout of a released version changes only to fix a wrong copy of the original.
 - Templates do not copy the defects of the original.
-- The date format can be chosen in both Wise templates; the default is the original's. The paper size stays the original's: A4 for Wise Web, US Letter for Wise Word.
+- Dates in both Wise templates print in the original's format by default, 27/12/2026 for Wise Web and 12/27/2026 for Wise Word. 2026-12-27 or 27 Dec 2026 can be chosen instead. A template never offers the other's slash format, because the parser must be able to read a date in only one way. The paper size stays the original's: A4 for Wise Web, US Letter for Wise Word.
 - **Wise Word:** the "Send money abroad with Wise." banner is a setting, off by default.
 - **Wise Web:** follows the original layout while the content fits. It has no 8-item limit, never cuts text, and continues on new pages with a repeated table header.
 
