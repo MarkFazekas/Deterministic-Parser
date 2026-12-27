@@ -47,8 +47,8 @@ Order of work: the generator first, then the parser once the generator produces 
 ### Calculation
 
 - The user cannot override totals.
-- Amounts are rounded per line by default. Rounding only at the end can be selected.
-- Wise Web has a "match Wise" setting, which prints unrounded line amounts (31.665) and rounds only at the end. The default prints 31.67.
+- Amounts can be rounded per line or only at the end. Where the original has its own way, that is the one selected at the start.
+- Wise Web starts with "match Wise" selected, which prints unrounded line amounts (31.665) and rounds only at the end. The other settings print 31.67.
 
 ### UI and output
 
