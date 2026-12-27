@@ -40,10 +40,10 @@ h1 {
 }
 
 h2 {
-  break-after: avoid;
   margin-bottom: 0.7mm;
   font-size: 10pt;
   line-height: 6mm;
+  break-after: avoid;
 }
 
 dd,
@@ -153,6 +153,7 @@ td span {
   line-height: 10.5pt;
 }
 
+/* Beside long terms the totals keep their own height, as in the original, and so stay together. */
 .summary {
   display: grid;
   grid-template-columns: 1fr minmax(56mm, max-content);

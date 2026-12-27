@@ -26,6 +26,16 @@ The core does the rest: it finds the template by the `template` field of the doc
 3. Add at least one [sample pair](../../../README.md#sample-pairs) in `samples` next to `model`.
 4. Test calculation, formats and validation in the model, and the filled document in the core.
 
+## Pages
+
+An invoice has no length limit, so a template must break well anywhere. [`styles.css`](invoice/wise-web/0001/model/src/styles.css) of Wise Web shows how, with print CSS only:
+
+- `break-inside: avoid` on table rows and on the totals. A block that is taller than a page is still split. Chromium repeats the `thead` by itself.
+- A block beside a longer one, such as the totals beside the terms, needs `align-items: start`. Stretched, it would be as long as its neighbour and could not stay together.
+- `box-decoration-break: clone` repeats the padding of a filled block on each page.
+- No `position: relative` on a block with text. Chromium paints it after everything else, and the text of the PDF follows the order of painting.
+- `print-color-adjust: exact` on the body, because browsers print no fills by default.
+
 ## Rules that are easy to miss
 
 - Lint bans `Number`, `Intl`, `Date` and similar, because the output must not depend on the machine.

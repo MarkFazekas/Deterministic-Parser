@@ -1,7 +1,7 @@
 import { globSync } from 'node:fs';
 import path from 'node:path';
 
-const templatesFolder = path.join(import.meta.dirname, '../../../libs/generator/templates');
+export const templatesFolder = path.join(import.meta.dirname, '../../../libs/generator/templates');
 
 /** An input file and the PDF that the CLI made from it. */
 export interface SamplePair {
@@ -9,6 +9,11 @@ export interface SamplePair {
   readonly name: string;
   readonly input: string;
   readonly pdf: string;
+}
+
+/** Path of the stored image of one page, relative to the templates. */
+export function pageImage({ name }: SamplePair, pageIndex: number): string[] {
+  return [...name.split('/'), `page-${String(pageIndex + 1)}.png`];
 }
 
 /** Finds the sample pairs of every template. The PDF of a new pair does not exist yet. */
