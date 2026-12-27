@@ -2,6 +2,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import type { Locator, Page } from '@playwright/test';
 
 import { expect, test } from '../test';
+import { fillItem, item } from './fill-form';
 
 // The smallest PNG file: one transparent pixel.
 const pixel = Buffer.from(
@@ -19,10 +20,6 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wise Web invoice');
 });
 
-function item(page: Page, position: number): Locator {
-  return page.getByRole('group', { name: `Item ${String(position)}`, exact: true });
-}
-
 async function centerOf(locator: Locator): Promise<readonly [number, number]> {
   const box = await locator.boundingBox();
   if (!box) {
@@ -34,12 +31,6 @@ async function centerOf(locator: Locator): Promise<readonly [number, number]> {
 /** The value beside a label in the totals. */
 function total(page: Page, label: string): Locator {
   return page.getByRole('definition').and(page.locator(`dt:text-is("${label}") + dd`));
-}
-
-async function fillItem(row: Locator, description: string, unitCost: string, quantity: string): Promise<void> {
-  await row.getByLabel('Description').fill(description);
-  await row.getByLabel('Unit cost').fill(unitCost);
-  await row.getByLabel('Quantity').fill(quantity);
 }
 
 async function fillThreeItems(page: Page): Promise<void> {

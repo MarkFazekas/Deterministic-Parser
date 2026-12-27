@@ -218,6 +218,17 @@ export default defineConfig([
     },
   ]),
 
+  {
+    files: filesOf(projects, ['app'], 'ts'),
+    ignores: ['**/*.spec.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { name: '@generator/core', message: 'It brings every template. Use @generator/core/fill-template.' },
+      ],
+    },
+  },
+
   // Browser globals that a forgotten variable would silently read.
   ...forFiles(filesOf(projects, ['app', 'page'], 'ts'), [
     rxjsX.configs.strict,

@@ -19,6 +19,10 @@ function settle(): Promise<void> {
   return TestBed.inject(ApplicationRef).whenStable();
 }
 
+function component(): WiseWebPage {
+  return (getDebugNode(page.firstElementChild) as DebugElement).componentInstance as WiseWebPage;
+}
+
 function rows(): HTMLElement[] {
   return [...page.querySelectorAll<HTMLElement>('[role="group"][aria-label^="Item"]')];
 }
@@ -233,6 +237,24 @@ describe('open points', () => {
     expect(page.textContent).toContain('2 values need correction.');
 
     await click('Go to the first');
+    expect(document.activeElement).toBe(field('Tax rate'));
+  });
+});
+
+describe('for the shell', () => {
+  it('writes the document as filled in', async () => {
+    await type(field('Invoice number'), 'INV-1');
+
+    expect(component().toDocument()).toMatchObject({ template: 'invoice/wise-web/0001', invoiceNumber: 'INV-1' });
+    expect(component().countErrors()).toBe(0);
+  });
+
+  it('counts the errors and leads to the first', async () => {
+    await type(field('Shipping'), 'x');
+    await type(field('Tax rate'), 'x');
+
+    expect(component().countErrors()).toBe(2);
+    component().focusFirstError();
     expect(document.activeElement).toBe(field('Tax rate'));
   });
 });
