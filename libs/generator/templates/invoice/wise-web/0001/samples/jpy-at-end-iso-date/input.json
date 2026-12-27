@@ -8,7 +8,7 @@
   "invoiceNumber": "2026-JP-007",
   "issueDate": "2026-11-05",
   "dueDate": "2026-11-20",
-  "companyDetails": "Maple Lane Translations\n8 Sample Road\nExampleton\nhello@maplelane.example.com",
+  "companyDetails": "Maple Lane Translations\n8 Sample Road\nExample Town\nhello@maplelane.example.com",
   "billTo": "Example Trading Co.\n1-2-3 Sample Street\nTokyo 000-0000\nJapan",
   "items": [
     {
