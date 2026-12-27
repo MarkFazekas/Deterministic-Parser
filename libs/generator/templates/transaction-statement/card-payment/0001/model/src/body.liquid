@@ -1,0 +1,96 @@
+<div class="page">
+  <header class="header">
+    {%- if logo != blank %}
+    <img class="logo" src="{{ logo }}" alt="{{ bankName }}">
+    {%- else %}
+    <p class="bank-name">{{ bankName }}</p>
+    {%- endif %}
+    <div class="title">
+      <h1>{{ currency }} Statement</h1>
+      <p>Generated on {{ generatedDate }}</p>
+    </div>
+  </header>
+  <main>
+    <div class="account">
+      <div class="holder">
+        {%- if accountHolder != blank %}
+        <p class="name">{{ accountHolder }}</p>
+        {%- endif %}
+        {%- if address != blank %}
+        <p>{{ address }}</p>
+        {%- endif %}
+        {%- if county != blank %}
+        <p>{{ county }}</p>
+        {%- endif %}
+      </div>
+      {%- if iban != blank or bic != blank or accountNumber != blank %}
+      <dl>
+        {%- if iban != blank %}
+        <div><dt>IBAN</dt><dd>{{ iban }}</dd></div>
+        {%- endif %}
+        {%- if bic != blank %}
+        <div><dt>BIC</dt><dd>{{ bic }}</dd></div>
+        {%- endif %}
+        {%- if accountNumber != blank %}
+        <div class="account-number"><dt>Account Number</dt><dd>{{ accountNumber }}</dd></div>
+        {%- endif %}
+      </dl>
+      {%- endif %}
+    </div>
+    <h2>Transaction</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Value date</th>
+          <th scope="col">Description</th>
+          <th scope="col">Money out</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ valueDate }}</td>
+          <td>
+            {%- if merchant != blank %}
+            <p class="merchant">{{ merchant }}</p>
+            {%- endif %}
+            {%- if paidTo != blank %}
+            <p class="detail">To: {{ paidTo }}</p>
+            {%- endif %}
+            {%- if cardNumber != blank %}
+            <p class="detail">Card: {{ cardNumber }}</p>
+            {%- endif %}
+            {%- if authorizationCode != blank %}
+            <p class="detail">Authorization code: {{ authorizationCode }}</p>
+            {%- endif %}
+          </td>
+          <td>{{ amount }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+  <footer class="footer">
+    {%- if qrImage != blank %}
+    <img class="qr" src="{{ qrImage }}" alt="QR code">
+    {%- endif %}
+    {%- if contacts.size > 0 %}
+    <ul class="contacts">
+      {%- for contact in contacts %}
+      <li>
+        <p>{{ contact.title }}</p>
+        {%- if contact.detail != blank %}
+        <p class="contact-detail">{{ contact.detail }}</p>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if legalText.size > 0 %}
+    <p class="legal">
+      {%- for part in legalText -%}
+      {%- if part.isLink %}<span class="link">{{ part.text }}</span>{% else %}{{ part.text }}{% endif -%}
+      {%- endfor -%}
+    </p>
+    {%- endif %}
+  </footer>
+</div>
+<p class="copyright">{{ copyright }}</p>

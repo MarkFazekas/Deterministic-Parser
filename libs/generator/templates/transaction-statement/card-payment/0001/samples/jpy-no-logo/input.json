@@ -1,0 +1,27 @@
+{
+  "template": "transaction-statement/card-payment/0001",
+  "currency": "JPY",
+  "bankName": "Example Bank",
+  "generatedDate": "2027-01-11",
+  "accountHolder": "Alex Sample",
+  "address": "12 Sample Street, Building B, Floor 3\n12345\nExample Town",
+  "iban": "GB21TEST00000012345678",
+  "bic": "TESTGB21",
+  "accountNumber": "00000012345678",
+  "valueDate": "2027-01-09",
+  "merchant": "Example Books",
+  "amount": "1234567",
+  "paidTo": "EXAMPLE BOOKS ONLINE, Example Town, GBR",
+  "cardNumber": "400000******0002",
+  "contacts": [
+    {
+      "title": "Customer service",
+      "detail": "+00 555 0100"
+    },
+    {
+      "title": "Visit a branch",
+      "detail": "Open on every weekday"
+    }
+  ],
+  "legalText": "Example Bank Ltd is an invented company and holds no banking licence. This statement is test data: it confirms no payment, and no money was moved. It shows how a legal text of several lines looks beside the contacts of a bank. The texts of this sample describe nothing that exists, and every number in it is made up. Read more about invented banks [here]. For questions about example documents, visit [www.example.com]. If a sentence of this text seems to have a meaning, that is an accident, because its only purpose is to fill the space that the terms, the registered address and the regulator take on a real document."
+}

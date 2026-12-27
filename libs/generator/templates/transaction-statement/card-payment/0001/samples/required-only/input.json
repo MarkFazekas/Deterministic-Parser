@@ -1,0 +1,8 @@
+{
+  "template": "transaction-statement/card-payment/0001",
+  "currency": "EUR",
+  "bankName": "Example Bank",
+  "generatedDate": "2026-12-27",
+  "valueDate": "2026-12-24",
+  "amount": "19.99"
+}

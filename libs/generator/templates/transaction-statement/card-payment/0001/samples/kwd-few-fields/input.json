@@ -1,0 +1,13 @@
+{
+  "template": "transaction-statement/card-payment/0001",
+  "currency": "KWD",
+  "bankName": "Example Bank",
+  "generatedDate": "2026-06-30",
+  "accountHolder": "Sam Placeholder",
+  "accountNumber": "00000087654321",
+  "valueDate": "2026-06-01",
+  "merchant": "Example Garage",
+  "amount": "999999999999.125",
+  "cardNumber": "400000******0002",
+  "legalText": "Example Bank Ltd is an invented company."
+}

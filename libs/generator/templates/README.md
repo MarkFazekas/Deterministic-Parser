@@ -1,6 +1,6 @@
 # Templates
 
-Each template version has two Nx projects in `<document type>/<name>/<version>`: the `model`, which the CLI uses too, and the `page`, its form in the UI. It shares nothing with the others; see [ADR 0002](../../../docs/adr/0002-each-template-owns-its-whole-stack.md). [`invoice/wise-web/0001`](invoice/wise-web/0001) is the example to follow.
+Each template version has two Nx projects in `<document type>/<name>/<version>`: the `model`, which the CLI uses too, and the `page`, its form in the UI. It never imports another template; see [ADR 0002](../../../docs/adr/0002-each-template-owns-its-whole-stack.md). The examples to follow are [`invoice/wise-web/0001`](invoice/wise-web/0001), and [`invoice/wise-classic/0001`](invoice/wise-classic/0001) for content side by side and a banner on every page. [`transaction-statement/card-payment/0001`](transaction-statement/card-payment/0001) is no invoice and has page numbers.
 
 ## Parts of a model
 
@@ -8,16 +8,17 @@ Each template version has two Nx projects in `<document type>/<name>/<version>`:
 | --------------------- | --------------------------------------------------------------------------------------------------- |
 | `lib/input.ts`        | The input schema (Zod): fields, limits, error messages and descriptions                             |
 | `lib/settings.ts`     | The settings, each with the original's way as its default                                           |
-| `lib/logo.ts`         | Checks an embedded image: real file type, size and dimensions                                       |
 | `lib/calculation.ts`  | Exact decimal arithmetic with Big.js; it rounds only where the specification says so                |
-| `lib/currency.ts`     | The currencies that the original offers, with its symbols                                           |
-| `lib/format.ts`       | Numbers, money and dates as the original or the settings want them                                  |
+| `lib/currency.ts`     | The currencies that the template offers, with its symbols                                           |
+| `lib/format.ts`       | Only formats that the original has and `shared` lacks                                               |
 | `lib/presentation.ts` | Calculates and formats: turns the input into the finished values of the body                        |
-| `lib/review.ts`       | For the page: the amounts and all problems of an unfinished document, although a field is wrong     |
+| `lib/review.ts`       | Only with a page: the amounts and all problems of an unfinished document, although a field is wrong |
 | `body.liquid`         | The content of `<body>` in [Liquid](https://liquidjs.com). It only places values, repeats and hides |
 | `styles.css`          | The design, measured from the original                                                              |
-| `fonts/`              | Free fonts as WOFF2, with their licence and origin                                                  |
+| `fonts/`              | Free fonts of this template only, as WOFF2, with their licence and origin                           |
 | `lib/template.ts`     | Puts the parts together as a `Template`, the contract in [`shared`](../shared/src/lib/template.ts)  |
+
+`@generator/shared/model` has what every kind of document needs: the schemas of a decimal number, a text, a date and an embedded image, the formats of numbers and dates, Arimo, which stands in for Arial, and the regular Roboto. Use what fits; nothing is obligatory. Move code there only when the same reason would change it in every template. Labels, calculation, symbols and settings stay in the template.
 
 The core does the rest: it finds the template by the `template` field of the document, validates, inlines the CSS and fonts, and escapes every value.
 
@@ -33,11 +34,19 @@ The page is an Angular component with its own fields, built with [signal forms](
 
 ## Add a template version
 
-1. Copy the project files of an existing model and change the name and the `template:` tag in `project.json`.
+1. Copy the project files of an existing model. Change the name in `project.json` and `vitest.config.mts`, and the `template:` tag in `project.json`.
 2. Add its import path to `tsconfig.base.json`, and the template to the list in [`templates.ts`](../core/src/lib/templates.ts).
-3. Add at least one [sample pair](../../../README.md#sample-pairs) in `samples` next to `model`.
-4. Test calculation, formats and validation in the model, and the filled document in the core.
+3. Add [sample pairs](../../../README.md#sample-pairs) in `samples` next to `model`: only required fields, every field with a logo, long unbroken words, each setting, currencies with 0, 2 and 3 decimals, and one named `several-pages`, which is also printed without backgrounds.
+4. Test calculation, formats and validation in the model, and the filled document in the core, with its order, hostile text and valid HTML. Test the page breaks in [`generator-cli-e2e`](../../../apps/generator-cli-e2e/src/wise-classic-pages.spec.ts). The tests of the core and the CLI that list all templates need the new name.
 5. For the UI, copy a `page` in the same way and add it to [`template-pages.ts`](../../../apps/generator-ui/src/app/template-pages.ts). Test it in the browser, in a folder of [`generator-ui-e2e`](../../../apps/generator-ui-e2e/src/invoice-wise-web-0001).
+
+## Copy an original
+
+- Measure a PDF of the original: baselines, fills and widths. If there is only a Word file, LibreOffice makes one, with the original fonts at hand; without them the lines break elsewhere. Then compare the baselines of a sample with the same texts.
+- Look for mixed fonts: Wise Classic prints some numbers in Roboto and the others in Arial.
+- Give an optional part a minimum height where the rest must keep its place without it.
+- Decide what happens to the longest number that the input schema allows, because a column of the original may be only 48 pt wide.
+- A company's logo is one file that can be deleted without a change of code; see the [banner](invoice/wise-classic/0001/model/src/banner/README.md) of Wise Classic. Give the file its own entry under `paths` in `tsconfig.base.json`, with an empty stand-in file as second path, and import it by that name: only such a name falls back when the first file is missing. Lint wants a relative path inside a project, so the import needs an exception from `@nx/enforce-module-boundaries` with this reason. An `.svg` file is imported as Base64, like a font.
 
 ## Pages
 
@@ -46,7 +55,9 @@ A document has no length limit, so a template must break well anywhere. [`styles
 - `break-inside: avoid` on table rows and on the totals. A block that is taller than a page is still split. Chromium repeats the `thead` by itself.
 - A block beside a longer one, such as the totals beside the terms, needs `align-items: start`. Stretched, it would be as long as its neighbour and could not stay together.
 - `box-decoration-break: clone` repeats the padding of a filled block on each page.
+- A footer on every page is a `position: fixed` box at the end of the body. It needs a page without bottom margin and a repeated padding that keeps its space free. A margin box of `@page` looks the same, but its text comes first in the text of the PDF. Use one only for the page number, which nothing else can print; Card Payment lifts it beside its footer with a negative margin.
 - No `position: relative` on a block with text. Chromium paints it after everything else, and the text of the PDF follows the order of painting.
+- `@page` margins in whole pixels, which are 0.75 pt each. With fractions, the start of the pages can drift in a long document, until the edge of one page shows on another.
 - `print-color-adjust: exact` on the body, because browsers print no fills by default.
 
 ## Rules that are easy to miss
@@ -58,4 +69,5 @@ A document has no length limit, so a template must break well anywhere. [`styles
 - A value missing from the presentation and an unknown filter are errors. An empty string is true in Liquid: compare with `blank`.
 - Describe the document and every field with `.meta()`, for a reader who has never seen the template: meaning, format, an example, and what is printed without it. The CLI prints this as JSON Schema, which leaves out every `refine` and `superRefine` without a warning, so state such a rule in the description of its field.
 - Reject a field that the template does not print yet. Ignoring it would hide a mistake.
+- Bold text from a font that has only its regular weight here is made by the browser, with unchanged letter widths. In the PDF it is a Type 3 font of about 3 kB for each letter, and its text can be read as usual. Do not use `-webkit-text-stroke`: its text is in the PDF twice.
 - Name the original font first and the free one second. The free one needs the same letter widths, or lines break elsewhere. Name the original in `standsInFor` too; otherwise an installed original gets into the PDFs of the CLI.

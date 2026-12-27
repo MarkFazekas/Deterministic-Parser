@@ -4,7 +4,7 @@ Turns born-digital (not scanned) PDF files into structured data with a library o
 
 A separate generator fills HTML + CSS templates to make PDF documents, both for real use and as test data for the parser. Invoices come first; other document types follow.
 
-The generator is under construction. Its command line turns a JSON file into a PDF with the first template, Wise Web. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the form of that template and shows the amounts while you type; the print dialog of the browser makes the PDF.
+The generator is under construction. Its command line turns a JSON file into a PDF with three templates: the invoices Wise Web and Wise Classic, and Card Payment, a bank's confirmation of one payment. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the form of Wise Web and shows the amounts while you type; the print dialog of the browser makes the PDF.
 
 ## Set up
 
@@ -88,7 +88,7 @@ Only `template` and `currency` are required, and a missing number counts as 0. N
 
 `logo` is a PNG or JPEG image of up to 5 MB and 5000 x 5000 pixels, written as a data URL: `data:image/png;base64,...`. It prints at the top right with its longer side at 40 mm.
 
-The settings start as in the original:
+The settings of Wise Web start as in the original:
 
 | Setting      | Value         | Effect                                                                                                        |
 | ------------ | ------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -98,6 +98,8 @@ The settings start as in the original:
 | `dateFormat` | `DD/MM/YYYY`  | The default, `27/12/2026`                                                                                     |
 |              | `YYYY-MM-DD`  | `2026-12-27`                                                                                                  |
 |              | `DD MMM YYYY` | `27 Dec 2026`                                                                                                 |
+
+Card Payment (`transaction-statement/card-payment/0001`) prints a transaction statement. The name, logo and texts of the bank are fields too; the samples use an invented bank. Only `template`, `currency`, `bankName`, `generatedDate`, `valueDate` and `amount` are required, and `schema` describes the others. The sample [`every-field-logo-qr`](libs/generator/templates/transaction-statement/card-payment/0001/samples/every-field-logo-qr/input.json) uses all of them.
 
 `npm run -s cli -- help` shows all commands. The CLI is built first if needed. Results go to the standard output, messages to the standard error.
 
@@ -110,6 +112,30 @@ The settings start as in the original:
 | 5         | Unknown template; the message lists the valid ones                            |
 
 A PDF from the CLI uses the bundled free font even where the original, such as Arial, is installed. Characters that the bundled font lacks, such as Chinese, Hebrew or emoji, come from the fonts of the machine, so they can look different elsewhere. The HTML document prefers the original font where it is installed.
+
+### Wise Classic
+
+`invoice/wise-classic/0001` copies the invoice that Wise offers as a Word file, on US Letter. `schema` describes its fields. They differ from those of Wise Web: the parties and the bank account have a field for each part, and there is no due date, purchase order or shipping.
+
+```json
+{
+  "template": "invoice/wise-classic/0001",
+  "currency": "USD",
+  "settings": { "rounding": "per-line", "dateFormat": "MM/DD/YYYY", "banner": false },
+  "sellerName": "Brightwater Widgets LLC",
+  "sellerAddress": "14 Example Street\nSample City",
+  "sellerEmail": "billing@brightwater.example.com",
+  "clientName": "Northfield Test Industries Inc.",
+  "invoiceNumber": "INV-2026-0417",
+  "issueDate": "2026-12-27",
+  "items": [{ "description": "Consulting services (hourly)", "unitCost": "95", "quantity": "7.5" }],
+  "taxRate": "8.25",
+  "accountNumber": "000000000000",
+  "otherBankDetails": "Bank: Example Bank (fictional)"
+}
+```
+
+`rounding` is `per-line` by default or `at-end`. `dateFormat` is `MM/DD/YYYY` by default, or one of the other two formats above. `banner` prints "Send money abroad with Wise." with the logo of Wise at the bottom of every page.
 
 ### For scripts and AI
 
@@ -184,7 +210,7 @@ To add a sample, write `samples/<name>/input.json` in the folder of the template
 | `apps/parser-api`          | The parser's HTTP service; still empty                                                 |
 | `libs/generator/core`      | Validates a document and fills its template, free of any framework, DOM or Node API    |
 | `libs/generator/renderer`  | Turns an HTML document into a PDF with Chromium                                        |
-| `libs/generator/shared`    | The template contract                                                                  |
+| `libs/generator/shared`    | The template contract, and building blocks for template models                         |
 | `libs/generator/templates` | The templates, with a [guide for template authors](libs/generator/templates/README.md) |
 | `libs/parser`              | The parser: the parse operation, the result format and the command line                |
 | `tools`                    | Our own lint rules and the project boundaries                                          |

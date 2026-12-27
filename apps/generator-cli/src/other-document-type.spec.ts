@@ -57,7 +57,10 @@ it('is described and filled by the core', () => {
 });
 
 it('is listed, described, validated and filled by the CLI', async () => {
-  expect(await run('list')).toMatchObject({ exitCode: 0, output: `invoice/wise-web/0001\n${template}\n` });
+  expect(await run('list')).toMatchObject({
+    exitCode: 0,
+    output: expect.stringContaining(`\n${template}\n`) as string,
+  });
   expect(await run('schema', template)).toMatchObject({
     exitCode: 0,
     output: expect.stringContaining(template) as string,

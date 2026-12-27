@@ -1,0 +1,227 @@
+{
+  "template": "invoice/wise-classic/0001",
+  "currency": "USD",
+  "sellerName": "Brightwater Widgets LLC",
+  "sellerAddress": "14 Example Street\nSample City, OR 00000\nUnited States",
+  "sellerPhone": "555-0100",
+  "sellerEmail": "billing@brightwater.example.com",
+  "sellerWebsite": "www.brightwater.example.com",
+  "clientName": "Northfield Test Industries Inc.",
+  "clientAddress": "Accounts Payable\n200 Sample Avenue\nTest Springs, NY 00000\nUnited States",
+  "clientPhone": "555-0199",
+  "invoiceNumber": "INV-2026-0431",
+  "issueDate": "2026-12-27",
+  "items": [
+    {
+      "description": "Blue widget, standard size (position 1)",
+      "unitCost": "12.50",
+      "quantity": "40"
+    },
+    {
+      "description": "Red widget, large (position 2)",
+      "unitCost": "18.75",
+      "quantity": "150"
+    },
+    {
+      "description": "Packing foam, per foot (position 3)",
+      "unitCost": "10.555",
+      "quantity": "25"
+    },
+    {
+      "description": "Steel bracket with four mounting holes (position 4)",
+      "unitCost": "4.20",
+      "quantity": "80"
+    },
+    {
+      "description": "Café table with a scratch-resistant top, delivered and assembled on the second floor (position 5)",
+      "unitCost": "1249.99",
+      "quantity": "3"
+    },
+    {
+      "description": "Consulting services (hourly) (position 6)",
+      "unitCost": "95",
+      "quantity": "7.5"
+    },
+    {
+      "description": "Cable set (position 7)",
+      "unitCost": "7.05",
+      "quantity": "4.25"
+    },
+    {
+      "description": "Replacement filter for the compact workshop vacuum cleaner, pack of ten (position 8)",
+      "unitCost": "36.40",
+      "quantity": "12"
+    },
+    {
+      "description": "Paint, light grey (position 9)",
+      "unitCost": "22",
+      "quantity": "2"
+    },
+    {
+      "description": "Delivery box (position 10)",
+      "unitCost": "1.15",
+      "quantity": "6"
+    },
+    {
+      "description": "Blue widget, standard size (position 11)",
+      "unitCost": "12.50",
+      "quantity": "40"
+    },
+    {
+      "description": "Red widget, large (position 12)",
+      "unitCost": "18.75",
+      "quantity": "150"
+    },
+    {
+      "description": "Packing foam, per foot (position 13)",
+      "unitCost": "10.555",
+      "quantity": "25"
+    },
+    {
+      "description": "Steel bracket with four mounting holes (position 14)",
+      "unitCost": "4.20",
+      "quantity": "80"
+    },
+    {
+      "description": "Café table with a scratch-resistant top, delivered and assembled on the second floor (position 15)",
+      "unitCost": "1249.99",
+      "quantity": "3"
+    },
+    {
+      "description": "Consulting services (hourly) (position 16)",
+      "unitCost": "95",
+      "quantity": "7.5"
+    },
+    {
+      "description": "Cable set (position 17)",
+      "unitCost": "7.05",
+      "quantity": "4.25"
+    },
+    {
+      "description": "Replacement filter for the compact workshop vacuum cleaner, pack of ten (position 18)",
+      "unitCost": "36.40",
+      "quantity": "12"
+    },
+    {
+      "description": "Paint, light grey (position 19)",
+      "unitCost": "22",
+      "quantity": "2"
+    },
+    {
+      "description": "Delivery box (position 20)",
+      "unitCost": "1.15",
+      "quantity": "6"
+    },
+    {
+      "description": "Blue widget, standard size (position 21)",
+      "unitCost": "12.50",
+      "quantity": "40"
+    },
+    {
+      "description": "Red widget, large (position 22)",
+      "unitCost": "18.75",
+      "quantity": "150"
+    },
+    {
+      "description": "Packing foam, per foot (position 23)",
+      "unitCost": "10.555",
+      "quantity": "25"
+    },
+    {
+      "description": "Steel bracket with four mounting holes (position 24)",
+      "unitCost": "4.20",
+      "quantity": "80"
+    },
+    {
+      "description": "Café table with a scratch-resistant top, delivered and assembled on the second floor (position 25)",
+      "unitCost": "1249.99",
+      "quantity": "3"
+    },
+    {
+      "description": "Consulting services (hourly) (position 26)",
+      "unitCost": "95",
+      "quantity": "7.5"
+    },
+    {
+      "description": "Cable set (position 27)",
+      "unitCost": "7.05",
+      "quantity": "4.25"
+    },
+    {
+      "description": "Replacement filter for the compact workshop vacuum cleaner, pack of ten (position 28)",
+      "unitCost": "36.40",
+      "quantity": "12"
+    },
+    {
+      "description": "Paint, light grey (position 29)",
+      "unitCost": "22",
+      "quantity": "2"
+    },
+    {
+      "description": "Delivery box (position 30)",
+      "unitCost": "1.15",
+      "quantity": "6"
+    },
+    {
+      "description": "Blue widget, standard size (position 31)",
+      "unitCost": "12.50",
+      "quantity": "40"
+    },
+    {
+      "description": "Red widget, large (position 32)",
+      "unitCost": "18.75",
+      "quantity": "150"
+    },
+    {
+      "description": "Packing foam, per foot (position 33)",
+      "unitCost": "10.555",
+      "quantity": "25"
+    },
+    {
+      "description": "Steel bracket with four mounting holes (position 34)",
+      "unitCost": "4.20",
+      "quantity": "80"
+    },
+    {
+      "description": "Café table with a scratch-resistant top, delivered and assembled on the second floor (position 35)",
+      "unitCost": "1249.99",
+      "quantity": "3"
+    },
+    {
+      "description": "Consulting services (hourly) (position 36)",
+      "unitCost": "95",
+      "quantity": "7.5"
+    },
+    {
+      "description": "Cable set (position 37)",
+      "unitCost": "7.05",
+      "quantity": "4.25"
+    },
+    {
+      "description": "Replacement filter for the compact workshop vacuum cleaner, pack of ten (position 38)",
+      "unitCost": "36.40",
+      "quantity": "12"
+    },
+    {
+      "description": "Paint, light grey (position 39)",
+      "unitCost": "22",
+      "quantity": "2"
+    },
+    {
+      "description": "Delivery box (position 40)",
+      "unitCost": "1.15",
+      "quantity": "6"
+    }
+  ],
+  "discount": "250",
+  "taxRate": "8.25",
+  "terms": "Payment is due within 15 days.\n1. Please quote the invoice number with your payment.\n2. Goods remain the property of the seller until they are paid in full.\n3. Report damaged goods within 5 days of delivery.\n4. Returns need a return number, which the billing address above issues on request.\n5. Please quote the invoice number with your payment.\n6. Goods remain the property of the seller until they are paid in full.\n7. Report damaged goods within 5 days of delivery.\n8. Returns need a return number, which the billing address above issues on request.",
+  "accountHolder": "Brightwater Widgets LLC",
+  "accountNumber": "000000000000",
+  "abaRoutingNumber": "000000000",
+  "wireRoutingNumber": "000000000",
+  "otherBankDetails": "Bank: Example Bank (fictional)\nSWIFT/BIC: XXXXXXXX",
+  "settings": {
+    "banner": true
+  }
+}
