@@ -1,0 +1,30 @@
+{
+  "template": "invoice/wise-web/0001",
+  "currency": "JPY",
+  "settings": {
+    "rounding": "at-end",
+    "dateFormat": "YYYY-MM-DD"
+  },
+  "invoiceNumber": "2026-JP-007",
+  "issueDate": "2026-11-05",
+  "dueDate": "2026-11-20",
+  "companyDetails": "Maple Lane Translations\n8 Sample Road\nExampleton\nhello@maplelane.example.com",
+  "billTo": "Example Trading Co.\n1-2-3 Sample Street\nTokyo 000-0000\nJapan",
+  "items": [
+    {
+      "description": "Translation, per page",
+      "unitCost": "1200.5",
+      "quantity": "3"
+    },
+    {
+      "description": "Proofreading, per page",
+      "unitCost": "450.5",
+      "quantity": "1"
+    }
+  ],
+  "discount": "100",
+  "taxRate": "10",
+  "shipping": "800",
+  "terms": "Payment is due within 15 days.",
+  "bankDetails": "Example Bank (fictional)\nAccount number: 0000000"
+}
