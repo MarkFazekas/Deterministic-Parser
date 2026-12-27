@@ -40,6 +40,7 @@ h1 {
 }
 
 h2 {
+  break-after: avoid;
   margin-bottom: 0.7mm;
   font-size: 10pt;
   line-height: 6mm;
@@ -55,10 +56,10 @@ td {
 .band,
 .bank {
   padding: 0 19mm;
+  box-decoration-break: clone;
 }
 
 .header {
-  position: relative;
   min-height: 86mm;
   padding-bottom: 1mm;
 }
@@ -66,8 +67,8 @@ td {
 .fields {
   display: grid;
   grid-template-columns: repeat(3, 38mm);
-  grid-auto-rows: minmax(19mm, auto);
-  column-gap: 6mm;
+  grid-auto-rows: minmax(17mm, auto);
+  gap: 2mm 6mm;
 }
 
 .fields dt {
@@ -97,6 +98,11 @@ table {
   width: 100%;
   margin-bottom: 4.9mm;
   border-collapse: collapse;
+}
+
+tr,
+.totals {
+  break-inside: avoid;
 }
 
 th {
@@ -151,6 +157,7 @@ td span {
   display: grid;
   grid-template-columns: 1fr minmax(56mm, max-content);
   column-gap: 6mm;
+  align-items: start;
   padding-top: 8.8mm;
   border-top: 0.3mm solid #5c7078;
 }
