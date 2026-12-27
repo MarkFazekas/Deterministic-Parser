@@ -1,0 +1,56 @@
+# Private documents: real invoices and other personal files must never be committed
+/private/
+/.scratch/
+*.local.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Node, Nx, Angular, Playwright
+node_modules/
+.nx/
+.angular/
+*.tsbuildinfo
+npm-debug.log*
+out-tsc/
+coverage/
+test-output/
+test-results/
+playwright-report/
+blob-report/
+vitest.config.*.timestamp*
+
+# Build output
+dist/
+tmp/
+
+# Environment files
+.env
+.env.*
+!.env.template
+
+# Claude Code personal settings
+.claude/settings.local.json
+.claude/worktrees/
+
+# IDE and OS
+.idea/*
+!.idea/codeStyles
+!.idea/runConfigurations
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+Desktop.ini
+*:Zone.Identifier
