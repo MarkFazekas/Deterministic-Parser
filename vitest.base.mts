@@ -1,7 +1,32 @@
-import { defineConfig } from 'vitest/config';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { defineConfig, type Plugin } from 'vitest/config';
+
+const assetPrefix = '\0asset:';
+
+/** Loads the assets of a template as `libs/generator/shared/src/assets.d.ts` declares them. */
+const templateAssets: Plugin = {
+  name: 'template-assets',
+  enforce: 'pre',
+  resolveId(source, importer) {
+    // The added extension keeps Vite from handling the file as a style sheet of a web page.
+    return importer !== undefined && /\.(?:liquid|css|woff2)$/.test(source)
+      ? `${assetPrefix}${path.resolve(path.dirname(importer), source)}.js`
+      : undefined;
+  },
+  load(id) {
+    if (!id.startsWith(assetPrefix)) {
+      return;
+    }
+    const file = id.slice(assetPrefix.length, -'.js'.length);
+    return `export default ${JSON.stringify(readFileSync(file, file.endsWith('.woff2') ? 'base64' : 'utf8'))};`;
+  },
+};
 
 /** Test settings shared by every project; each project merges them into its own `vitest.config.mts`. */
 export default defineConfig({
+  plugins: [templateAssets],
   resolve: { tsconfigPaths: true },
   test: {
     include: ['src/**/*.spec.ts'],
@@ -9,7 +34,7 @@ export default defineConfig({
       enabled: true,
       provider: 'v8',
       include: ['src/**/*.ts'],
-      exclude: ['src/**/*.spec.ts'],
+      exclude: ['src/**/*.spec.ts', 'src/**/*.d.ts'],
       thresholds: { statements: 95, branches: 95, functions: 95, lines: 95 },
     },
   },

@@ -1,3 +1,7 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
 import { beforeEach, expect, it, vi } from 'vitest';
 
 beforeEach(() => {
@@ -33,4 +37,17 @@ it('writes problems to the standard error and exits with their code', async () =
   expect(output).toBe('');
   expect(error).toContain('Unknown command: unknown');
   expect(process.exitCode).toBe(2);
+});
+
+it('reads a file that starts with a byte order mark', async () => {
+  const folder = mkdtempSync(path.join(tmpdir(), 'generator-cli-'));
+  const file = path.join(folder, 'invoice.json');
+  const byteOrderMark = '\u{FEFF}'; // cspell:ignore FEFF -- a character code
+  writeFileSync(file, `${byteOrderMark}{ "template": "invoice/wise-web/0001", "currency": "USD" }`);
+
+  const { output, error } = await runMain('fill', file);
+  rmSync(folder, { recursive: true });
+
+  expect(error).toBe('');
+  expect(output).toContain('INVOICE TOTAL');
 });

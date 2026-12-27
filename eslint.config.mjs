@@ -74,7 +74,7 @@ export default defineConfig([
       'workspace/max-try-body-length': ['error', { max: 2 }],
 
       // Names
-      'id-length': ['error', { min: 2, max: 50, exceptions: ['_'] }],
+      'id-length': ['error', { min: 2, max: 50, exceptions: ['_', 'z'] }],
       'id-denylist': [
         'error',
         'result',

@@ -1,0 +1,15 @@
+{
+  "name": "generator-shared",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/generator/shared/src",
+  "projectType": "library",
+  "tags": ["type:shared"],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["tsc -p {projectRoot}/tsconfig.lib.json", "tsc -p {projectRoot}/tsconfig.spec.json"]
+      }
+    }
+  }
+}

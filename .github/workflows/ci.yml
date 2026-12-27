@@ -60,7 +60,10 @@ jobs:
       # Not `affected`: the workspace is small, and a full run cannot miss anything.
       - run: npx nx run-many -t lint typecheck test build
       - name: Run the built CLI
-        run: npm run -s cli -- list
+        run: |
+          npm run -s cli -- list
+          echo '{ "template": "invoice/wise-web/0001", "currency": "USD" }' > "$RUNNER_TEMP/invoice.json"
+          npm run -s cli -- fill "$RUNNER_TEMP/invoice.json" | grep 'font/woff2;base64,d09GMg' > /dev/null
 
   # Checks of the whole repository that need no Nx project.
   repository:

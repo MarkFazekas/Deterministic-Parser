@@ -1,0 +1,32 @@
+import type * as z from 'zod';
+
+import type { TemplateId } from './template-id';
+
+/** A font file that the core inlines, so that a document looks the same on every machine. */
+export interface FontFace {
+  readonly family: string;
+  readonly weight: 400 | 700;
+  /** The WOFF2 file in Base64. */
+  readonly woff2: string;
+}
+
+/** What the body of a template prints. */
+export interface Presentation {
+  /** Title of the HTML document. */
+  readonly title: string;
+  /** Finished values for the body; Liquid only places them. */
+  readonly values: object;
+}
+
+/** One template version: everything the core needs to turn an input document into HTML. */
+export interface Template<Input = unknown> {
+  readonly id: TemplateId;
+  /** Accepts the whole input document, including its `template` name, and rejects unknown fields. */
+  readonly inputSchema: z.ZodType<Input>;
+  /** Liquid source of everything inside `<body>`. */
+  readonly body: string;
+  readonly styles: string;
+  readonly fonts: readonly FontFace[];
+  /** Calculates and formats. A method, not a property, so that templates with different inputs fit in one list. */
+  present(input: Input): Presentation;
+}

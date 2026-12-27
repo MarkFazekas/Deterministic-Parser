@@ -1,0 +1,162 @@
+/* The original places everything on a millimetre grid, so lengths are in mm and only type sizes are in pt. */
+
+@page {
+  size: a4;
+
+  /* No side margin: Chromium would clip the full-width band. */
+  margin: 6mm 0;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font:
+    10pt/11.5pt Arial,
+    Arimo,
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+h1,
+h2,
+dt,
+th {
+  font-weight: 700;
+  color: #5c7078;
+}
+
+h1 {
+  height: 23.1mm;
+  font-size: 24pt;
+  line-height: 14.4mm;
+}
+
+h2 {
+  margin-bottom: 0.7mm;
+  font-size: 10pt;
+  line-height: 6mm;
+}
+
+dd,
+p,
+td {
+  white-space: pre-wrap;
+}
+
+.header,
+.band,
+.bank {
+  padding: 0 19mm;
+}
+
+.header {
+  min-height: 86mm;
+  padding-bottom: 1mm;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, 38mm);
+  grid-auto-rows: minmax(19mm, auto);
+  column-gap: 6mm;
+}
+
+.fields dt {
+  margin-bottom: 2.1mm;
+  font-size: 8pt;
+}
+
+.band {
+  padding-top: 8.8mm;
+  padding-bottom: 3.3mm;
+  background: #f0f2f5;
+}
+
+/* The widths of the original; a longer number takes its space from the description. */
+table {
+  width: 100%;
+  margin-bottom: 4.9mm;
+  border-collapse: collapse;
+}
+
+th {
+  height: 10.1mm;
+  vertical-align: top;
+  text-align: right;
+}
+
+th:first-child {
+  width: 90mm;
+  text-align: left;
+}
+
+th:nth-child(2) {
+  width: 22mm;
+}
+
+th:nth-child(n + 3) {
+  width: 30mm;
+}
+
+td {
+  padding: 0 0 2.965pt 2mm;
+  line-height: 10.5pt;
+  vertical-align: top;
+  text-align: right;
+  white-space: nowrap;
+}
+
+td:first-child {
+  padding-left: 0;
+  text-align: left;
+  white-space: pre-wrap;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr minmax(56mm, max-content);
+  column-gap: 6mm;
+  padding-top: 8.8mm;
+  border-top: 0.3mm solid #5c7078;
+}
+
+.totals {
+  display: flex;
+  flex-direction: column;
+  min-height: 56.7mm;
+}
+
+.totals div {
+  display: flex;
+  gap: 2mm;
+  justify-content: space-between;
+  line-height: 6mm;
+}
+
+.totals dd {
+  white-space: nowrap;
+}
+
+.totals .total {
+  display: block;
+  margin-top: auto;
+  text-align: right;
+}
+
+.total dd {
+  font-size: 12pt;
+  font-weight: 700;
+  line-height: 5.4mm;
+}
+
+.bank {
+  padding-top: 6mm;
+}
