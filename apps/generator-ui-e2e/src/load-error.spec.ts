@@ -19,7 +19,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('offers to reload when the page of a chosen template is missing', async ({ page }) => {
-  await page.getByRole('link', { name: 'Invoice / Wise Web / 0001' }).click();
+  await page.getByRole('link', { name: 'Wise Web / 0001' }).click();
   await expect(page.getByRole('alert')).toContainText('This page could not be loaded');
 
   await page.unrouteAll();

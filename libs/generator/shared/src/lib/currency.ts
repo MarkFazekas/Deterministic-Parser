@@ -1,20 +1,11 @@
-/** How amounts in a currency are printed. */
-export interface Currency {
-  readonly code: CurrencyCode;
-  readonly decimals: number;
-  /** The sign beside an amount, such as `$`; without one, the code is printed. */
-  readonly symbol: string | undefined;
-  /** A sign that is clear without its context, such as `US$`. */
-  readonly longSymbol: string | undefined;
-}
-
 /**
- * The active ISO 4217 currencies that the Wise invoice generator offers, with their number of decimals.
+ * The number of decimals of every active ISO 4217 currency, without funds and codes that have no decimals defined, such
+ * as gold. Which of them a template offers, and with which symbols, is up to the template.
  *
  * Source: list one of https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html,
  * published on 2026-09-17.
  */
-const decimalsByCode = {
+export const currencyDecimals = {
   AED: 2,
   AFN: 2,
   ALL: 2,
@@ -36,6 +27,7 @@ const decimalsByCode = {
   BSD: 2,
   BTN: 2,
   BWP: 2,
+  BYN: 2,
   BZD: 2,
   CAD: 2,
   CDF: 2,
@@ -100,7 +92,9 @@ const decimalsByCode = {
   MMK: 2,
   MNT: 2,
   MOP: 2,
+  MRU: 2,
   MUR: 2,
+  MVR: 2,
   MWK: 2,
   MXN: 2,
   MYR: 2,
@@ -131,11 +125,16 @@ const decimalsByCode = {
   SEK: 2,
   SGD: 2,
   SHP: 2,
+  SLE: 2,
   SOS: 2,
   SRD: 2,
+  SSP: 2,
+  STN: 2,
+  SVC: 2,
   SYP: 2,
   SZL: 2,
   THB: 2,
+  TJS: 2,
   TMT: 2,
   TND: 3,
   TOP: 2,
@@ -148,44 +147,18 @@ const decimalsByCode = {
   USD: 2,
   UYU: 2,
   UZS: 2,
+  VED: 2,
   VES: 2,
   VND: 0,
   VUV: 0,
   WST: 2,
   XAF: 0,
   XCD: 2,
+  XCG: 2,
   XOF: 0,
   XPF: 0,
   YER: 2,
   ZAR: 2,
   ZMW: 2,
+  ZWG: 2,
 } as const;
-
-/** The code of a supported currency. */
-export type CurrencyCode = keyof typeof decimalsByCode;
-
-/** The signs that the Wise invoice generator prints; for every other currency it prints the code. */
-const symbols: Partial<Record<CurrencyCode, string>> = {
-  AUD: 'AU$',
-  CAD: 'CA$',
-  CNY: '¥',
-  EUR: '€',
-  GBP: '£',
-  INR: '₹',
-  JPY: '¥',
-  NZD: 'NZ$',
-  SGD: 'SG$',
-  USD: '$',
-};
-
-/** The long signs that differ from the short ones. */
-const longSymbols: Partial<Record<CurrencyCode, string>> = { USD: 'US$' };
-
-/** The codes of all supported currencies. */
-export const currencyCodes = Object.keys(decimalsByCode) as readonly CurrencyCode[];
-
-/** Looks up how to print amounts in a currency. */
-export function getCurrency(code: CurrencyCode): Currency {
-  const symbol = symbols[code];
-  return { code, decimals: decimalsByCode[code], symbol, longSymbol: longSymbols[code] ?? symbol };
-}

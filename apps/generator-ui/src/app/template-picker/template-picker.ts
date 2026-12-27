@@ -1,13 +1,13 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { MatListItem, MatNavList } from '@angular/material/list';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { MatListItem, MatListSubheaderCssMatStyler, MatNavList } from '@angular/material/list';
 import { RouterLink } from '@angular/router';
 
 import type { OfferedTemplate } from '../offered-template';
 
-/** Start page: the templates to choose from, or a note while there is none. */
+/** Start page: the templates to choose from, by document type, or a note while there is none. */
 @Component({
   selector: 'gen-template-picker',
-  imports: [MatListItem, MatNavList, RouterLink],
+  imports: [MatListItem, MatListSubheaderCssMatStyler, MatNavList, RouterLink],
   templateUrl: './template-picker.html',
   styleUrl: './template-picker.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -15,4 +15,11 @@ import type { OfferedTemplate } from '../offered-template';
 export class TemplatePicker {
   /** Comes from the data of the route. */
   readonly templates = input.required<readonly OfferedTemplate[]>();
+
+  protected readonly groups = computed(() =>
+    Array.from(
+      Map.groupBy(this.templates(), ({ documentType }) => documentType),
+      ([documentType, templates]) => ({ documentType, templates }),
+    ),
+  );
 }

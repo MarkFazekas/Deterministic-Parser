@@ -4,7 +4,7 @@
   "sourceRoot": "apps/generator-ui-e2e/src",
   "projectType": "application",
   "tags": ["type:e2e"],
-  "implicitDependencies": ["generator-ui"],
+  "implicitDependencies": ["site"],
   "targets": {
     "typecheck": {
       "executor": "nx:run-commands",
@@ -12,7 +12,7 @@
     },
     "e2e": {
       "executor": "nx:run-commands",
-      "dependsOn": ["generator-ui:build"],
+      "dependsOn": ["site:build"],
       "options": { "command": "playwright test -c {projectRoot}/playwright.config.mts" }
     }
   }

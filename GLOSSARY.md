@@ -1,6 +1,6 @@
 # Deterministic Parser
 
-Turns born-digital PDFs into structured data, and generates PDFs that serve as real invoices and as test documents.
+Turns born-digital PDFs into structured data, and generates PDFs that serve as real documents and as test data.
 
 ## Language
 
@@ -37,7 +37,7 @@ The definition of the data one template accepts. Always written with "input".
 _Avoid_: Schema, invoice model
 
 **Setting**:
-A choice about how a template version presents or rounds the same invoice data, such as showing a banner. It is not part of the invoice data.
+A choice about how a template version presents or rounds the same data, such as showing a banner. It is not part of the data.
 _Avoid_: Option, flag
 
 **Sample pair**:

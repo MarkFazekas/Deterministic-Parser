@@ -1,3 +1,4 @@
+export { type CurrencyCode, currencyCodes } from './lib/currency';
 export { templateId } from './lib/input';
 export type { PrintedAmounts } from './lib/presentation';
 export { type InvoiceDraft, reviewInvoice, reviewLogo } from './lib/review';

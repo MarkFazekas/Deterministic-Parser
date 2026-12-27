@@ -1,0 +1,24 @@
+{
+  "name": "site",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/site/src",
+  "projectType": "application",
+  "tags": ["type:site"],
+  "implicitDependencies": ["generator-ui"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["generator-ui:build"],
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "options": {
+        "parallel": false,
+        "commands": [
+          "rm -rf dist/{projectRoot}",
+          "mkdir -p dist/{projectRoot}",
+          "cp {projectRoot}/src/index.html dist/{projectRoot}",
+          "cp -r dist/apps/generator-ui/browser dist/{projectRoot}/generator"
+        ]
+      }
+    }
+  }
+}

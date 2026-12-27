@@ -10,6 +10,7 @@ const allowedImports = {
   page: ['shared', 'model'],
   cli: ['shared', 'core', 'renderer'],
   app: ['shared', 'core', 'page'],
+  site: [],
   e2e: ['shared', 'core'],
   tool: [],
 } as const satisfies Record<string, readonly string[]>;
