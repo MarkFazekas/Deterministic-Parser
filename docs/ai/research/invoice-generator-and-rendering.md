@@ -231,11 +231,9 @@ Mitigation:
 
 ## Open decisions for the owner
 
-1. **UI delivery:** is a local or hosted render endpoint acceptable (recommended), or is a static site without a server a hard requirement? The latter means giving up HTML templates or CLI parity.
-2. **Template naming:** neutral names in the public repo (recommended), or `stripe` / `wise` with the risk above?
-3. **Uploads in v1:** only repository templates and local CLI files (recommended), or uploads through a hosted UI, which needs the full isolation in 3.2? The recommendation would postpone the owner's requirement to upload templates from the UI.
-4. **Reproducibility target:** normalised byte equality in one pinned container plus text equality elsewhere (recommended), or text and position equality only?
-5. **Hungarian scope in v1:** full mandatory content with dual-currency VAT (recommended), or simple international invoices first?
-6. **Rounding default:** EN 16931 line-then-total (recommended) or Wise-style total-only, with the other as an option?
-7. **EN edition:** start from 2017/Peppol 3.0 with 2026-ready fields (recommended), or obtain the 2026 text now?
-8. **Licence of this repository:** MIT or Apache-2.0 fits every recommended dependency; it also decides how third-party templates are credited.
+Decided since, and binding in [product requirements](../../human/product.md): the UI works standalone and can also use the CLI's renderer, templates keep company names and designs, the UI has no template upload, and byte equality is not needed. Where the recommendations above differ, the requirements win.
+
+1. **Hungarian scope in v1:** full mandatory content with dual-currency VAT (recommended), or simple international invoices first?
+2. **Rounding default:** EN 16931 line-then-total (recommended) or Wise-style total-only, with the other as an option?
+3. **EN edition:** start from 2017/Peppol 3.0 with 2026-ready fields (recommended), or obtain the 2026 text now?
+4. **Licence of this repository:** MIT or Apache-2.0 fits every recommended dependency; it also decides how third-party templates are credited.

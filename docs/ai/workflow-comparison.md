@@ -31,7 +31,7 @@ These come from the owner's rules or are proposals, and need their own setup: st
 ### Contracts
 
 1. **Which side owns the JSON contract?** The generator core is TypeScript, but the brief asks for Pydantic JSON input. Proposal: Pydantic is the source, a contract file is exported and committed, the Zod schemas are generated from it, and CI fails on drift. Then generator input and parser output can share one invoice model. The cost is a small Python package during the generator phase.
-2. **Is a render endpoint acceptable?** A UI that runs only in the browser cannot produce the same PDF as the CLI from HTML + CSS templates. Proposal: a small stateless endpoint on the same core. See [invoice generator and rendering](research/invoice-generator-and-rendering.md), which lists further decisions.
+2. **How does the UI make its PDF?** The owner wants it to work standalone and to be able to use the CLI's renderer. Proposal: the shared core fills the template in both cases; standalone, the browser's own print function makes the PDF. Browser and print settings then shift the layout, so test PDFs must come from both paths. See [invoice generator and rendering](research/invoice-generator-and-rendering.md).
 
 ### Vocabulary
 
@@ -47,7 +47,7 @@ These come from the owner's rules or are proposals, and need their own setup: st
 
 7. **Which UI framework?** The TypeScript reference uses Angular. Proposal: Angular, so that its lint setup carries over.
 8. **Licence.** The repository is public and has none, so nobody else may reuse the code. The Python reference uses MIT.
-9. **Brand look-alikes.** Template names and designs such as Stripe and Wise in a public repository need a rule. The supplied Wise Word file is third-party material and is not committed.
+9. **Fonts.** What replaces a protected font, given that a different font moves the characters?
 
 ### Tooling
 
