@@ -9,13 +9,13 @@ import { findSamples } from './samples.ts';
 const samples = findSamples().filter(({ name }) => name.startsWith('invoice/wise-web/0001/'));
 
 /** Renders an invoice whose items have two lines each, and returns the text of each page. */
-async function renderItems(count: number, file: string): Promise<string[]> {
+async function renderItems(count: number, file: string, terms = 'Pay soon.'): Promise<string[]> {
   const items = Array.from({ length: count }, (_, index) => ({
     description: `Item ${String(index + 1)} starts\nItem ${String(index + 1)} ends`,
     unitCost: '10',
     quantity: '2',
   }));
-  const texts = { terms: 'Pay soon.', bankDetails: 'Account 000' };
+  const texts = { terms, bankDetails: 'Account 000' };
   writeFileSync(
     `${file}.json`,
     JSON.stringify({ template: 'invoice/wise-web/0001', currency: 'USD', items, ...texts }),
@@ -60,6 +60,16 @@ for (const firstCount of [1, 11, 21, 31, 41]) {
     }
   });
 }
+
+test('the bank details follow long terms without losing their heading', async ({}, testInfo) => {
+  // The bank details meet the end of the first page.
+  for (let lineCount = 28; lineCount < 38; lineCount += 1) {
+    const terms = 'Pay soon.\n'.repeat(lineCount);
+    const pages = await renderItems(1, testInfo.outputPath(String(lineCount)), terms);
+
+    expect(joinPages(pages)).toEqual(expectedBlocks(1));
+  }
+});
 
 test('an invoice of 200 items splits no block', async ({}, testInfo) => {
   const pages = await renderItems(200, testInfo.outputPath('200'));
