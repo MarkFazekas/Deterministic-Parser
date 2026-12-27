@@ -17,8 +17,8 @@ The owner's rules for how the project is built, condensed from the kickoff brief
 ## Architecture
 
 - Business logic is separate from the UI. Everything the backend does works from a CLI and from a UI.
-- The input is too complex for command-line flags, so the CLI takes a JSON input file.
-- UI, CLI and later MCP must get the same answer for the same JSON input.
+- The generator's input is too complex for command-line flags, so its CLI takes a JSON input file.
+- UI, CLI and later MCP must get the same answer for the same input: JSON for the generator, a PDF for the parser.
 - The generator and the parser share no model and no generated code, and no parser test reads generator files. The generator validates with Zod, the parser with Pydantic. See [ADR 0001](../adr/0001-generator-and-parser-are-independent.md).
 - Each generator template owns its input schema (Zod), calculation (TypeScript), HTML + CSS and Angular UI page. See [ADR 0002](../adr/0002-each-template-owns-its-whole-stack.md).
 - The input schema, calculation and HTML do not depend on Angular, because the CLI uses them too.

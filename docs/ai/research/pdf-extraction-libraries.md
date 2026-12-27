@@ -15,7 +15,7 @@ Researched 2026-12-27. The owner accepted the recommendation; the rules for a co
 
 **Fallback if speed becomes a problem:** `playa-pdf`. It returned the same number of characters as pdfplumber in every benchmark PDF at about 2.4 times the speed [M], but it is a small project. The adapter keeps this switch cheap.
 
-**Avoid PyMuPDF while its licence question is open.** The owner may sell the project later, and its AGPL or commercial licence may conflict with that. [J] It is technically strong and roughly 29 times faster than pdfplumber here. [M]
+**Do not use PyMuPDF.** The owner ruled it out, also as a development tool, because the project may be sold later and its AGPL or commercial licence may conflict with that. It is technically strong and roughly 29 times faster than pdfplumber here. [M]
 
 `pypdfplumber` does not exist on PyPI: its [JSON endpoint](https://pypi.org/pypi/pypdfplumber/json) returned no project. The intended package is `pdfplumber`.
 
