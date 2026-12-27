@@ -14,18 +14,31 @@ const engine = new Liquid({
 // It would switch the escaping off; without it, a template that uses it fails.
 delete engine.filters['raw'];
 
+/** How a document is put together. */
+export interface RenderOptions {
+  /**
+   * Gives the bundled fonts the names of the originals, which hides an installed original and the substitute that Linux
+   * offers for a missing one. The document then looks the same on every machine.
+   */
+  readonly bundledFontsOnly?: boolean;
+}
+
 /** Fills the body of a template and puts it into an HTML document that loads nothing. */
 export function renderDocument(
   { body, styles, fonts }: Pick<Template, 'body' | 'styles' | 'fonts'>,
   { title, values }: Presentation,
+  { bundledFontsOnly = false }: RenderOptions = {},
 ): string {
+  const fontFaces = bundledFontsOnly
+    ? fonts.map((font) => ({ ...font, family: font.standsInFor ?? font.family }))
+    : fonts;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>${fillLiquid('{{ title }}', { title })}</title>
 <style>
-${fonts.map((font) => fontFaceRule(font)).join('\n')}
+${fontFaces.map((font) => fontFaceRule(font)).join('\n')}
 ${styles}</style>
 </head>
 <body>

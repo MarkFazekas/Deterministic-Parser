@@ -6,8 +6,9 @@ const allowedImports = {
   shared: ['shared'],
   model: ['shared'],
   core: ['shared', 'model'],
+  renderer: [],
   page: ['shared', 'model'],
-  cli: ['shared', 'core'],
+  cli: ['shared', 'core', 'renderer'],
   app: ['shared', 'core', 'page'],
   e2e: ['shared', 'core'],
   tool: [],
@@ -33,7 +34,7 @@ export interface BoundaryConstraint {
 }
 
 const projectTypes = Object.keys(allowedImports) as ProjectType[];
-const frameworkFree: ReadonlySet<ProjectType> = new Set(['shared', 'model', 'core', 'cli']);
+const frameworkFree: ReadonlySet<ProjectType> = new Set(['shared', 'model', 'core', 'renderer', 'cli']);
 const templateParts: ReadonlySet<ProjectType> = new Set(['model', 'page']);
 const templateTag = /^template:[a-z\d-]+\/[a-z\d-]+\/\d{4}$/;
 

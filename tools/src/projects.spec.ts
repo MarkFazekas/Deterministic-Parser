@@ -60,6 +60,7 @@ describe('boundaryConstraints', () => {
       'type:shared',
       'type:model',
       'type:core',
+      'type:renderer',
       'type:cli',
     ]);
   });

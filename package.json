@@ -18,6 +18,7 @@
     "test": "nx run-many -t test",
     "build": "nx run-many -t build",
     "e2e": "nx run-many -t e2e",
+    "samples": "nx run generator-cli-e2e:samples --output-style=stream",
     "knip": "knip",
     "spell": "cspell --no-progress --show-suggestions .",
     "suppressions": "git ls-files -z --cached --others --exclude-standard | xargs -0 node tools/src/check-suppressions.ts",
@@ -34,6 +35,7 @@
     "@angular/router": "22.3.4",
     "big.js": "7.0.1",
     "liquidjs": "10.31.1",
+    "playwright-core": "1.66.1",
     "rxjs": "7.8.2",
     "zod": "4.6.7"
   },
@@ -71,6 +73,7 @@
     "jsdom": "31.3.0",
     "knip": "6.59.0",
     "nx": "24.2.1",
+    "pdfjs-dist": "6.5.438",
     "prettier": "3.10.3",
     "stylelint": "18.3.0",
     "stylelint-config-recess-order": "7.10.2",

@@ -1,0 +1,43 @@
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+
+import { runCli } from './cli.ts';
+import { type PageSummary, readPdf } from './read-pdf.ts';
+import { findSamples, type SamplePair } from './samples.ts';
+
+for (const sample of findSamples()) {
+  // One after the other, so that the report keeps its order.
+  process.stdout.write(`${sample.name}: ${await makePdf(sample)}\n`);
+}
+
+/** Makes the PDF of a sample again, keeps the old file when only its date would change, and says what changed. */
+async function makePdf({ input, pdf }: SamplePair): Promise<string> {
+  if (!existsSync(pdf)) {
+    runCli(['render', input, pdf]);
+    return 'new';
+  }
+  const oldBytes = readFileSync(pdf);
+  const oldPages = await readPdf(pdf);
+  runCli(['render', input, pdf]);
+  if (withoutDates(oldBytes) === withoutDates(readFileSync(pdf))) {
+    writeFileSync(pdf, oldBytes);
+    return 'unchanged';
+  }
+  return `CHANGED: ${changedParts(oldPages, await readPdf(pdf)).join(', ') || 'layout only'}`;
+}
+
+function changedParts(oldPages: readonly PageSummary[], newPages: readonly PageSummary[]): string[] {
+  const parts: Record<string, (pages: readonly PageSummary[]) => unknown> = {
+    text: (pages) => pages.flatMap(({ lines }) => lines),
+    'page count': (pages) => pages.length,
+    'paper size': (pages) => [...new Set(pages.map(({ size }) => size.join(' x ')))],
+    fonts: (pages) =>
+      [...new Set(pages.flatMap(({ fonts }) => fonts))].toSorted((left, right) => left.localeCompare(right)),
+  };
+  return Object.entries(parts)
+    .filter(([, read]) => JSON.stringify(read(oldPages)) !== JSON.stringify(read(newPages)))
+    .map(([name]) => name);
+}
+
+function withoutDates(pdf: Buffer): string {
+  return pdf.toString('latin1').replaceAll(/\/(?:CreationDate|ModDate) \(.*?\)/g, '');
+}

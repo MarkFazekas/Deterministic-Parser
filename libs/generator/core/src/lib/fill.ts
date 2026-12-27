@@ -2,7 +2,7 @@ import * as z from 'zod';
 
 import { type Problem, toProblems } from './problem';
 import { findTemplate } from './registry';
-import { renderDocument } from './render';
+import { renderDocument, type RenderOptions } from './render';
 
 /** A complete HTML document, or every problem of the input. */
 export type FillOutcome =
@@ -12,7 +12,7 @@ export type FillOutcome =
 const envelopeSchema = z.looseObject({ template: z.string() });
 
 /** Validates a parsed JSON document with the template it names, calculates, and fills the template. */
-export function fillDocument(document: unknown): FillOutcome {
+export function fillDocument(document: unknown, options: RenderOptions = {}): FillOutcome {
   const envelope = envelopeSchema.safeParse(document);
   if (!envelope.success) {
     return { ok: false, problems: toProblems(envelope.error) };
@@ -23,6 +23,6 @@ export function fillDocument(document: unknown): FillOutcome {
   }
   const input = template.inputSchema.safeParse(document);
   return input.success
-    ? { ok: true, html: renderDocument(template, template.present(input.data)) }
+    ? { ok: true, html: renderDocument(template, template.present(input.data), options) }
     : { ok: false, problems: toProblems(input.error) };
 }

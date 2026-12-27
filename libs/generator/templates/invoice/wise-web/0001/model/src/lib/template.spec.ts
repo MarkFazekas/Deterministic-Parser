@@ -64,6 +64,13 @@ describe('input', () => {
     expect(problemPaths({ terms: `é ő Ω Ж 😀\t1\r\n2\n${'x'.repeat(10_000)}` })).toStrictEqual([]);
   });
 
+  it('checks a text of several million characters', () => {
+    const terms = '😀\n'.repeat(3_000_000);
+
+    expect(problemPaths({ terms })).toStrictEqual([]);
+    expect(problemPaths({ terms: `${terms}\0` })).toStrictEqual(['terms']);
+  });
+
   it.each(['discount', 'taxRate', 'shipping'])('takes only a decimal number as %s', (field) => {
     expect(problemPaths({ items: [{ unitCost: '1', quantity: '1' }], [field]: '0.5' })).toStrictEqual([]);
     expect(problemPaths({ [field]: '-1' })).toStrictEqual([field]);

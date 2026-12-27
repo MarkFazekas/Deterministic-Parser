@@ -54,6 +54,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - uses: ./.github/actions/install-chromium
       # Without this edge, Nx serves stale cached results and misses import cycles.
       - name: The project graph links the CLI to the core
         run: npx nx show projects --affected --files=libs/generator/core/src/index.ts --json | grep '"generator-cli"'
@@ -64,6 +65,22 @@ jobs:
           npm run -s cli -- list
           echo '{ "template": "invoice/wise-web/0001", "currency": "USD" }' > "$RUNNER_TEMP/invoice.json"
           npm run -s cli -- fill "$RUNNER_TEMP/invoice.json" | grep 'font/woff2;base64,d09GMg' > /dev/null
+
+  # Renders every sample pair again with the built CLI.
+  cli-e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: ./.github/actions/install-chromium
+      - run: npx nx e2e generator-cli-e2e
 
   ui-e2e:
     runs-on: ubuntu-24.04
@@ -77,7 +94,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps --only-shell chromium
+      - uses: ./.github/actions/install-chromium
       - run: npx nx e2e generator-ui-e2e
 
   # Checks of the whole repository that need no Nx project.
@@ -133,7 +150,7 @@ jobs:
   # The only required status check: new jobs are added to `needs`.
   ci-ok:
     if: always()
-    needs: [commits, typescript, ui-e2e, repository, audit, secrets]
+    needs: [commits, typescript, cli-e2e, ui-e2e, repository, audit, secrets]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
