@@ -28,6 +28,7 @@ Order of work: the generator first, then the parser once the generator produces 
 - Templates follow the design of the real invoices and carry the company's name, because the parser has to recognise those layouts. The CSS is our own work, rebuilt from the extracted PDF data.
 - The logo can be chosen in the UI with a file picker. A company's logo is one separate file, so it can be deleted if the company objects. Anything else a company objects to is removed as well.
 - For a protected font, the generator uses the closest available one. Run locally on Windows, with the UI alone or with the backend renderer, it can use the installed original, such as Segoe UI.
+- Test PDFs exist with the protected font as well as with the free one, because the parser must read both. The protected version is generated once on Windows and committed.
 - No "SAMPLE" mark is added, because it would get in the way of a later OCR step. The exception is a template whose real source document carries one.
 - The UI's disclaimer is only: "Not certified invoicing software."
 - The templates folder gets a `NOTES.md` with this text:
