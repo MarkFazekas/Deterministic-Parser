@@ -9,9 +9,14 @@
     <link rel="icon" type="image/svg+xml" href="generator/favicon.svg" />
     <script>
       // The generator was here first, so an old link carries the address of one of its pages after the `#`.
-      if (location.hash.startsWith('#/')) {
-        location.replace(`generator/${location.hash}`);
+      function openOldLink() {
+        if (location.hash.startsWith('#/')) {
+          location.replace(`generator/${location.hash}`);
+        }
       }
+      openOldLink();
+      // In a tab that already shows this page, an old link changes only the part after the `#`.
+      addEventListener('hashchange', openOldLink);
     </script>
     <style>
       body {

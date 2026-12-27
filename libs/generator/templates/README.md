@@ -40,7 +40,7 @@ The page is an Angular component with its own fields, built with [signal forms](
 
 ## Pages
 
-An invoice has no length limit, so a template must break well anywhere. [`styles.css`](invoice/wise-web/0001/model/src/styles.css) of Wise Web shows how, with print CSS only:
+A document has no length limit, so a template must break well anywhere. [`styles.css`](invoice/wise-web/0001/model/src/styles.css) of Wise Web shows how, with print CSS only:
 
 - `break-inside: avoid` on table rows and on the totals. A block that is taller than a page is still split. Chromium repeats the `thead` by itself.
 - A block beside a longer one, such as the totals beside the terms, needs `align-items: start`. Stretched, it would be as long as its neighbour and could not stay together.

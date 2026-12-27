@@ -2,7 +2,7 @@ import { describeInput, fillDocument, listTemplates } from '@generator/core';
 import type { Template } from '@generator/shared';
 import { expect, it, vi } from 'vitest';
 
-import { runCli } from './cli';
+import { type CliContext, runCli } from './cli';
 
 // A document that has nothing in common with an invoice, registered for this test only.
 vi.mock('../../../libs/generator/core/src/lib/templates', async (importOriginal) => {
@@ -28,6 +28,8 @@ const template = 'terms-of-service/example/0001';
 const document = { template, heading: 'Terms', paragraphs: ['Be kind.', 'Pay <nothing>.'] };
 const body = '<h1>Terms</h1><p>Be kind.</p><p>Pay &lt;nothing&gt;.</p>';
 
+const renderPdf = vi.fn<CliContext['renderPdf']>().mockResolvedValue(new Uint8Array());
+
 async function run(...args: string[]): Promise<{ exitCode: number; output: string; error: string }> {
   let output = '';
   let error = '';
@@ -35,7 +37,7 @@ async function run(...args: string[]): Promise<{ exitCode: number; output: strin
     templates: listTemplates(),
     readFile: () => JSON.stringify(document),
     writeFile: () => undefined,
-    renderPdf: () => Promise.resolve(new Uint8Array()),
+    renderPdf,
     writeOutput: (text) => (output += text),
     writeError: (text) => (error += text),
   });
@@ -54,7 +56,7 @@ it('is described and filled by the core', () => {
   });
 });
 
-it('works with every command of the CLI', async () => {
+it('is listed, described, validated and filled by the CLI', async () => {
   expect(await run('list')).toMatchObject({ exitCode: 0, output: `invoice/wise-web/0001\n${template}\n` });
   expect(await run('schema', template)).toMatchObject({
     exitCode: 0,
@@ -65,5 +67,9 @@ it('works with every command of the CLI', async () => {
     exitCode: 0,
     output: expect.stringContaining(body) as string,
   });
+});
+
+it('becomes a PDF of the filled document', async () => {
   expect(await run('render', 'terms.json', 'terms.pdf')).toStrictEqual({ exitCode: 0, output: '', error: '' });
+  expect(renderPdf.mock.calls).toStrictEqual([[expect.stringContaining(body)]]);
 });
