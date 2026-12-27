@@ -119,7 +119,7 @@ Order of work: the generator first, then the parser once the generator produces 
 - What is visible counts. Text that a reader cannot see, such as text outside the page, does not prevent a success and is not data; a warning reports it.
 - Images and links are listed in the result and do not prevent a success.
 - If more than one schema parses the file completely, the result is an "ambiguous" error with the data of each.
-- If none does, the result is an error with the data that the best match could read and the leftover characters with their positions, and any unhandled form fields. The best match is the candidate with the fewest leftovers. If there was no candidate, there is no best match, and the error says so.
+- If none does, the result is an error with the data that the best match could read and the leftover characters with their positions, and any unhandled form fields. The best match is the candidate with the fewest leftovers. If there was no candidate, there is no best match, and the error says so. The text of the PDF is not added to it, because the dev loop reads the PDF anyway.
 
 ### Output
 
