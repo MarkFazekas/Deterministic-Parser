@@ -5,24 +5,56 @@ What the owner asked for, condensed from the kickoff brief of 2026-12-27 and lat
 ## The parts
 
 1. **Deterministic parser.** Reads a born-digital PDF, tries to match it to a known schema, and returns the schema version with the extracted data.
-2. **Test data generator.** Fills an HTML + CSS template and produces a PDF. Used to test existing and new schemas.
+2. **Test data generator.** Fills an HTML + CSS template and produces a PDF, as a real invoice or as test data for the parser.
 3. **Dev loop.** When a PDF cannot be parsed character for character, a developer extends the generator and the schema library. AI may help but is never required.
+
+The generator and the parser are fully independent; see [ADR 0001](../adr/0001-generator-and-parser-are-independent.md). Terms such as "schema" and "input schema" are defined in the [glossary](../../GLOSSARY.md).
 
 Order of work: the generator first, then the parser once the generator produces stable, complex and varied test data.
 
 ## Test data generator
 
+- It has two equal goals: real invoices for business partners, and test data for the parser. Where they conflict, the real user wins in the UI, and rare cases go to advanced settings or to the JSON only.
 - A TypeScript core, usable from a CLI and from a UI, by a human or by an AI.
-- Templates are organised as type / template / version, for example Invoice / Stripe / 0001, Invoice / Wise / 0001, Bank statement / Wise / 0001.
-- A template is filled with data: a user does it in the UI, an AI through the CLI or another interface.
+- The users are abroad. The UI is in English.
+- A user fills a template in the UI, an AI through the CLI or another interface.
 - New templates are added to the repository in the dev loop, by a developer or an AI session. The UI offers the templates that exist, with their settings; it has no template upload.
-- The UI works standalone: a user can generate an invoice PDF with the UI alone. It can also use the CLI's renderer. The parser must read the PDFs of both.
-- PDFs from the same input do not have to be byte-identical.
-- A template can have settings that show or hide parts of the document.
 - Output is PDF only at first.
-- **First milestone:** a fully working, stateless invoice generator UI, better than the [Wise invoice generator](https://wise.com/us/invoice-generator/). Business partners should be able to send a proper PDF from it instead of a Word file.
-- Templates come from the Wise Word template the owner supplied, from templates found online, and from sanitised recreations of the owner's own invoices.
-- Later: a full terms and conditions editor with pagination. Not part of the first milestone.
+
+### First milestone
+
+- A fully working, stateless invoice generator UI, better than the [Wise invoice generator](https://wise.com/us/invoice-generator/). Business partners should be able to send a proper PDF from it instead of a Word file.
+- It makes normal invoices only, no other invoice types.
+- Hungarian invoice rules are not part of it. The fields of a template for the Hungarian tax authority's online invoicing tool are worked out when the owner brings an example.
+- Later: a full terms and conditions editor with pagination.
+
+### Templates
+
+- Templates are organised as type / template / version. The order of work:
+  1. Invoice / Wise Word / 0001, from the Word file the owner supplied.
+  2. Invoice / Wise Web / 0001, from the Wise web generator.
+  3. Stripe.
+  4. Templates recreated from invoices the owner received, translated to English where needed, with fictional data.
+- Each template has its own fields, language, tax handling, document type, calculation and full UI page. There is no common invoice model; see [ADR 0002](../adr/0002-each-template-owns-its-whole-stack.md).
+- A new design is a new template version. A field that is only sometimes shown on the same design is a setting.
+- The layout of a released version changes only to fix a wrong copy of the original.
+- Templates do not copy the defects of the original.
+- **Wise Word:** the "Send money abroad with Wise." banner is a setting, off by default.
+- **Wise Web:** follows the original layout while the content fits. It has no 8-item limit, never cuts text, and continues on new pages with a repeated table header.
+
+### Calculation
+
+- The user cannot override totals.
+- Amounts are rounded per line by default. Rounding only at the end can be selected.
+- Wise Web has a "match Wise" setting, which prints unrounded line amounts (31.665) and rounds only at the end. The default prints 31.67.
+
+### UI and output
+
+- The UI is a static site. It works standalone: the browser's print dialog makes the PDF. When the CLI's renderer runs locally, the UI makes the PDF with it in one click. The parser must read the PDFs of both.
+- Nothing is stored on a server, and the browser stores nothing automatically. The user can save the invoice as a JSON file and load it again. The same file is the input of the CLI.
+- Settings are separate from the invoice data in the JSON.
+- The same JSON gives the same content everywhere. Pagination may differ in a PDF printed by a browser, and PDFs do not have to be byte-identical.
+- There is no live preview. It would take too much space.
 
 ### Company designs
 
@@ -41,10 +73,12 @@ Order of work: the generator first, then the parser once the generator produces 
 ## Deterministic parser
 
 - Invoices first. Later bank transactions and statements, terms and conditions, bank notices and other unstructured but not scanned PDFs.
+- Recognition is optimised for foreign invoices, because Hungarian ones can be synced as XML from the tax authority's system.
 - Expected scale: 1,000 to 10,000 schemas per document type.
 - The first deliverable is a Python core only. A FastAPI service with its own UI, independent of the generator, comes later, and so does an MCP server.
 - Schemas live in this repository at first. Much later the engine and the schemas are separated.
 - OCR may come later, outside the core. The core stays unchanged: when it returns an error, the service that calls it sends the file to OCR, parses it again and returns the result. The core's error tells two cases apart: no readable text, where OCR helps, and an unknown layout, which needs a new schema.
+- The parser has its own Pydantic model of the output.
 - The owner proposed pdfplumber but is not attached to it if another library is better.
 
 Processing levels:
@@ -61,6 +95,12 @@ Processing levels:
 - Invoice output is well-structured data. Terms and conditions output is probably Markdown.
 - Later input formats: TSV, CSV, XSL, XML, XLS, XLSX, DOC, DOCX and others, with the same loop.
 
+### Test PDFs
+
+- The generator commits sample pairs, each an `input.json` and its PDF. A human or an AI copies the PDF to the parser's tests and writes the expected result there, in the parser's own structure.
+- The tests also need original PDFs from the real producer. The Wise web generator makes its PDFs with jsPDF, so their internals differ from ours even when they look alike.
+- Originals in the repository contain only fictional data. The rules for [private documents](#private-documents) still apply.
+
 ## Dev loop
 
 - A developer takes the failed PDF and the best-match data and runs a skill in this repository (working name `update-schema-library`). The session reads the PDF both as an image and as parsed data, then creates or changes the generator template and the schema.
@@ -70,4 +110,4 @@ Processing levels:
 ## Private documents
 
 - The owner will give access to personal invoices for local development.
-- Originals never enter the repository. Only templates recreated from them may be committed. This also binds the AI-assisted dev loop.
+- These originals never enter the repository. Only templates recreated from them may be committed. This also binds the AI-assisted dev loop.

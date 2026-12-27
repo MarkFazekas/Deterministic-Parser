@@ -1,0 +1,15 @@
+# Open questions
+
+Questions the owner has not decided yet. Remove a question once its answer is in `docs/human/` or an ADR. Questions about character extraction are in [PDF extraction libraries](research/pdf-extraction-libraries.md#open-decisions-for-the-owner).
+
+## Parser
+
+1. **What does "no leftover characters" mean?** Are repeated headers and page numbers counted? Must fixed labels be matched explicitly?
+2. **What if two schemas both parse a file completely?** The brief takes the first success, which makes the order significant.
+3. **OCR results.** Proposal: a result that went through OCR is marked, because its characters may be wrong.
+
+## Generator
+
+4. **Print variants for parser tests.** Browser and print settings shift the layout. Proposal: Playwright produces variants (paper size, margins, scale, browser header and footer), and a few PDFs printed by hand confirm that they are realistic.
+5. **Fonts.** Which free font stands in for each protected one? Check whether Selawik has the same widths as Segoe UI. A renderer in WSL or a container does not see the Windows fonts unless it is given access. Proposal: templates name the original font first and the free one second, and only the free font file is in the repository. CI never regenerates the PDFs made on Windows. Before committing a PDF, check that the font's embedding permission (`fsType`) and its licence allow it. Regenerating the Windows PDFs after a template change should be one command.
+6. **Missing data.** Proposal: the currency is mandatory, and the UI warns when seller tax number, tax or payment details are missing.
