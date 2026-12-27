@@ -37,6 +37,16 @@ The page is an Angular component with its own fields, built with [signal forms](
 4. Test calculation, formats and validation in the model, and the filled document in the core.
 5. For the UI, copy a `page` in the same way and add it to [`template-pages.ts`](../../../apps/generator-ui/src/app/template-pages.ts). Test it in the browser, in a folder of [`generator-ui-e2e`](../../../apps/generator-ui-e2e/src/invoice-wise-web-0001).
 
+## Pages
+
+An invoice has no length limit, so a template must break well anywhere. [`styles.css`](invoice/wise-web/0001/model/src/styles.css) of Wise Web shows how, with print CSS only:
+
+- `break-inside: avoid` on table rows and on the totals. A block that is taller than a page is still split. Chromium repeats the `thead` by itself.
+- A block beside a longer one, such as the totals beside the terms, needs `align-items: start`. Stretched, it would be as long as its neighbour and could not stay together.
+- `box-decoration-break: clone` repeats the padding of a filled block on each page.
+- No `position: relative` on a block with text. Chromium paints it after everything else, and the text of the PDF follows the order of painting.
+- `print-color-adjust: exact` on the body, because browsers print no fills by default.
+
 ## Rules that are easy to miss
 
 - Lint bans `Number`, `Intl`, `Date` and similar, because the output must not depend on the machine.

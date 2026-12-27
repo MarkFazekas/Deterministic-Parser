@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { runCli } from './cli.ts';
-import { type PageSummary, readPdf } from './read-pdf.ts';
+import { drawPdf, type PageSummary, readPdf } from './read-pdf.ts';
 import { findSamples, type SamplePair } from './samples.ts';
 
 for (const sample of findSamples()) {
@@ -17,12 +17,24 @@ async function makePdf({ input, pdf }: SamplePair): Promise<string> {
   }
   const oldBytes = readFileSync(pdf);
   const oldPages = await readPdf(pdf);
+  const oldImages = await drawPdf(pdf);
   runCli(['render', input, pdf]);
   if (withoutDates(oldBytes) === withoutDates(readFileSync(pdf))) {
     writeFileSync(pdf, oldBytes);
     return 'unchanged';
   }
-  return `CHANGED: ${changedParts(oldPages, await readPdf(pdf)).join(', ') || 'layout only'}`;
+  const changes = [...changedParts(oldPages, await readPdf(pdf)), ...changedLook(oldImages, await drawPdf(pdf))];
+  return `CHANGED: ${changes.join(', ') || 'nothing visible'}`;
+}
+
+/** Names the pages that look different; an added or removed page counts too. */
+function changedLook(oldImages: readonly Buffer[], newImages: readonly Buffer[]): string[] {
+  const pageCount = Math.max(oldImages.length, newImages.length);
+  const pages = Array.from({ length: pageCount }, (_, index) => index).filter((index) => {
+    const newImage = newImages[index];
+    return newImage === undefined || oldImages[index]?.equals(newImage) !== true;
+  });
+  return pages.length === 0 ? [] : [`look of page ${pages.map((index) => index + 1).join(', ')}`];
 }
 
 function changedParts(oldPages: readonly PageSummary[], newPages: readonly PageSummary[]): string[] {
