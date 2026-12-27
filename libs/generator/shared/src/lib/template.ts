@@ -6,8 +6,8 @@ import type { TemplateId } from './template-id';
 export interface FontFace {
   readonly family: string;
   /**
-   * The protected font with the same letter widths that the template names first. A document limited to bundled fonts
-   * gives this name to the bundled font, which hides an installed original.
+   * The protected font with the same letter widths that the template names first. A document that does not leave the
+   * choice to the browser finds its installed regular style by this full name, and the bold one with ` Bold` added.
    */
   readonly standsInFor?: string;
   readonly weight: 400 | 700;

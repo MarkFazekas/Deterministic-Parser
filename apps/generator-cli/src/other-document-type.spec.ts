@@ -2,7 +2,8 @@ import { describeInput, fillDocument, listTemplates } from '@generator/core';
 import type { Template } from '@generator/shared';
 import { expect, it, vi } from 'vitest';
 
-import { type CliContext, runCli } from './cli';
+import { runCli } from './cli';
+import type { CliContext } from './context';
 
 // A document that has nothing in common with an invoice, registered for this test only.
 vi.mock('../../../libs/generator/core/src/lib/templates', async (importOriginal) => {
@@ -35,9 +36,10 @@ async function run(...args: string[]): Promise<{ exitCode: number; output: strin
   let error = '';
   const exitCode = await runCli(args, {
     templates: listTemplates(),
-    readFile: () => JSON.stringify(document),
+    readFile: () => new TextEncoder().encode(JSON.stringify(document)),
     writeFile: () => undefined,
     renderPdf,
+    untilStopped: () => Promise.resolve(),
     writeOutput: (text) => (output += text),
     writeError: (text) => (error += text),
   });

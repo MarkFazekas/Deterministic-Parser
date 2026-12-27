@@ -17,16 +17,29 @@ describe('mistakes in a template', () => {
   });
 });
 
-describe('bundled fonts only', () => {
-  it.each([
-    { name: 'takes the name of the original that a font stands in for', standsInFor: 'Protected', family: 'Protected' },
-    { name: 'keeps the name of a font that stands in for no other', standsInFor: undefined, family: 'Free' },
-  ])('$name', ({ standsInFor, family }) => {
-    const fonts = [
-      { family: 'Free', weight: 400, woff2: '', ...(standsInFor !== undefined && { standsInFor }) },
-    ] as const;
-    const html = renderDocument({ body: '', styles: '', fonts }, { title: '', values: {} }, { bundledFontsOnly: true });
+describe('the font source', () => {
+  const fonts = [
+    { family: 'Free', standsInFor: 'Protected', weight: 400, woff2: '' },
+    { family: 'Free', standsInFor: 'Protected', weight: 700, woff2: '' },
+    { family: 'Other', weight: 400, woff2: '' },
+  ] as const;
 
-    expect(html).toContain(`@font-face { font-family: "${family}"`);
+  it.each([
+    { fontSource: undefined, rules: ['"Free" 400 url', '"Free" 700 url', '"Other" 400 url'] },
+    { fontSource: 'bundled', rules: ['"Protected" 400 url', '"Protected" 700 url', '"Other" 400 url'] },
+    {
+      fontSource: 'original',
+      rules: [
+        '"Protected" 400 local("Protected"), url',
+        '"Protected" 700 local("Protected Bold"), url',
+        '"Other" 400 url',
+      ],
+    },
+  ] as const)('$fontSource decides what stands behind the name of a font', ({ fontSource, rules }) => {
+    const options = fontSource && { fontSource };
+    const html = renderDocument({ body: '', styles: '', fonts }, { title: '', values: {} }, options);
+    const written = html.matchAll(/font-family: (.+?); font-weight: (.+?); src: (.*?url)/g);
+
+    expect(Array.from(written, (parts) => parts.slice(1).join(' '))).toStrictEqual(rules);
   });
 });

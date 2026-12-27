@@ -171,8 +171,9 @@ export const statementInputSchema = z
       'Input document of a one-page confirmation of a single card payment from a bank account. Everything that ' +
       'identifies the bank is a field. The amount is a string, so that it stays exact. Also checked, but not expressed ' +
       'in this JSON Schema: no text contains control characters other than tabs and line breaks, or broken Unicode ' +
-      '(half of a surrogate pair), and the fields logo, qrImage, iban and amount have rules in their descriptions. Not ' +
-      'reported: of a key that is written twice in one object, only the last value counts.',
+      '(half of a surrogate pair), and the fields logo, qrImage, iban and amount have rules in their descriptions. That ' +
+      'of amount is checked only once all other fields are valid. Not reported: of a key that is written twice in one ' +
+      'object, only the last value counts.',
   });
 
 /** A validated input document. */
