@@ -4,8 +4,12 @@ import { describe, expect, it, vi } from 'vitest';
 import { fillDocument, type Problem } from '../index';
 
 const minimal = { template: 'invoice/wise-web/0001', currency: 'USD' };
+// One pixel; the tests of the model cover what counts as an image.
+const logo =
+  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
 const full = {
   ...minimal,
+  logo,
   invoiceNumber: 'INV-2026-0417',
   purchaseOrder: 'PO-88231',
   issueDate: '2026-12-27',
@@ -16,6 +20,9 @@ const full = {
     { description: 'Blue widget', unitCost: '12.50', quantity: '40' },
     { description: 'Rounding check item', unitCost: '10.555', quantity: '3' },
   ],
+  discount: '50',
+  taxRate: '8.25',
+  shipping: '24.90',
   terms: 'Payment is due within 15 days.',
   bankDetails: 'Example Bank (fictional)\nAccount number: 000000000000',
 };
@@ -76,14 +83,16 @@ describe('a filled Wise Web invoice', () => {
       'Payment is due within 15 days.',
       'SUBTOTAL',
       '$ 531.67',
+      'DISCOUNT',
+      '$ -50',
       '(TAX RATE)',
-      '0 %',
+      '8.25 %',
       'TAX',
-      '$ 0',
+      '$ 39.74',
       'SHIPPING',
-      '$ 0',
+      '$ 24.90',
       'INVOICE TOTAL',
-      'US$ 531.67',
+      'US$ 546.30',
       'BANK ACCOUNT DETAILS',
       'Example Bank (fictional)',
       'Account number: 000000000000',
@@ -114,6 +123,11 @@ describe('a filled Wise Web invoice', () => {
       'INVOICE TOTAL',
       'US$ 0',
     ]);
+  });
+
+  it('has an image only with a logo', () => {
+    expect(fill(full)).toContain(`<img class="logo" src="${logo}" alt="Logo">`);
+    expect(fill(minimal)).not.toContain('<img');
   });
 
   it('carries the invoice number in its title', () => {
@@ -152,7 +166,8 @@ describe('the HTML', () => {
     const html = fill(full);
 
     expect(html).not.toMatch(/<(?:script|link|iframe|object|embed|base|meta http)/i);
-    expect(html).not.toMatch(/\s(?:on\w+|href|src|srcset|style)=/i);
+    expect(html).not.toMatch(/\s(?:on\w+|href|srcset|style)=/i);
+    expect(html).not.toMatch(/\ssrc=(?!"data:image\/png;base64,)/i);
     expect(html).not.toMatch(/@import|url\((?!"data:)/i);
     expect(html).not.toMatch(/https?:|javascript:/i);
   });
@@ -178,9 +193,9 @@ describe('hostile text', () => {
   });
 
   it('in a description stays plain text', () => {
-    const html = fill({ ...full, items: [{ description: hostile, unitCost: '1', quantity: '1' }] });
+    const html = fill({ ...full, items: [{ description: hostile, unitCost: '100', quantity: '1' }] });
 
-    expect(html).toContain(`<td>${escaped}</td>`);
+    expect(html).toContain(`<td><span>${escaped}</span></td>`);
   });
 });
 
@@ -207,7 +222,7 @@ describe('problems', () => {
     };
 
     expect(problems(document)).toStrictEqual([
-      { path: ['currency'], message: 'Invalid input: expected "USD"' },
+      { path: ['currency'], message: 'Must be the code of a supported currency, such as "USD"' },
       { path: ['issueDate'], message: 'Must be an existing date in the form "2026-12-27"' },
       { path: ['items', 0, 'quantity'], message: expect.stringContaining('Must be a decimal') as string },
       { path: ['items', 0, 'price'], message: 'Unknown field' },

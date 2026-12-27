@@ -1,5 +1,9 @@
-import { formatTemplateId, type TemplateId } from '@generator/shared';
+import { currencyCodes, formatTemplateId, type TemplateId } from '@generator/shared';
 import * as z from 'zod';
+
+import { calculateAmounts } from './calculation';
+import { findLogoProblem, logoPrefix } from './logo';
+import { settingsSchema } from './settings';
 
 /** The name of this template version. */
 export const templateId: TemplateId = { documentType: 'invoice', name: 'wise-web', version: '0001' };
@@ -27,10 +31,27 @@ const itemSchema = z.strictObject({
   quantity: decimalSchema(9).default('0'),
 });
 
-/** The input document of this template version. */
-export const invoiceInputSchema = z.strictObject({
+/** An image as a data URL, so that one file holds the whole invoice. */
+const logoSchema = z
+  .string()
+  .regex(logoPrefix, {
+    error: 'Must be a PNG or JPEG image that starts with "data:image/png;base64," or "data:image/jpeg;base64,"',
+    abort: true,
+  })
+  .superRefine((dataUrl, context) => {
+    const message = findLogoProblem(dataUrl);
+    if (message === undefined) {
+      return;
+    }
+    context.addIssue({ code: 'custom', message });
+  });
+
+/** Every field of the input document, before the check that needs more than one of them. */
+const fieldsSchema = z.strictObject({
   template: z.literal(formatTemplateId(templateId)),
-  currency: z.literal('USD'),
+  currency: z.enum(currencyCodes, { error: 'Must be the code of a supported currency, such as "USD"' }),
+  settings: settingsSchema.prefault({}),
+  logo: logoSchema.optional(),
   invoiceNumber: textSchema.default(''),
   purchaseOrder: textSchema.default(''),
   issueDate: dateSchema.optional(),
@@ -38,9 +59,26 @@ export const invoiceInputSchema = z.strictObject({
   companyDetails: textSchema.default(''),
   billTo: textSchema.default(''),
   items: z.array(itemSchema).default([]),
+  discount: decimalSchema(12).default('0'),
+  taxRate: decimalSchema(3).default('0'),
+  shipping: decimalSchema(12).default('0'),
   terms: textSchema.default(''),
   bankDetails: textSchema.default(''),
 });
 
-/** A validated input document, with a default for each text, number and list that was left out. */
+/** The input document of this template version. */
+export const invoiceInputSchema = fieldsSchema.superRefine((input, context) => {
+  // Zod gets here even with a wrong number, which cannot be calculated.
+  if (context.issues.length > 0) {
+    return;
+  }
+  const { discount, subtotal } = calculateAmounts(input);
+  if (discount.lte(subtotal)) {
+    return;
+  }
+  const message = `Must not be larger than the subtotal, which is ${subtotal.toFixed()}`;
+  context.addIssue({ code: 'custom', path: ['discount'], message });
+});
+
+/** A validated input document, with a default for each setting, text, number and list that was left out. */
 export type InvoiceInput = z.output<typeof invoiceInputSchema>;

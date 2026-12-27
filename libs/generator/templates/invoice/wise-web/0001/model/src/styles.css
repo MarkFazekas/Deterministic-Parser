@@ -58,6 +58,7 @@ td {
 }
 
 .header {
+  position: relative;
   min-height: 86mm;
   padding-bottom: 1mm;
 }
@@ -77,7 +78,18 @@ td {
 .band {
   padding-top: 8.8mm;
   padding-bottom: 3.3mm;
-  background: #f0f2f5;
+  background: #f0f3f5;
+}
+
+/* As in the original, the longer side of the logo is always 40 mm. */
+.logo {
+  position: absolute;
+  top: 8mm;
+  left: 150mm;
+  width: 40mm;
+  height: 40mm;
+  object-fit: contain;
+  object-position: left top;
 }
 
 /* The widths of the original; a longer number takes its space from the description. */
@@ -120,6 +132,21 @@ td:first-child {
   white-space: pre-wrap;
 }
 
+/* The original leaves 2.965 pt more below a description of several lines. The lowered, empty box after the text makes
+   the last line higher by that much; in the first line it has no height and changes nothing. */
+td:first-child::after {
+  vertical-align: -2.965pt;
+  content: '';
+}
+
+td:first-child::first-line {
+  line-height: 0;
+}
+
+td span {
+  line-height: 10.5pt;
+}
+
 .summary {
   display: grid;
   grid-template-columns: 1fr minmax(56mm, max-content);
@@ -143,6 +170,11 @@ td:first-child {
 
 .totals dd {
   white-space: nowrap;
+}
+
+/* The original prints a space after an amount with a symbol. */
+.money {
+  padding-right: 0.278em;
 }
 
 .totals .total {
