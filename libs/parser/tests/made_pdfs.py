@@ -7,15 +7,21 @@ from pypdf import PdfReader, PdfWriter
 
 HELLO = b"BT /F1 12 Tf 72 700 Td (Hello) Tj ET"
 
+ExtraObjects = dict[int, bytes]
 
-def make_pdf(*drawings: bytes, extra: dict[int, bytes] | None = None) -> bytes:
-    """Makes a PDF with one page for each drawing; `extra` adds objects from number 1000."""
+# The resource that `/X0 Do` draws.
+DRAWING = b"/XObject << /X0 1000 0 R >>"
+FORM = b"/Type /XObject /Subtype /Form /BBox [0 0 595 842]"
+
+
+def make_pdf(*drawings: bytes, extra: ExtraObjects | None = None, resources: bytes = b"") -> bytes:
+    """Makes a PDF with one page for each drawing; `extra` adds objects from number 1000, for the `resources`."""
     page_ids = range(10, 10 + 2 * len(drawings), 2)
     kids = " ".join(f"{page_id} 0 R" for page_id in page_ids)
     bodies = {
         1: b"<< /Type /Catalog /Pages 2 0 R >>",
         2: f"<< /Type /Pages /Kids [{kids}] /Count {len(drawings)} >>".encode(),
-        3: b"<< /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> /XObject << /X0 1000 0 R >> >>",
+        3: b"<< /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> %b >>" % resources,
     }
     for page_id, drawing in zip(page_ids, drawings, strict=True):
         bodies[page_id] = (
@@ -31,12 +37,12 @@ def make_hanging_pdf() -> bytes:
     extra = {
         number: make_stream(
             b"/X0 Do " * 10,
-            f"/Type /XObject /Subtype /Form /BBox [0 0 9 9] /Resources << /XObject << /X0 {number + 1} 0 R >> >>".encode(),
+            f"/Resources << /XObject << /X0 {number + 1} 0 R >> >> ".encode() + FORM,
         )
         for number in range(1000, last)
     }
-    extra[last] = make_stream(b"", b"/Type /XObject /Subtype /Form /BBox [0 0 9 9]")
-    return make_pdf(b"/X0 Do", extra=extra)
+    extra[last] = make_stream(b"", FORM)
+    return make_pdf(b"/X0 Do", extra=extra, resources=DRAWING)
 
 
 def encrypt(pdf: bytes, user_password: str) -> bytes:

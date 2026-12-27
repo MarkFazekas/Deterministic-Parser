@@ -5,7 +5,7 @@ from enum import StrEnum
 from types import MappingProxyType
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, SerializeAsAny, computed_field
+from pydantic import BaseModel, ConfigDict, Field, SerializeAsAny, WithJsonSchema, computed_field
 
 
 class UnreadableReason(StrEnum):
@@ -18,6 +18,7 @@ class UnreadableReason(StrEnum):
     TOO_LARGE = "too_large"
     TOO_MANY_PAGES = "too_many_pages"
     TIMEOUT = "timeout"
+    TOO_MUCH_MEMORY = "too_much_memory"
     CRASHED = "crashed"
 
 
@@ -30,9 +31,16 @@ REASON_MESSAGES: Mapping[UnreadableReason, str] = MappingProxyType(
         UnreadableReason.TOO_LARGE: "The file is larger than the limit.",
         UnreadableReason.TOO_MANY_PAGES: "The PDF has more pages than the limit.",
         UnreadableReason.TIMEOUT: "Reading the PDF took longer than the limit.",
+        UnreadableReason.TOO_MUCH_MEMORY: "Reading the PDF took more memory than the limit.",
         UnreadableReason.CRASHED: "Reading the PDF crashed the parser.",
     },
 )
+
+
+# The model belongs to the schema, so the description of the format cannot know its fields.
+AnyData = WithJsonSchema({"type": "object", "additionalProperties": True})
+OutputData = Annotated[SerializeAsAny[BaseModel], AnyData]
+PartialData = Annotated[dict[str, object], AnyData]
 
 
 class ResultModel(BaseModel):
@@ -104,11 +112,19 @@ class FormField(ResultModel):
     box: Box | None
 
 
+class VariableText(ResultModel):
+    """Text that is no data but may differ between documents of the layout, such as a legal notice."""
+
+    name: str
+    text: str
+
+
 class SchemaMatch(ResultModel):
     """What one of several schemas read completely."""
 
     schema_version: SchemaVersion
-    data: SerializeAsAny[BaseModel]
+    data: OutputData
+    variable_texts: tuple[VariableText, ...] = ()
     warnings: tuple[ParseWarning, ...] = ()
 
 
@@ -117,7 +133,8 @@ class Envelope(ResultModel):
 
     status: str
     schema_version: SchemaVersion | None = None
-    data: SerializeAsAny[BaseModel] | dict[str, object] | None = None
+    data: OutputData | PartialData | None = None
+    variable_texts: tuple[VariableText, ...] = ()
     warnings: tuple[ParseWarning, ...] = ()
     images: tuple[Image, ...] = ()
     links: tuple[Link, ...] = ()
@@ -128,7 +145,7 @@ class Complete(Envelope):
 
     status: Literal["complete"] = "complete"
     schema_version: SchemaVersion
-    data: SerializeAsAny[BaseModel]
+    data: OutputData
 
 
 class Incomplete(Envelope):
@@ -136,7 +153,7 @@ class Incomplete(Envelope):
 
     status: Literal["incomplete"] = "incomplete"
     schema_version: SchemaVersion
-    data: dict[str, object] = Field(description="What was read; it need not satisfy the output model")
+    data: PartialData = Field(description="What was read; it need not satisfy the output model")
     is_partial: Literal[True] = Field(default=True, description="Says that the data is not complete")
     leftovers: tuple[Leftover, ...] = ()
     form_fields: tuple[FormField, ...] = Field(default=(), description="Filled fields that the schema did not handle")

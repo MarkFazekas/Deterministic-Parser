@@ -1,16 +1,53 @@
-"""The process in which one PDF is read: the arguments on the standard input, the result on the standard output."""
+"""The process in which one PDF is read: its task on the standard input, the result on the standard output."""
 
+import os
 import pickle
 import sys
-from contextlib import redirect_stdout
+from contextlib import suppress
+from importlib import import_module
+from math import ceil
+from types import ModuleType
 
 from deterministic_parser.engine import read_pdf
+from deterministic_parser.limits import Limits
+from deterministic_parser.result import ParseResult, UnreadableFile, UnreadableReason
+
+STDOUT = 1
+STDERR = 2
+# The caller stops a slow process first; this only ends one whose caller is gone.
+EXTRA_SECONDS = 2
 
 
 def main() -> None:
     """Reads one PDF."""
-    arguments = pickle.load(sys.stdin.buffer)  # noqa: S301 -- it comes from our own process
-    # A stray print would damage the answer.
-    with redirect_stdout(sys.stderr):
-        answer = read_pdf(*arguments)
-    pickle.dump(answer, sys.stdout.buffer)
+    answer_file = os.fdopen(os.dup(STDOUT), "wb")
+    # Whatever else is written to the standard output, also by native code, would damage the answer.
+    os.dup2(STDERR, STDOUT)
+    limits = pickle.load(sys.stdin.buffer)  # noqa: S301 -- it comes from our own process
+    _limit_process(limits)
+    try:
+        answer = _read_task(limits)
+    except MemoryError:
+        answer = UnreadableFile(reason=UnreadableReason.TOO_MUCH_MEMORY)
+    with answer_file:
+        pickle.dump(answer, answer_file)
+
+
+def _read_task(limits: Limits) -> ParseResult:
+    pdf, library = pickle.load(sys.stdin.buffer)  # noqa: S301 -- it comes from our own process
+    return read_pdf(pdf, library, limits)
+
+
+def _limit_process(limits: Limits) -> None:
+    cpu_seconds = ceil(limits.max_seconds) + EXTRA_SECONDS
+    # Windows does not have the module.
+    with suppress(ImportError):
+        resource = import_module("resource")
+        _set_limit(resource, resource.RLIMIT_CPU, cpu_seconds)
+        _set_limit(resource, resource.RLIMIT_AS, limits.max_memory_bytes)
+
+
+def _set_limit(resource: ModuleType, kind: int, amount: int) -> None:
+    # A system may not support a limit, or already have a lower one.
+    with suppress(ValueError, OSError):
+        resource.setrlimit(kind, (amount, amount))

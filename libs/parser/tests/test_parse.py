@@ -1,49 +1,20 @@
-"""Tests of the parse operation."""
+"""Tests of the parse operation: what it says about a file."""
 
-import os
-from collections.abc import Callable
+import zlib
 from itertools import repeat
-from time import monotonic
 
 import pytest
-from deterministic_parser import (
-    DEFAULT_LIMITS,
-    SHIPPED_LIBRARY,
-    Limits,
-    NoReadableText,
-    SchemaLibrary,
-    UnknownLayout,
-    UnreadableFile,
-    UnreadableReason,
-    parse_pdf,
-)
-from made_pdfs import HELLO, encrypt, make_hanging_pdf, make_pdf, make_stream
+from checks import assert_unreadable
+from deterministic_parser import NoReadableText, SchemaLibrary, UnknownLayout, UnreadableReason, parse_pdf
+from made_pdfs import DRAWING, FORM, HELLO, encrypt, make_pdf, make_stream
 
 MEGABYTE = 1024 * 1024
-
-
-class CrashingLibrary(SchemaLibrary):
-    """Ends the process that receives it, like a fault in native code."""
-
-    def __reduce__(self) -> tuple[Callable[[], None], tuple[()]]:  # noqa: WPS603 -- pickle has no simpler hook
-        """Makes the receiver call `abort` instead of building the library."""
-        return os.abort, ()
-
-
-def assert_unreadable(
-    pdf: bytes,
-    reason: UnreadableReason,
-    library: SchemaLibrary = SHIPPED_LIBRARY,
-    limits: Limits = DEFAULT_LIMITS,
-) -> None:
-    answer = parse_pdf(pdf, library, limits)
-
-    assert isinstance(answer, UnreadableFile)
-    assert answer.reason == reason
+CORRUPT = b"broken%b" % zlib.compress(HELLO)
+HELLO_PDF = make_pdf(HELLO)
 
 
 def test_unknown_layout() -> None:
-    assert parse_pdf(make_pdf(HELLO), SchemaLibrary()) == UnknownLayout()
+    assert parse_pdf(HELLO_PDF, SchemaLibrary()) == UnknownLayout()
 
 
 @pytest.mark.parametrize("drawing", [b"", b"0 0 100 100 re f", b"BT /F1 12 Tf 72 700 Td (  ) Tj ET"])
@@ -56,9 +27,9 @@ def test_no_readable_text(drawing: bytes) -> None:
     [
         (b"", UnreadableReason.EMPTY),
         (b"\x89PNG\r\n\x1a\n", UnreadableReason.NOT_A_PDF),
-        (make_pdf(HELLO)[:400], UnreadableReason.DAMAGED),
-        (encrypt(make_pdf(HELLO), "secret"), UnreadableReason.ENCRYPTED),
-        (make_pdf(HELLO) + bytes(10 * MEGABYTE), UnreadableReason.TOO_LARGE),
+        (HELLO_PDF[:400], UnreadableReason.DAMAGED),
+        (encrypt(HELLO_PDF, "secret"), UnreadableReason.ENCRYPTED),
+        (HELLO_PDF + bytes(10 * MEGABYTE), UnreadableReason.TOO_LARGE),
         (make_pdf(*repeat(HELLO, 101)), UnreadableReason.TOO_MANY_PAGES),
     ],
     ids=["empty", "not a PDF", "cut off", "encrypted", "over 10 MB", "over 100 pages"],
@@ -90,21 +61,30 @@ def test_document_without_a_page_is_damaged() -> None:
     assert_unreadable(make_pdf(), UnreadableReason.DAMAGED)
 
 
+@pytest.mark.parametrize(
+    ("resources", "extra"),
+    [
+        (DRAWING, {1000: make_stream(CORRUPT, b"%b /Filter /FlateDecode" % FORM)}),
+        (DRAWING, {1000: make_stream(b"/X0 Do", b"%b /Resources << /XObject << /X0 1001 0 R >> >>" % FORM)}),
+        (DRAWING, {1000: make_stream(HELLO, b"/Type /XObject /Subtype /Form")}),
+        (DRAWING, {}),
+        (b"/Font << /F1 1000 0 R >>", {}),
+    ],
+    ids=["corrupt", "nested and missing", "without a size", "missing", "missing font"],
+)
+def test_lost_resource_is_damage(resources: bytes, extra: dict[int, bytes]) -> None:
+    drawing = b"%b /X0 Do" % HELLO
+    pdf = make_pdf(drawing, extra=extra, resources=resources)
+
+    assert_unreadable(pdf, UnreadableReason.DAMAGED)
+
+
+def test_drawing_that_draws_itself_is_read() -> None:
+    itself = make_stream(b"/X0 Do", b"%b /Resources << %b >>" % (FORM, DRAWING))
+    pdf = make_pdf(b"%b /X0 Do" % HELLO, extra={1000: itself}, resources=DRAWING)
+
+    assert parse_pdf(pdf) == UnknownLayout()
+
+
 def test_encrypted_file_without_password_is_read() -> None:
-    assert parse_pdf(encrypt(make_pdf(HELLO), "")) == UnknownLayout()
-
-
-def test_hanging_file_is_stopped() -> None:
-    started = monotonic()
-
-    assert_unreadable(make_hanging_pdf(), UnreadableReason.TIMEOUT, limits=Limits(max_seconds=3))
-
-    assert monotonic() - started < 10
-
-
-def test_time_limit_by_default() -> None:
-    assert DEFAULT_LIMITS.max_seconds == 30
-
-
-def test_crash_is_a_result() -> None:
-    assert_unreadable(make_pdf(HELLO), UnreadableReason.CRASHED, library=CrashingLibrary())
+    assert parse_pdf(encrypt(HELLO_PDF, "")) == UnknownLayout()

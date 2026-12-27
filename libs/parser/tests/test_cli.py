@@ -12,7 +12,7 @@ from made_pdfs import HELLO, make_pdf
 
 COMMAND = Path(sys.executable).with_name("deterministic-parser")
 EMPTY_ENVELOPE: Mapping[str, object] = MappingProxyType(
-    {"schema_version": None, "data": None, "warnings": [], "images": [], "links": []},
+    {"schema_version": None, "data": None, "warnings": [], "variable_texts": [], "images": [], "links": []},
 )
 
 
