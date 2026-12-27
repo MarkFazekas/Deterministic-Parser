@@ -6,7 +6,7 @@ Each template version is one Nx project in `<document type>/<name>/<version>/mod
 
 | File in `src`         | Content                                                                                             |
 | --------------------- | --------------------------------------------------------------------------------------------------- |
-| `lib/input.ts`        | The input schema (Zod): fields, limits and error messages                                           |
+| `lib/input.ts`        | The input schema (Zod): fields, limits, error messages and descriptions                             |
 | `lib/settings.ts`     | The settings, each with the original's way as its default                                           |
 | `lib/logo.ts`         | Checks an embedded image: real file type, size and dimensions                                       |
 | `lib/calculation.ts`  | Exact decimal arithmetic with Big.js; it rounds only where the specification says so                |
@@ -43,5 +43,6 @@ An invoice has no length limit, so a template must break well anywhere. [`styles
 - The body has no script and the CSS no web address. A value never goes into a style or a URL, except an image that the input schema has checked.
 - Take decimals and symbols from [`currency.ts`](../shared/src/lib/currency.ts) in `shared`. Where the symbol goes is up to the template.
 - A value missing from the presentation and an unknown filter are errors. An empty string is true in Liquid: compare with `blank`.
+- Describe the document and every field with `.meta()`, for a reader who has never seen the template: meaning, format, an example, and what is printed without it. The CLI prints this as JSON Schema, which leaves out every `refine` and `superRefine` without a warning, so state such a rule in the description of its field.
 - Reject a field that the template does not print yet. Ignoring it would hide a mistake.
 - Name the original font first and the free one second. The free one needs the same letter widths, or lines break elsewhere. Name the original in `standsInFor` too; otherwise an installed original gets into the PDFs of the CLI.

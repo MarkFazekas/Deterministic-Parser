@@ -18,8 +18,18 @@ const dateFormatSchema = z.enum(['DD/MM/YYYY', 'YYYY-MM-DD', 'DD MMM YYYY'], {
 /** The settings of this template version; one that is left out starts as in the original. */
 export const settingsSchema = z.strictObject(
   {
-    rounding: roundingSchema.default('match-wise'),
-    dateFormat: dateFormatSchema.default('DD/MM/YYYY'),
+    rounding: roundingSchema.default('match-wise').meta({
+      description:
+        'How amounts are rounded, always half away from zero. "match-wise" rounds only for printing and prints like ' +
+        'the original: line amounts unrounded, whole totals without decimals ("$ 50"). "per-line" rounds each line ' +
+        'and the tax, then adds the rounded amounts. "at-end" rounds only for printing, so printed amounts can ' +
+        'differ from the total by a cent.',
+    }),
+    dateFormat: dateFormatSchema.default('DD/MM/YYYY').meta({
+      description:
+        'How both dates are printed: "DD/MM/YYYY" as 27/12/2026, "YYYY-MM-DD" as 2026-12-27, "DD MMM YYYY" as ' +
+        '27 Dec 2026. The dates in this document are always written as YYYY-MM-DD.',
+    }),
   },
   { error: 'Must be settings in curly brackets, such as { "rounding": "per-line" }' },
 );
