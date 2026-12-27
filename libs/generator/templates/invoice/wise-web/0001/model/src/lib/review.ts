@@ -1,3 +1,4 @@
+import { logoSchema } from '@generator/shared/model';
 import type * as z from 'zod';
 
 import {
@@ -6,7 +7,6 @@ import {
   findPrecisionProblems,
   type InvoiceInput,
   type InvoiceProblem,
-  logoSchema,
 } from './input';
 import { presentAmounts, presentDates, type PrintedAmounts, type PrintedDates } from './presentation';
 

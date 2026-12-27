@@ -1,39 +1,19 @@
 import { formatTemplateId, type TemplateId } from '@generator/shared';
+import { countDecimals, dateSchema, decimalSchema, logoSchema, textSchema } from '@generator/shared/model';
 import Big from 'big.js';
 import * as z from 'zod';
 
 import { calculateAmounts } from './calculation';
 import { currencyCodes, getCurrency } from './currency';
-import { findLogoProblem, logoPrefix } from './logo';
 import { settingsSchema } from './settings';
 
 /** The name of this template version. */
 export const templateId: TemplateId = { documentType: 'invoice', name: 'wise-web', version: '0001' };
 
-/** A decimal number in a string. The length limits keep every line amount within the width of the page. */
-function decimalSchema(maxIntegerDigits: number): z.ZodString {
-  return z
-    .string({ error: 'Must be a decimal number in quotes, such as "1249.50"' })
-    .regex(/^(?:0|[1-9]\d*)(?:\.\d+)?$/, {
-      error: 'Must be a number such as 1249.50, without sign or thousands separator',
-      abort: true,
-    })
-    .regex(new RegExp(String.raw`^\d{1,${String(maxIntegerDigits)}}(?:\.\d{1,6})?$`), {
-      error: `Must have at most ${String(maxIntegerDigits)} digits before the point and 6 after it`,
-    });
-}
-
-/** HTML cannot carry control characters other than tabs and line breaks, nor half surrogate pairs. */
-const forbiddenCharacter = /(?![\t\n\r])[\p{Cc}\p{Cs}]/u;
-
-/** Free text. The search for one bad character needs no stack, unlike a pattern that repeats over a long text. */
-const textSchema = z.string({ error: 'Must be text in quotes' }).refine((text) => !forbiddenCharacter.test(text), {
-  error: 'Must not contain control characters or broken Unicode',
-});
-
-const dateSchema = z.iso.date({ error: 'Must be an existing date in the form "2026-12-27"' });
-
-/** Like the original, an unfinished item counts a missing number as zero. */
+/**
+ * Like the original, an unfinished item counts a missing number as zero. The numbers have so few digits that every line
+ * amount fits the width of the page.
+ */
 const itemSchema = z.strictObject(
   {
     description: textSchema
@@ -52,21 +32,6 @@ const itemSchema = z.strictObject(
   },
   { error: 'Must be an item in curly brackets, such as { "description": "Widget", "unitCost": "5" }' },
 );
-
-const logoFormatError =
-  'Must be a PNG or JPEG image that starts with "data:image/png;base64," or "data:image/jpeg;base64,"';
-
-/** An image as a data URL, so that one file holds the whole invoice. */
-export const logoSchema = z
-  .string({ error: logoFormatError })
-  .regex(logoPrefix, { error: logoFormatError, abort: true })
-  .superRefine((dataUrl, context) => {
-    const message = findLogoProblem(dataUrl);
-    if (message === undefined) {
-      return;
-    }
-    context.addIssue({ code: 'custom', message });
-  });
 
 /** Every field of the input document, before the checks that need more than one of them. */
 export const fieldsSchema = z.strictObject({
@@ -204,9 +169,4 @@ export function findDiscountProblems(input: InvoiceInput): InvoiceProblem[] {
   const printedSubtotal = subtotal.round(decimals, Big.roundHalfUp);
   const message = `Must not be larger than the subtotal, which is ${printedSubtotal.toFixed(decimals)}`;
   return discount.gt(printedSubtotal) ? [{ path: ['discount'], message }] : [];
-}
-
-/** Trailing zeros do not count. */
-function countDecimals(value: string): number {
-  return new Big(value).toFixed().split('.', 2)[1]?.length ?? 0;
 }

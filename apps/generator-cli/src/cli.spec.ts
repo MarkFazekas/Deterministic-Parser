@@ -95,7 +95,8 @@ describe('fill', () => {
     expect(await fill('{ "template": "invoice/other/0001" }')).toStrictEqual({
       exitCode: 5,
       output: '',
-      error: 'template: Unknown template "invoice/other/0001". Valid templates: invoice/wise-web/0001\n',
+      error:
+        'template: Unknown template "invoice/other/0001". Valid templates: invoice/wise-classic/0001, invoice/wise-web/0001\n',
     });
   });
 
@@ -238,7 +239,7 @@ describe('schema', () => {
     expect(await run(['schema', 'other'])).toStrictEqual({
       exitCode: 5,
       output: '',
-      error: 'template: Unknown template "other". Valid templates: invoice/wise-web/0001\n',
+      error: 'template: Unknown template "other". Valid templates: invoice/wise-classic/0001, invoice/wise-web/0001\n',
     });
   });
 

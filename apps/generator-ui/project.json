@@ -15,7 +15,7 @@
         "index": "apps/generator-ui/src/index.html",
         "tsConfig": "apps/generator-ui/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
-        "loader": { ".liquid": "text", ".css": "text", ".woff2": "base64" },
+        "loader": { ".liquid": "text", ".css": "text", ".woff2": "base64", ".svg": "base64" },
         "assets": [{ "glob": "**/*", "input": "apps/generator-ui/public" }],
         "styles": ["apps/generator-ui/src/styles.scss"]
       },
