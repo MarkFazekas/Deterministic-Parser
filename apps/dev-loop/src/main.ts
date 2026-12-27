@@ -1,0 +1,40 @@
+import path from 'node:path';
+
+import { type Command, runCompare, runInventory, runMeasure, runPrivacy, runScaffold } from './commands.ts';
+import { findPrivateFolder } from './private-folder.ts';
+
+const usage = `Usage: npm run -s dev-loop -- <command>
+
+  inventory <folder>         Sort documents into layouts; run again to continue
+  measure <pdf>              Print texts, fonts, colours, lines and images with their places
+  compare <original> <ours>  Compare two PDFs; fails beyond the limits
+  scaffold <template>        Write and register an empty template version
+  privacy [file...]          Fail if the new commits, or these files, contain a part of an original
+
+Everything that shows a part of an original is written to private/dev-loop of the main clone.`;
+
+const commands: ReadonlyMap<string | undefined, Command> = new Map<string, Command>([
+  ['inventory', runInventory],
+  ['measure', runMeasure],
+  ['compare', runCompare],
+  ['scaffold', runScaffold],
+  ['privacy', runPrivacy],
+]);
+
+const [name, ...args] = process.argv.slice(2);
+const command = commands.get(name);
+const print = (text: string): void => {
+  process.stdout.write(`${text}\n`);
+};
+if (command === undefined) {
+  print(usage);
+  process.exitCode = name === undefined || name === 'help' ? 0 : 2;
+} else {
+  const workspace = path.join(import.meta.dirname, '../../..');
+  try {
+    process.exitCode = (await command(args, { workspace, privateFolder: findPrivateFolder(workspace), print })) ? 0 : 1;
+  } catch (error) {
+    print(String(error));
+    process.exitCode = 2;
+  }
+}

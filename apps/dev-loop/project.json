@@ -1,0 +1,22 @@
+{
+  "name": "dev-loop",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/dev-loop/src",
+  "projectType": "application",
+  "tags": ["type:tool"],
+  "targets": {
+    "test": {
+      "inputs": [
+        "default",
+        "sharedGlobals",
+        "{workspaceRoot}/.prettierrc",
+        "{workspaceRoot}/libs/generator/core/src/lib/*.ts",
+        "{workspaceRoot}/libs/generator/templates/invoice/wise-web/0001/samples/required-only/*"
+      ]
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": { "command": "tsc -p {projectRoot}/tsconfig.json" }
+    }
+  }
+}

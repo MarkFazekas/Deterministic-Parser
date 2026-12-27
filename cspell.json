@@ -28,6 +28,7 @@
     "mattpocock",
     "msgpackr",
     "mypy",
+    "napi",
     "nfkc",
     "ngsrc",
     "noto",

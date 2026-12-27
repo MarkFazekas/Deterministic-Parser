@@ -1,0 +1,82 @@
+# Texts that may be public although they occur in an original: generic labels, names of issuing companies whose design
+# we copy, and the fixed text of a design. One text per line; case and punctuation do not matter.
+# Never add a name, an address, a number or a description that belongs to a person or a customer.
+# A font or image file is allowed by a line "file <SHA-256> <reason>".
+
+Account Name
+Account Number
+Amount Due
+Amount Paid
+Balance Due
+Bank Account
+Bank Details
+Bank Name
+Bill To
+Billed To
+Billing Address
+Billing Details
+Billing Period
+Card Number
+Company Name
+Credit Card
+Credit Note
+Customer Name
+Customer Number
+Customer Service
+Date Due
+Date Issued
+Date Of Issue
+Date Paid
+Delivery Date
+Discount
+Due Date
+Grand Total
+Gray
+Helvetica
+Invoice Amount
+Invoice Date
+Invoice No
+Invoice Number
+Invoice Total
+Issue Date
+Item Description
+Net Amount
+Order Date
+Order Number
+Order Summary
+Page Of
+Paid On
+Payment Date
+Payment Details
+Payment Method
+Payment Terms
+Phone Number
+Postal Code
+Purchase Order
+Receipt Number
+Reference Number
+Reverse Charge
+Sales Tax
+Ship To
+Shipping Address
+Shipping Method
+Sold By
+Sold To
+Sub Total
+Tax Amount
+Tax Invoice
+Tax Rate
+Thank You
+Total Amount
+Total Due
+Total EUR
+Total Excluding Tax
+Total Price
+Transaction Date
+Transaction ID
+Unit Cost
+Unit Price
+VAT Amount
+VAT ID
+VAT Number
+VAT Rate

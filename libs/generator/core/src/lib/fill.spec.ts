@@ -1,7 +1,8 @@
+import { formatTemplateId } from '@generator/shared';
 import { HtmlValidate } from 'html-validate/node';
 import { describe, expect, it, vi } from 'vitest';
 
-import { fillDocument, type Problem } from '../index';
+import { fillDocument, listTemplates, type Problem } from '../index';
 
 const minimal = { template: 'invoice/wise-web/0001', currency: 'USD' };
 // One pixel; the tests of the model cover what counts as an image.
@@ -221,8 +222,10 @@ describe('problems', () => {
   });
 
   it('tells an unknown template from invalid input and lists the valid ones', () => {
-    const message =
-      'Unknown template "invoice/other/0001". Valid templates: invoice/wise-classic/0001, invoice/wise-web/0001, transaction-statement/card-payment/0001';
+    const validTemplates = listTemplates()
+      .map((template) => formatTemplateId(template))
+      .join(', ');
+    const message = `Unknown template "invoice/other/0001". Valid templates: ${validTemplates}`;
 
     expect(fillDocument({ template: 'invoice/other/0001' })).toStrictEqual({
       ok: false,

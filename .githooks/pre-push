@@ -1,0 +1,11 @@
+#!/bin/sh
+# Blocks a push that contains a part of a private document. Switched on with: git config core.hooksPath .githooks
+head=$(git rev-parse HEAD)
+while read -r _ commit _; do
+  # A deleted branch has a commit of zeros.
+  if [ "$commit" != "$head" ] && [ -n "$(printf %s "$commit" | tr -d 0)" ]; then
+    echo 'Only the checked-out commit can be checked. Check out what you push.' >&2
+    exit 1
+  fi
+done
+exec npm run -s dev-loop -- privacy
