@@ -4,7 +4,7 @@ Turns born-digital (not scanned) PDF files into structured data with a library o
 
 A separate generator fills HTML + CSS templates to make PDF documents, both for real use and as test data for the parser. Invoices come first; other document types follow.
 
-The generator is under construction. Its command line turns a JSON file into a PDF with two templates, Wise Web and Wise Classic. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the form of Wise Web and shows the amounts while you type; the print dialog of the browser makes the PDF. A document can be saved as a JSON file, which the command line accepts too, and loaded again.
+The generator is under construction. Its command line turns a JSON file into a PDF with three templates: the invoices Wise Web and Wise Classic, and Card Payment, a bank's confirmation of one payment. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the form of Wise Web and shows the amounts while you type; the print dialog of the browser makes the PDF. A document can be saved as a JSON file, which the command line accepts too, and loaded again.
 
 ## Set up
 
@@ -64,6 +64,8 @@ The settings of Wise Web start as in the original:
 | `dateFormat` | `DD/MM/YYYY`  | The default, `27/12/2026`                                                                                     |
 |              | `YYYY-MM-DD`  | `2026-12-27`                                                                                                  |
 |              | `DD MMM YYYY` | `27 Dec 2026`                                                                                                 |
+
+Card Payment (`transaction-statement/card-payment/0001`) prints a transaction statement. The name, logo and texts of the bank are fields too; the samples use an invented bank. Only `template`, `currency`, `bankName`, `generatedDate`, `valueDate` and `amount` are required, and `schema` describes the others. The sample [`every-field-logo-qr`](libs/generator/templates/transaction-statement/card-payment/0001/samples/every-field-logo-qr/input.json) uses all of them.
 
 `npm run -s cli -- help` shows all commands. The CLI is built first if needed. Results go to the standard output, messages to the standard error.
 

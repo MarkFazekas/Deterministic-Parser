@@ -38,7 +38,10 @@
       "@generator/invoice-wise-web-0001-page": ["./libs/generator/templates/invoice/wise-web/0001/page/src/index.ts"],
       "@generator/renderer": ["./libs/generator/renderer/src/index.ts"],
       "@generator/shared": ["./libs/generator/shared/src/index.ts"],
-      "@generator/shared/model": ["./libs/generator/shared/src/model.ts"]
+      "@generator/shared/model": ["./libs/generator/shared/src/model.ts"],
+      "@generator/transaction-statement-card-payment-0001-model": [
+        "./libs/generator/templates/transaction-statement/card-payment/0001/model/src/index.ts"
+      ]
     }
   }
 }

@@ -6,5 +6,6 @@ it('lists every template version', () => {
   expect(listTemplates()).toStrictEqual([
     { documentType: 'invoice', name: 'wise-classic', version: '0001' },
     { documentType: 'invoice', name: 'wise-web', version: '0001' },
+    { documentType: 'transaction-statement', name: 'card-payment', version: '0001' },
   ]);
 });

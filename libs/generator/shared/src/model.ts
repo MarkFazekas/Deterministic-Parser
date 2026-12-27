@@ -3,3 +3,4 @@ export { arimo } from './lib/arimo';
 export { countDecimals, dateSchema, decimalSchema, textSchema } from './lib/fields';
 export { formatDate, formatFixed, formatNumber } from './lib/format';
 export { logoSchema } from './lib/logo';
+export { robotoRegular } from './lib/roboto';
