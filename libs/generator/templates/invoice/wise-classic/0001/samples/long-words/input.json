@@ -18,20 +18,12 @@
       "quantity": "7.5"
     },
     {
-      "description": "Item taller than a page\nWidget 01\nWidget 02\nWidget 03\nWidget 04\nWidget 05\nWidget 06\nWidget 07\nWidget 08\nWidget 09\nWidget 10\nWidget 11\nWidget 12\nWidget 13\nWidget 14\nWidget 15\nWidget 16\nWidget 17\nWidget 18\nWidget 19\nWidget 20\nWidget 21\nWidget 22\nWidget 23\nWidget 24\nWidget 25\nWidget 26\nWidget 27\nWidget 28\nWidget 29\nWidget 30\nWidget 31\nWidget 32\nWidget 33\nWidget 34\nWidget 35\nWidget 36\nWidget 37\nWidget 38\nWidget 39\nWidget 40\nWidget 41\nWidget 42\nWidget 43\nWidget 44\nWidget 45\nWidget 46\nWidget 47\nWidget 48\nWidget 49\nWidget 50\nWidget 51\nWidget 52\nWidget 53\nWidget 54\nWidget 55\nWidget 56\nWidget 57\nWidget 58\nWidget 59\nWidget 60\nWidget 61\nWidget 62\nWidget 63\nWidget 64\nWidget 65\nWidget 66\nWidget 67\nWidget 68\nWidget 69\nWidget 70",
+      "description": "Item taller than a page\nPart 001\nPart 002\nPart 003\nPart 004\nPart 005\nPart 006\nPart 007\nPart 008\nPart 009\nPart 010\nPart 011\nPart 012\nPart 013\nPart 014\nPart 015\nPart 016\nPart 017\nPart 018\nPart 019\nPart 020\nPart 021\nPart 022\nPart 023\nPart 024\nPart 025\nPart 026\nPart 027\nPart 028\nPart 029\nPart 030\nPart 031\nPart 032\nPart 033\nPart 034\nPart 035\nPart 036\nPart 037\nPart 038\nPart 039\nPart 040\nPart 041\nPart 042\nPart 043\nPart 044\nPart 045\nPart 046\nPart 047\nPart 048\nPart 049\nPart 050\nPart 051\nPart 052\nPart 053\nPart 054\nPart 055\nPart 056\nPart 057\nPart 058\nPart 059\nPart 060\nPart 061\nPart 062\nPart 063\nPart 064\nPart 065\nPart 066\nPart 067\nPart 068\nPart 069\nPart 070\nPart 071\nPart 072\nPart 073\nPart 074\nPart 075\nPart 076\nPart 077\nPart 078\nPart 079\nPart 080\nPart 081\nPart 082\nPart 083\nPart 084\nPart 085\nPart 086\nPart 087\nPart 088\nPart 089\nPart 090\nPart 091\nPart 092",
       "unitCost": "12.50",
       "quantity": "40"
     },
-    {
-      "description": "Spare parts",
-      "unitCost": "1249.99",
-      "quantity": "3"
-    },
-    {
-      "description": "Largest numbers",
-      "unitCost": "999999999999.999999",
-      "quantity": "999999999.999999"
-    }
+    { "description": "Spare parts", "unitCost": "1249.99", "quantity": "3" },
+    { "description": "Largest numbers", "unitCost": "999999999999.999999", "quantity": "999999999.999999" }
   ],
   "discount": "50",
   "taxRate": "8.25",
