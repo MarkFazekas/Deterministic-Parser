@@ -1,0 +1,8 @@
+<h2 mat-dialog-title>Discard your changes?</h2>
+<mat-dialog-content>
+  They are not saved to a file. Printing does not save them either, because a PDF cannot be loaded again.
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button matButton type="button" [mat-dialog-close]="false">Keep editing</button>
+  <button matButton type="button" [mat-dialog-close]="true">Discard changes</button>
+</mat-dialog-actions>

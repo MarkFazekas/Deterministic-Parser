@@ -38,6 +38,22 @@ export interface InvoiceData {
 
 const paymentDays = 15;
 
+/** The fields that a document may leave out, all empty. */
+const emptyFields = {
+  logo: '',
+  invoiceNumber: '',
+  purchaseOrder: '',
+  issueDate: '',
+  dueDate: '',
+  companyDetails: '',
+  billTo: '',
+  discount: '',
+  taxRate: '',
+  shipping: '',
+  terms: '',
+  bankDetails: '',
+};
+
 /** An item row that nobody has filled in yet. */
 export function createItem(): ItemData {
   return { description: '', unitCost: '', quantity: '1' };
@@ -53,20 +69,11 @@ export function isItemUsed({ description, unitCost, quantity }: ItemData): boole
 export function createInvoice(today: Date): InvoiceData {
   const dueDay = new Date(today.getFullYear(), today.getMonth(), today.getDate() + paymentDays);
   return {
-    logo: '',
-    invoiceNumber: '',
-    purchaseOrder: '',
+    ...emptyFields,
     issueDate: toIsoDate(today),
     dueDate: toIsoDate(dueDay),
     currency: 'USD',
-    companyDetails: '',
-    billTo: '',
     items: [createItem()],
-    discount: '',
-    taxRate: '',
-    shipping: '',
-    terms: '',
-    bankDetails: '',
     settings: defaultSettings,
   };
 }
@@ -86,6 +93,30 @@ export function toDocument({ currency, settings, items, ...fields }: InvoiceData
       shipping: readTypedNumber(shipping),
     }),
   };
+}
+
+/** A document that the input schema accepts, as a file holds it: a field is there or not, but never undefined. */
+export type SavedInvoice = Pick<InvoiceData, 'currency'> & {
+  readonly template: string;
+  readonly items?: readonly Partial<ItemData>[];
+  readonly settings?: Partial<InvoiceData['settings']>;
+} & Partial<typeof emptyFields>;
+
+/** Fills in the form from a saved document. What the document leaves out stays empty. */
+export function fromDocument({ template, currency, settings, items = [], ...fields }: SavedInvoice): InvoiceData {
+  return {
+    ...emptyFields,
+    ...fields,
+    currency,
+    items: items.length > 0 ? items.map((item) => fromDocumentItem(item)) : [createItem()],
+    settings: { ...defaultSettings, ...settings },
+  };
+}
+
+/** An item that would look like an unused row is printed all the same, so it gets the price that it stands for. */
+function fromDocumentItem({ description = '', unitCost = '', quantity = '' }: Partial<ItemData>): ItemData {
+  const item = { description, unitCost, quantity };
+  return isItemUsed(item) ? item : { ...item, unitCost: '0' };
 }
 
 function readNumbers({ description, unitCost, quantity }: ItemData): ItemData {

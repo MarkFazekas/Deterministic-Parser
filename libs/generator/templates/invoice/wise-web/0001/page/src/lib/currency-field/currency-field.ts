@@ -6,6 +6,7 @@ import { MatFormField, MatHint, MatInput, MatLabel } from '@angular/material/inp
 import type { CurrencyCode } from '@generator/invoice-wise-web-0001-model';
 
 import { findCurrencies, labelCurrency } from '../currencies';
+import { labels } from '../labels';
 
 /** Finds a currency by code or name. The field always keeps a valid one: other text disappears when the user leaves. */
 @Component({
@@ -20,6 +21,7 @@ export class CurrencyField {
 
   readonly field = input.required<FieldTree<CurrencyCode>>();
 
+  protected readonly label = labels.currency;
   protected readonly query = signal('');
   /** Text that the user left without choosing a currency. */
   protected readonly unmatched = signal('');

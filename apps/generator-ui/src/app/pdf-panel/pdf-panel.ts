@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { fillTemplate } from '@generator/core/fill-template';
-import type { TemplatePage } from '@generator/shared';
+import type { Template, TemplatePage } from '@generator/shared';
 
 import { printHtml } from './print-html';
 
@@ -10,11 +10,12 @@ import { printHtml } from './print-html';
   selector: 'gen-pdf-panel',
   imports: [MatButton],
   templateUrl: './pdf-panel.html',
-  styleUrl: './pdf-panel.scss',
+  styleUrl: '../panel.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PdfPanel {
   readonly page = input.required<TemplatePage>();
+  readonly template = input.required<Template>();
 
   private isPrinting = false;
 
@@ -22,7 +23,7 @@ export class PdfPanel {
   protected readonly problem = signal('');
 
   protected readonly label = computed(() => {
-    const count = this.page().countErrors();
+    const count = this.page().listErrors().length;
     if (count === 0) {
       return 'Print or save as PDF';
     }
@@ -31,11 +32,11 @@ export class PdfPanel {
 
   protected async print(): Promise<void> {
     const page = this.page();
-    if (page.countErrors() > 0) {
+    if (page.listErrors().length > 0) {
       page.focusFirstError();
       return;
     }
-    const outcome = fillTemplate(page.template, page.toDocument());
+    const outcome = fillTemplate(this.template(), page.toDocument());
     this.problem.set(outcome.ok ? '' : outcome.problems.map(({ message }) => message).join(' '));
     if (!outcome.ok || this.isPrinting) {
       return;

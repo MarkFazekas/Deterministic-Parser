@@ -1,0 +1,12 @@
+@if (refusal(); as shown) {
+<div class="refusal" role="alert">
+  <p class="message">{{ shown.message }}</p>
+  @if (shown.details.length > 0) {
+  <ul class="details">
+    @for (detail of shown.details; track $index) {
+    <li>{{ detail }}</li>
+    }
+  </ul>
+  }
+</div>
+}

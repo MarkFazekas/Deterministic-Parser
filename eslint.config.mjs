@@ -224,7 +224,7 @@ export default defineConfig([
     rules: {
       'no-restricted-imports': [
         'error',
-        { name: '@generator/core', message: 'It brings every template. Use @generator/core/fill-template.' },
+        { name: '@generator/core', message: 'It brings every template. Use its other entry points.' },
       ],
     },
   },

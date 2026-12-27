@@ -2,12 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { MatListItem, MatListSubheaderCssMatStyler, MatNavList } from '@angular/material/list';
 import { RouterLink } from '@angular/router';
 
+import { LoadButton } from '../document-file/load-button/load-button';
 import type { OfferedTemplate } from '../offered-template';
 
 /** Start page: the templates to choose from, by document type, or a note while there is none. */
 @Component({
   selector: 'gen-template-picker',
-  imports: [MatListItem, MatListSubheaderCssMatStyler, MatNavList, RouterLink],
+  imports: [LoadButton, MatListItem, MatListSubheaderCssMatStyler, MatNavList, RouterLink],
   templateUrl: './template-picker.html',
   styleUrl: './template-picker.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

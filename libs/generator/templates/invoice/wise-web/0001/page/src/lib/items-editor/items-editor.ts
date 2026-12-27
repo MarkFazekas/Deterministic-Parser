@@ -8,6 +8,7 @@ import { MatMenu, MatMenuContent, MatMenuItem, MatMenuTrigger } from '@angular/m
 
 import { createItem, isItemUsed, type ItemData } from '../invoice-data';
 import { InvoiceField } from '../invoice-field/invoice-field';
+import { labels } from '../labels';
 
 /** The items of the invoice. There is always at least one row to type in. */
 @Component({
@@ -36,6 +37,8 @@ export class ItemsEditor {
   readonly items = input.required<FieldTree<readonly ItemData[]>>();
   /** The printed amount of each item; empty for an unused one. */
   readonly amounts = input.required<readonly string[]>();
+
+  protected readonly labels = labels;
 
   /** The item removed last, which the user can bring back. */
   protected readonly removed = signal<{ readonly index: number; readonly item: ItemData } | undefined>(undefined);

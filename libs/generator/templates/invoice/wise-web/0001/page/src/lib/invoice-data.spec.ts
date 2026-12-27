@@ -1,7 +1,14 @@
 import { wiseWeb0001 } from '@generator/invoice-wise-web-0001-model';
 import { describe, expect, it } from 'vitest';
 
-import { createInvoice, createItem, type InvoiceData, toDocument } from './invoice-data';
+import {
+  createInvoice,
+  createItem,
+  fromDocument,
+  type InvoiceData,
+  type SavedInvoice,
+  toDocument,
+} from './invoice-data';
 
 const start = createInvoice(new Date(2026, 11, 27, 23, 59));
 
@@ -60,5 +67,30 @@ describe('the document of a filled form', () => {
     const items = [createItem(), { ...createItem(), quantity: '2' }, { ...createItem(), quantity: '' }];
 
     expect(toDocument({ ...start, items }).items).toStrictEqual([{ quantity: '2' }]);
+  });
+});
+
+describe('the form of a saved document', () => {
+  const smallest: SavedInvoice = { template: 'invoice/wise-web/0001', currency: 'JPY' };
+
+  it('leaves empty what the document leaves out, and has a row to type in', () => {
+    expect(fromDocument(smallest)).toStrictEqual({ ...start, currency: 'JPY', issueDate: '', dueDate: '' });
+  });
+
+  it('completes the settings', () => {
+    expect(fromDocument({ ...smallest, settings: { rounding: 'at-end' } }).settings).toStrictEqual({
+      rounding: 'at-end',
+      dateFormat: 'DD/MM/YYYY',
+    });
+  });
+
+  it('keeps an item that looks like an unused row, because it is printed', () => {
+    const items = [{}, { quantity: '1' }, { description: 'Widget' }];
+
+    expect(toDocument(fromDocument({ ...smallest, items })).items).toStrictEqual([
+      { unitCost: '0' },
+      { unitCost: '0', quantity: '1' },
+      { description: 'Widget' },
+    ]);
   });
 });
