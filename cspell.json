@@ -15,6 +15,7 @@
     "fpdf",
     "gitlint",
     "htmlcov",
+    "knip",
     "mattpocock",
     "mypy",
     "nfkc",
