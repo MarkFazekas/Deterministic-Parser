@@ -1,0 +1,22 @@
+{
+  "name": "generator-cli",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/generator-cli/src",
+  "projectType": "application",
+  "tags": ["type:cli"],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["tsc -p {projectRoot}/tsconfig.app.json", "tsc -p {projectRoot}/tsconfig.spec.json"]
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "options": {
+        "command": "esbuild {projectRoot}/src/main.ts --bundle --platform=node --target=node24.15 --format=esm --packages=external --sourcemap --outfile=dist/{projectRoot}/main.mjs"
+      }
+    }
+  }
+}

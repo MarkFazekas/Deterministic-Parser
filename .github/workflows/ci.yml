@@ -42,10 +42,28 @@ jobs:
           -c general.ignore-fixup-amend-commits=false
           -c general.ignore-squash-commits=false
 
+  typescript:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      # Not `affected`: the workspace is small, and a full run cannot miss anything.
+      - run: npx nx run-many -t lint typecheck test build
+      - name: Run the built CLI
+        run: npm run -s cli -- list
+
   # The only required status check: new jobs are added to `needs`.
   ci-ok:
     if: always()
-    needs: [commits]
+    needs: [commits, typescript]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

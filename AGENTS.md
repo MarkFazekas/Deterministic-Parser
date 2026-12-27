@@ -2,7 +2,7 @@
 
 Parses born-digital PDFs into structured data with a library of versioned schemas. A separate generator makes PDF invoices, for real use and as test data for the parser. The product contains no AI.
 
-The project is at the planning stage: there is no code, build or test command yet.
+The generator is a TypeScript workspace managed with Nx; the parser has no code yet. `README.md` has the setup, the commands and the layout. Run `npm run check` before you push, and lint only through Nx (`npm run lint`), never with plain `eslint`.
 
 ## Read first
 
