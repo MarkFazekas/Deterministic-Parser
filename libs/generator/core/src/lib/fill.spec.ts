@@ -212,11 +212,22 @@ describe('problems', () => {
     expect(problems(document)).toMatchObject([{ path: [] }]);
   });
 
-  it('reports a missing and an unknown template name', () => {
-    expect(problems({})).toMatchObject([{ path: ['template'] }]);
-    expect(problems({ template: 'invoice/other/0001' })).toStrictEqual([
-      { path: ['template'], message: 'Unknown template' },
-    ]);
+  it('reports a missing template name', () => {
+    expect(fillDocument({})).toStrictEqual({
+      ok: false,
+      reason: 'invalid-input',
+      problems: [{ path: ['template'], message: 'Must be the name of a template, such as "invoice/wise-web/0001"' }],
+    });
+  });
+
+  it('tells an unknown template from invalid input and lists the valid ones', () => {
+    const message = 'Unknown template "invoice/other/0001". Valid templates: invoice/wise-web/0001';
+
+    expect(fillDocument({ template: 'invoice/other/0001' })).toStrictEqual({
+      ok: false,
+      reason: 'unknown-template',
+      problems: [{ path: ['template'], message }],
+    });
   });
 
   it('reports every problem with the path of its field', () => {
