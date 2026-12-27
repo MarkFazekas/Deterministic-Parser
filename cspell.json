@@ -4,7 +4,7 @@
   "files": ["**"],
   "enableGlobDot": true,
   "useGitignore": true,
-  "ignorePaths": [".git", "package-lock.json"],
+  "ignorePaths": [".git", "/LICENSE", "package-lock.json"],
   "words": [
     "anvilco",
     "arimo",

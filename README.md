@@ -122,4 +122,4 @@ The rules are in `tools/src/projects.ts`, `eslint.config.mjs` and `stylelint.con
 
 ## Licence
 
-There is deliberately no licence. The code is public to read, but no permission to reuse it is given.
+Proprietary, all rights reserved; see [LICENSE](LICENSE). The code is public to read, but no permission to reuse it is given.
