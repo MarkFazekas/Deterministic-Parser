@@ -1,0 +1,15 @@
+{
+  "name": "invoice-teachable-0001-model",
+  "$schema": "../../../../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/generator/templates/invoice/teachable/0001/model/src",
+  "projectType": "library",
+  "tags": ["type:model", "template:invoice/teachable/0001"],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["tsc -p {projectRoot}/tsconfig.lib.json", "tsc -p {projectRoot}/tsconfig.spec.json"]
+      }
+    }
+  }
+}
