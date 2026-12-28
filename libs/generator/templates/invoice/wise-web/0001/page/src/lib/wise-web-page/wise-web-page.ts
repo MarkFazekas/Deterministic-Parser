@@ -4,6 +4,7 @@ import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { MatFormField, MatHint, MatInput, MatLabel } from '@angular/material/input';
 import {
   CurrencyField,
+  describeDate,
   findPath,
   hasWrongNumber,
   InputField,
@@ -84,6 +85,14 @@ export class WiseWebPage implements TemplatePage {
 
   protected readonly amounts = computed(() => this.review().amounts);
   protected readonly dates = computed(() => this.review().dates);
+  protected readonly describeDate = describeDate;
+
+  /** Only two valid dates are printed, and ISO dates sort by day. A year below 1000 is still being typed. */
+  protected readonly isDueTooEarly = computed(() => {
+    const { issueDate, dueDate } = this.invoice();
+    const arePrinted = this.dates().issueDate !== '' && this.dates().dueDate !== '';
+    return arePrinted && issueDate >= '1000' && dueDate >= '1000' && dueDate < issueDate;
+  });
 
   protected readonly totals = computed(() => {
     const { subtotal, discount, taxRate, tax, shipping, total } = this.amounts();

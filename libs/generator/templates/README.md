@@ -29,6 +29,7 @@ The page is an Angular component with its own fields, built with [signal forms](
 - [`@generator/form`](../form/src/index.ts) has parts that several pages use: the fields of a text, number, date, currency and logo, the items with unit cost and quantity, the totals, the list of open points, and the way from a problem of the model to its field. Use what fits; nothing is obligatory. A part gets its labels, currencies and hints from the page. Move code there only when a second page needs the same for the same reason. The fields, their order, the choice of important ones, the texts and the layout stay in the page.
 - It keeps the fields as typed and turns them into an input document without the empty ones (`lib/invoice-data.ts`).
 - It does not calculate, format or check anything itself: amounts, printed dates and messages come from the model.
+- Under a date field, `describeDate` of `@generator/form` adds the month in words to the printed date, because the browser chooses the order of day and month in the field.
 - An important field that is empty gets a warning, never an error.
 - It implements [`TemplatePage`](../shared/src/lib/template-page.ts), through which the shell prints, saves and loads: the errors, the input document, and filling in the form from one.
 - What a loaded document leaves out stays empty in the form, also a date. Saving it again must give a document that prints the same.

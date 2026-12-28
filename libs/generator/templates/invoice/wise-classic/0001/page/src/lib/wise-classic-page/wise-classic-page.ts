@@ -5,6 +5,7 @@ import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { MatFormField, MatHint, MatInput, MatLabel } from '@angular/material/input';
 import {
   CurrencyField,
+  describeDate,
   findPath,
   hasWrongNumber,
   InputField,
@@ -93,6 +94,7 @@ export class WiseClassicPage implements TemplatePage {
 
   protected readonly amounts = computed(() => this.review().amounts);
   protected readonly printedDate = computed(() => this.review().issueDate);
+  protected readonly describeDate = describeDate;
 
   protected readonly totals = computed(() => {
     const { subtotal, discount, taxRate, tax, total } = this.amounts();

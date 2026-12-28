@@ -17,12 +17,16 @@
   <span matTextSuffix class="unit">{{ unit() }}</span>
   }
   <mat-error>{{ error() }}</mat-error>
-  @if (isMissing()) {
-  <mat-hint class="warning">
-    <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19zM12 10v4M12 17h.01" /></svg>
-    Empty. You can continue, but most {{ important() }} need it.
+  @if (!isUnfinishedDate() && (notice() || hint())) {
+  <mat-hint>
+    @if (notice()) {
+    <span class="warning">
+      <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19zM12 10v4M12 17h.01" /></svg>
+      {{ notice() }}
+    </span>
+    } @if (hint() && !isMissing()) {
+    <span class="hint">{{ hint() }}</span>
+    }
   </mat-hint>
-  } @else if (hint()) {
-  <mat-hint>{{ hint() }}</mat-hint>
   }
 </mat-form-field>

@@ -9,7 +9,7 @@
         kind="date"
         [label]="labels.issueDate"
         [field]="form.issueDate"
-        [hint]="printedDate() && `Prints as ${printedDate()}`"
+        [hint]="describeDate(form.issueDate().value(), printedDate())"
       />
       <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
       <gen-logo-field hint="Prints at the top right." [field]="form.logo" />
