@@ -6,7 +6,9 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
+from deterministic_parser import serialize_result
 from made_pdfs import HELLO, encrypt, make_pdf
+from serve_answers import ANSWERS
 
 if TYPE_CHECKING:
     from running import Service
@@ -38,6 +40,15 @@ def test_answer_equals_the_command_line(tmp_path: Path, service: Service, pdf: b
     assert answer.headers["content-type"] == "application/json"
     assert answer.document["status"] == status
     assert answer.text == process.stdout.rstrip("\n")
+
+
+@pytest.mark.parametrize("status", ["complete", "incomplete", "ambiguous"])
+def test_answer_of_a_schema_is_written_like_the_command_line_does(prepared_service: Service, status: str) -> None:
+    answer = prepared_service.parse(status.encode())
+
+    assert answer.status == 200
+    assert answer.document["status"] == status
+    assert answer.text == serialize_result(ANSWERS[status.encode()])
 
 
 def test_says_that_it_is_running(service: Service) -> None:

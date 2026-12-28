@@ -49,9 +49,25 @@ class Service:
         assert found, self.greeting
         return int(found[1])
 
-    def connect(self) -> HTTPConnection:
+    @contextmanager
+    def connect(self) -> Iterator[HTTPConnection]:
         """Opens a connection."""
-        return HTTPConnection("127.0.0.1", self.port, timeout=60)
+        connection = HTTPConnection("127.0.0.1", self.port, timeout=60)
+        try:
+            yield connection
+        finally:
+            connection.close()
+
+    @contextmanager
+    def start_upload(self, headers: Mapping[str, str], content: bytes = b"", query: str = "") -> Iterator[HTTPConnection]:
+        """Sends the headers and the content as they are, whether or not that is a whole request."""
+        with self.connect() as connection:
+            connection.putrequest("POST", f"/parse{query}")
+            for name, text in {**PDF_TYPE, **headers}.items():
+                connection.putheader(name, text)
+            connection.endheaders()
+            connection.send(content)
+            yield connection
 
     def request(
         self,
@@ -61,12 +77,9 @@ class Service:
         headers: Mapping[str, str] | None = None,
     ) -> Answer:
         """Sends one request and reads the answer."""
-        connection = self.connect()
-        try:
+        with self.connect() as connection:
             connection.request(method, path, body, dict(headers or {}))
             return read_answer(connection)
-        finally:
-            connection.close()
 
     def parse(self, pdf: bytes, query: str = "", headers: Mapping[str, str] | None = None) -> Answer:
         """Sends a PDF."""
