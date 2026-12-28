@@ -1,0 +1,63 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "digistore24",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "invoice_number": "Number0001Number0002Number0003Number0004Number0005Number0006Number0007Number0008Num\nber0009Number0010Number0011Number0012Number0013Number0014Number0015Number0016Number0\n017Number0018Number0019Number0020Number0021Number0022Number0023Number0024Number0025\nNumber0026Number0027Number0028Number0029Number0030",
+    "issue_date": "2027-03-14",
+    "currency": "EUR",
+    "total": "855308641975307787069.76",
+    "seller_name": "Brightwater\nSeller0001Seller0002Seller000\n3Seller0004Seller0005Seller00\n06",
+    "seller_address": "Street0001Street0002Street0003\nStreet0004Street0005Street0006\nStreet0007Street0008Street0009\nStreet0010Street0011Street0012\nStreet0013Street0014Street0015\nStreet0016\nSample City",
+    "seller_details": "Brightwater Seller0001Seller0002Seller0003Seller0004Seller0005Seller0006 |\nStreet0001Street0002Street0003Street0004Street0005Street0006Street0007Street0008Street0009Street0010Street0011Street0012Street0013Street0014Street001\n5Street0016 | Sample City | help@mail0001mail0002mail0003mail0004mail0005mail0006mail0007.example.com\nVAT ID\nTax0001Tax0002Tax0003Tax0004Tax0005Tax0006Tax0007Tax0008Tax0009Tax0010Tax0011Tax0012Tax0013Tax0014Tax0015Tax0016Tax0017Tax0018Tax0019T\nax0020Tax0021Tax0022Tax0023Tax0024\nwww.site0001site0002site0003site0004site0005site0006site0007.example.com",
+    "buyer": "Customer0001Customer0002Customer0003Customer0004Customer0005Customer0006Customer0007Customer0008Custom\ner0009Customer0010Customer0011Customer0012Customer0013Customer0014Customer0015Customer0016Customer0017\nCustomer0018Customer0019Customer0020Customer0021Customer0022Customer0023Customer0024Customer0025Custom\ner0026Customer0027Customer0028Customer0029Customer0030\nAvenue0001Avenue0002Avenue0003Avenue0004Avenue0005Avenue0006Avenue0007Avenue0008Avenue0009Avenue001\n0Avenue0011Avenue0012Avenue0013Avenue0014Avenue0015Avenue0016Avenue0017Avenue0018Avenue0019Avenue00\n20Avenue0021Avenue0022Avenue0023Avenue0024Avenue0025Avenue0026Avenue0027Avenue0028Avenue0029Avenue0\n030Avenue0031Avenue0032Avenue0033Avenue0034Avenue0035Avenue0036Avenue0037Avenue0038Avenue0039Avenue\n0040\nTest Springs",
+    "order_number": "Order0001Order0002Order0003Order0004Order0005Order0006Order0007Order0008Order0009Order0010O\nrder0011Order0012Order0013Order0014Order0015Order0016Order0017Order0018Order0019Order0020Or\nder0021Order0022Order0023Order0024Order0025Order0026Order0027Order0028Order0029Order0030Ord\ner0031Order0032Order0033Order0034Order0035Order0036Order0037Order0038Order0039Order0040",
+    "customer_number": "Client0001Client0002Client0003Client0004Client0005Client0006Client0007Client0008Client0009Client0010\nClient0011Client0012Client0013Client0014Client0015Client0016Client0017Client0018Client0019Client0020\nClient0021Client0022Client0023Client0024Client0025Client0026Client0027Client0028Client0029Client0030\nClient0031Client0032Client0033Client0034Client0035Client0036Client0037Client0038Client0039Client0040",
+    "items": [
+      {
+        "product_number": "Product0001Produc\nt0002Product0003P\nroduct0004Product\n0005Product0006",
+        "description": "https://shop.example.com\n/product0001product0002\nproduct0003product0004\nproduct0005product0006\nproduct0007product0008\nproduct0009product0010\nproduct0011product0012\nproduct0013product0014\nproduct0015product0016\nproduct0017product0018\nproduct0019product0020\nproduct0021product0022\nproduct0023product0024\nproduct0025product0026\nproduct0027product0028\nproduct0029product0030",
+        "unit_price": "95.00",
+        "quantity": "7.5",
+        "total_price": "712.50"
+      },
+      {
+        "product_number": "100237",
+        "description": "Item taller than a page\nPart 001\nPart 002\nPart 003\nPart 004\nPart 005\nPart 006\nPart 007\nPart 008\nPart 009\nPart 010\nPart 011\nPart 012\nPart 013\nPart 014\nPart 015\nPart 016\nPart 017\nPart 018\nPart 019\nPart 020\nPart 021\nPart 022\nPart 023\nPart 024\nPart 025\nPart 026\nPart 027\nPart 028\nPart 029\nPart 030\nPart 031\nPart 032\nPart 033\nPart 034\nPart 035\nPart 036\nPart 037\nPart 038\nPart 039\nPart 040\nPart 041\nPart 042\nPart 043\nPart 044\nPart 045\nPart 046\nPart 047\nPart 048\nPart 049\nPart 050\nPart 051\nPart 052\nPart 053\nPart 054\nPart 055\nPart 056\nPart 057\nPart 058\nPart 059\nPart 060\nPart 061\nPart 062\nPart 063\nPart 064\nPart 065\nPart 066\nPart 067\nPart 068\nPart 069\nPart 070\nPart 071\nPart 072\nPart 073\nPart 074\nPart 075\nPart 076\nPart 077\nPart 078\nPart 079\nPart 080\nPart 081\nPart 082\nPart 083\nPart 084\nPart 085\nPart 086\nPart 087\nPart 088\nPart 089\nPart 090\nPart 091\nPart 092",
+        "unit_price": "12.50",
+        "quantity": "40",
+        "total_price": "500.00"
+      },
+      {
+        "product_number": "100238",
+        "description": "Largest numbers",
+        "unit_price": "888888888888.888888",
+        "quantity": "888888888.888888",
+        "total_price": "790123456790122665876.54"
+      }
+    ],
+    "discount_code": "Code0001Code0002Code0003Code0004Code0\n005Code0006Code0007Code0008Code0009Co\nde0010Code0011Code0012Code0013Code001\n4Code0015Code0016Code0017Code0018Code\n0019Code0020Code0021Code0022Code0023C\node0024Code0025Code0026Code0027Code00\n28Code0029Code0030",
+    "discount": "-50.00",
+    "net_sum": "790123456790122667039.04",
+    "tax_country": "Country0001Country0002Country0003Country0004Country0005Country0006Cou\nntry0007Country0008Country0009Country0010Country0011Country0012Country\n0013Country0014Country0015Country0016Country0017Country0018Country001\n9Country0020",
+    "tax_rate": "8.25",
+    "tax": "65185185185185120030.72",
+    "service_date": "2027-03-15",
+    "payment_conditions": "Condition0001Condition0002Condition0003Condition0004Condition0005Condition0006Condition0007Condition0008Conditio\nn0009Condition0010Condition0011Condition0012Condition0013Condition0014Condition0015Condition0016Condition0017Co\nndition0018Condition0019Condition0020Condition0021Condition0022Condition0023Condition0024Condition0025Condition0\n026Condition0027Condition0028Condition0029Condition0030Condition0031Condition0032Condition0033Condition0034Cond\nition0035Condition0036Condition0037Condition0038Condition0039Condition0040",
+    "notes": "Remark0001Remark0002Remark0003Remark0004Remark0005Remark0006Remark0007Remark0008Remark0009Remark00\n10Remark0011Remark0012Remark0013Remark0014Remark0015Remark0016Remark0017Remark0018Remark0019Remark\n0020Remark0021Remark0022Remark0023Remark0024Remark0025Remark0026Remark0027Remark0028Remark0029Rem\nark0030Remark0031Remark0032Remark0033Remark0034Remark0035Remark0036Remark0037Remark0038Remark0039R\nemark0040Remark0041Remark0042Remark0043Remark0044Remark0045Remark0046Remark0047Remark0048Remark004\n9Remark0050Remark0051Remark0052Remark0053Remark0054Remark0055Remark0056Remark0057Remark0058Remark0\n059Remark0060\nPayment0001Payment0002Payment0003Payment0004Payment0005Payment0006Payment0007Payment0008Payment0009\nPayment0010Payment0011Payment0012Payment0013Payment0014Payment0015Payment0016Payment0017Payment0018\nPayment0019Payment0020Payment0021Payment0022Payment0023Payment0024Payment0025Payment0026Payment0027\nPayment0028Payment0029Payment0030Payment0031Payment0032Payment0033Payment0034Payment0035Payment0036\nPayment0037Payment0038Payment0039Payment0040\nSee\nhttps://www.example.com/terms0001terms0002terms0003terms0004terms0005terms0006terms0007terms0008terms0009t\nerms0010terms0011terms0012terms0013terms0014terms0015terms0016terms0017terms0018terms0019terms0020terms\n0021terms0022terms0023terms0024terms0025terms0026terms0027terms0028terms0029terms0030terms0031terms0032t\nerms0033terms0034terms0035terms0036terms0037terms0038terms0039terms0040terms0041terms0042terms0043terms\n0044terms0045terms0046terms0047terms0048terms0049terms0050terms0051terms0052terms0053terms0054terms0055t\nerms0056terms0057terms0058terms0059terms0060"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1/4\nPage 2/4\nPage 3/4\nPage 4/4"
+    },
+    {
+      "name": "sender",
+      "text": "Brightwater Seller0001Seller0002Seller0003Seller0004Seller0005Seller0006 •\nStreet0001Street0002Street0003Street0004Street0005Street0006Street0007Street0008Street0009Street0010Street0011Street0012Street0013Street0014Street0015\nStreet0016 • Sample City"
+    }
+  ]
+}
