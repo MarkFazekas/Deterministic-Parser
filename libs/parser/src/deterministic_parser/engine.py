@@ -68,7 +68,7 @@ def read_pdf(pdf: bytes, library: SchemaLibrary, limits: Limits) -> ParseResult:
     warnings = tuple(_warn_about_invisible(extracted))
     if not extracted.has_readable_text:
         return NoReadableText(warnings=warnings)
-    attempts = [*_try_candidates(LaidOutDocument(extracted), library)]
+    attempts = list(_try_candidates(LaidOutDocument(extracted), library))
     return _choose(attempts, extracted, warnings) if attempts else UnknownLayout(warnings=warnings)
 
 
@@ -88,16 +88,12 @@ def _try_candidates(laid_out: LaidOutDocument, library: SchemaLibrary) -> Iterat
     for type_entry in library.find_types():
         # A check that raises an error cannot rule the file out, and the error must not stay unnoticed.
         try:
-            entries = type_entry.schemas if type_entry.might_match(first_page) else ()
-        except MemoryError:
-            raise
+            is_match = type_entry.might_match(first_page)
         except Exception as error:  # noqa: BLE001 -- the code of a document type may raise anything
             yield from (_give_up(entry, Progress(laid_out), error) for entry in type_entry.schemas)
-            continue
-        for entry in entries:
-            attempt = _try_schema(entry, laid_out, first_page)
-            if attempt is not None:
-                yield attempt
+        else:
+            attempts = (_try_schema(entry, laid_out, first_page) for entry in type_entry.schemas if is_match)
+            yield from (attempt for attempt in attempts if attempt is not None)
 
 
 def _find_first_page(laid_out: LaidOutDocument) -> Text:
@@ -111,9 +107,6 @@ def _try_schema(entry: SchemaEntry, laid_out: LaidOutDocument, first_page: Text)
     progress = Progress(laid_out)
     try:
         return _read(entry, laid_out, progress) if entry.might_match(first_page) else None
-    except MemoryError:
-        # It is a limit of the file and not a fault of the schema.
-        raise
     except Exception as error:  # noqa: BLE001 -- the code of a schema may raise anything
         return _give_up(entry, progress, error)
 
@@ -129,12 +122,20 @@ def _read(entry: SchemaEntry, laid_out: LaidOutDocument, progress: Progress) -> 
 
 
 def _give_up(entry: SchemaEntry, progress: Progress, error: Exception) -> Attempt:
+    if isinstance(error, MemoryError):
+        # It is a limit of the file and not a fault of the schema.
+        raise error
+    failure = f"{type(error).__name__}: {error}"
     if isinstance(error, ValidationError):
-        problems = [f"{'.'.join(map(str, problem['loc']))}: {problem['msg']}" for problem in error.errors()]
-        return Attempt(
-            entry.version, progress, failure=f"The data does not fit the output model: {'; '.join(problems)}"
-        )
-    return Attempt(entry.version, progress, failure=f"{type(error).__name__}: {error}")
+        failure = f"The data does not fit the output model: {_describe(error)}"
+    return Attempt(entry.version, progress, failure=failure)
+
+
+def _describe(error: ValidationError) -> str:
+    problems = error.errors()
+    places = [".".join(map(str, problem["loc"])) for problem in problems]
+    messages = [problem["msg"] for problem in problems]
+    return "; ".join(f"{place}: {message}" for place, message in zip(places, messages, strict=True))
 
 
 def _choose(attempts: list[Attempt], extracted: ExtractedDocument, warnings: tuple[ParseWarning, ...]) -> ParseResult:

@@ -87,19 +87,19 @@ class _DocumentReader:
 
     def _read_page(self, page: pdfplumber.page.Page) -> ExtractedPage:
         number, frame = page.page_number, find_frame(page.page_obj)
-        content = PageContent(page.layout, frame, self._pictures)
+        drawn = PageContent(page.layout, frame, self._pictures)
         pattern_texts = getattr(page.layout, "pattern_texts", ())
         # Its objects take far more memory than the characters.
         page.close()
-        annotations = [*read_annotations(page.page_obj.annots, number, frame)]
+        annotations = list(read_annotations(page.page_obj.annots, number, frame))
         patterns = [Leftover(text=text, page=number, box=frame.area.box) for text in pattern_texts if text]
         return ExtractedPage(
             number=number,
-            characters=content.readable,
-            undecodable=content.undecodable,
+            characters=drawn.readable,
+            undecodable=drawn.undecodable,
             outside_content=(*patterns, *self._read_annotations(annotations)),
-            invisible_count=content.invisible_count,
-            images=content.images,
+            invisible_count=drawn.invisible_count,
+            images=drawn.images,
             links=tuple(annotation.read_link() for annotation in annotations if annotation.kind == "Link"),
         )
 

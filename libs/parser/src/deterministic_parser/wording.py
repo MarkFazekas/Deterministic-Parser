@@ -27,7 +27,7 @@ class WordSearch:
         self._owners = _list_owners(parts)
         self._has_gap = has_gap
 
-    def find(self, wording: str) -> range | None:
+    def locate(self, wording: str) -> range | None:
         """Returns the positions of the first match that neither starts nor ends inside a word."""
         words = squash(wording)
         start = self._text.find(words) if words else -1

@@ -2,6 +2,7 @@
 
 from array import array
 from dataclasses import dataclass, fields
+from operator import attrgetter
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.result import Box, FormField, Image, Leftover, Link
@@ -55,8 +56,8 @@ class CharacterTable:
     def collect(cls, characters: Sequence[Character]) -> CharacterTable:
         """Turns single characters into lists."""
         texts = [character.text for character in characters]
-        positions = range(1, len(Character._fields))
-        return cls(texts, *(array("d", [character[place] for character in characters]) for place in positions))
+        columns = [attrgetter(name) for name in Character._fields[1:]]
+        return cls(texts, *(array("d", map(column, characters)) for column in columns))
 
     def __len__(self) -> int:
         """Counts the characters."""

@@ -82,8 +82,12 @@ _Avoid_: Remainder, unmatched text
 The candidate with the fewest leftovers when no parse is complete.
 _Avoid_: Closest schema
 
+**Label**:
+Text that says what the text next to it is, such as "Due date" beside a date. A schema recognises it by its place and role; its wording is only one signal and may differ between documents of the same layout, for example in another language.
+_Avoid_: Caption, field name, fixed text
+
 **Fixed text**:
-Text that is the same in every document of a layout, such as a label.
+Text that has the same wording in every document of a layout and is not a label, such as the name of the company in the footer.
 _Avoid_: Static text, boilerplate
 
 **Variable text**:

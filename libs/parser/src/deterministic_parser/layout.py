@@ -1,5 +1,7 @@
 """Puts the characters of a page in reading order and finds the lines and the gaps between words."""
 
+from itertools import pairwise, zip_longest
+from math import inf
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -39,8 +41,8 @@ class PageLayout:
 
     def add_gaps(self, indexes: Sequence[int], parts: Sequence[str]) -> list[str]:
         """Adds to the text of each character the gap that follows it."""
-        gaps = [self.find_gap(before, after) for before, after in zip(indexes, indexes[1:], strict=False)]
-        return [part + gap for part, gap in zip(parts, (*gaps, ""), strict=False)]
+        gaps = [self.find_gap(before, after) for before, after in pairwise(indexes)]
+        return [part + gap for part, gap in zip_longest(parts, gaps, fillvalue="")]
 
     def _measure_gap(self, before: int, after: int) -> float:
         characters = self.characters
@@ -56,7 +58,8 @@ def _sort(characters: CharacterTable) -> list[tuple[int, float, int]]:
     """
     order: list[tuple[int, float, int]] = []
     line = 0
-    line_angle, line_baseline = 0.0, float("-inf")
+    line_angle: float = 0
+    line_baseline = -inf
     places = zip(characters.angle, characters.baseline, range(len(characters)), strict=True)
     for angle, baseline, index in sorted(places):
         is_near = baseline - line_baseline <= SAME_LINE * characters.size[index]

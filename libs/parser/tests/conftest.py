@@ -52,7 +52,7 @@ def make_library(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> MakeLibrary
     # Python keeps a package that it has imported, so each test needs a name of its own.
     package = f"library_{tmp_path.parent.name}_{tmp_path.name}".replace("-", "_")
 
-    def make(
+    def make(  # noqa: WPS430 -- it needs the folder of the test
         bodies: dict[str, str], *, check: str = "True", type_check: str = "True", parent: str = "Base"
     ) -> SchemaLibrary:
         for name, body in bodies.items():

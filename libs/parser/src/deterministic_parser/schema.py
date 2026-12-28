@@ -12,7 +12,15 @@ if TYPE_CHECKING:
 
     from pydantic import BaseModel
 
-__all__ = ["Document", "DocumentType", "Fields", "Label", "Schema", "SchemaError", "Text"]
+__all__ = (  # noqa: WPS410 -- it is the only way to export that ruff, flake8 and mypy all accept
+    "Document",
+    "DocumentType",
+    "Fields",
+    "Label",
+    "Schema",
+    "SchemaError",
+    "Text",
+)
 
 
 @dataclass(frozen=True, slots=True)

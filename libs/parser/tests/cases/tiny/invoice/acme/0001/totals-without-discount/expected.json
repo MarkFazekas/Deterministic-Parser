@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "acme",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "A-17",
+    "total": "39.67",
+    "buyer": "Example Buyer Inc.\n1 Sample Street",
+    "items": [
+      {
+        "description": "Paper, white",
+        "amount": "31.665"
+      },
+      {
+        "description": "Ink",
+        "amount": "8.00"
+      }
+    ],
+    "subtotal": "39.67",
+    "discount": null
+  },
+  "variable_texts": [
+    {
+      "name": "notice",
+      "text": "Please pay within 15 days."
+    }
+  ]
+}

@@ -5,10 +5,18 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
-from checks import parse_as
-from deterministic_parser import Ambiguous, Complete, Incomplete, UnknownLayout, parse_pdf, serialize_result
+from checks import assert_unreadable, only, parse_as
+from deterministic_parser import (
+    Ambiguous,
+    Complete,
+    Incomplete,
+    UnknownLayout,
+    UnreadableReason,
+    parse_pdf,
+    serialize_result,
+)
 from deterministic_parser.result import SchemaVersion
-from made_pdfs import make_pdf, write
+from made_pdfs import draw_text, make_pdf
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -16,7 +24,7 @@ if TYPE_CHECKING:
     from conftest import MakeLibrary
 
 READ_ALL = 'document.data.read("text", page)'
-NAME_AND_TOTAL = make_pdf(write(50, 100, "Name Ann") + write(50, 130, "Total 9.50"))
+NAME_AND_TOTAL = make_pdf(draw_text(50, 100, "Name Ann") + draw_text(50, 130, "Total 9.50"))
 
 
 def test_unclaimed_text_is_a_leftover_with_its_place(make_library: MakeLibrary) -> None:
@@ -26,17 +34,17 @@ def test_unclaimed_text_is_a_leftover_with_its_place(make_library: MakeLibrary) 
 
     assert answer.schema_version == SchemaVersion(document_type="note", name="first", version="0001")
     assert answer.data == {"text": "Name Ann"}
-    assert answer.failure is None
-    (leftover,) = answer.leftovers
+    leftover = only(answer.leftovers)
     assert (leftover.text, leftover.page) == ("Total 9.50", 1)
     # The widths of the letters in Helvetica add up to 4447 thousandths of the font size.
-    assert (leftover.box.left, leftover.box.right) == (50, pytest.approx(94.47))
-    assert leftover.box.top < 130 < leftover.box.bottom < 135
+    assert [leftover.box.left, leftover.box.right] == pytest.approx([50, 94.47])
+    # Helvetica reaches 207 thousandths of the font size below the baseline.
+    assert [leftover.box.top, leftover.box.bottom] == pytest.approx([122.07, 132.07])
 
 
 def test_leftovers_of_every_page_are_listed(make_library: MakeLibrary) -> None:
     library = make_library({"first": 'document.fixed_text(page, "stays")'})
-    pdf = make_pdf(write(50, 100, "one stays two") + write(300, 100, "far"), write(50, 100, "next page"))
+    pdf = make_pdf(draw_text(50, 100, "one stays two") + draw_text(300, 100, "far"), draw_text(50, 100, "next page"))
 
     answer = parse_as(Incomplete, pdf, library)
 
@@ -69,7 +77,7 @@ def test_claiming_twice_in_one_call_fails(make_library: MakeLibrary) -> None:
     answer = parse_as(Incomplete, NAME_AND_TOTAL, library)
 
     assert "claimed already" in str(answer.failure)
-    assert "".join(leftover.text for leftover in answer.leftovers) == "Name Ann\nTotal 9.50".replace("\n", "")
+    assert [leftover.text for leftover in answer.leftovers] == ["Name Ann", "Total 9.50"]
 
 
 def test_several_complete_parses_are_ambiguous(make_library: MakeLibrary) -> None:
@@ -119,6 +127,12 @@ def test_error_keeps_what_was_read(make_library: MakeLibrary) -> None:
     assert "DivisionByZero" in str(answer.failure)
 
 
+def test_memory_limit_is_no_fault_of_the_schema(make_library: MakeLibrary) -> None:
+    library = make_library({"first": "raise MemoryError"})
+
+    assert_unreadable(NAME_AND_TOTAL, UnreadableReason.TOO_MUCH_MEMORY, library)
+
+
 def test_error_does_not_stop_other_schemas(make_library: MakeLibrary) -> None:
     library = make_library({"first": "raise RuntimeError", "second": READ_ALL})
 
@@ -145,7 +159,7 @@ def test_mistake_of_a_schema_prevents_a_success(make_library: MakeLibrary, body:
     assert answer.leftovers == ()
 
 
-def test_schema_may_only_inherit_from_its_document_type(make_library: MakeLibrary) -> None:
+def test_model_inherits_from_its_document_type(make_library: MakeLibrary) -> None:
     library = make_library({"first": READ_ALL}, parent="BaseModel")
 
     assert "inherits from Base" in str(parse_as(Incomplete, NAME_AND_TOTAL, library).failure)
@@ -161,18 +175,25 @@ def test_broken_check_is_reported(make_library: MakeLibrary, option: str) -> Non
     assert answer.data == {}
 
 
+def test_schema_is_loaded_only_when_its_check_matches(make_library: MakeLibrary, tmp_path: Path) -> None:
+    library = make_library({"first": READ_ALL}, check="False")
+    only(tuple(tmp_path.glob("*/note/first/v0001/schema.py"))).write_text("raise RuntimeError")
+
+    assert parse_pdf(NAME_AND_TOTAL, library) == UnknownLayout()
+
+
 @pytest.mark.parametrize("option", ["check", "type_check"])
 def test_schema_reads_only_what_its_checks_accept(make_library: MakeLibrary, option: str) -> None:
     library = make_library({"first": READ_ALL}, **{option: 'first_page.find("Name") is not None'})
 
     parse_as(Complete, NAME_AND_TOTAL, library)
-    assert parse_pdf(make_pdf(write(50, 100, "Names")), library) == UnknownLayout()
+    assert parse_pdf(make_pdf(draw_text(50, 100, "Names")), library) == UnknownLayout()
 
 
 def test_checks_see_the_first_page_with_text(make_library: MakeLibrary) -> None:
     library = make_library({"first": 'document.data.read("text", *document.pages)'}, check='str(first_page) == "Hello"')
 
-    parse_as(Complete, make_pdf(b"", write(50, 100, "Hello"), write(50, 100, "World")), library)
+    parse_as(Complete, make_pdf(b"", draw_text(50, 100, "Hello"), draw_text(50, 100, "World")), library)
 
 
 def test_document_of_several_types_is_offered_to_all(make_library: MakeLibrary) -> None:

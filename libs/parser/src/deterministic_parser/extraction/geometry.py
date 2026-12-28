@@ -51,22 +51,28 @@ class Frame:
         """Places a rectangle that is written in the PDF and does not come from pdfminer.six."""
         corners = [float(num_value(number)) for number in list_value(rectangle)]
         # Any two opposite corners are allowed.
-        across, up = sorted(corners[::2]), sorted(corners[1::2])
-        return self.place(apply_matrix_rect(self.to_page, (across[0], up[0], across[1], up[1])))
+        left, right = sorted(corners[::2])
+        bottom, top = sorted(corners[1::2])
+        return self.place(apply_matrix_rect(self.to_page, (left, bottom, right, top)))
 
 
 def find_frame(page: PDFPage) -> Frame:
     """Finds the visible part of a page: the crop box, as far as it is inside the media box."""
+    matrix = _find_matrix(page)
+    media = apply_matrix_rect(matrix, page.mediabox)
+    crop = apply_matrix_rect(matrix, page.cropbox)
+    lower = [max(corner) for corner in zip(media[:2], crop[:2], strict=True)]
+    upper = [min(corner) for corner in zip(media[2:], crop[2:], strict=True)]
+    is_empty = any(start >= end for start, end in zip(lower, upper, strict=True))
+    return Frame(matrix, *(media if is_empty else (*lower, *upper)))
+
+
+def _find_matrix(page: PDFPage) -> Matrix:
+    """Returns the matrix with which pdfminer.six turns the page."""
     left, bottom, right, top = page.mediabox
-    # The same matrices as in pdfminer.six.
     turned: dict[int, Matrix] = {
         90: (0, -1, 1, 0, -bottom, right),
         180: (-1, 0, 0, -1, right, top),
         270: (0, 1, -1, 0, top, -left),
     }
-    matrix = turned.get(page.rotate, (1, 0, 0, 1, -left, -bottom))
-    media = apply_matrix_rect(matrix, page.mediabox)
-    crop = apply_matrix_rect(matrix, page.cropbox)
-    corners = (*map(max, media[:2], crop[:2]), *map(min, media[2:], crop[2:]))
-    is_empty = corners[0] >= corners[2] or corners[1] >= corners[3]
-    return Frame(matrix, *(media if is_empty else corners))
+    return turned.get(page.rotate, (1, 0, 0, 1, -left, -bottom))

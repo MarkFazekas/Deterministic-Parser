@@ -24,7 +24,7 @@ Dictionary = dict[str, Any]
 CORNER_NUMBERS = 4
 HIDDEN_FLAG = 2
 NO_VIEW_FLAG = 32
-PUSH_BUTTON_FLAG = 1 << 16
+PUSH_BUTTON_FLAG = 65536
 # More levels than any form has; it stops a field that is its own parent.
 MAX_FIELD_DEPTH = 32
 
@@ -57,13 +57,12 @@ class Annotation:
     def read_text(self, manager: PDFResourceManager) -> Leftover | None:
         """Reads the text that the annotation shows and that is not part of the content of the page."""
         appearance = self._find_appearance()
-        if appearance is not None:
+        text = ""
+        if appearance:
             text = collect_text(manager, appearance, {})
         elif self.kind == "FreeText":
             # A viewer draws it from the text itself.
             text = _read_text(self.entries.get("Contents"))
-        else:
-            text = ""
         return Leftover(text=text, page=self.page, box=self.box) if text.strip() else None
 
     def _find_appearance(self) -> PDFStream | None:
@@ -96,7 +95,7 @@ def read_field(entries: Dictionary, page: int | None = None, box: Box | None = N
 
 def walk_fields(form: object) -> Iterator[Dictionary]:
     """Finds the fields of a document that have no fields below them."""
-    waiting = [*list_value(dict_value(form).get("Fields", []))]
+    waiting = list(list_value(dict_value(form).get("Fields", [])))
     seen: set[int] = set()
     while waiting:
         reference = waiting.pop(0)
@@ -119,8 +118,8 @@ def _read_button(entries: Dictionary) -> str:
 
 
 def _read_values(entries: Dictionary) -> str:
-    content = _inherit(entries, "V")
-    chosen = content if isinstance(content, list) else [content]
+    stored = _inherit(entries, "V")
+    chosen = stored if isinstance(stored, list) else [stored]
     # A choice may show another text than the one it stores.
     options = [list_value(option) for option in _inherit(entries, "Opt") or [] if isinstance(resolve1(option), list)]
     shown = {_read_text(option[0]): _read_text(option[1]) for option in options if len(option) > 1}
@@ -146,8 +145,8 @@ def _climb(entries: Dictionary) -> Iterator[Dictionary]:
         level = dict_value(level["Parent"])
 
 
-def _read_text(content: object) -> str:
-    text = resolve1(content)
+def _read_text(reference: object) -> str:
+    text = resolve1(reference)
     if isinstance(text, PDFStream):
         text = text.get_data()
     return decode_text(text) if isinstance(text, bytes) else _read_name(text)

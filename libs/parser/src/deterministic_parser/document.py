@@ -28,14 +28,12 @@ class Fields:
         self._stored = stored
 
     @overload
-    def read(self, name: str, *parts: Claimable | None) -> str | None:
-        """Without a conversion, the text is stored as it is."""
+    def read(self, name: str, *parts: Claimable | None) -> str | None: ...
 
     @overload
     def read[Converted: Storable](
         self, name: str, *parts: Claimable | None, convert: Callable[[str], Converted]
-    ) -> Converted | None:
-        """With a conversion, its answer is stored."""
+    ) -> Converted | None: ...
 
     def read(self, name: str, *parts: Claimable | None, convert: Callable[[str], Storable] = str) -> Storable | None:
         """Claims characters as data and stores them in a field of the output model.

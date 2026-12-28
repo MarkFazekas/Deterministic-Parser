@@ -36,7 +36,7 @@ class AcmeInvoice(Invoice):
 
 def read(document: Document) -> None:
     """Reads the only page."""
-    page, *_ = document.pages
+    page = document.pages[0]
     header = page.within(bottom=TABLE_TOP)
     document.fixed_text(header, "INVOICE")
     document.fixed_text(header, "Acme Ltd - office supplies")

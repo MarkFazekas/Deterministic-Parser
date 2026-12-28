@@ -115,9 +115,11 @@ Order of work: the generator first, then the parser once the generator produces 
 
 ### Complete parse
 
-- A parse is complete when every visible non-whitespace character is accounted for exactly once, as data, fixed text or variable text, and no filled form field is left unhandled. Repeated headers and page numbers count too. A character that cannot be decoded is an error.
+- A parse is complete when every visible non-whitespace character is accounted for exactly once, as data, a label, fixed text or variable text, and no filled form field is left unhandled. Repeated headers and page numbers count too. A character that cannot be decoded is an error.
 - Text that looks fixed is not always fixed. Legal text, for example, may differ between two documents of the same layout. The schema recognises such variable text by its place and surroundings, and returns it.
-- A schema recognises labels as labels. It is not tied to their fixed wording.
+- A schema recognises a label by its place and role. Its wording is only one signal, so one schema can read a layout in several languages.
+  - Where the place is unambiguous, any wording is accepted. One that the schema does not know is returned in the result with a warning.
+  - Where it is not, such as in totals whose rows disappear when empty, a known wording or another certain signal is needed, such as amounts that add up in only one way. Without one the row stays a leftover. The schema never guesses.
 - What is visible counts. Text that a reader cannot see, such as text outside the page, does not prevent a success and is not data; a warning reports it.
 - Images and links are listed in the result and do not prevent a success.
 - If more than one schema parses the file completely, the result is an "ambiguous" error with the data of each.

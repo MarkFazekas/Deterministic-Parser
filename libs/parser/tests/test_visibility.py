@@ -3,16 +3,16 @@
 from typing import TYPE_CHECKING
 
 import pytest
-from checks import parse_as
+from checks import only, parse_as
 from deterministic_parser import Complete, Incomplete, NoReadableText, UnknownLayout, parse_pdf
-from made_pdfs import DRAWING, make_pdf, make_stream, write
+from made_pdfs import DRAWING, draw_text, make_pdf, make_stream
 
 if TYPE_CHECKING:
     from conftest import MakeLibrary
 
 READ_ALL = 'document.data.read("text", page)'
-SEEN = write(50, 100, "Seen")
-SECRET = write(50, 200, "secret text")
+SEEN = draw_text(50, 100, "Seen")
+SECRET = draw_text(50, 200, "secret text")
 BLACK_BOX = b"0 g 40 600 300 100 re f "
 WHITE_BOX = b"1 g 40 600 300 100 re f "
 PIXEL = b"/Subtype /Image /Width 1 /Height 1 /ColorSpace /DeviceGray /BitsPerComponent 8"
@@ -23,8 +23,8 @@ IMAGE = b"q 300 0 0 100 40 600 cm /X0 Do Q "
     "hidden",
     [
         b"3 Tr " + SECRET,
-        write(-200, 200, "secret text"),
-        write(50, 900, "secret text"),
+        draw_text(-200, 200, "secret text"),
+        draw_text(50, 900, "secret text"),
         b"1 g " + SECRET,
         b"1 1 1 rg " + SECRET,
         b"0 0 0 0 k " + SECRET,
@@ -60,7 +60,7 @@ def test_invisible_text_is_only_a_warning(make_library: MakeLibrary, hidden: byt
     answer = parse_as(Complete, pdf, make_library({"first": READ_ALL}))
 
     assert answer.data.model_dump()["text"] == "Seen"
-    (warning,) = answer.warnings
+    warning = only(answer.warnings)
     assert (warning.code, warning.page, warning.character_count) == ("invisible_text", 1, 10)
 
 
@@ -116,12 +116,23 @@ def test_unknown_layout_warns_about_invisible_text() -> None:
 def test_only_undecodable_text_is_no_readable_text() -> None:
     font = b"/Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Sample /Encoding << /Differences [65 /g1] >> >> >>"
 
-    assert parse_pdf(make_pdf(write(50, 100, "AA"), resources=font)) == NoReadableText()
+    assert parse_pdf(make_pdf(draw_text(50, 100, "AA"), resources=font)) == NoReadableText()
 
 
-def test_page_without_a_drawable_size_keeps_its_text(make_library: MakeLibrary) -> None:
-    pdf = make_pdf(b"1 g " + SECRET).replace(b"[0 0 595 842]", b"[0 0 595 0.0]")
+def test_glyph_with_a_known_name_is_readable(make_library: MakeLibrary) -> None:
+    encoding = b"/Encoding << /Differences [65 /Euro 66 /g1] >>"
+    font = b"/Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Sample %b >> >>" % encoding
 
-    answer = parse_pdf(pdf, make_library({"first": READ_ALL}))
+    answer = parse_as(Incomplete, make_pdf(draw_text(50, 100, "AB"), resources=font), make_library({"first": READ_ALL}))
 
-    assert isinstance(answer, Complete | Incomplete | NoReadableText)
+    assert answer.data == {"text": "\N{EURO SIGN}"}
+    assert len(answer.leftovers) == 1
+
+
+def test_text_across_the_edge_of_the_page_is_visible(make_library: MakeLibrary) -> None:
+    pdf = make_pdf(draw_text(-3, 100, "Edge") + b"1 g " + draw_text(592, 200, "W"))
+
+    answer = parse_as(Complete, pdf, make_library({"first": READ_ALL}))
+
+    assert answer.data.model_dump()["text"] == "Edge"
+    assert only(answer.warnings).character_count == 1

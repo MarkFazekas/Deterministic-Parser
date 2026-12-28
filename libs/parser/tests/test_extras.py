@@ -3,10 +3,10 @@
 from typing import TYPE_CHECKING
 
 import pytest
-from checks import parse_as
+from checks import only, parse_as
 from deterministic_parser import Complete, Incomplete, UnknownLayout, parse_pdf
 from deterministic_parser.result import Box, FormField, Image, Link
-from made_pdfs import DRAWING, FORM, HELLO, make_pdf, make_stream, write
+from made_pdfs import DRAWING, FORM, HELLO, draw_text, make_pdf, make_stream
 
 if TYPE_CHECKING:
     from conftest import MakeLibrary
@@ -31,7 +31,7 @@ def make_form_pdf(field: bytes, drawing: bytes = HELLO) -> bytes:
         drawing,
         page=b"/Annots [1000 0 R]",
         catalog=form,
-        extra={1000: body, 1001: APPEARANCE, 1002: b"<< /T (form) >>"},
+        extra={1000: body, 1001: APPEARANCE, 1002: b"<< /T (form) >>", 1003: make_stream(b"In a stream")},
     )
 
 
@@ -47,8 +47,9 @@ def make_form_pdf(field: bytes, drawing: bytes = HELLO) -> bytes:
         (b"/FT /Ch /T (country) /V (hu) /Opt [[(at) (Austria)] [(hu) (Hungary)]]", "country", "Hungary"),
         (b"/FT /Ch /T (days) /V [(Mon) (Tue)] /Opt [(Mon) (Tue)]", "days", "Mon\nTue"),
         (b"/FT /Btn /T (agreed) /AS /Yes /V /Yes", "agreed", "Yes"),
+        (b"/FT /Tx /T (long) /V 1003 0 R", "long", "In a stream"),
     ],
-    ids=["text", "name with a parent", "choice", "several choices", "check box"],
+    ids=["text", "name with a parent", "choice", "several choices", "check box", "stream"],
 )
 def test_filled_form_field(make_library: MakeLibrary, field: bytes, name: str, text: str) -> None:
     pdf = make_form_pdf(field)
@@ -74,14 +75,15 @@ def test_schema_can_claim_a_form_field_once(make_library: MakeLibrary) -> None:
 
 def test_form_field_cannot_be_claimed_twice(make_library: MakeLibrary) -> None:
     body = """
+        customer = document.form_field("customer")
         document.fixed_text(page, "Hello")
-        document.data.read("text", document.form_field("customer"))
-        document.data.add_row("rows").read("text", document.form_field("customer"))
+        document.data.read("text", customer, customer)
     """
 
     answer = parse_as(Incomplete, make_form_pdf(b"/FT /Tx /T (customer) /V (Ann)"), make_library({"first": body}))
 
     assert "claimed already" in str(answer.failure)
+    assert only(answer.form_fields).name == "customer"
 
 
 @pytest.mark.parametrize(
@@ -134,7 +136,7 @@ def test_page_with_only_form_fields_has_readable_text(make_library: MakeLibrary)
 def test_text_of_an_annotation_prevents_a_success(make_library: MakeLibrary, entries: bytes) -> None:
     answer = parse_as(Incomplete, make_annotated_pdf(entries), make_library({"first": READ_ALL}))
 
-    (leftover,) = answer.leftovers
+    leftover = only(answer.leftovers)
     assert (leftover.text, leftover.page, leftover.box) == ("Added later", 1, PLACE_BOX)
     assert answer.failure is None
 
@@ -150,9 +152,7 @@ def test_text_of_an_annotation_prevents_a_success(make_library: MakeLibrary, ent
     ],
     ids=["hidden", "popup", "highlight", "note", "invisible text"],
 )
-def test_annotation_without_visible_text_blocks_nothing(
-    make_library: MakeLibrary, entries: bytes, appearance: bytes
-) -> None:
+def test_annotation_without_text_blocks_nothing(make_library: MakeLibrary, entries: bytes, appearance: bytes) -> None:
     parse_as(Complete, make_annotated_pdf(entries, appearance), make_library({"first": READ_ALL}))
 
 
@@ -162,7 +162,7 @@ def test_page_with_only_a_text_box_has_readable_text() -> None:
     assert parse_pdf(pdf) == UnknownLayout()
 
 
-def test_undecodable_text_of_an_annotation_is_a_leftover(make_library: MakeLibrary) -> None:
+def test_undecodable_annotation_is_a_leftover(make_library: MakeLibrary) -> None:
     font = b"/Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /Encoding << /Differences [65 /g1] >> >> >> >>"
     appearance = make_stream(b"BT /F1 9 Tf (A) Tj ET", FORM + font)
 
@@ -218,7 +218,7 @@ def test_images_and_links_are_listed(make_library: MakeLibrary) -> None:
     address = b"<< /Subtype /Link %b /A << /S /URI /URI (https://example.com/) >> >>" % PLACE
     inside = b"<< /Subtype /Link %b /Dest [10 0 R /Fit] >>" % PLACE
     pdf = make_pdf(
-        write(50, 100, "Hello") + b"q 50 0 0 20 100 700 cm /X0 Do Q",
+        draw_text(50, 100, "Hello") + b"q 50 0 0 20 100 700 cm /X0 Do Q",
         resources=DRAWING,
         page=b"/Annots [1001 0 R 1002 0 R << /Subtype /Link >>]",
         extra={1000: pixel, 1001: address, 1002: inside},

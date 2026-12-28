@@ -1,31 +1,34 @@
 """Tests of the parse operation: how a schema finds text and claims labels and fixed text."""
 
+from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 import pytest
-from checks import parse_as
+from checks import only, parse_as
 from deterministic_parser import Complete, Incomplete
-from made_pdfs import make_pdf, make_stream, write
+from made_pdfs import draw_text, make_pdf, make_stream
 
 if TYPE_CHECKING:
     from conftest import MakeLibrary
 
-DUE = write(50, 100, "Pay until") + write(50, 115, "2026-01-02")
+DUE = draw_text(50, 100, "Pay until") + draw_text(50, 115, "2026-01-02")
 DUE_LABEL = 'Label("due date", "Due date", "Payable by")'
 # A font whose codes A, B and C mean the ligature fi, the letter x and nothing.
-LIGATURE_FONT = {
-    1000: b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /ToUnicode 1001 0 R >>",
-    1001: make_stream(
-        b"/CIDInit /ProcSet findresource begin begincmap 1 begincodespacerange <00> <FF> endcodespacerange "
-        b"4 beginbfchar <41> <FB01> <42> <0078> <43> <0003> <44> <F0B7> endbfchar endcmap end"
-    ),
-}
+LIGATURE_FONT = MappingProxyType(
+    {
+        1000: b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /ToUnicode 1001 0 R >>",
+        1001: make_stream(
+            b"/CIDInit /ProcSet findresource begin begincmap 1 begincodespacerange <00> <FF> endcodespacerange "
+            b"4 beginbfchar <41> <FB01> <42> <0078> <43> <0003> <44> <F0B7> endbfchar endcmap end"
+        ),
+    }
+)
 
 
 def make_ligature_pdf(codes: str) -> bytes:
-    drawing = write(50, 100, codes).replace(b"/F1", b"/L1")
+    drawing = draw_text(50, 100, codes).replace(b"/F1", b"/L1")
     font = b"/Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> /L1 1000 0 R >>"
-    return make_pdf(drawing, extra=LIGATURE_FONT, resources=font)
+    return make_pdf(drawing, extra=dict(LIGATURE_FONT), resources=font)
 
 
 def test_unknown_wording_at_a_certain_place_is_a_label(make_library: MakeLibrary) -> None:
@@ -36,7 +39,7 @@ def test_unknown_wording_at_a_certain_place_is_a_label(make_library: MakeLibrary
 
     answer = parse_as(Complete, make_pdf(DUE), make_library({"first": body}))
 
-    (warning,) = answer.warnings
+    warning = only(answer.warnings)
     assert (warning.code, warning.page) == ("unknown_label", 1)
     assert '"Pay until"' in warning.message
     assert '"due date"' in warning.message
@@ -47,12 +50,12 @@ def test_known_wording_causes_no_warning(make_library: MakeLibrary) -> None:
         document.label_by_place(page.lines[0], {DUE_LABEL})
         document.label(page.lines[1], {DUE_LABEL})
     """
-    pdf = make_pdf(write(50, 100, "Due date") + write(50, 115, "Payable by"))
+    pdf = make_pdf(draw_text(50, 100, "Due date") + draw_text(50, 115, "Payable by"))
 
     assert parse_as(Complete, pdf, make_library({"first": body})).warnings == ()
 
 
-def test_unknown_wording_at_an_uncertain_place_is_a_leftover(make_library: MakeLibrary) -> None:
+def test_unknown_wording_at_unsure_place_is_a_leftover(make_library: MakeLibrary) -> None:
     body = f"""
         assert document.label(page.lines[0], {DUE_LABEL}) is False
         document.data.read("text", page.lines[1])
@@ -86,12 +89,12 @@ def test_missing_text_is_not_claimed(make_library: MakeLibrary) -> None:
 @pytest.mark.parametrize(
     ("drawing", "wording", "expected"),
     [
-        (write(50, 100, "Subtotal Total"), "Total", "text.left > 80"),
-        (write(50, 100, "Subtotal"), "total", "text is None"),
-        (write(50, 100, "Total:5"), "Total", 'text.text == "Total"'),
-        (write(50, 100, "Total") + write(90, 100, "5"), "Total", 'text.text == "Total"'),
-        (write(50, 100, "Due") + write(50, 115, "date"), "Due date", 'text.text == "Due\\ndate"'),
-        (write(50, 100, "Total due"), "", "text is None"),
+        (draw_text(50, 100, "Subtotal Total"), "Total", "text.left > 80"),
+        (draw_text(50, 100, "Subtotal"), "total", "text is None"),
+        (draw_text(50, 100, "Total:5"), "Total", 'text.text == "Total"'),
+        (draw_text(50, 100, "Total") + draw_text(90, 100, "5"), "Total", 'text.text == "Total"'),
+        (draw_text(50, 100, "Due") + draw_text(50, 115, "date"), "Due date", r'text.text == "Due\ndate"'),
+        (draw_text(50, 100, "Total due"), "", "text is None"),
     ],
     ids=["second", "inside a word", "before a sign", "before a gap", "over two lines", "empty"],
 )
@@ -113,7 +116,7 @@ def test_longest_wording_of_a_label_is_found(make_library: MakeLibrary) -> None:
         document.data.read("text", page.search("[0-9]+"))
     """
 
-    parse_as(Complete, make_pdf(write(50, 100, "Total due 5")), make_library({"first": body}))
+    parse_as(Complete, make_pdf(draw_text(50, 100, "Total due 5")), make_library({"first": body}))
 
 
 def test_pattern_is_searched_in_the_text(make_library: MakeLibrary) -> None:
@@ -125,7 +128,7 @@ def test_pattern_is_searched_in_the_text(make_library: MakeLibrary) -> None:
     """
 
     answer = parse_as(
-        Complete, make_pdf(write(50, 100, "Due date") + write(50, 115, "17")), make_library({"first": body})
+        Complete, make_pdf(draw_text(50, 100, "Due date") + draw_text(50, 115, "17")), make_library({"first": body})
     )
 
     assert answer.data.model_dump()["text"] == "Due date\n17"
@@ -169,7 +172,7 @@ def test_bullet_of_word_can_be_claimed(make_library: MakeLibrary) -> None:
 def test_text_is_in_reading_order(make_library: MakeLibrary) -> None:
     raised = b"BT /F1 10 Tf 50 742 Td (x) Tj 5 Ts /F1 6 Tf (2) Tj ET "
     upwards = b"BT /F1 10 Tf 0 1 -1 0 20 400 Tm (side note) Tj ET "
-    drawing = upwards + write(50, 130, "last") + write(120, 101, "right") + raised
+    drawing = upwards + draw_text(50, 130, "last") + draw_text(120, 101, "right") + raised
 
     answer = parse_as(Complete, make_pdf(drawing), make_library({"first": 'document.data.read("text", page)'}))
 
