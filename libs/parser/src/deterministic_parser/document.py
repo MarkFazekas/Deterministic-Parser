@@ -4,37 +4,40 @@ from datetime import date, time
 from decimal import Decimal
 from typing import TYPE_CHECKING, overload
 
-from deterministic_parser.claims import Claimable, LaidOutDocument, Progress
 from deterministic_parser.result import ParseWarning, VariableText
-from deterministic_parser.text import SchemaError, Text
+from deterministic_parser.text import SchemaError
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
+    from deterministic_parser.claims import Claimable, LaidOutDocument, Progress
     from deterministic_parser.extraction import FilledField
     from deterministic_parser.label import Label
+    from deterministic_parser.text import Text
 
 # No float, because it cannot hold most decimal amounts exactly.
-Value = str | int | Decimal | date | time
+Storable = str | int | Decimal | date | time
 
 
 class Fields:
     """The data of a document, or of one row in it."""
 
-    def __init__(self, progress: Progress, values: dict[str, object]) -> None:
+    def __init__(self, progress: Progress, stored: dict[str, object]) -> None:
         """Is called by the engine only; a schema gets it from `document.data` and `add_row`."""
         self._progress = progress
-        self._values = values
+        self._stored = stored
 
     @overload
-    def read(self, name: str, *parts: Claimable | None) -> str | None: ...
+    def read(self, name: str, *parts: Claimable | None) -> str | None:
+        """Without a conversion, the text is stored as it is."""
 
     @overload
-    def read[Converted: Value](
+    def read[Converted: Storable](
         self, name: str, *parts: Claimable | None, convert: Callable[[str], Converted]
-    ) -> Converted | None: ...
+    ) -> Converted | None:
+        """With a conversion, its answer is stored."""
 
-    def read(self, name: str, *parts: Claimable | None, convert: Callable[[str], Value] = str) -> Value | None:
+    def read(self, name: str, *parts: Claimable | None, convert: Callable[[str], Storable] = str) -> Storable | None:
         """Claims characters as data and stores them in a field of the output model.
 
         Several parts, such as those of a text that continues on the next page, are joined with a line break. If no
@@ -43,20 +46,20 @@ class Fields:
         found = [part for part in parts if part]
         if not found:
             return None
-        content = convert("\n".join(part.text for part in found))
-        self._check(name, content)
+        answer = convert("\n".join(part.text for part in found))
+        self._check(name, answer)
         self._progress.claim(found)
-        self._values[name] = content
-        return content
+        self._stored[name] = answer
+        return answer
 
-    def derive(self, name: str, content: Value) -> None:
-        """Stores a value that follows from others and has no characters of its own, such as a currency code."""
-        self._check(name, content)
-        self._values[name] = content
+    def derive(self, name: str, answer: Storable) -> None:
+        """Stores something that follows from other text and has no characters of its own, such as a currency code."""
+        self._check(name, answer)
+        self._stored[name] = answer
 
     def add_row(self, name: str) -> Fields:
         """Adds a row to a field that is a list, and returns the row to be read."""
-        rows = self._values.setdefault(name, [])
+        rows = self._stored.setdefault(name, [])
         if not isinstance(rows, list):
             message = f'The field "{name}" is not a list of rows'
             raise SchemaError(message)
@@ -64,12 +67,12 @@ class Fields:
         rows.append(row)
         return Fields(self._progress, row)
 
-    def _check(self, name: str, content: object) -> None:
-        if name in self._values:
+    def _check(self, name: str, answer: object) -> None:
+        if name in self._stored:
             message = f'The field "{name}" is read twice'
             raise SchemaError(message)
-        if not isinstance(content, Value):
-            message = f'The field "{name}" cannot hold a {type(content).__name__}'
+        if not isinstance(answer, Storable):
+            message = f'The field "{name}" cannot hold a {type(answer).__name__}'
             raise SchemaError(message)
 
 
@@ -82,14 +85,14 @@ class Document:
 
     def __init__(self, laid_out: LaidOutDocument, progress: Progress) -> None:
         """Is called by the engine only."""
-        self.data = Fields(progress, progress.data)
+        self.data = Fields(progress, progress.fields)
         self._laid_out = laid_out
         self._progress = progress
 
     @property
     def pages(self) -> tuple[Text, ...]:
         """The visible text of each page."""
-        return tuple(page.select_all() for page in self._laid_out.pages)
+        return tuple(self._laid_out.select_page(index) for index in range(len(self._laid_out.extracted.pages)))
 
     def label(self, text: Text | None, label: Label) -> bool:
         """Claims a label whose place does not say for certain what it is.
@@ -130,7 +133,8 @@ class Document:
         found = [text for text in texts if text]
         if found:
             self._progress.claim(found)
-            self._progress.variable_texts.append(VariableText(name=name, text="\n".join(text.text for text in found)))
+            joined = "\n".join(text.text for text in found)
+            self._progress.variable_texts.append(VariableText(name=name, text=joined))
 
     def form_field(self, name: str) -> FilledField | None:
         """Finds a filled form field by its name; `data.read` claims it like a text."""

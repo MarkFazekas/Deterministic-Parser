@@ -1,6 +1,7 @@
 """Reads terms with a title, headings and paragraphs into Markdown."""
 
 from deterministic_parser.schema import Document, Schema
+
 from tiny_schemas.terms.document_type import Terms
 
 HEADING_SIZE = 14

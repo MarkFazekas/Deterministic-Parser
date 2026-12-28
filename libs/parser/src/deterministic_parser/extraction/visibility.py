@@ -14,14 +14,15 @@ import pypdfium2
 from deterministic_parser.extraction.interpreter import INVISIBLE_MODE
 
 if TYPE_CHECKING:
-    from PIL.Image import Image as Picture
+    from collections.abc import Iterator
 
-    from deterministic_parser.extraction.records import CharacterTable
-    from deterministic_parser.result import Box
+    from deterministic_parser.extraction.geometry import Area
+    from deterministic_parser.extraction.records import Character
 
 Colour = tuple[int, ...]
 
 WHITE: Colour = (255, 255, 255)
+CHANNELS = 3
 # Two programs may round a colour in different ways.
 COLOUR_TOLERANCE = 2
 CLIP_MODE = 7
@@ -35,107 +36,132 @@ class Shape:
 
     # How many characters were drawn before it.
     position: int
-    box: Box
+    area: Area
     # Empty for an image and for a colour that cannot be told.
     colour: Colour | None
 
 
 @dataclass(frozen=True, slots=True)
-class PageDrawing:
-    """How the characters of a page were drawn."""
+class DrawnCharacter:
+    """A character and how it was drawn."""
 
-    characters: CharacterTable
-    render_modes: list[int] = field(default_factory=list)
-    colours: list[Colour | None] = field(default_factory=list)
+    character: Character
+    render_mode: int
+    # Empty for a colour that cannot be told.
+    colour: Colour | None
+
+
+@dataclass(frozen=True, slots=True)
+class PageDrawing:
+    """What a page draws, in the order in which it draws it."""
+
+    page_index: int
+    area: Area
+    characters: list[DrawnCharacter] = field(default_factory=list)
     shapes: list[Shape] = field(default_factory=list)
 
 
-class PagePictures:
+@dataclass(frozen=True, slots=True)
+class Picture:
+    """A page as an image."""
+
+    width: int
+    height: int
+    scale: float
+    pixels: bytes
+
+    def find_single_colour(self, character: Character) -> Colour | None:
+        """Returns the colour at the place of a character, if it is the same everywhere."""
+        rows = list(self._cut_rows(character))
+        if not rows or not rows[0]:
+            return None
+        colour = rows[0][:CHANNELS]
+        plain = colour * (len(rows[0]) // CHANNELS)
+        # Nearly every letter crosses the middle, so for most of them one row is enough.
+        middle = len(rows) // 2
+        is_plain = rows[middle] == plain and all(row == plain for row in rows)
+        return tuple(colour) if is_plain else None
+
+    def _cut_rows(self, character: Character) -> Iterator[bytes]:
+        left, right = _to_pixels(character.left, character.right, self.scale, self.width)
+        top, bottom = _to_pixels(character.top, character.bottom, self.scale, self.height)
+        stride = self.width * CHANNELS
+        for start in range(top * stride, bottom * stride, stride):
+            yield self.pixels[start + left * CHANNELS : start + right * CHANNELS]
+
+
+class PictureMaker:
     """Draws the pages of a PDF, each only when somebody asks for it."""
 
     def __init__(self, pdf: bytes) -> None:
         """Keeps the PDF."""
         self._pdf = pdf
 
-    def draw(self, page_index: int) -> tuple[Picture, float] | None:
-        """Returns a picture of the page and its scale, or nothing if PDFium cannot draw it."""
+    def draw(self, page_index: int) -> Picture | None:
+        """Returns a picture of a page, or nothing if PDFium cannot draw it."""
         with suppress(pypdfium2.PdfiumError), pypdfium2.PdfDocument(self._pdf) as document:
             page = document[page_index]
             width, height = page.get_size()
             scale = min(PICTURE_SCALE, sqrt(MAX_PICTURE_PIXELS / (width * height)))
-            bitmap = page.render(scale=scale, may_draw_forms=False, draw_annots=False)
-            return bitmap.to_pil().convert("RGB"), scale
+            image = page.render(scale=scale, may_draw_forms=False, draw_annots=False).to_pil().convert("RGB")
+            return Picture(image.width, image.height, scale, image.tobytes())
         return None
 
 
-def find_invisible(drawing: PageDrawing, page: Box, page_index: int, pictures: PagePictures) -> set[int]:
-    """Returns the characters that are certainly invisible."""
-    characters = drawing.characters
+def find_invisible(drawing: PageDrawing, pictures: PictureMaker) -> set[int]:
+    """Returns the positions of the characters that are certainly invisible."""
     invisible = {
         index
-        for index, mode in enumerate(drawing.render_modes)
-        if mode == INVISIBLE_MODE or _is_outside(characters, index, page)
+        for index, drawn in enumerate(drawing.characters)
+        if drawn.render_mode == INVISIBLE_MODE or _is_outside(drawn.character, drawing.area)
     }
     doubtful = [index for index in _find_doubtful(drawing) if index not in invisible]
-    answer = pictures.draw(page_index) if doubtful else None
-    if answer is not None:
-        picture, scale = answer
-        invisible.update(index for index in doubtful if _is_hidden(drawing, index, picture, scale))
+    picture = pictures.draw(drawing.page_index) if doubtful else None
+    if picture is not None:
+        invisible.update(index for index in doubtful if _is_hidden(drawing, index, picture))
     return invisible
 
 
-def _is_outside(characters: CharacterTable, index: int, page: Box) -> bool:
-    is_beside = characters.right[index] < page.left or characters.left[index] > page.right
-    return is_beside or characters.bottom[index] < page.top or characters.top[index] > page.bottom
+def _is_outside(character: Character, area: Area) -> bool:
+    is_beside = character.right < area.left or character.left > area.right
+    return is_beside or character.bottom < area.top or character.top > area.bottom
 
 
-def _find_doubtful(drawing: PageDrawing) -> list[int]:
+def _find_doubtful(drawing: PageDrawing) -> Iterator[int]:
     """Finds the characters that need a look at the picture; most pages have none, and a picture takes time."""
-    characters = drawing.characters
-    lowest = min((bottom - top for top, bottom in zip(characters.top, characters.bottom, strict=True)), default=0)
+    lowest = min((drawn.character.bottom - drawn.character.top for drawn in drawing.characters), default=0)
     # The lines of a table are too thin to hide a character.
-    shapes = [shape for shape in drawing.shapes if shape.box.bottom - shape.box.top >= lowest]
+    shapes = [shape for shape in drawing.shapes if shape.area.bottom - shape.area.top >= lowest]
     last_cover = max((shape.position for shape in shapes), default=0)
     backgrounds = {shape.colour for shape in shapes} | {WHITE}
     has_image = None in backgrounds
-    return [
-        index
-        for index, colour in enumerate(drawing.colours)
-        if index < last_cover
-        or drawing.render_modes[index] == CLIP_MODE
-        or (colour is not None and (has_image or colour in backgrounds))
-    ]
+    for index, drawn in enumerate(drawing.characters):
+        may_be_covered = index < last_cover or drawn.render_mode == CLIP_MODE
+        if may_be_covered or drawn.colour in backgrounds or (has_image and drawn.colour):
+            yield index
 
 
-def _is_hidden(drawing: PageDrawing, index: int, picture: Picture, scale: float) -> bool:
-    characters = drawing.characters
-    seen = _find_single_colour(picture, characters, index, scale)
-    if seen is None:
+def _is_hidden(drawing: PageDrawing, index: int, picture: Picture) -> bool:
+    drawn = drawing.characters[index]
+    background = picture.find_single_colour(drawn.character)
+    if background is None:
         return False
-    colour = drawing.colours[index]
-    has_colour_of_background = colour is not None and all(
-        abs(one - other) <= COLOUR_TOLERANCE for one, other in zip(colour, seen, strict=True)
-    )
-    return (
-        has_colour_of_background
-        or drawing.render_modes[index] == CLIP_MODE
-        or any(shape.position > index and _contains(shape.box, characters, index) for shape in drawing.shapes)
-    )
+    if drawn.render_mode == CLIP_MODE or _is_same(drawn.colour, background):
+        return True
+    return any(shape.position > index and _contains(shape.area, drawn.character) for shape in drawing.shapes)
 
 
-def _find_single_colour(picture: Picture, characters: CharacterTable, index: int, scale: float) -> Colour | None:
-    left = max(0, round(characters.left[index] * scale))
-    top = max(0, round(characters.top[index] * scale))
-    right = min(picture.width, max(left + 1, round(characters.right[index] * scale)))
-    bottom = min(picture.height, max(top + 1, round(characters.bottom[index] * scale)))
-    if left >= right or top >= bottom:
-        return None
-    ranges = [channel.getextrema() for channel in picture.crop((left, top, right, bottom)).split()]
-    if any(darkest != lightest for darkest, lightest in ranges):
-        return None
-    return tuple(int(darkest) for darkest, _ in ranges)
+def _is_same(colour: Colour | None, background: Colour) -> bool:
+    if colour is None:
+        return False
+    return all(abs(one - other) <= COLOUR_TOLERANCE for one, other in zip(colour, background, strict=True))
 
 
-def _contains(box: Box, characters: CharacterTable, index: int) -> bool:
-    is_beside = characters.left[index] < box.left or characters.right[index] > box.right
-    return not is_beside and characters.top[index] >= box.top and characters.bottom[index] <= box.bottom
+def _contains(area: Area, character: Character) -> bool:
+    is_beside = character.left < area.left or character.right > area.right
+    return not is_beside and character.top >= area.top and character.bottom <= area.bottom
+
+
+def _to_pixels(start: float, end: float, scale: float, limit: int) -> tuple[int, int]:
+    first = max(0, round(start * scale))
+    return first, min(limit, max(first + 1, round(end * scale)))

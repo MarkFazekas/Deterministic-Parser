@@ -5,6 +5,7 @@ from decimal import Decimal
 
 from deterministic_parser.schema import Document, Schema
 from pydantic import BaseModel
+
 from tiny_schemas.bank_statement.document_type import BankStatement
 
 HEADER = ("Date", "Text", "Amount")

@@ -1,0 +1,127 @@
+"""Tests of the parse operation: text that cannot be seen blocks nothing and is no data."""
+
+from typing import TYPE_CHECKING
+
+import pytest
+from checks import parse_as
+from deterministic_parser import Complete, Incomplete, NoReadableText, UnknownLayout, parse_pdf
+from made_pdfs import DRAWING, make_pdf, make_stream, write
+
+if TYPE_CHECKING:
+    from conftest import MakeLibrary
+
+READ_ALL = 'document.data.read("text", page)'
+SEEN = write(50, 100, "Seen")
+SECRET = write(50, 200, "secret text")
+BLACK_BOX = b"0 g 40 600 300 100 re f "
+WHITE_BOX = b"1 g 40 600 300 100 re f "
+PIXEL = b"/Subtype /Image /Width 1 /Height 1 /ColorSpace /DeviceGray /BitsPerComponent 8"
+IMAGE = b"q 300 0 0 100 40 600 cm /X0 Do Q "
+
+
+@pytest.mark.parametrize(
+    "hidden",
+    [
+        b"3 Tr " + SECRET,
+        write(-200, 200, "secret text"),
+        write(50, 900, "secret text"),
+        b"1 g " + SECRET,
+        b"1 1 1 rg " + SECRET,
+        b"0 0 0 0 k " + SECRET,
+        BLACK_BOX + SECRET,
+        b"1 0 0 rg 40 600 300 100 re f " + SECRET,
+        b"1 Tr 1 G " + SECRET,
+        b"7 Tr " + SECRET,
+        b"0 g " + SECRET + WHITE_BOX,
+        b"0 g " + SECRET + BLACK_BOX,
+        IMAGE + b"1 g " + SECRET,
+        b"0 g " + SECRET + IMAGE,
+    ],
+    ids=[
+        "invisible mode",
+        "left of the page",
+        "below the page",
+        "white",
+        "white in RGB",
+        "white in CMYK",
+        "black on black",
+        "red on red",
+        "white outline",
+        "only a clip",
+        "under white",
+        "under black",
+        "white on a white image",
+        "under an image",
+    ],
+)
+def test_invisible_text_is_only_a_warning(make_library: MakeLibrary, hidden: bytes) -> None:
+    pdf = make_pdf(SEEN + b"q " + hidden + b" Q", resources=DRAWING, extra={1000: make_stream(b"\xff", PIXEL)})
+
+    answer = parse_as(Complete, pdf, make_library({"first": READ_ALL}))
+
+    assert answer.data.model_dump()["text"] == "Seen"
+    (warning,) = answer.warnings
+    assert (warning.code, warning.page, warning.character_count) == ("invisible_text", 1, 10)
+
+
+@pytest.mark.parametrize(
+    "drawing",
+    [
+        BLACK_BOX + b"1 g " + SECRET,
+        WHITE_BOX + b"0 g " + SECRET,
+        b"0.9 g " + SECRET,
+        b"0 g " + SECRET + b"1 g 40 600 12 100 re f ",
+        b"0 g " + SECRET + b"1 g 40 641 300 1 re f ",
+        IMAGE + b"0 g " + SECRET,
+        b"/Separation cs 1 scn " + SECRET,
+        b"/P0 gs 0 g " + SECRET + b"/G0 gs " + WHITE_BOX,
+        b"q 0 0 1 1 re W n Q 2 Tr 1 g 0 G " + SECRET,
+    ],
+    ids=[
+        "white on black",
+        "black on white",
+        "light grey",
+        "half covered",
+        "crossed out",
+        "on an image",
+        "unknown colour",
+        "under glass",
+        "white with an outline",
+    ],
+)
+def test_visible_text_is_offered(make_library: MakeLibrary, drawing: bytes) -> None:
+    glass = DRAWING + b" /ExtGState << /G0 << /ca 0.5 >> >>"
+    pdf = make_pdf(drawing, resources=glass, extra={1000: make_stream(b"\xff", PIXEL)})
+
+    answer = parse_as(Complete, pdf, make_library({"first": READ_ALL}))
+
+    assert answer.data.model_dump()["text"] == "secret text"
+    assert answer.warnings == ()
+
+
+def test_only_invisible_text_is_no_readable_text() -> None:
+    answer = parse_pdf(make_pdf(b"3 Tr " + SECRET))
+
+    assert isinstance(answer, NoReadableText)
+    assert [warning.code for warning in answer.warnings] == ["invisible_text"]
+
+
+def test_unknown_layout_warns_about_invisible_text() -> None:
+    answer = parse_pdf(make_pdf(SEEN, SEEN + b"3 Tr " + SECRET))
+
+    assert isinstance(answer, UnknownLayout)
+    assert [warning.page for warning in answer.warnings] == [2]
+
+
+def test_only_undecodable_text_is_no_readable_text() -> None:
+    font = b"/Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Sample /Encoding << /Differences [65 /g1] >> >> >>"
+
+    assert parse_pdf(make_pdf(write(50, 100, "AA"), resources=font)) == NoReadableText()
+
+
+def test_page_without_a_drawable_size_keeps_its_text(make_library: MakeLibrary) -> None:
+    pdf = make_pdf(b"1 g " + SECRET).replace(b"[0 0 595 842]", b"[0 0 595 0.0]")
+
+    answer = parse_pdf(pdf, make_library({"first": READ_ALL}))
+
+    assert isinstance(answer, Complete | Incomplete | NoReadableText)

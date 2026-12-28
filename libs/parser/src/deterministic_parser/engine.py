@@ -8,7 +8,6 @@ from pydantic import BaseModel, ValidationError
 from deterministic_parser.claims import LaidOutDocument, Progress
 from deterministic_parser.document import Document
 from deterministic_parser.extraction import ExtractedDocument, ExtractionError, extract
-from deterministic_parser.library import SchemaEntry, SchemaLibrary
 from deterministic_parser.result import (
     Ambiguous,
     Complete,
@@ -26,6 +25,7 @@ from deterministic_parser.text import SchemaError
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
+    from deterministic_parser.library import SchemaEntry, SchemaLibrary
     from deterministic_parser.limits import Limits
     from deterministic_parser.text import Text
 
@@ -104,7 +104,7 @@ def _find_first_page(laid_out: LaidOutDocument) -> Text:
     """Returns the first page with text, or an empty one."""
     texts = (page.characters.texts for page in laid_out.extracted.pages)
     index = next((number for number, text in enumerate(texts) if text), 0)
-    return laid_out.lay_out(index).select_all()
+    return laid_out.select_page(index)
 
 
 def _try_schema(entry: SchemaEntry, laid_out: LaidOutDocument, first_page: Text) -> Attempt | None:
@@ -124,14 +124,16 @@ def _read(entry: SchemaEntry, laid_out: LaidOutDocument, progress: Progress) -> 
     if progress.double_claim is not None:
         raise SchemaError(progress.double_claim)
     # A field that the model does not have would otherwise be dropped without a word.
-    data = schema.model.model_validate(progress.data, extra="forbid")
+    data = schema.model.model_validate(progress.fields, extra="forbid")
     return Attempt(entry.version, progress, data)
 
 
 def _give_up(entry: SchemaEntry, progress: Progress, error: Exception) -> Attempt:
     if isinstance(error, ValidationError):
         problems = [f"{'.'.join(map(str, problem['loc']))}: {problem['msg']}" for problem in error.errors()]
-        return Attempt(entry.version, progress, failure=f"The data does not fit the output model: {'; '.join(problems)}")
+        return Attempt(
+            entry.version, progress, failure=f"The data does not fit the output model: {'; '.join(problems)}"
+        )
     return Attempt(entry.version, progress, failure=f"{type(error).__name__}: {error}")
 
 
@@ -146,7 +148,7 @@ def _choose(attempts: list[Attempt], extracted: ExtractedDocument, warnings: tup
         best = ranked[0]
         return Incomplete(
             schema_version=best.version,
-            data=best.progress.data,
+            data=best.progress.fields,
             variable_texts=tuple(best.progress.variable_texts),
             warnings=(*warnings, *best.progress.warnings),
             images=images,

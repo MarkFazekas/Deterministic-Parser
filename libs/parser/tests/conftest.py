@@ -1,11 +1,13 @@
 """Makes small schema libraries, so that a test can show its schema next to what it expects."""
 
-from pathlib import Path
 from textwrap import dedent, indent
-from typing import Protocol
+from typing import TYPE_CHECKING, Protocol
 
 import pytest
 from deterministic_parser import SchemaLibrary
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 DOCUMENT_TYPE = """
 from deterministic_parser.schema import DocumentType

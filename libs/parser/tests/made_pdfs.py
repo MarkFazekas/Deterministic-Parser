@@ -22,19 +22,29 @@ def write(left: float, baseline: float, text: str, size: float = 10) -> bytes:
     return b"BT /F1 %g Tf %g %g Td (%b) Tj ET " % (size, left, PAGE_HEIGHT - baseline, encoded)
 
 
-def make_pdf(*drawings: bytes, extra: ExtraObjects | None = None, resources: bytes = b"") -> bytes:
-    """Makes a PDF with one page for each drawing; `extra` adds objects from number 1000, for the `resources`."""
+def make_pdf(
+    *drawings: bytes,
+    extra: ExtraObjects | None = None,
+    resources: bytes = b"",
+    page: bytes = b"",
+    catalog: bytes = b"",
+) -> bytes:
+    """Makes a PDF with one page for each drawing.
+
+    `extra` adds objects from number 1000, to which the entries for the `resources`, each `page` and the `catalog` can
+    refer.
+    """
     page_ids = range(10, 10 + 2 * len(drawings), 2)
     kids = " ".join(f"{page_id} 0 R" for page_id in page_ids)
     bodies = {
-        1: b"<< /Type /Catalog /Pages 2 0 R >>",
+        1: b"<< /Type /Catalog /Pages 2 0 R %b >>" % catalog,
         2: f"<< /Type /Pages /Kids [{kids}] /Count {len(drawings)} >>".encode(),
         3: b"<< /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> %b >>" % resources,
     }
     for page_id, drawing in zip(page_ids, drawings, strict=True):
         bodies[page_id] = (
-            f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources 3 0 R /Contents {page_id + 1} 0 R >>"
-        ).encode()
+            f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources 3 0 R /Contents {page_id + 1} 0 R "
+        ).encode() + b"%b >>" % page
         bodies[page_id + 1] = make_stream(compress(drawing), b"/Filter /FlateDecode")
     return _assemble(bodies | (extra or {}))
 

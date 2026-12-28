@@ -4,6 +4,7 @@ from decimal import Decimal
 
 from deterministic_parser.schema import Document, Fields, Label, Schema, Text
 from pydantic import BaseModel
+
 from tiny_schemas.invoice.document_type import Invoice
 
 NUMBER = Label("invoice number", "Invoice number", "Invoice No.")
