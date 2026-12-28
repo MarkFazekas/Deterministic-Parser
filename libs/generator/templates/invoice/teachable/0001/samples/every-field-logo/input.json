@@ -25,6 +25,5 @@
   "price": "1249.60",
   "discountCode": "SPRING",
   "discount": "89.90",
-  "taxRate": "20",
-  "reverseCharge": false
+  "taxRate": "20"
 }
