@@ -44,8 +44,8 @@ max-module-members = 20
 max-local-variables = 10
 # Relates to WPS229
 max-try-body-length = 2
-# Relates to WPS221: a typed comprehension with one call and one condition is already at 18
-max-line-complexity = 20
+# Relates to WPS221
+max-line-complexity = 13
 # Relates to WPS201
 max-imports = 15
 # Relates to WPS214
