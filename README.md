@@ -248,6 +248,10 @@ A negative `unitCost` is a credit. An invoice has either a `taxRate`, which adds
 
 A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The settings are `numberLabel`, "Order Number" by default or "Invoice Number", and `schoolNameOnTop`.
 
+### Hotmart
+
+`invoice/hotmart/0001` copies the invoice of the sales platform Hotmart, on A4. The seller is a field like the client, so any company can use it. The invoice says "Amount is paid in full". `taxNote` prints a note such as "Reverse charge" below the totals, with an asterisk at the tax. `rounding` is that of Wise Classic, and `dateFormat` is `DD/MM/YYYY` by default. [Standard](libs/generator/templates/invoice/hotmart/0001/samples/standard/input.json) is an example.
+
 ### Shift Network
 
 `invoice/shift-network/0001` copies the invoice that The Shift Network sends by e-mail for its online courses, on A4. The seller is a field like the client. A discount is an item with a negative `unitCost`, and a sales tax is an item of its own, as in the original. `payments` lists what has been paid; the balance is calculated. The only setting is `rounding`, as in Wise Classic. [Standard](libs/generator/templates/invoice/shift-network/0001/samples/standard/input.json) is an example.
