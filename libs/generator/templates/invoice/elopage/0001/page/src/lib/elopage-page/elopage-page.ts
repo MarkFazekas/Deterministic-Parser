@@ -29,8 +29,8 @@ const kindChoices: Readonly<Record<InvoiceKind, string>> = {
 const languageChoices: Readonly<Record<Language, string>> = { en: 'English', de: 'German' };
 
 const dateFormatChoices: Readonly<Record<DateFormat, string>> = {
-  'D. MMMM YYYY': 'D. MMMM YYYY, as in English originals',
-  'DD.MM.YYYY': 'DD.MM.YYYY, as in German originals',
+  'D. MMMM YYYY': '27. December 2026',
+  'DD.MM.YYYY': '27.12.2026',
 };
 
 /** The form of Invoice / elopage / 0001, with the amounts that the invoice will print. */
