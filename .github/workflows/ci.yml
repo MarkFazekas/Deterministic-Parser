@@ -116,6 +116,8 @@ jobs:
       - run: uv sync --locked
       - env:
           PROJECTS: ${{ needs.scope.outputs.python }}
+          # Most tests wait for a process of their own, so each project uses every core of the runner.
+          PYTEST_ADDOPTS: --numprocesses=auto
         run: npx nx run-many -t lint typecheck test --projects="$PROJECTS"
 
   # Renders every sample pair again with the built CLI.

@@ -17,8 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        projects: ['parser,parser-api', parser, parser-api]
-        run: [1, 2, 3]
+        run: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -32,6 +31,6 @@ jobs:
       - run: uv sync --locked
       - run: lscpu | grep 'Model name'
       - env:
-          PROJECTS: ${{ matrix.projects }}
-          PYTEST_ADDOPTS: --numprocesses=auto --durations=0 --durations-min=0.05
+          PROJECTS: parser,parser-api
+          PYTEST_ADDOPTS: --numprocesses=auto --durations=10
         run: npx nx run-many -t lint typecheck test --projects="$PROJECTS" --output-style=stream

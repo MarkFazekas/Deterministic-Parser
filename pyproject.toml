@@ -47,7 +47,7 @@ deterministic-parser-api = { workspace = true }
 [tool.pytest.ini_options]
 # Warnings are errors, so that a deprecation surfaces before the version that removes the feature.
 filterwarnings = ["error"]
-# Most tests wait for a parser process, so they run side by side. Two at a time leave the machine usable; CI asks for more.
+# Two tests at a time leave the machine usable; CI asks for one on each core.
 addopts = ["--numprocesses=2"]
 strict = true
 # The tests of the service use the PDFs that the tests of the parser make.
