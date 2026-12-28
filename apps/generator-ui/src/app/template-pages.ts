@@ -56,5 +56,9 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-hotmart-0001-page');
     return library.hotmartForm;
   },
+  'invoice/shift-network/0001': async () => {
+    const library = await import('@generator/invoice-shift-network-0001-page');
+    return library.shiftNetworkForm;
+  },
   ...localPages,
 };
