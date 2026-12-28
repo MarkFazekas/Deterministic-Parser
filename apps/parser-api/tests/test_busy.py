@@ -36,12 +36,33 @@ def single() -> Iterator[Service]:
 
 
 def test_hanging_file_does_not_stop_the_service(service: Service) -> None:
-    with ThreadPoolExecutor() as clients:
-        hanging = clients.submit(service.parse, HANGING_PDF, "?max_seconds=3")
+    start = monotonic()
 
-        assert service.parse(HELLO_PDF).outcome == READ
-        assert not hanging.done()
-        assert hanging.result().outcome == "timeout"
+    def timed(call):
+        begin = monotonic()
+        answer = call()
+        return begin - start, monotonic() - start, answer
+
+    gets = []
+    with ThreadPoolExecutor() as clients:
+        hanging = clients.submit(timed, lambda: service.parse(HANGING_PDF, "?max_seconds=3"))
+        hello = clients.submit(timed, lambda: service.parse(HELLO_PDF))
+        while not (hello.done() and hanging.done()):
+            begin, end, _ = timed(lambda: service.get("/"))
+            gets.append(end - begin)
+            sleep(0.05)
+    again = [timed(lambda: service.parse(HELLO_PDF)) for _ in range(3)]
+    load = Path("/proc/loadavg").read_text().split()[0]
+    cores = os.process_cpu_count()
+    line = (
+        f"hello={hello.result()[1]:.2f} ({hello.result()[2].outcome}) "
+        f"hanging={hanging.result()[1]:.2f} ({hanging.result()[2].outcome}) "
+        f"slowest-get={max(gets):.3f} of {len(gets)} "
+        f"hello-again={[round(end - begin, 2) for begin, end, _ in again]} load={load} cores={cores}"
+    )
+    with Path(os.environ["PROBE_FILE"]).open("a") as file:
+        file.write(line + "\n")
+    assert hello.result()[1] < hanging.result()[1], line
 
 
 @on_linux

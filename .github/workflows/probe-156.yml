@@ -1,0 +1,36 @@
+# Temporary, for #156: removed before the review.
+name: probe-156
+on:
+  push:
+    branches: [fix/156-hanging-file-test]
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [as-in-ci, compiled, alone]
+        run: [1, 2, 3, 4, 5, 6]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/install-packages
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+      - run: uv sync --locked
+      - if: matrix.kind == 'compiled'
+        run: |
+          uv run --locked python -c 'import sysconfig; print(sysconfig.get_path("stdlib"))' > "$RUNNER_TEMP/stdlib"
+          uv run --locked python -m compileall -q -j 0 "$(cat "$RUNNER_TEMP/stdlib")" .venv libs/parser/src apps/parser-api/src || true
+      - env:
+          PROJECTS: ${{ matrix.kind == 'alone' && 'parser-api' || 'parser,parser-api' }}
+          PROBE_FILE: ${{ runner.temp }}/probe.txt
+          PYTEST_ADDOPTS: --numprocesses=auto --splits=2 --group=2 --splitting-algorithm=least_duration
+        run: npx nx run-many -t test --configuration=part --projects="$PROJECTS"
+      - if: always()
+        run: sed 's/^/PROBE ${{ matrix.kind }} /' "$RUNNER_TEMP/probe.txt"
