@@ -24,21 +24,21 @@
       <gen-invoice-field
         class="description"
         kind="lines"
-        label="Description"
+        [label]="labels['items[].description']"
         [field]="item.description"
         [compact]="true"
       />
       <gen-invoice-field
         class="unit-cost"
         kind="number"
-        label="Unit cost"
+        [label]="labels['items[].unitCost']"
         [field]="item.unitCost"
         (keydown.enter)="goToNext($index)"
       />
       <gen-invoice-field
         class="quantity"
         kind="number"
-        label="Quantity"
+        [label]="labels['items[].quantity']"
         [field]="item.quantity"
         (keydown.enter)="goToNext($index)"
       />

@@ -4,7 +4,7 @@ Turns born-digital (not scanned) PDF files into structured data with a library o
 
 A separate generator fills HTML + CSS templates to make PDF documents, both for real use and as test data for the parser. Invoices come first; other document types follow.
 
-The generator is under construction. Its command line turns a JSON file into a PDF with three templates: the invoices Wise Web and Wise Classic, and Card Payment, a bank's confirmation of one payment. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the form of Wise Web and shows the amounts while you type; the print dialog of the browser makes the PDF.
+The generator is under construction. Its command line turns a JSON file into a PDF with three templates: the invoices Wise Web and Wise Classic, and Card Payment, a bank's confirmation of one payment. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the form of Wise Web and shows the amounts while you type; the print dialog of the browser makes the PDF. A document can be saved as a JSON file, which the command line accepts too, and loaded again.
 
 ## Set up
 
@@ -215,9 +215,11 @@ To add a sample, write `samples/<name>/input.json` in the folder of the template
 | `libs/parser`              | The parser: the parse operation, the result format and the command line                |
 | `tools`                    | Our own lint rules and the project boundaries                                          |
 
-The picker offers the templates that have a page in `apps/generator-ui/src/app/template-pages.ts`, grouped by document type. The names there are all that the start page downloads; a page and its model come when the user opens it. So the shell must not import `@generator/core`, which holds every template; it fills the template of the open page with `@generator/core/fill-template`. The shell moves the focus to the `h1` of an opened page, so every page needs one from the start.
+The picker offers the templates that have a page in `apps/generator-ui/src/app/template-pages.ts`, grouped by document type. The names there are all that the start page downloads; a page and its model come when the user opens it. So the shell must not import `@generator/core`, which holds every template; it checks files with `@generator/core/check-document` and fills the template of the open page with `@generator/core/fill-template`. The shell moves the focus to the `h1` of an opened page, so every page needs one from the start.
 
 The shell adds the print button to every page. It prints the filled document from a hidden frame in which no script can run. The title of the document, which its template chooses, becomes the suggested file name.
+
+The shell also saves and loads every page. It checks a file with its template before it leaves the open page, and then opens the template with a new page. It asks before unsaved changes are lost: a page has some when its document differs from the one it was opened with or last saved, or when a value needs correction. Nothing is kept in the browser.
 
 ## Project tags
 

@@ -1,14 +1,11 @@
-import { type Failure, fillDocument, type FillOutcome } from '@generator/core';
+import { type Failure, fillDocument, type FillOutcome, maxFileLength } from '@generator/core';
 
 import { parseJson } from './parse-json';
 
-/** Leaves room for a 5 MB logo, which is 7 million characters in Base64. */
-const maxLength = 10_000_000;
-
 /** Fills the template that the text of an input file names, or returns every problem of the text. */
 export function fillText(text: string, options?: Parameters<typeof fillDocument>[1]): FillOutcome {
-  if (text.length > maxLength) {
-    return rejectText(`The file is longer than ${String(maxLength)} characters`);
+  if (text.length > maxFileLength) {
+    return rejectText(`The file is longer than ${String(maxFileLength)} characters`);
   }
   let document: unknown;
   try {

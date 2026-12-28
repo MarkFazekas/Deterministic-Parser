@@ -1,6 +1,6 @@
 import { signal, type WritableSignal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import type { Template, TemplatePage } from '@generator/shared';
+import type { FieldPath, Template, TemplatePage } from '@generator/shared';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as z from 'zod';
 
@@ -50,14 +50,15 @@ interface TestPage extends TemplatePage {
 async function openPanel(text = 'hello'): Promise<TestPage> {
   const errors = signal(0);
   const page = {
-    template,
     errors,
-    countErrors: errors,
+    listErrors: () => Array.from({ length: errors() }, (): FieldPath => ['text']),
     focusFirstError: vi.fn<() => void>(),
     toDocument: () => ({ text }),
+    loadDocument: vi.fn<(document: unknown) => void>(),
   };
   const fixture = TestBed.createComponent(PdfPanel);
   fixture.componentRef.setInput('page', page);
+  fixture.componentRef.setInput('template', template);
   document.body.replaceChildren(fixture.nativeElement as HTMLElement);
   await fixture.whenStable();
   return page;

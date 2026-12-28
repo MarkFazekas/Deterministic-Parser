@@ -1,4 +1,5 @@
-<router-outlet (activate)="page.set($event)" />
+<router-outlet (activate)="open($event)" />
 @if (page(); as openPage) {
-<gen-pdf-panel [page]="openPage" />
+<gen-pdf-panel [page]="openPage" [template]="form().template" />
+<gen-file-panel [form]="form()" [page]="openPage" (saved)="savedText = $event" />
 }
