@@ -11,6 +11,12 @@ export const templateId: TemplateId = {
   version: '0001',
 };
 
+/** Code of a currency that the template offers. */
+export type CurrencyCode = keyof typeof currencyDecimals;
+
+/** The currencies to choose from, by code. */
+export const currencyCodes = Object.keys(currencyDecimals) as readonly CurrencyCode[];
+
 /** The rules of an image that JSON Schema cannot express, for the descriptions. */
 const imageRules =
   'a PNG or JPEG file as a data URL, "data:image/png;base64,..." or "data:image/jpeg;base64,...". Also checked, but ' +
@@ -39,7 +45,7 @@ export const statementInputSchema = z
       .literal(formatTemplateId(templateId))
       .meta({ description: 'Document type, name and version of the template that this document fills. Not printed.' }),
     currency: z
-      .enum(Object.keys(currencyDecimals) as (keyof typeof currencyDecimals)[], {
+      .enum(currencyCodes, {
         error: 'Must be the code of an active currency, such as "USD"',
       })
       .meta({
@@ -158,8 +164,9 @@ export const statementInputSchema = z
     }),
   })
   .superRefine(({ amount, currency }, context) => {
-    // Zod gets here even with a wrong amount or currency.
-    if (context.issues.length > 0 || countDecimals(amount) <= currencyDecimals[currency]) {
+    // Zod gets here even with a wrong amount or currency. Another wrong field does not matter.
+    const isUnknown = context.issues.some(({ path }) => path?.[0] === 'amount' || path?.[0] === 'currency');
+    if (isUnknown || countDecimals(amount) <= currencyDecimals[currency]) {
       return;
     }
     const message = `Must not have more than ${String(currencyDecimals[currency])} decimals, like every amount in ${currency}`;

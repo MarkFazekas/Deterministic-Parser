@@ -16,6 +16,7 @@
         "tsConfig": "apps/generator-ui/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
         "loader": { ".liquid": "text", ".css": "text", ".woff2": "base64", ".svg": "base64" },
+        "define": { "isLocalUi": "false" },
         "assets": [{ "glob": "**/*", "input": "apps/generator-ui/public" }],
         "styles": ["apps/generator-ui/src/styles.scss"]
       },
@@ -27,7 +28,12 @@
             { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
           ]
         },
+        "local": {
+          "outputPath": "dist/apps/generator-ui-local",
+          "define": { "isLocalUi": "true" }
+        },
         "development": {
+          "define": { "isLocalUi": "true" },
           "optimization": false,
           "extractLicenses": false,
           "sourceMap": true

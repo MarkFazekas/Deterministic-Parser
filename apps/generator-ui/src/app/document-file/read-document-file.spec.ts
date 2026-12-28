@@ -54,6 +54,15 @@ describe('a file that cannot be loaded', () => {
     );
   });
 
+  it('needs a template that is not published', async () => {
+    await expect(read('{ "template": "transaction-statement/card-payment/0001" }')).resolves.toStrictEqual(
+      refusal(
+        'It needs the template “transaction-statement/card-payment/0001”, which works only when you run the Document ' +
+          'Generator on your own computer.',
+      ),
+    );
+  });
+
   it('is longer than the CLI accepts', async () => {
     await expect(read(' '.repeat(10_000_001))).resolves.toStrictEqual(refusal('It is too large for a saved document.'));
   });
