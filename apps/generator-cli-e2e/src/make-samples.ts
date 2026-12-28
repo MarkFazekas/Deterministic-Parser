@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { runCli } from './cli.ts';
-import { drawPdf, type PageSummary, readPdf } from './read-pdf.ts';
+import { drawPdf, type PageSummary, readPdf, withoutDates } from './read-pdf.ts';
 import { findSamples, type SamplePair } from './samples.ts';
 
 for (const sample of findSamples()) {
@@ -48,8 +48,4 @@ function changedParts(oldPages: readonly PageSummary[], newPages: readonly PageS
   return Object.entries(parts)
     .filter(([, read]) => JSON.stringify(read(oldPages)) !== JSON.stringify(read(newPages)))
     .map(([name]) => name);
-}
-
-function withoutDates(pdf: Buffer): string {
-  return pdf.toString('latin1').replaceAll(/\/(?:CreationDate|ModDate) \(.*?\)/g, '');
 }
