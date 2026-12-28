@@ -5,7 +5,7 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 import pytest
-from wise_web import PLAIN, list_leftovers, read_fields, read_incomplete
+from wise_web import FOREIGN, PLAIN, list_leftovers, read_fields, read_incomplete
 
 if TYPE_CHECKING:
     from made_invoices import MadeInvoice
@@ -13,16 +13,6 @@ if TYPE_CHECKING:
 STAMP = "No"
 TERMS_LABEL, TERMS_TEXT = PLAIN.terms
 BANK_LABEL, BANK_NAME, ACCOUNT = PLAIN.bank
-# In another language, any wording is accepted as a label.
-FOREIGN_ROWS = (
-    ("NET AMOUNT", "$ 92.50"),
-    ("REBATE", "$ -10"),
-    ("VAT RATE", "10 %"),
-    ("VAT", "$ 8.25"),
-    ("DELIVERY", "$ 5"),
-)
-FOREIGN_BANK = ("PAY INTO", BANK_NAME, ACCOUNT)
-FOREIGN = replace(PLAIN, rows=FOREIGN_ROWS, total=("TO PAY", "US$ 95.75"), bank=FOREIGN_BANK)
 
 
 def add_stamp(invoice: MadeInvoice, left: float, baseline: float) -> MadeInvoice:
@@ -71,9 +61,9 @@ def test_text_beside_a_value_is_a_leftover(left: float, baseline: float, line: l
     ("invoice", "left", "baseline", "block"),
     [
         (PLAIN, 120, 326, [TERMS_LABEL, STAMP, TERMS_TEXT]),
-        (FOREIGN, 120, 326, [TERMS_LABEL, STAMP, TERMS_TEXT]),
+        (FOREIGN, 120, 326, [FOREIGN.terms[0], STAMP, TERMS_TEXT]),
         (PLAIN, 250, 511, [BANK_LABEL, STAMP, BANK_NAME, ACCOUNT]),
-        (FOREIGN, 250, 511, [FOREIGN_BANK[0], STAMP, BANK_NAME, ACCOUNT]),
+        (FOREIGN, 250, 511, [FOREIGN.bank[0], STAMP, BANK_NAME, ACCOUNT]),
     ],
     ids=["terms", "terms in another language", "bank details", "bank details in another language"],
 )

@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING
 
 import pytest
-from card_payment import list_leftovers, read_fields, read_incomplete, vary
+from card_payment import PLAIN, list_leftovers, read_fields, read_incomplete, vary
 
 if TYPE_CHECKING:
     from made_statements import ExtraText, MadeStatement
@@ -104,3 +104,11 @@ def test_indented_line_is_no_part_of_the_address() -> None:
     extra = (200, 200.8, "Joint account", 8.25)
 
     assert list_leftovers(vary(extra=(extra,))) == ["Joint account"]
+
+
+@pytest.mark.parametrize("second", ["Card: 1", "CARD: 1", "Terminal: 1"])
+def test_second_label_on_a_line_is_a_leftover(second: str) -> None:
+    _, *others = PLAIN.details
+    line = f"To: CORNER SHOP {second}"
+
+    assert line in list_leftovers(vary(details=(line, *others)))

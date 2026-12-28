@@ -6,7 +6,7 @@ from deterministic_parser.schema import SchemaError
 from deterministic_parser.schemas.invoice.wise_classic.v0001.amounts import find_style, parse_signed_money
 from deterministic_parser.schemas.invoice.wise_classic.v0001.blocks import is_at, take_block
 from deterministic_parser.schemas.invoice.wise_classic.v0001.runs import Run
-from deterministic_parser.schemas.invoice.wise_classic.v0001.words import is_single, join_lines, split_at_gaps
+from deterministic_parser.schemas.invoice.wise_classic.v0001.words import join_lines, split_at_gaps
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -62,7 +62,7 @@ def find_start(frame: Frame, lines: Sequence[Text]) -> int:
 
 def find_totals(frame: Frame, lines: Sequence[Text]) -> Closing:
     """Finds the rows that follow each other, and the total below them."""
-    sides = [frame.cut_before(line, frame.middle)[1] for line in lines]
+    sides = [line.cut_before(frame.middle)[1] for line in lines]
     sides = list(filter(None, sides))
     rows = _take_rows(frame, sides)
     below = sides[len(rows) :]
@@ -75,12 +75,12 @@ def find_totals(frame: Frame, lines: Sequence[Text]) -> Closing:
 
 
 def _find_row(frame: Frame, line: Text) -> Row | None:
-    _, side = frame.cut_before(line, frame.middle)
+    _, side = line.cut_before(frame.middle)
     parts = split_at_gaps(side)
     if len(parts) != ROW_PARTS:
         return None
     label, amount = parts
-    is_label = frame.is_small(label) and is_single(label)
+    is_label = frame.is_small(label) and label.is_single
     is_row = is_label and frame.is_usual(amount) and _is_at_the_end(frame, amount)
     return Row(label, amount) if is_row else None
 
@@ -124,4 +124,4 @@ def _find_total(frame: Frame, last_row: Row, sides: Sequence[Text]) -> Total | N
 
 
 def _is_at_the_end(frame: Frame, text: Text) -> bool:
-    return is_single(text) and frame.is_same(text.right, frame.right)
+    return text.is_single and frame.is_same(text.right, frame.right)

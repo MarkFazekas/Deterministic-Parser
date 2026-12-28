@@ -37,7 +37,7 @@ def read_closing(
     second_row: Text,
 ) -> None:
     """Reads the lines from the first row of the totals on. The first label stands beside the second row."""
-    sides = [frame.cut_before(line, frame.middle)[0] for line in lines]
+    sides = [line.cut_before(frame.middle)[0] for line in lines]
     column = frame.take_aligned(sides, frame.left)
     if not _is_below(frame, second_row, column[:1], SAME_TOP):
         return

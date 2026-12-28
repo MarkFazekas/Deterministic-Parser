@@ -27,7 +27,7 @@ class Columns:
 
         A cell belongs to the column whose header has the same left edge or the same right edge, if it does not reach
         below another header: values that nearly touch look like one cell. Any other cell is in no column, so that it
-        becomes a leftover instead of a guess.
+        becomes a leftover instead of a guess. So is one that `Text.is_single` tells to be more than one text.
         """
         found: dict[str, list[Text]] = {name: [] for name in self._headers}
         for cell in lines.cells:
@@ -39,7 +39,7 @@ class Columns:
     def _find_column(self, cell: Text) -> str | None:
         headers = self._headers.items()
         below = [column for column in headers if _is_below(cell, column[1])]
-        if len(below) != 1:
+        if len(below) != 1 or not cell.is_single:
             return None
         name, header = below[0]
         return name if _is_aligned(cell, header) else None

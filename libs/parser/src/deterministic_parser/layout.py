@@ -15,7 +15,11 @@ if TYPE_CHECKING:
 # In units of the font size.
 SAME_LINE = 0.4
 WORD_GAP = 0.15
+# A wider gap is one between two texts; three spaces are narrower.
 CELL_GAP = 1.0
+SAME_HEIGHT = 0.1
+# As a part of the font size.
+SAME_SIZE = 0.05
 
 
 class PageLayout:
@@ -27,11 +31,13 @@ class PageLayout:
         self.page_number = page_number
         self.characters = characters.select([index for _, _, index in order])
         self._lines = [line for line, _, _ in order]
+        # The characters come in the order in which they are drawn.
+        self._drawn = [index for _, _, index in order]
 
     def list_readable(self) -> Sequence[int]:
         """Lists the characters without the cells in which texts are printed over each other."""
         everything = range(len(self.characters))
-        crowded = find_crowded(self.characters, self._lines)
+        crowded = find_crowded(self.characters, self._lines, self._drawn)
         if not crowded:
             return everything
         cells = split_where(self.is_new_cell, everything)
@@ -52,6 +58,16 @@ class PageLayout:
         if self.is_new_line(before, after):
             return "\n"
         return " " if self._measure_gap(before, after) > WORD_GAP else ""
+
+    def is_even(self, line: Sequence[int]) -> bool:
+        """Tells whether the characters of a line have the same size and stand at the same height."""
+        characters = self.characters
+        sizes = [characters.size[index] for index in line]
+        baselines = [characters.baseline[index] for index in line]
+        largest = max(sizes)
+        is_same_size = min(sizes) >= (1 - SAME_SIZE) * largest
+        height = max(baselines) - min(baselines)
+        return is_same_size and height <= SAME_HEIGHT * largest
 
     def add_gaps(self, indexes: Sequence[int], parts: Sequence[str]) -> list[str]:
         """Adds to the text of each character the gap that follows it."""
