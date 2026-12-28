@@ -26,6 +26,8 @@ export class InputField {
   /** A unit after the value. */
   readonly unit = input('');
   readonly hint = input('');
+  /** What is odd about the value, although it is not wrong. */
+  readonly warning = input('');
   /** What the form makes, in the plural, such as `invoices`, if the user should be warned when the field is left empty. */
   readonly important = input('');
 
@@ -37,8 +39,15 @@ export class InputField {
     return error && (error.message ?? 'Must be an existing date');
   });
 
+  /** While a part of a date is missing, the field keeps the date before, which its hint and warning describe. */
+  protected readonly isUnfinishedDate = computed(() => this.kind() === 'date' && this.field()().invalid());
+
   protected readonly isMissing = computed(() => {
     const { value, touched } = this.field()();
     return this.important() !== '' && touched() && value().trim() === '';
   });
+
+  protected readonly notice = computed(() =>
+    this.isMissing() ? `Empty. You can continue, but most ${this.important()} need it.` : this.warning(),
+  );
 }
