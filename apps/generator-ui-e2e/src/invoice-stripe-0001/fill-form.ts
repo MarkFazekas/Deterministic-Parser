@@ -54,10 +54,7 @@ export async function fillForm(page: Page, invoice: SampleInvoice): Promise<void
     await page.getByLabel(labels[field], { exact: true }).fill(invoice[field] ?? '');
   }
   await chooseCurrency(page, invoice.currency);
-  const { rounding = 'per-line', payOnline = true, footerReference = true } = invoice.settings ?? {};
-  await page.getByLabel('Rounding').selectOption(rounding);
-  await page.getByLabel('Print “Pay online”').setChecked(payOnline);
-  await page.getByLabel('Repeat the amount due on every page').setChecked(footerReference);
+  await chooseSettings(page, invoice.settings);
   await page.getByLabel('Reverse charge').setChecked(invoice.reverseCharge ?? false);
   await fillEntries(page, 'field', invoice.customFields);
   await fillEntries(page, 'own tax number', invoice.sellerTaxIds);
@@ -66,6 +63,13 @@ export async function fillForm(page: Page, invoice: SampleInvoice): Promise<void
   if (invoice.logo !== undefined) {
     await chooseLogo(page, invoice.logo);
   }
+}
+
+async function chooseSettings(page: Page, settings: SampleInvoice['settings'] = {}): Promise<void> {
+  const { rounding = 'per-line', payOnline = true, footerReference = true } = settings;
+  await page.getByLabel('Rounding').selectOption(rounding);
+  await page.getByLabel('Print “Pay online”').setChecked(payOnline);
+  await page.getByLabel('Repeat the amount due on every page').setChecked(footerReference);
 }
 
 async function fillEntries(page: Page, kind: string, entries: readonly SampleEntry[] = []): Promise<void> {
