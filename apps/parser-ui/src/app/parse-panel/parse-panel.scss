@@ -1,0 +1,44 @@
+@use '../panel';
+
+.panel {
+  outline: 2px dashed transparent;
+  outline-offset: -0.5rem;
+}
+
+.dragging {
+  outline-color: var(--mat-sys-primary);
+}
+
+// Only the title has the colour of an error, so that it still differs from the rest.
+.report {
+  color: var(--mat-sys-on-surface);
+  overflow-wrap: anywhere;
+
+  p {
+    margin: 0;
+  }
+
+  &:not(:empty) {
+    margin-top: 1.5rem;
+  }
+}
+
+.file {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.title {
+  font: var(--mat-sys-title-large);
+
+  .problem & {
+    color: var(--mat-sys-error);
+  }
+}
+
+.schema {
+  padding-top: 0.5rem;
+}
+
+.download {
+  margin-top: 1rem;
+}

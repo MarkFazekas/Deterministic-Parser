@@ -31,9 +31,11 @@ Date Of Issue
 Date Paid
 Delivery Date
 Discount
+Document Type
 Due Date
 electronic
 electronic invoice
+explanation
 file name of the
 french
 Grand Total
@@ -92,6 +94,7 @@ Transaction Date
 Transaction ID
 transformation
 trust
+understand
 Unit Cost
 Unit Price
 VAT Amount

@@ -93,6 +93,20 @@ A request that is wrong in itself gets another HTTP status and says why in `deta
 
 `uv run deterministic-parser-api openapi` prints the OpenAPI description without starting the service. A running one has it at `/openapi.json`.
 
+### Parse in the browser
+
+The [PDF Parser](https://markfazekas.github.io/Deterministic-Parser/parser/) sends a PDF to this service and offers the JSON as a download. Start the service, enter its address on the page, and choose or drop a PDF. The page shows the status with the schema and its version, or the error, but not the data. It contacts only the address that you enter, and the browser keeps nothing else.
+
+Chrome asks once whether the page may reach your own computer. If you refuse, the page says that the server cannot be reached; change it in the settings of the site, to the left of the address. Safari may refuse such a connection altogether.
+
+`npx nx serve parser-ui` serves the page at <http://localhost:4200>, an address that the service answers without `--origin`. The generator uses the same port, so run one of them at a time.
+
+The types of the answers in `apps/parser-ui` are made from the OpenAPI description of the service. After a change of the service or of the result, make them again and commit them; `npm run typecheck` and CI fail when they are out of date:
+
+```sh
+npm run api-types
+```
+
 ## Run the CLI
 
 This is the command line of the generator.
@@ -226,7 +240,7 @@ This serves the UI at <http://localhost:4200> and reloads it on every change. It
 
 ## Publish
 
-`npx nx build site` puts the published site together in `dist/apps/site`: a start page, and each app in its own folder, such as `generator/`. All paths are relative, so the same files work under any address. A push to `main` that changes `apps/site`, `apps/generator-ui`, `libs/generator`, the dependencies or the shared build configuration publishes the site to GitHub Pages; a change to unit tests alone does not.
+`npx nx build site` puts the published site together in `dist/apps/site`: a start page, and each app in its own folder, such as `generator/`. All paths are relative, so the same files work under any address. A push to `main` that changes `apps/site`, `apps/generator-ui`, `apps/parser-ui`, `libs/generator`, the dependencies or the shared build configuration publishes the site to GitHub Pages; a change to unit tests alone does not.
 
 To add an app, change only `apps/site` (copy the build in `project.json`, link it on the start page) and the paths that start [`pages.yml`](.github/workflows/pages.yml).
 
@@ -238,16 +252,16 @@ To add an app, change only `apps/site` (copy the build in `project.json`, link i
 | `npm run format:check` | Prettier; `npm run format` fixes the files                            |
 | `npm run lint`         | Type-checked ESLint and the project boundaries; ruff and flake8       |
 | `npm run lint:styles`  | Stylelint                                                             |
-| `npm run typecheck`    | TypeScript and mypy                                                   |
+| `npm run typecheck`    | TypeScript, mypy, and the types made from the OpenAPI description     |
 | `npm test`             | Vitest and pytest; fails below 95% coverage in any project            |
 | `npm run build`        | Builds into `dist/`                                                   |
-| `npm run e2e`          | Every sample pair with the built CLI; Playwright and axe on the UI    |
+| `npm run e2e`          | Every sample pair with the built CLI; Playwright and axe on both UIs  |
 | `npm run knip`         | Unused files, exports and dependencies                                |
 | `npm run spell`        | Spelling; add a new correct word to `cspell.json`                     |
 | `npm run suppressions` | Reasons of suppression comments outside TypeScript                    |
 | `npm run audit`        | Fails on high and critical vulnerabilities in any npm dependency      |
 
-The tests of the renderer, the CLI and the UI need the Chromium of the [setup](#set-up). In the browser tests, import `test` from `apps/generator-ui-e2e/src/test.ts`: it fails any test whose page contacts another origin, leaves something in the browser or reports an error. A test that asks for the fixture `renderServer` gets a running one, which its page may contact and whose address it may store.
+The tests of the renderer, the CLI and the UI need the Chromium of the [setup](#set-up). In the browser tests, import `test` from `apps/generator-ui-e2e/src/test.ts`: it fails any test whose page contacts another origin, leaves something in the browser or reports an error. A test that asks for the fixture `renderServer` gets a running one, which its page may contact and whose address it may store. The parser page has a guard of its own in `apps/parser-ui-e2e/src/test.ts`, with the fixtures `service`, the real one, and `preparedService`, whose prepared answers show the statuses that the schemas cannot bring about yet.
 
 `npx nx test parser` checks one project. The Python lint configuration is in `pyproject.toml` and `.flake8`; it is taken over from [ApplicantFilterSystemO](https://github.com/MarkFazekas/ApplicantFilterSystemO/tree/main/manager_backend). `uv run ruff format .` formats the Python code. flake8 checks the spelling of names too: add a new correct word to `whitelist.txt`.
 
@@ -296,6 +310,8 @@ Run it after `npm run samples` has changed the `output.pdf` of one of them. It r
 | `apps/generator-ui-e2e`    | Browser tests of the UI, as a part of the published site                               |
 | `apps/site`                | The published site: its start page, and the build that puts the apps beside it         |
 | `apps/parser-api`          | The parser's HTTP service, a thin adapter over the parse operation                     |
+| `apps/parser-ui`           | The parser's web page, a client of the service; it shares no code with the generator   |
+| `apps/parser-ui-e2e`       | Browser tests of that page with the real service, as a part of the published site      |
 | `libs/generator/core`      | Validates a document and fills its template, free of any framework, DOM or Node API    |
 | `libs/generator/form`      | Parts of a form that several template pages use, such as the currency and the items    |
 | `libs/generator/renderer`  | Turns an HTML document into a PDF with Chromium                                        |
@@ -314,20 +330,22 @@ The shell also saves and loads every page. It checks a file with its template be
 
 The tags in `project.json` decide which rules a project gets and what it may import. Lint fails on a missing or wrong tag.
 
-| Tag             | Project                                               | May import                   |
-| --------------- | ----------------------------------------------------- | ---------------------------- |
-| `type:shared`   | Template contract and shared helpers                  | `shared`                     |
-| `type:model`    | Input schema, calculation, HTML and CSS of a template | `shared`                     |
-| `type:core`     | Template registry and filling                         | `shared`, `model`            |
-| `type:renderer` | HTML to PDF                                           | nothing                      |
-| `type:form`     | Shared parts of the template pages                    | `shared`                     |
-| `type:page`     | Angular page of a template                            | `shared`, `model`, `form`    |
-| `type:cli`      | Command line                                          | `shared`, `core`, `renderer` |
-| `type:app`      | UI shell                                              | `shared`, `core`, `page`     |
-| `type:site`     | Published site                                        | nothing                      |
-| `type:e2e`      | Browser and CLI end-to-end tests                      | `shared`, `core`             |
-| `type:tool`     | Workspace tooling                                     | nothing                      |
-| `type:python`   | Python project; ESLint does not check it              | nothing                      |
+| Tag               | Project                                               | May import                   |
+| ----------------- | ----------------------------------------------------- | ---------------------------- |
+| `type:shared`     | Template contract and shared helpers                  | `shared`                     |
+| `type:model`      | Input schema, calculation, HTML and CSS of a template | `shared`                     |
+| `type:core`       | Template registry and filling                         | `shared`, `model`            |
+| `type:renderer`   | HTML to PDF                                           | nothing                      |
+| `type:form`       | Shared parts of the template pages                    | `shared`                     |
+| `type:page`       | Angular page of a template                            | `shared`, `model`, `form`    |
+| `type:cli`        | Command line                                          | `shared`, `core`, `renderer` |
+| `type:app`        | UI shell                                              | `shared`, `core`, `page`     |
+| `type:site`       | Published site                                        | nothing                      |
+| `type:e2e`        | Browser and CLI end-to-end tests                      | `shared`, `core`             |
+| `type:parser-app` | Web page of the parser                                | nothing                      |
+| `type:parser-e2e` | Browser tests of that page                            | nothing                      |
+| `type:tool`       | Workspace tooling                                     | nothing                      |
+| `type:python`     | Python project; ESLint does not check it              | nothing                      |
 
 A model and a page also carry the tag of their template version, such as `template:invoice/wise-web/0001`, and cannot import another template.
 

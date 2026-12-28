@@ -55,6 +55,10 @@ jobs:
           cache: npm
       - run: npm ci
       - uses: ./.github/actions/install-chromium
+      # The parser page compares its types with the description that the service prints.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
       # Without this edge, Nx serves stale cached results and misses import cycles.
       - name: The project graph links the CLI to the core
         run: npx nx show projects --affected --files=libs/generator/core/src/index.ts --json | grep '"generator-cli"'
@@ -122,6 +126,25 @@ jobs:
       - uses: ./.github/actions/install-chromium
       - run: npx nx e2e generator-ui-e2e
 
+  # The page of the parser with the real service.
+  parser-ui-e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+      - run: npm ci
+      - uses: ./.github/actions/install-chromium
+      - run: npx nx e2e parser-ui-e2e
+
   # Checks of the whole repository that need no Nx project.
   repository:
     runs-on: ubuntu-24.04
@@ -175,7 +198,7 @@ jobs:
   # The only required status check: new jobs are added to `needs`.
   ci-ok:
     if: always()
-    needs: [commits, typescript, python, cli-e2e, ui-e2e, repository, audit, secrets]
+    needs: [commits, typescript, python, cli-e2e, ui-e2e, parser-ui-e2e, repository, audit, secrets]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

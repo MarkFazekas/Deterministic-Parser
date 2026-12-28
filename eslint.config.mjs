@@ -25,6 +25,8 @@ const projects = readProjects(import.meta.dirname);
 export default defineConfig([
   ...nx.configs['flat/base'],
   globalIgnores(['**/dist', '**/coverage', '**/.angular', '**/.nx', '**/node_modules']),
+  // Generated from the description of the parser service; `npm run api-types` would undo every change.
+  globalIgnores(['apps/parser-ui/src/app/parser-server/service-api.d.ts']),
   { linterOptions: { reportUnusedDisableDirectives: 'error' } },
   comments.recommended,
   { rules: { '@eslint-community/eslint-comments/require-description': ['error', { ignore: ['eslint-enable'] }] } },
@@ -235,12 +237,12 @@ export default defineConfig([
   },
 
   // Browser globals that a forgotten variable would silently read.
-  ...forFiles(filesOf(projects, ['app', 'page', 'form'], 'ts'), [
+  ...forFiles(filesOf(projects, ['app', 'page', 'form', 'parser-app'], 'ts'), [
     rxjsX.configs.strict,
     { rules: { 'no-restricted-globals': ['error', 'event', 'name', 'status', 'length'] } },
   ]),
 
-  ...forFiles(filesOf(projects, ['app', 'page', 'form'], 'ts'), [
+  ...forFiles(filesOf(projects, ['app', 'page', 'form', 'parser-app'], 'ts'), [
     ...angular.configs.tsAll,
     {
       languageOptions: { globals: globals.browser },
@@ -262,7 +264,14 @@ export default defineConfig([
       },
     },
   ]),
-  ...forFiles(filesOf(projects, ['app', 'page', 'form'], 'html'), [
+  {
+    files: filesOf(projects, ['parser-app'], 'ts'),
+    rules: {
+      '@angular-eslint/component-selector': ['error', { type: 'element', prefix: 'parser', style: 'kebab-case' }],
+      '@angular-eslint/directive-selector': ['error', { type: 'attribute', prefix: 'parser', style: 'camelCase' }],
+    },
+  },
+  ...forFiles(filesOf(projects, ['app', 'page', 'form', 'parser-app'], 'html'), [
     ...angular.configs.templateAll,
     {
       rules: {
@@ -299,7 +308,7 @@ export default defineConfig([
   },
   {
     files: ['**/*.spec.ts'],
-    ignores: filesOf(projects, ['e2e'], 'ts'),
+    ignores: filesOf(projects, ['e2e', 'parser-e2e'], 'ts'),
     extends: [vitest.configs.recommended],
     rules: {
       'vitest/max-expects': ['error', { max: 5 }],
@@ -312,7 +321,7 @@ export default defineConfig([
       'vitest/prefer-to-have-length': 'error',
     },
   },
-  ...forFiles(filesOf(projects, ['e2e'], 'ts'), [
+  ...forFiles(filesOf(projects, ['e2e', 'parser-e2e'], 'ts'), [
     playwright.configs['flat/recommended'],
     { rules: { 'sonarjs/no-fixed-wait-in-tests': 'off' } }, // playwright/no-wait-for-timeout
     { languageOptions: { globals: globals.browser } }, // For unicorn/isolated-functions, in `page.evaluate`.

@@ -1,0 +1,29 @@
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light dark;
+
+  @include mat.theme(
+    (
+      color: mat.$azure-palette,
+      typography: (
+        plain-family: 'system-ui, sans-serif',
+        brand-family: 'system-ui, sans-serif',
+      ),
+      density: 0,
+    )
+  );
+}
+
+body {
+  margin: 0;
+  font: var(--mat-sys-body-large);
+  color: var(--mat-sys-on-surface);
+  background-color: var(--mat-sys-surface);
+}
+
+// With `:root`, because Angular Material removes the outline of its buttons with a rule of the same weight.
+:root :focus-visible {
+  outline: 3px solid var(--mat-sys-primary);
+  outline-offset: 2px;
+}

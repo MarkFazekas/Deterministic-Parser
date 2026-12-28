@@ -66,6 +66,17 @@ describe('boundaryConstraints', () => {
   });
 });
 
+describe('boundaryConstraints of the parser', () => {
+  it('keep the code of the generator out of its page and tests', () => {
+    const parser = boundaryConstraints([]).filter(({ sourceTag }) => sourceTag.startsWith('type:parser-'));
+
+    expect(parser).toStrictEqual([
+      { sourceTag: 'type:parser-app', onlyDependOnLibsWithTags: [] },
+      { sourceTag: 'type:parser-e2e', onlyDependOnLibsWithTags: [] },
+    ]);
+  });
+});
+
 describe('filesOf', () => {
   it('returns one pattern per project of the given types', () => {
     expect(filesOf([model, { root: 'b', type: 'core' }], ['model'], 'css')).toStrictEqual(['a/**/*.css']);
