@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
 
 test('starts with today, US dollar, rounding per line and no banner', async ({ page }) => {
   await expect(page.getByLabel('Date of issue')).toHaveValue('2026-12-27');
-  await expect(page.getByText('Prints as 12/27/2026').first()).toBeVisible();
+  await expect(page.getByLabel('Date of issue')).toHaveAccessibleDescription('Prints as 12/27/2026 (27 December 2026)');
   await expect(currencyField(page)).toHaveValue('USD - US Dollar');
   await expect(page.getByLabel('Rounding')).toHaveValue('per-line');
   await expect(page.getByLabel('Print the Wise banner')).not.toBeChecked();

@@ -1,4 +1,5 @@
 export { CurrencyField } from './lib/currency-field/currency-field';
+export { describeDate } from './lib/describe-date';
 export { findPath, focusFirstError, listErrors, placeProblems } from './lib/find-field';
 export { InputField } from './lib/input-field/input-field';
 export {
