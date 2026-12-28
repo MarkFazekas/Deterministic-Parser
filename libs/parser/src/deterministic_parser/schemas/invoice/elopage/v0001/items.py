@@ -50,12 +50,6 @@ HEADER_LABELS: Mapping[str, Label] = MappingProxyType(
 MARKS = frozenset(("*", "**"))
 
 
-def list_header_texts(table: Table) -> list[tuple[Label, Text]]:
-    """Lists the texts of the first header with the labels that must be there."""
-    first = table.headers[0]
-    return [(HEADER_LABELS[name], text) for name, text in first.items()]
-
-
 def read_table(reader: Reader, table: Table, symbol: str) -> None:
     """Reads the headers and the rows, if the first header says what each column is."""
     first, *others = table.headers

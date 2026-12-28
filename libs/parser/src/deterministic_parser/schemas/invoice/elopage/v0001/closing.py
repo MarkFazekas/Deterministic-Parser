@@ -24,15 +24,12 @@ RATE_LABELS: Mapping[str, Label] = MappingProxyType(
 )
 
 
-def list_total_texts(totals: Totals, pages: Sequence[Text]) -> list[tuple[Label, Text]]:
+def list_total_texts(totals: Totals, pages: Sequence[Text]) -> list[Text]:
     """Lists the texts at the places of the labels."""
-    found = [(labels.TOTAL, totals.total.label)]
-    for name, block in totals.header.items():
-        found.append((RATE_LABELS[name], join_lines(pages, block)))
+    blocks = list(totals.header.values())
     if totals.sums:
-        text = join_lines(pages, totals.sums[LABEL])
-        found.append((labels.VAT_TOTAL, text))
-    return found
+        blocks.append(totals.sums[LABEL])
+    return [totals.total.label, *(join_lines(pages, block) for block in blocks)]
 
 
 def read_totals(reader: Reader, totals: Totals) -> None:

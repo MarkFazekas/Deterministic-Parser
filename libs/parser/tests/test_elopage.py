@@ -1,11 +1,12 @@
 """Tests of Invoice / elopage: optional parts, pages, sums and labels. The samples are in `cases`."""
 
+from dataclasses import replace
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Any
 
 import pytest
 from elopage import KITE, PLAIN, list_leftovers, list_warnings, read_complete, read_fields, vary, vary_row
-from made_elopage import DISCOUNT, PAGE_BREAK, PAYMENT_LEFT, PAYMENT_RIGHT, MadeRow
+from made_elopage import DISCOUNT, ENGLISH, PAGE_BREAK, PAYMENT_LEFT, PAYMENT_RIGHT, MadeRow
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -159,7 +160,7 @@ def test_sums_that_do_not_agree_are_a_warning() -> None:
     rates = (("20,00 %", "50,00 CHF", "11,00 CHF"),)
     wrong = vary(rows=row.rows, rates=rates, sums=("60,00 CHF", "12,01 CHF"))
 
-    assert list_warnings(PLAIN) == []
+    assert not list_warnings(PLAIN)
     warnings = list_warnings(wrong)
     assert len(warnings) == 7
     assert set(warnings) == {"amounts_do_not_add_up"}
@@ -196,13 +197,21 @@ def test_one_unknown_label_means_something_else(name: str) -> None:
     assert any(text in leftover for leftover in leftovers)
 
 
+# An invoice whose labels are all unknown, except for some on the payment page.
+FOREIGN = vary(
+    words=OTHER_LANGUAGE,
+    title="Bill",
+    seller=("Kites Test Ltd", "Tax XX31"),
+    buyer=("Kim",),
+)
+
+
 def test_other_language_is_known_by_its_places() -> None:
     payment = {"Received payment:": "Paid on:", "Transaction ID:": "Paid with:", "Invoice Date:": "Day:"}
-    words = {**OTHER_LANGUAGE, **payment}
-    foreign = vary(words=words, seller=("Kites Test Ltd", "Tax XX31"), buyer=("Kim",))
+    foreign = replace(FOREIGN, words={**OTHER_LANGUAGE, **payment})
     expected = read_fields(vary(seller=("Kites Test Ltd",), buyer=("Kim",)))
     # Nobody knows that this is a tax number.
-    expected["seller"] = "Kites Test Ltd\nTax XX31"
+    expected.update(title="Bill", seller="Kites Test Ltd\nTax XX31")
 
     assert read_fields(foreign) == expected
     warnings = list_warnings(foreign)
@@ -213,9 +222,36 @@ def test_other_language_is_known_by_its_places() -> None:
 @pytest.mark.parametrize(
     "changes",
     [
-        {"total": "72,11 CHF"},
+        {"title": "Invoice"},
+        {"seller": ("Kites Test Ltd", "VAT ID XX31")},
+        {"buyer": ("Kim", "VAT ID: ZZ31")},
+        {"words": {**OTHER_LANGUAGE, "shop": ENGLISH["shop"]}},
+        {"words": {**OTHER_LANGUAGE, "customer_id": "Customer ID:"}},
         {"words": {**OTHER_LANGUAGE, "date": "Invoice Date:"}},
+        {"words": {**OTHER_LANGUAGE, "quantity": "Qty"}},
+        {"words": {**OTHER_LANGUAGE, "quantity": "Total"}},
         {"words": {**OTHER_LANGUAGE, "vat": "VAT"}},
+    ],
+)
+def test_one_known_label_means_a_known_language(changes: dict[str, Any]) -> None:
+    leftovers = list_leftovers(replace(FOREIGN, **changes))
+
+    assert "Slip: KITE-0031" in leftovers
+    assert "Sum" in leftovers
+
+
+def test_payment_page_corrects_the_first_page() -> None:
+    other_day = tuple(
+        ("Invoice Date:", "9. February 2031") if row[0] == "Invoice Date:" else row for row in PAYMENT_RIGHT
+    )
+
+    assert list_leftovers(replace(FOREIGN, payment_right=other_day)) == ["9. February 2031"]
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"total": "72,11 CHF"},
         {"rows": (MadeRow(numbers=("2", "37,28 CHF", "20,00 %", "31,07 CHF", "74,56 CHF")), DISCOUNT)},
         {"payment_left": (*PAYMENT_LEFT, ("Extra:", ("7",)))},
         {"payment_left": (("Extra:", ("7",)), *PAYMENT_LEFT)},
@@ -226,4 +262,4 @@ def test_other_language_is_known_by_its_places() -> None:
     ],
 )
 def test_doubt_in_another_language_makes_leftovers(changes: dict[str, Any]) -> None:
-    assert list_leftovers(vary(**({"words": OTHER_LANGUAGE} | changes)))
+    assert list_leftovers(replace(FOREIGN, **changes))

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 from elopage import PLAIN, change_number, list_leftovers, read_fields, vary, vary_row
-from made_elopage import DISCOUNT, NOTES, PAYMENT_LEFT, PAYMENT_RIGHT, MadeRow
+from made_elopage import DISCOUNT, HEADER_ENDS, NOTES, PAYMENT_LEFT, PAYMENT_RIGHT, MadeRow
 
 if TYPE_CHECKING:
     from made_elopage import ExtraText
@@ -27,6 +27,17 @@ UNCLEAR_AMOUNTS = (
 @pytest.mark.parametrize("printed", UNCLEAR_AMOUNTS)
 def test_unclear_amount_is_a_leftover(printed: str) -> None:
     assert list_leftovers(vary_row(numbers=change_number(4, printed))) == [printed]
+
+
+@pytest.mark.parametrize("end", HEADER_ENDS)
+def test_digit_below_a_number_is_a_leftover(end: float) -> None:
+    free = "0,00 CHF"
+    numbers = ("1", free, "0,00 %", free, free)
+    row = MadeRow(numbers=numbers)
+    extra = (end - 3.336, 249.6, "7", 6)
+
+    leftovers = list_leftovers(vary(rows=(row,), extra=(extra,)))
+    assert "7" in leftovers
 
 
 def test_unit_price_may_have_more_decimals() -> None:
@@ -120,6 +131,11 @@ def test_other_line_about_an_invoice_is_a_leftover(line: str) -> None:
     ("changes", "leftover"),
     [
         ({"title": "Quote"}, "Quote"),
+        ({"title": "Credit note"}, "Credit note"),
+        ({"words": {"date": "Due Date:"}}, "Due Date: 3. February 2031"),
+        ({"words": {"number": "Quote:", "date": "Valid until:"}}, "Quote: KITE-0031"),
+        ({"words": {"net": "Discount", "small_rate": "Fee %", "vat": "Deposit"}}, "Discount"),
+        ({"words": {"total": "Deposit", "vat_total": "Late fee"}}, "Deposit"),
         ({"seller": (*PLAIN.seller, "Phone 5")}, "Phone 5"),
         ({"seller": (*PLAIN.seller, "VAT ID")}, "VAT ID"),
         ({"seller": ("Kites Test Ltd", "Fee VAT ID XX31")}, "Fee VAT ID XX31"),

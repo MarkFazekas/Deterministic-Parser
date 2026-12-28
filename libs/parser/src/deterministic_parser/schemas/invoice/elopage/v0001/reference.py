@@ -39,17 +39,6 @@ CANCELLED_DATE = r"(?<=\s)[0-9]{1,2}\. ?\S+ ?[0-9]{4}$"
 LAST_WORD = r"(?<=\s)\S+$"
 
 
-def list_number_texts(lines: Sequence[Text]) -> list[tuple[Label, Text]]:
-    """Lists the known labels in the first line."""
-    found = []
-    for line in lines[:1]:
-        for label in NUMBER_LABELS:
-            text = line.find_words(label)
-            if text:
-                found.append((label, text))
-    return found
-
-
 def read_numbers(reader: Reader, top: Top) -> dict[str, str]:
     """Reads the lines, and returns the numbers as they are printed."""
     printed: dict[str, str] = {}
