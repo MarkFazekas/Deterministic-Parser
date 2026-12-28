@@ -1,0 +1,272 @@
+/* All lengths are in pt, measured in originals of 2023 to 2025. Theirs are multiples of 0.6pt. The software that made
+   them also moved each letter to such a multiple, which no style can do. The letter spacings make up for it on average,
+   and exactly in the fixed texts. */
+
+@page {
+  size: a4;
+  margin: 28.5pt 57pt; /* Whole pixels, 0.75pt each. With fractions, pages can drift. */
+
+  @bottom-center {
+    font:
+      8pt/10pt 'DejaVu Sans',
+      sans-serif;
+    font-kerning: none;
+    font-variant-ligatures: none;
+    vertical-align: top;
+    color: #000;
+    letter-spacing: 0.3pt;
+    content: 'Page ' counter(page) ' of ' counter(pages);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* Not on the body, from which the page number inherits nothing. */
+html {
+  print-color-adjust: exact;
+}
+
+body {
+  width: 480.1pt;
+  margin-left: 0.3pt;
+  font:
+    9.6pt/12pt 'DejaVu Sans',
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #383838;
+  letter-spacing: -0.13pt;
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+th {
+  font: inherit;
+}
+
+h2,
+th {
+  color: #369;
+  letter-spacing: -0.18pt;
+}
+
+.buyer h2 {
+  letter-spacing: -0.37pt;
+}
+
+h1,
+p {
+  white-space: pre-wrap;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+/* A short invoice has its footer near the end of the page all the same. */
+main {
+  min-height: 555.3pt;
+  padding-bottom: 20pt;
+}
+
+.date {
+  min-height: 10.5pt;
+  padding: 0.8pt 6pt 0;
+  font-size: 7.8pt;
+  line-height: 9.75pt;
+  text-align: right;
+}
+
+header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18.7pt 6pt;
+  padding: 4.7pt 3pt 31.5pt;
+}
+
+h2 {
+  padding: 3.6pt 0;
+  break-after: avoid; /* A heading stays with its text. */
+}
+
+/* In the middle of the height of the seller. */
+img {
+  align-self: center;
+  max-width: 120pt;
+  max-height: 60pt;
+  margin-bottom: 3pt;
+}
+
+.seller,
+.payment {
+  grid-column: 2;
+  text-align: right;
+}
+
+.buyer {
+  grid-column: 1;
+}
+
+/* Then the buyer takes the place of the logo. */
+.no-seller .buyer {
+  grid-row: 1;
+}
+
+.name {
+  font-weight: 700; /* The bold letters were moved less than the others. */
+  letter-spacing: -0.08pt;
+}
+
+h2 ~ h1 {
+  margin-top: 12pt;
+}
+
+.payment {
+  break-inside: avoid;
+}
+
+.payment h2 {
+  padding-bottom: 0;
+}
+
+.paid {
+  font-size: 16.8pt;
+  line-height: 20.2pt;
+  letter-spacing: 0.07pt;
+  white-space: nowrap; /* The longest amount takes its space from the buyer. */
+}
+
+.method {
+  padding: 2.5pt 0 4.2pt;
+  font-size: 7.8pt;
+  line-height: 9.75pt;
+}
+
+table {
+  width: 474.1pt;
+  margin-left: 3pt;
+  border-spacing: 0;
+}
+
+/* A row moves to the next page as a whole; only one taller than a page is split. */
+tr,
+dl {
+  break-inside: avoid;
+}
+
+th,
+td {
+  padding: 6.9pt 3pt 7.5pt;
+  vertical-align: top;
+  text-align: left;
+}
+
+/* Also above the header that the next page repeats. No border, whose width would be rounded to 1.5pt. */
+th {
+  padding-top: 8.7pt;
+  box-shadow: inset 0 2.8pt 0 -1pt #369;
+}
+
+/* A longer amount takes its space from the names. */
+th:last-child,
+td:last-child {
+  width: 142.2pt;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* A line of 0.6pt, thinner than a border can be. The shadow leaves the box by 1pt on each side, or a viewer would show
+   a hair of it there. */
+tr + .product td {
+  padding-top: 7.5pt;
+  box-shadow: inset 0 1.6pt 0 -1pt #eee;
+}
+
+.note {
+  font-size: 6.6pt;
+  line-height: 12.3pt;
+  letter-spacing: 0.1pt;
+}
+
+/* It stays with its product. */
+.later {
+  break-before: avoid;
+}
+
+.later td:first-child {
+  padding-left: 12pt;
+}
+
+dl {
+  font-size: 8.4pt;
+  line-height: 10.5pt;
+  letter-spacing: 0;
+}
+
+dt {
+  letter-spacing: -0.15pt;
+}
+
+dd {
+  padding-left: 4pt;
+}
+
+/* A little below the rows, over the whole width. The padding is needed, because a margin would end the rows. */
+dl {
+  padding-top: 0.6pt;
+  margin-top: 2.4pt;
+  box-shadow: inset 0 1.6pt 0 -1pt #eee;
+}
+
+/* As wide as the column of the amounts. A longer label or amount extends it to the left. */
+dl div {
+  display: grid;
+  grid-template-columns: minmax(68.8pt, 1fr) minmax(66.1pt, max-content);
+  width: fit-content;
+  min-width: 144pt;
+  padding: 6.6pt 6pt 6.3pt 3pt;
+  margin-left: auto;
+  text-align: right;
+  box-shadow: inset 0 -1.6pt 0 -1pt #eee;
+}
+
+footer {
+  text-align: center;
+  break-inside: avoid;
+}
+
+.support {
+  margin-bottom: 6.4pt;
+  font-size: 8.4pt;
+  line-height: 10.5pt;
+  color: #8c8c8c;
+  letter-spacing: -0.04pt;
+}
+
+.link,
+.imprint {
+  font-size: 6.6pt;
+  line-height: 8.25pt;
+  letter-spacing: 0.11pt;
+}
+
+.link {
+  color: #2774a8;
+  text-decoration: underline;
+  text-decoration-thickness: 0.6pt;
+  text-decoration-skip-ink: none;
+}
+
+.support .link {
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+
+.imprint {
+  margin-top: 20pt;
+  color: #999;
+  letter-spacing: 0.14pt;
+}
