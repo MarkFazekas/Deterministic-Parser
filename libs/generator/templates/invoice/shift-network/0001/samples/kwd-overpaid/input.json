@@ -1,0 +1,26 @@
+{
+  "template": "invoice/shift-network/0001",
+  "currency": "KWD",
+  "sellerName": "Brightwater Courses Ltd",
+  "sellerAddress": "14 Example Street\nSample City 10001\nExampleland",
+  "clientName": "Alex Sample",
+  "invoiceNumber": "88107",
+  "issueDate": "2027-02-05",
+  "dueDate": "2027-02-05",
+  "items": [
+    {
+      "productNumber": "DRAW01",
+      "description": "Drawing course",
+      "unitCost": "71.2345",
+      "quantity": "2"
+    }
+  ],
+  "payments": [
+    {
+      "date": "2027-02-05",
+      "method": "Card - Approved",
+      "amount": "150.125"
+    }
+  ],
+  "supportEmail": "help@brightwater.example.com"
+}

@@ -44,5 +44,9 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-teachable-0001-page');
     return library.teachableForm;
   },
+  'invoice/shift-network/0001': async () => {
+    const library = await import('@generator/invoice-shift-network-0001-page');
+    return library.shiftNetworkForm;
+  },
   ...localPages,
 };

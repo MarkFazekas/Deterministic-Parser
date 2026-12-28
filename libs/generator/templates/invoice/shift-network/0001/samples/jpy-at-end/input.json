@@ -1,0 +1,31 @@
+{
+  "template": "invoice/shift-network/0001",
+  "currency": "JPY",
+  "settings": {
+    "rounding": "at-end"
+  },
+  "sellerName": "Brightwater Courses",
+  "clientName": "Alex Sample",
+  "invoiceNumber": "88106",
+  "issueDate": "2027-10-12",
+  "dueDate": "2027-10-31",
+  "items": [
+    {
+      "productNumber": "PAPER",
+      "unitCost": "310.25",
+      "quantity": "3"
+    },
+    {
+      "description": "Measured work",
+      "unitCost": "1234.5",
+      "quantity": "1.5"
+    }
+  ],
+  "payments": [
+    {
+      "date": "2027-10-12",
+      "method": "Cash",
+      "amount": "1000"
+    }
+  ]
+}

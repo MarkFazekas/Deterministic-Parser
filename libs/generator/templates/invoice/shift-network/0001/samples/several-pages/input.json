@@ -1,0 +1,440 @@
+{
+  "template": "invoice/shift-network/0001",
+  "currency": "USD",
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACWCAMAAAAL34HQAAAAYFBMVEUAAAB6T6PZgyQ7Kk07Kk07Kk07Kk07Kk07Kk07Kk07Kk1eP31kQoYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACYu41/AAAAIHRSTlMA///9k2yvzwxNL///AAAAAAAAAAAAAAAAAAAAAAAAAHHDgvoAAAOpSURBVHja7dzbmoIgEABgGEQO9f7PuxxEy7ZCnMHJTy52KxH+hvFQKUJc5Sp8i1wVdqDjcbKqcDT1lcnNhSWKHiZ3lO6o1npkKMz6SCqylbrsyAlhO1smgu1vlcKF0iS2C609VBjPtpAzAj/w6HnKB4XSKNHOGW9fQ3bE2LMy5fG1x5pA7mpSAbmrZa0trKYOWlXErqa3spG1vZN2FaWrLRu3szZ2tEfV5qJXUbnkESxJrqJxtR0UmlmV/SGoKFw8WSgqdBeSCtvFk4WmwnXxZCGqMF28WSiqNhfFmcMe14e+cYOFFS7sYCGFCztYSOFCD1ZTuOjHEGUUCVQY4eLJ2vGBFcn1r4BG1eI6JwsA2fU7LDLVPtdZWAD4rv0sAALXWVkAFK4XBGmw2sNFG6zmcJ2CBUDk2sUCoHKdkAVA5jofC4DOdToWAKGrmQVA6ToZC4DUdS4WAK2r8YSLmNV4dgpA68L4QEZQLtYpWRxcSN9vXSymLHm4Sgpe4cL7Xr4fS/Iaw8PDhfrDXTeW5DWGB4fr62/V71yDUvrbKwTBehBrlYrRtprllBq/9f2hTtXlGRPruRVKlqxlGWFDK8p/6qYTa16aWEJkVuzcGeUmRHhodO5gWmKcEKZENywZ0hKf1rd6SYe5jrCDmV6bmrhXXZG0RCuvOYZHE8vlpgtrTE/d0qVN78jEuj4+L/kwPLB8SRFbmrhXXcB1K7nl8lApZ8uQhbYH601hhSVDejwPUOjFWjWJ8hhbn99gqWPianaMi1MT98qr3WbWmDnDnElTB7qwhtSZeWCFRc7FEMR+fR4v9cQqwYrPUhO1Fwfe0iD6NBRzYheWmZM3L/HPrPB0GJQeVexdWFMI/h1LV19Kecud64fO30TrlRUS3RjldQzYkOp7K15YdtmY79XXnS7RWrPWuTWz4l9bkit063NqJkJMv8gqdVIb1rvRVbPEU26VHcTCWm2JM8um13Ue4LxFxpjkQQzhiy2VOn7ZooavW+E/rNGLNWu93xJzupmJZfP/Mb8cE3+0mTXX8Wm/NTpbz6q6JrtsnWiHaLnvaB7efdjl6G+HJZQzhy117TS+urvqc2TdWJKu6xA2VO+k6uTqdVsUuaqDa+cdd5JYJQUjV9/bOXu0zfOWXK43MHO93VswvTlecJ1KgOvEC1ynqRBMJ/UQXKdA4TphjGA6vc5/zbOYjEhwnbpJMJ3o6lOHvzphWb+v9n98MjzRtXA01djE0YUd6CpXeV/+AMVgKzQskmajAAAAAElFTkSuQmCC",
+  "sellerName": "Brightwater Courses Ltd",
+  "sellerAddress": "14 Example Street\nSample City 10001\nExampleland",
+  "clientName": "Alex Sample",
+  "clientAddress": "Northfield Test Industries Inc.\n200 Sample Avenue\nTest Springs 20002\nSampleland",
+  "invoiceNumber": "88108",
+  "issueDate": "2027-03-20",
+  "dueDate": "2027-08-20",
+  "items": [
+    {
+      "productNumber": "LESSON01",
+      "description": "Lesson 1 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "2.95",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "LESSON02",
+      "description": "Lesson 2 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "3.40",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "LESSON03",
+      "description": "Lesson 3 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "3.85",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "LESSON04",
+      "description": "Lesson 4 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "4.30",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "LESSON05",
+      "description": "Lesson 5 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "4.75",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "LESSON06",
+      "description": "Lesson 6 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "5.20",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "LESSON07",
+      "description": "Lesson 7 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "5.65",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "LESSON08",
+      "description": "Lesson 8 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "6.10",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "LESSON09",
+      "description": "Lesson 9 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "6.55",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "LESSON10",
+      "description": "Lesson 10 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "7.00",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "LESSON11",
+      "description": "Lesson 11 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "7.45",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "LESSON12",
+      "description": "Lesson 12 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "7.90",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "LESSON13",
+      "description": "Lesson 13 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "8.35",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "LESSON14",
+      "description": "Lesson 14 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "8.80",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "LESSON15",
+      "description": "Lesson 15 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "9.25",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "LESSON16",
+      "description": "Lesson 16 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "9.70",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "LESSON17",
+      "description": "Lesson 17 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "10.15",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "LESSON18",
+      "description": "Lesson 18 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "10.60",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "LESSON19",
+      "description": "Lesson 19 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "11.05",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "LESSON20",
+      "description": "Lesson 20 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "11.50",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "LESSON21",
+      "description": "Lesson 21 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "11.95",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "LESSON22",
+      "description": "Lesson 22 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "12.40",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "LESSON23",
+      "description": "Lesson 23 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "12.85",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "LESSON24",
+      "description": "Lesson 24 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "13.30",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "LESSON25",
+      "description": "Lesson 25 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "13.75",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "LESSON26",
+      "description": "Lesson 26 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "14.20",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "LESSON27",
+      "description": "Lesson 27 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "14.65",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "LESSON28",
+      "description": "Lesson 28 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "15.10",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "LESSON29",
+      "description": "Lesson 29 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "15.55",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "LESSON30",
+      "description": "Lesson 30 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "16.00",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "LESSON31",
+      "description": "Lesson 31 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "16.45",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "LESSON32",
+      "description": "Lesson 32 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "16.90",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "LESSON33",
+      "description": "Lesson 33 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "17.35",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "LESSON34",
+      "description": "Lesson 34 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "17.80",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "LESSON35",
+      "description": "Lesson 35 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "18.25",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "LESSON36",
+      "description": "Lesson 36 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "18.70",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "LESSON37",
+      "description": "Lesson 37 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "19.15",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "LESSON38",
+      "description": "Lesson 38 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "19.60",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "LESSON39",
+      "description": "Lesson 39 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "20.05",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "LESSON40",
+      "description": "Lesson 40 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "20.50",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "LESSON41",
+      "description": "Lesson 41 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "20.95",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "LESSON42",
+      "description": "Lesson 42 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "21.40",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "LESSON43",
+      "description": "Lesson 43 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "21.85",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "LESSON44",
+      "description": "Lesson 44 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "22.30",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "LESSON45",
+      "description": "Lesson 45 of the course for painters, with a recording, printed exercises and a list of the materials for the week.",
+      "unitCost": "22.75",
+      "quantity": "2"
+    }
+  ],
+  "payments": [
+    {
+      "date": "2027-04-01",
+      "method": "Payment 1 of 30 - Approved",
+      "amount": "21.00"
+    },
+    {
+      "date": "2027-05-02",
+      "method": "Payment 2 of 30 - Approved",
+      "amount": "21.35"
+    },
+    {
+      "date": "2027-06-03",
+      "method": "Payment 3 of 30 - Approved",
+      "amount": "21.70"
+    },
+    {
+      "date": "2027-07-04",
+      "method": "Payment 4 of 30 - Approved",
+      "amount": "22.05"
+    },
+    {
+      "date": "2027-08-05",
+      "method": "Payment 5 of 30 - Approved",
+      "amount": "22.40"
+    },
+    {
+      "date": "2027-04-06",
+      "method": "Payment 6 of 30 - Approved",
+      "amount": "22.75"
+    },
+    {
+      "date": "2027-05-07",
+      "method": "Payment 7 of 30 - Approved",
+      "amount": "23.10"
+    },
+    {
+      "date": "2027-06-08",
+      "method": "Payment 8 of 30 - Approved",
+      "amount": "23.45"
+    },
+    {
+      "date": "2027-07-09",
+      "method": "Payment 9 of 30 - Approved",
+      "amount": "23.80"
+    },
+    {
+      "date": "2027-08-10",
+      "method": "Payment 10 of 30 - Approved",
+      "amount": "24.15"
+    },
+    {
+      "date": "2027-04-11",
+      "method": "Payment 11 of 30 - Approved",
+      "amount": "24.50"
+    },
+    {
+      "date": "2027-05-12",
+      "method": "Payment 12 of 30 - Approved",
+      "amount": "24.85"
+    },
+    {
+      "date": "2027-06-13",
+      "method": "Payment 13 of 30 - Approved",
+      "amount": "25.20"
+    },
+    {
+      "date": "2027-07-14",
+      "method": "Payment 14 of 30 - Approved",
+      "amount": "25.55"
+    },
+    {
+      "date": "2027-08-15",
+      "method": "Payment 15 of 30 - Approved",
+      "amount": "25.90"
+    },
+    {
+      "date": "2027-04-16",
+      "method": "Payment 16 of 30 - Approved",
+      "amount": "26.25"
+    },
+    {
+      "date": "2027-05-17",
+      "method": "Payment 17 of 30 - Approved",
+      "amount": "26.60"
+    },
+    {
+      "date": "2027-06-18",
+      "method": "Payment 18 of 30 - Approved",
+      "amount": "26.95"
+    },
+    {
+      "date": "2027-07-19",
+      "method": "Payment 19 of 30 - Approved",
+      "amount": "27.30"
+    },
+    {
+      "date": "2027-08-20",
+      "method": "Payment 20 of 30 - Approved",
+      "amount": "27.65"
+    },
+    {
+      "date": "2027-04-21",
+      "method": "Payment 21 of 30 - Approved",
+      "amount": "28.00"
+    },
+    {
+      "date": "2027-05-22",
+      "method": "Payment 22 of 30 - Approved",
+      "amount": "28.35"
+    },
+    {
+      "date": "2027-06-23",
+      "method": "Payment 23 of 30 - Approved",
+      "amount": "28.70"
+    },
+    {
+      "date": "2027-07-24",
+      "method": "Payment 24 of 30 - Approved",
+      "amount": "29.05"
+    },
+    {
+      "date": "2027-08-25",
+      "method": "Payment 25 of 30 - Approved",
+      "amount": "29.40"
+    },
+    {
+      "date": "2027-04-26",
+      "method": "Payment 26 of 30 - Approved",
+      "amount": "29.75"
+    },
+    {
+      "date": "2027-05-27",
+      "method": "Payment 27 of 30 - Approved",
+      "amount": "30.10"
+    },
+    {
+      "date": "2027-06-01",
+      "method": "Payment 28 of 30 - Approved",
+      "amount": "30.45"
+    },
+    {
+      "date": "2027-07-02",
+      "method": "Payment 29 of 30 - Approved",
+      "amount": "30.80"
+    },
+    {
+      "date": "2027-08-03",
+      "method": "Payment 30 of 30 - Approved",
+      "amount": "31.15"
+    }
+  ],
+  "accessUrl": "https://brightwater.example.com/access",
+  "offersUrl": "https://brightwater.example.com/courses",
+  "supportEmail": "help@brightwater.example.com",
+  "supportPhone": "+1-555-0100"
+}
