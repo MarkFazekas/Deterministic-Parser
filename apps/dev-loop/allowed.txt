@@ -255,7 +255,3 @@ Gnome Foundation
 Foundation
 Foundation, and Bitstream Inc
 Foundation Inc
-
-# Invented dates in earlier commits of #90. Delete these two lines once it is merged.
-2026-05-02
-2026-11-02
