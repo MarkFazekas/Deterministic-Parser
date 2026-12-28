@@ -8,6 +8,7 @@ Account Number
 adobe
 AI Invoice
 Amount Due
+Amount Due USD Pay with ACH or wire transfer Bank transfers, also known as ACH payments, can take up to five business days. To pay via ACH, transfer funds using
 Amount Paid
 austria
 Balance Due
@@ -74,6 +75,7 @@ PDF Invoice Invoice Number
 Phone Number
 Postal Code
 Purchase Order
+Qty Unit price (excl. tax) Amount (excl. tax)
 Qty Unit Price Tax Amount
 Receipt Number
 Reference Number
