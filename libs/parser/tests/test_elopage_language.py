@@ -5,13 +5,13 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING, Any
 
 import pytest
-from elopage import list_leftovers, list_warnings, read_fields, vary
+from elopage import PLAIN, list_leftovers, list_warnings, read_fields, vary
 from made_elopage import DISCOUNT, ENGLISH, PAYMENT_LEFT, PAYMENT_RIGHT, MadeRow
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from made_elopage import Lines
+    from made_elopage import Lines, MadeInvoice
 
 # Made-up wordings of a language that the schema does not know.
 OTHER_LANGUAGE: Mapping[str, str] = MappingProxyType(
@@ -154,3 +154,55 @@ def test_date_without_the_payment_method_is_a_leftover() -> None:
     left = (("Due:", ("05.02.2031",)),)
 
     assert list_leftovers(replace(FOREIGN, payment_left=left)) == ["Due:", "05.02.2031"]
+
+
+def print_dates(invoice: MadeInvoice, day: str, updated: str) -> MadeInvoice:
+    """Prints the date of the invoice on both pages, and that of the last change."""
+    right = dict(PAYMENT_RIGHT) | {"Invoice Date:": day}
+    texts = tuple(right.items())
+    last_change = f"time updated {updated} 10:31"
+    return replace(invoice, day=day, payment_right=texts, updated=last_change)
+
+
+# spell-checker:disable -- the dates are in other languages
+@pytest.mark.parametrize(
+    ("day", "updated"),
+    [
+        ("4 de marzo de 2031", "miércoles, 5 de marzo de 2031,"),
+        ("2031. gada 4. marts", "trešdiena, 2031. gada 5. marts,"),
+        ("4 mars 2031", "mercredi 5 mars 2031"),
+    ],
+)
+def test_dates_may_have_a_month_of_another_language(day: str, updated: str) -> None:
+    fields = read_fields(print_dates(FOREIGN, day, updated))
+
+    assert fields["issue_date"] == "2031-03-04"
+    assert fields["payment_updated_on"] == "2031-03-05"
+    assert fields["payment_updated_at"] == "10:31:00"
+
+
+def test_payment_date_may_have_the_name_of_a_month() -> None:
+    left = (("Paid on:", ("4 mars 2031",)), ("Payment method:", ("PayPal",)))
+
+    assert read_fields(replace(FOREIGN, payment_left=left))["payment_received_on"] == "2031-03-04"
+
+
+def test_last_change_decides_the_language() -> None:
+    fields = read_fields(print_dates(FOREIGN, "4 mai 2031", "lundi 5 mai 2031,"))
+
+    assert fields["issue_date"] == "2031-05-04"
+
+
+def test_month_with_two_meanings_is_a_leftover() -> None:
+    assert list_leftovers(print_dates(FOREIGN, "4 mai 2031", "February 05, 2031")) == ["4 mai 2031"]
+
+
+def test_wrong_weekday_is_a_leftover() -> None:
+    assert list_leftovers(print_dates(FOREIGN, "4 mars 2031", "lundi 5 mars 2031")) == ["lundi 5 mars 2031"]
+
+
+def test_foreign_date_among_known_labels_is_a_leftover() -> None:
+    assert list_leftovers(print_dates(PLAIN, "4 mars 2031", "February 05, 2031")) == ["4 mars 2031"]
+
+
+# spell-checker:enable

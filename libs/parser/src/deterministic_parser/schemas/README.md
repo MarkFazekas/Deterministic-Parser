@@ -14,7 +14,7 @@ schemas/
         schema.py           output model and `read`
 ```
 
-`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code goes into a shared module only when a second schema needs exactly the same, and the results of no other schema may change. It stands beside the document types, not in a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code and the number of its decimals, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the amounts of an invoice add up, [`spacing.py`](spacing.py) measures the distances between lines, and [`text_flow.py`](text_flow.py) tells whether a text [goes on at the next page](#texts-over-several-pages). A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
+`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code goes into a shared module only when a second schema needs exactly the same, and the results of no other schema may change. It stands beside the document types, not in a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code and the number of its decimals, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`named_dates.py`](named_dates.py) reads dates with the name of a month [in any language](#dates-in-any-language), [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the amounts of an invoice add up, [`spacing.py`](spacing.py) measures the distances between lines, and [`text_flow.py`](text_flow.py) tells whether a text [goes on at the next page](#texts-over-several-pages). A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
 
 Import from `deterministic_parser.schema` and Pydantic only. Never import pdfplumber.
 
@@ -129,6 +129,21 @@ Declare all labels in `Schema(labels=...)`; using another one is an error. `labe
 - `read` takes several texts, for one that continues on the next page, and joins them with a line break. If there is no text, the field stays empty.
 - Data keeps the characters of the PDF. `find_words`, `search` and the labels see a ligature as its letters.
 - A field holds text, a whole number, a `Decimal`, a date or a time. Floats are refused, also as the type of a field, because they change amounts.
+
+## Dates in any language
+
+`parse_named_date` reads a date with the name of a month in every language of the pinned library Babel, so no month of another language has to be in a schema. Use it only for a layout that prints dates in the language of the reader. If a layout is always in English, use `make_date`, because there a month of another language means that the document is not what the schema expects.
+
+```python
+def parse_date(text: str) -> date | None:
+    return parse_usual_date(text) or parse_named_date(text, orders=(Order.DAY_MONTH_YEAR,))
+```
+
+- Try the usual form of the layout first, and call `parse_named_date` only if the labels are in another language too (`document.is_foreign`). Loading the languages takes about half a second for each document that needs them, and nothing for others.
+- `orders` says in which orders the layout prints the day, the month and the year. Leave it out only if the order follows the language. The parts cannot be confused, because the year must have four digits.
+- The text must be the date and nothing else. The weekday, words such as "de" and signs between the parts are understood if the language of the month writes them there. A comma behind the date is not a part of it.
+- The answer is nothing if the date does not exist, if the weekday is wrong, for a year before 1900 or after 2099, and for the months of another calendar. The same holds for a word that is another month in another language, and for an abbreviation of two letters. Even "mai" and "may" are such words, because one or two other languages shorten another month to them.
+- A word of the date, such as the weekday, can decide the language. So can another date of the same document: give it as `beside`, as [elopage](invoice/elopage/v0001/reader.py) does.
 
 ## Tables
 
