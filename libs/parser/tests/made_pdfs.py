@@ -58,6 +58,15 @@ def make_pdf(
     return _assemble(bodies | (extra or {}))
 
 
+def fill_up(pdf: bytes, size: int) -> bytes:
+    """Makes a PDF as large as wanted, in whole kilobytes, with blank lines after its end.
+
+    One long line would take a reader several seconds, because it looks for the start of the last line.
+    """
+    lines = (b" " * 1023 + b"\n") * (size // 1024)
+    return pdf + lines[len(pdf) :]
+
+
 def make_hanging_pdf() -> bytes:
     """Makes a small PDF that takes years to draw: each of 12 nested drawings draws the next one 10 times."""
     last = 1012

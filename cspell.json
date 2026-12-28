@@ -14,6 +14,7 @@
   ],
   "words": [
     "acro",
+    "addopts",
     "annot",
     "annots",
     "anvilco",
@@ -97,6 +98,7 @@
     "noqa",
     "nosniff",
     "noto",
+    "numprocesses",
     "nums",
     "nvmrc",
     "ocmd",
@@ -177,6 +179,7 @@
     "wayfinding",
     "weasy",
     "wemake",
+    "xdist",
     "xobjid",
     "xobjmap"
   ]

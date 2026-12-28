@@ -39,6 +39,14 @@
           "uv run --locked pytest {projectRoot}/tests --cov={projectRoot}/src --cov-report=term --cov-report=json:dist/coverage/{projectRoot}.json",
           "node tools/src/check-python-coverage.ts dist/coverage/{projectRoot}.json"
         ]
+      },
+      "configurations": {
+        "part": {
+          "env": {
+            "COVERAGE_FILE": "dist/coverage/parts/{projectName}"
+          },
+          "commands": ["uv run --locked pytest {projectRoot}/tests --cov={projectRoot}/src --cov-report="]
+        }
       }
     }
   }
