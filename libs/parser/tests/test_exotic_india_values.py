@@ -20,7 +20,7 @@ LABELS = (
     "BILLING ADDRESS",
 )
 # The first line is as wide as the column of the names.
-WRAPPED = (("ZZ1: Pottery tile with a pattern of leaves and very small", "rivers"), "EUR 40.00", ("Quantity: 2",))
+WRAPPED = (("ZZ1: Pottery tile with a pattern of leaves and very small blue", "rivers"), "EUR 40.00", ("Quantity: 2",))
 UNCLEAR_DETAILS = ((), ("Clay",), ("Clay", "Weight: 5"), ("Quantity: 5", "Quantity: 2"))
 UNCLEAR_QUANTITIES = ("1 5", "1,5", "1.500", "one", "-1", "01", "1 pc", "1 Weight: 3")
 NAME = ("ZZ1: Tile",)
