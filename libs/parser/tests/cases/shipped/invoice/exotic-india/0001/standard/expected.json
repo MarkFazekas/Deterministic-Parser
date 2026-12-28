@@ -1,0 +1,48 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "exotic-india",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "INV-2027-0417",
+    "issue_date": "2027-03-09",
+    "currency_symbol": "$",
+    "total": "167.90",
+    "customer_name": "Casey Example",
+    "items": [
+      {
+        "name": "TST100: Garden Lantern with a Pattern of Leaves and\nRivers",
+        "details": "Painted steel",
+        "quantity": "1",
+        "amount": "86.40"
+      },
+      {
+        "name": "TST200: Clay Teapot | Glazed in Blue",
+        "quantity": "2",
+        "amount": "63.50"
+      },
+      {
+        "name": "TST300: Watercolour Basics (Workbook)",
+        "quantity": "1",
+        "amount": "18"
+      }
+    ],
+    "exporter_address": "Brightwater Widgets LLC\n14 Example Street, Third Floor\nSample City 00014\nTAX ID EX000000014\nEXAMPLELAND",
+    "billing_address": "Northfield Test Industries Inc.\nCasey Example\n200 Sample Avenue\nTest Springs\nSample County 00200\nEX"
+  },
+  "variable_texts": [
+    {
+      "name": "message",
+      "text": "We've got your order! Your world is about to look a whole lot better."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"$\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 1
+    }
+  ]
+}
