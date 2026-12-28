@@ -21,6 +21,8 @@ LIBRARIES: Mapping[str, SchemaLibrary] = MappingProxyType(
 )
 PDFS = sorted(CASES.rglob("document.pdf"))
 EMPTY: tuple[object, ...] = (None, [], {})
+# Tells the reader why a result is as it is.
+COMMENT = "comment"
 # They do not have to be stated, because their places have many digits.
 OPTIONAL_PARTS = frozenset(("images", "links"))
 
@@ -45,6 +47,7 @@ def test_case(path: Path) -> None:
     library = LIBRARIES[path.relative_to(CASES).parts[0]]
     stated = path.with_name("expected.json").read_text(encoding="utf-8")
     expected = drop_optional(json.loads(stated))
+    expected.pop(COMMENT, None)
 
     answer = parse_pdf(path.read_bytes(), library)
 
