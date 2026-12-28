@@ -23,23 +23,29 @@ export function readPush(repository: string, base: string): Push {
   const start = runGit(repository, 'merge-base', base, 'HEAD').toString('utf8').trim();
   const branch = runGit(repository, 'rev-parse', '--abbrev-ref', 'HEAD');
   const lines = readAllowList(repository, 'HEAD');
+  const publicBlobs = new Set(listBlobs(repository, start).values());
   return {
     files: [
       { file: 'name of the branch', bytes: branch },
-      ...commits.flatMap((commit) => readCommit(repository, commit)),
+      ...commits.flatMap((commit) => readCommit(repository, commit, publicBlobs)),
     ],
     publicTexts: readPublicTexts(repository, start),
     allowList: { lines, added: [...new Set(lines).difference(new Set(readAllowList(repository, start)))] },
   };
 }
 
-/** The message and the new or changed files of a commit. A merge is compared with the branch before it. */
-function readCommit(repository: string, commit: string): PushedFile[] {
+/**
+ * The message and the new or changed files of a commit, without those that are public already. A merge is compared with
+ * the branch before it.
+ */
+function readCommit(repository: string, commit: string, publicBlobs: ReadonlySet<string>): PushedFile[] {
   const options = ['-r', '-z', '--root', '--no-commit-id', '--name-only', '--no-renames', '--diff-filter=AMT'];
   const changes = runGit(repository, 'diff-tree', ...options, '--diff-merges=first-parent', commit);
+  const blobs = listBlobs(repository, commit);
+  const files = splitEntries(changes).filter((file) => !publicBlobs.has(blobs.get(file) ?? ''));
   return [
     { file: `message of ${commit.slice(0, 8)}`, bytes: runGit(repository, 'log', '-1', '--format=%B', commit) },
-    ...splitEntries(changes).map((file) => ({ file, bytes: readFile(repository, commit, file) })),
+    ...files.map((file) => ({ file, bytes: readFile(repository, commit, file) })),
   ];
 }
 
@@ -56,6 +62,13 @@ function readPublicTexts(repository: string, commit: string): string[] {
     .filter((file) => !binaryFile.test(file))
     .map((file) => readFile(repository, commit, file).toString('utf8'));
   return [...files, ...texts.flatMap((text) => text.split('\n'))];
+}
+
+/** The files of a commit with the identifiers of their content. */
+function listBlobs(repository: string, commit: string): Map<string, string> {
+  const entries = splitEntries(runGit(repository, 'ls-tree', '-r', '-z', commit));
+  // Such as `100644 blob 1a2b3c`, a tab, and the path.
+  return new Map(entries.map((entry) => [entry.slice(entry.indexOf('\t') + 1), entry.split(/[ \t]/, 3)[2] ?? '']));
 }
 
 function readFile(repository: string, commit: string, file: string): Buffer {

@@ -72,6 +72,22 @@ it('reads what a merge changed', () => {
   expect(readTexts(repository)).toContain('public.txt: slipped in');
 });
 
+it('leaves out a file that a merge brings from the public branch', () => {
+  const { repository, commit } = makeRepository();
+  commit('here', 'here.txt', 'here');
+  runGit(repository, 'switch', '-q', 'main');
+  commit('public change', 'there.txt', 'there');
+  runGit(repository, 'switch', '-q', 'work');
+  runGit(repository, 'merge', '-q', '--no-edit', 'main');
+
+  expect(readTexts(repository)).toStrictEqual([
+    'name: work',
+    expect.stringMatching(/^message: Merge/),
+    'message: here',
+    'here.txt: here',
+  ]);
+});
+
 it('finds the private folder of the main clone from a worktree', () => {
   const { repository } = makeRepository();
   const worktree = path.join(repository, 'worktree');
