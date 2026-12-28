@@ -18,8 +18,14 @@ def service() -> Iterator[Service]:
         yield running
 
 
-@pytest.fixture
-def prepared_service() -> Iterator[Service]:
-    """Runs the service with the prepared answers of `serve_answers`."""
-    with run_service(command=(sys.executable, Path(__file__).with_name("serve_answers.py"))) as running:
+@pytest.fixture(scope="session")
+def prepared_command() -> tuple[str, ...]:
+    """Starts the service with the prepared answers of `serve_answers`."""
+    return sys.executable, str(Path(__file__).with_name("serve_answers.py"))
+
+
+@pytest.fixture(scope="session")
+def prepared_service(prepared_command: tuple[str, ...]) -> Iterator[Service]:
+    """Runs the service with prepared answers."""
+    with run_service(command=prepared_command) as running:
         yield running

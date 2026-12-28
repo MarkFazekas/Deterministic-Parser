@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
 
-COMMAND = Path(sys.executable).with_name("deterministic-parser-api")
+COMMAND = str(Path(sys.executable).with_name("deterministic-parser-api"))
 PDF_TYPE = {"Content-Type": "application/pdf"}
 
 
@@ -95,7 +95,7 @@ def read_answer(connection: HTTPConnection) -> Answer:
 @contextmanager
 def run_service(
     *options: str,
-    command: tuple[str | Path, ...] = (COMMAND,),
+    command: tuple[str, ...] = (COMMAND,),
     env: Mapping[str, str] | None = None,
 ) -> Iterator[Service]:
     """Starts a service on a free port and stops it like Ctrl+C does."""
