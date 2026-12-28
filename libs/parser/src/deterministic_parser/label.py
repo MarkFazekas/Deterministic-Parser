@@ -1,6 +1,6 @@
 """The labels of a layout."""
 
-from deterministic_parser.text import squash
+from deterministic_parser.wording import squash
 
 
 class Label:

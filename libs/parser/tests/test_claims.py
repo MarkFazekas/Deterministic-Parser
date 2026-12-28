@@ -2,7 +2,6 @@
 
 import json
 from decimal import Decimal
-from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
@@ -12,6 +11,8 @@ from deterministic_parser.result import SchemaVersion
 from made_pdfs import make_pdf, write
 
 if TYPE_CHECKING:
+    from pathlib import Path
+
     from conftest import MakeLibrary
 
 READ_ALL = 'document.data.read("text", page)'
@@ -26,7 +27,7 @@ def test_unclaimed_text_is_a_leftover_with_its_place(make_library: MakeLibrary) 
     assert answer.schema_version == SchemaVersion(document_type="note", name="first", version="0001")
     assert answer.data == {"text": "Name Ann"}
     assert answer.failure is None
-    leftover, = answer.leftovers
+    (leftover,) = answer.leftovers
     assert (leftover.text, leftover.page) == ("Total 9.50", 1)
     # The widths of the letters in Helvetica add up to 4447 thousandths of the font size.
     assert (leftover.box.left, leftover.box.right) == (50, pytest.approx(94.47))
@@ -191,7 +192,9 @@ def test_folder_of_a_version_has_a_strict_name(make_library: MakeLibrary, tmp_pa
 
 
 def test_amounts_keep_their_digits(make_library: MakeLibrary) -> None:
-    body = 'document.data.read("total", page.find("9.50"), convert=Decimal)\ndocument.fixed_text(page, "Name Ann Total")'
+    body = (
+        'document.data.read("total", page.find("9.50"), convert=Decimal)\ndocument.fixed_text(page, "Name Ann Total")'
+    )
 
     answer = parse_as(Complete, NAME_AND_TOTAL, make_library({"first": body}))
 

@@ -79,7 +79,7 @@ def read_annotations(references: object, page: int, frame: Frame) -> Iterator[An
         entries = dict_value(reference)
         # An annotation without a place is not shown.
         if len(list_value(entries.get("Rect", []))) == CORNER_NUMBERS:
-            yield Annotation(entries, page, frame.place_raw(entries["Rect"]))
+            yield Annotation(entries, page, frame.place_raw(entries["Rect"]).box)
 
 
 def read_field(entries: Dictionary, page: int | None = None, box: Box | None = None) -> FilledField | None:

@@ -8,16 +8,23 @@ from unicodedata import category
 from pdfminer.layout import LTChar, LTContainer, LTCurve, LTImage
 
 from deterministic_parser.extraction.interpreter import UNDECODABLE
-from deterministic_parser.extraction.records import CharacterTable
-from deterministic_parser.extraction.visibility import Colour, PageDrawing, PagePictures, Shape, find_invisible
-from deterministic_parser.result import Box, Image, Leftover
+from deterministic_parser.extraction.records import Character, CharacterTable
+from deterministic_parser.extraction.visibility import (
+    Colour,
+    DrawnCharacter,
+    PageDrawing,
+    PictureMaker,
+    Shape,
+    find_invisible,
+)
+from deterministic_parser.result import Image, Leftover
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
     from pdfminer.layout import LTComponent, LTPage
 
-    from deterministic_parser.extraction.geometry import Frame
+    from deterministic_parser.extraction.geometry import Area, Frame
 
 # What pdfminer.six writes for a character that has no Unicode value.
 UNKNOWN_CID = re.compile(r"\(cid:\d+\)")
@@ -27,98 +34,109 @@ INVALID_CATEGORIES = frozenset(("Cc", "Cs", "Cn"))
 WHITESPACE = " \t\n\r\f\v"
 STROKE_MODES = frozenset((1, 5))
 FULL_COLOUR = 255
+FULL_TURN = 360
 COLOUR_SPACES = frozenset(("DeviceGray", "CalGray", "DeviceRGB", "CalRGB", "DeviceCMYK", "ICCBased"))
-
-
-def is_blank(text: str) -> bool:
-    """Tells whether a text is whitespace, which has no ink."""
-    return not text.strip() and not any(category(sign) == "Cc" and sign not in WHITESPACE for sign in text)
 
 
 class PageContent:
     """The characters and images that a page draws, as far as they are visible."""
 
-    def __init__(self, layout: LTPage, frame: Frame, pictures: PagePictures) -> None:
+    def __init__(self, layout: LTPage, frame: Frame, pictures: PictureMaker) -> None:
         """Reads the objects of the page."""
-        self._drawing = PageDrawing(CharacterTable())
+        self._page = layout.pageid
         self._frame = frame
-        self._images: list[Box] = []
-        for item in _walk(layout):
-            self._add(item)
-        self._invisible = find_invisible(self._drawing, frame.box, layout.pageid - 1, pictures)
-        self.invisible_count = len(self._invisible)
+        self._images: list[Area] = []
+        self._drawing = PageDrawing(self._page - 1, frame.area)
+        for part in _walk(layout):
+            self._add(part)
+        invisible = find_invisible(self._drawing, pictures)
+        self.invisible_count = len(invisible)
+        drawn = enumerate(self._drawing.characters)
+        self._visible = [one.character for index, one in drawn if index not in invisible]
 
-    def list_images(self, page_number: int) -> tuple[Image, ...]:
-        """Lists the images."""
-        return tuple(Image(page=page_number, box=box) for box in self._images)
+    @property
+    def images(self) -> tuple[Image, ...]:
+        """The images."""
+        return tuple(Image(page=self._page, box=area.box) for area in self._images)
 
-    def split_characters(self, page_number: int) -> tuple[CharacterTable, tuple[Leftover, ...]]:
-        """Separates the visible characters that have a valid Unicode value from those that have none."""
-        characters = self._drawing.characters
-        visible = [index for index in range(len(characters)) if index not in self._invisible]
-        readable = [index for index in visible if _is_valid(characters.texts[index])]
-        undecodable = tuple(
-            Leftover(text=characters.texts[index] or UNDECODABLE, page=page_number, box=characters.box(index))
-            for index in sorted(set(visible).difference(readable))
+    @property
+    def readable(self) -> CharacterTable:
+        """The visible characters that have a valid Unicode value."""
+        return CharacterTable.collect([character for character in self._visible if _is_valid(character.text)])
+
+    @property
+    def undecodable(self) -> tuple[Leftover, ...]:
+        """The visible characters that have none."""
+        characters = (character for character in self._visible if not _is_valid(character.text))
+        return tuple(
+            Leftover(text=character.text or UNDECODABLE, page=self._page, box=character.box) for character in characters
         )
-        return characters.select(readable), undecodable
 
-    def _add(self, item: LTComponent) -> None:
-        box = self._frame.place(item.bbox)
-        if isinstance(item, LTChar):
-            if not is_blank(item.get_text()):
-                self._add_character(item, box)
-        elif isinstance(item, LTImage):
-            self._images.append(box)
-            self._drawing.shapes.append(Shape(len(self._drawing.characters), box, None))
-        elif isinstance(item, LTCurve) and item.fill:
-            colour = _convert_colour(item.non_stroking_color)
-            self._drawing.shapes.append(Shape(len(self._drawing.characters), box, colour))
+    def _add(self, part: LTComponent) -> None:
+        area = self._frame.place(part.bbox)
+        if isinstance(part, LTChar):
+            if not _is_blank(part.get_text()):
+                self._drawing.characters.append(self._read_character(part, area))
+        elif isinstance(part, LTImage):
+            self._images.append(area)
+            self._add_shape(area, None)
+        elif isinstance(part, LTCurve) and part.fill:
+            self._add_shape(area, _convert_colour(part.non_stroking_color))
 
-    def _add_character(self, item: Any, box: Box) -> None:  # noqa: ANN401 -- our interpreter adds attributes to it
-        characters = self._drawing.characters
-        characters.texts.append(item.get_text())
-        characters.left.append(box.left)
-        characters.top.append(box.top)
-        characters.right.append(box.right)
-        characters.bottom.append(box.bottom)
-        characters.size.append(item.font_size)
-        self._add_position(item)
-        state = item.graphicstate
-        self._drawing.render_modes.append(item.render_mode)
-        raw_colour = state.scolor if item.render_mode in STROKE_MODES else state.ncolor
-        space = state.scs if item.render_mode in STROKE_MODES else state.ncs
-        self._drawing.colours.append(_convert_colour(raw_colour) if space.name in COLOUR_SPACES else None)
+    def _add_shape(self, area: Area, colour: Colour | None) -> None:
+        self._drawing.shapes.append(Shape(len(self._drawing.characters), area, colour))
 
-    def _add_position(self, item: Any) -> None:  # noqa: ANN401 -- our interpreter adds attributes to it
-        across, up, _, _, x, y = item.matrix
-        angle = round(degrees(atan2(up * item.direction, across * item.direction))) % 360
+    def _read_character(self, part: Any, area: Area) -> DrawnCharacter:  # noqa: ANN401 -- our interpreter adds to it
+        across, up = (step * part.direction for step in part.matrix[:2])
+        angle = round(degrees(atan2(up, across))) % FULL_TURN
         cosine, sine = cos(radians(angle)), sin(radians(angle))
-        left, height = x - self._frame.left, self._frame.top - y
-        start = left * cosine - height * sine
-        characters = self._drawing.characters
-        characters.angle.append(angle)
-        characters.baseline.append(height * cosine + left * sine)
-        characters.start.append(start)
-        characters.end.append(start + abs(item.adv) * hypot(across, up))
+        from_left = part.matrix[4] - self._frame.left
+        from_top = self._frame.top - part.matrix[5]
+        start = from_left * cosine - from_top * sine
+        character = Character(
+            part.get_text(),
+            *area,
+            size=part.font_size,
+            angle=angle,
+            baseline=from_top * cosine + from_left * sine,
+            start=start,
+            end=start + abs(part.adv) * hypot(across, up),
+        )
+        return DrawnCharacter(character, part.render_mode, _read_colour(part))
 
 
 def _walk(container: LTContainer[Any]) -> Iterator[LTComponent]:
-    for item in container:
-        if isinstance(item, LTContainer):
-            yield from _walk(item)
+    for part in container:
+        if isinstance(part, LTContainer):
+            yield from _walk(part)
         else:
-            yield item
+            yield part
+
+
+def _is_blank(text: str) -> bool:
+    """Tells whether a text is whitespace; Python also calls some control characters whitespace."""
+    return bool(text) and not text.strip() and all(category(sign) != "Cc" or sign in WHITESPACE for sign in text)
 
 
 def _is_valid(text: str) -> bool:
+    if text.isascii() and text.isprintable() and len(text) == 1:
+        return True
     if not text or UNDECODABLE in text or UNKNOWN_CID.fullmatch(text):
         return False
-    return text.isascii() and text.isprintable() or not any(category(sign) in INVALID_CATEGORIES for sign in text)
+    return not any(category(sign) in INVALID_CATEGORIES for sign in text)
+
+
+def _read_colour(part: Any) -> Colour | None:  # noqa: ANN401 -- our interpreter adds to it
+    state = part.graphicstate
+    is_outline = part.render_mode in STROKE_MODES
+    space = state.scs if is_outline else state.ncs
+    if space.name not in COLOUR_SPACES:
+        return None
+    return _convert_colour(state.scolor if is_outline else state.ncolor)
 
 
 def _convert_colour(colour: object) -> Colour | None:
-    """Turns a colour into red, green and blue; other colour spaces give nothing."""
+    """Turns a colour into red, green and blue, unless it is the name of a pattern."""
     parts = colour if isinstance(colour, tuple) else (colour,)
     if not all(isinstance(part, int | float) for part in parts):
         return None

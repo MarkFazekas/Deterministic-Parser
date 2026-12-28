@@ -1,8 +1,8 @@
 """What is read from a PDF, in our own terms."""
 
 from array import array
-from dataclasses import dataclass, field, fields
-from typing import TYPE_CHECKING
+from dataclasses import dataclass, fields
+from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.result import Box, FormField, Image, Leftover, Link
 
@@ -10,46 +10,63 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
 
 
-def _numbers() -> array[float]:
-    return array("d")
+class Character(NamedTuple):
+    """One character of a page. Lengths are in points, from the top left corner of the visible part of the page."""
+
+    text: str
+    left: float
+    top: float
+    right: float
+    bottom: float
+    size: float
+    # The direction in which the text runs, in whole degrees; 0 is horizontal.
+    angle: int
+    # Where the character lies when the page is turned until its text is horizontal.
+    baseline: float
+    start: float
+    end: float
+
+    @property
+    def box(self) -> Box:
+        """Tells where the character is."""
+        return Box(left=self.left, top=self.top, right=self.right, bottom=self.bottom)
 
 
 @dataclass(frozen=True, slots=True)
 class CharacterTable:
-    """The visible characters of a page that have a meaning, in the order in which they were drawn.
+    """The visible characters of a page that have a meaning.
 
-    One list for each property instead of one object for each character, because a file can have millions of them.
-    Lengths are in points; `left`, `top`, `right` and `bottom` count from the top left corner of the visible page.
+    It has one list for each property, because a file can have millions of characters and an object for each of them
+    would take too much memory.
     """
 
-    texts: list[str] = field(default_factory=list)
-    left: array[float] = field(default_factory=_numbers)
-    top: array[float] = field(default_factory=_numbers)
-    right: array[float] = field(default_factory=_numbers)
-    bottom: array[float] = field(default_factory=_numbers)
-    size: array[float] = field(default_factory=_numbers)
-    # Where the character lies in a page that is turned until its text is horizontal.
-    angle: array[float] = field(default_factory=_numbers)
-    baseline: array[float] = field(default_factory=_numbers)
-    start: array[float] = field(default_factory=_numbers)
-    end: array[float] = field(default_factory=_numbers)
+    texts: Sequence[str]
+    left: Sequence[float]
+    top: Sequence[float]
+    right: Sequence[float]
+    bottom: Sequence[float]
+    size: Sequence[float]
+    angle: Sequence[float]
+    baseline: Sequence[float]
+    start: Sequence[float]
+    end: Sequence[float]
+
+    @classmethod
+    def collect(cls, characters: Sequence[Character]) -> CharacterTable:
+        """Turns single characters into lists."""
+        texts = [character.text for character in characters]
+        positions = range(1, len(Character._fields))
+        return cls(texts, *(array("d", [character[place] for character in characters]) for place in positions))
 
     def __len__(self) -> int:
         """Counts the characters."""
         return len(self.texts)
 
-    def box(self, index: int) -> Box:
-        """Tells where a character is."""
-        return Box(left=self.left[index], top=self.top[index], right=self.right[index], bottom=self.bottom[index])
-
     def select(self, indexes: Sequence[int]) -> CharacterTable:
         """Takes some of the characters, in the given order."""
-        columns = (getattr(self, column.name) for column in fields(self))
-        texts, *numbers = columns
-        return CharacterTable(
-            [texts[index] for index in indexes],
-            *(array("d", [column[index] for index in indexes]) for column in numbers),
-        )
+        texts, *columns = (getattr(self, column.name) for column in fields(self))
+        chosen = (array("d", [column[index] for index in indexes]) for column in columns)
+        return CharacterTable([texts[index] for index in indexes], *chosen)
 
 
 @dataclass(frozen=True, slots=True)

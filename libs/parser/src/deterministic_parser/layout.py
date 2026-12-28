@@ -1,0 +1,67 @@
+"""Puts the characters of a page in reading order and finds the lines and the gaps between words."""
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+
+    from deterministic_parser.extraction import CharacterTable
+
+# In units of the font size.
+SAME_LINE = 0.4
+WORD_GAP = 0.15
+CELL_GAP = 1.0
+
+
+class PageLayout:
+    """The characters of a page in reading order."""
+
+    def __init__(self, page_number: int, characters: CharacterTable) -> None:
+        """Finds the lines."""
+        order = _sort(characters)
+        self.page_number = page_number
+        self.characters = characters.select([index for _, _, index in order])
+        self._lines = [line for line, _, _ in order]
+
+    def is_new_line(self, before: int, after: int) -> bool:
+        """Tells whether two characters are on different lines."""
+        return self._lines[before] != self._lines[after]
+
+    def is_new_cell(self, before: int, after: int) -> bool:
+        """Tells whether two characters lie clearly apart."""
+        return self.is_new_line(before, after) or self._measure_gap(before, after) > CELL_GAP
+
+    def find_gap(self, before: int, after: int) -> str:
+        """Returns what separates two characters: a line break, a space or nothing."""
+        if self.is_new_line(before, after):
+            return "\n"
+        return " " if self._measure_gap(before, after) > WORD_GAP else ""
+
+    def add_gaps(self, indexes: Sequence[int], parts: Sequence[str]) -> list[str]:
+        """Adds to the text of each character the gap that follows it."""
+        gaps = [self.find_gap(before, after) for before, after in zip(indexes, indexes[1:], strict=False)]
+        return [part + gap for part, gap in zip(parts, (*gaps, ""), strict=False)]
+
+    def _measure_gap(self, before: int, after: int) -> float:
+        characters = self.characters
+        size = max(characters.size[before], characters.size[after])
+        distance = characters.start[after] - characters.end[before]
+        return distance / size if size else 0
+
+
+def _sort(characters: CharacterTable) -> list[tuple[int, float, int]]:
+    """Returns the line, the start and the index of each character.
+
+    Characters with nearly the same baseline are on one line. Text at another angle comes after the horizontal one.
+    """
+    order: list[tuple[int, float, int]] = []
+    line = 0
+    line_angle, line_baseline = 0.0, float("-inf")
+    places = zip(characters.angle, characters.baseline, range(len(characters)), strict=True)
+    for angle, baseline, index in sorted(places):
+        is_near = baseline - line_baseline <= SAME_LINE * characters.size[index]
+        if angle != line_angle or not is_near:
+            line += 1
+            line_angle, line_baseline = angle, baseline
+        order.append((line, characters.start[index], index))
+    return sorted(order)
