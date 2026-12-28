@@ -8,6 +8,9 @@ from pdfminer.pdffont import PDFCIDFont
 if TYPE_CHECKING:
     from pdfminer.pdffont import PDFFont
 
+# Stands for each of them.
+UNDECODABLE = "\N{REPLACEMENT CHARACTER}"
+
 
 def count_unknown(font: PDFFont | None, codes: bytes) -> int:
     """Counts the bytes of a string that pdfminer.six would pass over."""

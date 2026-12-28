@@ -140,6 +140,8 @@ def _read_letter(part: Operand, character: Character, place: Point) -> Letter:
     string = part.drawn_string
     return Letter(
         character.text,
+        part.code,
+        string.font.letters,
         character.angle,
         start,
         baseline,

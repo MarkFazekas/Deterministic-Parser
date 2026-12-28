@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     from deterministic_parser.extraction.geometry import Area
     from deterministic_parser.extraction.pdfium import PageOpinion
     from deterministic_parser.extraction.picture import Picture
+    from deterministic_parser.extraction.unnamed import FontLetters
     from deterministic_parser.extraction.visibility import DrawnCharacter
 
 # In pixels for the font size, so that small letters can be told apart as well as large ones.
@@ -25,8 +26,9 @@ INNER_MARGIN = 0.012
 OUTER_MARGIN = 0.022
 # Each kind of pair takes a picture. Far more than there are on a page of normal text.
 MAX_KINDS = 40
-# The font, both letters and the distance between them.
-type Kind = tuple[str, str, str, float]
+# The font and the code of both letters, and the distance between them.
+type Glyph = tuple[FontLetters, int]
+type Kind = tuple[Glyph, Glyph, float]
 
 
 def separate_tight_pairs(drawn: list[DrawnCharacter], opinion: PageOpinion) -> None:
@@ -63,7 +65,7 @@ def _describe(before: DrawnCharacter, after: DrawnCharacter) -> Kind:
     one, other = before.letter, after.letter
     distance = after.character.start - before.character.start
     share = round(distance / after.character.em, 2)
-    return one.font, one.text, other.text, share
+    return (one.font_letters, one.code), (other.font_letters, other.code), share
 
 
 def _are_apart(before: DrawnCharacter, after: DrawnCharacter, opinion: PageOpinion) -> bool:

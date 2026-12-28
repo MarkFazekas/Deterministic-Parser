@@ -15,7 +15,7 @@ from pdfminer.pdffont import PDFType3Font, PDFUnicodeNotDefined
 from pdfminer.pdftypes import PDFStream, dict_value, resolve1
 from pdfplumber import page as pdfplumber_page
 
-from deterministic_parser.extraction.codes import count_unknown
+from deterministic_parser.extraction.codes import UNDECODABLE, count_unknown
 from deterministic_parser.extraction.drawing_state import StateInterpreter
 from deterministic_parser.extraction.graphics import (
     INVISIBLE_MODE,
@@ -35,7 +35,6 @@ TILING_PATTERN = 1
 WORD_SPACE = 0.2
 # Whatever pdfminer.six passes on from a PDF.
 Operand = Any
-UNDECODABLE = "\N{REPLACEMENT CHARACTER}"
 
 
 @dataclass(slots=True)
