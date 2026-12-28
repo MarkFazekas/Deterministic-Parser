@@ -316,7 +316,9 @@ Before a push, check only the project that you changed. The [push hook](#dev-loo
 npx nx run-many -t lint typecheck test -p generator-core
 ```
 
-In a pull request, CI runs the projects and end-to-end tests that the change can affect, by the project graph and the `inputs` in each `project.json`; `node tools/src/print-ci-scope.ts origin/main` prints them for your commits. A file that no project knows makes everything run, and so does a push to `main`.
+In a pull request, CI runs the projects and end-to-end tests that the change can affect, by the project graph and the `inputs` in each `project.json`; `node tools/src/print-ci-scope.ts origin/main` prints them for your commits. A file that no project knows makes everything run, and so does a push to `main`. The exceptions are the files that no test reads, such as Markdown, `cspell.json` and the `allowed.txt` of a template: only the job `repository` checks them. The list is `repositoryFiles` in [`ci-scope.ts`](tools/src/ci-scope.ts).
+
+When a change belongs to some templates only, CI leaves out the end-to-end tests of the others. It knows the tests of a template by their names, so keep to them: `invoice-wise-web-0001/` for the folder of its browser tests, `wise-web-pages.spec.ts` for its CLI tests, and its full name, such as `invoice/wise-web/0001/`, in the title of a test that runs for every template.
 
 These commands check the whole workspace and load the machine heavily:
 
@@ -359,7 +361,7 @@ Everything that shows a part of an original goes to the ignored folder `private/
 
 ## Sample pairs
 
-`npm run samples` makes the PDF of every sample pair again. It leaves a PDF alone when only its date would change. Run it after a change that alters a PDF, look at the new files and commit them. It prints what changed in each sample: text, page count, paper size, fonts, and which pages look different. The end-to-end test compares text, page count, paper size and embedded fonts with the committed PDF. It also draws both and compares every pixel. For a page that differs it saves the expected image, the actual one and their difference in `dist/test-results`; CI keeps them as the artifact `sample-differences`.
+`npm run samples` makes the PDF of every sample pair again. It leaves a PDF alone when only its date would change. Run it after a change that alters a PDF, look at the new files and commit them. It prints what changed in each sample: text, page count, paper size, fonts, and which pages look different. The end-to-end test compares text, page count, paper size and embedded fonts with the committed PDF. It also draws both and compares every pixel. For a page that differs it saves the expected image, the actual one and their difference in `dist/test-results`; CI keeps them as artifacts whose names start with `sample-differences`.
 
 To add a sample, write `samples/<name>/input.json` in the folder of the template version, next to `model`, and run the command. It becomes a test by itself. Use fictional data only.
 
