@@ -2,14 +2,18 @@
 
 import sys
 from argparse import ArgumentParser
-from collections.abc import Mapping
 from pathlib import Path
 from types import MappingProxyType
+from typing import TYPE_CHECKING
 
-from deterministic_parser.limits import DEFAULT_LIMITS
+from deterministic_parser.limits import DEFAULT_LIMITS, Limits
 from deterministic_parser.parsing import parse_pdf
 from deterministic_parser.result import serialize_result
 
+if TYPE_CHECKING:
+    from collections.abc import Mapping
+
+MEGABYTE = 1024 * 1024
 # 1 stays free, because Python itself uses it for a crash, and argparse uses 2 for a wrong call.
 EXIT_CODES: Mapping[str, int] = MappingProxyType(
     {
@@ -25,20 +29,48 @@ EXIT_CODES: Mapping[str, int] = MappingProxyType(
 
 def main() -> None:
     """Runs the command and exits with the code of its result."""
-    arguments = ArgumentParser(prog="deterministic-parser", description=__doc__)
-    commands = arguments.add_subparsers(required=True, metavar="command")
-    parse_command = commands.add_parser("parse", help="read a PDF and print the result as JSON")
-    parse_command.add_argument("file", type=Path, help="the PDF")
+    parser = _create_parser()
+    options = parser.parse_args()
+    limits = Limits(
+        max_bytes=options.max_megabytes * MEGABYTE,
+        max_pages=options.max_pages,
+        max_seconds=options.max_seconds,
+        max_memory_bytes=options.max_memory_megabytes * MEGABYTE,
+    )
     try:
-        pdf = _read_file(arguments.parse_args().file)
+        pdf = _read_file(options.file, limits)
     except OSError as error:
-        arguments.error(f"cannot open the file: {error}")
-    answer = parse_pdf(pdf)
+        parser.error(f"cannot open the file: {error}")
+    answer = parse_pdf(pdf, limits=limits)
     sys.stdout.buffer.write(f"{serialize_result(answer)}\n".encode())
     sys.exit(EXIT_CODES[answer.status])
 
 
-def _read_file(path: Path) -> bytes:
+def _create_parser() -> ArgumentParser:
+    parser = ArgumentParser(prog="deterministic-parser", description=__doc__)
+    commands = parser.add_subparsers(required=True, metavar="command")
+    command = commands.add_parser("parse", help="read a PDF and print the result as JSON")
+    command.add_argument("file", type=Path, help="the PDF")
+    limits = {
+        "--max-megabytes": DEFAULT_LIMITS.max_bytes // MEGABYTE,
+        "--max-pages": DEFAULT_LIMITS.max_pages,
+        "--max-seconds": DEFAULT_LIMITS.max_seconds,
+        "--max-memory-megabytes": DEFAULT_LIMITS.max_memory_bytes // MEGABYTE,
+    }
+    for name, default in limits.items():
+        description = f"default: {default}"
+        command.add_argument(name, type=_positive_number, default=default, metavar="N", help=description)
+    return parser
+
+
+def _positive_number(text: str) -> int:
+    number = int(text)
+    if number < 1:
+        raise ValueError(text)
+    return number
+
+
+def _read_file(path: Path, limits: Limits) -> bytes:
     with path.open("rb") as pdf:
         # One byte over the limit is enough to refuse a huge file without loading it.
-        return pdf.read(DEFAULT_LIMITS.max_bytes + 1)
+        return pdf.read(limits.max_bytes + 1)

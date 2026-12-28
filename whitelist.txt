@@ -2,9 +2,13 @@ chdir
 dup
 dup2
 fdopen
+fromhex
 ljust
+lzw
+lzwdecode
 metavar
 objid
+param
 pathsep
 pdfdocument
 pdfexceptions

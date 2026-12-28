@@ -18,7 +18,7 @@ npx playwright install --only-shell chromium
 
 In a new terminal, run `nvm use` first. `npm ci` refuses an unsupported Node version. The last command downloads the Chromium version that belongs to the installed Playwright; repeat it after an update of Playwright.
 
-The parser needs [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs the Python version and the packages by itself on the first `uv run`. Python 3.11 to 3.14 works; `.python-version` has the default.
+The parser needs [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs the Python version and the packages by itself on the first `uv run`. It runs on Python 3.14.
 
 ## Run the parser
 
@@ -48,7 +48,7 @@ from deterministic_parser import parse_pdf, serialize_result
 print(serialize_result(parse_pdf(pdf)))
 ```
 
-Each PDF is read in a process of its own, so that a file that hangs or crashes cannot harm the caller. The limits are 10 MB, 100 pages, 30 seconds and 1 GB of memory; `Limits` changes them. Only Linux enforces the limit of the memory.
+Each PDF is read in a process of its own, so that a file that hangs or crashes cannot harm the caller. The limits are 10 MB, 250 pages, 60 seconds and 1 GB of memory. The caller can raise each: with the `limits` parameter of `parse_pdf`, or with the options `--max-megabytes`, `--max-pages`, `--max-seconds` and `--max-memory-megabytes` of the command. Only Linux enforces the limit of the memory.
 
 ## Run the CLI
 
@@ -186,7 +186,7 @@ To add an app, change only `apps/site` (copy the build in `project.json`, link i
 
 The tests of the renderer, the CLI and the UI need the Chromium of the [setup](#set-up). In the browser tests, import `test` from `apps/generator-ui-e2e/src/test.ts`: it fails any test whose page contacts another origin, leaves something in the browser or reports an error.
 
-`npx nx test parser` checks one project, and `UV_PYTHON=3.11` in front of a command runs it on another Python version. The Python lint configuration is in `pyproject.toml` and `.flake8`; it is taken over from [ApplicantFilterSystemO](https://github.com/MarkFazekas/ApplicantFilterSystemO/tree/main/manager_backend). `uv run ruff format .` formats the Python code. flake8 checks the spelling of names too: add a new correct word to `whitelist.txt`.
+`npx nx test parser` checks one project. The Python lint configuration is in `pyproject.toml` and `.flake8`; it is taken over from [ApplicantFilterSystemO](https://github.com/MarkFazekas/ApplicantFilterSystemO/tree/main/manager_backend). `uv run ruff format .` formats the Python code. flake8 checks the spelling of names too: add a new correct word to `whitelist.txt`.
 
 Lint only through Nx: `npm run lint`, or `npx nx lint generator-core` for one project. Plain `eslint` can silently skip the boundary rule.
 

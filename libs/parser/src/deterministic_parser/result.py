@@ -1,11 +1,13 @@
 """The answer of the parser: one envelope for every status."""
 
-from collections.abc import Mapping
 from enum import StrEnum
 from types import MappingProxyType
-from typing import Annotated, Literal
+from typing import TYPE_CHECKING, Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, SerializeAsAny, WithJsonSchema, computed_field
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
 
 
 class UnreadableReason(StrEnum):

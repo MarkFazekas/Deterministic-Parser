@@ -3,11 +3,10 @@
 import os
 import subprocess
 import sys
-from collections.abc import Callable
 from importlib import import_module
 from pathlib import Path
 from time import monotonic, sleep
-from typing import TypeVar
+from typing import TYPE_CHECKING
 
 import pytest
 from checks import assert_unreadable
@@ -22,6 +21,9 @@ from deterministic_parser import (
 )
 from made_pdfs import HELLO, make_hanging_pdf, make_pdf
 
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
 MEGABYTE = 1024 * 1024
 HELLO_PDF = make_pdf(HELLO)
 HANGING_CALLER = """
@@ -29,7 +31,6 @@ import pathlib, sys
 from deterministic_parser import Limits, parse_pdf
 parse_pdf(pathlib.Path(sys.argv[1]).read_bytes(), limits=Limits(max_seconds=2))
 """
-Found = TypeVar("Found")
 
 
 class CrashingLibrary(SchemaLibrary):
@@ -131,7 +132,9 @@ def test_memory_limit() -> None:
 
 
 def test_limits_by_default() -> None:
-    assert Limits(max_seconds=30, max_memory_bytes=1024 * MEGABYTE) == DEFAULT_LIMITS
+    gigabyte = 1024 * MEGABYTE
+
+    assert Limits(10 * MEGABYTE, 250, 60, max_memory_bytes=gigabyte) == DEFAULT_LIMITS
 
 
 def test_system_without_limits_works(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -149,7 +152,7 @@ def is_running(process: str) -> bool:
     return Path("/proc", process).exists()
 
 
-def wait_for(find: Callable[[], Found]) -> Found:
+def wait_for[Found](find: Callable[[], Found]) -> Found:
     end = monotonic() + 20
     while monotonic() < end:
         found = find()

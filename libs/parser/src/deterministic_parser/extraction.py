@@ -1,19 +1,22 @@
 """Reads the raw content of a PDF. Only this module knows pdfplumber and the pdfminer.six below it."""
 
-from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from io import BytesIO
+from typing import TYPE_CHECKING
 
 import pdfplumber
+from pdfminer import lzw, settings
 from pdfminer import pdftypes as pdf_objects
-from pdfminer import settings
 from pdfminer.pdfdocument import PDFEncryptionError
 from pdfminer.pdfexceptions import PDFException
 from pdfminer.psparser import literal_name
 from pdfplumber.utils.exceptions import PdfminerException
 
 from deterministic_parser.result import UnreadableReason
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 
 class ExtractionError(Exception):
@@ -94,8 +97,25 @@ def _refuse_corrupt_data(data: bytes) -> bytes:
     raise PDFException(message)
 
 
-# It is used for everything that pdfminer.six decompresses, also for forms, fonts and the objects themselves.
+class _StrictLzwDecoder(lzw.LZWDecoder):
+    """Refuses corrupt data, where the original decoder ends without a word."""
+
+    def feed(self, code: int) -> bytes:
+        """Decodes one code."""
+        try:
+            return super().feed(code)
+        except lzw.CorruptDataError as error:
+            message = f"LZW code {code} is not in the table"
+            raise PDFException(message) from error
+
+
+def _decode_lzw(data: bytes) -> bytes:
+    return b"".join(_StrictLzwDecoder(BytesIO(data)).run())
+
+
+# They are used for everything that pdfminer.six decompresses, also for forms, fonts and the objects themselves.
 pdf_objects.decompress_corrupted = _refuse_corrupt_data
+pdf_objects.lzwdecode = _decode_lzw  # type: ignore[attr-defined]  # pdftypes calls it by this name
 
 
 @contextmanager

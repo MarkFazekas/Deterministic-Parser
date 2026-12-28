@@ -11,6 +11,8 @@ from made_pdfs import DRAWING, FORM, HELLO, encrypt, make_pdf, make_stream
 MEGABYTE = 1024 * 1024
 CORRUPT = b"broken%b" % zlib.compress(HELLO)
 HELLO_PDF = make_pdf(HELLO)
+# Codes of 9 bits: clear the table, B, and 400, which is not in the table yet.
+CORRUPT_LZW = bytes.fromhex("8010b200")
 
 
 def test_unknown_layout() -> None:
@@ -30,9 +32,9 @@ def test_no_readable_text(drawing: bytes) -> None:
         (HELLO_PDF[:400], UnreadableReason.DAMAGED),
         (encrypt(HELLO_PDF, "secret"), UnreadableReason.ENCRYPTED),
         (HELLO_PDF + bytes(10 * MEGABYTE), UnreadableReason.TOO_LARGE),
-        (make_pdf(*repeat(HELLO, 101)), UnreadableReason.TOO_MANY_PAGES),
+        (make_pdf(*repeat(HELLO, 251)), UnreadableReason.TOO_MANY_PAGES),
     ],
-    ids=["empty", "not a PDF", "cut off", "encrypted", "over 10 MB", "over 100 pages"],
+    ids=["empty", "not a PDF", "cut off", "encrypted", "over 10 MB", "over 250 pages"],
 )
 def test_unreadable_file(pdf: bytes, reason: UnreadableReason) -> None:
     assert_unreadable(pdf, reason)
@@ -40,8 +42,8 @@ def test_unreadable_file(pdf: bytes, reason: UnreadableReason) -> None:
 
 def test_file_at_the_limits_is_read() -> None:
     size = 10 * MEGABYTE
-    filler = make_stream(bytes(size - 50_000))
-    pdf = make_pdf(*repeat(HELLO, 100), extra={1000: filler})
+    filler = make_stream(bytes(size - 100_000))
+    pdf = make_pdf(*repeat(HELLO, 250), extra={1000: filler})
 
     assert parse_pdf(pdf.ljust(size)) == UnknownLayout()
 
@@ -65,12 +67,13 @@ def test_document_without_a_page_is_damaged() -> None:
     ("resources", "extra"),
     [
         (DRAWING, {1000: make_stream(CORRUPT, b"%b /Filter /FlateDecode" % FORM)}),
+        (DRAWING, {1000: make_stream(CORRUPT_LZW, b"%b /Filter /LZWDecode" % FORM)}),
         (DRAWING, {1000: make_stream(b"/X0 Do", b"%b /Resources << /XObject << /X0 1001 0 R >> >>" % FORM)}),
         (DRAWING, {1000: make_stream(HELLO, b"/Type /XObject /Subtype /Form")}),
         (DRAWING, {}),
         (b"/Font << /F1 1000 0 R >>", {}),
     ],
-    ids=["corrupt", "nested and missing", "without a size", "missing", "missing font"],
+    ids=["corrupt", "corrupt LZW", "nested and missing", "without a size", "missing", "missing font"],
 )
 def test_lost_resource_is_damage(resources: bytes, extra: dict[int, bytes]) -> None:
     drawing = b"%b /X0 Do" % HELLO

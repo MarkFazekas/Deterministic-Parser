@@ -1,9 +1,13 @@
 """Reads one PDF with a library, without any protection against a file that hangs or crashes."""
 
+from typing import TYPE_CHECKING
+
 from deterministic_parser.extraction import ExtractionError, extract
-from deterministic_parser.library import SchemaLibrary
-from deterministic_parser.limits import Limits
 from deterministic_parser.result import NoReadableText, ParseResult, UnknownLayout, UnreadableFile
+
+if TYPE_CHECKING:
+    from deterministic_parser.library import SchemaLibrary
+    from deterministic_parser.limits import Limits
 
 
 def read_pdf(

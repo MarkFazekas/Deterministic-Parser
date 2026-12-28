@@ -6,11 +6,15 @@ import sys
 from contextlib import suppress
 from importlib import import_module
 from math import ceil
-from types import ModuleType
+from typing import TYPE_CHECKING
 
 from deterministic_parser.engine import read_pdf
-from deterministic_parser.limits import Limits
 from deterministic_parser.result import ParseResult, UnreadableFile, UnreadableReason
+
+if TYPE_CHECKING:
+    from types import ModuleType
+
+    from deterministic_parser.limits import Limits
 
 STDOUT = 1
 STDERR = 2

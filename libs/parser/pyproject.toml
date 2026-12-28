@@ -2,7 +2,7 @@
 name = "deterministic-parser"
 version = "0.0.0"
 description = "Turns born-digital PDFs into structured data with a library of versioned schemas"
-requires-python = ">=3.11,<3.15"
+requires-python = ">=3.14"
 license = "LicenseRef-Proprietary"
 classifiers = ["Private :: Do Not Upload"]
 dependencies = ["pdfplumber==0.11.11", "pydantic==2.14.4"]

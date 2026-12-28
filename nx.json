@@ -17,8 +17,7 @@
       "{workspaceRoot}/.python-version",
       "{workspaceRoot}/pyproject.toml",
       "{workspaceRoot}/uv.lock",
-      "{workspaceRoot}/whitelist.txt",
-      { "env": "UV_PYTHON" }
+      "{workspaceRoot}/whitelist.txt"
     ],
     "production": [
       "default",
