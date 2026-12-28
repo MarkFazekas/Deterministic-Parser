@@ -3,10 +3,9 @@
 import re
 from dataclasses import dataclass
 from decimal import Decimal
-from types import MappingProxyType
 from typing import NamedTuple
 
-from deterministic_parser.schemas.currencies import CODES, count_usual_decimals, find_currency
+from deterministic_parser.schemas.currencies import count_usual_decimals, find_currency
 from deterministic_parser.schemas.sums import count_decimals
 
 # Thousands are always separated.
@@ -25,8 +24,6 @@ YEN = "¥"
 # The code of the currency is printed only behind the last amount, and only with this sign.
 DOLLAR_CODE = "USD"
 DOLLAR = ("$", DOLLAR_CODE)
-# Symbols of a single currency that the shared list does not have.
-OWN_SYMBOLS = MappingProxyType({LATE_SYMBOL: "HUF", "S$": "SGD"})
 USUAL_DECIMALS = 2
 
 
@@ -87,9 +84,9 @@ def find_document_currency(text: str) -> Currency | None:
     if money is None:
         return None
     symbol, _, code = money
-    printed = code or OWN_SYMBOLS.get(symbol, symbol)
+    printed = code or symbol
     has_right_code = not code or (symbol, code) == DOLLAR
-    is_unknown = printed.isalpha() and printed not in CODES
+    is_unknown = printed.isalpha() and find_currency(printed) is None
     if is_unknown or not has_right_code:
         return None
     return Currency(symbol, printed)

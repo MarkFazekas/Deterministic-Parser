@@ -1,11 +1,14 @@
 """Reads made-up invoices for the tests of Invoice / Hotmart."""
 
 from dataclasses import replace
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from checks import parse_as
 from deterministic_parser import SHIPPED_LIBRARY, Complete, Incomplete
 from made_course_invoices import CourseInvoice, make_invoice
+
+if TYPE_CHECKING:
+    from made_course_invoices import MadeItem
 
 PLAIN = CourseInvoice()
 
@@ -13,6 +16,26 @@ PLAIN = CourseInvoice()
 def vary(**changes: Any) -> CourseInvoice:  # noqa: ANN401 -- the fields have different types
     """Changes some fields of the plain invoice."""
     return replace(PLAIN, **changes)
+
+
+def make_totals(total: str, zero: str) -> tuple[tuple[str, str], ...]:
+    """Makes the totals of an invoice without tax and fee."""
+    return (
+        ("Subtotal", total),
+        ("VAT Total  (0.00%)", zero),
+        ("Installment fee", zero),
+        ("Amount is paid in full", total),
+    )
+
+
+def with_symbol(symbol: str, amount: str) -> CourseInvoice:
+    """Makes an invoice with one item whose amounts have another symbol."""
+    _, point, decimals = amount.partition(".")
+    zeros = "0" * len(decimals)
+    printed = f"{symbol} {amount}"
+    item: MadeItem = ("1", ("Clay",), "1", printed, printed)
+    totals = make_totals(printed, f"{symbol} 0{point}{zeros}")
+    return vary(items=(item,), totals=totals, small=())
 
 
 def read_complete(invoice: CourseInvoice) -> Complete:

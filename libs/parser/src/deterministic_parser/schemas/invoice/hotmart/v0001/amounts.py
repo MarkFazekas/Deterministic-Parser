@@ -5,7 +5,7 @@ from decimal import Decimal
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.currencies import count_usual_decimals, find_currency
+from deterministic_parser.schemas.currencies import find_currency, list_possible_decimals
 from deterministic_parser.schemas.money import SYMBOL
 from deterministic_parser.schemas.sums import count_decimals
 
@@ -68,7 +68,7 @@ def find_style(total: str) -> Style | None:
         return None
     decimals = count_decimals(money.amount)
     currency = find_currency(money.symbol)
-    possible = (count_usual_decimals(currency),) if currency else POSSIBLE_DECIMALS
+    possible = list_possible_decimals(currency) if currency else POSSIBLE_DECIMALS
     return Style(money.symbol, decimals) if decimals in possible else None
 
 
