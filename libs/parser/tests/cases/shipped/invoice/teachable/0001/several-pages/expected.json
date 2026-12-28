@@ -1,0 +1,52 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "teachable",
+    "version": "0001"
+  },
+  "data": {
+    "contact_name": "Casey Example",
+    "contact_email": "casey@northfield.example.com",
+    "buyer": "Northfield Test Industries Inc.\nDepartment 01\nDepartment 02\nDepartment 03\nDepartment 04\nDepartment 05\nDepartment 06\nDepartment 07\nDepartment 08\nDepartment 09\nDepartment 10\nDepartment 11\nDepartment 12\nDepartment 13\nDepartment 14\nDepartment 15\nDepartment 16\nDepartment 17\nDepartment 18\nDepartment 19\nDepartment 20\nDepartment 21\nDepartment 22\nDepartment 23\nDepartment 24\nDepartment 25\nDepartment 26\nDepartment 27\nDepartment 28\nDepartment 29\nDepartment 30\nDepartment 31\nDepartment 32\nDepartment 33\nDepartment 34\nDepartment 35\nDepartment 36\nDepartment 37\nDepartment 38\nDepartment 39\nDepartment 40\nDepartment 41\nDepartment 42\nDepartment 43\nDepartment 44\nDepartment 45\nDepartment 46\nDepartment 47\nDepartment 48\nDepartment 49\nDepartment 50\nDepartment 51\nDepartment 52\nDepartment 53\nDepartment 54\nDepartment 55\nDepartment 56\nDepartment 57\nDepartment 58\nDepartment 59\nDepartment 60\nDepartment 61\nDepartment 62\nDepartment 63\nDepartment 64",
+    "buyer_tax_id": "XX000000200",
+    "delivery_address": "Building 01\nBuilding 02\nBuilding 03\nBuilding 04\nBuilding 05\nBuilding 06\nBuilding 07\nBuilding 08\nBuilding 09\nBuilding 10\nBuilding 11\nBuilding 12\nBuilding 13\nBuilding 14\nBuilding 15\nBuilding 16\nBuilding 17\nBuilding 18\nBuilding 19\nBuilding 20\nBuilding 21\nBuilding 22\nBuilding 23\nBuilding 24\nBuilding 25\nBuilding 26\nBuilding 27\nBuilding 28\nBuilding 29\nBuilding 30\nBuilding 31\nBuilding 32\nBuilding 33\nBuilding 34\nBuilding 35\nBuilding 36\nBuilding 37\nBuilding 38\nBuilding 39\nBuilding 40\nBuilding 41\nBuilding 42",
+    "invoice_number": "20417",
+    "purchase_date": "2027-03-09",
+    "issue_date": "2027-03-11",
+    "payment_method": "Visa- *0000\nCasey Example",
+    "product": "Watercolour Basics",
+    "product_id": "20001",
+    "price": "64",
+    "discount_code": "WELCOME",
+    "discount": "-12.80",
+    "subtotal": "51.20",
+    "tax_rate": "20.0",
+    "tax": "10.24",
+    "total": "61.44",
+    "currency": "USD",
+    "currency_symbol": "$",
+    "school": "Brightwater Art School",
+    "provider": "Brightwater Widgets LLC",
+    "supplier": "Teachable\nOffice 01\nOffice 02\nOffice 03\nOffice 04\nOffice 05\nOffice 06\nOffice 07\nOffice 08\nOffice 09\nOffice 10\nOffice 11\nOffice 12",
+    "supplier_tax_id": "EX000000014"
+  },
+  "variable_texts": [
+    {
+      "name": "heading",
+      "text": "Thanks for purchasing Watercolour Basics"
+    },
+    {
+      "name": "school_on_top",
+      "text": "Brightwater Art School"
+    },
+    {
+      "name": "contact_note",
+      "text": "Questions about this payment? Contact Brightwater Art School"
+    },
+    {
+      "name": "copyright",
+      "text": "© Brightwater Widgets LLC"
+    }
+  ]
+}
