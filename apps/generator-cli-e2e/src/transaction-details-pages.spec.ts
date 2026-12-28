@@ -1,0 +1,29 @@
+import { expect, test } from '@playwright/test';
+
+import { joinPages, makeItems, renderPages } from './page-breaks.ts';
+
+const document = {
+  template: 'invoice/transaction-details/0001',
+  currency: 'USD',
+  sellerName: 'Brightwater Art School',
+  helpNote: 'Help starts\nsecond line\nthird line\nHelp ends',
+};
+
+// The sum has to stay with the last item, and each heading with the first row below it.
+const blocks =
+  /^Item ID Item name Quantity Price Subtotal$|^Item (\d+) starts\nsecond line\n[^]*?^Item \1 ends$(?:\nPurchase Total \$.*)?|^Amount details\nItem Subtotal\nPurchase Total .*$|^Customer details\nContact information\nBrightwater Art School$|^Need help\? Help starts\n[^]*?^Help ends$/gm;
+
+// A page holds fewer than 24 of these items, so every block meets the end of a page.
+for (const firstCount of [1, 9, 17]) {
+  const counts = Array.from({ length: 8 }, (_, index) => firstCount + index);
+
+  test(`payments for ${String(firstCount)} to ${String(firstCount + 7)} items split no block`, async ({}, testInfo) => {
+    for (const count of counts) {
+      const pages = await renderPages({ ...document, items: makeItems(count) }, testInfo.outputPath(String(count)));
+
+      const items = Array.from({ length: count }, (_, index) => String(index + 1));
+      expect(pages.filter((page) => page.startsWith('Purchase Total'))).toEqual([]);
+      expect(joinPages(pages, blocks, 'Item')).toEqual([...items, 'Amount', 'Customer', 'Need']);
+    }
+  });
+}

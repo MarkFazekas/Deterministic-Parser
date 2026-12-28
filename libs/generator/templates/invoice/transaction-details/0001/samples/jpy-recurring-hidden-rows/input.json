@@ -1,0 +1,28 @@
+{
+  "template": "invoice/transaction-details/0001",
+  "currency": "JPY",
+  "settings": {
+    "purchaseTotal": "hidden",
+    "showZeroRows": false
+  },
+  "providerName": "Example Pay",
+  "title": "Recurring Sent",
+  "transactionDate": "2027-12-22",
+  "transactionTime": "12:00:30",
+  "timeZone": "PDT",
+  "transactionId": "00EXAMPLE00000004",
+  "transactionStatus": "Completed",
+  "billingAgreementId": "B-00EXAMPLE0000004",
+  "reason": "Billing Agreement",
+  "items": [
+    {
+      "productNumber": "SUB-24",
+      "description": "Drawing course, two years",
+      "unitCost": "17800",
+      "quantity": "1"
+    }
+  ],
+  "shipping": "650",
+  "agreementNote": "View the terms of this agreement",
+  "sellerName": "Brightwater Art School"
+}

@@ -1,0 +1,47 @@
+{
+  "template": "invoice/transaction-details/0001",
+  "currency": "EUR",
+  "settings": {
+    "purchaseTotal": "plain"
+  },
+  "providerName": "ExamplePayWithAVeryLongNameThatHasNoSpaces",
+  "title": "Payment sent to TheBrightwaterSchoolOfDrawingPaintingPrintingAndPotteryForChildrenAndAdults Limited",
+  "transactionDate": "2027-10-28",
+  "transactionTime": "23:59:59",
+  "timeZone": "Example Standard Time",
+  "transactionType": "CheckoutWithAnUnusuallyLongNameOfItsKind",
+  "transactionId": "00EXAMPLE0000000500EXAMPLE00000005",
+  "transactionStatus": "CompletedAfterAnAdditionalCheck",
+  "invoiceId": "rExampleExampleExampleExampleExampleExample",
+  "billingAddress": "NorthfieldTestIndustriesAndPartnersWorldwideIncorporatedWithAnExceptionallyLongNameThatDoesNotFitOnOneLineOfThisPageAtAll\nTest Springs",
+  "addressStatus": "Confirmed",
+  "activities": [
+    {
+      "date": "2027-10-28",
+      "type": "AuthorizationToTheBrightwaterSchoolOfDrawingAndPainting",
+      "details": "WaitingForConfirmation",
+      "grossAmount": "987654321098.76",
+      "feeAmount": "987654321098.76"
+    }
+  ],
+  "items": [
+    {
+      "productNumber": "EXAMPLE-ART-SUPPLIES-0001-BLUE",
+      "description": "UltramarineBlueAcrylicPaintInAResealableAluminiumTubeWithAWideCap and a second, quite long description that needs several lines of its column",
+      "unitCost": "2468.15",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "2",
+      "description": "The largest numbers",
+      "unitCost": "987654321098.76",
+      "quantity": "1.123456"
+    }
+  ],
+  "sellerName": "TheBrightwaterSchoolOfDrawingPaintingPrintingAndPotteryForChildrenAndAdults Limited",
+  "sellerWebsite": "https://brightwater.example.com/a-very-long-address-a-very-long-address-a-very-long-address-a-very-long-address-a-very-long-address-a-very-long-address-a-very-long-address-",
+  "sellerEmail": "the.office.of.the.school.of.drawing.and.painting@brightwater.example.com",
+  "receiverStatus": "Non-US - Verified",
+  "helpNote": "Ask Example Pay about this payment on its help page, or report a problem with the seller. Ask Example Pay about this payment on its help page, or report a problem with the seller. Ask Example Pay about this payment on its help page, or report a problem with the seller. Thank you.",
+  "memo": "WatercolourWatercolourWatercolourWatercolourWatercolourWatercolourWatercolourWatercolourWatercolourWatercolourWatercolourWatercolourWatercolourWatercolour"
+}
