@@ -39,16 +39,16 @@ The page is an Angular component with its own fields, built with [signal forms](
 
 ## Add a template version
 
-1. Copy the project files of an existing model. Change the name in `project.json` and `vitest.config.mts`, and the `template:` tag in `project.json`.
-2. Add its import path to `tsconfig.base.json`, and the template to the list in [`templates.ts`](../core/src/lib/templates.ts).
+1. Run `npm run -s dev-loop -- scaffold invoice/acme/0001` with the new name. It writes the project files, a model that prints only a heading, a test and a sample.
+2. It also adds the import path to `tsconfig.base.json` and the template to [`templates.ts`](../core/src/lib/templates.ts) and its test. Nothing else has to be registered for the CLI.
 3. Add [sample pairs](../../../README.md#sample-pairs) in `samples` next to `model`: only required fields, every field with a logo, long unbroken words, each setting, currencies with 0, 2 and 3 decimals, and one named `several-pages`, which is also printed without backgrounds.
-4. Test calculation, formats and validation in the model, and the filled document in the core, with its order, hostile text and valid HTML. Test the page breaks in [`generator-cli-e2e`](../../../apps/generator-cli-e2e/src/wise-classic-pages.spec.ts). The tests of the core and the CLI that list all templates need the new name.
+4. Test calculation, formats and validation in the model, and the order of the filled document in the core. Test the page breaks in [`generator-cli-e2e`](../../../apps/generator-cli-e2e/src/wise-classic-pages.spec.ts). Valid HTML, hostile text in every field and the descriptions of the fields are tested for all templates in [`every-template.spec.ts`](../../../apps/generator-cli-e2e/src/every-template.spec.ts), with the sample that has the most fields.
 5. For the UI, copy a `page` in the same way and add it to [`template-pages.ts`](../../../apps/generator-ui/src/app/template-pages.ts). Test it with `OpenForm` of `@generator/form/testing`, and in the browser, in a folder of [`generator-ui-e2e`](../../../apps/generator-ui-e2e/src/invoice-wise-classic-0001). Test there only what the page has of its own, and every sample; the tests of Wise Web cover the shared parts and the shell.
 6. A page that must not be published goes into `localPages` of `template-pages.ts` instead, and its name into [`unpublished-templates.ts`](../core/src/lib/unpublished-templates.ts). Its browser tests set `baseURL` to `localUi`, as those of Card Payment do.
 
 ## Copy an original
 
-- Measure a PDF of the original: baselines, fills and widths. If there is only a Word file, LibreOffice makes one, with the original fonts at hand; without them the lines break elsewhere. Then compare the baselines of a sample with the same texts.
+- Measure a PDF of the original with `npm run -s dev-loop -- measure`: baselines, fills and widths. `compare` checks ours against it. If there is only a Word file, LibreOffice makes one, with the original fonts at hand; without them the lines break elsewhere. Then compare the baselines of a sample with the same texts.
 - Look for mixed fonts: Wise Classic prints some numbers in Roboto and the others in Arial.
 - Give an optional part a minimum height where the rest must keep its place without it.
 - Decide what happens to the longest number that the input schema allows, because a column of the original may be only 48 pt wide.

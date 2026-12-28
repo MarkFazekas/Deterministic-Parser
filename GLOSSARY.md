@@ -14,6 +14,10 @@ _Avoid_: Category
 The work of extending the templates and the schema library when a PDF cannot be parsed completely. A human can do all of it; AI is optional.
 _Avoid_: AI loop
 
+**Layout**:
+What the documents of one design have in common: fixed texts, places and fonts. A template makes documents of one layout, and a schema reads them. One billing program can give many issuers the same layout.
+_Avoid_: Design family, issuer
+
 **Invoice kind**:
 What an invoice is for, such as a normal invoice or a credit note. It is a level below the document type.
 _Avoid_: Invoice type, document type

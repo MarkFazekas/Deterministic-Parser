@@ -231,6 +231,11 @@ export default defineConfig([
     },
   },
 
+  {
+    files: ['apps/dev-loop/**/*.ts'],
+    rules: { 'id-length': ['error', { min: 2, max: 50, exceptions: ['_', 'x', 'y'] }] }, // Coordinates on a page.
+  },
+
   // Browser globals that a forgotten variable would silently read.
   ...forFiles(filesOf(projects, ['app', 'page', 'form', 'parser-app'], 'ts'), [
     rxjsX.configs.strict,

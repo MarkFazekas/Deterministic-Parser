@@ -47,8 +47,9 @@ function failToAccess(): never {
   throw new Error('no such file');
 }
 
-const validTemplates =
-  'Valid templates: invoice/wise-classic/0001, invoice/wise-web/0001, transaction-statement/card-payment/0001';
+const validTemplates = `Valid templates: ${listTemplates()
+  .map((template) => formatTemplateId(template))
+  .join(', ')}`;
 const invoice = { template: 'invoice/wise-web/0001', currency: 'USD' };
 
 describe('list', () => {
