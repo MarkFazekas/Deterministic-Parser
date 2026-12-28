@@ -41,3 +41,43 @@ export function findOriginalFontSamples(): OriginalFontSample[] {
     .filter(({ name }) => originalFontSamples.has(name))
     .map((sample) => ({ ...sample, originalPdf: path.join(path.dirname(sample.pdf), 'output-arial.pdf') }));
 }
+
+/** What a user changes in the print dialog of the browser. */
+export interface PrintSettings {
+  /** 1 is the original size. */
+  readonly scale?: number;
+  /** All four margins in millimetres, instead of those of the document. */
+  readonly margin?: number;
+  readonly hasHeaderAndFooter?: boolean;
+}
+
+/** A sample pair with a second PDF, printed as the browser prints the document of the UI. */
+export interface BrowserSample extends SamplePair {
+  readonly browserPdf: string;
+  readonly settings: PrintSettings;
+}
+
+/** The PDFs printed by a browser: the sample, the end of the file name, and the settings of the print dialog. */
+const browserPrints: readonly (readonly [sample: string, suffix: string, settings: PrintSettings])[] = [
+  ['standard', '', {}],
+  ['standard', '-scale-80', { scale: 0.8 }],
+  ['standard', '-margins', { margin: 10 }],
+  // With the narrow margins of the document, Chromium leaves its header and footer out.
+  ['standard', '-header-footer', { margin: 10, hasHeaderAndFooter: true }],
+  ['several-pages', '-scale-80', { scale: 0.8 }],
+  ['several-pages', '-header-footer', { margin: 10, hasHeaderAndFooter: true }],
+];
+
+/** Finds the samples of Wise Web that also have PDFs printed by a browser. */
+export function findBrowserSamples(): BrowserSample[] {
+  const samples = findSamples();
+  return browserPrints.flatMap(([sampleName, suffix, settings]) =>
+    samples
+      .filter(({ name }) => name === `invoice/wise-web/0001/samples/${sampleName}`)
+      .map((sample) => ({
+        ...sample,
+        browserPdf: path.join(path.dirname(sample.pdf), `output-browser${suffix}.pdf`),
+        settings,
+      })),
+  );
+}
