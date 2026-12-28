@@ -1,0 +1,47 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "digistore24",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "invoice_number": "INV-2027-0418",
+    "issue_date": "2027-03-14",
+    "currency": "JPY",
+    "total": "2676",
+    "seller_name": "Brightwater Courses",
+    "seller_details": "Brightwater Courses",
+    "buyer": "Northfield Test Industries Inc.",
+    "items": [
+      {
+        "description": "Measured work",
+        "unit_price": "1234.5",
+        "quantity": "1.5",
+        "total_price": "1852"
+      },
+      {
+        "description": "Paper",
+        "unit_price": "310.25",
+        "quantity": "3",
+        "total_price": "931"
+      }
+    ],
+    "discount": "-350",
+    "net_sum": "2433",
+    "tax_rate": "10",
+    "tax": "243",
+    "service_date": "2027-03-13"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1/1"
+    },
+    {
+      "name": "sender",
+      "text": "Brightwater Courses"
+    }
+  ]
+}

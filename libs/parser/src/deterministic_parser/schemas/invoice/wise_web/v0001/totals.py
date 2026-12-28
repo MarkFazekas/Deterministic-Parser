@@ -6,23 +6,23 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Label, SchemaError
-from deterministic_parser.schemas.currencies import find_currency
+from deterministic_parser.schemas.currencies import derive_currency, find_currency
 from deterministic_parser.schemas.invoice.wise_web.v0001.lines import take_lines
-from deterministic_parser.schemas.invoice.wise_web.v0001.sums import Sums, count_decimals
 from deterministic_parser.schemas.money import (
     Money,
     parse_money,
     parse_number,
     parse_percentage,
 )
+from deterministic_parser.schemas.sums import Sums, count_decimals
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping, Sequence
     from decimal import Decimal
 
     from deterministic_parser.schema import Document, Text
-    from deterministic_parser.schemas.invoice.wise_web.v0001.sums import ItemAmounts
     from deterministic_parser.schemas.invoice.wise_web.v0001.table import Table
+    from deterministic_parser.schemas.sums import ItemAmounts
 
 TOTAL = Label("total", "INVOICE TOTAL")
 TAX_RATE = "tax_rate"
@@ -198,12 +198,7 @@ def _read_total(document: Document, total: Total) -> None:
     if not document.label_by_place(total.label, TOTAL):
         return
     _read_number(document, "total", total.amount, number)
-    document.data.derive("currency_symbol", symbol)
-    if total.currency:
-        document.data.derive("currency", total.currency)
-        return
-    message = f'"{symbol}" does not say for certain which currency it is, so the currency is empty.'
-    document.warn("ambiguous_currency", message, total.amount.page)
+    derive_currency(document, symbol, total.amount.page)
 
 
 def _read_number(document: Document, name: str, amount: Text, number: Decimal) -> None:

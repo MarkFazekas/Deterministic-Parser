@@ -14,7 +14,7 @@ schemas/
         schema.py           output model and `read`
 ```
 
-`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that several schemas share goes into a module beside them, not into a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, and [`spacing.py`](spacing.py) measures the distances between lines. A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
+`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that several schemas share goes into a module beside them, not into a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the amounts of an invoice add up, and [`spacing.py`](spacing.py) measures the distances between lines. A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
 
 Import from `deterministic_parser.schema` and Pydantic only. Never import pdfplumber.
 
@@ -96,7 +96,7 @@ Declare all labels in `Schema(labels=...)`; using another one is an error. `labe
 
 ## Tables
 
-`Columns` finds the columns by the line with their headers. A cell belongs to the column whose header has the same left edge or the same right edge, so amounts that are aligned to the right need nothing special. A cell that reaches below two headers is in no column and stays a leftover, because two values that nearly touch look like one cell. So does a cell that has no edge in common with its header. Read such a layout with `within`.
+`Columns` finds the columns by the line with their headers. A cell belongs to the column whose header has the same left edge or the same right edge, so amounts that are aligned to the right need nothing special. A cell that reaches below two headers is in no column and stays a leftover, because two values that nearly touch look like one cell. So does a cell that has no edge in common with its header. Read such a layout with `within`: cut each line at the edge at which its column is aligned, and refuse it if the gap there is not wider than that between two words, as [Wise Classic](invoice/wise_classic/v0001/words.py) does.
 
 An item may take several lines and continue on the next page, below a repeated header. Collect its lines first, and then read them together:
 
@@ -124,6 +124,8 @@ The tiny schema of [River Bank](../../../tests/tiny_schemas/bank_statement/river
 
 - Never guess. If neither the place nor the wording says for certain what a text is, do not claim it. A leftover is a good answer, and wrong data is not.
 - Never claim "everything else" as variable text. It would hide what the schema does not understand.
+- Start a row only if it has all the parts that the layout always prints. A lone number in the column of the amounts is no item.
+- `pick` only puts parts of the same page together. Parts of another page give wrong letters, without an error.
 - Rely on relative places, such as below the header or left of the amount. Exact coordinates and font names differ between producers.
 - A browser can add a header and a footer to each page, and prints a document at any scale. Leave out its lines before you read a list or a text that may continue on the next page, with [`browser.py`](browser.py), as [Wise Web](invoice/wise_web/v0001/schema.py) does. It returns them as variable text only if their place in the margin of the page is certain, and leaves them as leftovers otherwise. Their size does not tell them apart, because a scaled text can have the same.
 - Claiming a character twice, a field that the model does not have, and any error make the schema fail. What it had read until then is in the result.
