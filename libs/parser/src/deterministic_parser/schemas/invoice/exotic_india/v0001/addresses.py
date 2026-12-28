@@ -3,7 +3,12 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.exotic_india.v0001.frame import SPACED_EDGE, USUAL_SIZE
-from deterministic_parser.schemas.invoice.exotic_india.v0001.labels import BILLING, EXPORTER, read_free_text
+from deterministic_parser.schemas.invoice.exotic_india.v0001.labels import (
+    BILLING,
+    EXPORTER,
+    claim_label,
+    read_free_text,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
@@ -54,10 +59,9 @@ def find_addresses(frame: Frame, above: Text, lines: Sequence[Text]) -> Addresse
 
 def read_addresses(document: Document, addresses: Addresses, *, is_foreign: bool) -> None:
     """Reads each address whose label is clear."""
-    claim = document.label_by_place if is_foreign else document.label
-    if claim(addresses.exporter_label, EXPORTER):
+    if claim_label(document, addresses.exporter_label, EXPORTER, is_foreign=is_foreign):
         read_free_text(document, "exporter_address", addresses.exporter)
-    if claim(addresses.billing_label, BILLING):
+    if claim_label(document, addresses.billing_label, BILLING, is_foreign=is_foreign):
         read_free_text(document, "billing_address", addresses.billing)
 
 

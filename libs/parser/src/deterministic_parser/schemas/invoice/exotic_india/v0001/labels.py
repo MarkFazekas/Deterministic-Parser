@@ -25,6 +25,15 @@ LABELS = (TITLE, GREETING, *CLEAR_LABELS)
 UNKNOWN_LABEL = r"^(?![cC]/[oO]:)[^\W\d][^:]*:(?=\s|$)"
 
 
+def claim_label(document: Document, text: Text | None, label: Label, *, is_foreign: bool) -> bool:
+    """Claims a label. In an unknown language its place says what it is, but a text with a digit is no label."""
+    if not is_foreign:
+        return document.label(text, label)
+    if text is None or text.search("[0-9]"):
+        return False
+    return document.label_by_place(text, label)
+
+
 def has_label(text: Text) -> bool:
     """Tells whether a text has a label anywhere. Then nobody can tell whether it is a part of a free text."""
     return any(text.find_words(label, any_case=True) for label in CLEAR_LABELS)

@@ -1,11 +1,12 @@
 """Reads the rows below the items: an adjustment, which is optional, and the total."""
 
 from decimal import Decimal
+from functools import partial
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.currencies import derive_currency
 from deterministic_parser.schemas.invoice.exotic_india.v0001.amounts import parse_money
-from deterministic_parser.schemas.invoice.exotic_india.v0001.labels import ADJUSTMENT, TOTAL
+from deterministic_parser.schemas.invoice.exotic_india.v0001.labels import ADJUSTMENT, TOTAL, claim_label
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -38,7 +39,7 @@ def read_totals(document: Document, rows: Rows, *, is_foreign: bool) -> None:
     adds_up = _add_up(rows) == total.amount
     if is_foreign and not (adds_up and _can_prove(rows, total)):
         return
-    claim = document.label_by_place if is_foreign else document.label
+    claim = partial(claim_label, document, is_foreign=is_foreign)
     for row, money in _find_adjustments(rows, total):
         if claim(row.last_line, ADJUSTMENT):
             _read_amount(document, "adjustment", row, money)

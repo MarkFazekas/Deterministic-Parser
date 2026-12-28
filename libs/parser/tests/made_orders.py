@@ -36,7 +36,7 @@ class MadeOrder:
 
     title: str = "Invoice"
     greeting: Lines = ("Hey Sam Placeholder,",)
-    message: Lines = ("Thank you for this pretend order.",)
+    message: Lines = ("We've got your order! Your world is about to look a whole lot better.",)
     number: Lines = ("INVOICE NO. T-501",)
     day: str = "Aug 3, 2031"
     heading: str = "ITEMS ORDERED"

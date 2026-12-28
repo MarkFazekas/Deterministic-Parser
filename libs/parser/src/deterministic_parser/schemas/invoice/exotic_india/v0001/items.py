@@ -4,7 +4,7 @@ from functools import partial
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.exotic_india.v0001.amounts import parse_money, parse_quantity
-from deterministic_parser.schemas.invoice.exotic_india.v0001.labels import QUANTITY, has_label
+from deterministic_parser.schemas.invoice.exotic_india.v0001.labels import QUANTITY, claim_label, has_label
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -30,7 +30,7 @@ def read_items(document: Document, items: Sequence[Row], symbol: str, *, is_fore
     wordings = {quantity.label.text for quantity in quantities if quantity.label}
     # If the labels differ, one of them is something else.
     is_same = len(wordings) == 1
-    claim = document.label_by_place if is_foreign else document.label
+    claim = partial(claim_label, document, is_foreign=is_foreign)
     for row, quantity in zip(items, quantities, strict=True):
         fields = document.data.add_row("items")
         if _read_texts(fields, row):

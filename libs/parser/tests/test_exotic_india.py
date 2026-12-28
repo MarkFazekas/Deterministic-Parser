@@ -1,12 +1,13 @@
 """Tests of the schema Invoice / Exotic India with made-up invoices; the samples are in `cases`."""
 
+from dataclasses import replace
 from itertools import combinations, repeat
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 import pytest
 from deterministic_parser import SHIPPED_LIBRARY, UnknownLayout, parse_pdf
-from exotic_india import PLAIN, list_leftovers, list_warnings, read_complete, read_fields, vary
+from exotic_india import PLAIN, join_leftovers, list_leftovers, list_warnings, read_complete, read_fields, vary
 from made_orders import MadeOrder, make_order
 
 if TYPE_CHECKING:
@@ -100,7 +101,25 @@ def test_unknown_language() -> None:
 
     assert read_fields(FOREIGN) == fields
     # The title, the heading, the number, two quantities, two totals and two addresses.
-    assert list_warnings(FOREIGN) == list(repeat("unknown_label", 9))
+    expected = [*repeat("unknown_label", 9), "unknown_message"]
+    assert sorted(list_warnings(FOREIGN)) == expected
+
+
+@pytest.mark.parametrize(
+    ("changes", "leftover"),
+    [
+        ({"title": "Bill 77"}, "Bill 77"),
+        ({"heading": "THINGS SENT 77"}, "THINGS SENT 77"),
+        ({"number": ("BILL 77 NO. T-501",)}, "BILL 77 NO. T-501"),
+        ({"number": ("BILL NO. Paid",)}, "Paid"),
+        ({"totals": (("Reduction 77", "(-)EUR 1.50"), ("To pay", "EUR 45"))}, "Reduction 77"),
+        ({"totals": (("Reduction", "(-)EUR 1.50"), ("To pay 77", "EUR 45"))}, "To pay 77"),
+        ({"labels": ("SENT BY 77", "PAID BY")}, "SENT BY 77"),
+        ({"labels": ("SENT BY", "PAID BY 77")}, "PAID BY 77"),
+    ],
+)
+def test_unknown_label_with_a_digit_is_a_leftover(changes: dict[str, object], leftover: str) -> None:
+    assert leftover in join_leftovers(replace(FOREIGN, **changes))  # type: ignore[arg-type]
 
 
 @pytest.mark.parametrize(

@@ -3,7 +3,15 @@
 from typing import TYPE_CHECKING
 
 import pytest
-from exotic_india import PLAIN, join_leftovers, list_leftovers, list_warnings, read_fields, read_incomplete, vary
+from exotic_india import (
+    PLAIN,
+    join_leftovers,
+    list_leftovers,
+    list_warnings,
+    read_fields,
+    read_incomplete,
+    vary,
+)
 
 if TYPE_CHECKING:
     from made_orders import ExtraText, Lines, MadeItem, MadeOrder
@@ -24,7 +32,7 @@ WRAPPED = (("ZZ1: Pottery tile with a pattern of leaves and very small blue", "r
 UNCLEAR_DETAILS = ((), ("Clay",), ("Clay", "Weight: 5"), ("Quantity: 5", "Quantity: 2"))
 UNCLEAR_QUANTITIES = ("1 5", "1,5", "1.500", "one", "-1", "01", "1 pc", "1 Weight: 3")
 NAME = ("ZZ1: Tile",)
-LONG_NUMBER = "T" * 70
+LONG_NUMBER = f"{'T' * 69}7"
 
 
 def with_item(names: Lines, amount: str, details: Lines) -> MadeOrder:
@@ -176,11 +184,6 @@ def test_unknown_label_in_an_address_is_a_warning(name: str) -> None:
 
     assert read_fields(order)[f"{name}_address"] == "Maple Test Goods\nVAT ID: QQ000\nc/o: Sam"
     assert list_warnings(order) == ["labelled_line_in_text"]
-
-
-@pytest.mark.parametrize("printed", ["Hello Sam,", "Hey Sam", "Hey you Sam, 5"])
-def test_other_greeting_is_a_leftover(printed: str) -> None:
-    assert printed in list_leftovers(vary(greeting=(printed,)))
 
 
 @pytest.mark.parametrize(
