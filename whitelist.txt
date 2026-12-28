@@ -26,6 +26,7 @@ datastructures
 deque
 dest
 dfl
+digistore24
 drawable
 dumpable
 dup
