@@ -123,6 +123,18 @@ def test_file_of_a_client_that_left_is_not_read(single: Service) -> None:
         assert hanging.result().outcome == "timeout"
 
 
+def test_stopping_refuses_the_files_that_wait() -> None:
+    with ThreadPoolExecutor() as clients:
+        with run_service(env={**os.environ, "PYTHON_CPU_COUNT": "1"}) as service:
+            hanging = clients.submit(service.parse, HANGING_PDF, "?max_seconds=7")
+            sleep(1)
+            waiting = clients.submit(service.parse, HANGING_PDF)
+            sleep(1)
+        waiting.result().assert_refused(503)
+        hanging.result().assert_refused(503)
+    assert "Traceback" not in "".join(service.log)  # noqa: WPS441 -- the log is complete only at the end
+
+
 def find_workers(service: Service) -> list[int]:
     # The service starts a worker from any of its threads.
     children = Path(f"/proc/{service.process.pid}/task").glob("*/children")

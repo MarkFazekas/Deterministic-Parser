@@ -22,6 +22,7 @@ STATUSES: Mapping[str, str] = MappingProxyType(
     }
 )
 
+EXPECTED_ANSWERS = ("200", "400", "403", "408", "413", "415", "422", "500", "503")
 EXPECTED_DEFAULTS: Mapping[str, int] = MappingProxyType(
     {"max_megabytes": 10, "max_pages": 250, "max_seconds": 60, "max_memory_megabytes": 1024}
 )
@@ -74,7 +75,7 @@ def test_description_covers_request_and_refusals(description: dict[str, Any]) ->
 
     assert list(parse["requestBody"]["content"]) == ["application/pdf"]
     assert defaults == EXPECTED_DEFAULTS
-    assert sorted(parse["responses"]) == "200 400 403 408 413 415 422 500".split()
+    assert tuple(sorted(parse["responses"])) == EXPECTED_ANSWERS
 
 
 def get_parse(description: dict[str, Any]) -> dict[str, Any]:

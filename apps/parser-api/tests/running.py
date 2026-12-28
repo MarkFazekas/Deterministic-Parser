@@ -137,5 +137,14 @@ def run_service(
             yield service
         finally:
             process.send_signal(signal.SIGINT)
-            service.log += process.communicate(timeout=60)
+            service.log += _wait_for_the_end(process)
     assert process.returncode == 0, service.log
+
+
+def _wait_for_the_end(process: subprocess.Popen[str]) -> tuple[str, str]:
+    try:
+        return process.communicate(timeout=60)
+    except subprocess.TimeoutExpired:
+        # Otherwise the tests would wait for it forever.
+        process.kill()
+        raise

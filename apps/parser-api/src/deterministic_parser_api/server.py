@@ -11,8 +11,6 @@ from uvicorn import Config, Server
 if TYPE_CHECKING:
     from starlette.types import ASGIApp
 
-# After Ctrl+C, uploads and waiting files are given up. A file that is being read still ends first.
-STOP_SECONDS = 5
 WARNING = (
     "Warning: other machines can reach this service. It has no password, and documents travel to it unencrypted. "
     "Use it only in a network that you trust.\n"
@@ -29,28 +27,43 @@ def listen(host: str, port: int) -> socket.socket:
 
 def serve(service: ASGIApp, listener: socket.socket, host: str) -> None:
     """Runs the service until the user stops it."""
-    server = Server(
-        Config(
-            service,
-            http="h11",
-            ws="none",
-            lifespan="off",
-            # It would hold whatever a client writes into the address.
-            access_log=False,
-            log_level="warning",
-            proxy_headers=False,
-            server_header=False,
-            timeout_graceful_shutdown=STOP_SECONDS,
-        ),
+    config = Config(
+        service,
+        http="h11",
+        ws="none",
+        lifespan="off",
+        # It would hold whatever a client writes into the address.
+        access_log=False,
+        log_level="warning",
+        proxy_headers=False,
+        server_header=False,
+        # Files that wait would otherwise still be read. One that is being read cannot be stopped from here.
+        timeout_graceful_shutdown=0,
     )
-    address, port, *_ = listener.getsockname()
     with suppress(KeyboardInterrupt):
-        own_address = f"http://{_name_host(host)}:{port}"
-        sys.stdout.write(f"The parser service runs at {own_address} until you press Ctrl+C\n")
-        sys.stdout.flush()
-        if not ip_address(address).is_loopback:
-            sys.stderr.write(WARNING)
-        server.run(sockets=[listener])
+        _AnnouncingServer(config, host).run(sockets=[listener])
+
+
+class _AnnouncingServer(Server):
+    """Says where it runs as soon as it can also be stopped, because a script may do that at once."""
+
+    def __init__(self, config: Config, host: str) -> None:
+        super().__init__(config)
+        self._host = host
+
+    async def startup(self, sockets: list[socket.socket] | None = None) -> None:
+        await super().startup(sockets)
+        for listener in sockets or ():
+            _announce(listener, self._host)
+
+
+def _announce(listener: socket.socket, host: str) -> None:
+    address, port, *_ = listener.getsockname()
+    own_address = f"http://{_name_host(host)}:{port}"
+    sys.stdout.write(f"The parser service runs at {own_address} until you press Ctrl+C\n")
+    sys.stdout.flush()
+    if not ip_address(address).is_loopback:
+        sys.stderr.write(WARNING)
 
 
 def _name_host(host: str) -> str:

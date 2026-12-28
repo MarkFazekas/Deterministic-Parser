@@ -86,6 +86,7 @@ A request that is wrong in itself gets another HTTP status and says why in `deta
 | 415         | The body is not sent as `application/pdf`                                                                              |
 | 422         | A limit is wrong or over the maximum                                                                                   |
 | 500         | The service failed; its window shows where                                                                             |
+| 503         | The service is stopping                                                                                                |
 
 `uv run deterministic-parser-api openapi` prints the OpenAPI description without starting the service. A running one has it at `/openapi.json`.
 

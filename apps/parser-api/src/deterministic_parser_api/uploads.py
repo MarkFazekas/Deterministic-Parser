@@ -25,7 +25,7 @@ class ParsingQueue:
     """Lets every file wait until a processor core is free for it.
 
     As many files again as are being parsed may already be in memory, so that a slow upload does not keep a core idle.
-    All others are not read yet: the network holds them back at the client, where they cost this machine nothing.
+    All others are not read yet: the network holds them back, so they take almost no memory here.
     """
 
     def __init__(self, cores: int) -> None:

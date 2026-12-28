@@ -1,6 +1,7 @@
 """The HTTP endpoints, a thin adapter over the parse operation."""
 
 import os
+from asyncio import CancelledError
 from functools import partial
 from importlib.metadata import version
 from types import MappingProxyType
@@ -28,6 +29,7 @@ REFUSALS: Mapping[int, str] = MappingProxyType(
         status.HTTP_415_UNSUPPORTED_MEDIA_TYPE: "The body is not sent as a PDF",
         UNACCEPTABLE: "A limit is wrong or over the maximum of the service",
         status.HTTP_500_INTERNAL_SERVER_ERROR: "The service failed",
+        status.HTTP_503_SERVICE_UNAVAILABLE: "The service is stopping",
     },
 )
 
@@ -97,7 +99,10 @@ async def parse(request: Request, requested: Annotated[RequestedLimits, Query()]
         raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, f"Only {PDF_TYPE} is accepted")
     queue: ParsingQueue = request.app.state.queue
     parse_bytes = partial(parse_pdf, limits=limits)
-    answer = await queue.parse(request, limits.max_bytes, parse_bytes)
+    try:
+        answer = await queue.parse(request, limits.max_bytes, parse_bytes)
+    except CancelledError:
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "The service is stopping") from None
     return _write_result(answer)
 
 
