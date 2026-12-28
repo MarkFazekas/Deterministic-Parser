@@ -14,8 +14,8 @@ if TYPE_CHECKING:
 
 # The script `collect_outlines.py` writes it.
 DATA_FILE = Path(__file__).with_name("known_outlines.json")
-# In bytes, so many that two outlines never have the same value by chance.
-DIGEST_LENGTH = 16
+# In hexadecimal digits: 128 bits, so that two outlines never have the same value by chance.
+DIGEST_LENGTH = 32
 # The soft hyphen, the hyphen of Unicode and the one that does not break: all of them are the same sign as the usual
 # hyphen, and only the rule for the end of a line differs. The minus sign and the dashes are other signs.
 HYPHENS = str.maketrans(dict.fromkeys("\N{SOFT HYPHEN}\N{HYPHEN}\N{NON-BREAKING HYPHEN}", "-"))
@@ -58,9 +58,7 @@ def digest(contours: Iterable[Contour]) -> str | None:
     if not described:
         return None
     text = "\n".join(described)
-    # As a number, because the letters in a hexadecimal one can look like a word.
-    whole = sha256(text.encode()).digest()
-    return str(int.from_bytes(whole[:DIGEST_LENGTH]))
+    return sha256(text.encode()).hexdigest()[:DIGEST_LENGTH]
 
 
 def find_drawn_letters(outline: str | None) -> str:
