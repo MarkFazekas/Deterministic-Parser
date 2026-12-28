@@ -1,0 +1,24 @@
+{
+  "template": "invoice/teachable/0001",
+  "currency": "EUR",
+  "settings": {
+    "schoolNameOnTop": false
+  },
+  "schoolName": "Brightwater Art School",
+  "ownerName": "Brightwater Widgets LLC",
+  "supplierAddress": "14 Example Street, Third Floor\nSample City, EX 00014 XX",
+  "supplierTaxId": "EX000000014",
+  "customerName": "Casey Example",
+  "customerEmail": "casey@northfield.example.com",
+  "billingAddress": "Northfield Test Industries Inc.\n200 Sample Avenue\nTest Springs, 00200 XX",
+  "customerTaxId": "XX000000200",
+  "orderNumber": "20417",
+  "purchaseDate": "2027-03-09",
+  "issueDate": "2027-03-11",
+  "paymentMethod": "Visa- *0000",
+  "cardholder": "Casey Example",
+  "productName": "Pottery at Home",
+  "productId": "20003",
+  "price": "58.40",
+  "taxRate": "8.25"
+}

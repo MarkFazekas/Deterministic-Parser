@@ -7,6 +7,7 @@ it('lists every template version', () => {
     { documentType: 'invoice', name: 'digistore24', version: '0001' },
     { documentType: 'invoice', name: 'elopage', version: '0001' },
     { documentType: 'invoice', name: 'stripe', version: '0001' },
+    { documentType: 'invoice', name: 'teachable', version: '0001' },
     { documentType: 'invoice', name: 'wise-classic', version: '0001' },
     { documentType: 'invoice', name: 'wise-web', version: '0001' },
     { documentType: 'transaction-statement', name: 'card-payment', version: '0001' },
