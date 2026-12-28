@@ -8,6 +8,7 @@ from importlib import import_module
 from math import ceil
 from typing import TYPE_CHECKING
 
+from deterministic_parser.core_dumps import forbid_core_dumps
 from deterministic_parser.engine import read_pdf
 from deterministic_parser.result import ParseResult, UnreadableFile, UnreadableReason
 
@@ -24,6 +25,7 @@ EXTRA_SECONDS = 2
 
 def main() -> None:
     """Reads one PDF."""
+    forbid_core_dumps()
     answer_file = os.fdopen(os.dup(STDOUT), "wb")
     # Whatever else is written to the standard output, also by native code, would damage the answer.
     os.dup2(STDERR, STDOUT)

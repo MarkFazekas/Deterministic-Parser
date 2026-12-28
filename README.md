@@ -48,7 +48,50 @@ from deterministic_parser import parse_pdf, serialize_result
 print(serialize_result(parse_pdf(pdf)))
 ```
 
+Another thread can end a parse through the `stopper` parameter; `parse_pdf` then raises `ParseStoppedError`.
+
 Each PDF is read in a process of its own, so that a file that hangs or crashes cannot harm the caller. The limits are 10 MB, 250 pages, 60 seconds and 1 GB of memory. The caller can raise each: with the `limits` parameter of `parse_pdf`, or with the options `--max-megabytes`, `--max-pages`, `--max-seconds` and `--max-memory-megabytes` of the command. Only Linux enforces the limit of the memory.
+
+### Parse over HTTP
+
+```sh
+uv run deterministic-parser-api serve
+```
+
+This starts a service on your machine and prints its address, `http://localhost:4281`. `POST /parse` takes the bytes of a PDF as `application/pdf` and returns the JSON of the command line; every `status` is an ordinary answer with HTTP status 200. `GET /` says that the service is running.
+
+```sh
+curl --data-binary @invoice.pdf -H "Content-Type: application/pdf" "http://localhost:4281/parse?max_pages=20"
+```
+
+A request can change the limits with the parameters `max_megabytes`, `max_pages`, `max_seconds` and `max_memory_megabytes`, up to the maximum that the service was started with.
+
+| Option                       | Effect                                                                                                           |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `--port <number>`            | Another port than 4281; with 0 the system chooses a free one                                                     |
+| `--origin <address>`         | Also answers the web page at this address. Only the published page and `http://localhost:4200` are built in      |
+| `--host <address>`           | Listens on another address than 127.0.0.1, so that other machines can reach it. It has no password or encryption |
+| `--max-megabytes <number>`   | The largest size of a PDF that a request can ask for; the default limit unless changed, like the next three      |
+| `--max-pages <number>`       | The most pages                                                                                                   |
+| `--max-seconds <number>`     | The longest time for one PDF                                                                                     |
+| `--max-memory-megabytes <n>` | The most memory for one PDF                                                                                      |
+
+The service reads as many files at once as the machine has processor cores. The others wait, which does not count towards their time limit. A file whose client leaves is given up, and so is every file when the service stops. It stores and logs nothing of a PDF, neither its content nor its name, also not in a crash report of the system.
+
+A request that is wrong in itself gets another HTTP status and says why in `detail`:
+
+| HTTP status | Meaning                                                                                                                    |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 400         | The request is malformed, which is answered in plain text, or the PDF did not arrive completely                            |
+| 408         | The PDF took longer than a minute, plus a second for each megabyte of the limit, or nothing more of it came for 30 seconds |
+| 403         | The web page is not allowed, or the `Host` is not `localhost`, an address in numbers or the value of `--host`              |
+| 413         | The PDF is larger than the limit; the body is the result `unreadable_file` with the reason `too_large`, not a `detail`     |
+| 415         | The body is not sent as `application/pdf`                                                                                  |
+| 422         | A limit is wrong or over the maximum                                                                                       |
+| 500         | The service failed; its window shows where                                                                                 |
+| 503         | The service is stopping                                                                                                    |
+
+`uv run deterministic-parser-api openapi` prints the OpenAPI description without starting the service. A running one has it at `/openapi.json`.
 
 ## Run the CLI
 
@@ -237,7 +280,7 @@ Run it after `npm run samples` has changed the `output.pdf` of one of them. It r
 | `apps/generator-ui`        | The UI shell: template picker and the frame around each page                           |
 | `apps/generator-ui-e2e`    | Browser tests of the UI, as a part of the published site                               |
 | `apps/site`                | The published site: its start page, and the build that puts the apps beside it         |
-| `apps/parser-api`          | The parser's HTTP service; still empty                                                 |
+| `apps/parser-api`          | The parser's HTTP service, a thin adapter over the parse operation                     |
 | `libs/generator/core`      | Validates a document and fills its template, free of any framework, DOM or Node API    |
 | `libs/generator/form`      | Parts of a form that several template pages use, such as the currency and the items    |
 | `libs/generator/renderer`  | Turns an HTML document into a PDF with Chromium                                        |
