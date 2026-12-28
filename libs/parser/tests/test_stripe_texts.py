@@ -3,6 +3,8 @@
 from typing import TYPE_CHECKING
 
 import pytest
+from made_receipts import LEFT
+from made_statements import measure
 from stripe import (
     BANK,
     PAYMENTS,
@@ -124,6 +126,14 @@ def test_numbers(receipt: MadeReceipt, leftovers: list[str]) -> None:
 )
 def test_texts(receipt: MadeReceipt, leftovers: list[str]) -> None:
     assert list_leftovers(receipt) == leftovers
+
+
+def test_small_print_inside_a_text() -> None:
+    # It stands on the line of the memo, between its first two words.
+    left = LEFT + measure("Bring", 9) + 0.3
+    small_print = (left, 275, "5", 3)
+
+    assert list_leftovers(vary(extra=(small_print,))) == ["Bring5an apron."]
 
 
 @pytest.mark.parametrize(

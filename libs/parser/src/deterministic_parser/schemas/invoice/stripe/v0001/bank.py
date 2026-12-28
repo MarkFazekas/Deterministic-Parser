@@ -75,7 +75,7 @@ def _is_note(frame: Frame, text: Sequence[Text], below: Text) -> bool:
 
 def _has_other_label(line: Text) -> bool:
     """Tells whether a label follows behind a text. At its start, the wording can only belong to the text."""
-    found = [line.find_words(label) for _, label in BANK_DETAILS]
+    found = [line.find_words(label, any_case=True) for _, label in BANK_DETAILS]
     lefts = [words.left for words in found if words]
     return any(left > line.left for left in lefts)
 

@@ -32,9 +32,6 @@ HEADER_CELLS = 4
 # The title is one of the first lines of the page.
 TITLE_LINES = 3
 
-# The first and the last letter.
-ENDS = (r"^\S", r"\S$")
-
 
 @dataclass(frozen=True, slots=True)
 class Places:
@@ -72,14 +69,13 @@ class Frame(Places):
     __slots__ = ()
 
     def has_size(self, text: Text, size: float) -> bool:
-        """Tells whether a text has this font size, also at both of its ends, where another text may touch it."""
-        parts = (text, *map(text.search, ENDS))
-        sizes = [part.size / self.unit for part in parts if part]
-        return all(abs(printed - size) <= SAME_SIZE for printed in sizes)
+        """Tells whether each part of a line has this font size, and no other text touches it."""
+        return all(self.is_single(cell, size) for cell in text.cells)
 
     def is_single(self, text: Text, size: float = USUAL) -> bool:
-        """Tells whether a text has one size and no wide gap."""
-        return len(text.cells) == 1 and self.has_size(text, size)
+        """Tells whether this is only one text, which has this size."""
+        difference = abs(text.size / self.unit - size)
+        return text.is_single and difference <= SAME_SIZE
 
     def is_text(self, line: Text, size: float = USUAL, start: float = 0) -> bool:
         """Tells whether a line is a single text of this size that starts at this distance and ends in the content."""

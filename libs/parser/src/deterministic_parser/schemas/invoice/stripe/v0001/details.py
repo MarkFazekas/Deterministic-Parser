@@ -75,8 +75,7 @@ class _NumberReader:
         """Reads a line, if it is certain what it is."""
         # Nobody can tell where a text ends that has the wording of a label in it.
         pairs = product(pair.text, NUMBERS)
-        found = [line.find_words(label) for line, (_, label) in pairs]
-        if any(found):
+        if any(_has_words(*pair) for pair in pairs):
             return
         known = [named for named in self._waiting if _has_label(pair, named)]
         if known:
@@ -120,6 +119,11 @@ def _find_pairs(top: Top, area: Text, below: Text, kind: Kind) -> list[Pair]:
     if not is_near or frame.measure(last, below) < NEAREST_PARTIES:
         return []
     return PairReader(frame, start, end).group(lines)
+
+
+def _has_words(line: Text, named: NamedLabel) -> bool:
+    _, label = named
+    return line.find_words(label, any_case=True) is not None
 
 
 def _has_label(pair: Pair, named: NamedLabel) -> bool:
