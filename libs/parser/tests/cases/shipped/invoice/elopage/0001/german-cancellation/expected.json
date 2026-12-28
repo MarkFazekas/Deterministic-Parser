@@ -1,0 +1,79 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "elopage",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Stornorechnung",
+    "shop": "brightwater-shop",
+    "seller": "Brightwater Courses Ltd\n14 Example Street\nSample City, 12345, Exampleland\nbilling@brightwater.example.com",
+    "seller_vat_ids": [
+      {
+        "vat_id": "XX000000000"
+      },
+      {
+        "vat_id": "YY-000.000.000"
+      }
+    ],
+    "buyer": "Northfield Test Industries Inc.\nAlex Sample\nalex@northfield.example.com\n200 Sample Avenue\nTest Springs, 54321, Testland",
+    "buyer_vat_id": "ZZ00000000",
+    "invoice_number": "100-20000-2-0000433",
+    "issue_date": "2027-03-11",
+    "cancelled_invoice_number": "100-20000-2-0000432",
+    "cancelled_invoice_date": "2027-03-04",
+    "customer_id": "1000001",
+    "customer_email": "alex@northfield.example.com",
+    "items": [
+      {
+        "position": 1,
+        "description": "Pottery evening",
+        "quantity": "1",
+        "net_unit_price": "-84.03",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "-84.03",
+        "gross_amount": "-84.03",
+        "details": "Leistungszeitraum: 02.03.2027",
+        "adjustments": [
+          {
+            "description": "Rabatt (CLAY)",
+            "quantity": "1",
+            "net_unit_price": "4.00",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "4.00",
+            "gross_amount": "4.00"
+          }
+        ]
+      }
+    ],
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "total": "-80.03",
+    "net_total": "-80.03",
+    "vat_total": "0.00",
+    "vat_rates": [
+      {
+        "rate": "0.00",
+        "net": "-80.03",
+        "vat": "0.00"
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "payment_notice",
+      "text": "Wir bitten diese Rechnung spätestens bis zum oben angegebenem Zahlungsziel zu bezahlen.\nVerschiedene Zahlungsarten stehen zur Verfügung. Zum Bezahlen hier klicken oder den Link in der E-Mail-Benachrichtigung zu dieser Rechnung aufrufen, um zum\nZahlungsformular zu gelangen."
+    },
+    {
+      "name": "page_numbers",
+      "text": "Seite 1 / 1"
+    },
+    {
+      "name": "vat_notes",
+      "text": "* Steuerschuldnerschaft des Leistungsempfängers (Reverse charge)\n** Steuerschuldnerschaft des Leistungsempfängers (Reverse-Charge-Verfahren). Aufgrund gültiger USt.-ID wurde gemäß Reverse-Charge-Verfahren die\nUSt. auf 0,00 gesetzt und der USt.-Betrag von Testland (20.0%) in Höhe von -16,01 € nicht in Rechnung gestellt."
+    }
+  ]
+}
