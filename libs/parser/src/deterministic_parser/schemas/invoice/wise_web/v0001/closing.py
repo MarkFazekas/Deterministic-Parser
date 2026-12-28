@@ -23,9 +23,9 @@ HEADING_TOLERANCE = 0.2
 # Twice the distance of the lines, which is around an empty line, is shorter than the distance above a label.
 LONGEST_DISTANCE = 2.6
 LINE_DISTANCE = 1.15
-LINE_TOLERANCE = 0.15
-# With more empty lines in between, a line may also be the footer of a browser.
-MOST_EMPTY_LINES = 4
+COUNT_TOLERANCE = 0.13
+# After more than four empty lines, a line may also be the footer of a browser.
+MOST_LINES = 5
 
 
 class Below(NamedTuple):
@@ -61,7 +61,8 @@ def read_closing(document: Document, closing: Closing, total: Total, *, is_forei
     if start is None:
         return
     if document.label_by_place(below.lines[start], BANK_DETAILS):
-        details = [_drop_right_cells(line, closing) for line in _take_text(below.list_details(start))]
+        text = _take_text(below.list_details(start))
+        details = [_drop_right_cells(line, closing) for line in text]
         document.data.read("bank_details", *drop_crowded(details))
 
 
@@ -104,7 +105,9 @@ def _find_bank_details(below: Below, *, is_foreign: bool) -> int | None:
     return possible[0] if len(possible) == 1 else None
 
 
-def _read_terms(document: Document, closing: Closing, beside: Sequence[Text], below: Below, *, is_complete: bool) -> None:
+def _read_terms(
+    document: Document, closing: Closing, beside: Sequence[Text], below: Below, *, is_complete: bool
+) -> None:
     label, *terms = map(closing.take_left_side, beside)
     if not document.label_by_place(label, TERMS):
         return
@@ -145,11 +148,14 @@ def _take_text(lines: Sequence[Text]) -> list[Text]:
 def _is_gap(distance: float) -> bool:
     if distance == inf or distance <= LONGEST_DISTANCE:
         return False
-    line_count = round(distance / LINE_DISTANCE)
-    is_regular = isclose(distance, line_count * LINE_DISTANCE, abs_tol=LINE_TOLERANCE)
-    return not is_regular or line_count > MOST_EMPTY_LINES + 1
+    line_count = distance / LINE_DISTANCE
+    whole_count = round(line_count)
+    if whole_count > MOST_LINES:
+        return True
+    return not isclose(line_count, whole_count, abs_tol=COUNT_TOLERANCE)
 
 
 def _drop_right_cells(line: Text, closing: Closing) -> Text:
     """Leaves out what starts below the totals, where nothing of the bank details starts."""
-    return line.pick(cell for cell in line.cells if cell.left < closing.edge)
+    end = closing.edge
+    return line.pick(cell for cell in line.cells if cell.left < end)

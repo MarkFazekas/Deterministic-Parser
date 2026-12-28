@@ -118,6 +118,7 @@ The tiny schema of [River Bank](../../../tests/tiny_schemas/bank_statement/river
 - Never guess. If neither the place nor the wording says for certain what a text is, do not claim it. A leftover is a good answer, and wrong data is not.
 - Never claim "everything else" as variable text. It would hide what the schema does not understand.
 - Rely on relative places, such as below the header or left of the amount. Exact coordinates and font names differ between producers.
+- A browser can add a header and a footer to each page, and prints a document at any scale. Leave out its lines before you read a list or a text that may continue on the next page, as [Wise Web](invoice/wise_web/v0001/browser.py) does. They then become leftovers. Their size does not tell them apart, because a scaled text can have the same.
 - Claiming a character twice, a field that the model does not have, and any error make the schema fail. What it had read until then is in the result.
 - Texts that are printed over each other on one line are not offered to a schema and are always leftovers, because their letters are mixed. Two texts whose lines lie between each other are offered. If a block of the layout can run into another one, compare the distances of its lines, as [Wise Web](invoice/wise_web/v0001/spacing.py) does.
 - Characters without a Unicode value, text that the parser could not read, and text in annotations or patterns cannot be claimed and are always leftovers. Invisible text is not offered at all.

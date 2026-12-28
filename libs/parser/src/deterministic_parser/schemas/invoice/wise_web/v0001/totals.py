@@ -109,7 +109,8 @@ def split_lines(table: Table, lines: Sequence[Text]) -> tuple[Sequence[Text], Cl
     for index, line in enumerate(lines):
         label = _find_first_label(table, line)
         if label:
-            return lines[:index], Closing(table, lines[index:], label.left)
+            closing = Closing(table, lines[index:], label.left)
+            return lines[:index], closing
     raise SchemaError(NO_TOTAL)
 
 
