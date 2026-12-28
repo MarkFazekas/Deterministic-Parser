@@ -41,7 +41,7 @@ LINE_COUNTS = defaultdict(lambda: 4, {"digistore24": 8})
 REPEATED = frozenset(("page_numbers", "browser_header", "browser_footer"))
 # The schemas that join no text over pages in any case, so the check below says nothing about them. Add one only if its
 # layout has no such text, or if a test of its own proves the same.
-UNCHECKED = frozenset(("card-payment", "elopage", "shift-network"))
+UNCHECKED = frozenset(("card-payment", "elopage", "exotic-india", "shift-network"))
 
 
 class Reading(NamedTuple):

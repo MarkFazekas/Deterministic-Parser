@@ -29,8 +29,8 @@ WORD_GAP = 0.26
 FIRST_WORD = r"^(?:[^\s-]+-?|-)"
 # In points, because the margin of a printed page does not depend on the size of its content.
 PAGE_MARGIN = 28.8
-# On a sheet of the usual size, no other line has space below a text that starts here.
-PAGE_FULL = 780
+# No other line has space below a text that starts nearer to the end of the page than this.
+PAGE_SPACE = 62
 # From the margin to the top of the first line, if that starts a part or if it continues a text.
 LONGEST_TO_PART = 24
 LONGEST_TO_TEXT = 6
@@ -88,7 +88,8 @@ class Frame(NamedTuple):  # noqa: WPS214 -- every place is measured here
         """Tells whether a line is the next one of a text, which goes on on the next page only if this one is full."""
         if before.page == after.page:
             return self.is_at(before, after, distance)
-        is_full = before.top + distance * self.unit > PAGE_FULL
+        below = before.page_height - before.top - distance * self.unit
+        is_full = below < PAGE_SPACE
         return is_full and self._is_on_top(before, after, LONGEST_TO_TEXT)
 
     def _is_on_top(self, before: Text, after: Text, longest: float) -> bool:

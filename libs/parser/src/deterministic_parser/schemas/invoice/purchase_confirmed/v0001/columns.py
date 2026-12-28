@@ -18,9 +18,9 @@ SMALL_MOVE = 1.5
 CLOSE_START = 13.5
 CLOSE_LINE = 12
 WIDE_LINE = 18
-# The first line of a page, and the last place at which a page has space for one more.
+# The first line of a page, and how far from its end is the last place at which it has space for one more.
 PAGE_TOP = 47.98
-PAGE_END = 757
+PAGE_SPACE = 84.9
 
 
 class Form(NamedTuple):
@@ -105,7 +105,8 @@ def _goes_on(frame: Frame, before: Text, after: Text, form: Form) -> bool:
     """Tells whether a line follows another one, at the top of the next page only if this one is full."""
     if before.page == after.page:
         return frame.follows(before, after, form.line)
-    has_space = before.top / frame.unit + form.line <= PAGE_END
+    below = (before.page_height - before.top) / frame.unit
+    has_space = below - form.line >= PAGE_SPACE
     if has_space or after.page != before.page + 1:
         return False
     top = PAGE_TOP + form.extra
