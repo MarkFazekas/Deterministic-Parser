@@ -1,23 +1,166 @@
 """Reads one PDF with a library, without any protection against a file that hangs or crashes."""
 
+from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from deterministic_parser.extraction import ExtractionError, extract
-from deterministic_parser.result import NoReadableText, ParseResult, UnknownLayout, UnreadableFile
+from pydantic import BaseModel, ValidationError
+
+from deterministic_parser.claims import LaidOutDocument, Progress
+from deterministic_parser.document import Document
+from deterministic_parser.extraction import ExtractedDocument, ExtractionError, extract
+from deterministic_parser.library import SchemaEntry, SchemaLibrary
+from deterministic_parser.result import (
+    Ambiguous,
+    Complete,
+    Incomplete,
+    NoReadableText,
+    ParseResult,
+    ParseWarning,
+    SchemaMatch,
+    SchemaVersion,
+    UnknownLayout,
+    UnreadableFile,
+)
+from deterministic_parser.text import SchemaError
 
 if TYPE_CHECKING:
-    from deterministic_parser.library import SchemaLibrary
+    from collections.abc import Iterator
+
     from deterministic_parser.limits import Limits
+    from deterministic_parser.text import Text
 
 
-def read_pdf(
-    pdf: bytes,
-    library: SchemaLibrary,  # noqa: ARG001 -- it holds no schemas before #55
-    limits: Limits,
-) -> ParseResult:
+@dataclass(frozen=True, slots=True)
+class Attempt:
+    """What one candidate made of the document."""
+
+    version: SchemaVersion
+    progress: Progress
+    data: BaseModel | None = None
+    failure: str | None = None
+
+    @property
+    def match(self) -> SchemaMatch | None:
+        """The complete result, if everything is accounted for."""
+        progress = self.progress
+        if self.data is None or progress.count_leftovers() or progress.list_form_fields():
+            return None
+        return SchemaMatch(
+            schema_version=self.version,
+            data=self.data,
+            variable_texts=tuple(progress.variable_texts),
+            warnings=tuple(progress.warnings),
+        )
+
+    @property
+    def rank(self) -> tuple[int, str, str, str]:
+        """Puts the best match first."""
+        version = self.version
+        return self.progress.count_leftovers(), version.name, version.document_type, version.version
+
+
+def read_pdf(pdf: bytes, library: SchemaLibrary, limits: Limits) -> ParseResult:
     """Extracts the document and asks the schemas of the library."""
     try:
-        document = extract(pdf, limits.max_pages)
+        extracted = extract(pdf, limits.max_pages)
     except ExtractionError as error:
         return UnreadableFile(reason=error.reason)
-    return UnknownLayout() if document.has_text else NoReadableText()
+    warnings = tuple(_warn_about_invisible(extracted))
+    if not extracted.has_readable_text:
+        return NoReadableText(warnings=warnings)
+    attempts = [*_try_candidates(LaidOutDocument(extracted), library)]
+    return _choose(attempts, extracted, warnings) if attempts else UnknownLayout(warnings=warnings)
+
+
+def _warn_about_invisible(extracted: ExtractedDocument) -> Iterator[ParseWarning]:
+    for page in extracted.pages:
+        if page.invisible_count:
+            yield ParseWarning(
+                code="invisible_text",
+                message=f"Page {page.number} has text that cannot be seen; it is not part of the data.",
+                page=page.number,
+                character_count=page.invisible_count,
+            )
+
+
+def _try_candidates(laid_out: LaidOutDocument, library: SchemaLibrary) -> Iterator[Attempt]:
+    first_page = _find_first_page(laid_out)
+    for type_entry in library.find_types():
+        # A check that raises an error cannot rule the file out, and the error must not stay unnoticed.
+        try:
+            entries = type_entry.schemas if type_entry.might_match(first_page) else ()
+        except MemoryError:
+            raise
+        except Exception as error:  # noqa: BLE001 -- the code of a document type may raise anything
+            yield from (_give_up(entry, Progress(laid_out), error) for entry in type_entry.schemas)
+            continue
+        for entry in entries:
+            attempt = _try_schema(entry, laid_out, first_page)
+            if attempt is not None:
+                yield attempt
+
+
+def _find_first_page(laid_out: LaidOutDocument) -> Text:
+    """Returns the first page with text, or an empty one."""
+    texts = (page.characters.texts for page in laid_out.extracted.pages)
+    index = next((number for number, text in enumerate(texts) if text), 0)
+    return laid_out.lay_out(index).select_all()
+
+
+def _try_schema(entry: SchemaEntry, laid_out: LaidOutDocument, first_page: Text) -> Attempt | None:
+    progress = Progress(laid_out)
+    try:
+        return _read(entry, laid_out, progress) if entry.might_match(first_page) else None
+    except MemoryError:
+        # It is a limit of the file and not a fault of the schema.
+        raise
+    except Exception as error:  # noqa: BLE001 -- the code of a schema may raise anything
+        return _give_up(entry, progress, error)
+
+
+def _read(entry: SchemaEntry, laid_out: LaidOutDocument, progress: Progress) -> Attempt:
+    schema = entry.load()
+    schema.read(Document(laid_out, progress))
+    if progress.double_claim is not None:
+        raise SchemaError(progress.double_claim)
+    # A field that the model does not have would otherwise be dropped without a word.
+    data = schema.model.model_validate(progress.data, extra="forbid")
+    return Attempt(entry.version, progress, data)
+
+
+def _give_up(entry: SchemaEntry, progress: Progress, error: Exception) -> Attempt:
+    if isinstance(error, ValidationError):
+        problems = [f"{'.'.join(map(str, problem['loc']))}: {problem['msg']}" for problem in error.errors()]
+        return Attempt(entry.version, progress, failure=f"The data does not fit the output model: {'; '.join(problems)}")
+    return Attempt(entry.version, progress, failure=f"{type(error).__name__}: {error}")
+
+
+def _choose(attempts: list[Attempt], extracted: ExtractedDocument, warnings: tuple[ParseWarning, ...]) -> ParseResult:
+    images = tuple(image for page in extracted.pages for image in page.images)
+    links = tuple(link for page in extracted.pages for link in page.links)
+    ranked = sorted(attempts, key=lambda attempt: attempt.rank)
+    matches = [match for attempt in ranked if (match := attempt.match) is not None]
+    if len(matches) > 1:
+        return Ambiguous(matches=tuple(matches), warnings=warnings, images=images, links=links)
+    if not matches:
+        best = ranked[0]
+        return Incomplete(
+            schema_version=best.version,
+            data=best.progress.data,
+            variable_texts=tuple(best.progress.variable_texts),
+            warnings=(*warnings, *best.progress.warnings),
+            images=images,
+            links=links,
+            leftovers=best.progress.list_leftovers(),
+            form_fields=best.progress.list_form_fields(),
+            failure=best.failure,
+        )
+    match = matches[0]
+    return Complete(
+        schema_version=match.schema_version,
+        data=match.data,
+        variable_texts=match.variable_texts,
+        warnings=(*warnings, *match.warnings),
+        images=images,
+        links=links,
+    )
