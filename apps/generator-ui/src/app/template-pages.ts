@@ -36,6 +36,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-elopage-0001-page');
     return library.elopageForm;
   },
+  'invoice/digistore24/0001': async () => {
+    const library = await import('@generator/invoice-digistore24-0001-page');
+    return library.digistore24Form;
+  },
   'invoice/hotmart/0001': async () => {
     const library = await import('@generator/invoice-hotmart-0001-page');
     return library.hotmartForm;
