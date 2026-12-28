@@ -1,0 +1,24 @@
+{
+  "template": "invoice/stripe/0002",
+  "currency": "KWD",
+  "accentColor": "#c2410c",
+  "invoiceNumber": "KW-0007",
+  "issueDate": "2027-03-12",
+  "dueDate": "2027-03-27",
+  "sellerName": "Dune Example Supplies",
+  "clientName": "Pearl Test Market",
+  "items": [
+    {
+      "description": "Shelf unit",
+      "unitCost": "41.275",
+      "quantity": "6"
+    },
+    {
+      "description": "Returned shelf unit",
+      "unitCost": "-41.275",
+      "quantity": "1.5"
+    }
+  ],
+  "accountHolder": "Dune Example Supplies",
+  "accountNumber": "000000000007"
+}

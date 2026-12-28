@@ -2,12 +2,18 @@ import { expect, test } from '@playwright/test';
 
 import { joinPages, makeItems, renderPages } from './page-breaks.ts';
 
-const template = { template: 'invoice/stripe/0001', currency: 'USD', invoiceNumber: 'A1' };
+const base = { currency: 'USD', invoiceNumber: 'A1' };
 const blocks =
   /^Description Qty Unit price Amount$|^Item (\d+) starts\nsecond line\nthird line\nItem \1 ends\n2 \$10\.00 \$20\.00$|^Subtotal [^]*\nAmount due \$.*$|^Pay soon\.$|^Pay \$[^]*\nReference A1$/gm;
 
-async function renderItems(count: number, file: string): Promise<string[]> {
-  const document = { ...template, items: makeItems(count), footer: 'Pay soon.', accountNumber: '000' };
+async function renderItems(version: string, count: number, file: string): Promise<string[]> {
+  const document = {
+    ...base,
+    template: `invoice/stripe/${version}`,
+    items: makeItems(count),
+    footer: 'Pay soon.',
+    accountNumber: '000',
+  };
   const pages = await renderPages(document, file);
   // The reference is on every page.
   expect(pages.filter((page) => !/^A1 · \$[\d,.]+ USD due/m.test(page))).toEqual([]);
@@ -19,18 +25,22 @@ function expectedBlocks(count: number): string[] {
 }
 
 // The first two pages hold fewer than 20 of these items, so every block meets the end of a page.
-for (const firstCount of [1, 6, 11, 16]) {
+const ranges = ['0001', '0002'].flatMap((version) => [1, 6, 11, 16].map((firstCount) => ({ version, firstCount })));
+
+for (const { version, firstCount } of ranges) {
   const counts = Array.from({ length: 5 }, (_, index) => firstCount + index);
 
-  test(`invoices of ${String(firstCount)} to ${String(firstCount + 4)} items split no block`, async ({}, testInfo) => {
+  test(`invoices of ${String(firstCount)} to ${String(firstCount + 4)} items split no block in ${version}`, async ({}, testInfo) => {
     for (const count of counts) {
       const file = testInfo.outputPath(String(count));
 
-      expect(await renderItems(count, file)).toEqual(expectedBlocks(count));
+      expect(await renderItems(version, count, file)).toEqual(expectedBlocks(count));
     }
   });
 }
 
-test('an invoice of 100 items splits no block', async ({}, testInfo) => {
-  expect(await renderItems(100, testInfo.outputPath('100'))).toEqual(expectedBlocks(100));
-});
+for (const version of ['0001', '0002']) {
+  test(`an invoice of 100 items splits no block in ${version}`, async ({}, testInfo) => {
+    expect(await renderItems(version, 100, testInfo.outputPath('100'))).toEqual(expectedBlocks(100));
+  });
+}
