@@ -98,7 +98,7 @@ def test_what_is_missing_is_empty(missing: Sequence[str]) -> None:
         (vary(contact=PLAIN.contact[::2]), "contact_email", "sam@mill.example.com"),
         (vary(contact=PLAIN.contact[:2]), "contact_name", "Sam Placeholder"),
         (vary(addresses=("Delivery Address", "9 Fictional Road")), "delivery_address", "9 Fictional Road"),
-        (vary(addresses=("Billing Info", "1 Road", PAGE_BREAK, "2 Road")), "buyer", "1 Road\n2 Road"),
+        (vary(addresses=("Billing Info", "1 Road", "Tax ID: QQ 777 000 042")), "buyer_tax_id", "QQ 777 000 042"),
         (vary(scale=0.8), "total", "80.19"),
         # Only the heading tells that this is no ID.
         (
@@ -134,6 +134,16 @@ def test_data_is_returned_as_printed(changed: MadeReceipt, name: str, expected: 
 )
 def test_new_page_can_start_anywhere(changed: MadeReceipt) -> None:
     assert read_fields(changed) == FIELDS
+
+
+def test_address_goes_on_after_a_full_page() -> None:
+    floors = [f"Floor {number}" for number in range(1, 60)]
+    lines = ["Billing Info", *floors]
+    lines.insert(50, PAGE_BREAK)
+
+    fields = read_fields(vary(addresses=lines))
+
+    assert fields["buyer"] == "\n".join(floors)
 
 
 def test_legal_notice_makes_the_supplier_narrow() -> None:

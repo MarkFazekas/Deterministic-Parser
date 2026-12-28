@@ -3,7 +3,6 @@
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schema import Label
-from deterministic_parser.schemas.invoice.teachable.v0001.flow import find_start
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -29,18 +28,23 @@ SUPPLIER = Label("supplier", "Supplier")
 ADDRESSES = (BILLING, DELIVERY)
 DATES = (PURCHASE_DATE, ISSUE_DATE)
 ORDER = (INVOICE_NUMBER, *DATES)
-# They have their text on the same line.
-BEFORE_TEXT = (TAX_ID, *ORDER)
-TOP_LABELS = (CONTACT, *ADDRESSES, PAYMENT, *BEFORE_TEXT)
+TOP_LABELS = (CONTACT, *ADDRESSES, PAYMENT, TAX_ID, *ORDER)
 LABELS = (*TOP_LABELS, PRODUCT_ID, DISCOUNT, SUBTOTAL, TAX, TOTAL, PROVIDER, SUPPLIER)
+# A colon after a word, as in "Phone: 5", but not in a time.
+COLON = r"(?<![0-9]):|:(?![0-9])"
 
 
 def has_label(lines: Sequence[Text]) -> bool:
-    """Tells whether a line is a label, or starts with one. Then nobody knows where the text above it ends."""
-    return any(map(_is_label, lines))
+    """Tells whether a line has a label in it, known or not. Then nobody knows where the text before it ends."""
+    return any(map(_is_labelled, lines))
 
 
-def _is_label(line: Text) -> bool:
+def has_known_label(line: Text) -> bool:
+    """Tells whether a line is a known label, or has one of those that cannot be a part of a sentence."""
     wording = line.text
     is_whole = any(label.resembles(wording) for label in LABELS)
-    return is_whole or any(find_start(line, label) for label in BEFORE_TEXT)
+    return is_whole or any(map(line.find_words, TOP_LABELS))
+
+
+def _is_labelled(line: Text) -> bool:
+    return has_known_label(line) or line.search(COLON) is not None

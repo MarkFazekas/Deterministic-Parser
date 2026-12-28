@@ -11,7 +11,7 @@ from deterministic_parser.schemas.invoice.teachable.v0001.flow import (
     is_between,
     take_run,
 )
-from deterministic_parser.schemas.invoice.teachable.v0001.labels import PROVIDER, SUPPLIER
+from deterministic_parser.schemas.invoice.teachable.v0001.labels import PROVIDER, SUPPLIER, has_known_label
 from deterministic_parser.schemas.invoice.teachable.v0001.party import read_party
 from deterministic_parser.schemas.spacing import measure_distance
 
@@ -60,18 +60,19 @@ class Names(NamedTuple):
 
 def read_end(document: Document, total: Total, lines: Lines, school: Lines) -> None:
     """Reads everything below the total. The name of the school may also stand at the top of the receipt."""
-    end = _split_end(total.frame, lines)
+    frame = total.frame
+    end = _split_end(frame, lines)
     if not end.parties:
         return
     _read_notice(document, total, end)
-    pairs = _split_parties(total.frame, end.parties)
+    pairs = _split_parties(frame, end.parties)
     provider, supplier = pairs[0]
     if supplier and document.label(supplier, SUPPLIER):
-        column = take_run(second for _, second in pairs if second)
-        read_party(document, "supplier", column[1:], total.frame.right)
+        column = take_run(frame, (second for _, second in pairs if second))
+        read_party(document, frame, "supplier", column[1:])
     if provider and PROVIDER.is_known(provider.text):
-        column = take_run(first for first, _ in pairs if first)
-        names = _find_names(column[1:], end.last)
+        column = take_run(frame, (first for first, _ in pairs if first))
+        names = _find_names(frame, column[1:], end.last)
         # The name at the top can be missing, but it cannot be another one.
         possible = ("", flatten(*names.school)) if names else ()
         if names and flatten(*school) in possible:
@@ -114,12 +115,13 @@ def _is_apart(before: Text, line: Text) -> bool:
 def _read_notice(document: Document, total: Total, end: End) -> None:
     """Reads the legal notice above the labels, which is variable text at a certain place."""
     notice = end.notice
-    if not notice or not _is_apart(total.label, notice[0]):
+    has_label = any(map(has_known_label, notice))
+    if not notice or has_label or not _is_apart(total.label, notice[0]):
         return
     frame = total.frame
     wrapping_edge = frame.left + NOTICE_WIDTH * (frame.right - frame.left)
     is_at_the_left = all(_is_at_the_left(frame, line) for line in notice)
-    is_one_text = is_at_the_left and count_breaks(notice, wrapping_edge) == 0
+    is_one_text = is_at_the_left and count_breaks(frame, notice, wrapping_edge) == 0
     if is_one_text and _is_above(notice[-1], end.parties[0]):
         document.variable_text("legal_notice", *notice)
 
@@ -142,12 +144,13 @@ def _split_parties(frame: Frame, lines: Lines) -> list[Pair]:
     return [frame.split(line, edge) for line in lines]
 
 
-def _find_names(printed: Lines, last: Lines) -> Names | None:
+def _find_names(frame: Frame, printed: Lines, last: Lines) -> Names | None:
     """Finds the names of the school and of its owner, which have no labels.
 
     The last lines repeat both of them, and only this tells which line belongs to which name.
     """
-    if not printed or len(take_run(last)) != len(last):
+    is_one_text = len(take_run(frame, last)) == len(last)
+    if not printed or not is_one_text:
         return None
     pairs = product(_cut(printed), _cut(last))
     choices = [Names(*names, *repeated) for names, repeated in pairs]

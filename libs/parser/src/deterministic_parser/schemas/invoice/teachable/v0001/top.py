@@ -87,8 +87,8 @@ def read_parts(document: Document, frame: Frame, parts: Sequence[Part]) -> None:
         _read_addresses(document, frame, people.right)
     if waiting and waiting[0].has_label(ORDER, (PAYMENT,)):
         order = waiting.pop(0)
-        _read_order(document, frame, take_run(order.left))
-        _read_payment(document, frame, take_run(order.right))
+        _read_order(document, frame, take_run(frame, order.left))
+        _read_payment(document, frame, take_run(frame, order.right))
 
 
 def _has_label(column: Sequence[Text], labels: Sequence[Label]) -> bool:
@@ -123,17 +123,17 @@ def _split_columns(frame: Frame, lines: Sequence[Text]) -> Part:
 
 
 def _read_contact(document: Document, frame: Frame, column: Sequence[Text]) -> None:
-    lines = take_run(column)
+    lines = take_run(frame, column)
     if lines and document.label(lines[0], CONTACT):
-        read_contact(document, lines[1:], frame.first_end)
+        read_contact(document, frame, lines[1:])
 
 
 def _read_addresses(document: Document, frame: Frame, column: Sequence[Text]) -> None:
     """Reads the billing address and the delivery address below it. Either can be missing."""
-    first = take_run(column)
+    first = take_run(frame, column)
     if first and document.label(first[0], BILLING):
-        read_party(document, "buyer", first[1:], frame.right)
-        below = take_run(column[len(first) :])
+        read_party(document, frame, "buyer", first[1:])
+        below = take_run(frame, column[len(first) :])
         before = first[-1]
         first = below if _is_delivery(before, below) else []
     label, *address = first or (None,)
@@ -163,7 +163,7 @@ def _read_order(document: Document, frame: Frame, lines: Lines) -> None:
 def _read_number(document: Document, frame: Frame, lines: Lines) -> None:
     """Reads the number, which has no space but can be broken into several lines."""
     label = find_start(lines[0], INVOICE_NUMBER)
-    if label is None or count_breaks(lines, frame.first_end):
+    if label is None or count_breaks(frame, lines, frame.first_end):
         return
     first, *others = lines
     printed = [first.within(left=label.right), *others]
@@ -175,7 +175,7 @@ def _read_number(document: Document, frame: Frame, lines: Lines) -> None:
 def _read_payment(document: Document, frame: Frame, lines: Lines) -> None:
     """Reads the way of payment and the name of the payer. A third text would be something else."""
     label, *texts = lines or (None,)
-    is_certain = count_breaks(texts, frame.right) <= 1
+    is_certain = count_breaks(frame, texts, frame.right) <= 1
     if is_certain and not has_label(texts) and document.label(label, PAYMENT):
         document.data.read("payment_method", *texts)
 

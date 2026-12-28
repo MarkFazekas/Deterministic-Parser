@@ -1,9 +1,9 @@
-"""Understands the amounts of the receipt, such as `$1,249.60`, `$64`, `-¥333` and `KWD 0.001`."""
+"""Understands the amounts of the receipt, such as `$1,249.60`, `$81`, `-¥333` and `KWD 0.001`."""
 
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schemas.currencies import THREE_DECIMALS, find_currency
+from deterministic_parser.schemas.currencies import THREE_DECIMALS, WHOLE_CURRENCIES, find_currency
 from deterministic_parser.schemas.money import parse_money
 from deterministic_parser.schemas.sums import HALF, PERCENT, ZERO, count_decimals
 
@@ -12,12 +12,6 @@ if TYPE_CHECKING:
     from decimal import Decimal
 
 # spell-checker:disable -- currency codes are no words
-WHOLE = frozenset(
-    (
-        *("BIF", "CLP", "DJF", "GNF", "ISK", "JPY", "KMF", "KRW"),
-        *("PYG", "RWF", "UGX", "VND", "VUV", "XAF", "XOF", "XPF"),
-    )
-)
 # Symbols that several currencies use. The label of the total has the code, so a symbol only has to fit it.
 SHARED_SYMBOLS: Mapping[str, frozenset[str]] = MappingProxyType(
     {
@@ -79,6 +73,6 @@ def _agrees(tax: Decimal, subtotal: Decimal, rate: Decimal) -> bool:
 
 
 def _find_decimals(currency: str) -> int:
-    if currency in WHOLE:
+    if currency in WHOLE_CURRENCIES:
         return 0
     return 3 if currency in THREE_DECIMALS else USUAL_DECIMALS

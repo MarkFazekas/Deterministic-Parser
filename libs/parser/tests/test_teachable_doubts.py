@@ -1,12 +1,14 @@
 """Tests that Invoice / Teachable leaves out what is not certain, instead of returning a wrong value."""
 
 import pytest
-from made_receipts import PAGE_BREAK, USUAL, ExtraText, MadeReceipt, Row
+from made_receipts import NARROW, PAGE_BREAK, USUAL, ExtraText, MadeReceipt, Row
 from teachable import PLAIN, list_leftovers, vary
 
 PRODUCT, DISCOUNT, SUBTOTAL, TAX = PLAIN.rows
 NUMBER, PURCHASED, ISSUED = PLAIN.order
 BROKEN_NAME = ("Glazing at Home with a Very Patient", PAGE_BREAK, "Teacher")
+BUYER = PLAIN.addresses[:2]
+NOTICE = ("This invoice is subject to the reverse charge rule in the country of", "receipt.")
 _, *PROVIDER = PLAIN.provider
 _, *SUPPLIER = PLAIN.supplier
 _, *PAYMENT = PLAIN.payment
@@ -156,3 +158,45 @@ def test_text_that_belongs_to_nothing_is_a_leftover(changed: MadeReceipt) -> Non
 )
 def test_text_beside_the_data_is_a_leftover(extra: ExtraText) -> None:
     assert list_leftovers(vary(extra=(extra,)))
+
+
+@pytest.mark.parametrize(
+    "changed",
+    [
+        vary(addresses=(*BUYER, "Tax ID: QQ777000042 Order Number: 5")),
+        vary(addresses=(*BUYER, "Tax ID: QQ777000042 Phone: 555")),
+        vary(addresses=(*BUYER, "VAT ID: QQ777000042")),
+        vary(addresses=(*BUYER, "7 Fictional Road Tax ID: QQ777000042")),
+        vary(addresses=(*BUYER, "Phone:")),
+        vary(addresses=("Delivery Address", "9 Fictional Road Order Number: 5")),
+        vary(payment=("Payment Method", "Visa- *0010 Order Number: 5", "Sam Placeholder")),
+        vary(payment=("Payment Method", "Visa- *0010", "Refunded: 07 Apr 2031")),
+        vary(contact=("Contact Information", "Sam Placeholder Tax ID: 5", "sam@mill.example.com")),
+        vary(supplier=(*PLAIN.supplier[:3], "VAT ID: ZZ000000099")),
+        vary(supplier=(*PLAIN.supplier, "Phone: 5")),
+        vary(notice=("Order Number: 5",)),
+        vary(notice=("Refund to the Billing Info",)),
+        replace_label(1, "Discount (CLAY) and more (X)"),
+    ],
+)
+def test_text_with_another_label_is_a_leftover(changed: MadeReceipt) -> None:
+    assert list_leftovers(changed)
+
+
+@pytest.mark.parametrize(
+    "changed",
+    [
+        vary(addresses=(*BUYER, PAGE_BREAK, "5")),
+        vary(addresses=(*BUYER, PAGE_BREAK, "Pickup Address", "9 Other Road")),
+        vary(payment=(*PLAIN.payment[:2], PAGE_BREAK, "Sam Placeholder")),
+        vary(supplier=(*PLAIN.supplier[:2], PAGE_BREAK, "1 Platform Street")),
+    ],
+)
+def test_text_does_not_go_on_after_a_page_with_room(changed: MadeReceipt) -> None:
+    assert list_leftovers(changed)
+
+
+def test_text_below_the_narrow_supplier_is_a_leftover() -> None:
+    supplier = ("Supplier", "Teachable", "Tax ID:", "ZZ000000099", "5")
+
+    assert "5" in list_leftovers(vary(notice=NOTICE, supplier=supplier, supplier_edge=NARROW))

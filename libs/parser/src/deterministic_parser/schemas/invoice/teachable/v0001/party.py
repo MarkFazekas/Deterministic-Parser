@@ -10,42 +10,44 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Document, Text
+    from deterministic_parser.schemas.invoice.teachable.v0001.frame import Frame
 
 AT = "@"
 
 
-def read_contact(document: Document, lines: Sequence[Text], end: float) -> None:
-    """Reads the name and the email address below it, whose lines wrap at an edge. Either can be missing."""
+def read_contact(document: Document, frame: Frame, lines: Sequence[Text]) -> None:
+    """Reads the name and the email address below it. Either can be missing."""
+    end = frame.first_end
     with_at = [line for line in lines if AT in line.text]
     start = lines.index(with_at[0]) if with_at else len(lines)
     name, email = lines[:start], lines[start:]
-    is_name = count_breaks(name, end) == 0 and not has_label(name)
-    is_understood = is_name and _is_email(email, end)
+    if has_label(lines) or count_breaks(frame, name, end):
+        return
+    is_understood = _is_email(email, end)
     if is_understood and len(with_at) <= 1 and _is_separate(name, email, end):
         document.data.read("contact_name", *name)
         document.data.read("contact_email", *email)
 
 
-def read_party(document: Document, name: str, lines: Sequence[Text], end: float) -> None:
+def read_party(document: Document, frame: Frame, name: str, lines: Sequence[Text]) -> None:
     """Reads an address, whose lines have no labels, and the tax ID, which is always the last."""
     start = find_first(lines, TAX_ID)
     if has_label(lines[:start]):
         return
     document.data.read(name, *lines[:start])
     last = lines[start:]
-    if last and not count_breaks(last, end):
-        _read_tax_id(document, f"{name}_tax_id", last)
-
-
-def _read_tax_id(document: Document, name: str, lines: Sequence[Text]) -> None:
-    first, *others = lines
-    label = find_start(first, TAX_ID)
-    if label is None:
+    label = find_start(last[0], TAX_ID) if last else None
+    if label is None or count_breaks(frame, last, frame.right):
         return
+    first, *others = last
     beside = first.within(left=label.right)
-    if not beside.find_words(TAX_ID):
+    printed = [beside, *others] if beside else others
+    # A narrow column is as wide as its longest word, so a full line does not tell that the ID goes on.
+    is_narrow = first.left > frame.second + frame.unit
+    is_certain = len(printed) == 1 or not is_narrow
+    if is_certain and not has_label(printed):
         document.label(label, TAX_ID)
-        document.data.read(name, beside, *others)
+        document.data.read(f"{name}_tax_id", *printed)
 
 
 def _is_email(lines: Sequence[Text], end: float) -> bool:

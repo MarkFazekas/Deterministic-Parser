@@ -48,6 +48,16 @@ SYMBOLS: Mapping[str, str] = MappingProxyType(
 # Those that are divided into 1000 parts.
 THREE_DECIMALS = frozenset(("BHD", "IQD", "JOD", "KWD", "LYD", "OMR", "TND"))
 
+# Those that are not divided at all.
+# spell-checker:disable -- currency codes are no words
+WHOLE_CURRENCIES = frozenset(
+    (
+        *("BIF", "CLP", "DJF", "GNF", "ISK", "JPY", "KMF", "KRW"),
+        *("PYG", "RWF", "UGX", "VND", "VUV", "XAF", "XOF", "XPF"),
+    )
+)
+# spell-checker:enable
+
 
 def find_currency(printed: str) -> str | None:
     """Returns the ISO 4217 code, or nothing if the printed symbol or code does not say for certain which one it is."""

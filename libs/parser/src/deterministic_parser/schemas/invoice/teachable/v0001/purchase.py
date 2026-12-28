@@ -29,8 +29,8 @@ ID_NUMBER = rf"(?<=\(ID:){PRINTED_ID}(?=\)$)"
 ID_START = rf"\(ID:(?={PRINTED_ID}\)$)"
 NAME = rf"^[\s\S]*?(?=\s*\(ID:{PRINTED_ID}\)$)"
 # What stands in parentheses after a label.
-INSIDE = r"(?<=\()[\s\S]+(?=\)$)"
-START = r"^[^(]*\("
+INSIDE = r"(?<=\()[^()]+(?=\)$)"
+START = r"^[^()]*\("
 END = r"\)$"
 
 

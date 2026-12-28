@@ -123,5 +123,5 @@ def _continue_label(frame: Frame, rows: Sequence[Row], label: Text | None) -> No
     """Adds a line to the label of the last row, if there is one and the line can only be the rest of the one above."""
     for row in rows:
         before = row.label[-1] if row.label else None
-        if before and label and is_wrapped(before, label, frame.first_end):
+        if before and label and is_wrapped(frame, before, label, frame.first_end):
             row.label.append(label)
