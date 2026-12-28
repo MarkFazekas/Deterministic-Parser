@@ -40,6 +40,27 @@ export async function readTextEnds(file: string): Promise<Map<string, number>> {
   return new Map(pages.flat());
 }
 
+/** A text of a page with its place in points, from the left and the bottom edge, and its type size. */
+export interface PlacedText {
+  readonly text: string;
+  readonly left: number;
+  readonly baseline: number;
+  readonly size: number;
+}
+
+/** Finds the place and the type size of each text, page by page. */
+export async function readPlacedTexts(file: string): Promise<PlacedText[][]> {
+  return mapPages(file, async (page) => {
+    const { items } = await page.getTextContent();
+    return items
+      .filter((item) => 'str' in item)
+      .map(({ str, transform }) => {
+        const matrix = transform as [number, number, number, number, number, number];
+        return { text: str, left: matrix[4], baseline: matrix[5], size: matrix[0] };
+      });
+  });
+}
+
 async function mapPages<Outcome>(
   file: string,
   read: (page: PDFPageProxy, pdf: PDFDocumentProxy) => Promise<Outcome>,

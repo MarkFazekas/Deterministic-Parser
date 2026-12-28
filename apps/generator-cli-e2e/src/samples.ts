@@ -46,8 +46,8 @@ export function findOriginalFontSamples(): OriginalFontSample[] {
 export interface PrintSettings {
   /** 1 is the original size. */
   readonly scale?: number;
-  /** All four margins, instead of those of the document. */
-  readonly margin?: string;
+  /** All four margins in millimetres, instead of those of the document. */
+  readonly margin?: number;
   readonly hasHeaderAndFooter?: boolean;
 }
 
@@ -61,11 +61,11 @@ export interface BrowserSample extends SamplePair {
 const browserPrints: readonly (readonly [sample: string, suffix: string, settings: PrintSettings])[] = [
   ['standard', '', {}],
   ['standard', '-scale-80', { scale: 0.8 }],
-  ['standard', '-margins', { margin: '10mm' }],
+  ['standard', '-margins', { margin: 10 }],
   // With the narrow margins of the document, Chromium leaves its header and footer out.
-  ['standard', '-header-footer', { margin: '10mm', hasHeaderAndFooter: true }],
+  ['standard', '-header-footer', { margin: 10, hasHeaderAndFooter: true }],
   ['several-pages', '-scale-80', { scale: 0.8 }],
-  ['several-pages', '-header-footer', { margin: '10mm', hasHeaderAndFooter: true }],
+  ['several-pages', '-header-footer', { margin: 10, hasHeaderAndFooter: true }],
 ];
 
 /** Finds the samples of Wise Web that also have PDFs printed by a browser. */

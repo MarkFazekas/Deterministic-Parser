@@ -10,8 +10,8 @@ import { type BrowserSample, findBrowserSamples } from './samples.ts';
 
 /** The header and footer of Chromium itself, copied because the original always prints the current time. */
 const headerStyle = `<style>
-  .row { display: flex; box-sizing: border-box; width: 100%; padding: 15pt 24pt; font-size: 8pt; white-space: nowrap; }
-  .middle { flex: 1; padding-left: 34pt; text-align: center; }
+  .row { display: flex; box-sizing: border-box; width: 100%; padding: 0 24pt; font-size: 8pt; white-space: nowrap; }
+  .middle { flex: 1; padding-left: 30pt; text-align: center; }
 </style>`;
 const headerTemplate = `${headerStyle}
 <div class="row"><span>${printedDate}</span><span class="title middle"></span></div>`;
@@ -33,7 +33,9 @@ async function makePdf(openBrowser: Browser, { input, browserPdf, settings }: Br
   const { scale = 1, margin, hasHeaderAndFooter = false } = settings;
   // Margins chosen in the print dialog replace those of the document, which Playwright has no option for.
   const body =
-    margin === undefined ? html : html.replace('</head>', () => `<style>@page { margin: ${margin}; }</style></head>`);
+    margin === undefined
+      ? html
+      : html.replace('</head>', () => `<style>@page { margin: ${String(margin)}mm; }</style></head>`);
   const page = await openBrowser.newPage({ javaScriptEnabled: false });
   await page.route('**/*', (route) => route.fulfill({ contentType: 'text/html; charset=utf-8', body }));
   await page.goto(printedAddress);

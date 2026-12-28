@@ -4,11 +4,15 @@ import path from 'node:path';
 import { expect, test } from '@playwright/test';
 
 import { printedAddress, printedDate } from './browser-header.ts';
-import { readPdf } from './read-pdf.ts';
+import { readPdf, readPlacedTexts } from './read-pdf.ts';
 import { findBrowserSamples } from './samples.ts';
 
 /** Fonts whose licence allows them in the repository. The browser may take others from the machine. */
 const freeFonts = new Set(['Arimo-Bold', 'Arimo-Regular', 'NotoSans-Regular']);
+
+const pointsPerMillimetre = 72 / 25.4;
+/** A4, in points. */
+const paperHeight = 297 * pointsPerMillimetre;
 
 const samples = findBrowserSamples();
 
@@ -41,6 +45,33 @@ for (const { name, input, pdf, browserPdf, settings } of samples) {
       new Set(expectedPages.map(({ size }) => String(size))),
     );
     expect(pages.flatMap(({ fonts }) => fonts).filter((font) => !freeFonts.has(font))).toEqual([]);
+  });
+}
+
+for (const { name, browserPdf, settings } of samples) {
+  test(`${name}/${path.basename(browserPdf)} has the scale and the margins of its name`, async () => {
+    const { scale = 1, margin = 0, hasHeaderAndFooter = false } = settings;
+    const pages = await readPlacedTexts(browserPdf);
+
+    const heading = pages[0]?.find(({ text }) => text === 'Invoice');
+    expect(heading?.size).toBeCloseTo(24 * scale, 1);
+    // The document has a padding of 19 mm.
+    expect(heading?.left).toBeCloseTo((margin + 19 * scale) * pointsPerMillimetre, 0);
+
+    // The header and the footer stay in the margin, clear of the invoice.
+    const edge = margin * pointsPerMillimetre;
+    const outside = pages.map((texts) =>
+      texts
+        .filter(({ text }) => text.trim() !== '')
+        .filter(({ baseline, size }) => baseline < edge || baseline + size > paperHeight - edge)
+        .map(({ text }) => text)
+        .join(''),
+    );
+    const expected = pages.map((_, index) =>
+      hasHeaderAndFooter ? `${printedAddress}${String(index + 1)}/${String(pages.length)}` : '',
+    );
+    expect(outside.map((text) => text.slice(text.indexOf('https')))).toEqual(expected);
+    expect(outside.map((text) => text.startsWith(printedDate))).toEqual(pages.map(() => hasHeaderAndFooter));
   });
 }
 
