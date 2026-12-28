@@ -4,7 +4,7 @@ from math import inf, isclose
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Columns, Label, SchemaError
-from deterministic_parser.schemas.invoice.wise_web.v0001.check import SAME_SIZE, is_same_place
+from deterministic_parser.schemas.invoice.wise_web.v0001.check import SAME_PLACE, SAME_SIZE, is_same_place
 from deterministic_parser.schemas.invoice.wise_web.v0001.sums import ItemAmounts
 from deterministic_parser.schemas.money import parse_number
 from deterministic_parser.schemas.spacing import drop_crowded, measure_distance
@@ -46,6 +46,9 @@ class Table:
         self.header = header
         self.size = header.size
         self.unit_cost = header.cells[1]
+        # The layout has no text further to the left or to the right than this.
+        self.start = header.left - SAME_PLACE * header.size
+        self.end = header.right + SAME_PLACE * header.size
 
     def is_at_the_start(self, text: Text) -> bool:
         """Tells whether a text starts where the table starts."""
@@ -55,21 +58,13 @@ class Table:
         """Tells whether a text ends where the table ends."""
         return is_same_place(text.right, self.header.right, self.size)
 
-    def is_before_the_start(self, line: Text) -> bool:
-        """Tells whether a line starts in the left margin of the page, where the layout has no text."""
-        return line.left < self.header.left and not self.is_at_the_start(line)
-
-    def is_after_the_end(self, line: Text) -> bool:
-        """Tells whether a line ends in the right margin of the page."""
-        return line.right > self.header.right and not self.is_at_the_end(line)
-
     def take_usual_text(self, region: Text) -> Text:
         """Leaves out text of another size than the header; only the title, labels and the total have one."""
         return region.pick(filter(self._is_usual, region.cells))
 
     def has_content(self, line: Text) -> bool:
         """Tells whether a line belongs to the invoice, and not to what a browser adds at the edges of the page."""
-        if self.is_before_the_start(line) or self.is_after_the_end(line):
+        if line.left < self.start or line.right > self.end:
             return False
         return all(map(self._has_usual_size, line.cells))
 
