@@ -65,7 +65,7 @@ it('joins the languages of a layout by the places of the texts', () => {
   const design = [40, 122, 310, 455];
   const otherDesign = [60, 200, 280, 500];
   const english = ['Invoice', 'Amount due', 'Date paid', 'Tax point'];
-  const french = ['Facture', 'Montant', 'Date', 'Total'];
+  const french = ['Facture', 'Prix', 'Date', 'Total'];
   const offer = ['Offer', 'Price', 'Until', 'Terms'];
 
   const groups = group(
