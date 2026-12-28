@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "purchase-confirmed",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "receipt",
+    "invoice_number": "20420",
+    "issue_date": "2027-03-09",
+    "currency": "USD",
+    "total": "55.42",
+    "amount_paid": "55.42",
+    "seller": "Brightwater Art School\nhello@brightwater.example.com",
+    "seller_address": "Brightwater Widgets LLC\n14 Example Street, Building B,\nsecond floor\nSample City, 00000\nSampleland",
+    "seller_tax_number": "EX000000014",
+    "buyer": "Casey Example\nAddress line 01\nAddress line 02\nAddress line 03\nAddress line 04\nAddress line 05\nAddress line 06\nAddress line 07\nAddress line 08\nAddress line 09\nAddress line 10\nAddress line 11\nAddress line 12\nAddress line 13\nAddress line 14\nAddress line 15\nAddress line 16\nAddress line 17\nAddress line 18\nAddress line 19\nAddress line 20\nAddress line 21\nAddress line 22\nAddress line 23\nAddress line 24\nAddress line 25\nAddress line 26\nAddress line 27\nAddress line 28\nAddress line 29\nAddress line 30\nAddress line 31\nAddress line 32\nAddress line 33\nAddress line 34\nAddress line 35\nAddress line 36\nAddress line 37\nAddress line 38\nAddress line 39\nAddress line 40\nAddress line 41\nAddress line 42\nAddress line 43\nAddress line 44\nAddress line 45\nAddress line 46\nAddress line 47\nAddress line 48\nAddress line 49\nAddress line 50\nAddress line 51\nAddress line 52\nAddress line 53\nAddress line 54\nAddress line 55\nAddress line 56\nAddress line 57\nAddress line 58\nAddress line 59\nAddress line 60\nAddress line 61\nAddress line 62\nAddress line 63\nAddress line 64\nAddress line 65\nAddress line 66\nAddress line 67\nAddress line 68\nAddress line 69\nAddress line 70\nAddress line 71\nAddress line 72\nAddress line 73\nAddress line 74\nAddress line 75\nAddress line 76\nAddress line 77\nAddress line 78\nAddress line 79\nAddress line 80\nAddress line 81\nAddress line 82\nAddress line 83\nAddress line 84\nAddress line 85\nAddress line 86\nAddress line 87\nAddress line 88\nAddress line 89\nAddress line 90\nAddress line 91\nAddress line 92\nAddress line 93\nAddress line 94\nAddress line 95\nAddress line 96\nAddress line 97\nAddress line 98\nAddress line 99\nAddress line 100",
+    "transaction_number": "TX-20420",
+    "payment_method": "PayPal",
+    "product": "Course with a long description\nLesson 01\nLesson 02\nLesson 03\nLesson 04\nLesson 05\nLesson 06\nLesson 07\nLesson 08\nLesson 09\nLesson 10\nLesson 11\nLesson 12",
+    "price": "64.00",
+    "subtotal": "64.00",
+    "coupon_code": "WELCOME",
+    "coupon_rate": "20",
+    "coupon_duration": "once",
+    "discount": "-12.80",
+    "tax_rate": "8.25",
+    "tax": "4.22"
+  }
+}
