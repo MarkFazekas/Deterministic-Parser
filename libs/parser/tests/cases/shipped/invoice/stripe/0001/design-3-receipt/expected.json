@@ -1,0 +1,64 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "stripe",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "receipt",
+    "invoice_number": "RC4N63LP-0009",
+    "receipt_number": "0000-0014",
+    "payment_date": "2027-03-12",
+    "currency_symbol": "$",
+    "total": "64.90",
+    "amount_paid": "64.90",
+    "subtotal": "64.90",
+    "brand": "Brightwater Widgets LLC",
+    "seller_name": "Brightwater Widgets LLC",
+    "seller": "Brightwater Widgets LLC\n14 Example Street\nSample City\nbilling@brightwater.example.com",
+    "buyer": "Northfield Test Industries Inc.\naccounts@northfield.example.com",
+    "items": [
+      {
+        "description": "Light service, monthly",
+        "quantity": "2",
+        "amount": "64.90",
+        "unit_price": "32.45",
+        "period": "Mar 12–Apr 12, 2027",
+        "period_start": "2027-03-12",
+        "period_end": "2027-04-12",
+        "tax_rate": "0",
+        "tax_note_number": 1
+      }
+    ],
+    "tax_notes": [
+      {
+        "number": 1,
+        "text": "Tax to be paid on reverse charge basis"
+      }
+    ],
+    "subscription_notice": "The plan goes on until you end it.\nEnd it in your account.",
+    "payment_method": "Visa - 0000"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 1"
+    },
+    {
+      "name": "headline",
+      "text": "$64.90 paid on March 12, 2027"
+    },
+    {
+      "name": "page_footer",
+      "text": "0000-0014 · $64.90 paid on March 12, 2027"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"$\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 1
+    }
+  ]
+}

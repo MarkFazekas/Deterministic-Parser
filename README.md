@@ -34,6 +34,7 @@ The command prints the result as JSON. The schema library reads these layouts, a
 - Invoice / Hotmart
 - Invoice / Purchase Confirmed
 - Invoice / Shift Network
+- Invoice / Stripe
 - Invoice / Teachable
 - Invoice / Wise Classic
 - Invoice / Wise Web

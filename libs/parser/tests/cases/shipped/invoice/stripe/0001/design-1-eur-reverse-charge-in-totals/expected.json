@@ -1,0 +1,60 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "stripe",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "invoice_number": "NL2E8KTV-0024",
+    "issue_date": "2027-03-17",
+    "due_date": "2027-03-17",
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "total": "154.20",
+    "amount_due": "154.20",
+    "subtotal": "154.20",
+    "brand": "Blue Pattern Example Works for\nFictional Signs Ltd",
+    "seller_name": "Blue Pattern Example Works for Fictional Signs\nLtd",
+    "seller": "Blue Pattern Example Works for Fictional Signs\nLtd\n3 Pattern Lane\nExample Harbour\nhello@bluepattern.example.com",
+    "seller_tax_ids": "EX VAT EX000000003",
+    "buyer": "Sample Buyer\n8 Trial Road\nSample Town\nTL VAT TL000000008",
+    "items": [
+      {
+        "description": "Sign editor licence",
+        "quantity": "4",
+        "amount": "109.20",
+        "unit_price": "27.30",
+        "period": "Mar 17–Apr 17, 2027",
+        "period_start": "2027-03-17",
+        "period_end": "2027-04-17"
+      },
+      {
+        "description": "Set-up",
+        "quantity": "1",
+        "amount": "45.00",
+        "unit_price": "45.00"
+      }
+    ],
+    "tax_notes": [
+      {
+        "text": "Tax to be paid on reverse charge basis"
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 1"
+    },
+    {
+      "name": "headline",
+      "text": "€154.20 due March 17, 2027"
+    },
+    {
+      "name": "page_footer",
+      "text": "NL2E8KTV-0024 · €154.20 due March 17, 2027"
+    }
+  ]
+}

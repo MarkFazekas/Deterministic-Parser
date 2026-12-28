@@ -1,0 +1,136 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "stripe",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "invoice_number": "RB-0068",
+    "issue_date": "2027-03-16",
+    "due_date": "2027-03-30",
+    "currency_symbol": "£",
+    "total": "660.55",
+    "amount_due": "660.55",
+    "subtotal": "660.55",
+    "brand": "Ribbon and Gift Example Shop",
+    "seller_name": "Ribbon and Gift Example Shop",
+    "seller": "Ribbon and Gift Example Shop",
+    "buyer": "Corner Gift Shop Sample",
+    "ship_to": "Corner Gift Shop, back door",
+    "items": [
+      {
+        "description": "Paper bags, small",
+        "quantity": "2",
+        "amount": "6.30",
+        "unit_price": "3.15"
+      },
+      {
+        "description": "Paper bags, large",
+        "quantity": "7",
+        "amount": "73.50",
+        "unit_price": "10.50"
+      },
+      {
+        "description": "Gift boxes, square",
+        "quantity": "3",
+        "amount": "20.55",
+        "unit_price": "6.85"
+      },
+      {
+        "description": "Gift boxes, long",
+        "quantity": "8",
+        "amount": "105.60",
+        "unit_price": "13.20"
+      },
+      {
+        "description": "Ribbon, red",
+        "quantity": "4",
+        "amount": "38.20",
+        "unit_price": "9.55"
+      },
+      {
+        "description": "Ribbon, green",
+        "quantity": "9",
+        "amount": "53.10",
+        "unit_price": "5.90"
+      },
+      {
+        "description": "Tissue paper, white",
+        "quantity": "5",
+        "amount": "61.25",
+        "unit_price": "12.25"
+      },
+      {
+        "description": "Tissue paper, blue",
+        "quantity": "10",
+        "amount": "86.00",
+        "unit_price": "8.60"
+      },
+      {
+        "description": "Labels, round",
+        "quantity": "6",
+        "amount": "29.70",
+        "unit_price": "4.95"
+      },
+      {
+        "description": "Labels, oval",
+        "quantity": "2",
+        "amount": "22.60",
+        "unit_price": "11.30"
+      },
+      {
+        "description": "String, natural",
+        "quantity": "7",
+        "amount": "53.55",
+        "unit_price": "7.65"
+      },
+      {
+        "description": "String, waxed",
+        "quantity": "3",
+        "amount": "9.00",
+        "unit_price": "3.00"
+      },
+      {
+        "description": "Envelopes, small",
+        "quantity": "8",
+        "amount": "82.80",
+        "unit_price": "10.35"
+      },
+      {
+        "description": "Delivery to the shop\nBy van, within two days",
+        "quantity": "1",
+        "amount": "18.40",
+        "unit_price": "18.40"
+      }
+    ],
+    "bank_account_number": "000000000068",
+    "bank_reference": "RB-0068"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 2\nPage 2 of 2"
+    },
+    {
+      "name": "bank_transfer_note",
+      "text": "Bank transfers can take up to two business days. To pay via\nbank transfer, transfer funds using the following bank\ninformation."
+    },
+    {
+      "name": "headline",
+      "text": "£660.55 due March 30, 2027"
+    },
+    {
+      "name": "page_footer",
+      "text": "RB-0068 · £660.55 due March 30, 2027"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"£\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 2
+    }
+  ]
+}

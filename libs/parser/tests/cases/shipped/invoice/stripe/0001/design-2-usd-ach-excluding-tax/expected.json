@@ -1,0 +1,69 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "stripe",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "invoice_number": "BN4W47TZ-0062",
+    "issue_date": "2027-03-11",
+    "due_date": "2027-03-26",
+    "currency": "USD",
+    "currency_symbol": "$",
+    "total": "434.68",
+    "amount_due": "434.68",
+    "subtotal": "404.35",
+    "brand": "Brightwater Widgets LLC",
+    "seller_name": "Brightwater Widgets LLC",
+    "seller": "Brightwater Widgets LLC\n14 Example Street\nSample City",
+    "buyer": "Northfield Test Industries Inc.",
+    "prices_exclude_tax": true,
+    "items": [
+      {
+        "description": "Garden bench",
+        "quantity": "2",
+        "amount": "372.60",
+        "unit_price": "186.30"
+      },
+      {
+        "description": "Delivery",
+        "quantity": "1",
+        "amount": "31.75",
+        "unit_price": "31.75"
+      }
+    ],
+    "total_excluding_tax": "404.35",
+    "taxes": [
+      {
+        "name": "Tax",
+        "rate": "7.5",
+        "base": "404.35",
+        "amount": "30.33"
+      }
+    ],
+    "bank_name": "Example Bank (fictional)",
+    "bank_routing_number": "000000000",
+    "bank_account_number": "000000000000",
+    "bank_swift_code": "TEST0000"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 1"
+    },
+    {
+      "name": "bank_transfer_note",
+      "text": "Bank transfers, also known as ACH payments, can take up to five\nbusiness days. To pay via ACH, transfer funds using the\nfollowing bank information."
+    },
+    {
+      "name": "headline",
+      "text": "$434.68 USD due March 26, 2027"
+    },
+    {
+      "name": "page_footer",
+      "text": "BN4W47TZ-0062 · $434.68 USD due March 26, 2027"
+    }
+  ]
+}
