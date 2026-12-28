@@ -1,0 +1,181 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "wise-web",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "T-204",
+    "issue_date": "2026-11-05",
+    "due_date": "2026-11-20",
+    "currency": "USD",
+    "total": "230.50",
+    "currency_symbol": "US$",
+    "purchase_order": "REF-31",
+    "seller": "Test Bindery Ltd\n2 Example Court",
+    "buyer": "Example Library\n7 Sample Lane",
+    "items": [
+      {
+        "description": "Book repair",
+        "unit_cost": "18.40",
+        "quantity": "5",
+        "amount": "92"
+      },
+      {
+        "description": "Leather covers for the\nreading room",
+        "unit_cost": "31.25",
+        "quantity": "3",
+        "amount": "93.75"
+      },
+      {
+        "description": "Shelf labels",
+        "unit_cost": "0.125",
+        "quantity": "60",
+        "amount": "7.5"
+      }
+    ],
+    "subtotal": "193.25",
+    "discount": "-13.25",
+    "tax_rate": "20",
+    "tax": "36",
+    "shipping": "14.50",
+    "terms": "Please pay within 15 days.\nRepairs have a warranty of one year.",
+    "bank_details": "Example Bank\nAccount number: 0000"
+  },
+  "warnings": [
+    {
+      "code": "unknown_label",
+      "message": "\"Tax document\" is not a known wording of the label \"title\"; its place says what it is.",
+      "page": 1,
+      "label": "title",
+      "text": "Tax document"
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"INVOICE NO.\" is not a known wording of the label \"invoice number\"; its place says what it is.",
+      "page": 1,
+      "label": "invoice number",
+      "text": "INVOICE NO."
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"ISSUED ON\" is not a known wording of the label \"issue date\"; its place says what it is.",
+      "page": 1,
+      "label": "issue date",
+      "text": "ISSUED ON"
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"PAYABLE BY\" is not a known wording of the label \"due date\"; its place says what it is.",
+      "page": 1,
+      "label": "due date",
+      "text": "PAYABLE BY"
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"CUSTOMER\" is not a known wording of the label \"buyer\"; its place says what it is.",
+      "page": 1,
+      "label": "buyer",
+      "text": "CUSTOMER"
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"SOLD BY\" is not a known wording of the label \"seller\"; its place says what it is.",
+      "page": 1,
+      "label": "seller",
+      "text": "SOLD BY"
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"ORDER CODE\" is not a known wording of the label \"purchase order\"; its place says what it is.",
+      "page": 1,
+      "label": "purchase order",
+      "text": "ORDER CODE"
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"Goods and services\" is not a known wording of the label \"description\"; its place says what it is.",
+      "page": 1,
+      "label": "description",
+      "text": "Goods and services"
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"Price\" is not a known wording of the label \"unit cost\"; its place says what it is.",
+      "page": 1,
+      "label": "unit cost",
+      "text": "Price"
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"Count\" is not a known wording of the label \"quantity\"; its place says what it is.",
+      "page": 1,
+      "label": "quantity",
+      "text": "Count"
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"Sum\" is not a known wording of the label \"amount\"; its place says what it is.",
+      "page": 1,
+      "label": "amount",
+      "text": "Sum"
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"NET AMOUNT\" is not a known wording of the label \"subtotal\"; its place says what it is.",
+      "page": 2,
+      "label": "subtotal",
+      "text": "NET AMOUNT"
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"REBATE\" is not a known wording of the label \"discount\"; its place says what it is.",
+      "page": 2,
+      "label": "discount",
+      "text": "REBATE"
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"VAT RATE\" is not a known wording of the label \"tax rate\"; its place says what it is.",
+      "page": 2,
+      "label": "tax rate",
+      "text": "VAT RATE"
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"VAT\" is not a known wording of the label \"tax\"; its place says what it is.",
+      "page": 2,
+      "label": "tax",
+      "text": "VAT"
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"DELIVERY\" is not a known wording of the label \"shipping\"; its place says what it is.",
+      "page": 2,
+      "label": "shipping",
+      "text": "DELIVERY"
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"TO PAY\" is not a known wording of the label \"total\"; its place says what it is.",
+      "page": 2,
+      "label": "total",
+      "text": "TO PAY"
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"CONDITIONS\" is not a known wording of the label \"terms\"; its place says what it is.",
+      "page": 2,
+      "label": "terms",
+      "text": "CONDITIONS"
+    },
+    {
+      "code": "unknown_label",
+      "message": "\"PAY INTO\" is not a known wording of the label \"bank details\"; its place says what it is.",
+      "page": 2,
+      "label": "bank details",
+      "text": "PAY INTO"
+    }
+  ]
+}

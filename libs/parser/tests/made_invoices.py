@@ -1,0 +1,144 @@
+"""Makes invoices with the layout of the Wise web generator, so that a test can change one thing in them."""
+
+from dataclasses import dataclass, field
+
+from made_pdfs import draw_text, make_pdf
+from pdfminer.fontmetrics import FONT_METRICS
+
+Texts = tuple[str, ...]
+# A new page starts at each `None`.
+Lines = tuple[str | None, ...]
+
+LEFTS = (54, 179, 303)
+RIGHTS = (371, 457, 542)
+TOTAL_LABEL = 383
+LINE = 11.5
+HEADING = 17
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class MadeInvoice:
+    """What an invoice shows; a new page starts at each `None`."""
+
+    title: str = "Invoice"
+    labels: Texts = ("INVOICE NUMBER", "DATE OF ISSUE", "DUE DATE", "BILLED TO", "FROM", "PURCHASE ORDER")
+    label_size: float = 8
+    top_texts: Texts = ("A-17", "27/12/2026", "11/01/2027")
+    buyer: Lines = ("Sample Buyer Inc.", "1 Example Street")
+    seller: Texts = ("Sample Seller LLC",)
+    purchase_order: Texts = ("PO-5",)
+    header: Texts = ("Description", "Unit cost", "QTY", "Amount")
+    items: tuple[Texts | None, ...] = (("Garden chair", "40", "2", "80"), ("Cushion", "12.5", "1", "12.5"))
+    rows: tuple[tuple[str, str], ...] = (
+        ("SUBTOTAL", "$ 92.50"),
+        ("DISCOUNT", "$ -10"),
+        ("(TAX RATE)", "10 %"),
+        ("TAX", "$ 8.25"),
+        ("SHIPPING", "$ 5"),
+    )
+    total: tuple[str, str] = ("INVOICE TOTAL", "US$ 95.75")
+    # The first line is the label.
+    terms: Lines = ("TERMS", "Payment is due within 15 days.")
+    bank: Texts = ("BANK ACCOUNT DETAILS", "Example Bank", "Account number: 000")
+    # Text at any place of the first page: left edge, baseline, text and size.
+    extra: tuple[tuple[float, float, str, float], ...] = ()
+
+
+@dataclass(slots=True)
+class _Pages:
+    """The drawings of the pages so far."""
+
+    drawings: list[bytes] = field(default_factory=lambda: [b""])
+
+    def add(self) -> None:
+        self.drawings.append(b"")
+
+    def write(self, left: float, baseline: float, text: str, size: float = 10) -> None:
+        self.drawings[-1] += draw_text(left, baseline, text, size)
+
+    def write_up_to(self, right: float, baseline: float, text: str, size: float = 10) -> None:
+        widths = FONT_METRICS["Helvetica"][1]
+        width = sum(widths[letter] for letter in text) * size
+        self.write(right - width / 1000, baseline, text, size)
+
+
+def make_invoice(invoice: MadeInvoice) -> bytes:
+    """Draws an invoice."""
+    pages = _Pages()
+    for extra in invoice.extra:
+        pages.write(*extra)
+    baseline = _write_top(pages, invoice)
+    baseline = _write_items(pages, invoice, baseline + 40)
+    _write_closing(pages, invoice, baseline + 45)
+    return make_pdf(*pages.drawings)
+
+
+def _write_top(pages: _Pages, invoice: MadeInvoice) -> float:
+    pages.write(LEFTS[0], 45, invoice.title, 24)
+    size = invoice.label_size
+    for left, label in zip(LEFTS * 2, invoice.labels, strict=False):
+        is_second = label in invoice.labels[3:]
+        pages.write(left, 144 if is_second else 90, label, size)
+    for left, text in zip(LEFTS, invoice.top_texts, strict=False):
+        pages.write(left, 109, text)
+    _write_lines(pages, LEFTS[1], 163, invoice.seller)
+    _write_lines(pages, LEFTS[2], 163, invoice.purchase_order)
+    return _write_lines(pages, LEFTS[0], 163, invoice.buyer)
+
+
+def _write_items(pages: _Pages, invoice: MadeInvoice, baseline: float) -> float:
+    _write_row(pages, baseline, invoice.header)
+    baseline += 28
+    for item in invoice.items:
+        if item is None:
+            pages.add()
+            _write_row(pages, 50, invoice.header)
+            baseline = 78
+        else:
+            _write_row(pages, baseline, item)
+            baseline += 13.5
+    return baseline
+
+
+def _write_row(pages: _Pages, baseline: float, texts: Texts) -> None:
+    description, *numbers = texts
+    pages.write(LEFTS[0], baseline, description)
+    for right, number in zip(RIGHTS, numbers, strict=False):
+        pages.write_up_to(right, baseline, number)
+
+
+def _write_closing(pages: _Pages, invoice: MadeInvoice, baseline: float) -> None:
+    end = baseline
+    for label, amount in invoice.rows:
+        pages.write(TOTAL_LABEL, end, label)
+        pages.write_up_to(RIGHTS[-1], end, amount)
+        end += HEADING
+    total_label, total = invoice.total
+    pages.write_up_to(RIGHTS[-1], end + 43, total_label)
+    pages.write_up_to(RIGHTS[-1], end + 60, total, 12)
+    below = _write_block(pages, baseline, invoice.terms)
+    if None not in invoice.terms:
+        below = max(below, end + 100)
+    _write_block(pages, below, invoice.bank)
+
+
+def _write_block(pages: _Pages, baseline: float, lines: Lines) -> float:
+    """Writes a label and the text below it."""
+    if not lines:
+        return baseline
+    label, *text = lines
+    left = LEFTS[0]
+    _write_lines(pages, left, baseline, (label,))
+    return _write_lines(pages, left, baseline + HEADING, tuple(text)) + 30
+
+
+def _write_lines(pages: _Pages, left: float, baseline: float, lines: Lines) -> float:
+    """Writes lines and returns the place of the next one."""
+    for line in lines:
+        if line is None:
+            pages.add()
+            baseline = 50
+        else:
+            pages.write(left, baseline, line)
+            baseline += LINE
+    return baseline

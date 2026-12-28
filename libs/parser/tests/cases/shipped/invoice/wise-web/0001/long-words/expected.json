@@ -1,0 +1,46 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "wise-web",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "Number0001Number00\n02Number0003Number\n0004Number0005Numb\ner0006Number0007Nu\nmber0008",
+    "issue_date": "2026-12-27",
+    "due_date": "2027-01-11",
+    "currency": "EUR",
+    "total": "5342.75",
+    "currency_symbol": "€",
+    "purchase_order": "Order0001Order0002Or\nder0003Order0004Orde\nr0005Order0006Order0\n007Order0008Order000\n9Order0010Order0011\nOrder0012",
+    "seller": "Brightwater Widgets\nLLC\nCompany0001Compan\ny0002Company0003Co\nmpany0004Company00\n05Company0006Comp\nany0007Company0008\nCompany0009Compan\ny0010Company0011Co\nmpany0012Company00\n13Company0014Comp\nany0015Company0016\nCompany0017Compan\ny0018Company0019Co\nmpany0020\nbilling@department000\n1department0002depart\nment0003department00\n04department0005depa\nrtment0006.example.co\nm",
+    "buyer": "Customer0001Custome\nr0002Customer0003Cu\nstomer0004Customer00\n05Customer0006Custo\nmer0007Customer0008\nCustomer0009Custome\nr0010Customer0011Cu\nstomer0012Customer00\n13Customer0014Custo\nmer0015Customer0016\nCustomer0017Custome\nr0018Customer0019Cu\nstomer0020\nSample City",
+    "items": [
+      {
+        "description": "https://shop.example.com/product0001product0002produ\nct0003product0004product0005product0006product0007\nproduct0008product0009product0010product0011produc\nt0012product0013product0014product0015product0016p\nroduct0017product0018product0019product0020product\n0021product0022product0023product0024product0025pr\noduct0026product0027product0028product0029product0\n030",
+        "unit_cost": "95",
+        "quantity": "7.5",
+        "amount": "712.5"
+      },
+      {
+        "description": "Item taller than a page\nPart 01: blue widget, see drawing BW-01\nPart 02: blue widget, see drawing BW-02\nPart 03: blue widget, see drawing BW-03\nPart 04: blue widget, see drawing BW-04\nPart 05: blue widget, see drawing BW-05\nPart 06: blue widget, see drawing BW-06\nPart 07: blue widget, see drawing BW-07\nPart 08: blue widget, see drawing BW-08\nPart 09: blue widget, see drawing BW-09\nPart 10: blue widget, see drawing BW-10\nPart 11: blue widget, see drawing BW-11\nPart 12: blue widget, see drawing BW-12\nPart 13: blue widget, see drawing BW-13\nPart 14: blue widget, see drawing BW-14\nPart 15: blue widget, see drawing BW-15\nPart 16: blue widget, see drawing BW-16\nPart 17: blue widget, see drawing BW-17\nPart 18: blue widget, see drawing BW-18\nPart 19: blue widget, see drawing BW-19\nPart 20: blue widget, see drawing BW-20\nPart 21: blue widget, see drawing BW-21\nPart 22: blue widget, see drawing BW-22\nPart 23: blue widget, see drawing BW-23\nPart 24: blue widget, see drawing BW-24\nPart 25: blue widget, see drawing BW-25\nPart 26: blue widget, see drawing BW-26\nPart 27: blue widget, see drawing BW-27\nPart 28: blue widget, see drawing BW-28\nPart 29: blue widget, see drawing BW-29\nPart 30: blue widget, see drawing BW-30\nPart 31: blue widget, see drawing BW-31\nPart 32: blue widget, see drawing BW-32\nPart 33: blue widget, see drawing BW-33\nPart 34: blue widget, see drawing BW-34\nPart 35: blue widget, see drawing BW-35\nPart 36: blue widget, see drawing BW-36\nPart 37: blue widget, see drawing BW-37\nPart 38: blue widget, see drawing BW-38\nPart 39: blue widget, see drawing BW-39\nPart 40: blue widget, see drawing BW-40\nPart 41: blue widget, see drawing BW-41\nPart 42: blue widget, see drawing BW-42\nPart 43: blue widget, see drawing BW-43\nPart 44: blue widget, see drawing BW-44\nPart 45: blue widget, see drawing BW-45\nPart 46: blue widget, see drawing BW-46\nPart 47: blue widget, see drawing BW-47\nPart 48: blue widget, see drawing BW-48\nPart 49: blue widget, see drawing BW-49\nPart 50: blue widget, see drawing BW-50\nPart 51: blue widget, see drawing BW-51\nPart 52: blue widget, see drawing BW-52\nPart 53: blue widget, see drawing BW-53\nPart 54: blue widget, see drawing BW-54\nPart 55: blue widget, see drawing BW-55\nPart 56: blue widget, see drawing BW-56\nPart 57: blue widget, see drawing BW-57\nPart 58: blue widget, see drawing BW-58\nPart 59: blue widget, see drawing BW-59\nPart 60: blue widget, see drawing BW-60\nPart 61: blue widget, see drawing BW-61\nPart 62: blue widget, see drawing BW-62\nPart 63: blue widget, see drawing BW-63\nPart 64: blue widget, see drawing BW-64\nPart 65: blue widget, see drawing BW-65\nPart 66: blue widget, see drawing BW-66\nPart 67: blue widget, see drawing BW-67\nPart 68: blue widget, see drawing BW-68\nPart 69: blue widget, see drawing BW-69\nPart 70: blue widget, see drawing BW-70\nPart 71: blue widget, see drawing BW-71\nPart 72: blue widget, see drawing BW-72\nPart 73: blue widget, see drawing BW-73\nPart 74: blue widget, see drawing BW-74\nPart 75: blue widget, see drawing BW-75",
+        "unit_cost": "12.5",
+        "quantity": "40",
+        "amount": "500"
+      },
+      {
+        "description": "Spare parts",
+        "unit_cost": "1249.99",
+        "quantity": "3",
+        "amount": "3749.97"
+      }
+    ],
+    "subtotal": "4962.47",
+    "discount": "-50",
+    "tax_rate": "8.25",
+    "tax": "405.28",
+    "shipping": "25",
+    "terms": "See\nhttps://www.example.com/terms0001terms0002terms0003terms0004t\nerms0005terms0006terms0007terms0008terms0009terms0010terms0\n011terms0012terms0013terms0014terms0015terms0016terms0017ter\nms0018terms0019terms0020terms0021terms0022terms0023terms00\n24terms0025terms0026terms0027terms0028terms0029terms0030ter\nms0031terms0032terms0033terms0034terms0035terms0036terms00\n37terms0038terms0039terms0040terms0041terms0042terms0043ter\nms0044terms0045terms0046terms0047terms0048terms0049terms00\n50terms0051terms0052terms0053terms0054terms0055terms0056ter\nms0057terms0058terms0059terms0060",
+    "bank_details": "Example Bank (fictional)\nReference:\nBank0001Bank0002Bank0003Bank0004Bank0005Bank0006Bank0007Bank0008Bank0009Bank0010Bank00\n11Bank0012Bank0013Bank0014Bank0015Bank0016Bank0017Bank0018Bank0019Bank0020Bank0021Bank\n0022Bank0023Bank0024Bank0025Bank0026Bank0027Bank0028Bank0029Bank0030Bank0031Bank0032Ba\nnk0033Bank0034Bank0035Bank0036Bank0037Bank0038Bank0039Bank0040Bank0041Bank0042Bank0043\nBank0044Bank0045Bank0046Bank0047Bank0048Bank0049Bank0050Bank0051Bank0052Bank0053Bank00\n54Bank0055Bank0056Bank0057Bank0058Bank0059Bank0060"
+  }
+}

@@ -26,7 +26,7 @@ The parser needs [uv](https://docs.astral.sh/uv/getting-started/installation/), 
 uv run deterministic-parser parse invoice.pdf
 ```
 
-The command prints the result as JSON. The schema library is still empty, so no PDF can be read into data yet; the [guide for schema authors](libs/parser/src/deterministic_parser/schemas/README.md) tells how to add a schema. The exit code tells the status:
+The command prints the result as JSON. The schema library has one schema, for the invoices of the Wise web generator; the [guide for schema authors](libs/parser/src/deterministic_parser/schemas/README.md) tells how to add a schema. The exit code tells the status:
 
 | Exit code | `status`           | Meaning                                                                                                   |
 | --------- | ------------------ | --------------------------------------------------------------------------------------------------------- |
