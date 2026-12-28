@@ -1,5 +1,6 @@
 import { digistore240001 } from '@generator/invoice-digistore24-0001-model';
 import { elopage0001 } from '@generator/invoice-elopage-0001-model';
+import { exoticIndia0001 } from '@generator/invoice-exotic-india-0001-model';
 import { stripe0001 } from '@generator/invoice-stripe-0001-model';
 import { stripe0002 } from '@generator/invoice-stripe-0002-model';
 import { teachable0001 } from '@generator/invoice-teachable-0001-model';
@@ -12,6 +13,7 @@ import { cardPayment0001 } from '@generator/transaction-statement-card-payment-0
 export const templates: readonly Template[] = [
   digistore240001,
   elopage0001,
+  exoticIndia0001,
   stripe0001,
   stripe0002,
   teachable0001,

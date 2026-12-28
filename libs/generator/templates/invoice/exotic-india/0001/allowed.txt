@@ -1,0 +1,19 @@
+# The name of the issuing company and the fixed texts of its invoice.
+Exotic India
+Exotic India invoice
+We've got your order! Your world is about to look a whole lot better. INVOICE NO
+ITEMS ORDERED
+Quantity Adjustments (Coupon) Order Total EXPORTER ADDRESS
+Quantity Order Total EXPORTER ADDRESS
+
+# Its fonts, and two of its colours, which look like numbers.
+Open Sans
+opensans
+Playfair Display
+playfairdisplay
+363636
+494747
+file 6f9bbb1513c189cfc59690ce7600dee11adcc5bda170112ff5f5cde62155d714 Open Sans 3.003 Bold, SIL Open Font License
+file e40f02f698a0815e1bffea2b8b5cf323a996fb08cb88db87acb212a8f5c4bd98 Open Sans 3.003 Regular, SIL Open Font License
+file 3831a0f713d6b5490d0a1c4cee4af8dda7efb7a3e1ee285ef5a9444fc1e4c422 Open Sans 3.003 SemiBold, SIL Open Font License
+file 84a753b54f9c9b9de08125c853a3d91a8397624bb87a1e2af5963caa51e8f618 Playfair Display 1.203 Bold under another name, SIL Open Font License

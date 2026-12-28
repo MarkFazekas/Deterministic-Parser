@@ -1,0 +1,26 @@
+{
+  "template": "invoice/exotic-india/0001",
+  "currency": "USD",
+  "clientName": "Casey Example",
+  "invoiceNumber": "INV-2027-0417",
+  "issueDate": "2027-03-09",
+  "items": [
+    {
+      "description": "TST100: Garden Lantern with a Pattern of Leaves and Rivers\nPainted steel",
+      "unitCost": "86.40",
+      "quantity": "1"
+    },
+    {
+      "description": "TST200: Clay Teapot | Glazed in Blue",
+      "unitCost": "31.75",
+      "quantity": "2"
+    },
+    {
+      "description": "TST300: Watercolour Basics (Workbook)",
+      "unitCost": "18",
+      "quantity": "1"
+    }
+  ],
+  "sellerAddress": "Brightwater Widgets LLC\n14 Example Street, Third Floor\nSample City 00014\nTAX ID EX000000014\nEXAMPLELAND",
+  "billingAddress": "Northfield Test Industries Inc.\nCasey Example\n200 Sample Avenue\nTest Springs\nSample County 00200\nEX"
+}
