@@ -41,24 +41,34 @@ class Invoice(BaseModel):
 ISSUED = date(2026, 12, 27)
 DATA = Invoice(total=Decimal("10.50"), issued=ISSUED)
 
+WARNING = ParseWarning(code="hidden_text", message="Hidden", page=1, character_count=3)
+
 ANSWERS: Mapping[bytes, ParseResult] = MappingProxyType(
     {
         b"complete": Complete(
             schema_version=SCHEMA,
             data=DATA,
             variable_texts=(VariableText(name="legal_notice", text="Café\n2nd line"),),
-            warnings=(ParseWarning(code="hidden_text", message="Hidden", page=1, character_count=3),),
+            warnings=(WARNING,),
             images=(Image(page=1, box=BOX),),
             links=(Link(page=1, box=BOX, url=None),),
         ),
+        b"complete without warnings": Complete(schema_version=SCHEMA, data=DATA),
         b"incomplete": Incomplete(
             schema_version=SCHEMA,
             data={"total": Decimal("10.50")},
+            warnings=(WARNING, WARNING),
             leftovers=(Leftover(text="x", page=1, box=BOX),),
             form_fields=(FormField(name="note", text="y", page=None, box=None),),
             failure="KeyError",
         ),
-        b"ambiguous": Ambiguous(matches=(SchemaMatch(schema_version=SCHEMA, data=DATA),) * 2),
+        b"ambiguous": Ambiguous(
+            matches=(
+                SchemaMatch(schema_version=SCHEMA, data=DATA),
+                SchemaMatch(schema_version=SCHEMA, data=DATA, warnings=(WARNING,)),
+            ),
+            warnings=(WARNING,),
+        ),
     },
 )
 

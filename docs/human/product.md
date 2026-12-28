@@ -96,7 +96,7 @@ Order of work: the generator first, then the parser once the generator produces 
 
 - The core with one schema, Wise Web, which reads the PDFs of the generator and of the original Wise generator. Wise Classic, the template first called Wise Word, comes next.
 - The FastAPI service and the UI are part of it, so that the work can run in parallel and the project is set up only once.
-- The UI takes a PDF and gives back the result as JSON. It shows only whether the parse succeeded, and the schema or the error. It does not display the data.
+- The UI takes a PDF and gives back the result as JSON. It shows only whether the parse succeeded, the number of warnings, and the schema or the error. It does not display the data or the warnings themselves, which are only in the JSON.
 - As with the generator, one UI build runs on GitHub Pages and locally, and the user enters the address of the server. The server can run on the user's own machine.
 - The server neither stores nor logs an uploaded PDF or its content.
 - One file may have 10 MB, 250 pages and 60 seconds by default. The caller can ask for larger limits at the call.

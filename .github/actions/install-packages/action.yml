@@ -1,0 +1,25 @@
+name: Install packages
+description: Installs the pinned Node version and the npm packages of the lock file. Run it after the checkout.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+        package-manager-cache: false
+    # Only an exact match counts. No package runs a script on installation, so the files depend on nothing else.
+    - id: packages
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: node_modules
+        key: node-modules-${{ runner.os }}-${{ hashFiles('.nvmrc', '.npmrc', 'package.json', 'package-lock.json') }}
+    - if: steps.packages.outputs.cache-hit != 'true'
+      run: npm ci
+      shell: bash
+    # Before anything else can write into the folder.
+    - if: steps.packages.outputs.cache-hit != 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: node_modules
+        key: ${{ steps.packages.outputs.cache-primary-key }}
