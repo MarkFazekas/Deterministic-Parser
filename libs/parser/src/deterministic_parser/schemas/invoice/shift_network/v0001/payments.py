@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, NamedTuple
 from deterministic_parser.schemas.invoice.shift_network.v0001.amounts import parse_amount
 from deterministic_parser.schemas.invoice.shift_network.v0001.dates import parse_short_date
 from deterministic_parser.schemas.invoice.shift_network.v0001.frame import END, LABELS, NARROWEST_GAP
-from deterministic_parser.schemas.invoice.shift_network.v0001.labels import contains_label, is_labelled
+from deterministic_parser.schemas.invoice.shift_network.v0001.labels import contains_label, has_unknown_label
 from deterministic_parser.schemas.invoice.shift_network.v0001.rows import cut_amount
 from deterministic_parser.schemas.sums import ZERO
 
@@ -91,7 +91,7 @@ def _cut_row(frame: Frame, line: Text) -> Row | None:
 
 
 def _is_description(frame: Frame, text: Text) -> bool:
-    if contains_label(text) or is_labelled(text):
+    if contains_label(text) or has_unknown_label(text):
         return False
     return frame.is_text(text, DESCRIPTION_START)
 

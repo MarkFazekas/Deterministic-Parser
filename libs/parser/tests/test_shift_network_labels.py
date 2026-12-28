@@ -34,6 +34,26 @@ def test_label_in_the_invoice_number(number: str) -> None:
     assert number in joined
 
 
+@pytest.mark.parametrize("number", ["70311 Paid", "70311 88", "Paid", "05/06/2031", "2031-05-06", "-"])
+def test_text_that_is_no_invoice_number(number: str) -> None:
+    assert number in " | ".join(list_leftovers(vary(number=(number,))))
+
+
+@pytest.mark.parametrize("number", ["70311", "INV-2031/7", "A7"])
+def test_forms_of_an_invoice_number(number: str) -> None:
+    assert read_fields(vary(number=(number,)))["invoice_number"] == number
+
+
+@pytest.mark.parametrize("name", ["payments", "dues"])
+@pytest.mark.parametrize("text", ["Card, Fax: 5", "Card (Visa) Fax: 5", "Card (Fax: 5"])
+def test_unknown_label_inside_a_description(name: str, text: str) -> None:
+    assert text in list_leftovers(with_text(name, text))
+
+
+def test_colon_in_the_brackets_of_a_payment() -> None:
+    assert not list_warnings(with_text("payments", "Card (Visa: 0000)"))
+
+
 @pytest.mark.parametrize("name", ["seller", "buyer", "payments", "dues"])
 @pytest.mark.parametrize("label", CLEAR_LABELS)
 def test_clear_label_inside_a_line(name: str, label: str) -> None:

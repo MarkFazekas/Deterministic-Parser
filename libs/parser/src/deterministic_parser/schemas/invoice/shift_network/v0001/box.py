@@ -1,9 +1,14 @@
 """Reads the box below the title, which has the two dates and the number of the invoice."""
 
+import re
 from itertools import pairwise
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schemas.invoice.shift_network.v0001.dates import parse_full_date, parse_named_date
+from deterministic_parser.schemas.invoice.shift_network.v0001.dates import (
+    is_like_date,
+    parse_full_date,
+    parse_named_date,
+)
 from deterministic_parser.schemas.invoice.shift_network.v0001.frame import LINE, SAME_EDGE, USUAL
 from deterministic_parser.schemas.invoice.shift_network.v0001.labels import (
     DUE_DATE,
@@ -22,6 +27,7 @@ if TYPE_CHECKING:
     Lines = Sequence[Text]
 
 COLUMN_COUNT = 3
+NUMBER = re.compile(r"\S*[0-9]\S*")
 # In units of the usual font size, from the top of the labels to the top of the first line.
 LABELS_TO_BOX = 1.75
 # The box is higher than one line, which stands in the middle of it.
@@ -95,7 +101,13 @@ def read_box(document: Document, labels: Labels, heading: Heading, lines: Sequen
 
 def _is_one_number(frame: Frame, lines: Sequence[Text]) -> bool:
     """Tells whether each line but the first one is the rest of a long number, and none has a label."""
-    if not all(map(is_plain_number, lines)):
+    joined = "".join(line.text for line in lines)
+    if not all(map(is_plain_number, lines)) or not _has_form(joined):
         return False
     pairs = pairwise(lines)
     return all(frame.is_wrapped(*pair, NUMBER_WIDTH) for pair in pairs)
+
+
+def _has_form(number: str) -> bool:
+    """Tells whether a text has the form of a number: a digit, no space, and not that of a date."""
+    return NUMBER.fullmatch(number) is not None and not is_like_date(number)

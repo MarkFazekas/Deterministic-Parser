@@ -8,7 +8,7 @@ LESSON, DISCOUNT = PLAIN.items
 OUTSTANDING, DUE_NOW = PLAIN.balances
 ACCESS, _, EMAIL, PHONE = PLAIN.closing
 TOTAL_LABEL = "Total Purchases"
-LONG_NUMBER = ("N" * 30, "N" * 5)
+LONG_NUMBER = ("N1" * 14, "N" * 5)
 LONG_PAYMENT = ("Paid Paid Paid Paid Paid Paid Paid Paid Paid Paid Paid in", "cash")
 STRAY = "7"
 

@@ -3,6 +3,7 @@
 import re
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.invoice.shift_network.v0001.dates import is_like_date
 from deterministic_parser.schemas.invoice.shift_network.v0001.frame import CLOSING as CLOSING_SIZE
 from deterministic_parser.schemas.invoice.shift_network.v0001.frame import CLOSING_START
 from deterministic_parser.schemas.invoice.shift_network.v0001.labels import CLOSING
@@ -29,11 +30,6 @@ PATTERNS = (
     ("contact_email", r"[^\s@]+@[^\s@]+"),
     ("contact_phone", r"[-+(). /]*(?:[0-9][-+(). /]*){5,}"),
 )
-# A phone number may have the same marks as a date.
-DATES = (
-    re.compile(r"[0-9]{1,2}([-./])\s?[0-9]{1,2}\1\s?(?:[0-9]{2}){1,2}"),
-    re.compile(r"[0-9]{4}([-./])\s?[0-9]{1,2}\1\s?[0-9]{1,2}"),
-)
 
 
 class Paragraph(NamedTuple):
@@ -50,8 +46,10 @@ class Paragraph(NamedTuple):
         pattern = dict(PATTERNS)[self.name]
         # An address goes on in the next line without a space.
         joined = "".join(line.text for line in self.lines if line)
-        is_date = any(form.fullmatch(joined.strip()) for form in DATES)
-        return re.fullmatch(pattern, joined) is not None and not is_date
+        # A phone number may have the same marks as a date.
+        if is_like_date(joined.strip()):
+            return False
+        return re.fullmatch(pattern, joined) is not None
 
 
 def read_closing(document: Document, frame: Frame, above: Text, lines: Sequence[Text]) -> None:

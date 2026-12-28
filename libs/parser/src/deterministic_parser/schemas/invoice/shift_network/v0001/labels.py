@@ -1,5 +1,6 @@
 """The labels of the layout, and whether the document is in a language that they do not know."""
 
+import re
 from itertools import product
 from typing import TYPE_CHECKING, NamedTuple
 
@@ -113,6 +114,12 @@ def contains_label(text: Text) -> bool:
 def is_labelled(text: Text) -> bool:
     """Tells whether a text looks like an unknown label with a value, such as `VAT ID: 5`."""
     return text.search(f"^{WORDS}") is not None
+
+
+def has_unknown_label(text: Text) -> bool:
+    """Tells whether a text has something like `Fax: 5` anywhere outside of brackets."""
+    outside = re.sub(r"\([^()]*\)", " ", text.text)
+    return re.search(WORDS, outside) is not None
 
 
 def is_plain_number(text: Text) -> bool:
