@@ -31,7 +31,9 @@ class PageLayout:
 
     def is_new_cell(self, before: int, after: int) -> bool:
         """Tells whether two characters lie clearly apart."""
-        return self.is_new_line(before, after) or self._measure_gap(before, after) > CELL_GAP
+        if self.is_new_line(before, after):
+            return True
+        return self._measure_gap(before, after) > CELL_GAP
 
     def find_gap(self, before: int, after: int) -> str:
         """Returns what separates two characters: a line break, a space or nothing."""
@@ -41,8 +43,9 @@ class PageLayout:
 
     def add_gaps(self, indexes: Sequence[int], parts: Sequence[str]) -> list[str]:
         """Adds to the text of each character the gap that follows it."""
-        gaps = [self.find_gap(before, after) for before, after in pairwise(indexes)]
-        return [part + gap for part, gap in zip_longest(parts, gaps, fillvalue="")]
+        gaps = [self.find_gap(*pair) for pair in pairwise(indexes)]
+        pairs = zip_longest(parts, gaps, fillvalue="")
+        return [part + gap for part, gap in pairs]
 
     def _measure_gap(self, before: int, after: int) -> float:
         characters = self.characters
@@ -60,7 +63,8 @@ def _sort(characters: CharacterTable) -> list[tuple[int, float, int]]:
     line = 0
     line_angle: float = 0
     line_baseline = -inf
-    places = zip(characters.angle, characters.baseline, range(len(characters)), strict=True)
+    indexes = range(len(characters))
+    places = zip(characters.angle, characters.baseline, indexes, strict=True)
     for angle, baseline, index in sorted(places):
         is_near = baseline - line_baseline <= SAME_LINE * characters.size[index]
         if angle != line_angle or not is_near:

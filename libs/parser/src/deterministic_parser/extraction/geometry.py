@@ -83,19 +83,24 @@ def find_frame(page: PDFPage) -> Frame:
     matrix = _find_matrix(page)
     media = apply_matrix_rect(matrix, page.mediabox)
     crop = apply_matrix_rect(matrix, page.cropbox)
-    left, bottom = map(max, media[:2], crop[:2], strict=True)
-    right, top = map(min, media[2:], crop[2:], strict=True)
-    if left >= right or bottom >= top:
-        return Frame(matrix, *media)
-    return Frame(matrix, left, bottom, right, top)
+    frame = Frame(
+        matrix,
+        left=max(media[0], crop[0]),
+        bottom=max(media[1], crop[1]),
+        right=min(media[2], crop[2]),
+        top=min(media[3], crop[3]),
+    )
+    is_empty = frame.left >= frame.right or frame.bottom >= frame.top
+    return Frame(matrix, *media) if is_empty else frame
 
 
 def _find_matrix(page: PDFPage) -> Matrix:
     """Returns the matrix with which pdfminer.six turns the page."""
     left, bottom, right, top = page.mediabox
+    upright = (1, 0, 0, 1, -left, -bottom)
     turned: dict[int, Matrix] = {
         90: (0, -1, 1, 0, -bottom, right),
         180: (-1, 0, 0, -1, right, top),
         270: (0, 1, -1, 0, top, -left),
     }
-    return turned.get(page.rotate, (1, 0, 0, 1, -left, -bottom))
+    return turned.get(page.rotate, upright)

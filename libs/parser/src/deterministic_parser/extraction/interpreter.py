@@ -26,8 +26,9 @@ if TYPE_CHECKING:
 INVISIBLE_MODE = 3
 CLIP_MODE = 7
 TILING_PATTERN = 1
+# Whatever pdfminer.six passes on from a PDF.
+Operand = Any
 UNDECODABLE = "\N{REPLACEMENT CHARACTER}"
-State = tuple[Any, Any]
 
 
 @dataclass(slots=True)
@@ -43,7 +44,7 @@ class Unread:
 class _PageDevice(pdfplumber_page.PDFPageAggregatorWithMarkedContent):
     """Collects the objects of a page."""
 
-    def __init__(self, *args: Any, **options: Any) -> None:  # noqa: ANN401 -- it passes them on
+    def __init__(self, *args: Operand, **options: Operand) -> None:
         super().__init__(*args, **options)
         self.pattern_texts: dict[object, str] = {}
         self._unread = Unread()
@@ -56,24 +57,25 @@ class _PageDevice(pdfplumber_page.PDFPageAggregatorWithMarkedContent):
         else:
             self._unread.visible_codes += code_count
 
-    def render_string(self, textstate: Any, *args: Any) -> None:  # noqa: ANN401 -- pdfminer.six defines them
+    def render_string(self, textstate: Operand, *args: Operand) -> None:
         """Remembers the render mode, which pdfminer.six does not pass on to the characters."""
         self._render_mode = textstate.render
         super().render_string(textstate, *args)
 
-    def render_char(self, matrix: Matrix, font: PDFFont, fontsize: float, scaling: float, *args: Any) -> float:  # noqa: ANN401 -- pdfminer.six defines them
+    def render_char(self, matrix: Matrix, font: PDFFont, fontsize: float, scaling: float, *args: Operand) -> float:
         """Adds to the character what a page needs to know about it."""
         advance: float = super().render_char(matrix, font, fontsize, scaling, *args)
-        character: Any = self.cur_item._objs[-1]  # noqa: SLF001 -- this is where the character was added
+        character: Operand = self.cur_item._objs[-1]  # noqa: SLF001 -- this is where the character was added
         character.render_mode = self._render_mode
-        character.font_size = abs(fontsize) * hypot(matrix[2], matrix[3])
+        stretch = hypot(*matrix[2:4])
+        character.font_size = abs(fontsize) * stretch
         character.direction = copysign(1, fontsize * scaling)
         character.is_drawing = isinstance(font, PDFType3Font)
         return advance
 
-    def paint_path(self, gstate: Any, stroke: Any, fill: Any, evenodd: Any, path: Any) -> None:  # noqa: ANN401 -- pdfminer.six defines them
+    def paint_path(self, gstate: Operand, stroke: Operand, fill: Operand, evenodd: Operand, path: Operand) -> None:
         """Marks the rectangles that were drawn alone; several in one path may leave a hole."""
-        shapes: list[Any] = self.cur_item._objs  # noqa: SLF001 -- this is where the shapes are added
+        shapes: list[Operand] = self.cur_item._objs  # noqa: SLF001 -- this is where the shapes are added
         first = len(shapes)
         # It calls itself for each part of a path with several parts.
         super().paint_path(gstate, stroke, fill, evenodd, path)
@@ -99,21 +101,21 @@ class _TextCollector(PDFTextDevice):
     @property
     def text(self) -> str:
         """Everything that was drawn, with one space between two strings."""
-        drawn = "".join(self._parts) + "".join(self.pattern_texts.values())
-        return " ".join(drawn.split())
+        drawn = [*self._parts, *self.pattern_texts.values()]
+        return " ".join("".join(drawn).split())
 
     def note_unread(self, code_count: int, render_mode: int) -> None:
         """Keeps a mark for each code that will not become a character."""
         if render_mode != INVISIBLE_MODE:
             self._parts.append(UNDECODABLE * code_count)
 
-    def render_string(self, textstate: Any, *args: Any) -> None:  # noqa: ANN401 -- pdfminer.six defines them
+    def render_string(self, textstate: Operand, *args: Operand) -> None:
         """Leaves out strings that are not drawn."""
         if textstate.render != INVISIBLE_MODE:
             super().render_string(textstate, *args)
             self._parts.append(" ")
 
-    def render_char(self, matrix: Matrix, font: PDFFont, fontsize: float, scaling: float, *args: Any) -> float:  # noqa: ANN401, ARG002 -- pdfminer.six defines them
+    def render_char(self, matrix: Matrix, font: PDFFont, fontsize: float, scaling: float, *args: Operand) -> float:  # noqa: ARG002 -- pdfminer.six defines them
         """Keeps the character."""
         cid = args[1]
         try:
@@ -127,43 +129,47 @@ class _Interpreter(PDFPageInterpreter):
     """Runs the drawing commands with fewer gaps than pdfminer.six."""
 
     device: _PageDevice | _TextCollector
-    inherited_state: State | None = None
+    inherited: _Interpreter | None = None
 
     def subinterp(self) -> _Interpreter:
         """Lets a drawing start with the font and the colours of the page that draws it."""
         inner: _Interpreter = super().subinterp()  # type: ignore[assignment]
-        inner.inherited_state = self.textstate.copy(), self.graphicstate.copy()
+        inner.inherited = self
         return inner
 
     def init_state(self, ctm: Matrix) -> None:
         """Sets the state at the start of a drawing."""
         super().init_state(ctm)
-        if self.inherited_state is not None:
-            self.textstate, self.graphicstate = self.inherited_state
+        if self.inherited is not None:
+            self.textstate = self.inherited.textstate.copy()
+            self.graphicstate = self.inherited.graphicstate.copy()
 
     def do_gs(self, name: object) -> None:
         """Takes the font from a graphics state, the only entry that matters for text."""
         states = dict_value(self.resources.get("ExtGState", {}))
         state = dict_value(states.get(literal_name(name), {}))
-        if "Font" in state:
-            reference, size = list_value(state["Font"])
+        setting = list_value(state.get("Font", []))
+        if setting:
+            reference, size = setting
             number = reference.objid if isinstance(reference, PDFObjRef) else None
             self.textstate.font = self.rsrcmgr.get_font(number, dict_value(reference))
             self.textstate.fontsize = num_value(size)
 
-    def do_TJ(self, seq: Any) -> None:  # noqa: ANN401, N802 -- pdfminer.six defines them
+    def do_TJ(self, seq: Operand) -> None:  # noqa: N802 -- the name is the drawing command
         """Shows text, after a look at what will be lost."""
         font = self.textstate.font
-        lost = sum(_count_unknown(font, part) for part in seq if isinstance(part, bytes))
+        strings = [part for part in seq if isinstance(part, bytes)]
+        lost = sum(_count_unknown(font, codes) for codes in strings)
         if lost:
             self.device.note_unread(lost, self.textstate.render)
         super().do_TJ(seq)
 
-    def do__w(self, aw: Any, ac: Any, s: Any) -> None:  # noqa: ANN401 -- pdfminer.six defines them
+    # pdfminer.six reads the number of the operands from the signature.
+    def do__w(self, word_space: Operand, character_space: Operand, codes: Operand) -> None:  # noqa: WPS116 -- pdfminer.six defines the name
         """Shows text on the next line, which pdfminer.six forgets here."""
-        self.do_Tw(aw)
-        self.do_Tc(ac)
-        self.do__q(s)
+        self.do_Tw(word_space)
+        self.do_Tc(character_space)
+        self.do__q(codes)
 
     def do_SCN(self) -> None:  # noqa: N802 -- the name is the drawing command
         """Sets the colour of lines."""
@@ -189,7 +195,9 @@ class _Interpreter(PDFPageInterpreter):
 
 
 def _is_tiling(pattern: object) -> bool:
-    return isinstance(pattern, PDFStream) and resolve1(pattern.get("PatternType")) == TILING_PATTERN
+    if not isinstance(pattern, PDFStream):
+        return False
+    return bool(resolve1(pattern.get("PatternType")) == TILING_PATTERN)
 
 
 def _count_unknown(font: PDFFont | None, codes: bytes) -> int:
@@ -199,11 +207,12 @@ def _count_unknown(font: PDFFont | None, codes: bytes) -> int:
     if not isinstance(font, PDFCIDFont):
         return 0
     if isinstance(font.cmap, IdentityCMap):
-        is_cut = len(codes) % 2 and not isinstance(font.cmap, IdentityCMapByte)
-        return int(is_cut)
+        # Each code has two bytes, except in a table for single bytes.
+        return 0 if isinstance(font.cmap, IdentityCMapByte) else len(codes) % 2
     unknown = 0
     # A code of several bytes leads through several tables.
-    table = root = getattr(font.cmap, "code2cid", {})
+    root = getattr(font.cmap, "code2cid", {})
+    table = root
     for code in codes:
         found = table.get(code)
         unknown += found is None

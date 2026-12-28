@@ -17,7 +17,7 @@ class BankStatement(BaseModel):
 
 def check(first_page: Text) -> bool:
     """Looks for the title."""
-    return first_page.find("Account statement") is not None
+    return first_page.find_words("Account statement") is not None
 
 
 DOCUMENT_TYPE = DocumentType(model=BankStatement, check=check)

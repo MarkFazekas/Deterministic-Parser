@@ -17,7 +17,7 @@ class Terms(BaseModel):
 
 def check(first_page: Text) -> bool:
     """Looks for the usual title."""
-    return first_page.find("Terms and Conditions") is not None
+    return first_page.find_words("Terms and Conditions") is not None
 
 
 DOCUMENT_TYPE = DocumentType(model=Terms, check=check)

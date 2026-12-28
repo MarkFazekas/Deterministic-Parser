@@ -98,9 +98,10 @@ def _try_candidates(laid_out: LaidOutDocument, library: SchemaLibrary) -> Iterat
 
 def _find_first_page(laid_out: LaidOutDocument) -> Text:
     """Returns the first page with text, or an empty one."""
-    texts = (page.characters.texts for page in laid_out.extracted.pages)
-    index = next((number for number, text in enumerate(texts) if text), 0)
-    return laid_out.select_page(index)
+    for index, page in enumerate(laid_out.extracted.pages):
+        if page.characters.texts:
+            return laid_out.select_page(index)
+    return laid_out.select_page(0)
 
 
 def _try_schema(entry: SchemaEntry, laid_out: LaidOutDocument, first_page: Text) -> Attempt | None:
@@ -132,10 +133,11 @@ def _give_up(entry: SchemaEntry, progress: Progress, error: Exception | SystemEx
 
 
 def _describe(error: ValidationError) -> str:
-    problems = error.errors()
-    places = [".".join(map(str, problem["loc"])) for problem in problems]
-    messages = [problem["msg"] for problem in problems]
-    return "; ".join(f"{place}: {message}" for place, message in zip(places, messages, strict=True))
+    descriptions = []
+    for problem in error.errors():
+        place = ".".join(map(str, problem["loc"]))
+        descriptions.append(f"{place}: {problem['msg']}")
+    return "; ".join(descriptions)
 
 
 def _choose(attempts: list[Attempt], extracted: ExtractedDocument, warnings: tuple[ParseWarning, ...]) -> ParseResult:

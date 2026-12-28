@@ -3,6 +3,7 @@
 from deterministic_parser import (
     DEFAULT_LIMITS,
     SHIPPED_LIBRARY,
+    Complete,
     Limits,
     ParseResult,
     SchemaLibrary,
@@ -24,6 +25,11 @@ def assert_unreadable(
 
     assert isinstance(answer, UnreadableFile)
     assert answer.reason == reason
+
+
+def read_text(answer: Complete) -> object:
+    """Returns the field `text` of the data."""
+    return answer.data.model_dump()["text"]
 
 
 def only[Part](parts: tuple[Part, ...]) -> Part:

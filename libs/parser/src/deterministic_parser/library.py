@@ -57,7 +57,8 @@ class SchemaEntry:
         return schema
 
     def _load(self, module: str) -> ModuleType:
-        return import_module(f"{self.type_package}.{self.name_folder}.{self.version_folder}.{module}")
+        folders = (self.type_package, self.name_folder, self.version_folder)
+        return import_module(".".join((*folders, module)))
 
 
 @dataclass(frozen=True, slots=True)
@@ -125,7 +126,8 @@ def _load_type(package: str) -> DocumentType:
 
 
 def _list_folders(parent: Path) -> list[Path]:
-    return sorted(path for path in parent.iterdir() if path.name != "__pycache__" and path.is_dir())
+    folders = [path for path in parent.iterdir() if path.is_dir()]
+    return sorted(folder for folder in folders if folder.name != "__pycache__")
 
 
 def _to_name(folder: str) -> str:

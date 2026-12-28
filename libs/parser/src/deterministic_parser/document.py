@@ -33,10 +33,18 @@ class Fields:
 
     @overload
     def read[Converted: Storable](
-        self, name: str, *parts: Claimable | None, convert: Callable[[str], Converted]
+        self,
+        name: str,
+        *parts: Claimable | None,
+        convert: Callable[[str], Converted],
     ) -> Converted | None: ...
 
-    def read(self, name: str, *parts: Claimable | None, convert: Callable[[str], Storable] = str) -> Storable | None:
+    def read(
+        self,
+        name: str,
+        *parts: Claimable | None,
+        convert: Callable[[str], Storable] = str,
+    ) -> Storable | None:
         """Claims characters as data and stores them in a field of the output model.
 
         Several parts, such as those of a text that continues on the next page, are joined with a line break. If no
@@ -91,7 +99,8 @@ class Document:
     @cached_property
     def pages(self) -> tuple[Text, ...]:
         """The visible text of each page."""
-        return tuple(self._laid_out.select_page(index) for index in range(len(self._laid_out.extracted.pages)))
+        page_count = len(self._laid_out.extracted.pages)
+        return tuple(map(self._laid_out.select_page, range(page_count)))
 
     def label(self, text: Text | None, label: Label) -> bool:
         """Claims a label whose place does not say for certain what it is.
@@ -128,7 +137,7 @@ class Document:
 
         If the region does not have this text, nothing is claimed and the answer is false.
         """
-        found = region.find(wording)
+        found = region.find_words(wording)
         if found is None:
             return False
         self._progress.claim([found])
@@ -149,4 +158,5 @@ class Document:
 
     def warn(self, code: str, message: str, page: int | None = None) -> None:
         """Adds a warning for the user, such as amounts that do not add up; it does not prevent a success."""
-        self._progress.warnings.append(ParseWarning(code=code, message=message, page=page))
+        warning = ParseWarning(code=code, message=message, page=page)
+        self._progress.warnings.append(warning)

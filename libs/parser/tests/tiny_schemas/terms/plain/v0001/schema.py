@@ -1,10 +1,12 @@
 """Reads terms with a title, headings and paragraphs into Markdown."""
 
+from functools import partial
+from operator import add
+
 from deterministic_parser.schema import Document, Schema
 
 from tiny_schemas.terms.document_type import Terms
 
-HEADING_SIZE = 14
 BULLET = "\N{BULLET}"
 
 
@@ -18,14 +20,16 @@ def read(document: Document) -> None:
     """Reads the headings and paragraphs of all pages into one text."""
     title, *lines = [line for page in document.pages for line in page.lines]
     document.data.read("title", title)
-    headings = {line.text for line in lines if line.size >= HEADING_SIZE}
-    document.data.read("markdown", *lines, convert=lambda text: write_markdown(text, headings))
+    normal_size = min(line.size for line in lines)
+    headings = {line.text for line in lines if line.size > normal_size}
+    document.data.read("markdown", *lines, convert=partial(write_markdown, headings))
 
 
-def write_markdown(text: str, headings: set[str]) -> str:
+def write_markdown(headings: set[str], text: str) -> str:
     """Marks the headings and the items of lists."""
-    lines = (f"## {line}" if line in headings else line for line in text.split("\n"))
-    return "\n".join(line.replace(BULLET, "-") for line in lines)
+    lines = text.replace(BULLET, "-").split("\n")
+    marks = ("## " if line in headings else "" for line in lines)
+    return "\n".join(map(add, marks, lines, strict=True))
 
 
 SCHEMA = Schema(model=PlainTerms, read=read)

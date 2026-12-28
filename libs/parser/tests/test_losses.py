@@ -3,9 +3,10 @@
 from typing import TYPE_CHECKING
 
 import pytest
-from checks import assert_unreadable, only, parse_as
+from checks import assert_unreadable, only, parse_as, read_text
 from deterministic_parser import Complete, Incomplete, UnreadableReason
-from made_pdfs import DRAWING, FORM, HELLO, draw_text, make_pdf, make_stream
+from deterministic_parser.result import Box
+from made_pdfs import DRAWING, FORM, HELLO, draw_lines, make_pdf, make_stream
 
 if TYPE_CHECKING:
     from conftest import MakeLibrary
@@ -31,6 +32,9 @@ OWN_CMAP = make_stream(CMAP % b"1 begincidrange <0000> <00FF> 0 endcidrange", b"
 INLINE_IMAGE = b" q 9 0 0 9 300 300 cm BI /W 4 /H 4 /BPC 8 /CS /G ID abc EI (defghijk EI Q "
 
 
+PAGE = Box(left=0, top=0, right=595, bottom=842)
+
+
 def make_composite_pdf(encoding: bytes, codes: bytes) -> bytes:
     resources = COMPOSITE_FONT % (FONT, encoding, CID_FONT)
     drawing = b"%b BT /F2 12 Tf 50 600 Td <%b> Tj ET" % (HELLO, codes)
@@ -43,25 +47,27 @@ def test_font_of_the_graphics_state_is_used(make_library: MakeLibrary) -> None:
 
     answer = parse_as(Complete, pdf, make_library({"first": READ_ALL}))
 
-    assert answer.data.model_dump()["text"] == "Total 99"
+    assert read_text(answer) == "Total 99"
 
 
 def test_drawing_inherits_the_font_of_the_page(make_library: MakeLibrary) -> None:
     drawing = b"BT /F1 12 Tf 3 3 Td ET /X0 Do"
-    pdf = make_pdf(drawing, resources=DRAWING, extra={1000: make_stream(MORE_TEXT, FORM)})
+    form = make_stream(MORE_TEXT, FORM)
+    pdf = make_pdf(drawing, resources=DRAWING, extra={1000: form})
 
     answer = parse_as(Complete, pdf, make_library({"first": READ_ALL}))
 
-    assert answer.data.model_dump()["text"] == "Total 99"
+    assert read_text(answer) == "Total 99"
 
 
 def test_drawing_inherits_the_render_mode_of_the_page(make_library: MakeLibrary) -> None:
     drawing = HELLO + b" 3 Tr /X0 Do"
-    pdf = make_pdf(drawing, resources=DRAWING, extra={1000: make_stream(MORE_TEXT, FORM)})
+    form = make_stream(MORE_TEXT, FORM)
+    pdf = make_pdf(drawing, resources=DRAWING, extra={1000: form})
 
     answer = parse_as(Complete, pdf, make_library({"first": READ_ALL}))
 
-    assert answer.data.model_dump()["text"] == "Hello"
+    assert read_text(answer) == "Hello"
     assert only(answer.warnings).character_count == 7
 
 
@@ -70,7 +76,7 @@ def test_codes_of_a_composite_font_are_read(make_library: MakeLibrary) -> None:
 
     answer = parse_as(Complete, pdf, make_library({"first": READ_ALL}))
 
-    assert answer.data.model_dump()["text"] == "Hello\n99"
+    assert read_text(answer) == "Hello\n99"
 
 
 @pytest.mark.parametrize(
@@ -90,7 +96,7 @@ def test_unreadable_string_is_a_leftover(make_library: MakeLibrary, pdf: bytes) 
     assert answer.failure is None
     lost = answer.leftovers[-1]
     assert set(lost.text) == {"\N{REPLACEMENT CHARACTER}"}
-    assert (lost.page, lost.box.right, lost.box.bottom) == (1, 595, 842)
+    assert lost.box == PAGE
 
 
 def test_invisible_unreadable_string_is_only_a_warning(make_library: MakeLibrary) -> None:
@@ -102,7 +108,8 @@ def test_invisible_unreadable_string_is_only_a_warning(make_library: MakeLibrary
 
 
 def test_text_swallowed_by_an_image_is_a_leftover(make_library: MakeLibrary) -> None:
-    pdf = make_pdf(HELLO, HELLO + INLINE_IMAGE + draw_text(50, 200, "Total 99"))
+    second_page = HELLO + INLINE_IMAGE + draw_lines("Total 99")
+    pdf = make_pdf(HELLO, second_page)
 
     answer = parse_as(Incomplete, pdf, make_library({"first": READ_ALL}))
 
@@ -122,4 +129,4 @@ def test_operator_with_spacing_starts_a_new_line(make_library: MakeLibrary) -> N
 
     answer = parse_as(Complete, make_pdf(drawing), make_library({"first": READ_ALL}))
 
-    assert answer.data.model_dump()["text"] == "One\nTwo\nThree"
+    assert read_text(answer) == "One\nTwo\nThree"

@@ -8,4 +8,4 @@ if TYPE_CHECKING:
 
 def check(first_page: Text) -> bool:
     """Looks for the name of the bank."""
-    return first_page.find("River Bank") is not None
+    return first_page.find_words("River Bank") is not None

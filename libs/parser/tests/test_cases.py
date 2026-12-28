@@ -20,18 +20,22 @@ LIBRARIES: Mapping[str, SchemaLibrary] = MappingProxyType(
     {"tiny": SchemaLibrary("tiny_schemas"), "shipped": SHIPPED_LIBRARY}
 )
 PDFS = sorted(CASES.rglob("document.pdf"))
+# They do not have to be stated, because their places have many digits.
+OPTIONAL_PARTS = frozenset(("images", "links"))
 
 
-@pytest.mark.parametrize("path", PDFS, ids=[str(path.parent.relative_to(CASES)) for path in PDFS])
+def name_case(path: Path) -> str:
+    return str(path.parent.relative_to(CASES))
+
+
+@pytest.mark.parametrize("path", PDFS, ids=name_case)
 def test_case(path: Path) -> None:
     library = LIBRARIES[path.relative_to(CASES).parts[0]]
     expected = json.loads(path.with_name("expected.json").read_text(encoding="utf-8"))
 
     answer = json.loads(serialize_result(parse_pdf(path.read_bytes(), library)))
 
-    # An empty field may be left out. Images and links do not have to be stated.
-    unstated = {
-        name for name, part in answer.items() if name not in expected and part and name not in {"images", "links"}
-    }
+    # An empty field may be left out.
+    filled = {name for name, part in answer.items() if part}
     assert {name: answer.get(name) for name in expected} == expected
-    assert unstated == set()
+    assert filled.difference(expected, OPTIONAL_PARTS) == set()

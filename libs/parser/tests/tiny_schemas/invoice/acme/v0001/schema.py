@@ -1,21 +1,21 @@
-"""Reads the invoices of Acme: a title, two labels over their values, a table without borders, totals, a notice."""
+"""Reads the invoices of Acme: a title, two labels over their blocks, a table, totals, and a notice at the end."""
 
 from decimal import Decimal
 
-from deterministic_parser.schema import Document, Fields, Label, Schema, Text
+from deterministic_parser.schema import Columns, Document, Label, Schema, Text
 from pydantic import BaseModel
 
 from tiny_schemas.invoice.document_type import Invoice
 
 NUMBER = Label("invoice number", "Invoice number", "Invoice No.")
 BUYER = Label("buyer", "Bill to")
-SUBTOTAL = Label("subtotal", "Subtotal")
-DISCOUNT = Label("discount", "Discount")
-TOTAL = Label("total", "Total")
-COLUMN_WIDTH = 200
-TABLE_TOP = 200
-TOTALS_TOP = 400
-NOTICE_TOP = 700
+DESCRIPTION = Label("description", "Description")
+AMOUNT = Label("amount", "Amount")
+TOTALS = (
+    ("subtotal", Label("subtotal", "Subtotal")),
+    ("discount", Label("discount", "Discount")),
+    ("total", Label("total", "Total")),
+)
 
 
 class Item(BaseModel):
@@ -37,34 +37,47 @@ class AcmeInvoice(Invoice):
 def read(document: Document) -> None:
     """Reads the only page."""
     page = document.pages[0]
-    header = page.within(bottom=TABLE_TOP)
-    document.fixed_text(header, "INVOICE")
-    document.fixed_text(header, "Acme Ltd - office supplies")
-    # The two labels are the only text on their line, so their places are certain.
-    labels = next(line for line in header.lines if len(line.cells) == 2)
-    for label, name, cell in zip((NUMBER, BUYER), ("invoice_number", "buyer"), labels.cells, strict=True):
+    document.fixed_text(page, "INVOICE")
+    document.fixed_text(page, "Acme Ltd - office supplies")
+    header = next(line for line in page.lines if line.find_words(DESCRIPTION))
+    read_blocks(document, page.within(bottom=header.top))
+    read_table(document, header, page.within(top=header.bottom))
+
+
+def read_blocks(document: Document, top: Text) -> None:
+    """Reads the text under the two labels, which are on the first line with two parts, so their places are certain."""
+    lines_with_parts = (line for line in top.lines if len(line.cells) > 1)
+    labels = next(lines_with_parts)
+    number, buyer = labels.cells
+    document.label_by_place(number, NUMBER)
+    document.label_by_place(buyer, BUYER)
+    blocks = top.within(top=labels.bottom)
+    document.data.read("invoice_number", blocks.within(right=buyer.left))
+    document.data.read("buyer", blocks.within(left=buyer.left))
+
+
+def read_table(document: Document, header: Text, lines: Text) -> None:
+    """Reads the items, the totals in the same column, and the notice below the last amount."""
+    columns = Columns(header, "description", "amount")
+    for cell, label in zip(header.cells, (DESCRIPTION, AMOUNT), strict=True):
         document.label_by_place(cell, label)
-        column = header.within(left=cell.left - 1, right=cell.left + COLUMN_WIDTH, top=labels.bottom)
-        document.data.read(name, column)
-    for line in page.within(top=TABLE_TOP, bottom=TOTALS_TOP).lines:
-        read_item(document.data.add_row("items"), line)
-    for line in page.within(top=TOTALS_TOP, bottom=NOTICE_TOP).lines:
-        read_total(document, line)
-    document.variable_text("notice", page.within(top=NOTICE_TOP))
+    amounts = columns.split(lines)["amount"]
+    for line in lines.within(bottom=amounts.bottom).lines:
+        cells = columns.split(line)
+        if cells["description"]:
+            row = document.data.add_row("items")
+            row.read("description", cells["description"])
+            row.read("amount", cells["amount"], convert=Decimal)
+        else:
+            read_total(document, line, cells["amount"])
+    document.variable_text("notice", lines.within(top=amounts.bottom))
 
 
-def read_item(row: Fields, line: Text) -> None:
-    """Reads one line of the table."""
-    description, amount = line.cells
-    row.read("description", description)
-    row.read("amount", amount, convert=Decimal)
-
-
-def read_total(document: Document, line: Text) -> None:
+def read_total(document: Document, line: Text, amount: Text) -> None:
     """Reads one of the totals. Each of them may be missing, so only its wording says what it is."""
-    label, amount = line.cells
-    for known, name in ((SUBTOTAL, "subtotal"), (DISCOUNT, "discount"), (TOTAL, "total")):
-        if document.label(label, known):
+    wording = line.within(right=amount.left)
+    for name, label in TOTALS:
+        if document.label(wording, label):
             document.data.read(name, amount, convert=Decimal)
 
 

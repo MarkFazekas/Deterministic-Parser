@@ -4,14 +4,14 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 import pytest
-from checks import only, parse_as
+from checks import only, parse_as, read_text
 from deterministic_parser import Complete, Incomplete
-from made_pdfs import draw_text, make_pdf, make_stream
+from made_pdfs import draw_lines, draw_text, make_pdf, make_stream
 
 if TYPE_CHECKING:
     from conftest import MakeLibrary
 
-DUE = draw_text(50, 100, "Pay until") + draw_text(50, 115, "2026-01-02")
+DUE = draw_lines("Pay until", "2026-01-02")
 DUE_LABEL = 'Label("due date", "Due date", "Payable by")'
 # A font whose codes A, B and C mean the ligature fi, the letter x and nothing.
 LIGATURE_FONT = MappingProxyType(
@@ -39,13 +39,19 @@ def test_unknown_wording_at_a_certain_place_is_a_label(make_library: MakeLibrary
 
     answer = parse_as(Complete, make_pdf(DUE), make_library({"first": body}))
 
-    warning = only(answer.warnings)
-    assert (warning.code, warning.page) == ("unknown_label", 1)
-    assert '"Pay until"' in warning.message
-    assert '"due date"' in warning.message
-    assert (warning.label, warning.text) == ("due date", "Pay until")
-    assert warning.box is not None
-    assert list(warning.box.model_dump().values()) == pytest.approx([50, 92.07, 90.02, 102.07])
+    warning = only(answer.warnings).model_dump()
+    message = '"Pay until" is not a known wording of the label "due date"; its place says what it is.'
+    # The widths of the letters in Helvetica add up to 3835 thousandths of the font size.
+    place = {"left": 50, "top": 92.07, "right": 88.35, "bottom": 102.07}
+    assert warning.pop("box") == pytest.approx(place)
+    assert warning == {
+        "code": "unknown_label",
+        "message": message,
+        "page": 1,
+        "character_count": None,
+        "label": "due date",
+        "text": "Pay until",
+    }
 
 
 def test_known_wording_causes_no_warning(make_library: MakeLibrary) -> None:
@@ -53,7 +59,7 @@ def test_known_wording_causes_no_warning(make_library: MakeLibrary) -> None:
         document.label_by_place(page.lines[0], {DUE_LABEL})
         document.label(page.lines[1], {DUE_LABEL})
     """
-    pdf = make_pdf(draw_text(50, 100, "Due date") + draw_text(50, 115, "Payable by"))
+    pdf = make_pdf(draw_lines("Due date", "Payable by"))
 
     assert parse_as(Complete, pdf, make_library({"first": body})).warnings == ()
 
@@ -75,7 +81,7 @@ def test_missing_text_is_not_claimed(make_library: MakeLibrary) -> None:
     body = f"""
         nothing = page.within(top=500)
         assert not document.label(nothing, {DUE_LABEL})
-        assert not document.label_by_place(page.find("missing"), {DUE_LABEL})
+        assert not document.label_by_place(page.find_words("missing"), {DUE_LABEL})
         assert not document.fixed_text(page, "missing")
         assert document.data.read("total", nothing, None, convert=Decimal) is None
         assert (nothing.text, nothing.lines, nothing.cells) == ("", (), ())
@@ -95,8 +101,8 @@ def test_missing_text_is_not_claimed(make_library: MakeLibrary) -> None:
         (draw_text(50, 100, "Subtotal Total"), "Total", "text.left > 80"),
         (draw_text(50, 100, "Subtotal"), "total", "text is None"),
         (draw_text(50, 100, "Total:5"), "Total", 'text.text == "Total"'),
-        (draw_text(50, 100, "Total") + draw_text(90, 100, "5"), "Total", 'text.text == "Total"'),
-        (draw_text(50, 100, "Due") + draw_text(50, 115, "date"), "Due date", r'text.text == "Due\ndate"'),
+        (draw_lines("Total") + draw_lines("5", left=90), "Total", 'text.text == "Total"'),
+        (draw_lines("Due", "date"), "Due date", r'text.text == "Due\ndate"'),
         (draw_text(50, 100, "Total due"), "", "text is None"),
     ],
     ids=["second", "inside a word", "before a sign", "before a gap", "over two lines", "empty"],
@@ -105,7 +111,7 @@ def test_wording_is_found_as_whole_words(
     make_library: MakeLibrary, drawing: bytes, wording: str, expected: str
 ) -> None:
     body = f"""
-        text = page.find("{wording}")
+        text = page.find_words("{wording}")
         assert {expected}
         document.data.read("text", page)
     """
@@ -115,11 +121,12 @@ def test_wording_is_found_as_whole_words(
 
 def test_longest_wording_of_a_label_is_found(make_library: MakeLibrary) -> None:
     body = """
-        document.label(page.find(Label("total", "Total", "Total due", "Sum")), Label("total", "Total due"))
+        document.label(page.find_words(Label("total", "Total", "Total due", "Sum")), Label("total", "Total due"))
         document.data.read("text", page.search("[0-9]+"))
     """
 
-    parse_as(Complete, make_pdf(draw_text(50, 100, "Total due 5")), make_library({"first": body}))
+    pdf = make_pdf(draw_lines("Total due 5"))
+    parse_as(Complete, pdf, make_library({"first": body}))
 
 
 def test_pattern_is_searched_in_the_text(make_library: MakeLibrary) -> None:
@@ -130,11 +137,10 @@ def test_pattern_is_searched_in_the_text(make_library: MakeLibrary) -> None:
         document.data.read("text", page.search(r"Due date\n\d+"))
     """
 
-    answer = parse_as(
-        Complete, make_pdf(draw_text(50, 100, "Due date") + draw_text(50, 115, "17")), make_library({"first": body})
-    )
+    pdf = make_pdf(draw_lines("Due date", "17"))
+    answer = parse_as(Complete, pdf, make_library({"first": body}))
 
-    assert answer.data.model_dump()["text"] == "Due date\n17"
+    assert read_text(answer) == "Due date\n17"
 
 
 def test_ligature_equals_its_letters(make_library: MakeLibrary) -> None:
@@ -148,11 +154,11 @@ def test_data_keeps_the_original_characters(make_library: MakeLibrary) -> None:
 
     answer = parse_as(Complete, make_ligature_pdf("AB"), library)
 
-    assert answer.data.model_dump()["text"] == "\N{LATIN SMALL LIGATURE FI}x"
+    assert read_text(answer) == "\N{LATIN SMALL LIGATURE FI}x"
 
 
 def test_part_of_a_ligature_is_not_a_word(make_library: MakeLibrary) -> None:
-    body = 'assert page.find("f") is None\ndocument.data.read("text", page)'
+    body = 'assert page.find_words("f") is None\ndocument.data.read("text", page)'
 
     parse_as(Complete, make_ligature_pdf("AB"), make_library({"first": body}))
 
@@ -175,11 +181,12 @@ def test_bullet_of_word_can_be_claimed(make_library: MakeLibrary) -> None:
 def test_text_is_in_reading_order(make_library: MakeLibrary) -> None:
     raised = b"BT /F1 10 Tf 50 742 Td (x) Tj 5 Ts /F1 6 Tf (2) Tj ET "
     upwards = b"BT /F1 10 Tf 0 1 -1 0 20 400 Tm (side note) Tj ET "
-    drawing = upwards + draw_text(50, 130, "last") + draw_text(120, 101, "right") + raised
+    lines = draw_text(50, 130, "last"), draw_text(120, 101, "right")
+    drawing = b"".join((upwards, *lines, raised))
 
     answer = parse_as(Complete, make_pdf(drawing), make_library({"first": 'document.data.read("text", page)'}))
 
-    assert answer.data.model_dump()["text"] == "x2 right\nlast\nside note"
+    assert read_text(answer) == "x2 right\nlast\nside note"
 
 
 def test_word_gaps_come_from_the_coordinates(make_library: MakeLibrary) -> None:
@@ -187,7 +194,7 @@ def test_word_gaps_come_from_the_coordinates(make_library: MakeLibrary) -> None:
 
     answer = parse_as(Complete, make_pdf(drawing), make_library({"first": 'document.data.read("text", page)'}))
 
-    assert answer.data.model_dump()["text"] == "No spaces here"
+    assert read_text(answer) == "No spaces here"
 
 
 @pytest.mark.parametrize("rotation", [90, 180, 270])
@@ -209,4 +216,34 @@ def test_turned_page_reads_as_it_is_seen(make_library: MakeLibrary, rotation: in
 
     answer = parse_as(Complete, pdf, make_library({"first": body}))
 
-    assert answer.data.model_dump()["text"] == "Hello"
+    assert read_text(answer) == "Hello"
+
+
+TABLE_HEADER = draw_lines("Text", left=50) + draw_lines("Amount", left=200)
+
+
+def test_cell_that_fits_two_columns_is_a_leftover(make_library: MakeLibrary) -> None:
+    # The parts of the first row are so close that they are one cell. The second row lies between the columns.
+    first_row = draw_text(50, 115, "A long text that ends just before the") + draw_text(215, 115, "9.50")
+    pdf = make_pdf(TABLE_HEADER + first_row + draw_text(120, 130, "7.50"))
+    body = """
+        header, *lines = page.lines
+        document.fixed_text(header, "Text Amount")
+        columns = Columns(header, "text", "total")
+        for line in lines:
+            cells = columns.split(line)
+            assert not cells["text"] and not cells["total"]
+    """
+
+    answer = parse_as(Incomplete, pdf, make_library({"first": body}))
+
+    assert answer.failure is None
+    assert [leftover.page for leftover in answer.leftovers] == [1, 1]
+
+
+def test_table_with_other_columns_is_refused(make_library: MakeLibrary) -> None:
+    library = make_library({"first": 'Columns(page, "text", "tax", "total")'})
+
+    answer = parse_as(Incomplete, make_pdf(TABLE_HEADER), library)
+
+    assert "has 2 cells instead of 3" in str(answer.failure)

@@ -8,4 +8,4 @@ if TYPE_CHECKING:
 
 def check(first_page: Text) -> bool:
     """Looks for the name of the seller."""
-    return first_page.find("Acme Ltd") is not None
+    return first_page.find_words("Acme Ltd") is not None

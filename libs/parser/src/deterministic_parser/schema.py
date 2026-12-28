@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from deterministic_parser.columns import Columns
 from deterministic_parser.document import Document, Fields
 from deterministic_parser.label import Label
 from deterministic_parser.text import SchemaError, Text
@@ -13,6 +14,7 @@ if TYPE_CHECKING:
     from pydantic import BaseModel
 
 __all__ = (  # noqa: WPS410 -- it is the only way to export that ruff, flake8 and mypy all accept
+    "Columns",
     "Document",
     "DocumentType",
     "Fields",

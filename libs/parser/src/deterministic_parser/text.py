@@ -71,7 +71,12 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
     @property
     def box(self) -> Box:
         """All four edges."""
-        return Box(left=self.left, top=self.top, right=self.right, bottom=self.bottom)
+        return Box(
+            left=self.left,
+            top=self.top,
+            right=self.right,
+            bottom=self.bottom,
+        )
 
     @property
     def size(self) -> float:
@@ -81,34 +86,52 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
     @cached_property
     def lines(self) -> tuple[Text, ...]:
         """The lines from top to bottom; text at another angle comes last."""
-        return tuple(self._take(run) for run in split_where(self._layout.is_new_line, self.indexes))
+        runs = split_where(self._layout.is_new_line, self.indexes)
+        return tuple(map(self._take, runs))
 
     @cached_property
     def cells(self) -> tuple[Text, ...]:
         """The parts of the lines that lie clearly apart, such as the cells of a table row."""
-        return tuple(self._take(run) for run in split_where(self._layout.is_new_cell, self.indexes))
+        runs = split_where(self._layout.is_new_cell, self.indexes)
+        return tuple(map(self._take, runs))
 
-    def within(self, *, left: float = -inf, top: float = -inf, right: float = inf, bottom: float = inf) -> Text:
+    def within(
+        self,
+        *,
+        left: float = -inf,
+        top: float = -inf,
+        right: float = inf,
+        bottom: float = inf,
+    ) -> Text:
         """Keeps the characters whose centre is between the edges."""
         characters = self._layout.characters
-        kept = [
-            index
-            for index in self.indexes
-            if left <= _find_middle(characters.left[index], characters.right[index]) < right
-            and top <= _find_middle(characters.top[index], characters.bottom[index]) < bottom
-        ]
+        kept = []
+        for index in self.indexes:
+            across = _find_middle(characters.left[index], characters.right[index])
+            down = _find_middle(characters.top[index], characters.bottom[index])
+            if left <= across < right and top <= down < bottom:
+                kept.append(index)
         return Text(self._layout, kept)
 
-    def find(self, wording: str | Label) -> Text | None:
+    def pick(self, parts: Iterable[Text]) -> Text:
+        """Puts some parts of this text together again."""
+        wanted = {index for part in parts for index in part.indexes}
+        kept = [index for index in self.indexes if index in wanted]
+        return Text(self._layout, kept)
+
+    def find_words(self, wording: str | Label) -> Text | None:
         """Finds the first place, in reading order, with these whole words, or with any known wording of a label.
 
         Ligatures and other compatible forms equal their letters, and gaps and line breaks do not matter.
         """
         wordings = (wording,) if isinstance(wording, str) else wording.wordings
-        places = [place for one in wordings if (place := self._words.locate(one))]
+        found = map(self._words.locate, wordings)
+        places = [place for place in found if place]
+        if not places:
+            return None
         # Of two wordings at the same place, such as "Total" and "Total due", the longer one counts.
-        first = min(places, key=lambda place: (place.start, -place.stop), default=None)
-        return self._take(first) if first else None
+        first = min(places, key=lambda place: (place.start, -place.stop))
+        return self._take(first)
 
     def search(self, pattern: str) -> Text | None:
         """Finds the first match of a regular expression in the text, in which ligatures equal their letters."""
@@ -116,17 +139,22 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
         return self._take(place) if place else None
 
     @cached_property
-    def _parts(self) -> list[str]:
+    def _characters(self) -> list[str]:
         texts = self._layout.characters.texts
-        return self._layout.add_gaps(self.indexes, [texts[index] for index in self.indexes])
+        return [texts[index] for index in self.indexes]
+
+    @cached_property
+    def _parts(self) -> list[str]:
+        return self._layout.add_gaps(self.indexes, self._characters)
 
     @cached_property
     def _words(self) -> WordSearch:
-        texts = self._layout.characters.texts
-        return WordSearch([texts[index] for index in self.indexes], self._has_gap)
+        return WordSearch(self._characters, self._has_gap)
 
     def _has_gap(self, before: int, after: int) -> bool:
-        return bool(self._layout.find_gap(self.indexes[before], self.indexes[after]))
+        first = self.indexes[before]
+        second = self.indexes[after]
+        return bool(self._layout.find_gap(first, second))
 
     def _take(self, run: range) -> Text:
         return Text(self._layout, self.indexes[run.start : run.stop])

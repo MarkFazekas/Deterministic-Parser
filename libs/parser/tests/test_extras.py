@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING
 
 import pytest
-from checks import only, parse_as
+from checks import only, parse_as, read_text
 from deterministic_parser import Complete, Incomplete, UnknownLayout, parse_pdf
 from deterministic_parser.result import Box, FormField, Image, Link
 from made_pdfs import DRAWING, FORM, HELLO, draw_text, make_pdf, make_stream
@@ -26,7 +26,8 @@ CHECK_MARK = make_stream(b"BT /F1 10 Tf (4) Tj ET", FORM + FONT)
 
 def make_annotated_pdf(entries: bytes, appearance: bytes = APPEARANCE, drawing: bytes = HELLO) -> bytes:
     annotation = b"<< /Type /Annot %b %b >>" % (PLACE, entries)
-    return make_pdf(drawing, page=b"/Annots [1000 0 R]", extra={1000: annotation, 1001: appearance, 1002: OWN_FONT})
+    extra = {1000: annotation, 1001: appearance, 1002: OWN_FONT}
+    return make_pdf(drawing, page=b"/Annots [1000 0 R]", extra=extra)
 
 
 def make_form_pdf(field: bytes, drawing: bytes = HELLO) -> bytes:
@@ -70,12 +71,13 @@ def test_filled_form_field(make_library: MakeLibrary, field: bytes, name: str, t
 
     answer = parse_as(Incomplete, pdf, ignoring)
 
-    assert answer.form_fields == (FormField(name=name, text=text, page=1, box=PLACE_BOX),)
+    expected = FormField(name=name, text=text, page=1, box=PLACE_BOX)
+    assert answer.form_fields == (expected,)
     assert answer.leftovers == ()
 
 
 @pytest.mark.parametrize("kind", [b"/FT /Tx", b"/FT /Ch /Opt [(Ann) (Bob)]"], ids=["text", "choice"])
-def test_field_that_shows_something_else_prevents_a_success(make_library: MakeLibrary, kind: bytes) -> None:
+def test_field_that_shows_other_text_is_not_complete(make_library: MakeLibrary, kind: bytes) -> None:
     pdf = make_form_pdf(kind + b" /T (customer) /V (Ann) /AP << /N 1001 0 R >>")
     body = 'document.data.read("text", page, document.form_field("customer"))'
 
@@ -95,7 +97,7 @@ def test_schema_can_claim_a_form_field_once(make_library: MakeLibrary) -> None:
     """
     library = make_library({"ann/first": body})
 
-    assert parse_as(Complete, pdf, library).data.model_dump()["text"] == "Ann"
+    assert read_text(parse_as(Complete, pdf, library)) == "Ann"
 
 
 def test_form_field_cannot_be_claimed_twice(make_library: MakeLibrary) -> None:
@@ -135,9 +137,11 @@ def test_field_without_a_place_is_reported(make_library: MakeLibrary) -> None:
         1001: b"<< /T (number) /FT /Tx /V (17) /Parent 1000 0 R >>",
     }
 
-    answer = parse_as(Incomplete, make_pdf(HELLO, catalog=form, extra=fields), make_library({"first": READ_ALL}))
+    pdf = make_pdf(HELLO, catalog=form, extra=fields)
+    answer = parse_as(Incomplete, pdf, make_library({"first": READ_ALL}))
 
-    assert answer.form_fields == (FormField(name="order.number", text="17", page=None, box=None),)
+    expected = FormField(name="order.number", text="17", page=None, box=None)
+    assert answer.form_fields == (expected,)
 
 
 def test_page_with_only_form_fields_has_readable_text(make_library: MakeLibrary) -> None:
@@ -242,11 +246,13 @@ def test_text_of_a_pattern_prevents_a_success(make_library: MakeLibrary, command
         1001: make_stream(b"/Pattern cs /P0 scn 0 0 200 200 re f", FORM + own),
     }
     resources = patterns + b" /XObject << /X0 1001 0 R >>"
-    pdf = make_pdf(HELLO + b" " + command + b" " + command, extra=extra, resources=resources)
+    drawing = b" ".join((HELLO, command, command))
+    pdf = make_pdf(drawing, extra=extra, resources=resources)
 
     answer = parse_as(Incomplete, pdf, make_library({"first": READ_ALL}))
 
-    assert [(leftover.text, leftover.page) for leftover in answer.leftovers] == [("COPY", 1)]
+    leftover = only(answer.leftovers)
+    assert (leftover.text, leftover.page) == ("COPY", 1)
 
 
 @pytest.mark.parametrize(
@@ -277,7 +283,8 @@ def test_images_and_links_are_listed(make_library: MakeLibrary) -> None:
 
     answer = parse_as(Complete, pdf, make_library({"first": READ_ALL}))
 
-    assert answer.images == (Image(page=1, box=Box(left=100, top=122, right=150, bottom=142)),)
+    place = Box(left=100, top=122, right=150, bottom=142)
+    assert answer.images == (Image(page=1, box=place),)
     assert answer.links == (
         Link(page=1, box=PLACE_BOX, url="https://example.com/"),
         Link(page=1, box=PLACE_BOX, url=None),

@@ -5,6 +5,7 @@ drawing commands say, and that the place of the character has one single colour 
 """
 
 from dataclasses import dataclass, field
+from operator import sub
 from typing import TYPE_CHECKING
 
 from deterministic_parser.extraction.interpreter import CLIP_MODE, INVISIBLE_MODE
@@ -64,17 +65,21 @@ class PageDrawing:
 
 def find_invisible(drawing: PageDrawing, opinion: SecondOpinion) -> set[int]:
     """Returns the positions of the characters that are certainly invisible."""
-    judged = {index: drawn for index, drawn in enumerate(drawing.characters) if not drawn.is_drawing}
-    invisible = {index for index, drawn in judged.items() if _is_never_seen(drawn, drawing.area)}
-    doubtful = [index for index in _find_doubtful(drawing) if index in judged]
+    invisible = set(_find_never_seen(drawing))
+    doubtful = set(_find_doubtful(drawing)).difference(invisible)
     picture = opinion.draw(drawing.page_index) if doubtful else None
     if picture is not None:
-        invisible.update(index for index in doubtful if _is_hidden(drawing, index, picture))
+        hidden = (index for index in doubtful if _is_hidden(drawing, index, picture))
+        invisible.update(hidden)
     return invisible
 
 
-def _is_never_seen(drawn: DrawnCharacter, page: Area) -> bool:
-    return drawn.render_mode == INVISIBLE_MODE or page.is_apart(drawn.character)
+def _find_never_seen(drawing: PageDrawing) -> Iterator[int]:
+    """Finds the characters that no picture could show."""
+    for index, drawn in enumerate(drawing.characters):
+        is_never_seen = drawn.render_mode == INVISIBLE_MODE or drawing.area.is_apart(drawn.character)
+        if is_never_seen and not drawn.is_drawing:
+            yield index
 
 
 def _find_doubtful(drawing: PageDrawing) -> Iterator[int]:
@@ -95,6 +100,8 @@ def _find_doubtful(drawing: PageDrawing) -> Iterator[int]:
 
 def _is_hidden(drawing: PageDrawing, index: int, picture: Picture) -> bool:
     drawn = drawing.characters[index]
+    if drawn.is_drawing:
+        return False
     seen = picture.find_single_colour(drawn.character)
     if seen is None:
         return False
@@ -107,5 +114,5 @@ def _is_hidden(drawing: PageDrawing, index: int, picture: Picture) -> bool:
 def _is_same(colour: Colour | None, seen: Colour) -> bool:
     if colour is None:
         return False
-    differences = (abs(one - other) for one, other in zip(colour, seen, strict=True))
-    return max(differences) <= COLOUR_TOLERANCE
+    distances = map(abs, map(sub, colour, seen, strict=True))
+    return all(distance <= COLOUR_TOLERANCE for distance in distances)

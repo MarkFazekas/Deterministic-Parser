@@ -62,7 +62,7 @@ class Annotation:
     def read_text(self, manager: PDFResourceManager, filled: FilledField | None) -> Leftover | None:
         """Reads the text that the annotation shows, unless it is the content of its form field."""
         appearance = self._find_appearance()
-        text = self._read_own_text() if appearance is None else collect_text(manager, appearance, {})
+        text = collect_text(manager, appearance, {}) if appearance else self._read_own_text()
         shown = squash(text)
         if not shown or self._is_mark(shown):
             return None
@@ -82,7 +82,8 @@ class Annotation:
         """Reads the text that a viewer draws by itself when the PDF has no drawing of the annotation."""
         entries = self.entries
         if self.kind == "FreeText":
-            return _read_text(entries.get("Contents")) or MARKUP.sub("", _read_text(entries.get("RC")))
+            formatted = _read_text(entries.get("RC"))
+            return _read_text(entries.get("Contents")) or MARKUP.sub("", formatted)
         if self.kind == "Line" and resolve1(entries.get("Cap")):
             return _read_text(entries.get("Contents"))
         if self.kind == "Redact":
@@ -94,8 +95,9 @@ class Annotation:
 
     def _is_mark(self, shown: str) -> bool:
         """Tells whether it is only the mark or the empty box of a check box, which many fonts have as a letter."""
-        is_check_box = _read_kind(self.entries) == "Btn" and not _is_push_button(self.entries)
-        return is_check_box and len(shown) == 1
+        if _is_push_button(self.entries):
+            return False
+        return _read_kind(self.entries) == "Btn" and len(shown) == 1
 
 
 def read_annotations(references: object, page: int, frame: Frame) -> Iterator[Annotation]:
@@ -108,7 +110,11 @@ def read_annotations(references: object, page: int, frame: Frame) -> Iterator[An
             yield Annotation(entries, page, frame.place_raw(corners).box)
 
 
-def read_field(entries: Dictionary, page: int | None = None, box: Box | None = None) -> FilledField | None:
+def read_field(
+    entries: Dictionary,
+    page: int | None = None,
+    box: Box | None = None,
+) -> FilledField | None:
     """Reads a form field, unless it is empty or cannot be filled."""
     kind = _read_kind(entries)
     text = ""
@@ -171,15 +177,14 @@ def _read_options(entries: Dictionary) -> Iterator[tuple[str, str]]:
 
 
 def _read_field_name(entries: Dictionary) -> str:
-    levels = [level for level in _climb(entries) if "T" in level]
-    return ".".join(_read_text(level["T"]) for level in reversed(levels))
+    names = [level.get("T") for level in _climb(entries)]
+    known = filter(None, map(_read_text, reversed(names)))
+    return ".".join(known)
 
 
 def _inherit(entries: Dictionary, key: str) -> Any:  # noqa: ANN401 -- a PDF may have anything there
-    for level in _climb(entries):
-        if key in level:
-            return resolve1(level[key])
-    return None
+    stored = (level[key] for level in _climb(entries) if key in level)
+    return resolve1(next(stored, None))
 
 
 def _climb(entries: Dictionary) -> Iterator[Dictionary]:

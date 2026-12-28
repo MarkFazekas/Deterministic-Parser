@@ -5,10 +5,13 @@ from dataclasses import dataclass, fields
 from operator import attrgetter
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.result import Box, FormField, Image, Leftover, Link
+from deterministic_parser.extraction.geometry import Area
+from deterministic_parser.result import FormField
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
+
+    from deterministic_parser.result import Box, Image, Leftover, Link
 
 
 class Character(NamedTuple):
@@ -28,9 +31,9 @@ class Character(NamedTuple):
     end: float
 
     @property
-    def box(self) -> Box:
+    def area(self) -> Area:
         """Tells where the character is."""
-        return Box(left=self.left, top=self.top, right=self.right, bottom=self.bottom)
+        return Area(self.left, self.top, self.right, self.bottom)
 
 
 @dataclass(frozen=True, slots=True)
@@ -56,8 +59,9 @@ class CharacterTable:
     def collect(cls, characters: Sequence[Character]) -> CharacterTable:
         """Turns single characters into lists."""
         texts = [character.text for character in characters]
-        columns = [attrgetter(name) for name in Character._fields[1:]]
-        return cls(texts, *(array("d", map(column, characters)) for column in columns))
+        getters = map(attrgetter, Character._fields[1:])
+        numbers = [array("d", map(getter, characters)) for getter in getters]
+        return cls(texts, *numbers)
 
     def __len__(self) -> int:
         """Counts the characters."""
@@ -65,9 +69,11 @@ class CharacterTable:
 
     def select(self, indexes: Sequence[int]) -> CharacterTable:
         """Takes some of the characters, in the given order."""
-        texts, *columns = (getattr(self, column.name) for column in fields(self))
-        chosen = (array("d", [column[index] for index in indexes]) for column in columns)
-        return CharacterTable([texts[index] for index in indexes], *chosen)
+        names = [column.name for column in fields(self)]
+        texts, *columns = map(self.__getattribute__, names)
+        chosen = [[column[index] for index in indexes] for column in columns]
+        numbers = (array("d", column) for column in chosen)
+        return CharacterTable([texts[index] for index in indexes], *numbers)
 
 
 @dataclass(frozen=True, slots=True)
@@ -81,7 +87,12 @@ class FilledField:
 
     def as_result(self) -> FormField:
         """Describes the field in a result."""
-        return FormField(name=self.name, text=self.text, page=self.page, box=self.box)
+        return FormField(
+            name=self.name,
+            text=self.text,
+            page=self.page,
+            box=self.box,
+        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -114,4 +125,6 @@ class ExtractedDocument:
     @property
     def has_readable_text(self) -> bool:
         """Tells whether there is visible text that has a meaning; for all other files OCR may help."""
-        return bool(self.form_fields) or any(page.characters.texts or page.outside_content for page in self.pages)
+        if self.form_fields:
+            return True
+        return any(page.characters.texts or page.outside_content for page in self.pages)

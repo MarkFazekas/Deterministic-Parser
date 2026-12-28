@@ -48,7 +48,8 @@ class Progress:
         # It stays even if the schema catches the error.
         self.double_claim: str | None = None
         self._document = document
-        self._is_claimed = [bytearray(len(page.characters)) for page in document.extracted.pages]
+        pages = document.extracted.pages
+        self._is_claimed = [bytearray(len(page.characters)) for page in pages]
         self._claimed_fields: set[FilledField] = set()
 
     def claim(self, parts: Sequence[Claimable]) -> None:
@@ -65,7 +66,8 @@ class Progress:
         unclaimed = sum(claimed.count(0) for claimed in self._is_claimed)
         unclaimable = [leftover.text for page in self._document.extracted.pages for leftover in page.unclaimable]
         # A character without a value, such as "(cid:3)", counts with the length of its description.
-        return unclaimed + len("".join("".join(unclaimable).split()))
+        words = "".join(unclaimable).split()
+        return unclaimed + sum(map(len, words))
 
     def list_leftovers(self) -> tuple[Leftover, ...]:
         """Lists the characters that are not accounted for; neighbours are together."""

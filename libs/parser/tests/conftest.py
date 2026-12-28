@@ -21,7 +21,7 @@ def check(first_page): return {check}
 SCHEMA = """
 from datetime import date
 from decimal import Decimal
-from deterministic_parser.schema import Label, Schema, SchemaError
+from deterministic_parser.schema import Columns, Label, Schema, SchemaError
 from pydantic import BaseModel
 from {package}.{kind}.document_type import Base
 class Row(BaseModel):
@@ -41,7 +41,12 @@ class MakeLibrary(Protocol):
     """Makes a library from the bodies of `read`, by the names of the schemas."""
 
     def __call__(
-        self, bodies: dict[str, str], *, check: str = "True", type_check: str = "True", parent: str = "Base"
+        self,
+        bodies: dict[str, str],
+        *,
+        check: str = "True",
+        type_check: str = "True",
+        parent: str = "Base",
     ) -> SchemaLibrary:
         """Writes the library; a name may start with the document type, as in `letter/first`."""
 
@@ -50,10 +55,15 @@ class MakeLibrary(Protocol):
 def make_library(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> MakeLibrary:
     monkeypatch.syspath_prepend(tmp_path)
     # Python keeps a package that it has imported, so each test needs a name of its own.
-    package = f"library_{tmp_path.parent.name}_{tmp_path.name}".replace("-", "_")
+    test_name = "_".join(tmp_path.parts[-2:])
+    package = "library_{}".format(test_name.replace("-", "_"))
 
     def make(  # noqa: WPS430 -- it needs the folder of the test
-        bodies: dict[str, str], *, check: str = "True", type_check: str = "True", parent: str = "Base"
+        bodies: dict[str, str],
+        *,
+        check: str = "True",
+        type_check: str = "True",
+        parent: str = "Base",
     ) -> SchemaLibrary:
         for name, body in bodies.items():
             kind, _, schema = name.rpartition("/")
@@ -61,7 +71,10 @@ def make_library(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> MakeLibrary
             folder = type_folder / schema / "v0001"
             folder.mkdir(parents=True)
             code = SCHEMA.format(
-                package=package, kind=type_folder.name, parent=parent, body=indent(dedent(body).strip(), " " * 4)
+                package=package,
+                kind=type_folder.name,
+                parent=parent,
+                body=indent(dedent(body), " " * 4),
             )
             (type_folder / "document_type.py").write_text(DOCUMENT_TYPE.format(check=type_check))
             (folder / "check.py").write_text(CHECK.format(check=check))

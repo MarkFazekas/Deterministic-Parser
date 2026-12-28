@@ -1,6 +1,7 @@
 """Makes the small PDFs of the tests, object by object, so that each one shows what it is about."""
 
 from io import BytesIO
+from itertools import count
 from zlib import compress
 
 from pypdf import PdfReader, PdfWriter
@@ -8,6 +9,8 @@ from pypdf import PdfReader, PdfWriter
 HELLO = b"BT /F1 12 Tf 72 700 Td (Hello) Tj ET"
 
 PAGE_HEIGHT = 842
+
+ESCAPES = str.maketrans({"\N{BULLET}": r"\267", "(": r"\(", ")": r"\)"})
 
 ExtraObjects = dict[int, bytes]
 
@@ -18,8 +21,14 @@ FORM = b"/Type /XObject /Subtype /Form /BBox [0 0 595 842]"
 
 def draw_text(left: float, baseline: float, text: str, size: float = 10) -> bytes:
     """Draws a text; the baseline counts from the top of the page. A bullet works too."""
-    encoded = text.replace("\N{BULLET}", r"\267").replace("(", r"\(").replace(")", r"\)").encode("ascii")
+    encoded = text.translate(ESCAPES).encode("ascii")
     return b"BT /F1 %g Tf %g %g Td (%b) Tj ET " % (size, left, PAGE_HEIGHT - baseline, encoded)
+
+
+def draw_lines(*texts: str, left: float = 50) -> bytes:
+    """Draws texts below each other, 15 points apart; the first baseline is 100 points from the top."""
+    placed = zip(count(100, 15), texts, strict=False)
+    return b"".join(draw_text(left, *line) for line in placed)
 
 
 def make_pdf(

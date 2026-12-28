@@ -46,13 +46,18 @@ class Picture:
         return None
 
     def _cut_rows(self, character: Character) -> Iterator[bytes]:
-        left, right = _to_pixels(character.left * self.scale, character.right * self.scale, self.width)
-        top, bottom = _to_pixels(character.top * self.scale, character.bottom * self.scale, self.height)
+        left, right = self._to_pixels(character.left, character.right, self.width)
+        top, bottom = self._to_pixels(character.top, character.bottom, self.height)
         stride = self.width * CHANNELS
         length = max(0, right - left) * CHANNELS
         for row in range(top, bottom):
             start = row * stride + left * CHANNELS
             yield self.pixels[start : start + length]
+
+    def _to_pixels(self, start: float, end: float, limit: int) -> tuple[int, int]:
+        first = max(0, round(start * self.scale))
+        last = max(first + 1, round(end * self.scale))
+        return first, min(limit, last)
 
 
 class SecondOpinion:
@@ -80,8 +85,10 @@ class SecondOpinion:
 
     def count_characters(self, page_index: int) -> int:
         """Counts the characters that a page draws, visible or not, without whitespace."""
-        with closing(self._document[page_index]) as page, closing(page.get_textpage()) as text:
+        with closing(self._document[page_index]) as page:
+            text = page.get_textpage()
             positions = range(pdfium_functions.FPDFText_CountChars(text))
+            # Closing the page closes its text too.
             return sum(_is_drawn(text, position) for position in positions)
 
 
@@ -91,9 +98,3 @@ def _is_drawn(text: pypdfium2.PdfTextPage, position: int) -> bool:
     if code == SOFT_HYPHEN or chr(code).isspace():
         return False
     return not pdfium_functions.FPDFText_IsGenerated(text, position)
-
-
-def _to_pixels(start: float, end: float, limit: int) -> tuple[int, int]:
-    first = max(0, round(start))
-    last = max(first + 1, round(end))
-    return first, min(limit, last)
