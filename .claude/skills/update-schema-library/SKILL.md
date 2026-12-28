@@ -22,6 +22,8 @@ You coordinate; builders follow [builder.md](builder.md). Keep `batch.md` in the
    | `ambiguous`                           | Two schemas overlap; make the wrong one stricter                                                               |
    | `no readable text`, `unreadable file` | Set aside                                                                                                      |
 
+   An `incomplete` file whose layout has no schema yet, usually with leftovers all over the page, only passed the generous check of another schema. Treat it as `unknown layout`.
+
    Done when the command prints the counts and `batch.md` has them.
 
 2. **Group.** `npm run -s dev-loop -- inventory <folder>` sorts the documents into layouts; repeat it until nothing is left. Take the layouts that contain unfinished files. A layout with several wordings has several languages or states of the design; it stays one layout, because a schema is not tied to the wording of labels. About one group in six mixes designs, also inside one wording. So look at several documents of each group: the newest, the oldest and one of each producer, paper size and issuer in its file. To split a group, write each design as a layout of its own into `batch.md`, `<id>-a`, `<id>-b` and so on, with the list of its files; to join two groups, write one layout with both lists. The builder gets that list. Done when each unfinished file belongs to one layout or is set aside.
