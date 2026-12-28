@@ -45,6 +45,7 @@ fastapi
 fdopen
 fi
 fillvalue
+finditer
 fium
 fontmap
 fontmetrics

@@ -192,9 +192,27 @@ def test_large_text_beside_a_column_is_cut(make_library: MakeLibrary) -> None:
         (("Description", "TOTAL:"), True),
         (("Number", "due date:"), False),
         (("Number", "The due date"), True),
+        (("Number", "Due date: 17"), False),
+        (("Number", "DUE DATE:17"), False),
+        (("Number", "Due date soon"), False),
+        (("Number", "DUE DATE LIST"), True),
+        (("Number", "Due dates 17"), True),
+        (("Number", "Total 17"), True),
         ((), False),
     ],
-    ids=["unknown", "in several languages", "one is known", "in a sentence", "no text"],
+    ids=[
+        "unknown",
+        "in several languages",
+        "one is known",
+        "in a sentence",
+        "with its value",
+        "without a gap",
+        "in front of a word",
+        "another wording",
+        "longer word",
+        "shared with a value",
+        "no text",
+    ],
 )
 def test_language_of_the_document(make_library: MakeLibrary, printed: tuple[str, ...], *, is_foreign: bool) -> None:
     labels = 'Label("due date", "Due date"), Label("total", "Total"), Label("text", "Description")'
@@ -225,68 +243,13 @@ def test_digit_over_a_word_gap_is_a_leftover(make_library: MakeLibrary, drawing:
     assert [leftover.text for leftover in answer.leftovers] == ["VAT ID:7ZZ31"]
 
 
-def test_tight_letters_in_their_order_are_one_text(make_library: MakeLibrary) -> None:
-    # Each letter covers 1.3 points of the next one, which is less than a clear overlap.
-    drawing = b"BT /F1 10 Tf 50 742 Td [(A) 130 (W) 130 (A) 130 (Y)] TJ ET"
+# Each letter covers 1.3 points of the next one, which is less than a clear overlap.
+TIGHT = b"BT /F1 10 Tf 50 742 Td [(A) 130 (W) 130 (A) 130 (Y)] TJ ET"
+TIGHT_BACKWARDS = b"BT /F1 10 Tf 68.88 742 Td (Y) Tj -5.37 0 Td (A) Tj -8.14 0 Td (W) Tj -5.37 0 Td (A) Tj ET"
 
+
+@pytest.mark.parametrize("drawing", [TIGHT, TIGHT_BACKWARDS], ids=["forwards", "backwards"])
+def test_tight_letters_in_their_order_are_one_text(make_library: MakeLibrary, drawing: bytes) -> None:
     answer = parse_as(Complete, make_pdf(drawing), make_library({"first": READ_ALL}))
 
     assert read_text(answer) == "AWAY"
-
-
-INLINE_LABELS = 'Label("order", "Order"), Label("order number", "Order no:"), Label("phone", "Phone:", "Tel.")'
-
-
-@pytest.mark.parametrize(
-    ("line", "expected"),
-    [
-        ("Order no: 17", ("order number", "Order no:", "17")),
-        ("Order 17", ("order", "Order", "17")),
-        ("Phone:", ("phone", "Phone:", "")),
-        ("Order no: 17 Phone: 23", ("order number", "Order no:", "None")),
-        ("Order no: 17 Tel. 23", ("order number", "Order no:", "None")),
-        ("Order no: Phone:", ("order number", "Order no:", "None")),
-        ("Order no: 17 Microphone: 23", ("order number", "Order no:", "17 Microphone: 23")),
-        ("Order no: 17      23", ("order number", "Order no:", "None")),
-    ],
-    ids=[
-        "value",
-        "shorter label",
-        "no value",
-        "second label",
-        "another wording",
-        "label as the value",
-        "end of a word",
-        "wide gap",
-    ],
-)
-def test_value_behind_its_label(make_library: MakeLibrary, line: str, expected: tuple[str, str, str]) -> None:
-    body = f"""
-        label, wording, rest = page.split_label(*LABELS)
-        assert (label.role, str(wording), str(rest)) == {expected}
-        {READ_ALL}
-    """
-    library = make_library({"first": body}, labels=INLINE_LABELS)
-
-    parse_as(Complete, make_pdf(draw_lines(line)), library)
-
-
-def test_label_inside_a_line(make_library: MakeLibrary) -> None:
-    body = f"assert page.split_label(*LABELS) is None\n{READ_ALL}"
-    library = make_library({"first": body}, labels=INLINE_LABELS)
-
-    parse_as(Complete, make_pdf(draw_lines("See Order no: 17")), library)
-
-
-def test_missing_value_is_a_leftover(make_library: MakeLibrary) -> None:
-    body = """
-        label, wording, rest = page.split_label(*LABELS)
-        document.label(wording, label)
-        document.data.read("text", rest)
-    """
-    library = make_library({"first": body}, labels=INLINE_LABELS)
-
-    answer = parse_as(Incomplete, make_pdf(draw_lines("Order no: 17 Phone: 23")), library)
-
-    assert answer.data == {}
-    assert [leftover.text for leftover in answer.leftovers] == ["17 Phone: 23"]

@@ -2,7 +2,7 @@
 
 from functools import cached_property
 from math import inf
-from typing import TYPE_CHECKING, NamedTuple
+from typing import TYPE_CHECKING
 
 from deterministic_parser.cutting import cut_line
 from deterministic_parser.result import Box
@@ -23,16 +23,6 @@ CUT_DISTANCE = 0.2
 
 class SchemaError(Exception):
     """A schema did something that is not allowed, or relied on something that the document does not have."""
-
-
-class Labelled(NamedTuple):
-    """A line that starts with a known label."""
-
-    label: Label
-    # The label as it is printed.
-    wording: Text
-    # What stands behind the label; it is empty if nothing does, and missing if it is not certain that it is one value.
-    rest: Text | None
 
 
 class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema has to know
@@ -198,33 +188,25 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
         kept = [index for index in self.indexes if index in wanted]
         return Text(self._layout, kept)
 
-    def find_words(self, wording: str | Label) -> Text | None:
+    def leave_out(self, part: Text) -> Text:
+        """Returns the rest of this text without a part of it, such as the value behind a label."""
+        taken = set(part.indexes)
+        rest = [index for index in self.indexes if index not in taken]
+        return Text(self._layout, rest)
+
+    def find_words(self, wording: str | Label, *, any_case: bool = False) -> Text | None:
         """Finds the first place, in reading order, with these whole words, or with any known wording of a label.
 
-        Ligatures and other compatible forms equal their letters, and gaps and line breaks do not matter.
+        Ligatures and other compatible forms equal their letters, and gaps and line breaks do not matter. Upper and
+        lower case do, unless any case is wanted.
         """
+        words = self._lowered_words if any_case else self._words
         wordings = (wording,) if isinstance(wording, str) else wording.wordings
-        found = map(self._words.locate, wordings)
+        found = map(words.locate, wordings)
         places = [place for place in found if place]
         if not places:
             return None
         return self._take(min(places, key=_order_places))
-
-    def split_label(self, *labels: Label) -> Labelled | None:
-        """Splits a line such as "VAT ID: 17" into its label and the value, if it starts with one of the labels.
-
-        Give it all labels that can stand on such lines. If another one follows on the same line, as in "VAT ID: 17
-        Phone: 23", nobody can tell where the value ends. Then the value is missing, and so it is if `is_single` tells
-        that it is more than one text. Reading a missing value stores nothing, and its characters stay leftovers.
-        """
-        found = filter(None, map(self._find_label, labels))
-        # The longer one of two that fit, such as "Order number" and "Order".
-        first = max(found, key=_measure_wording, default=None)
-        if first is None or not first.rest:
-            return first
-        has_label = any(map(first.rest.find_words, labels))
-        is_certain = first.rest.is_single and not has_label
-        return first if is_certain else first._replace(rest=None)
 
     def search(self, pattern: str) -> Text | None:
         """Finds the first match of a regular expression in the text, in which ligatures equal their letters."""
@@ -248,16 +230,9 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
     def _words(self) -> WordSearch:
         return WordSearch(self._characters, self._has_gap)
 
-    def _find_label(self, label: Label) -> Labelled | None:
-        """Finds a label at the start."""
-        wording = self.find_words(label)
-        if wording is None:
-            return None
-        length = len(wording.indexes)
-        if wording != self._take(range(length)):
-            return None
-        rest = Text(self._layout, self.indexes[length:])
-        return Labelled(label, wording, rest)
+    @cached_property
+    def _lowered_words(self) -> WordSearch:
+        return WordSearch(self._characters, self._has_gap, any_case=True)
 
     def _cut(self, edge: float, distance: float) -> tuple[Text, Text]:
         characters = self._layout.characters
@@ -286,10 +261,6 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
 
 def _find_middle(start: float, end: float) -> float:
     return (start + end) / 2
-
-
-def _measure_wording(labelled: Labelled) -> int:
-    return len(labelled.wording.indexes)
 
 
 def _order_places(place: range) -> tuple[int, int]:

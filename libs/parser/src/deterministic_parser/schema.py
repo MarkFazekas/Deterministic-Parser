@@ -6,8 +6,9 @@ from typing import TYPE_CHECKING
 from deterministic_parser.columns import Columns
 from deterministic_parser.document import Document, Fields
 from deterministic_parser.label import Label
+from deterministic_parser.labelled import Labelled
 from deterministic_parser.layout import CELL_GAP
-from deterministic_parser.text import Labelled, SchemaError, Text
+from deterministic_parser.text import SchemaError, Text
 
 if TYPE_CHECKING:
     from collections.abc import Callable

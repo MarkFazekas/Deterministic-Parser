@@ -15,6 +15,8 @@ CLEAR_OVERLAP = 0.2
 SAME_PLACE = 0.2
 # Some programs print an accent as a character of its own, over its letter.
 ACCENTS = frozenset(("Mn", "Me", "Lm", "Sk"))
+# Some programs draw the letters of a text from the last one to the first.
+BACKWARDS = (-1, -1)
 
 
 def find_crowded(characters: CharacterTable, lines: Sequence[int], drawn: Sequence[int]) -> set[int]:
@@ -42,13 +44,14 @@ def _find_squeezed(characters: CharacterTable, lines: Sequence[int], drawn: Sequ
     """Returns the characters that do not fit between their neighbours, together with these.
 
     A digit over the gap between two words covers only a little of each of them, as two letters that are set tightly do.
-    But letters of one text are drawn one after another, and this one is drawn after neither, nor right before one.
+    But letters of one text are drawn one after another, forwards or backwards, and this one is not.
     """
     squeezed: set[int] = set()
     steps = [after - before for before, after in pairwise(drawn)]
     for index, around in enumerate(pairwise(steps), start=1):
         is_same_line = lines[index - 1] == lines[index + 1]
-        if is_same_line and 1 not in around and _is_squeezed(characters, index):
+        is_in_order = 1 in around or around == BACKWARDS
+        if is_same_line and not is_in_order and _is_squeezed(characters, index):
             squeezed.update(range(index - 1, index + 2))
     return squeezed
 

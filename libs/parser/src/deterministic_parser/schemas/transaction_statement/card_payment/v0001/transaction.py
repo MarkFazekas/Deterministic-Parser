@@ -1,6 +1,7 @@
 """Reads the table with the transaction: a header, and one row whose description has small lines below it."""
 
 import re
+from functools import partial
 from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
@@ -171,7 +172,7 @@ def _read_description(document: Document, frame: Frame, header: Text, lines: Seq
         block.append(line)
         above, distance = line, LINE_DISTANCE
     document.data.read("description", *description)
-    _read_details(document, _group(frame, details))
+    _read_details(document, _group(document, frame, details))
 
 
 def _read_details(document: Document, details: Sequence[Detail]) -> None:
@@ -186,13 +187,13 @@ def _read_details(document: Document, details: Sequence[Detail]) -> None:
         document.data.read(name, *lines, convert=convert)
 
 
-def _group(frame: Frame, lines: Sequence[Text]) -> list[Detail]:
+def _group(document: Document, frame: Frame, lines: Sequence[Text]) -> list[Detail]:
     """Puts each label together with its text. A line that neither has a label nor continues one is left out."""
     details: list[Detail] = []
     before: Text | None = None
     end = frame.place(DESCRIPTION_END)
     for line in lines:
-        detail = _find_label(line)
+        detail = _find_label(document, line)
         if detail:
             details.append(detail)
         elif before and _continues(before, line, end):
@@ -211,17 +212,19 @@ def _continues(before: Text, line: Text, end: float) -> bool:
 
 
 def _has_label(text: Text) -> bool:
-    found = map(text.find_words, DETAILS.values())
-    return any(found)
+    find = partial(text.find_words, any_case=True)
+    return any(map(find, DETAILS.values()))
 
 
-def _find_label(line: Text) -> Detail | None:
+def _find_label(document: Document, line: Text) -> Detail | None:
     """Finds the label with which a line starts."""
-    found = line.split_label(*DETAILS.values())
+    found = document.split_label(line, *DETAILS.values())
     if found is None or found.rest is None:
         return None
-    place = tuple(DETAILS.values()).index(found.label)
-    return Detail(tuple(DETAILS)[place], found.wording, [found.rest])
+    for name, label in DETAILS.items():
+        if label is found.label:
+            return Detail(name, found.wording, [found.rest])
+    return None
 
 
 def _parse_card(text: str) -> str | None:
