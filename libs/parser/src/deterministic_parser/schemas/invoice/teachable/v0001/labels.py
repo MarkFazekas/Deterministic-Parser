@@ -36,7 +36,7 @@ COLON = r"(?<![0-9]):|:(?![0-9])"
 
 def has_label(lines: Sequence[Text]) -> bool:
     """Tells whether a line has a label in it, known or not. Then nobody knows where the text before it ends."""
-    return any(map(_is_labelled, lines))
+    return any(has_known_label(line) or is_labelled(line) for line in lines)
 
 
 def has_known_label(line: Text) -> bool:
@@ -46,5 +46,6 @@ def has_known_label(line: Text) -> bool:
     return is_whole or any(map(line.find_words, TOP_LABELS))
 
 
-def _is_labelled(line: Text) -> bool:
-    return has_known_label(line) or line.search(COLON) is not None
+def is_labelled(line: Text) -> bool:
+    """Tells whether a line has the form of a label with a text, such as "Phone: 5"."""
+    return line.search(COLON) is not None

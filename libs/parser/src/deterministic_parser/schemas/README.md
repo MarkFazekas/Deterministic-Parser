@@ -88,7 +88,7 @@ Declare all labels in `Schema(labels=...)`; using another one is an error. `labe
 | Text that may differ but is no data | `document.variable_text("notice", text)`                                |
 | A filled form field                 | `document.data.read("name", document.form_field("customer"))`           |
 
-- `document.data.derive("currency", "USD")` stores something that has no characters of its own. `document.warn(code, message)` tells the user what to check, such as amounts that do not add up.
+- `document.data.derive("currency", "USD")` stores something that has no characters of its own. `document.warn(code, message)` tells the user what to check, such as amounts that do not add up. Given a text as its third argument, the warning repeats it with its place. In a block without labels of its own, such as an address, read a line with an unknown label, such as "VAT ID: 17", as a part of the block and warn with `labelled_line_in_text`; a line with a known label of the layout stays a leftover.
 - If `convert` returns `None` or raises an error such as those of `Decimal` and `date`, the text stays a leftover and `read` returns `None`. So a schema need not check first whether a text is an amount or a date.
 - `read` takes several texts, for one that continues on the next page, and joins them with a line break. If there is no text, the field stays empty.
 - Data keeps the characters of the PDF. `find_words`, `search` and the labels see a ligature as its letters.

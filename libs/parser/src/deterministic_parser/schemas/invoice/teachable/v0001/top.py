@@ -25,7 +25,7 @@ from deterministic_parser.schemas.invoice.teachable.v0001.labels import (
     TOP_LABELS,
     has_label,
 )
-from deterministic_parser.schemas.invoice.teachable.v0001.party import read_contact, read_party
+from deterministic_parser.schemas.invoice.teachable.v0001.party import read_address, read_contact, read_party
 from deterministic_parser.schemas.spacing import measure_distance
 
 if TYPE_CHECKING:
@@ -137,8 +137,8 @@ def _read_addresses(document: Document, frame: Frame, column: Sequence[Text]) ->
         before = first[-1]
         first = below if _is_delivery(before, below) else []
     label, *address = first or (None,)
-    if not has_label(address) and document.label(label, DELIVERY):
-        document.data.read("delivery_address", *address)
+    if label and DELIVERY.is_known(label.text) and read_address(document, "delivery_address", address):
+        document.label(label, DELIVERY)
 
 
 def _is_delivery(before: Text, lines: Sequence[Text]) -> bool:

@@ -136,6 +136,25 @@ def test_new_page_can_start_anywhere(changed: MadeReceipt) -> None:
     assert read_fields(changed) == FIELDS
 
 
+@pytest.mark.parametrize(
+    ("changed", "name", "line"),
+    [
+        (vary(addresses=("Billing Info", "1 Road", "VAT ID: QQ777000042")), "buyer", "VAT ID: QQ777000042"),
+        (vary(addresses=("Billing Info", "1 Road", "Room 5: left")), "buyer", "Room 5: left"),
+        (vary(addresses=("Delivery Address", "1 Road", "Phone: 555")), "delivery_address", "Phone: 555"),
+        (vary(supplier=("Supplier", "Teachable", "VAT ID: ZZ000000099")), "supplier", "VAT ID: ZZ000000099"),
+    ],
+)
+def test_unknown_label_in_an_address_causes_a_warning(changed: MadeReceipt, name: str, line: str) -> None:
+    answer = read_complete(changed)
+
+    warnings = [(warning.code, warning.text, warning.page) for warning in answer.warnings]
+    fields = answer.data.model_dump()
+    assert warnings == [("labelled_line_in_text", line, 1)]
+    assert fields[name].endswith(f"\n{line}")
+    assert fields.get(f"{name}_tax_id") is None
+
+
 def test_address_goes_on_after_a_full_page() -> None:
     floors = [f"Floor {number}" for number in range(1, 60)]
     lines = ["Billing Info", *floors]
