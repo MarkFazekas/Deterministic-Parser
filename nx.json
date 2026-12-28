@@ -6,9 +6,12 @@
   "namedInputs": {
     "default": ["{projectRoot}/**/*", "sharedGlobals"],
     "sharedGlobals": [
+      "{workspaceRoot}/.github/**/*",
+      "{workspaceRoot}/.npmrc",
       "{workspaceRoot}/.nvmrc",
+      "{workspaceRoot}/nx.json",
       "{workspaceRoot}/package-lock.json",
-      "{workspaceRoot}/tsconfig.base.json",
+      "{workspaceRoot}/package.json",
       "{workspaceRoot}/vitest.base.mts"
     ],
     "rootConfigs": ["{workspaceRoot}/*.mjs", "{workspaceRoot}/*.mts", "{workspaceRoot}/tsconfig.json"],

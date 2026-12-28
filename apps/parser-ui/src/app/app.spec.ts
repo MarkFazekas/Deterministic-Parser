@@ -8,7 +8,7 @@ import { App } from './app';
 
 const request = vi.fn<typeof fetch>();
 const greeting = { service: 'deterministic-parser' };
-const unknownLayout = { status: 'unknown_layout', schema_version: null, data: null };
+const unknownLayout = { status: 'unknown_layout', schema_version: null, data: null, warnings: [] };
 
 /** Answers the check with the greeting, and an upload with something else. */
 function serve(reply: () => Response | Promise<Response>): void {
@@ -198,19 +198,34 @@ describe('a PDF', () => {
 
   it.each([
     {
-      answer: { status: 'complete', schema_version: { document_type: 'invoice', name: 'wise-web', version: '0001' } },
-      expected: ['Success', 'Schema: invoice / wise-web, version 0001'],
+      answer: {
+        status: 'complete',
+        schema_version: { document_type: 'invoice', name: 'wise-web', version: '0001' },
+        warnings: [{ code: 'hidden_text' }],
+      },
+      expected: ['Success, 1 warning', 'Schema: invoice / wise-web, version 0001'],
     },
     {
       answer: {
         status: 'ambiguous',
         schema_version: null,
-        matches: ['one', 'two'].map((name) => ({ schema_version: { document_type: 'terms', name, version: '0002' } })),
+        warnings: [{ code: 'hidden_text' }],
+        matches: [
+          { schema_version: { document_type: 'terms', name: 'one', version: '0002' }, warnings: [] },
+          {
+            schema_version: { document_type: 'terms', name: 'two', version: '0002' },
+            warnings: [{ code: 'unknown_label' }],
+          },
+        ],
       },
-      expected: ['Ambiguous', 'Schema: terms / one, version 0002', 'Schema: terms / two, version 0002'],
+      expected: [
+        'Ambiguous',
+        'Schema: terms / one, version 0002, 1 warning',
+        'Schema: terms / two, version 0002, 2 warnings',
+      ],
     },
     {
-      answer: { status: 'unreadable_file', schema_version: null, reason: 'damaged', message: 'The PDF is damaged.' },
+      answer: { status: 'unreadable_file', reason: 'damaged', message: 'The PDF is damaged.', warnings: [] },
       expected: ['Unreadable file', 'The PDF is damaged.'],
     },
   ])('is reported with its schemas or the error: $expected.0', async ({ answer, expected }) => {
@@ -234,7 +249,7 @@ describe('a PDF', () => {
     vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
       names.push(this.download);
     });
-    const text = '{ "status": "unknown_layout",   "schema_version": null, "amount": 1.10 }';
+    const text = '{ "status": "unknown_layout",   "warnings": [], "amount": 1.10 }';
     serve(() => new Response(text));
     await openConnected();
     choose(createPdf('march.PDF'));
@@ -261,12 +276,18 @@ describe('a PDF', () => {
       null,
       'complete',
       { status: ['unknown_layout'] },
-      { status: 'complete' },
-      { status: 'complete', schema_version: { document_type: 'invoice', name: 'made' } },
-      { status: 'incomplete', schema_version: null },
-      { status: 'ambiguous' },
-      { status: 'ambiguous', matches: [null] },
-      { status: 'unreadable_file', reason: 'damaged' },
+      { status: 'unknown_layout' },
+      { status: 'complete', warnings: [] },
+      { status: 'complete', warnings: [], schema_version: { document_type: 'invoice', name: 'made' } },
+      { status: 'incomplete', warnings: [], schema_version: null },
+      { status: 'ambiguous', warnings: [] },
+      { status: 'ambiguous', warnings: [], matches: [null] },
+      {
+        status: 'ambiguous',
+        warnings: [],
+        matches: [{ schema_version: { document_type: 'invoice', name: 'made', version: '0001' } }],
+      },
+      { status: 'unreadable_file', warnings: [], reason: 'damaged' },
     ].map((answer) => ({
       reply: () => Response.json(answer),
       reason: 'that this page does not understand.',
@@ -378,11 +399,13 @@ describe('a PDF', () => {
     });
     drag('drop', [createPdf('one.pdf'), createPdf('two.pdf')]);
     expect(report()).toContain('march.pdfReading the PDF');
+    expect(report()).toContain('The files that you added were not sent.');
 
     slow.resolve(Response.json(unknownLayout));
     await expectText(report, 'march.pdfUnknown layout');
     drag('drop', [createPdf('one.pdf'), createPdf('two.pdf')]);
-    expect(report()).toContain('Choose one PDF at a time.');
+    expect(report()).toContain('Choose one PDF at a time. Nothing was sent.');
+    expect(report()).not.toContain('The files that you added were not sent.');
   });
 
   it('waits for the latest check when the user connects again during a check', async () => {

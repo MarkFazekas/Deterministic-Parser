@@ -36,8 +36,14 @@ if (command === undefined) {
   process.exitCode = name === undefined || name === 'help' ? 0 : 2;
 } else {
   const workspace = path.join(import.meta.dirname, '../../..');
+  const context = {
+    workspace,
+    privateFolder: findPrivateFolder(workspace),
+    publicCommit: process.env['PRIVACY_PUBLIC_COMMIT'],
+    print,
+  };
   try {
-    process.exitCode = (await command(args, { workspace, privateFolder: findPrivateFolder(workspace), print })) ? 0 : 1;
+    process.exitCode = (await command(args, context)) ? 0 : 1;
   } catch (error) {
     print(String(error));
     process.exitCode = 2;

@@ -18,6 +18,7 @@ from made_pdfs import draw_lines, make_pdf
 if TYPE_CHECKING:
     from conftest import MakeLibrary
 
+TOTAL_LABEL = 'Label("total", "Total 9.50"),'
 READ_ALL = 'document.data.read("text", page)'
 NAME_AND_TOTAL = make_pdf(draw_lines("Name Ann", "Total 9.50"))
 
@@ -52,8 +53,8 @@ def test_leftovers_of_every_page_are_listed(make_library: MakeLibrary) -> None:
     "body",
     [
         'document.data.read("text", page)\ndocument.data.read("total", page.lines[1])',
-        'document.data.read("text", page)\ndocument.label_by_place(page.lines[1], Label("total"))',
-        'document.data.read("text", page)\ndocument.label(page.lines[1], Label("total", "Total 9.50"))',
+        'document.data.read("text", page)\ndocument.label_by_place(page.lines[1], LABELS[0])',
+        'document.data.read("text", page)\ndocument.label(page.lines[1], LABELS[0])',
         'document.data.read("text", page)\ndocument.fixed_text(page, "Total")',
         'document.data.read("text", page)\ndocument.variable_text("total", page.lines[1])',
         'document.data.read("text", page)\ntry: document.fixed_text(page, "Total")\nexcept SchemaError: pass',
@@ -61,7 +62,7 @@ def test_leftovers_of_every_page_are_listed(make_library: MakeLibrary) -> None:
     ids=["data", "label by place", "label", "fixed text", "variable text", "caught"],
 )
 def test_claiming_twice_fails(make_library: MakeLibrary, body: str) -> None:
-    answer = parse_as(Incomplete, NAME_AND_TOTAL, make_library({"first": body}))
+    answer = parse_as(Incomplete, NAME_AND_TOTAL, make_library({"first": body}, labels=TOTAL_LABEL))
 
     assert "claimed already" in str(answer.failure)
     assert answer.data == {"text": "Name Ann\nTotal 9.50"}

@@ -81,4 +81,6 @@ def read_total(document: Document, line: Text, amount: Text) -> None:
             document.data.read(name, amount, convert=Decimal)
 
 
-SCHEMA = Schema(model=AcmeInvoice, read=read)
+TOTAL_LABELS = tuple(label for _, label in TOTALS)
+LABELS = (NUMBER, BUYER, DESCRIPTION, AMOUNT, *TOTAL_LABELS)
+SCHEMA = Schema(model=AcmeInvoice, read=read, labels=LABELS)

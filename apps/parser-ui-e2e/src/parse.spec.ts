@@ -1,11 +1,26 @@
 import { AxeBuilder } from '@axe-core/playwright';
 
 import { makePdf } from './made-pdf';
-import { addressField, choosePdf, connect, downloadJson, dropFiles, outcome, serverStatus } from './page-parts';
+import {
+  addressField,
+  choosePdf,
+  connect,
+  downloadJson,
+  dropFiles,
+  holdRequests,
+  outcome,
+  serverStatus,
+} from './page-parts';
 import { expect, test } from './test';
 
 /** Text that the prepared answers hold as data, and the page must not show. */
 const data = '10.50';
+
+/** The message of the warnings in the prepared answers, which only the JSON holds. */
+const warning = 'Hidden';
+
+/** What the page shows of the schema in the prepared answers. */
+const madeSchema = 'Schema: invoice / made, version 0001';
 
 /** What the service answers without a page in between. */
 async function parseDirectly(address: string, pdf: Buffer | string): Promise<string> {
@@ -34,19 +49,31 @@ for (const { name, pdf, message } of [
   });
 }
 
-for (const { status, message, schemas } of [
-  { status: 'complete', message: /Success/, schemas: 1 },
-  { status: 'incomplete', message: /Incomplete.*best match/, schemas: 1 },
-  { status: 'ambiguous', message: /Ambiguous.*none of them is chosen/, schemas: 2 },
+for (const { status, title, message, schemas } of [
+  { status: 'complete', title: 'Success, 1 warning', message: /every visible character/, schemas: [madeSchema] },
+  { status: 'complete without warnings', title: 'Success', message: /every visible character/, schemas: [madeSchema] },
+  { status: 'incomplete', title: 'Incomplete, 2 warnings', message: /best match/, schemas: [madeSchema] },
+  {
+    status: 'ambiguous',
+    title: 'Ambiguous',
+    message: /none of them is chosen/,
+    // One warning is about the file, so it counts for both; the second schema has one of its own.
+    schemas: [`${madeSchema}, 1 warning`, `${madeSchema}, 2 warnings`],
+  },
 ]) {
-  test(`shows the schema and version of the status "${status}", but no data`, async ({ page, preparedService }) => {
+  test(`shows the schema and the number of warnings of the status "${status}", but no data`, async ({
+    page,
+    preparedService,
+  }) => {
     await connect(page, preparedService.address);
     await expect(serverStatus(page)).toHaveText('Connected.');
     await choosePdf(page, 'march.pdf', status);
 
     await expect(outcome(page)).toHaveText(message);
-    await expect(outcome(page).getByText('invoice / made, version 0001')).toHaveCount(schemas);
+    await expect(outcome(page).getByText(title, { exact: true })).toBeVisible();
+    await expect(outcome(page).getByText('Schema: ')).toHaveText(schemas);
     await expect(page.locator('body')).not.toContainText(data);
+    await expect(page.locator('body')).not.toContainText(warning);
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations).toStrictEqual([]);
     const file = await downloadJson(page);
@@ -64,6 +91,41 @@ test('parses a PDF that is dropped anywhere on the page, and refuses several', a
 
   await dropFiles(page, page.locator('body'), 'dropped.pdf');
   await expect(outcome(page)).toHaveText(/dropped\.pdf.*Unreadable file/);
+});
+
+test('says that several files are refused during an upload, which goes on', async ({ page, preparedService }) => {
+  const upload = await holdRequests(page, preparedService.address, 'POST');
+  await connect(page, preparedService.address);
+  await expect(serverStatus(page)).toHaveText('Connected.');
+  await choosePdf(page, 'march.pdf', 'complete');
+  await upload.arrived;
+
+  await dropFiles(page, page.locator('body'), 'one.pdf', 'two.pdf');
+  const note = outcome(page).getByText('Choose one PDF at a time. The files that you added were not sent.');
+  await expect(note).toBeVisible();
+  await expect(outcome(page)).toHaveText(/march\.pdf.*Reading the PDF/);
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations).toStrictEqual([]);
+
+  upload.release();
+  await expect(outcome(page)).toHaveText(/march\.pdf.*Success, 1 warning/);
+  // The answer can come before the user has read the note.
+  await expect(note).toBeVisible();
+
+  await choosePdf(page, 'april.pdf', 'complete');
+  await expect(outcome(page)).toHaveText(/april\.pdf.*Success/);
+  await expect(note).toBeHidden();
+});
+
+test('answers at once after the server was removed during its check', async ({ page, service }) => {
+  const check = await holdRequests(page, service.address, 'GET');
+  await connect(page, service.address);
+  await check.arrived;
+  await page.getByRole('button', { name: 'Remove' }).press('Enter');
+  await choosePdf(page, 'march.pdf', makePdf('Hello'));
+
+  await expect(outcome(page)).toHaveText(/Not parsed.*Enter the address of your server first\. Nothing was sent\./);
+  check.release();
 });
 
 test('sends nothing without a server', async ({ page }) => {

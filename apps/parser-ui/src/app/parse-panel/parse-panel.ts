@@ -37,6 +37,8 @@ export class ParsePanel {
 
   protected readonly isDragging = signal(false);
   protected readonly report = signal<Report | undefined>(undefined);
+  /** Whether several files were refused while the PDF of the report was read. */
+  protected readonly hasRefusedFiles = signal(false);
 
   /** What the page says while a PDF is read, or nothing. */
   private progress: Report | undefined;
@@ -71,9 +73,12 @@ export class ParsePanel {
   }
 
   private take([file, ...others]: readonly File[]): void {
-    if (others.length > 0) {
+    if (others.length > 0 && this.progress) {
       // The PDF that is being read goes on, and its answer still needs its place.
-      this.report.set(this.progress ?? createProblem('Choose one PDF at a time. Nothing was sent.'));
+      this.hasRefusedFiles.set(true);
+    } else if (others.length > 0) {
+      this.hasRefusedFiles.set(false);
+      this.report.set(createProblem('Choose one PDF at a time. Nothing was sent.'));
     } else if (file) {
       void this.parse(file);
     }
@@ -88,6 +93,7 @@ export class ParsePanel {
       schemas: [],
     };
     this.progress = progress;
+    this.hasRefusedFiles.set(false);
     this.report.set(progress);
     const report = await this.makeReport(file);
     // The user may have chosen another file in the meantime.
@@ -106,12 +112,9 @@ export class ParsePanel {
     if (!outcome.ok) {
       return createProblem(outcome.reason);
     }
-    const { title, explanation, schemas } = describeResult(outcome.answer);
     return {
-      title,
-      explanation,
+      ...describeResult(outcome.answer),
       isProblem: outcome.answer.status !== 'complete',
-      schemas: schemas.map(({ document_type: type, name, version }) => `${type} / ${name}, version ${version}`),
       json: outcome.json,
     };
   }

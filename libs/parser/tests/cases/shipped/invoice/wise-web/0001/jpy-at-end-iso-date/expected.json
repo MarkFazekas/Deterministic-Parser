@@ -1,0 +1,51 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "wise-web",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "2026-JP-007",
+    "issue_date": "2026-11-05",
+    "due_date": "2026-11-20",
+    "currency": null,
+    "total": "5147",
+    "currency_symbol": "¥",
+    "purchase_order": null,
+    "seller": "Maple Lane\nTranslations\n8 Sample Road\nExample Town\nhello@maplelane.exam\nple.com",
+    "buyer": "Example Trading Co.\n1-2-3 Sample Street\nTokyo 000-0000\nJapan",
+    "items": [
+      {
+        "description": "Translation, per page",
+        "unit_cost": "1200.5",
+        "quantity": "3",
+        "amount": "3602"
+      },
+      {
+        "description": "Proofreading, per page",
+        "unit_cost": "450.5",
+        "quantity": "1",
+        "amount": "451"
+      }
+    ],
+    "subtotal": "4052",
+    "discount": "-100",
+    "tax_rate": "10",
+    "tax": "395",
+    "shipping": "800",
+    "terms": "Payment is due within 15 days.",
+    "bank_details": "Example Bank (fictional)\nAccount number: 0000000"
+  },
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"¥\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 1,
+      "character_count": null,
+      "label": null,
+      "text": null,
+      "box": null
+    }
+  ]
+}

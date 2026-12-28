@@ -2,7 +2,7 @@
 
 Parses born-digital PDFs into structured data with a library of versioned schemas. A separate generator makes PDF documents of any type, invoices first, for real use and as test data for the parser. The product contains no AI.
 
-The generator is TypeScript and the parser is Python in a uv workspace; Nx runs the checks of both. `README.md` has the setup, the commands and the layout. Run `npm run check` before you push, and lint only through Nx (`npm run lint`), never with plain `eslint`.
+The generator is TypeScript and the parser is Python in a uv workspace; Nx runs the checks of both. `README.md` has the setup, the commands and the layout. Lint only through Nx, never with plain `eslint`.
 
 ## Read first
 
@@ -20,7 +20,9 @@ The generator is TypeScript and the parser is Python in a uv workspace; Nx runs 
 - Never commit a real invoice, personal data, or content from the owner's private or employer projects. Private files go in `private/`, which git ignores; check `git status` before every commit.
 - Work on a branch and open a pull request. A sub-agent reviews it before merge. Never force push.
 - Commit and pull request titles follow Conventional Commits and end with the GitHub issue number, for example `feat(wise-web): add discount field - #12`. `docs` titles may leave the number out. No co-author or attribution lines.
-- `ci-ok` is the only required check. Add new CI jobs to its `needs`.
+- Before a push, run locally only the lint, types and unit tests of the project you changed, such as `npx nx run-many -t lint typecheck test -p generator-core`, and the privacy check, which the push hook runs. Leave everything else to CI: `npm run check`, the end-to-end tests and the projects that depend on yours.
+- `ci-ok` is the only required check. Add new CI jobs to its `needs`, and let a job be skipped only through `tools/src/ci-scope.ts`.
+- When a project starts to read a file outside its folder, add the file to the `inputs` of the target in its `project.json`. Otherwise CI skips its tests when that file changes.
 
 ## Documentation
 
