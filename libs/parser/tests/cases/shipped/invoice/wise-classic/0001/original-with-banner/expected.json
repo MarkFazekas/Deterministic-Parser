@@ -1,0 +1,82 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "wise-classic",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "00001",
+    "issue_date": "2026-12-27",
+    "currency": null,
+    "total": "7.00",
+    "currency_symbol": "$",
+    "seller_name": "Your Company name",
+    "seller_address": "Building name\n123 Your Street\nCity, State, Country\nZIP Code",
+    "seller_contact": "1 564-555-1234\nyour@example.com\nwww.example.com",
+    "buyer": "Client Name\nStreet address\nCity, State, Country\nZIP Code\nPhone",
+    "items": [
+      {
+        "description": "Your item name",
+        "unit_cost": "1.00",
+        "quantity": "1",
+        "amount": "1.00"
+      },
+      {
+        "description": "Your item name",
+        "unit_cost": "1.00",
+        "quantity": "1",
+        "amount": "1.00"
+      },
+      {
+        "description": "Your item name",
+        "unit_cost": "1.00",
+        "quantity": "1",
+        "amount": "1.00"
+      },
+      {
+        "description": "Your item name",
+        "unit_cost": "1.00",
+        "quantity": "1",
+        "amount": "1.00"
+      },
+      {
+        "description": "Your item name",
+        "unit_cost": "1.00",
+        "quantity": "1",
+        "amount": "1.00"
+      },
+      {
+        "description": "Your item name",
+        "unit_cost": "1.00",
+        "quantity": "1",
+        "amount": "1.00"
+      },
+      {
+        "description": "Your item name",
+        "unit_cost": "1.00",
+        "quantity": "1",
+        "amount": "1.00"
+      },
+      {
+        "description": "Your item name",
+        "unit_cost": "1.00",
+        "quantity": "1",
+        "amount": "1.00"
+      }
+    ],
+    "subtotal": "8.00",
+    "discount": "-1.00",
+    "tax_rate": "0",
+    "tax": "0.00",
+    "terms": "E.g. Please pay invoice by\nMM/DD/YYYY",
+    "bank_details": "Account holder: Example Holder\nAccount number: 000000000000\nABA rtn: 000000000\nWire rtn: 000000000"
+  },
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"$\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 1
+    }
+  ]
+}
