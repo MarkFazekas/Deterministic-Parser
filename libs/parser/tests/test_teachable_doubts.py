@@ -1,7 +1,9 @@
 """Tests that Invoice / Teachable leaves out what is not certain, instead of returning a wrong value."""
 
+import re
+
 import pytest
-from made_receipts import NARROW, PAGE_BREAK, USUAL, ExtraText, MadeReceipt, Row
+from made_receipts import LEFT, NARROW, PAGE_BREAK, SECOND, USUAL, ExtraText, MadeReceipt, Row, measure
 from teachable import PLAIN, list_leftovers, vary
 
 PRODUCT, DISCOUNT, SUBTOTAL, TAX = PLAIN.rows
@@ -191,6 +193,25 @@ def test_text_with_another_label_is_a_leftover(changed: MadeReceipt) -> None:
 )
 def test_text_does_not_go_on_after_a_page_with_room(changed: MadeReceipt) -> None:
     assert list_leftovers(changed)
+
+
+@pytest.mark.parametrize(
+    ("left", "baseline", "word"),
+    [
+        (LEFT, 226.4, "Sam"),
+        (SECOND, 238.4, "7"),
+        (SECOND, 226.4, "Fictional Mill"),
+    ],
+    ids=["contact", "address", "second gap"],
+)
+def test_small_print_in_a_gap_is_a_leftover(left: float, baseline: float, word: str) -> None:
+    start = left + measure(word, USUAL) + 0.3
+    small: ExtraText = (start, baseline, "5", 4)
+
+    leftovers = " ".join(list_leftovers(vary(extra=(small,))))
+
+    # The word stands beside it.
+    assert re.search(rf"{word}\s?5", leftovers)
 
 
 def test_text_below_the_narrow_supplier_is_a_leftover() -> None:

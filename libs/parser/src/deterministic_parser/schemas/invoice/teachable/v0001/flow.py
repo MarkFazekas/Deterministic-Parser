@@ -17,8 +17,6 @@ LINE_DISTANCE = 1.35
 # At least this lies between two parts of the receipt, which have a ruled line between them.
 PART_DISTANCE = 2.9
 WORD_GAP = 0.28
-# The last lines that fit on a page are below this part of its width. The page is 1.41 times as high as it is wide.
-PAGE_END = 1.31
 
 
 def is_between(distance: float, limits: tuple[float, float]) -> bool:
@@ -30,14 +28,8 @@ def is_between(distance: float, limits: tuple[float, float]) -> bool:
 def is_next(frame: Frame, before: Text, after: Text) -> bool:
     """Tells whether two lines can be of one text. It goes on at the next page only if this one is full."""
     if before.page != after.page:
-        return after.page == before.page + 1 and _is_at_the_end(frame, before)
+        return frame.flow.goes_on(before, after, LINE_DISTANCE * frame.unit)
     return is_between(measure_distance(before, after), (SHORTEST_DISTANCE, LINE_DISTANCE))
-
-
-def _is_at_the_end(frame: Frame, line: Text) -> bool:
-    """Tells whether a line is one of the last on a full page. The content is in the middle of the page."""
-    page_width = frame.left + frame.right
-    return line.bottom >= PAGE_END * page_width
 
 
 def is_wrapped(frame: Frame, before: Text, after: Text, end: float) -> bool:

@@ -132,8 +132,8 @@ def _is_above(notice: Text, labels: Text) -> bool:
 
 
 def _is_at_the_left(frame: Frame, line: Text) -> bool:
-    is_single = len(line.cells) == 1 and frame.is_usual(line)
-    return is_single and frame.is_same(line.left, frame.left)
+    is_usual = line.is_single and frame.is_usual(line)
+    return is_usual and frame.is_same(line.left, frame.left)
 
 
 def _split_parties(frame: Frame, lines: Lines) -> list[Pair]:
