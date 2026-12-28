@@ -14,7 +14,7 @@ from deterministic_parser.schemas.invoice.elopage.v0001.frame import (
     Zone,
     follows,
 )
-from deterministic_parser.schemas.invoice.elopage.v0001.reader import has_label, split_known
+from deterministic_parser.schemas.invoice.elopage.v0001.reader import has_label, runs_into_label, split_known
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
@@ -60,6 +60,13 @@ SELLER_PARTY = Party("seller", (labels.TAX_NUMBER, labels.VAT_ID), SELLER_WIDTH)
 BUYER_PARTY = Party("buyer", (labels.VAT_ID,), BUYER_WIDTH)
 
 
+def is_title(text: Text) -> bool:
+    """Tells whether a text is a known title."""
+    if labels.TITLE.is_known(text.text):
+        return True
+    return labels.CANCELLATION.is_known(text.text)
+
+
 def split_top(frame: Frame, lines: Sequence[Text]) -> Top:
     """Splits the lines above the table at the title."""
     titles = frame.take(lines, TITLE)
@@ -76,7 +83,7 @@ def read_top(reader: Reader, top: Top) -> None:
     if top.title is None:
         return
     # Another title among known labels means another kind of document, such as a quote.
-    if reader.is_foreign or labels.TITLE.is_known(top.title.text):
+    if reader.is_foreign or is_title(top.title):
         reader.document.data.read("title", top.title)
     frame = reader.frame
     buyer = _find_buyer(frame, top.above, top.title)
@@ -114,8 +121,9 @@ def _read_shop(reader: Reader, lines: Sequence[Text]) -> None:
         return
     label, shop = small[0], shops[0]
     is_below = frame.is_distance(label.top, shop.top, SHORTEST_TO_SHOP, LONGEST_TO_SHOP)
-    is_whole = is_below and frame.is_wrapped(shop, SHOP_WIDTH)
-    if is_whole and reader.claim(label, labels.SHOP):
+    if not is_below or not _is_whole(reader, shop, SHOP_WIDTH):
+        return
+    if reader.claim(label, labels.SHOP):
         reader.document.data.read("shop", *shop.lines)
 
 
@@ -126,15 +134,21 @@ def _read_party(reader: Reader, lines: Sequence[Text], party: Party) -> None:
     starts = [place for place, line in numbered if _split_tax(line, party)]
     address = lines[: starts[0]] if starts else lines
     # A label inside a line means that something else stands beside it.
-    clear = [line for line in address if not has_label(line, *party.known)]
+    clear = [line for line in address if not has_label(line, *labels.INLINE_LABELS)]
     reader.document.data.read(party.name, *clear)
     if reader.is_foreign and not starts:
         _warn_about_labels(reader, lines[0], party)
     waiting = list(party.known)
     for start, stop in pairwise((*starts, len(lines))):
         block = Block(lines[start:stop])
-        if reader.frame.is_wrapped(block, party.width):
+        if _is_whole(reader, block, party.width):
             _read_tax(reader, block, party, waiting)
+
+
+def _is_whole(reader: Reader, block: Block, width: float) -> bool:
+    """Tells whether the lines of a text belong together."""
+    is_wrapped = reader.frame.is_wrapped(block, width)
+    return is_wrapped and not runs_into_label(block, *labels.INLINE_LABELS)
 
 
 def _warn_about_labels(reader: Reader, line: Text, party: Party) -> None:

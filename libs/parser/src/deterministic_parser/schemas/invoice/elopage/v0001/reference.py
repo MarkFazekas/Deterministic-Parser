@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 from deterministic_parser.schemas.invoice.elopage.v0001 import labels
 from deterministic_parser.schemas.invoice.elopage.v0001.dates import parse_date
 from deterministic_parser.schemas.invoice.elopage.v0001.frame import RIGHT, USUAL, Block, Zone, follows, is_next
-from deterministic_parser.schemas.invoice.elopage.v0001.reader import has_label, split_known
+from deterministic_parser.schemas.invoice.elopage.v0001.reader import has_label, runs_into_label, split_known
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -52,7 +52,9 @@ def read_numbers(reader: Reader, top: Top) -> dict[str, str]:
         _read_date(reader, dates[0], printed)
     lines = reader.frame.take((number, *others), LINE)
     if lines and lines[0].top == number.top:
-        _read_blocks(reader, _group(reader, lines), printed)
+        blocks = _group(reader, lines)
+        is_cancellation = labels.CANCELLATION.is_known(top.title.text)
+        _read_blocks(reader, blocks, printed, is_cancellation=is_cancellation)
     return printed
 
 
@@ -81,18 +83,27 @@ def _group(reader: Reader, lines: Sequence[Text]) -> list[Block]:
 
 
 def _continues(reader: Reader, before: Text, line: Text) -> bool:
-    if has_label(line, *NUMBER_LABELS, labels.CANCELLED_NUMBER) or reader.split(line):
+    if has_label(line, *NUMBER_LABELS, labels.CANCELLED_NUMBER):
         return False
     pair = Block((before, line))
+    if runs_into_label(pair):
+        return False
     return follows(before, line) and reader.frame.is_wrapped(pair, WIDTH)
 
 
-def _read_blocks(reader: Reader, blocks: Sequence[Block], printed: dict[str, str]) -> None:
+def _read_blocks(
+    reader: Reader,
+    blocks: Sequence[Block],
+    printed: dict[str, str],
+    *,
+    is_cancellation: bool,
+) -> None:
+    """Reads the texts below each other. Only a cancellation names the invoice that it cancels."""
     number, *others = blocks
     _read_entry(reader, number, NUMBER, printed)
     if not others or not is_next(number, others[0]):
         return
-    if _read_cancelled(reader, others[0]):
+    if is_cancellation and _read_cancelled(reader, others[0]):
         cancelled, *others = others
         if not others or not _is_after_space(reader, cancelled, others[0]):
             return

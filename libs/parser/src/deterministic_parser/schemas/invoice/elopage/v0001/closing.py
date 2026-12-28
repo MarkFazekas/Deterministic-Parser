@@ -3,7 +3,7 @@
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schemas.currencies import find_currency
+from deterministic_parser.schemas.currencies import derive_currency
 from deterministic_parser.schemas.invoice.elopage.v0001 import labels
 from deterministic_parser.schemas.invoice.elopage.v0001.amounts import parse_money, parse_rate
 from deterministic_parser.schemas.invoice.elopage.v0001.items import keep_symbol
@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from deterministic_parser.schemas.invoice.elopage.v0001.items import Convert
     from deterministic_parser.schemas.invoice.elopage.v0001.reader import Reader
     from deterministic_parser.schemas.invoice.elopage.v0001.rows import Cells
-    from deterministic_parser.schemas.invoice.elopage.v0001.totals import Total, Totals
+    from deterministic_parser.schemas.invoice.elopage.v0001.totals import Totals
 
 RATE_LABELS: Mapping[str, Label] = MappingProxyType(
     {RATE: labels.VAT_RATE, NET: labels.NET_SUM, VAT: labels.VAT_SUM},
@@ -38,7 +38,7 @@ def read_totals(reader: Reader, totals: Totals) -> None:
     convert = keep_symbol(parse_money, total.money.symbol)
     if reader.claim(total.label, labels.TOTAL):
         reader.document.data.read("total", total.amount, convert=convert)
-        _derive_currency(reader, total)
+        derive_currency(reader.document, total.money.symbol, total.amount.page)
     _read_rates(reader, totals, convert)
     if totals.sums:
         _read_sums(reader, totals.sums, convert)
@@ -66,17 +66,6 @@ def _read_sums(reader: Reader, sums: Cells, convert: Convert) -> None:
         data = reader.document.data
         data.read("net_total", *sums[NET].lines, convert=convert)
         data.read("vat_total", *sums[VAT].lines, convert=convert)
-
-
-def _derive_currency(reader: Reader, total: Total) -> None:
-    symbol = total.money.symbol
-    reader.document.data.derive("currency_symbol", symbol)
-    currency = find_currency(symbol)
-    if currency:
-        reader.document.data.derive("currency", currency)
-        return
-    message = f'"{symbol}" does not say for certain which currency it is, so the currency is empty.'
-    reader.document.warn("ambiguous_currency", message, total.amount.page)
 
 
 def join_lines(pages: Sequence[Text], block: Block) -> Text:

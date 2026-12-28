@@ -43,11 +43,12 @@ def use_dollars(printed: Lines) -> Lines:
 
 
 def test_every_field_is_read() -> None:
-    fields = read_fields(vary(cancelled="Cancellation invoice for invoice no. KITE-0007 dated 2. January 2031"))
+    line = "Cancellation invoice for invoice no. KITE-0007 dated 2. January 2031"
+    fields = read_fields(vary(title="Cancellation invoice", cancelled=line))
 
     items = fields.pop("items")
     assert fields == {
-        "title": "Invoice",
+        "title": "Cancellation invoice",
         "shop": "kite-shop",
         "seller": "Kites Test Ltd\n3 Invented Way",
         "seller_tax_number": "31",
@@ -114,6 +115,14 @@ def test_totals_may_be_alone_on_a_page(page_break: str) -> None:
     fields = read_fields(vary(rows=(*PLAIN.rows, page_break)))
 
     assert fields["total"] == "72.10"
+
+
+@pytest.mark.parametrize("part", ["rates", "rate rows", "sums", "notes"])
+def test_page_may_start_with_any_part_of_the_totals(part: str) -> None:
+    answer = read_complete(vary(page_breaks=(part,)))
+
+    assert answer.data == read_complete(PLAIN).data
+    assert "vat_notes" in {text.name for text in answer.variable_texts}
 
 
 def test_item_broken_over_pages_is_incomplete() -> None:

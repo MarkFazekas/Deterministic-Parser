@@ -3,8 +3,10 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
+
     from deterministic_parser.schema import Document, Label, Text
-    from deterministic_parser.schemas.invoice.elopage.v0001.frame import Frame
+    from deterministic_parser.schemas.invoice.elopage.v0001.frame import Block, Frame
 
 # A label in another language, before its value on the same line.
 SOME_LABEL = r"^[^:0-9]{1,60}:(?=\s|$)"
@@ -48,3 +50,15 @@ def split_known(line: Text, label: Label) -> Entry | None:
 def has_label(text: Text, *labels: Label) -> bool:
     """Tells whether a text contains a label. Then nobody can tell where the value before it ends."""
     return any(map(text.find_words, labels))
+
+
+def runs_into_label(block: Block, *known: Label) -> bool:
+    """Tells whether a line below the first one starts with a label. Then it does not continue the text above it."""
+    _, *below = block.lines
+    return any(_starts_with_label(line, known) for line in below)
+
+
+def _starts_with_label(line: Text, known: Iterable[Label]) -> bool:
+    if line.search(SOME_LABEL):
+        return True
+    return any(split_known(line, label) for label in known)

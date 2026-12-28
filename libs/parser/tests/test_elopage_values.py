@@ -9,6 +9,7 @@ from made_elopage import DISCOUNT, HEADER_ENDS, NOTES, PAYMENT_LEFT, PAYMENT_RIG
 if TYPE_CHECKING:
     from made_elopage import ExtraText
 
+CANCELLED = "Cancellation invoice for invoice no. KITE-0007 dated 2. January 2031"
 UNCLEAR_AMOUNTS = (
     "1.234 CHF",
     "31.07 CHF",
@@ -124,13 +125,18 @@ def test_unclear_time_of_the_last_change_is_a_leftover(printed: str) -> None:
     ],
 )
 def test_other_line_about_an_invoice_is_a_leftover(line: str) -> None:
-    assert line in list_leftovers(vary(cancelled=line))
+    assert line in list_leftovers(vary(title="Cancellation invoice", cancelled=line))
 
 
 @pytest.mark.parametrize(
     ("changes", "leftover"),
     [
         ({"title": "Quote"}, "Quote"),
+        ({"cancelled": CANCELLED}, CANCELLED),
+        ({"shop": ("R" * 33, "VAT ID XX5")}, "VAT ID XX5"),
+        ({"buyer": ("Kim", "Invoice No: 5", "9 Made-up Road")}, "Invoice No: 5"),
+        ({"buyer": ("Kim", f"VAT ID: {'3' * 117}", "Customer ID: 5")}, "Customer ID: 5"),
+        ({"number": "8" * 82, "has_payment": False, "customer": ("Offer: 5",)}, "Offer: 5"),
         ({"title": "Credit note"}, "Credit note"),
         ({"words": {"date": "Due Date:"}}, "Due Date: 3. February 2031"),
         ({"words": {"number": "Quote:", "date": "Valid until:"}}, "Quote: KITE-0031"),
@@ -177,6 +183,8 @@ def test_text_in_a_wrong_place_is_a_leftover(changes: dict[str, Any], leftover: 
         ({"payment_left": (*PAYMENT_LEFT, ("", ("IBAN XX00 31",)))}, "IBAN XX00 31"),
         ({"payment_left": (("Bank Details:", ("Recipient: Kites",)), ("", ("SWIFT 31",)))}, "SWIFT 31"),
         ({"payment_left": (("Bank Details:", ("",)),)}, "Bank Details:"),
+        ({"payment_left": (("Bank Details:", ("Recipient: PPPPPPPPPPPPPPPPP", "IBAN XX00 31")),)}, "IBAN XX00 31"),
+        ({"payment_left": (("Payment method:", ("MMMMMMMMMMMMMMMMMMMM", "Bank Details: 5")),)}, "Bank Details: 5"),
     ],
 )
 def test_other_details_of_the_payment_are_leftovers(changes: dict[str, Any], leftover: str) -> None:

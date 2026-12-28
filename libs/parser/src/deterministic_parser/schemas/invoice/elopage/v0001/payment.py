@@ -7,7 +7,7 @@ from deterministic_parser.schemas.invoice.elopage.v0001 import labels
 from deterministic_parser.schemas.invoice.elopage.v0001.bank import read_bank
 from deterministic_parser.schemas.invoice.elopage.v0001.dates import CLOCK, parse_date, parse_time, parse_update_date
 from deterministic_parser.schemas.invoice.elopage.v0001.frame import LARGE, RIGHT, TOLERANCE, USUAL, Block, Zone
-from deterministic_parser.schemas.invoice.elopage.v0001.reader import split_known
+from deterministic_parser.schemas.invoice.elopage.v0001.reader import runs_into_label, split_known
 from deterministic_parser.schemas.invoice.elopage.v0001.repeated import Repeated
 from deterministic_parser.schemas.invoice.elopage.v0001.rows import find_beside
 
@@ -126,7 +126,8 @@ def _read_right(reader: Reader, lines: Sequence[Text], repeated: Repeated) -> No
 
 
 def _keep_whole(frame: Frame, blocks: Iterable[Block], width: float) -> list[Block]:
-    return [block for block in blocks if frame.is_wrapped(block, width)]
+    whole = [block for block in blocks if frame.is_wrapped(block, width)]
+    return [block for block in whole if not runs_into_label(block, *labels.PAYMENT_LABELS)]
 
 
 def _put_beside(frame: Frame, names: Iterable[Text], blocks: Sequence[Block]) -> list[Row]:

@@ -132,9 +132,8 @@ def _is_label(block: Block) -> bool:
 def _find_notes(frame: Frame, closing: Iterable[Text], sums: Cells) -> list[Text]:
     """Finds the notes, which start with stars. Any other line must be the rest of the one above it."""
     end = max(cell.last_top for cell in sums.values())
-    page = sums[LABEL].page
-    same_page = [line for line in closing if line.page == page]
-    below = [line for line in same_page if line.top > end]
+    place = (sums[LABEL].page, end)
+    below = [line for line in closing if (line.page, line.top) > place]
     notes: list[Text] = []
     for line in frame.take(below, NOTES):
         if notes:
@@ -142,9 +141,17 @@ def _find_notes(frame: Frame, closing: Iterable[Text], sums: Cells) -> list[Text
             pair = Block((notes[-1], line))
             is_rest = frame.is_wrapped(pair, NOTES_WIDTH)
         else:
-            is_near = frame.is_distance(end, line.top, SHORTEST_TO_NOTES, LONGEST_TO_NOTES)
+            is_near = _is_below_sums(frame, place, line)
             is_rest = False
         if not is_near or not (is_rest or line.text.startswith("*")):
             break
         notes.append(line)
     return notes
+
+
+def _is_below_sums(frame: Frame, place: tuple[int, float], line: Text) -> bool:
+    """Tells whether a line is where the notes start: a little below the sums, or on the next page."""
+    page, end = place
+    if line.page != page:
+        return line.page == page + 1
+    return frame.is_distance(end, line.top, SHORTEST_TO_NOTES, LONGEST_TO_NOTES)

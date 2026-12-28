@@ -115,6 +115,8 @@ class MadeInvoice:
     payment_right: tuple[tuple[str, str], ...] = PAYMENT_RIGHT
     updated: str = "time updated February 05, 2031 10:31"
     has_payment: bool = True
+    # The parts of the totals that start a new page: "rates", "rate rows", "sums" and "notes".
+    page_breaks: tuple[str, ...] = ()
     # Text at any place of the first or the last page.
     extra: tuple[ExtraText, ...] = ()
     late_extra: tuple[ExtraText, ...] = ()
@@ -265,23 +267,35 @@ def _write_row(pages: _Pages, row: MadeRow) -> None:
 
 
 def _write_totals(pages: _Pages, invoice: MadeInvoice) -> None:
-    words = pages.words
     pages.top += 11.8
     pages.write_up_to(555.2, pages.top, invoice.total)
     start = 555.2 - measure(invoice.total, USUAL)
-    pages.write_up_to(start - 8, pages.top, words["total"])
+    pages.write_up_to(start - 8, pages.top, pages.words["total"])
     pages.top += 25.7
-    pages.write_headers(RATE_ENDS, ("small_rate", "net", "vat"), SMALL)
-    for rate in invoice.rates:
-        pages.top += 15
-        pages.write_columns(RATE_CELL_ENDS, rate, SMALL)
+    _write_rates(pages, invoice)
     pages.top += 24.2
-    pages.write_up_to(398.2, pages.top, words["vat_total"], MEDIUM)
+    _break_before(pages, invoice, "sums")
+    pages.write_up_to(398.2, pages.top, pages.words["vat_total"], MEDIUM)
     pages.write_columns(SUM_ENDS, invoice.sums, MEDIUM)
     pages.top += 28.8
+    _break_before(pages, invoice, "notes")
     for line in invoice.notes:
         pages.write(LEFT, pages.top, line)
         pages.top += PITCH
+
+
+def _write_rates(pages: _Pages, invoice: MadeInvoice) -> None:
+    _break_before(pages, invoice, "rates")
+    pages.write_headers(RATE_ENDS, ("small_rate", "net", "vat"), SMALL)
+    _break_before(pages, invoice, "rate rows")
+    for rate in invoice.rates:
+        pages.top += 15
+        pages.write_columns(RATE_CELL_ENDS, rate, SMALL)
+
+
+def _break_before(pages: _Pages, invoice: MadeInvoice, part: str) -> None:
+    if part in invoice.page_breaks:
+        pages.start_page()
 
 
 def _write_payment(pages: _Pages, invoice: MadeInvoice) -> None:

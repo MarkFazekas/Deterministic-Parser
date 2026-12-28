@@ -6,7 +6,8 @@ from deterministic_parser.schema import Label
 TAX_NUMBER = Label("tax number of the seller", "Tax number:", "Steuernummer:")
 VAT_ID = Label("VAT ID", "VAT ID", "VAT ID:", "Umsatzsteuer-IdNr.", "Umsatzsteuer-IdNr.:")
 SHOP = Label("shop", "Payment provider and licensed reseller of", "Zahlungsanbieter und lizenzierter Händler von")
-TITLE = Label("title", "Invoice", "Cancellation invoice", "Rechnung", "Stornorechnung")
+TITLE = Label("title", "Invoice", "Rechnung")
+CANCELLATION = Label("title of a cancellation", "Cancellation invoice", "Stornorechnung")
 INVOICE_NUMBER = Label("invoice number", "Invoice No:", "Invoice NO:", "Rechnungsnr.:", "Rechnungsnummer:")
 INVOICE_DATE = Label("invoice date", "Invoice Date:", "Rechnungsdatum:")
 CANCELLED_NUMBER = Label(
@@ -44,7 +45,7 @@ STATUS = Label("payment status", "Payment status:", "Zahlungsstatus:")
 # spell-checker:enable
 
 LABELS = (
-    *(TAX_NUMBER, VAT_ID, SHOP, TITLE, INVOICE_NUMBER, INVOICE_DATE, CANCELLED_NUMBER, CANCELLED_DATE),
+    *(TAX_NUMBER, VAT_ID, SHOP, TITLE, CANCELLATION, INVOICE_NUMBER, INVOICE_DATE, CANCELLED_NUMBER, CANCELLED_DATE),
     *(CUSTOMER_ID, CUSTOMER_EMAIL),
     *(POSITION, DESCRIPTION, QUANTITY, NET_PRICE, VAT_RATE, GROSS_PRICE, ROW_TOTAL),
     *(TOTAL, NET_SUM, VAT_SUM, VAT_TOTAL),
@@ -54,4 +55,9 @@ LABELS = (
 INLINE_LABELS = (
     *(TAX_NUMBER, VAT_ID, SHOP, INVOICE_NUMBER, INVOICE_DATE),
     *(CANCELLED_NUMBER, CUSTOMER_ID, CUSTOMER_EMAIL),
+)
+# Those that stand beside a text on the payment page, or in front of it.
+PAYMENT_LABELS = (
+    *(RECEIVED, TRANSACTION, METHOD, BANK, RECIPIENT, IBAN, BIC, STATUS),
+    *(CUSTOMER_ID, CUSTOMER_EMAIL, INVOICE_NUMBER, INVOICE_DATE),
 )
