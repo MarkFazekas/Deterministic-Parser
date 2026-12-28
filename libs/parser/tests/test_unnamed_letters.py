@@ -180,6 +180,14 @@ def test_two_letters_at_one_place_do_not_become_one(library: SchemaLibrary) -> N
     parse_as(Incomplete, make_unnamed_pdf(font, GREETING + drawing), library)
 
 
+def test_letters_of_two_fonts_with_one_name_stay_two(library: SchemaLibrary) -> None:
+    bracket = HYPHEN.replace(b"/F2", b"/F3")
+    namesake = make_font({"first": RAISED_BRACKET})
+    pdf = make_unnamed_pdf(HYPHEN_FONT, GREETING + HYPHEN + bracket, namesake=namesake)
+
+    parse_as(Incomplete, pdf, library)
+
+
 @pytest.mark.parametrize("copies", [1, 2], ids=["once", "bold"])
 def test_unnamed_letters_hide_no_loss(library: SchemaLibrary, copies: int) -> None:
     hyphens = draw_glyphs(50, 300, 1, 1, 1) * copies

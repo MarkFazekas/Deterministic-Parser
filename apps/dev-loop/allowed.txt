@@ -2,7 +2,7 @@
 # we copy, the fixed text of a design, and ordinary words. One text per line; case and punctuation do not matter.
 # Texts of one template belong into `allowed.txt` in the folder of its version instead.
 # Never add a name, an address, a number or a description that belongs to a person or a customer.
-# A font or image file is allowed by a line "file <SHA-256> <reason>".
+# A font or image file, or a generated file, is allowed by a line "file <SHA-256> <reason>".
 
 Account Name
 Account Number

@@ -148,7 +148,7 @@ Two things are certain: a standard name of the glyph, such as `hyphen` or `uni00
 | Full stop and middle dot, colon and raised colon               | The height is part of the outline, so a dot in the middle of the line is never a full stop                                  |
 | Raised digits and small capitals                               | A letter of its own, such as `²`, is read as that. A form of another letter, such as the glyph `two.sups`, stays a leftover |
 
-The known outlines are in [`known_outlines.json`](../extraction/known_outlines.json), at present those of Inter 3.19 and 4.1 in the weights from 400 to 700. [`collect_outlines.py`](../../../scripts/collect_outlines.py) makes the file and says how to add a font. Outlines are compared only in composite fonts with TrueType letters; names are also read in the encoding of a simple font, but not in a Type 1 font file or for a symbolic TrueType font.
+The known outlines are in [`known_outlines.json`](../extraction/known_outlines.json), at present those of Inter 3.19 and 4.1 in the weights from 400 to 700. [`collect_outlines.py`](../../../scripts/collect_outlines.py) makes the file and says how to add a font. Outlines are compared only in composite fonts with TrueType letters; names are also read in the encoding of a simple font, but not in a Type 1 font file or for a symbolic TrueType font, and never in a Type 3 font, whose names are only the keys of its drawings.
 
 ## Known limits
 

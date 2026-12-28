@@ -1,8 +1,11 @@
 """A letter and how it lies beside the same letter, which may be a neighbour or a repetition."""
 
-from typing import NamedTuple
+from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.extraction.validity import is_valid
+
+if TYPE_CHECKING:
+    from deterministic_parser.extraction.unnamed import FontLetters
 
 # In units of the font size. A repetition is at most this far away, in both directions.
 SAME_PLACE = 0.1
@@ -26,8 +29,10 @@ class Letter(NamedTuple):
     """A letter, the way in which it is drawn, and its place when the page is turned until its text is horizontal."""
 
     text: str
-    # The number that the string states for it. Without a valid Unicode value only this tells two letters apart.
+    # The number that the string states for it, and its font, of which another one may have the same name. Without a
+    # valid Unicode value only both together tell two letters apart.
     code: int
+    font_letters: FontLetters
     angle: int
     start: float
     baseline: float
@@ -55,6 +60,10 @@ class Letter(NamedTuple):
         if self.font != other.font:
             return False
         return abs(self.size - other.size) <= SAME_SIZE * self.size
+
+    def has_glyph_of(self, other: Letter) -> bool:
+        """Tells whether both are the same glyph of the same font."""
+        return self.font_letters is other.font_letters and self.code == other.code
 
     def measure_shift(self, other: Letter) -> Shift:
         """Returns how far it is from another letter, along the line and across it."""
@@ -100,7 +109,7 @@ class Letter(NamedTuple):
         if is_next and self.width and self.is_level_with(other):
             limit = min(limit, CLEAR_OVERLAP * self.width)
         distance = max(across, down) - MARGIN
-        is_same = self.code == other.code or is_valid(self.text)
+        is_same = self.has_glyph_of(other) or is_valid(self.text)
         # The size of letters that are drawn with commands is only an estimate.
         is_comparable = is_same and self.looks_like(other) and not self.is_drawing
         return is_comparable and distance <= limit

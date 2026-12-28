@@ -59,15 +59,16 @@ CMAP = (
 )
 FONTS = (
     b"/Font << /F1 %b /F2 << /Type /Font /Subtype /Type0 /BaseFont /Sample /Encoding /Identity-H "
-    b"/DescendantFonts [1000 0 R] /ToUnicode 1001 0 R >> >>" % HELVETICA
+    b"/DescendantFonts [1000 0 R] /ToUnicode 1001 0 R >> /F3 << /Type /Font /Subtype /Type0 /BaseFont /Sample "
+    b"/Encoding /Identity-H /DescendantFonts [1005 0 R] /ToUnicode 1001 0 R >> >>" % HELVETICA
 )
 DESCENDANT = (
     b"<< /Type /Font /Subtype /CIDFontType2 /BaseFont /Sample /DW 500 /CIDToGIDMap %b "
-    b"/CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor 1002 0 R >>"
+    b"/CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor %d 0 R >>"
 )
 DESCRIPTOR = (
     b"<< /Type /FontDescriptor /FontName /Sample /Flags 4 /FontBBox [0 -200 1000 800] /Ascent 800 /Descent -200 "
-    b"/ItalicAngle 0 /CapHeight 700 /StemV 80 /FontFile2 1003 0 R >>"
+    b"/ItalicAngle 0 /CapHeight 700 /StemV 80 /FontFile2 %d 0 R >>"
 )
 
 
@@ -118,15 +119,26 @@ def make_compact_pdf(font: bytes, *drawings: bytes) -> bytes:
     return pdf.replace(b"/CIDFontType2", b"/CIDFontType0").replace(b"/FontFile2", b"/FontFile3")
 
 
-def make_unnamed_pdf(font: bytes, *drawings: bytes, glyph_map: bytes | None = None) -> bytes:
-    """Makes a PDF whose font F2 maps every letter to U+0000; `glyph_map` has two bytes for the glyph of each code."""
+def make_unnamed_pdf(
+    font: bytes,
+    *drawings: bytes,
+    glyph_map: bytes | None = None,
+    namesake: bytes = b"",
+) -> bytes:
+    """Makes a PDF whose font F2 maps every letter to U+0000.
+
+    `glyph_map` has two bytes for the glyph of each code. `namesake` is another font with the same name, F3.
+    """
     glyph_map_entry = b"1004 0 R" if glyph_map else b"/Identity"
     extra = {
-        1000: DESCENDANT % glyph_map_entry,
+        1000: DESCENDANT % (glyph_map_entry, 1002),
         1001: make_stream(CMAP),
-        1002: DESCRIPTOR,
+        1002: DESCRIPTOR % 1003,
         1003: make_stream(font, b"/Length1 %d" % len(font)),
         1004: make_stream(glyph_map or b""),
+        1005: DESCENDANT % (b"/Identity", 1006),
+        1006: DESCRIPTOR % 1007,
+        1007: make_stream(namesake, b"/Length1 %d" % len(namesake)),
     }
     return make_pdf(*drawings, resources=FONTS, extra=extra)
 

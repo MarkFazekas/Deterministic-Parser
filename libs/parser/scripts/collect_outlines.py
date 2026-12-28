@@ -3,7 +3,8 @@
     uv run python libs/parser/scripts/collect_outlines.py <folder>
 
 The folder holds the archives of `SOURCES`, downloaded from their addresses. No font enters the repository, only short
-values (digests) of outlines. To add a font, check that its licence allows this use, and add it to `SOURCES`.
+values (digests) of outlines. The privacy check allows the data file by its SHA-256, so a changed one needs a new line in
+`apps/dev-loop/allowed.txt`. To add a font, check that its licence allows this use, and add it to `SOURCES`.
 """
 
 import json

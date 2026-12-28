@@ -52,7 +52,7 @@ class Reading:
             if is_valid(one.character.text):
                 reading.known.append(one.character)
                 continue
-            letter = one.font_letters.find(one.letter.code)
+            letter = one.letter.font_letters.find(one.letter.code)
             if letter is None:
                 reading.unknown.append(one.character)
             else:
@@ -87,6 +87,9 @@ class FontLetters:
 
     def _identify(self, code: int) -> str | None:
         kind = literal_name(self._entries.get("Subtype"))
+        if kind == "Type3":
+            # Its names are only the keys of its drawings, so a drawing of anything may be called "B".
+            return None
         if not kind.startswith("CIDFont"):
             return find_stated_letter(self._entries, code)
         if self._glyphs is None:

@@ -21,7 +21,6 @@ if TYPE_CHECKING:
     from deterministic_parser.extraction.pdfium import PageOpinion
     from deterministic_parser.extraction.picture import Colour, Picture
     from deterministic_parser.extraction.records import Character
-    from deterministic_parser.extraction.unnamed import FontLetters
 
 WHITE: Colour = (255, 255, 255)
 # Two programs may round a colour in different ways.
@@ -69,8 +68,6 @@ class DrawnCharacter:
     # How far its outline reaches out of its ink.
     outline: float
     letter: Letter
-    # Tells which letter it is if the PDF does not.
-    font_letters: FontLetters
 
     @property
     def is_placed(self) -> bool:

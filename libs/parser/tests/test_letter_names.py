@@ -7,6 +7,7 @@ from checks import only, parse_as, read_text
 from deterministic_parser import Complete, Incomplete, SchemaLibrary
 from made_fonts import (
     CAPITAL_I,
+    HELVETICA,
     RAISED_HYPHEN,
     STEP,
     draw_glyphs,
@@ -31,6 +32,12 @@ NO_VALUE = make_stream(
     b"/CIDInit /ProcSet findresource begin begincmap 1 begincodespacerange <00> <FF> endcodespacerange "
     b"1 beginbfchar <42> <0000> endbfchar endcmap end"
 )
+# The "B" is only the key of a drawing, which here is a bar.
+DRAWN_FONT = (
+    b"<< /Type /Font /Subtype /Type3 /FontBBox [0 0 500 700] /FontMatrix [.001 0 0 .001 0 0] /ToUnicode 1000 0 R "
+    b"/CharProcs << /B 1001 0 R >> /Encoding << /Differences [66 /B] >> /FirstChar 66 /LastChar 66 /Widths [500] "
+    b"/Resources << >> >>"
+)
 CHANGES = b"/Encoding << /Differences [66 /%b] >>"
 COMMON = b"/Encoding << /BaseEncoding /WinAnsiEncoding /Differences [65 /A] >>"
 
@@ -46,6 +53,19 @@ def make_simple_pdf(encoding: bytes, kind: bytes = b"Type1", flags: int = 32) ->
     font = SIMPLE_FONT % (kind, flags, encoding)
     drawing = draw_text(50, 100, "AB")
     return make_pdf(drawing, resources=font, extra={1000: NO_VALUE})
+
+
+def test_name_of_a_drawing_proves_nothing(library: SchemaLibrary) -> None:
+    fonts = b"/Font << /F1 %b /F2 %b >>" % (HELVETICA, DRAWN_FONT)
+    drawing = make_stream(b"500 0 0 300 500 400 d1 0 300 500 100 re f")
+    letter = draw_text(50, 300, "B").replace(b"/F1", b"/F2")
+    extra = {1000: NO_VALUE, 1001: drawing}
+    pdf = make_pdf(GREETING + letter, resources=fonts, extra=extra)
+
+    answer = parse_as(Incomplete, pdf, library)
+
+    assert answer.data == {"text": "Hello"}
+    assert only(answer.leftovers).text == "\0"
 
 
 @pytest.mark.parametrize("name", ["hyphen", "uni002D", "u002D", "hyphen.case", "sfthyphen", "uni2010", "uni2011"])
