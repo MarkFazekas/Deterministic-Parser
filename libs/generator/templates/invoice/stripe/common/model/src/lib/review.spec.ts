@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest';
 
 import { type InvoiceDraft, makeReview, makeTemplate } from '../index';
 
-const template = makeTemplate({ version: '0001', period: 'now', measures: '', isAmountAsWideAsTotal: false });
+const template = makeTemplate({
+  version: '0001',
+  period: 'now',
+  measures: '',
+  hasPaymentHistory: false,
+  isAmountAsWideAsTotal: false,
+});
 const reviewInvoice = makeReview(template.id);
 
 const draft: InvoiceDraft = {
@@ -29,7 +35,7 @@ describe('the review', () => {
     expect(problems).toStrictEqual([]);
     expect(amounts.amountDue).toBe('$1,278.75 USD');
     expect(values).toMatchObject(amounts);
-    expect(dates).toStrictEqual({ issueDate: 'March 9, 2027', dueDate: '' });
+    expect(dates).toStrictEqual({ issueDate: 'March 9, 2027', dueDate: '', paidDate: '' });
   });
 
   it('calculates although other fields are wrong', () => {

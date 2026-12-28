@@ -4,6 +4,7 @@ import { createInvoice, fromDocument, type SavedInvoice, toDocument } from './in
 
 const start = createInvoice(new Date(2027, 2, 9, 23, 59));
 const settings = {
+  kind: 'invoice',
   rounding: 'per-line',
   payOnline: true,
   footerReference: true,

@@ -78,10 +78,12 @@ export class StripeForm {
   protected readonly amounts = computed(() => this.editor().review().amounts);
   protected readonly dates = computed(() => this.editor().review().dates);
   protected readonly describeDate = describeDate;
+  protected readonly isReceipt = computed(() => this.editor().invoice().settings.kind === 'receipt');
 
   protected readonly totals = computed(() => {
     const { totals, amountDue } = this.amounts();
-    return [...totals.map(({ name, value }) => ({ label: name, value })), { label: 'Amount due', value: amountDue }];
+    const label = this.isReceipt() ? 'Amount paid' : 'Amount due';
+    return [...totals.map(({ name, value }) => ({ label: name, value })), { label, value: amountDue }];
   });
 
   /** Whether a number is wrong, so that the totals will still change. */
@@ -91,11 +93,17 @@ export class StripeForm {
   });
 
   protected readonly missing = computed(() => {
-    const { invoiceNumber, dueDate, sellerName, clientName, items } = this.editor().invoice();
+    const { invoiceNumber, dueDate, receiptNumber, paidDate, sellerName, clientName, items } = this.editor().invoice();
     const fields = this.form();
+    const kindFields = this.isReceipt()
+      ? [
+          { label: labels.receiptNumber, field: fields.receiptNumber, isEmpty: receiptNumber.trim() === '' },
+          { label: labels.paidDate, field: fields.paidDate, isEmpty: paidDate === '' },
+        ]
+      : [{ label: labels.dueDate, field: fields.dueDate, isEmpty: dueDate === '' }];
     return [
       { label: labels.invoiceNumber, field: fields.invoiceNumber, isEmpty: invoiceNumber.trim() === '' },
-      { label: labels.dueDate, field: fields.dueDate, isEmpty: dueDate === '' },
+      ...kindFields,
       { label: labels.sellerName, field: fields.sellerName, isEmpty: sellerName.trim() === '' },
       { label: labels.clientName, field: fields.clientName, isEmpty: clientName.trim() === '' },
       { label: labels.items, field: fields.items, isEmpty: items.every((item) => !isItemUsed(item)) },

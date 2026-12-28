@@ -59,3 +59,22 @@ test('a long email address of the buyer stays on one line without a delivery add
   expect(alone).toContain(clientEmail);
   expect(beside).not.toContain(clientEmail);
 });
+
+test('the payment of a receipt stays together, and its note is on the last page', async ({}, testInfo) => {
+  // Both meet the end of the second page.
+  for (let count = 4; count < 9; count += 1) {
+    const document = {
+      ...base,
+      template: 'invoice/stripe/0001',
+      settings: { kind: 'receipt' },
+      items: makeItems(count),
+      paymentMethod: 'Visa - 0000',
+      paidDate: '2027-03-12',
+      closingNote: 'Goodbye.',
+    };
+    const pages = await renderPages(document, testInfo.outputPath(String(count)));
+
+    expect(pages.filter((page) => /^Payment history$[^]*^Visa - 0000 March 12, 2027/m.test(page))).toHaveLength(1);
+    expect(pages.at(-1)).toMatch(/^Goodbye\.$/m);
+  }
+});

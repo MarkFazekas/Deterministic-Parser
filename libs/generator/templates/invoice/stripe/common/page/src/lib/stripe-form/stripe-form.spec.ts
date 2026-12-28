@@ -67,6 +67,19 @@ it('names the empty important fields', async () => {
   expect(section?.textContent.trim()).toBe('Every important field is filled in.');
 });
 
+it('asks for the payment only on a receipt', async () => {
+  const section = page.element.querySelector('gen-open-points');
+  expect(section?.textContent).toContain('Date due');
+  expect(section?.textContent).not.toContain('Date paid');
+
+  page.instance.loadDocument({ template: 'invoice/stripe/0001', currency: 'USD', settings: { kind: 'receipt' } });
+  await page.settle();
+
+  expect(section?.textContent).not.toContain('Date due');
+  expect(section?.textContent).toContain('Date paid');
+  expect(totals()).toContain('Amount paid');
+});
+
 it('adds and removes the rows of a list, and keeps the focus near', async () => {
   await page.click('Add field');
   expect(document.activeElement).toBe(page.field('Field name'));
@@ -101,6 +114,7 @@ describe('for the shell', () => {
       template: 'invoice/stripe/0001',
       currency: 'EUR',
       settings: {
+        kind: 'receipt',
         rounding: 'at-end',
         payOnline: false,
         footerReference: false,

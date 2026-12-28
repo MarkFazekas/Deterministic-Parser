@@ -13,14 +13,21 @@
           [hint]="describeDate(form().issueDate().value(), dates().issueDate)"
         />
         <gen-input-field
-          important="invoices"
           kind="date"
+          [important]="isReceipt() ? '' : 'invoices'"
           [label]="labels.dueDate"
           [field]="form().dueDate"
           [hint]="describeDate(form().dueDate().value(), dates().dueDate)"
         />
       </div>
       <div class="column">
+        <mat-form-field>
+          <mat-label>{{ labels['settings.kind'] }}</mat-label>
+          <select matNativeControl [formField]="form().settings.kind">
+            <option value="invoice">Invoice</option>
+            <option value="receipt">Receipt</option>
+          </select>
+        </mat-form-field>
         <gen-currency-field [codes]="currencyCodes" [field]="form().currency" [label]="labels.currency" />
         <gen-input-field [label]="labels.accentColor" [field]="form().accentColor" [hint]="colorHint" />
         <gen-logo-field hint="Prints at the top right, instead of your name." [field]="form().logo" />
@@ -34,6 +41,38 @@
       [nameLabel]="labels['customFields[].name']"
       [valueLabel]="labels['customFields[].value']"
     />
+  </section>
+
+  <section class="section" aria-labelledby="receipt-heading">
+    <h2 id="receipt-heading" class="heading">Receipt</h2>
+    @if (!isReceipt()) {
+    <p class="introduction">Only a receipt prints these fields. Choose the kind of document above.</p>
+    }
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          [important]="isReceipt() ? 'receipts' : ''"
+          [label]="labels.receiptNumber"
+          [field]="form().receiptNumber"
+        />
+        <gen-input-field
+          kind="date"
+          [important]="isReceipt() ? 'receipts' : ''"
+          [label]="labels.paidDate"
+          [field]="form().paidDate"
+          [hint]="describeDate(form().paidDate().value(), dates().paidDate)"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field hint="Such as “Visa - 0000”" [label]="labels.paymentMethod" [field]="form().paymentMethod" />
+        <gen-input-field
+          hint="Such as when the next payment is due"
+          kind="lines"
+          [label]="labels.closingNote"
+          [field]="form().closingNote"
+        />
+      </div>
+    </div>
   </section>
 
   <section class="section" aria-labelledby="seller-heading">
