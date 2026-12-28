@@ -1,5 +1,5 @@
 {
-  "comment": "The numbers of the first item, and the subtotal with its label, are less than one font size apart, so each looks like one text and nobody can tell where a value ends. Without the subtotal, the row of the tax rate stays among the items, where it leaves an empty one, and the amounts do not add up. 1E-12 is how the JSON writes the printed 0.000000000001.",
+  "comment": "The numbers of the first item, and the subtotal with its label, are less than one font size apart, so each looks like one text and nobody can tell where a value ends. Without the subtotal, the row of the tax rate stays among the items, where it leaves an empty one, and the amounts do not add up.",
   "status": "incomplete",
   "schema_version": {
     "document_type": "invoice",
@@ -20,7 +20,7 @@
         "description": "Smallest\nnumbers",
         "unit_cost": "0.000001",
         "quantity": "0.000001",
-        "amount": "1E-12"
+        "amount": "0.000000000001"
       },
       {
         "unit_cost": "0",

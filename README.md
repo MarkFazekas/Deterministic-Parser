@@ -38,7 +38,7 @@ The command prints the result as JSON. The schema library has two schemas: for t
 | 6         | `no_readable_text` | The PDF has no text, so OCR may help                                                                      |
 | 7         | `unreadable_file`  | Empty, damaged, encrypted, not a PDF, or over a limit; `reason` is for programs and `message` for reading |
 
-Every result has the fields `status`, `schema_version`, `data`, `variable_texts`, `warnings`, `images` and `links`; those that do not apply are `null` or empty. Decimals are strings and dates are `YYYY-MM-DD`. Text that cannot be seen, such as white text on white, is not data and causes a warning. A letter that is printed twice at the same place for a bold look counts once, also with a warning. A PDF that is encrypted but opens without a password is read.
+Every result has the fields `status`, `schema_version`, `data`, `variable_texts`, `warnings`, `images` and `links`; those that do not apply are `null` or empty. Decimals are strings with the printed digits, never with an exponent, and dates are `YYYY-MM-DD`. Text that cannot be seen, such as white text on white, is not data and causes a warning. A letter that is printed twice at the same place for a bold look counts once, also with a warning. A PDF that is encrypted but opens without a password is read.
 
 From Python, `parse_pdf` takes the bytes of a PDF and returns the same result as a value:
 
