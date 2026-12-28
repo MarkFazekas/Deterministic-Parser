@@ -19,7 +19,7 @@ const patterns: readonly (readonly [form: RegExp, ...orders: (readonly [Part, Pa
     ['day', 'month', 'year'],
     ['month', 'day', 'year'],
   ],
-  // The words of a date without its punctuation, such as `2 de mayo de 2026`.
+  // The words of a date without its punctuation, such as `23 de mayo de 2026`.
   [/(?<!\d)(\d{1,2}) (\p{L}{3,20}) (\d{4})(?!\d)/gu, ['day', 'month', 'year']],
   [/(?<!\p{L})(\p{L}{3,20}) (\d{1,2}) (\d{4})(?!\d)/gu, ['month', 'day', 'year']],
   [/(?<!\d)(\d{4}) (\p{L}{3,20}) (\d{1,2})(?!\d)/gu, ['year', 'month', 'day']],

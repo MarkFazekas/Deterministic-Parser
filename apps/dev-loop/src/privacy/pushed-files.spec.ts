@@ -56,6 +56,7 @@ it('takes only committed lines of the allow lists, and tells the new ones', () =
   commit('allow more', file, '# Comment\n\nInvoice Number\nAmount Due\n');
   commit('allow for a template', `${template}/allowed.txt`, 'Acme\n');
   commit('not a list', `${template}/samples/allowed.txt`, 'Other\n');
+  commit('not a list either', 'allowed.txt', 'Other\n');
   writeFileSync(path.join(repository, file), 'not committed');
 
   expect(readPush(repository, 'main').allowLists).toStrictEqual([

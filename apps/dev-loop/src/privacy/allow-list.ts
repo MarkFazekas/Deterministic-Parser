@@ -10,7 +10,8 @@ export interface AllowList {
 
 /** Whether a file of the repository is a list. */
 export function isAllowList(file: string): boolean {
-  return file === commonList || file === `${templateFolderOf(file) ?? ''}allowed.txt`;
+  const folder = templateFolderOf(file);
+  return file === commonList || (folder !== undefined && file === `${folder}allowed.txt`);
 }
 
 /**

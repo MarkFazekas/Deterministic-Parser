@@ -19,9 +19,9 @@ export function rememberLayouts(repository: string, layouts: readonly string[]):
   }
 }
 
-/** Reads `d48d09e3,adc699b7`. */
+/** Reads `d48d09e3,adc699b7`, or `none`. */
 export function splitLayouts(text: string): string[] {
-  return text.split(',').filter((layout) => layout !== '');
+  return text.split(',').filter((layout) => layout !== '' && layout !== 'none');
 }
 
 /** The originals of a layout as the inventory sorted them. A part of a split group, `<id>-a`, means the whole group. */

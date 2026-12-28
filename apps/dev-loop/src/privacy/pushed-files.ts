@@ -1,5 +1,5 @@
 import { runGit, splitEntries } from '../run-git.ts';
-import { templateFolderOf } from '../template-folder.ts';
+import { listTemplates } from '../template-folder.ts';
 import { type AllowList, isAllowList } from './allow-list.ts';
 import type { PushedFile } from './check-privacy.ts';
 
@@ -13,8 +13,8 @@ export interface Push {
   /** Names and lines of the text files where the branch started. */
   readonly publicTexts: readonly string[];
   readonly allowLists: readonly PushedList[];
-  /** Folders of template versions that are not public yet. */
-  readonly newTemplates: readonly string[];
+  /** The template versions that the new commits touch, such as `invoice/acme/0001`. */
+  readonly templates: readonly string[];
 }
 
 /** A list with those of its lines that are not public yet. */
@@ -30,7 +30,6 @@ export function readPush(repository: string, base: string): Push {
   const start = runGit(repository, 'merge-base', base, 'HEAD').toString('utf8').trim();
   const branch = runGit(repository, 'rev-parse', '--abbrev-ref', 'HEAD');
   const publicFiles = listBlobs(repository, start);
-  const publicTemplates = new Set(Array.from(publicFiles.keys(), (file) => templateFolderOf(file)));
   const files = commits.flatMap((commit) => readCommit(repository, commit, new Set(publicFiles.values())));
   return {
     files: [
@@ -39,11 +38,10 @@ export function readPush(repository: string, base: string): Push {
         publicFiles.has(file) ? { file, bytes, before: readFile(repository, start, file) } : { file, bytes },
       ),
     ],
-    newTemplates: [
-      ...new Set(files.map(({ file }) => templateFolderOf(file)).filter((folder) => folder !== undefined)).difference(
-        publicTemplates,
-      ),
-    ],
+    templates: listTemplates(
+      files.map(({ file }) => file),
+      listFiles(repository, 'HEAD'),
+    ),
     publicTexts: readPublicTexts(repository, start),
     allowLists: readAllowLists(repository, start),
   };

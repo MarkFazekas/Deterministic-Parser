@@ -30,14 +30,16 @@ export function findAmounts(text: string): Amount[] {
       const before = cleaned.slice(Math.max(0, index - reach), index);
       const after = cleaned.slice(end, end + reach);
       const hasCurrency = currencyBefore.test(before) || currencyAfter.test(after);
-      const isAmount = !unit.test(after) && (hasCurrency || !isPart(before, after));
+      const isAmount = !unit.test(after) && (hasCurrency || !isPart(numbers, before, after));
       return isAmount ? listRuns(numbers.split(' ')).flatMap((run) => readNumber(run, hasCurrency)) : [];
     });
 }
 
-/** Whether a number belongs to a name, a code or a colour. */
-function isPart(before: string, after: string): boolean {
-  return /[\p{L}\d_#][-.]?$/u.test(before) || /^[-.]?[\p{L}\d_]/u.test(after);
+/** Whether a number belongs to a version, a code or a colour. One with two decimals can stand in the name of a file. */
+function isPart(numbers: string, before: string, after: string): boolean {
+  return /[.,]\d\d$/.test(numbers)
+    ? /(?:#|(?<!\p{L})v)$/iu.test(before) || /^(?:\p{L}|\.\d)/u.test(after)
+    : /[\p{L}\d#][-.]?$/u.test(before) || /^[-.]?[\p{L}\d]/u.test(after);
 }
 
 /** Every run of neighbouring pieces, because nobody knows where an amount starts in `2 1 234,56`. */
