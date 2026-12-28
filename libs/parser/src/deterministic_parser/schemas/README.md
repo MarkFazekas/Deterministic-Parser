@@ -123,6 +123,8 @@ Documents with one of these are never read completely, whatever the schema does:
 - A form field that shows its value in another format than the stored one, such as `1,234.50` for `1234.5`.
 - Text that states a longer replacement for itself (`/ActualText`) than it draws.
 
+The opposite can go unnoticed: if text states a replacement that is shorter than what it draws, the check for lost text counts too few characters. It can then miss a loss on that page.
+
 ## A test case
 
 A case needs no code. Put the PDF and the expected result into a folder of `libs/parser/tests/cases`:
