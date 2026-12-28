@@ -22,7 +22,28 @@ body {
   background-color: var(--mat-sys-surface);
 }
 
-:focus-visible {
+@mixin focus-outline($offset) {
   outline: 3px solid var(--mat-sys-primary);
-  outline-offset: 2px;
+  outline-offset: $offset;
+}
+
+:focus-visible {
+  @include focus-outline(2px);
+}
+
+// Material removes the outline of its controls with styles that load later, so these selectors must be stronger.
+html {
+  .mat-mdc-button-base:focus-visible {
+    @include focus-outline(2px);
+  }
+
+  // The focused checkbox itself is invisible, and the space around the drawn one ends at its label.
+  .mdc-checkbox:has(:focus-visible) {
+    @include focus-outline(-6px);
+  }
+
+  // Inside, because the menu cuts off what is around it.
+  .mat-mdc-menu-item:focus-visible {
+    @include focus-outline(-3px);
+  }
 }
