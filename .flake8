@@ -1,0 +1,55 @@
+[flake8]
+extend-select = B901,B902,B903
+ignore =
+    # Avoid enforcing line-length violations (`E501`), because the formatter decides.
+    E501,
+    # Avoid enforcing where spaces and operators go (`E203`, `W503`), because the formatter decides.
+    E203,
+    W503,
+    # Avoid enforcing that an exception class passes all args to `super().__init__()`, to work in edge cases of `pickle` and `copy.copy()`.
+    B042,
+    # Avoid enforcing an Error suffix, because we use Information and Warning level Exceptions as well.
+    N818,
+    # Avoid enforcing type annotations for self and cls, because type checkers can infer them.
+    ANN101,
+    ANN102,
+    # Avoid f-string restrictions (`WPS305`, `WPS237`).
+    WPS305,
+    WPS237,
+
+per-file-ignores =
+    # Avoid enforcing Use of `assert` detected (`S101`) in tests files because it makes no sense.
+    # Avoid enforcing Found too many imported names from a module (`WPS235`) in tests files because it is valid for tests.
+    # Avoid enforcing Found too many imports (`WPS201`) in tests files because it is valid for tests.
+    # Avoid enforcing named numbers (`WPS432`) in tests files because a test states the expected value.
+    **/tests/*: S101,WPS201,WPS235,WPS432
+    # Avoid enforcing no `__all__` (`WPS410`, `WPS412`), because it is the only way to export that ruff, flake8 and mypy all accept.
+    **/__init__.py: WPS410,WPS412
+max_complexity = 8
+max_line_length = 120
+statistics = True
+count = True
+inline-quotes = double
+# Relates to WPS226
+max-string-usages = 5
+# Relates to WPS118
+max-name-length = 50
+# Relates to WPS202
+max-module-members = 20
+# Relates to WPS210
+max-local-variables = 10
+# Relates to WPS229
+max-try-body-length = 2
+# Relates to WPS221
+max-line-complexity = 13
+# Relates to WPS201
+max-imports = 15
+# Relates to WPS214
+max-methods = 10
+# Relates to WPS235
+max-import-from-members = 15
+# Relates to WPS110: the field of a result that holds what was read
+allowed-domain-names = data
+eradicate-aggressive = True
+dictionaries = en_US,python,technical
+whitelist = whitelist.txt
