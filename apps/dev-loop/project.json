@@ -9,6 +9,7 @@
       "inputs": [
         "default",
         "sharedGlobals",
+        "{workspaceRoot}/.githooks/*",
         "{workspaceRoot}/.prettierrc",
         "{workspaceRoot}/libs/generator/core/src/lib/*.ts",
         "{workspaceRoot}/libs/generator/templates/invoice/wise-web/0001/samples/required-only/*"
