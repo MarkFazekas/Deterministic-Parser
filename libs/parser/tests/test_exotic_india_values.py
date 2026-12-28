@@ -14,7 +14,7 @@ from exotic_india import (
 )
 
 if TYPE_CHECKING:
-    from made_orders import ExtraText, Lines, MadeItem, MadeOrder
+    from made_web_orders import ExtraText, Lines, MadeItem, MadeOrder
 
 TILE, BRUSH = PLAIN.items
 ADJUSTMENT, TOTAL = PLAIN.totals

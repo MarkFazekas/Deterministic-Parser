@@ -6,7 +6,7 @@ import pytest
 from checks import parse_as
 from deterministic_parser import SHIPPED_LIBRARY, Complete
 from exotic_india import PLAIN, list_leftovers, read_complete, read_fields, vary
-from made_orders import PAGE_BREAK, MadeItem, MadeOrder, make_order
+from made_web_orders import PAGE_BREAK, MadeItem, MadeOrder, make_order
 
 # On a page that is almost full: the items end near its lower edge.
 FILLING: MadeItem = (("ZZ0: Clay",), "EUR 1.00", ("Quantity: 1",))

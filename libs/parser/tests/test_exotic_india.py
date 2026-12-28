@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 import pytest
 from deterministic_parser import SHIPPED_LIBRARY, UnknownLayout, parse_pdf
 from exotic_india import PLAIN, join_leftovers, list_leftovers, list_warnings, read_complete, read_fields, vary
-from made_orders import MadeOrder, make_order
+from made_web_orders import MadeOrder, make_order
 
 if TYPE_CHECKING:
     from collections.abc import Mapping

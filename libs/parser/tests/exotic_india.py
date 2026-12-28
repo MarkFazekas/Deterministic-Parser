@@ -5,7 +5,7 @@ from typing import Any
 
 from checks import parse_as
 from deterministic_parser import SHIPPED_LIBRARY, Complete, Incomplete
-from made_orders import MadeOrder, make_order
+from made_web_orders import MadeOrder, make_order
 
 PLAIN = MadeOrder()
 
