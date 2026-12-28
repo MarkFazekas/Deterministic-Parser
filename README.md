@@ -18,7 +18,41 @@ npx playwright install --only-shell chromium
 
 In a new terminal, run `nvm use` first. `npm ci` refuses an unsupported Node version. The last command downloads the Chromium version that belongs to the installed Playwright; repeat it after an update of Playwright.
 
+The parser needs [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs the Python version and the packages by itself on the first `uv run`. It runs on Python 3.14.
+
+## Run the parser
+
+```sh
+uv run deterministic-parser parse invoice.pdf
+```
+
+The command prints the result as JSON. The schema library is still empty, so no PDF can be read into data yet. The exit code tells the status:
+
+| Exit code | `status`           | Meaning                                                                                                   |
+| --------- | ------------------ | --------------------------------------------------------------------------------------------------------- |
+| 0         | `complete`         | One schema accounted for every visible character                                                          |
+| 2         | no JSON            | Wrong call, or the file cannot be opened; the message is on the standard error                            |
+| 3         | `incomplete`       | No schema read everything; the result has the data of the best match and the leftovers                    |
+| 4         | `ambiguous`        | Several schemas read everything; the result has the data of each                                          |
+| 5         | `unknown_layout`   | No schema recognised the file                                                                             |
+| 6         | `no_readable_text` | The PDF has no text, so OCR may help                                                                      |
+| 7         | `unreadable_file`  | Empty, damaged, encrypted, not a PDF, or over a limit; `reason` is for programs and `message` for reading |
+
+Every result has the fields `status`, `schema_version`, `data`, `variable_texts`, `warnings`, `images` and `links`; those that do not apply are `null` or empty. Decimals are strings and dates are `YYYY-MM-DD`. A PDF that is encrypted but opens without a password is read.
+
+From Python, `parse_pdf` takes the bytes of a PDF and returns the same result as a value:
+
+```python
+from deterministic_parser import parse_pdf, serialize_result
+
+print(serialize_result(parse_pdf(pdf)))
+```
+
+Each PDF is read in a process of its own, so that a file that hangs or crashes cannot harm the caller. The limits are 10 MB, 250 pages, 60 seconds and 1 GB of memory. The caller can raise each: with the `limits` parameter of `parse_pdf`, or with the options `--max-megabytes`, `--max-pages`, `--max-seconds` and `--max-memory-megabytes` of the command. Only Linux enforces the limit of the memory.
+
 ## Run the CLI
+
+This is the command line of the generator.
 
 ```sh
 npm run -s cli -- list
@@ -139,22 +173,24 @@ To add an app, change only `apps/site` (copy the build in `project.json`, link i
 | ---------------------- | --------------------------------------------------------------------- |
 | `npm run check`        | Everything below but `e2e`; CI also scans the git history for secrets |
 | `npm run format:check` | Prettier; `npm run format` fixes the files                            |
-| `npm run lint`         | Type-checked ESLint and the project boundaries                        |
+| `npm run lint`         | Type-checked ESLint and the project boundaries; ruff and flake8       |
 | `npm run lint:styles`  | Stylelint                                                             |
-| `npm run typecheck`    | TypeScript                                                            |
-| `npm test`             | Vitest; fails below 95% coverage in any project                       |
+| `npm run typecheck`    | TypeScript and mypy                                                   |
+| `npm test`             | Vitest and pytest; fails below 95% coverage in any project            |
 | `npm run build`        | Builds into `dist/`                                                   |
 | `npm run e2e`          | Every sample pair with the built CLI; Playwright and axe on the UI    |
 | `npm run knip`         | Unused files, exports and dependencies                                |
 | `npm run spell`        | Spelling; add a new correct word to `cspell.json`                     |
 | `npm run suppressions` | Reasons of suppression comments outside TypeScript                    |
-| `npm run audit`        | Fails on high and critical vulnerabilities in any dependency          |
+| `npm run audit`        | Fails on high and critical vulnerabilities in any npm dependency      |
 
 The tests of the renderer, the CLI and the UI need the Chromium of the [setup](#set-up). In the browser tests, import `test` from `apps/generator-ui-e2e/src/test.ts`: it fails any test whose page contacts another origin, leaves something in the browser or reports an error.
 
+`npx nx test parser` checks one project. The Python lint configuration is in `pyproject.toml` and `.flake8`; it is taken over from [ApplicantFilterSystemO](https://github.com/MarkFazekas/ApplicantFilterSystemO/tree/main/manager_backend). `uv run ruff format .` formats the Python code. flake8 checks the spelling of names too: add a new correct word to `whitelist.txt`.
+
 Lint only through Nx: `npm run lint`, or `npx nx lint generator-core` for one project. Plain `eslint` can silently skip the boundary rule.
 
-A comment that switches a rule off must state its reason after `--`, for example `// eslint-disable-next-line no-console -- the CLI has no other output`. Prettier obeys only a bare `prettier-ignore`, so its reason goes in a comment on the line above.
+A comment that switches a rule off must state its reason after `--`, for example `// eslint-disable-next-line no-console -- the CLI has no other output`. Prettier obeys only a bare `prettier-ignore`, so its reason goes in a comment on the line above. In Python, write `# noqa: S301 -- the reason`.
 
 ## Sample pairs
 
@@ -171,11 +207,13 @@ To add a sample, write `samples/<name>/input.json` in the folder of the template
 | `apps/generator-ui`        | The UI shell: template picker and the frame around each page                           |
 | `apps/generator-ui-e2e`    | Browser tests of the UI, as a part of the published site                               |
 | `apps/site`                | The published site: its start page, and the build that puts the apps beside it         |
+| `apps/parser-api`          | The parser's HTTP service; still empty                                                 |
 | `libs/generator/core`      | Validates a document and fills its template, free of any framework, DOM or Node API    |
 | `libs/generator/form`      | Parts of a form that several template pages use, such as the currency and the items    |
 | `libs/generator/renderer`  | Turns an HTML document into a PDF with Chromium                                        |
 | `libs/generator/shared`    | The template contract, and building blocks for template models                         |
 | `libs/generator/templates` | The templates, with a [guide for template authors](libs/generator/templates/README.md) |
+| `libs/parser`              | The parser: the parse operation, the result format and the command line                |
 | `tools`                    | Our own lint rules and the project boundaries                                          |
 
 The picker offers the templates that have a page in `apps/generator-ui/src/app/template-pages.ts`, grouped by document type. The names there are all that the start page downloads; a page and its model come when the user opens it. So the shell must not import `@generator/core`, which holds every template; it checks files with `@generator/core/check-document` and fills the template of the open page with `@generator/core/fill-template`. The shell moves the focus to the `h1` of an opened page, so every page needs one from the start.
@@ -201,6 +239,7 @@ The tags in `project.json` decide which rules a project gets and what it may imp
 | `type:site`     | Published site                                        | nothing                      |
 | `type:e2e`      | Browser and CLI end-to-end tests                      | `shared`, `core`             |
 | `type:tool`     | Workspace tooling                                     | nothing                      |
+| `type:python`   | Python project; ESLint does not check it              | nothing                      |
 
 A model and a page also carry the tag of their template version, such as `template:invoice/wise-web/0001`, and cannot import another template.
 

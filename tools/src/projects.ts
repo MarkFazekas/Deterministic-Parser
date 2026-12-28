@@ -14,6 +14,7 @@ const allowedImports = {
   site: [],
   e2e: ['shared', 'core'],
   tool: [],
+  python: [],
 } as const satisfies Record<string, readonly string[]>;
 
 /** What a project is, from its `type:` tag. */

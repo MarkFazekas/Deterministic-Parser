@@ -99,6 +99,7 @@ Order of work: the generator first, then the parser once the generator produces 
 - The UI takes a PDF and gives back the result as JSON. It shows only whether the parse succeeded, and the schema or the error. It does not display the data.
 - As with the generator, one UI build runs on GitHub Pages and locally, and the user enters the address of the server. The server can run on the user's own machine.
 - The server neither stores nor logs an uploaded PDF or its content.
+- One file may have 10 MB, 250 pages and 60 seconds by default. The caller can ask for larger limits at the call.
 - The code is in the same Nx workspace as the generator, in projects of its own: `libs/parser` (core and CLI), `apps/parser-api` and `apps/parser-ui`. The Python projects form one uv workspace with one lint configuration, and `npm run check` covers them.
 
 ### Processing levels

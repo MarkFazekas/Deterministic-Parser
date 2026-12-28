@@ -1,0 +1,29 @@
+{
+  "name": "parser-api",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/parser-api/src",
+  "projectType": "application",
+  "tags": ["type:python"],
+  "implicitDependencies": ["parser"],
+  "targets": {
+    "lint": {
+      "executor": "nx:run-commands",
+      "inputs": ["default", "^default", "python"],
+      "options": {
+        "commands": [
+          "uv run --locked ruff check {projectRoot}",
+          "uv run --locked ruff format --check {projectRoot}",
+          "uv run --locked flake8 {projectRoot}"
+        ],
+        "forwardAllArgs": false
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "inputs": ["default", "^default", "python"],
+      "options": {
+        "command": "uv run --locked mypy {projectRoot}/src"
+      }
+    }
+  }
+}
