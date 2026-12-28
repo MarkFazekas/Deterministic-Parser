@@ -4,7 +4,7 @@ Turns born-digital (not scanned) PDF files into structured data with a library o
 
 A separate generator fills HTML + CSS templates to make PDF documents, both for real use and as test data for the parser. Invoices come first; other document types follow.
 
-The generator is under construction. Its command line turns a JSON file into a PDF with three templates: the invoices Wise Web and Wise Classic, and Card Payment, a bank's confirmation of one payment. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the form of Wise Web and shows the amounts while you type; the print dialog of the browser makes the PDF. A document can be saved as a JSON file, which the command line accepts too, and loaded again.
+The generator is under construction. Its command line turns a JSON file into a PDF with three templates: the invoices Wise Web and Wise Classic, and Card Payment, a bank's confirmation of one payment. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the forms of Wise Web and Wise Classic and shows the amounts while you type; the print dialog of the browser makes the PDF. A document can be saved as a JSON file, which the command line accepts too, and loaded again.
 
 ## Set up
 
@@ -172,6 +172,7 @@ To add a sample, write `samples/<name>/input.json` in the folder of the template
 | `apps/generator-ui-e2e`    | Browser tests of the UI, as a part of the published site                               |
 | `apps/site`                | The published site: its start page, and the build that puts the apps beside it         |
 | `libs/generator/core`      | Validates a document and fills its template, free of any framework, DOM or Node API    |
+| `libs/generator/form`      | Parts of a form that several template pages use, such as the currency and the items    |
 | `libs/generator/renderer`  | Turns an HTML document into a PDF with Chromium                                        |
 | `libs/generator/shared`    | The template contract, and building blocks for template models                         |
 | `libs/generator/templates` | The templates, with a [guide for template authors](libs/generator/templates/README.md) |
@@ -193,7 +194,8 @@ The tags in `project.json` decide which rules a project gets and what it may imp
 | `type:model`    | Input schema, calculation, HTML and CSS of a template | `shared`                     |
 | `type:core`     | Template registry and filling                         | `shared`, `model`            |
 | `type:renderer` | HTML to PDF                                           | nothing                      |
-| `type:page`     | Angular page of a template                            | `shared`, `model`            |
+| `type:form`     | Shared parts of the template pages                    | `shared`                     |
+| `type:page`     | Angular page of a template                            | `shared`, `model`, `form`    |
 | `type:cli`      | Command line                                          | `shared`, `core`, `renderer` |
 | `type:app`      | UI shell                                              | `shared`, `core`, `page`     |
 | `type:site`     | Published site                                        | nothing                      |

@@ -18,7 +18,7 @@ Each template version has two Nx projects in `<document type>/<name>/<version>`:
 | `fonts/`              | Free fonts of this template only, as WOFF2, with their licence and origin                           |
 | `lib/template.ts`     | Puts the parts together as a `Template`, the contract in [`shared`](../shared/src/lib/template.ts)  |
 
-`@generator/shared/model` has what every kind of document needs: the schemas of a decimal number, a text, a date and an embedded image, the formats of numbers and dates, Arimo, which stands in for Arial, and the regular Roboto. Use what fits; nothing is obligatory. Move code there only when the same reason would change it in every template. Labels, calculation, symbols and settings stay in the template.
+`@generator/shared/model` has what every kind of document needs: the schemas of a decimal number, a text, a date and an embedded image, the formats of numbers and dates, Arimo, which stands in for Arial, and the regular Roboto. Use what fits; nothing is obligatory. Move code there only when the same reason would change it in every template. Labels, calculation, symbols and settings stay in the template. `readDraft` helps `lib/review.ts`: it reads an unfinished document although a value is wrong.
 
 The core does the rest: it finds the template by the `template` field of the document, validates, inlines the CSS and fonts, and escapes every value.
 
@@ -26,6 +26,7 @@ The core does the rest: it finds the template by the `template` field of the doc
 
 The page is an Angular component with its own fields, built with [signal forms](https://angular.dev/guide/forms/signals/overview) and Angular Material.
 
+- [`@generator/form`](../form/src/index.ts) has parts that several pages use: the fields of a text, number, date, currency and logo, the items with unit cost and quantity, the totals, the list of open points, and the way from a problem of the model to its field. Use what fits; nothing is obligatory. A part gets its labels, currencies and hints from the page. Move code there only when a second page needs the same for the same reason. The fields, their order, the choice of important ones, the texts and the layout stay in the page.
 - It keeps the fields as typed and turns them into an input document without the empty ones (`lib/invoice-data.ts`).
 - It does not calculate, format or check anything itself: amounts, printed dates and messages come from the model.
 - An important field that is empty gets a warning, never an error.
@@ -40,7 +41,7 @@ The page is an Angular component with its own fields, built with [signal forms](
 2. Add its import path to `tsconfig.base.json`, and the template to the list in [`templates.ts`](../core/src/lib/templates.ts).
 3. Add [sample pairs](../../../README.md#sample-pairs) in `samples` next to `model`: only required fields, every field with a logo, long unbroken words, each setting, currencies with 0, 2 and 3 decimals, and one named `several-pages`, which is also printed without backgrounds.
 4. Test calculation, formats and validation in the model, and the filled document in the core, with its order, hostile text and valid HTML. Test the page breaks in [`generator-cli-e2e`](../../../apps/generator-cli-e2e/src/wise-classic-pages.spec.ts). The tests of the core and the CLI that list all templates need the new name.
-5. For the UI, copy a `page` in the same way and add it to [`template-pages.ts`](../../../apps/generator-ui/src/app/template-pages.ts). Test it in the browser, in a folder of [`generator-ui-e2e`](../../../apps/generator-ui-e2e/src/invoice-wise-web-0001).
+5. For the UI, copy a `page` in the same way and add it to [`template-pages.ts`](../../../apps/generator-ui/src/app/template-pages.ts). Test it with `OpenForm` of `@generator/form/testing`, and in the browser, in a folder of [`generator-ui-e2e`](../../../apps/generator-ui-e2e/src/invoice-wise-classic-0001). Test there only what the page has of its own, and every sample; the tests of Wise Web cover the shared parts and the shell.
 
 ## Copy an original
 
