@@ -12,13 +12,13 @@ from typing import TYPE_CHECKING
 import pypdfium2  # type: ignore[import-untyped]  # it has no type information
 from pypdfium2 import raw as pdfium_functions
 
-from deterministic_parser.extraction.picture import Picture
+from deterministic_parser.extraction.geometry import Area, Frame
+from deterministic_parser.extraction.picture import Picture, draw
 from deterministic_parser.extraction.units import Unit, find_equal_codes, split_units
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from deterministic_parser.extraction.geometry import Area, Frame
     from deterministic_parser.extraction.visibility import DrawnCharacter
 
 PICTURE_SCALE = 2.0
@@ -65,9 +65,15 @@ class PageOpinion:
         scale = min(PICTURE_SCALE, sqrt(MAX_PICTURE_PIXELS / (width * height)))
         if scale < MIN_PICTURE_SCALE:
             return None
-        bitmap = self._page.render(scale=scale, may_draw_forms=False, draw_annots=False)
-        image = bitmap.to_pil().convert("RGB")
-        return Picture(image.width, image.height, scale, image.tobytes())
+        return draw(self._page, Area(0, 0, width, height), scale)
+
+    def draw_part(self, part: Area, scale: float) -> Picture | None:
+        """Returns a picture of a part of the page, unless the part is too large or reaches out of the page."""
+        page = Area(0, 0, *self._page.get_size())
+        pixels = part.width * part.height * scale**2
+        if pixels > MAX_PICTURE_PIXELS or not page.contains(part):
+            return None
+        return draw(self._page, part, scale)
 
     def find_ink(self, drawn: DrawnCharacter) -> Area | None:
         """Returns the place of the ink of a character, if PDFium has the same character there."""

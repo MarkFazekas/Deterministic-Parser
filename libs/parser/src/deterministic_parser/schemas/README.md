@@ -121,7 +121,7 @@ The tiny schema of [River Bank](../../../tests/tiny_schemas/bank_statement/river
 - Never claim "everything else" as variable text. It would hide what the schema does not understand.
 - Rely on relative places, such as below the header or left of the amount. Exact coordinates and font names differ between producers.
 - Claiming a character twice, a field that the model does not have, and any error make the schema fail. What it had read until then is in the result.
-- Texts that are printed over each other on one line are not offered to a schema and are always leftovers, because their letters are mixed. Two texts whose lines lie between each other are offered. If a block of the layout can run into another one, compare the distances of its lines, as [Wise Web](invoice/wise_web/v0001/spacing.py) does.
+- Texts that are printed over each other on one line are not offered to a schema and are always leftovers, because their letters are mixed. Letters that are only set tightly, such as the "r." of a web address, are offered. Two texts whose lines lie between each other are offered. If a block of the layout can run into another one, compare the distances of its lines, as [Wise Web](invoice/wise_web/v0001/spacing.py) does.
 - Characters without a Unicode value, text that the parser could not read, and text in annotations or patterns cannot be claimed and are always leftovers. Invisible text is not offered at all.
 - A letter that is drawn again at almost the same place, for a bold look or a shadow, is offered once, and a warning gives the number of such letters. If it is not certain whether a letter repeats another one, it cannot be claimed and is a leftover.
 
