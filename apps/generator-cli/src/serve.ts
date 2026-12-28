@@ -20,6 +20,8 @@ export function parseServerOptions(args: readonly string[]): ServerOptions {
 /** Runs the render server until the user stops it. */
 export async function runServer(options: ServerOptions, context: CliContext): Promise<void> {
   const { address, isLoopback, stop } = await start(options, context);
+  // Before the address is printed, because a script may stop the server as soon as it has read it.
+  const stopped = context.untilStopped();
   context.writeOutput(`The render server runs at ${address}\n`);
   context.writeOutput('Enter this address on the start page of the Document Generator. Press Ctrl+C to stop.\n');
   if (!isLoopback) {
@@ -28,7 +30,7 @@ export async function runServer(options: ServerOptions, context: CliContext): Pr
         'Use it only in a network that you trust.\n',
     );
   }
-  await context.untilStopped();
+  await stopped;
   await stop();
 }
 
