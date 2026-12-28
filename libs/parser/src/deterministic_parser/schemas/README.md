@@ -68,7 +68,7 @@ First find a `Text`, then claim it. Finding claims nothing.
 
 Use `take_column` and not `within` to separate columns. `within` cuts a text that is too long for its column in the middle of a word, and `take_column` leaves it out, so that it becomes a leftover.
 
-Read a value with `take_column_lines`, unless its lines may have wide gaps. `take_column` joins two texts that stand side by side in the column, such as a name and a stamp beside it, to one value; `take_column_lines` leaves such a line out.
+Read a value with `take_column_lines`, unless its lines may have wide gaps. `take_column` joins two texts that stand side by side in the column, such as a name and a stamp beside it, to one value; `take_column_lines` leaves such a line out. It does not check where a line starts, so also compare the edge at which the column is aligned: a lone text elsewhere in the column is not its value. Two texts that are less than one font size apart count as one.
 
 Wordings must match exactly, except for gaps, line breaks and ligatures. Upper and lower case differ, and a colon counts: list `Due date`, `DUE DATE` and `Due date:` if a layout may have all of them.
 

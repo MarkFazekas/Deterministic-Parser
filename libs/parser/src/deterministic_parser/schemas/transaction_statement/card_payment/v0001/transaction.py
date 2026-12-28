@@ -104,7 +104,7 @@ def read_transaction(document: Document, frame: Frame, table: Table, account_cur
         days = frame.take(lines, DATE, DESCRIPTION)
         document.data.read("value_date", *days, convert=parse_date)
     if document.label(amount, MONEY_OUT):
-        amounts = frame.take(lines, DESCRIPTION_END)
+        amounts = frame.take_amounts(lines, DESCRIPTION_END)
         _read_amount(document, amounts, account_currency)
     if claim_label(document, description, DESCRIPTION_LABEL):
         texts = frame.take(lines, DESCRIPTION, DESCRIPTION_END)

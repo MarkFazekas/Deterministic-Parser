@@ -238,7 +238,7 @@ def test_address_far_below_the_name_is_a_leftover() -> None:
 
 
 def test_second_transaction_is_a_leftover() -> None:
-    second = ((42.7, 320, "Mar 6, 2031", 8.25), (516, 320, "5.00 EUR", 8.25))
+    second = ((42.7, 320, "Mar 6, 2031", 8.25), (519.9, 320, "5.00 EUR", 8.25))
     answer = read_incomplete(vary(extra=second))
 
     assert not answer.data.keys() & {"value_date", "money_out"}

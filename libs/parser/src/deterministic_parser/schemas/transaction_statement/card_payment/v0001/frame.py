@@ -49,11 +49,16 @@ class Frame:
         """Tells whether a text starts at the left edge of a column."""
         return self.is_same(text.left, self.place(column))
 
-    def take(self, lines: Iterable[Text], column: float, end: float = 0) -> list[Text]:
-        """Takes the lines of a column. Those with two texts and those that run into each other are left out."""
-        left, right = self.place(column), self.place(end)
-        found = [line.take_column_lines(left=left, right=right) for line in lines]
-        return drop_crowded([part for parts in found for part in parts])
+    def take(self, lines: Iterable[Text], column: float, end: float) -> list[Text]:
+        """Takes the lines that start at the left edge of a column. Those that run into each other are left out."""
+        parts = self._list_parts(lines, column, end)
+        return drop_crowded([part for part in parts if self.is_in(part, column)])
+
+    def take_amounts(self, lines: Iterable[Text], column: float) -> list[Text]:
+        """Takes the lines of the last column, which end at its right edge."""
+        parts = self._list_parts(lines, column, 0)
+        aligned = [part for part in parts if self.is_same(part.right, self.right)]
+        return drop_crowded(aligned)
 
     def split(self, line: Text, edge: float) -> tuple[Text, Text]:
         """Cuts a line at the left edge of a column. Either part may be empty."""
@@ -71,6 +76,12 @@ class Frame:
     def is_small(self, line: Text) -> bool:
         """Tells whether a text is smaller than usual."""
         return line.size < SMALLEST_USUAL * self.unit
+
+    def _list_parts(self, lines: Iterable[Text], column: float, end: float) -> list[Text]:
+        """Lists the lines in a column. Those with two texts are left out."""
+        left, right = self.place(column), self.place(end)
+        found = [line.take_column_lines(left=left, right=right) for line in lines]
+        return [part for parts in found for part in parts]
 
 
 def claim_label(document: Document, text: Text, label: Label) -> bool:

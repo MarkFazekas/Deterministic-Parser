@@ -79,3 +79,28 @@ def test_two_texts_on_one_line_are_never_joined(extra: ExtraText, name: str) -> 
     assert name not in answer.data
     texts = [leftover.text for leftover in answer.leftovers]
     assert extra[2] in " ".join(texts)
+
+
+@pytest.mark.parametrize(
+    ("missing", "extra"),
+    [
+        ("bank", (200, 98.2, "COPY", 12.38)),
+        ("holder", (200, 153, "COPY", 12.38)),
+        ("address", (200, 176, "Joint account", 8.25)),
+        ("description", (260, 274.8, "Pending", 8.25)),
+        ("details", (260, 282.2, "To: Shop", 4.5)),
+        ("day", (80, 274.8, "Mar 6, 2031", 8.25)),
+        ("amount", (480, 274.8, "5.00 EUR", 8.25)),
+    ],
+)
+def test_text_away_from_the_edge_is_a_leftover(missing: str, extra: ExtraText) -> None:
+    empty = "" if missing in {"day", "amount"} else ()
+    leftovers = list_leftovers(vary(**{missing: empty}, extra=(extra,)))
+
+    assert extra[2] in leftovers
+
+
+def test_indented_line_is_no_part_of_the_address() -> None:
+    extra = (200, 200.8, "Joint account", 8.25)
+
+    assert list_leftovers(vary(extra=(extra,))) == ["Joint account"]
