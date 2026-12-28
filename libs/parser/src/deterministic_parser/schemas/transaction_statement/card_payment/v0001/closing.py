@@ -26,6 +26,10 @@ TOP = 8
 # A line of the usual size that is nearer to the last line than this could be the start of the copyright line.
 COPYRIGHT_SPACE = 1.6
 PARAGRAPH_DISTANCE = 2.5
+# The column right of the QR image. A short text there starts at the top of the image, whose bottom is at the usual
+# place, so the text itself ends further above the last line. The distance is from its top to the bottom of that line.
+BESIDE_PICTURE = 58.08
+PICTURE_DISTANCE = 5.5
 
 
 class Page(NamedTuple):
@@ -104,8 +108,14 @@ def _is_at_the_place(frame: Frame, page: Page, lines: Sequence[Text], *, is_late
     smallest = COPYRIGHT_SPACE if is_like_copyright else SMALLEST_SPACE
     if space < smallest * frame.unit:
         return False
-    is_at_the_top = is_later and first.top <= TOP * frame.unit
-    return is_at_the_top or space <= LARGEST_SPACE * frame.unit
+    if is_later and first.top <= TOP * frame.unit:
+        return True
+    return space <= LARGEST_SPACE * frame.unit or _is_beside_picture(frame, page, first)
+
+
+def _is_beside_picture(frame: Frame, page: Page, first: Text) -> bool:
+    distance = page.last.bottom - first.top
+    return frame.is_in(first, BESIDE_PICTURE) and distance <= PICTURE_DISTANCE * frame.unit
 
 
 def _read_columns(document: Document, frame: Frame, lines: Sequence[Text]) -> None:

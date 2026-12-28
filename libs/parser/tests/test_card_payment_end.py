@@ -73,10 +73,12 @@ def test_long_contact_is_a_leftover(changed: MadeStatement, leftovers: list[str]
     "extra",
     [
         (39.7, 500, "Balance 5.00 EUR", USUAL),
+        (39.7, 764, "Small print", SMALL),
+        (76.5, 740, "Small print", SMALL),
         (39.7, 790, "(c) 2031 Brightwater Test and", USUAL),
         (39.7, 795, "Small print", SMALL),
     ],
-    ids=["far above", "start of the copyright line", "at the copyright line"],
+    ids=["far above", "without the image", "above the image", "start of the copyright line", "at the copyright line"],
 )
 def test_other_text_is_not_taken_for_contacts(extra: ExtraText) -> None:
     changed = vary(contacts=(), legal_text=(), extra=(extra,))
