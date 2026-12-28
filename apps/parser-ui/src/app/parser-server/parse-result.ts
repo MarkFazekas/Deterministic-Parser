@@ -3,8 +3,7 @@ import type { components, operations } from './service-api';
 /** The answer of the parser, with any status. */
 export type ParseResult = operations['parse']['responses'][200]['content']['application/json'];
 
-/** The name of a schema and its version. */
-export type SchemaVersion = components['schemas']['SchemaVersion'];
+type SchemaVersion = components['schemas']['SchemaVersion'];
 
 /** Fields of an answer that nobody has checked yet. */
 type Fields = Readonly<Record<string, unknown>>;
@@ -34,7 +33,8 @@ const checks: Readonly<Record<ParseResult['status'], (answer: Fields) => boolean
   complete: hasSchemaVersion,
   incomplete: hasSchemaVersion,
   ambiguous: ({ matches }) =>
-    Array.isArray(matches) && matches.every((match: Fields | null) => hasSchemaVersion(match ?? {})),
+    Array.isArray(matches) &&
+    matches.every((match: Fields | null) => hasSchemaVersion(match ?? {}) && hasWarnings(match ?? {})),
   unknown_layout: () => true,
   no_readable_text: () => true,
   unreadable_file: ({ message }) => typeof message === 'string',
@@ -44,7 +44,16 @@ const checks: Readonly<Record<ParseResult['status'], (answer: Fields) => boolean
 export function isParseResult(answer: unknown): answer is ParseResult {
   const fields = (answer ?? {}) as Fields;
   const { status } = fields;
-  return typeof status === 'string' && Object.hasOwn(checks, status) && checks[status as ParseResult['status']](fields);
+  return (
+    typeof status === 'string' &&
+    Object.hasOwn(checks, status) &&
+    hasWarnings(fields) &&
+    checks[status as ParseResult['status']](fields)
+  );
+}
+
+function hasWarnings({ warnings }: Fields): boolean {
+  return Array.isArray(warnings);
 }
 
 function hasSchemaVersion({ schema_version: schema }: Fields): boolean {
@@ -52,23 +61,36 @@ function hasSchemaVersion({ schema_version: schema }: Fields): boolean {
   return [type, name, version].every((part) => typeof part === 'string');
 }
 
-/** Says what a result means, without any of its data. */
+/** Says what a result means and how many warnings it has, without any of its data. */
 export function describeResult(answer: ParseResult): {
   readonly title: string;
   readonly explanation: string;
-  readonly schemas: readonly SchemaVersion[];
+  /** The names of the schemas, with their versions. */
+  readonly schemas: readonly string[];
 } {
   const { title, explanation } = meanings[answer.status];
   return {
-    title,
+    // An ambiguous result has no number of its own, because it depends on which schema is right.
+    title: answer.status === 'ambiguous' ? title : addWarningCount(title, answer.warnings.length),
     explanation: answer.status === 'unreadable_file' ? answer.message : explanation,
     schemas: listSchemas(answer),
   };
 }
 
-function listSchemas(answer: ParseResult): readonly SchemaVersion[] {
+function listSchemas(answer: ParseResult): readonly string[] {
   if (answer.status === 'ambiguous') {
-    return answer.matches.map((match) => match.schema_version);
+    // As many as a success with this schema would have: those about the file and those of the schema.
+    return answer.matches.map(({ schema_version: schema, warnings }) =>
+      addWarningCount(nameSchema(schema), answer.warnings.length + warnings.length),
+    );
   }
-  return answer.status === 'complete' || answer.status === 'incomplete' ? [answer.schema_version] : [];
+  return answer.status === 'complete' || answer.status === 'incomplete' ? [nameSchema(answer.schema_version)] : [];
+}
+
+function nameSchema({ document_type: type, name, version }: SchemaVersion): string {
+  return `${type} / ${name}, version ${version}`;
+}
+
+function addWarningCount(text: string, count: number): string {
+  return count === 0 ? text : `${text}, ${String(count)} ${count === 1 ? 'warning' : 'warnings'}`;
 }

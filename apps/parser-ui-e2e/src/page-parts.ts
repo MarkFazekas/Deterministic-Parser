@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 
-import type { Locator, Page } from '@playwright/test';
+import type { Locator, Page, Request } from '@playwright/test';
 
 /** The field for the address of the server. */
 export function addressField(page: Page): Locator {
@@ -38,6 +38,28 @@ export async function dropFiles(page: Page, target: Locator, ...names: readonly 
   }, names);
   await target.dispatchEvent('dragover', { dataTransfer: transfer });
   await target.dispatchEvent('drop', { dataTransfer: transfer });
+}
+
+/** Holds back the requests of one method to a service, like a busy one would, until the test lets them go on. */
+export async function holdRequests(
+  page: Page,
+  address: string,
+  method: 'GET' | 'POST',
+): Promise<{ readonly arrived: Promise<Request>; readonly release: () => void }> {
+  const gate = Promise.withResolvers<undefined>();
+  const isHeld = (request: Request): boolean => request.method() === method && request.url().startsWith(`${address}/`);
+  await page.route(`${address}/**`, async (route) => {
+    if (isHeld(route.request())) {
+      await gate.promise;
+    }
+    await route.fallback();
+  });
+  return {
+    arrived: page.waitForRequest(isHeld),
+    release: () => {
+      gate.resolve(undefined);
+    },
+  };
 }
 
 /** What the page says about the PDF. */
