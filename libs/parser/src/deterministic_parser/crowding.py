@@ -34,14 +34,16 @@ def find_crowded(characters: CharacterTable, lines: Sequence[int]) -> set[int]:
 
 
 def _is_crowded(characters: CharacterTable, before: int, after: int) -> bool:
-    size = min(characters.size[before], characters.size[after])
+    em = min(characters.em[before], characters.em[after])
     end = min(characters.end[before], characters.end[after])
     start = characters.start[after]
-    if end - start <= CLEAR_OVERLAP * size:
+    if end - start <= CLEAR_OVERLAP * em:
         return False
     texts = {characters.texts[before], characters.texts[after]}
-    distance = start - characters.start[before]
-    is_repeated = len(texts) == 1 and distance <= SAME_PLACE * size
+    across = start - characters.start[before]
+    down = abs(characters.baseline[after] - characters.baseline[before])
+    is_same_place = max(across, down) <= SAME_PLACE * em
+    is_repeated = len(texts) == 1 and is_same_place
     return not is_repeated and not any(map(_is_accent, texts))
 
 

@@ -84,7 +84,7 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
 
     @property
     def size(self) -> float:
-        """The largest font size."""
+        """The largest font size; it is corrected if the letters are drawn much smaller or larger than the PDF states."""
         return max(self._measure(self._layout.characters.size))
 
     @cached_property

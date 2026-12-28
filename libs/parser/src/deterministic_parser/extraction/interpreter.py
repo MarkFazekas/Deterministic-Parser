@@ -22,7 +22,6 @@ from deterministic_parser.extraction.graphics import (
     STROKING_MODES,
     find_scale,
     is_transparent,
-    measure_glyphs,
 )
 
 if TYPE_CHECKING:
@@ -91,27 +90,26 @@ class _PageDevice(pdfplumber_page.PDFPageAggregatorWithMarkedContent):
         advance: float = super().render_char(matrix, font, fontsize, scaling, *args)
         character: Operand = self.cur_item._objs[-1]  # noqa: SLF001 -- this is where the character was added
         character.render_mode = self._render_mode
+        character.font = font
+        character.code = args[1]
+        character.font_size = fontsize
         stretch = hypot(*matrix[2:4])
-        character.font_size = abs(fontsize) * stretch
+        character.stated_size = abs(fontsize) * stretch
+        character.stated_em = abs(fontsize * scaling)
         character.direction = copysign(1, fontsize * scaling)
-        character.stated_size = character.font_size
         character.is_drawing = isinstance(font, PDFType3Font)
-        if isinstance(font, PDFType3Font):
-            character.font_size *= measure_glyphs(font)
         character.outline = self._outline
         character.is_unseen = self._is_unseen
         character.line = self._line
         character.string = self._string
         character.rise = args[0]
         character.has_width = True
-        character.has_any_width = True
         if advance:
             return advance
         # pdfminer.six takes a width that is not stated for zero.
         widths = font.widths
         is_any_stated = any(widths.values())
         character.has_width = is_any_stated and args[1] in widths
-        character.has_any_width = is_any_stated
         if is_any_stated or not character.get_text().isspace():
             return advance
         # Without this step the words of the string would have no gap between them.

@@ -15,6 +15,18 @@ if TYPE_CHECKING:
 PRESENTATION_FORMS = re.compile("[\ufb00-\ufdff\ufe70-\ufeff]")
 
 
+# Where a character is, and its position in the text of PDFium.
+type Unit = tuple[float, float, int]
+SOFT_HYPHEN = 0xAD
+# The last one is what PDFium has instead of a hyphen that splits a word at the end of a line.
+HYPHENS = frozenset((ord("-"), SOFT_HYPHEN, 2))
+
+
+def find_equal_codes(code: int) -> frozenset[int]:
+    """Returns all codes that PDFium may have for a code."""
+    return HYPHENS if code in HYPHENS else frozenset((code,))
+
+
 def split_units(text: str) -> tuple[int, ...]:
     """Returns the codes that PDFium has for a character: the letters of a ligature, and units of UTF-16."""
     if len(text) == 1 and text.isascii():

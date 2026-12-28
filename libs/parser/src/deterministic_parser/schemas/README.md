@@ -63,6 +63,8 @@ First find a `Text`, then claim it. Finding claims nothing.
 | A pattern                                          | `text.search(r"\d+")`                                    |
 | Where it is, how large it is, and what it contains | `left`, `top`, `right`, `bottom`, `page`, `size`, `text` |
 
+`size` is the size that the font states, so text that looks the same has the same size, bold or not. Only if the letters are much smaller or larger than that, it is estimated from their widths. The parser measures lines, gaps and columns in the same size.
+
 `find_words` and `search` return the first place in reading order, or `None`. Narrow the region down first, because the same words may also be in a description.
 
 Use `take_column` and not `within` to separate columns. `within` cuts a text that is too long for its column in the middle of a word, and `take_column` leaves it out, so that it becomes a leftover.
@@ -136,7 +138,7 @@ These are offered although nobody sees them, because it is not certain enough:
 - Text in a layer whose settings contradict each other or depend on the viewer, such as on the zoom.
 - Text in a font that draws its letters with commands (Type 3), if it lies outside the area to which the drawing is limited.
 
-In a font that states no widths, all letters of a word seem to be at the same place, so the right edge of a text is too far left.
+In a font that states no widths, all letters of a word seem to be at the same place, so the right edge of a text is too far left. Its letters may also be much smaller or larger than the size that it states, and then rows, words and columns are not told apart correctly. For every other font the widths show how large the letters are.
 
 ## A test case
 

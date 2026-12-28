@@ -5,19 +5,19 @@ from typing import TYPE_CHECKING, Any
 from unicodedata import category
 
 from pdfminer.layout import LTChar, LTContainer, LTCurve, LTImage
-from pdfminer.utils import apply_matrix_pt
+from pdfminer.utils import apply_matrix_pt, apply_matrix_rect
 
-from deterministic_parser.extraction.geometry import Direction
+from deterministic_parser.extraction.geometry import Area, Direction, Frame
+from deterministic_parser.extraction.glyph_scale import GlyphScale, measure_fonts
 from deterministic_parser.extraction.letters import Letter
 from deterministic_parser.extraction.records import Character
 from deterministic_parser.extraction.visibility import DrawnCharacter, PageDrawing, Shape
 
 if TYPE_CHECKING:
-    from collections.abc import Hashable
+    from collections.abc import Hashable, Iterator
 
     from pdfminer.utils import Point, Rect
 
-    from deterministic_parser.extraction.geometry import Area, Frame
     from deterministic_parser.extraction.graphics import Clip
     from deterministic_parser.extraction.interpreter import Operand
     from deterministic_parser.extraction.picture import Colour
@@ -38,36 +38,40 @@ class DrawingReader:
         self._frame = frame
         self._limit: Rect | None = None
         self._clip: Area | None = None
+        self._scales: dict[object, GlyphScale] = {}
 
-    def read(self, container: LTContainer[Any]) -> None:
-        """Adds what is in a page or in a form."""
-        for part in container:
-            if isinstance(part, LTContainer):
-                self.read(part)
-            else:
-                self.add(part)
+    def read(self, page: LTContainer[Any]) -> None:
+        """Adds what is in a page."""
+        parts = list(_list_parts(page))
+        characters = [part for part in parts if isinstance(part, LTChar)]
+        self._scales = measure_fonts(characters)
+        for part in parts:
+            self.add(part)
 
     def add(self, part: Operand) -> None:
         """Adds an object of the page."""
-        area = self._frame.place(part.bbox)
         position = len(self.drawing.characters)
         if isinstance(part, LTChar):
             if not _is_blank(part.get_text()):
-                self.drawing.characters.append(self._read_character(part, area))
-        elif isinstance(part, LTImage):
+                self.drawing.characters.append(self._read_character(part))
+            return
+        area = self._frame.place(part.bbox)
+        if isinstance(part, LTImage):
             self.images.append(area)
             self.drawing.shapes.append(Shape(position, area, None, is_image=True))
         elif isinstance(part, LTCurve) and part.fill:
             self.drawing.shapes.append(_read_shape(part, position, area))
 
-    def _read_character(self, part: Operand, area: Area) -> DrawnCharacter:
+    def _read_character(self, part: Operand) -> DrawnCharacter:
+        scale = self._scales[part.font]
         direction = Direction.measure(part.matrix, part.direction)
         across, down = self._frame.place_point(part.matrix[4:])
         start, baseline = direction.turn(across, down)
         character = Character(
             part.get_text(),
-            *area,
-            size=part.font_size,
+            *self._frame.place(_find_box(part, scale)),
+            size=part.stated_size * scale.height,
+            em=part.stated_em * direction.stretch * scale.height,
             angle=direction.angle,
             baseline=baseline,
             start=start,
@@ -78,7 +82,6 @@ class DrawingReader:
             # The letters of an exponent start above the line.
             point = apply_matrix_pt(part.matrix, (0, part.rise))
             origin = self._frame.place_point(point)
-        place = direction.turn(*origin) if part.rise else (start, baseline)
         clip: Clip = part.graphicstate.clip
         return DrawnCharacter(
             character,
@@ -90,7 +93,7 @@ class DrawingReader:
             origin=origin,
             clip=self._place_limit(clip.limit),
             outline=part.outline,
-            letter=_read_letter(part, character, place),
+            letter=_read_letter(part, character, direction.turn(*origin)),
         )
 
     def _place_limit(self, limit: Rect | None) -> Area | None:
@@ -102,6 +105,25 @@ class DrawingReader:
             if self._clip is not None and self._clip.contains(self._frame.area):
                 self._clip = None
         return self._clip
+
+
+def _list_parts(container: LTContainer[Any]) -> Iterator[Operand]:
+    """Returns the objects of a page, with those that are in its forms."""
+    for part in container:
+        if isinstance(part, LTContainer):
+            yield from _list_parts(part)
+        else:
+            yield part
+
+
+def _find_box(part: Operand, scale: GlyphScale) -> Rect:
+    """Returns the box of a character, for which pdfminer.six takes the size that the font states."""
+    if scale.height == 1:
+        box: Rect = part.bbox
+        return box
+    bottom = scale.descent * part.font_size + part.rise
+    top = bottom + scale.height * part.font_size
+    return apply_matrix_rect(part.matrix, (0, bottom, part.adv, top))
 
 
 def _is_blank(text: str) -> bool:
@@ -119,15 +141,14 @@ def _read_letter(part: Operand, character: Character, place: Point) -> Letter:
         character.angle,
         start,
         baseline,
-        character.size,
+        size=min(character.size, character.em),
         width=character.end - character.start,
         font=part.fontname,
         line=part.line,
         string=part.string,
         is_drawing=part.is_drawing,
-        stated_size=part.stated_size,
+        checked_size=max(part.stated_size, character.size),
         has_width=part.has_width,
-        has_any_width=part.has_any_width,
     )
 
 

@@ -8,6 +8,7 @@ whatever is neither clearly a repetition nor clearly another letter is called do
 from collections import defaultdict, deque
 from dataclasses import dataclass
 from itertools import pairwise
+from math import inf
 from typing import TYPE_CHECKING
 
 from deterministic_parser.extraction.comparison import Comparison
@@ -44,6 +45,8 @@ class Overprint:
     doubtful: set[int]
     # All letters that PDFium may leave out because of another one near them, and those other ones too.
     near: set[int]
+    # The letters of the strings that PDFium may leave out as a whole, and of those that they repeat.
+    echoes: set[int]
 
 
 def find_overprint(characters: Sequence[DrawnCharacter], opinion: PageOpinion) -> Overprint:
@@ -55,9 +58,11 @@ def find_overprint(characters: Sequence[DrawnCharacter], opinion: PageOpinion) -
     # PDFium has often left out the repetitions themselves, so the first ones are measured.
     tallest = _find_tallest([characters[index] for index in originals.values()], opinion)
     doubtful = comparison.doubtful.union(*_find_unclear(letters, strings, originals, tallest))
-    without_width = [index for index, letter in enumerate(letters) if not letter.has_width]
-    near = comparison.near.union(without_width, *_find_repeated_strings(letters, strings))
-    return Overprint(originals.keys() - doubtful, doubtful, near)
+    echoes = set[int]().union(*_find_repeated_strings(letters, strings))
+    near = comparison.near | echoes
+    without_width = (letter for letter in enumerate(letters) if not letter[1].has_width)
+    near.update(index for index, _ in without_width)
+    return Overprint(originals.keys() - doubtful, doubtful, near, echoes)
 
 
 def _find_look(letter: Letter) -> Look:
@@ -111,7 +116,7 @@ def _find_unclear(
         shifts = [_measure_shift(letters, index, originals) for index in repeated]
         height = tallest[_find_look(first)]
         is_whole = len(shifts) == len(string)
-        if not (is_whole and _is_one_move(shifts, first.em, height)):
+        if not (is_whole and _is_one_move(shifts, first.size, height)):
             yield string
 
 
@@ -150,7 +155,8 @@ def _find_repeated_strings(letters: Sequence[Letter], strings: Sequence[range]) 
     for string in strings:
         first = letters[string.start]
         last = letters[string.stop - 1]
-        reach = LINE_HEIGHT * first.stated_size
+        # A letter that is drawn with commands states a box of its own, which may be of any height.
+        reach = inf if first.is_drawing else LINE_HEIGHT * first.checked_size
         text = "".join([letters[index].text for index in string])
         others = known[text]
         for other_first, other in others:
@@ -169,4 +175,4 @@ def _do_overlap(first: Letter, last: Letter, other_first: Letter) -> bool:
     """Tells whether the boxes of two equal strings have at least half of their width in common."""
     length = abs(last.start - first.start) + last.width
     distance = abs(first.start - other_first.start)
-    return distance <= length / 2 + SAME_PLACE * first.stated_size
+    return distance <= length / 2 + SAME_PLACE * first.checked_size

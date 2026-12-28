@@ -6,8 +6,9 @@ from unicodedata import category
 
 from deterministic_parser.extraction.drawn_objects import DrawingReader
 from deterministic_parser.extraction.interpreter import UNDECODABLE
+from deterministic_parser.extraction.losses import count_missing
 from deterministic_parser.extraction.overprint import find_overprint
-from deterministic_parser.extraction.records import UNKNOWN_CID, CharacterTable
+from deterministic_parser.extraction.records import UNKNOWN_CID, Character, CharacterTable
 from deterministic_parser.extraction.visibility import find_invisible
 from deterministic_parser.result import Image, Leftover
 
@@ -17,7 +18,6 @@ if TYPE_CHECKING:
     from deterministic_parser.extraction.geometry import Area, Frame
     from deterministic_parser.extraction.interpreter import Unread
     from deterministic_parser.extraction.pdfium import SecondOpinion
-    from deterministic_parser.extraction.records import Character
     from deterministic_parser.extraction.visibility import DrawnCharacter
 
 # Control characters, halves of a character, and code points without a meaning. Private use is allowed, because the
@@ -43,7 +43,8 @@ class PageContent:
             self._overprint = find_overprint(drawn, page_opinion)
             # It finds whatever pdfplumber lost without our noticing.
             unread_count = self._unread.visible_codes + self._unread.invisible_codes
-            self._missing_count = page_opinion.count_missing(drawn, self._overprint.near, unread_count)
+            missing_count = count_missing(drawn, self._overprint, page_opinion)
+            self._missing_count = max(0, missing_count - unread_count)
             if self._invisible and (self._overprint.repeated or self._overprint.doubtful):
                 # A letter may repeat one that cannot be seen, and then it is the only one.
                 self._overprint = find_overprint(self._seen, page_opinion)
