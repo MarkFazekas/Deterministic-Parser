@@ -103,6 +103,11 @@ jobs:
   python:
     needs: scope
     if: ${{ !contains(fromJSON(needs.scope.outputs.skip), 'python') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # Each part runs its share of the tests of every project. Add a part when the schemas make the job too long.
+        part: [1, 2]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -116,9 +121,49 @@ jobs:
       - run: uv sync --locked
       - env:
           PROJECTS: ${{ needs.scope.outputs.python }}
-          # Most tests wait for a process of their own, so each project uses every core of the runner.
-          PYTEST_ADDOPTS: --numprocesses=auto
-        run: npx nx run-many -t lint typecheck test --projects="$PROJECTS"
+          TARGETS: ${{ matrix.part == 1 && 'lint typecheck test' || 'test' }}
+          # Dealt out in turn, so that the slow tests of one file do not stay together.
+          PYTEST_ADDOPTS: >-
+            --numprocesses=auto --splits=${{ strategy.job-total }} --group=${{ matrix.part }}
+            --splitting-algorithm=least_duration
+        run: npx nx run-many -t $TARGETS --configuration=part --projects="$PROJECTS"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-coverage-${{ matrix.part }}
+          path: dist/coverage/parts
+          if-no-files-found: error
+          retention-days: 1
+
+  # Counts the tests of all parts together.
+  python-coverage:
+    needs: [scope, python]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: python-coverage-*
+          path: dist/coverage/parts
+      - env:
+          PROJECTS: ${{ needs.scope.outputs.python }}
+        run: |
+          for project in ${PROJECTS//,/ }; do
+            export COVERAGE_FILE="dist/coverage/$project"
+            uv run --locked coverage combine dist/coverage/parts/*/"$project"
+            uv run --locked coverage report
+            uv run --locked coverage json -o "$COVERAGE_FILE.json"
+            node tools/src/check-python-coverage.ts "$COVERAGE_FILE.json"
+          done
 
   # Renders every sample pair again with the built CLI.
   cli-e2e:
@@ -232,7 +277,8 @@ jobs:
   # The only required status check: new jobs are added to `needs`. A job may be skipped only where `scope` says so.
   ci-ok:
     if: always()
-    needs: [commits, scope, typescript, python, cli-e2e, ui-e2e, parser-ui-e2e, repository, audit, secrets]
+    needs:
+      [commits, scope, typescript, python, python-coverage, cli-e2e, ui-e2e, parser-ui-e2e, repository, audit, secrets]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

@@ -13,7 +13,9 @@
     "libs/parser/tests/cases/**/expected.json"
   ],
   "words": [
+    "PDFium",
     "acro",
+    "addopts",
     "annot",
     "annots",
     "anvilco",
@@ -97,6 +99,7 @@
     "noqa",
     "nosniff",
     "noto",
+    "numprocesses",
     "nums",
     "nvmrc",
     "ocmd",
@@ -114,7 +117,6 @@
     "pdfexceptions",
     "pdffont",
     "pdfinterp",
-    "PDFium",
     "pdfmake",
     "pdfminer",
     "pdfpage",
@@ -177,6 +179,7 @@
     "wayfinding",
     "weasy",
     "wemake",
+    "xdist",
     "xobjid",
     "xobjmap"
   ]
