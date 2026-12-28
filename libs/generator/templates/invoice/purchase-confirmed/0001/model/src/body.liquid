@@ -1,0 +1,87 @@
+<main>
+  <header>
+    <div class="logo">
+      {%- if logo != blank %}
+      <img src="{{ logo }}" alt="Logo">
+      {%- endif %}
+    </div>
+    <div class="seller">
+      {%- if sellerName != blank %}
+      <p class="name">{{ sellerName }}</p>
+      {%- endif %}
+      {%- if sellerEmail != blank %}
+      <p>{{ sellerEmail }}</p>
+      {%- endif %}
+    </div>
+    <div class="company">
+      {%- if sellerAddress != blank %}
+      <p>{{ sellerAddress }}</p>
+      {%- endif %}
+      {%- if sellerTaxNumber != blank %}
+      <p>Tax #: {{ sellerTaxNumber }}</p>
+      {%- endif %}
+    </div>
+  </header>
+  <section class="title">
+    <h1>Your purchase is confirmed</h1>
+    <div>
+      <p>Amount paid</p>
+      <p class="paid">{{ amountPaid }}</p>
+    </div>
+  </section>
+  <section class="details">
+    {%- if customerName != blank or customerEmail != blank or customerAddress != blank %}
+    <div class="buyer">
+      <h2>Purchased By</h2>
+      {%- if customerName != blank %}
+      <p>{{ customerName }}</p>
+      {%- endif %}
+      {%- if customerEmail != blank %}
+      <p>{{ customerEmail }}</p>
+      {%- endif %}
+      {%- if customerAddress != blank %}
+      <p>{{ customerAddress }}</p>
+      {%- endif %}
+    </div>
+    {%- endif %}
+    {%- if purchaseDate != blank %}
+    <div class="date">
+      <h2>Date</h2>
+      <p>{{ purchaseDate }}</p>
+    </div>
+    {%- endif %}
+    {%- if invoiceNumber != blank %}
+    <div class="number">
+      <h2>Invoice #</h2>
+      <p>{{ invoiceNumber }}</p>
+    </div>
+    {%- endif %}
+    {%- if transactionNumber != blank %}
+    <div class="transaction">
+      <h2>Transaction no.</h2>
+      <p>{{ transactionNumber }}</p>
+    </div>
+    {%- endif %}
+    {%- if paymentMethod != blank %}
+    <div class="payment">
+      <h2>Payment method</h2>
+      <p>{{ paymentMethod }}</p>
+    </div>
+    {%- endif %}
+  </section>
+  <section class="product">
+    <div class="picture">
+      {%- if productImage != blank %}
+      <img src="{{ productImage }}" alt="Product">
+      {%- endif %}
+    </div>
+    <p>{{ productName }}</p>
+    <p class="amount">{{ price }}</p>
+  </section>
+  <dl>
+    {%- for line in totals %}
+    <div><dt>{{ line.name }}</dt><dd class="amount">{{ line.value }}</dd></div>
+    {%- endfor %}
+    <div class="total"><dt>Total paid</dt><dd>{{ total }}</dd></div>
+  </dl>
+</main>

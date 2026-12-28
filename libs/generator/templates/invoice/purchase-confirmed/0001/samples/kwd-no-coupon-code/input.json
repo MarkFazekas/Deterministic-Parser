@@ -1,0 +1,13 @@
+{
+  "template": "invoice/purchase-confirmed/0001",
+  "currency": "KWD",
+  "sellerName": "Brightwater Art School",
+  "customerEmail": "casey@example.com",
+  "purchaseDate": "2027-10-05",
+  "invoiceNumber": "20419",
+  "transactionNumber": "TX-20419",
+  "productName": "Pottery at Home",
+  "price": "48.125",
+  "discount": "6.5",
+  "taxRate": "5.125"
+}

@@ -26,6 +26,7 @@ const otherFields = new Set([
   'taxRate',
   'shipping',
   'installmentFee',
+  'productImage',
   'bankName', // only without a logo
   'qrImage',
   'generatedDate',

@@ -1,0 +1,21 @@
+{
+  "template": "invoice/purchase-confirmed/0001",
+  "currency": "CHF",
+  "sellerName": "Seller0001Seller0002Seller0003Seller0004Seller0005Seller0006Seller0007Seller0008Seller0009Seller0010Seller0011Seller0012",
+  "sellerEmail": "office0001office0002office0003office0004office0005office0006office0007office0008office0009office0010office0011office0012@example.com",
+  "sellerAddress": "Street0001Street0002Street0003Street0004Street0005Street0006Street0007Street0008Street0009Street0010Street0011Street0012Street0013Street0014",
+  "sellerTaxNumber": "Registration0001Registration0002Registration0003Registration0004Registration0005Registration0006Registration0007Registration0008",
+  "customerName": "Customer0001Customer0002Customer0003Customer0004Customer0005Customer0006Customer0007Customer0008Customer0009Customer0010",
+  "customerEmail": "department0001department0002department0003department0004department0005department0006department0007department0008@example.com",
+  "customerAddress": "Avenue0001Avenue0002Avenue0003Avenue0004Avenue0005Avenue0006Avenue0007Avenue0008Avenue0009Avenue0010Avenue0011Avenue0012",
+  "purchaseDate": "2027-03-09",
+  "invoiceNumber": "Number0001Number0002Number0003Number0004Number0005Number0006Number0007Number0008Number0009",
+  "transactionNumber": "Transaction0001Transaction0002Transaction0003Transaction0004Transaction0005Transaction0006Transaction0007Transaction0008Transaction0009",
+  "paymentMethod": "Method0001Method0002Method0003Method0004Method0005Method0006Method0007Method0008Method0009",
+  "productName": "Product0001Product0002Product0003Product0004Product0005Product0006Product0007Product0008Product0009Product0010Product0011Product0012Product0013Product0014Product0015Product0016",
+  "price": "888888888888.88",
+  "couponCode": "Coupon0001Coupon0002Coupon0003Coupon0004Coupon0005Coupon0006Coupon0007Coupon0008Coupon0009Coupon0010",
+  "couponDuration": "Duration0001Duration0002Duration0003Duration0004Duration0005Duration0006Duration0007Duration0008Duration0009Duration0010",
+  "discount": "777777777777.77",
+  "taxRate": "888.888888"
+}

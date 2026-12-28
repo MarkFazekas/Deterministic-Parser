@@ -1,0 +1,5 @@
+# The fixed texts of invoice/purchase-confirmed, also in the order in which they are printed
+Purchased By
+Paid USD
+Your purchase is confirmed Amount paid USD Purchased By
+Off once Sales tax Total paid
