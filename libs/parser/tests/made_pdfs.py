@@ -27,6 +27,11 @@ def draw_text(left: float, baseline: float, text: str, size: float = 10) -> byte
     return b"BT /F1 %g Tf %g %g Td (%b) Tj ET " % (size, left, PAGE_HEIGHT - baseline, encoded)
 
 
+def move_down(drawing: bytes, distance: float) -> bytes:
+    """Moves everything that a page draws."""
+    return b"q 1 0 0 1 0 %g cm %b Q " % (-distance, drawing)
+
+
 def draw_lines(*texts: str, left: float = 50) -> bytes:
     """Draws texts below each other, 15 points apart; the first baseline is 100 points from the top."""
     placed = zip(count(100, 15), texts, strict=False)

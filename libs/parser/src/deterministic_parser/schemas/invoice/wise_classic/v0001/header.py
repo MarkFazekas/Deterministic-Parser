@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, NamedTuple
 from deterministic_parser.schemas.invoice.wise_classic.v0001.blocks import WRAPPED, is_at
 from deterministic_parser.schemas.invoice.wise_classic.v0001.frame import LARGE, SAME_EDGE, Frame
 from deterministic_parser.schemas.invoice.wise_classic.v0001.words import COLUMN_GAP, split_at_gaps
+from deterministic_parser.schemas.text_flow import TextFlow
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -16,6 +17,8 @@ COLUMN_COUNT = 4
 FEWEST_CELLS = 3
 # From the last line of the header to the title.
 TITLE_DISTANCE = (0.8, 0.3)
+# The space above and below the content of each page, in points. The banner and the lines of a browser stand in it.
+MARGINS = (56.7, 56.7)
 
 
 class Header(NamedTuple):
@@ -65,10 +68,20 @@ def find_header(page: Text) -> Header | None:
     return None
 
 
-def make_frame(header: Header) -> Frame:
+def make_frame(header: Header, pages: Sequence[Text]) -> Frame:
     """Makes the frame that all pages have."""
     last = header.lines[-1]
-    return Frame(header.title.left, last.right, last.size)
+    flow = TextFlow.between(pages, MARGINS, headers=_find_repeated(last, pages))
+    return Frame(header.title.left, last.right, last.size, flow)
+
+
+def _find_repeated(last: Text, pages: Sequence[Text]) -> list[Text]:
+    """Finds the last line of the header on the pages after its first one."""
+    found = []
+    for page in pages[last.page :]:
+        same = [line for line in page.lines if line.text == last.text]
+        found.extend(same[:1])
+    return found
 
 
 def _split_header(line: Text) -> list[Text]:

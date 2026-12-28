@@ -43,6 +43,7 @@ def test_long_buyer_moves_the_table_to_the_next_page() -> None:
 
 
 def test_text_on_the_page_after_a_short_buyer() -> None:
-    changed = replace(PLAIN, buyer=(*PLAIN.buyer, None, "Copy"))
+    buyer = (*PLAIN.buyer, None, "Copy")
+    changed = replace(PLAIN, buyer=buyer, room=40)
 
     assert list_leftovers(changed) == ["Copy"]

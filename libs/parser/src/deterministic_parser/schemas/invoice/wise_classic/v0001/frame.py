@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
 
     from deterministic_parser.schema import Text
+    from deterministic_parser.schemas.text_flow import TextFlow
 
 # All lengths are in units of the usual font size.
 SAME_EDGE = 0.15
@@ -20,11 +21,12 @@ LARGE = 1.5
 
 @dataclass(frozen=True, slots=True)
 class Frame:
-    """The edges of the content of a page, and the usual font size."""
+    """The edges of the content of a page, the usual font size, and where the text of each page can go on."""
 
     left: float
     right: float
     unit: float
+    flow: TextFlow
 
     @property
     def middle(self) -> float:
@@ -58,3 +60,7 @@ class Frame:
         if before.page != after.page:
             return inf
         return (after.top - before.top) / self.unit
+
+    def goes_on(self, before: Text, after: Text, distance: float) -> bool:
+        """Tells whether a text can follow a line on the page before, if it is this far below it on the same page."""
+        return self.flow.goes_on(before, after, distance * self.unit)

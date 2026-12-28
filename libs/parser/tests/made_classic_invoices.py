@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from made_pdfs import PAGE_HEIGHT, draw_text, make_pdf
+from made_pdfs import PAGE_HEIGHT, draw_text, make_pdf, move_down
 from pdfminer.fontmetrics import FONT_METRICS
 
 if TYPE_CHECKING:
@@ -27,6 +27,8 @@ LINE = 13.2
 SMALL_LINE = 11.7
 ROW = 17.5
 PAGE_TOP = 58
+# The lowest baseline of a page, from its end.
+LAST_BASELINE = 60
 USUAL_BUYER_TOP = 167
 USUAL_HEADER_TOP = 290.6
 
@@ -69,13 +71,25 @@ class ClassicInvoice:
     added: tuple[ExtraText, ...] = ()
     # The left edge of the table, which long numbers move into the column beside it.
     table_left: float = MIDDLE
+    # The space that is left at the end of the first page where a text goes on at the second one, in points.
+    room: float = 0
 
 
 @dataclass(slots=True)
 class _Pages:
     """The drawings of the pages so far."""
 
+    # The last baseline of a full page before it is scaled.
+    end: float
     drawings: list[bytes] = field(default_factory=lambda: [b""])
+
+    def break_text(self, last_top: float, size: float = 10) -> None:
+        """Starts a page. The last line above it is at the end of its page, if that is the first one."""
+        if len(self.drawings) == 1:
+            last_baseline = last_top + ASCENT * size
+            distance = self.end - last_baseline
+            self.drawings[0] = move_down(self.drawings[0], distance)
+        self.drawings.append(b"")
 
     def write(self, left: float, top: float, text: str, size: float = 10) -> None:
         baseline = top + ASCENT * size
@@ -97,7 +111,7 @@ class _Pages:
         """Writes lines and returns the top of the next one."""
         for line in lines:
             if line is None:
-                self.drawings.append(b"")
+                self.break_text(top - distance, size)
                 top = PAGE_TOP
             else:
                 self.write(left, top, line, size)
@@ -107,7 +121,7 @@ class _Pages:
 
 def make_classic_invoice(invoice: ClassicInvoice) -> bytes:
     """Draws an invoice."""
-    pages = _Pages()
+    pages = _Pages(_find_end(invoice))
     for extra in invoice.extra:
         pages.write(*extra)
     top = _write_parties(pages, invoice)
@@ -126,6 +140,12 @@ def make_classic_invoice(invoice: ClassicInvoice) -> bytes:
         added = _draw_added(invoice, len(drawings) + 1, count)
         drawings.append(b"".join((start, drawing, banner, b"Q ", added)))
     return make_pdf(*drawings)
+
+
+def _find_end(invoice: ClassicInvoice) -> float:
+    """Returns the last baseline of the first page, before it is scaled."""
+    on_paper = PAGE_HEIGHT - LAST_BASELINE - invoice.room
+    return on_paper / invoice.scale
 
 
 def _draw_added(invoice: ClassicInvoice, number: int, count: int) -> bytes:
@@ -208,7 +228,7 @@ def _write_broken_item(pages: _Pages, invoice: ClassicInvoice, top: float, item:
     left = invoice.table_left
     top = pages.write_lines(top, first.split("\n"), LINE, left=left)
     for part in others:
-        pages.drawings.append(b"")
+        pages.break_text(top - LINE)
         _write_header(pages, invoice, 59.6)
         top = pages.write_lines(108, part.split("\n"), LINE, left=left)
     return top + 5
