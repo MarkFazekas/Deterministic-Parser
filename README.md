@@ -376,7 +376,7 @@ The dev loop extends the library from a folder of real documents. Its steps are 
 | `scaffold <template>`        | Writes and registers an empty template version                                                                 |
 | `privacy [file...]`          | Fails if the commits that are not on `origin/main`, the branch name or the files contain a part of an original |
 
-Everything that shows a part of an original goes to the ignored folder `private/dev-loop` of the main clone, also from a worktree. The privacy check knows the originals of every folder whose inventory was taken, and fails when one of them is missing, new or changed since then. It lists the newly allowed texts and the pictures, which a person has to judge. `git config core.hooksPath .githooks` runs it before every push.
+Everything that shows a part of an original goes to the ignored folder `private/dev-loop` of the main clone, also from a worktree. The privacy check knows the originals of every folder whose inventory was taken, and fails when one of them is missing, new or changed since then. It compares amounts and dates only with the layouts of the touched templates and parser schemas, asks once for a layout that it does not know, and lists the files whose amounts it could not compare. It lists the newly allowed texts and the pictures, which a person has to judge. `git config core.hooksPath .githooks` runs it before every push.
 
 ## Sample pairs
 

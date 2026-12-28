@@ -1,14 +1,14 @@
 import type { DocumentRecord } from '../inventory/document-record.ts';
 import { hashBytes, isSameImage } from '../pdf/fingerprint.ts';
-import { templateFolderOf } from '../template-folder.ts';
-import { type AllowList, linesFor } from './allow-list.ts';
+import { type AllowList, linesFor, type Owned } from './allow-list.ts';
 import { readCommonWords } from './common-words.ts';
 import { findTraces, type Traces } from './find-traces.ts';
 import { type PushedPart, readPart, textsOf } from './read-part.ts';
 
 /** One file or message that is about to become public. */
-export interface PushedFile {
-  readonly file: string;
+export interface PushedFile extends Owned {
+  /** The template versions, and the schema versions without a template, whose layouts are its own. */
+  readonly owners?: readonly string[];
   readonly bytes: Uint8Array;
   /** Its versions in the commits before, whose texts are public or were checked there. */
   readonly before?: readonly Uint8Array[];
@@ -37,7 +37,7 @@ export interface PrivacyReport {
   readonly pictures: readonly string[];
 }
 
-type Check = (pushed: PushedPart) => Leak[];
+type Check = (part: PushedPart, owned: Owned) => Leak[];
 
 /** Finds everything in the pushed files that comes from an original. */
 export async function checkPrivacy(
@@ -53,7 +53,8 @@ export async function checkPrivacy(
   ];
   const leaks: Leak[] = [];
   const pictures = new Set<string>();
-  for (const { file, bytes } of pushed) {
+  for (const owned of pushed) {
+    const { file, bytes } = owned;
     const hash = hashBytes(bytes);
     const part = await readPart(file, bytes);
     if (part.hasPicture) {
@@ -62,7 +63,7 @@ export async function checkPrivacy(
     if (hashes.has(hash)) {
       leaks.push({ file, kind: 'copy', found: 'the whole file is an original' });
     } else if (!allowed.files.has(hash)) {
-      leaks.push(...findUnchecked(file, hash, part), ...checks.flatMap((check) => check(part)));
+      leaks.push(...findUnchecked(file, hash, part), ...checks.flatMap((check) => check(part, owned)));
     }
   }
   return { leaks, pictures: [...pictures] };
@@ -71,13 +72,13 @@ export async function checkPrivacy(
 /** Checks each file with the allow lists that count for it. */
 function makeTextChecks(originals: Traces, { texts, lists }: Allowed): Check {
   const publicTexts = [...texts];
-  const checks = new Map<string | undefined, Check>();
-  return (part) => {
-    const template = templateFolderOf(part.file);
-    const check =
-      checks.get(template) ?? makeTextCheck(originals, findTraces([...publicTexts, ...linesFor(part.file, lists)]));
-    checks.set(template, check);
-    return check(part);
+  const checks = new Map<string, Check>();
+  return (part, owned) => {
+    const lines = linesFor(owned, lists);
+    const key = lines.join('\n');
+    const check = checks.get(key) ?? makeTextCheck(originals, findTraces([...publicTexts, ...lines]));
+    checks.set(key, check);
+    return check(part, owned);
   };
 }
 

@@ -3,22 +3,27 @@ import path from 'node:path';
 
 import { type DocumentRecord, readRecord } from '../inventory/document-record.ts';
 import { normalizeLabel } from '../inventory/group-documents.ts';
+import { casesFolder } from '../schema-files.ts';
+import { templatesFolder } from '../template-folder.ts';
 
 /** Shorter labels are units and the like. */
 const shortestLabel = 3;
 
 /**
- * The share of the fixed texts of a template that its layout has too. Fixed are those in more than one sample. Missing
- * when the template has too few samples to tell.
+ * The share of the fixed texts of a template, or of a schema without one, that its layout has too. Fixed are those in
+ * more than one sample or case. Missing when there are too few to tell.
  */
 export async function shareFixedTexts(
   workspace: string,
-  template: string,
+  name: string,
   layout: readonly DocumentRecord[],
 ): Promise<number | undefined> {
-  const folder = path.join(workspace, 'libs/generator/templates', template, 'samples');
-  const files = globSync('*/output.pdf', { cwd: folder });
-  const samples = await Promise.all(files.map(async (file) => readRecord(file, readFileSync(path.join(folder, file)))));
+  const ownSamples = globSync(`${templatesFolder}/${name}/samples/*/output.pdf`, { cwd: workspace });
+  const files =
+    ownSamples.length > 0 ? ownSamples : globSync(`${casesFolder}/${name}/*/document.pdf`, { cwd: workspace });
+  const samples = await Promise.all(
+    files.map(async (file) => readRecord(file, readFileSync(path.join(workspace, file)))),
+  );
   const counts = new Map<string, number>();
   const labelsOfSamples = samples.flatMap((sample) => [...listLabels([sample])]);
   for (const label of labelsOfSamples) {
