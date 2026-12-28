@@ -1,0 +1,4 @@
+{
+  "template": "invoice/stripe/0003",
+  "currency": "USD"
+}

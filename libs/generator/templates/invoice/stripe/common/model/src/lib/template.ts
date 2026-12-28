@@ -12,7 +12,7 @@ export interface InvoiceDesign {
   readonly version: string;
   /** When Stripe used the design, such as `from March 2025 on`. */
   readonly period: string;
-  /** The measures of the design, which the common styles need as custom properties. */
+  /** The measures that the common styles need as custom properties, and rules that change those styles. */
   readonly measures: string;
   /** Whether the column of the amounts is at least as wide as the amount due. */
   readonly isAmountAsWideAsTotal: boolean;
@@ -30,7 +30,7 @@ export function makeTemplate({
     id,
     inputSchema: makeInputSchema({ id, period }),
     body,
-    styles: `${measures}\n${styles}`,
+    styles: `${styles}\n${measures}`,
     fonts: inter,
     present: (input) => presentInvoice(input, isAmountAsWideAsTotal),
   };

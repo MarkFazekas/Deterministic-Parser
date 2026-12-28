@@ -105,6 +105,7 @@ describe('for the shell', () => {
         payOnline: false,
         footerReference: false,
         pricesExcludeTax: true,
+        reverseChargeNote: 'totals',
         bankInstructions: 'ach',
       },
       accentColor: '#0b7a75',

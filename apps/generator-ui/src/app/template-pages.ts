@@ -36,6 +36,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-stripe-0002-page');
     return library.stripe0002Form;
   },
+  'invoice/stripe/0003': async () => {
+    const library = await import('@generator/invoice-stripe-0003-page');
+    return library.stripe0003Form;
+  },
   'invoice/elopage/0001': async () => {
     const library = await import('@generator/invoice-elopage-0001-page');
     return library.elopageForm;
@@ -51,6 +55,10 @@ export const templatePages: TemplatePages = {
   'invoice/teachable/0001': async () => {
     const library = await import('@generator/invoice-teachable-0001-page');
     return library.teachableForm;
+  },
+  'invoice/hotmart/0001': async () => {
+    const library = await import('@generator/invoice-hotmart-0001-page');
+    return library.hotmartForm;
   },
   ...localPages,
 };

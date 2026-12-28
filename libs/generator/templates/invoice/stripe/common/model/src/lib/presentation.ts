@@ -7,6 +7,8 @@ import { type CurrencyCode, formatAmountDue, formatMoney } from './currency';
 import { formatLongDate } from './format';
 import type { InvoiceInput } from './input';
 
+const reverseChargeText = 'Tax to be paid on reverse charge basis';
+
 /** An item with its numbers as they are printed. */
 interface PrintedItem {
   readonly description: string;
@@ -60,6 +62,8 @@ export function presentInvoice(input: InvoiceInput, isAmountAsWideAsTotal: boole
       ],
       due,
       payOnline: settings.payOnline,
+      hasTaxColumn: input.reverseCharge && settings.reverseChargeNote === 'items',
+      reverseChargeText,
       pricesExcludeTax: settings.pricesExcludeTax,
       isAch: settings.bankInstructions === 'ach',
       isAmountAsWideAsTotal,
@@ -100,6 +104,9 @@ export function presentAmounts(input: InvoiceInput): PrintedAmounts {
               value: print(tax),
             },
           ]),
+      ...(input.reverseCharge && input.settings.reverseChargeNote === 'totals'
+        ? [{ name: reverseChargeText, value: '' }]
+        : []),
       { name: 'Total', value: print(total) },
     ],
     total: print(total),

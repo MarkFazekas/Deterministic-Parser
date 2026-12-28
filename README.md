@@ -196,7 +196,7 @@ A PDF from `render` uses the bundled free font even where the original, such as 
 
 ### Stripe
 
-`invoice/stripe/0001` copies the invoice that Stripe makes for the sellers who use it, as of December 2026, on US Letter. `invoice/stripe/0002` is an older design, until January 2025; both take the same fields. The seller is any company, so its name, logo and colour are fields too.
+`invoice/stripe/0001` copies the invoice that Stripe makes for the sellers who use it, as of December 2026, on US Letter. `invoice/stripe/0002` is the design of 2024 and `invoice/stripe/0003` that of 2023; all take the same fields. The seller is any company, so its name, logo and colour are fields too.
 
 ```json
 {
@@ -214,7 +214,7 @@ A PDF from `render` uses the bundled free font even where the original, such as 
 }
 ```
 
-A negative `unitCost` is a credit. An invoice has either a `taxRate`, which adds the lines of the tax to the totals, or `reverseCharge`, which prints 0% beside each item with a note. The settings are `rounding`, as in Wise Classic; `payOnline` and `footerReference`, which switch off a line that some originals do not have; `pricesExcludeTax`, which prints "(excl. tax)" above the prices; and `bankInstructions`, `ach` for a bank in the USA.
+A negative `unitCost` is a credit. An invoice has either a `taxRate`, which adds the lines of the tax to the totals, or `reverseCharge`, which prints 0% beside each item with a note. The settings are `rounding`, as in Wise Classic; `payOnline` and `footerReference`, which switch off a line that some originals do not have; `pricesExcludeTax`, which prints "(excl. tax)" above the prices; `reverseChargeNote`, which moves the note about the tax into the `totals`; and `bankInstructions`, `ach` for a bank in the USA.
 
 ### elopage
 
@@ -251,6 +251,10 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 ### Exotic India
 
 `invoice/exotic-india/0001` copies the invoice that the web shop Exotic India shows for an order, on A4. The seller is a field like the client. The first line of a `description` prints in bold and the others small below it. Amounts print as in the shop: whole ones without decimals, and euros with a comma. `discount` is what a coupon takes off. There is no tax, and there are no settings. [Standard](libs/generator/templates/invoice/exotic-india/0001/samples/standard/input.json) is an example.
+
+### Hotmart
+
+`invoice/hotmart/0001` copies the invoice of the sales platform Hotmart, on A4. The seller is a field like the client, so any company can use it. The invoice says "Amount is paid in full". `taxNote` prints a note such as "Reverse charge" below the totals, with an asterisk at the tax. `rounding` is that of Wise Classic, and `dateFormat` is `DD/MM/YYYY` by default. [Standard](libs/generator/templates/invoice/hotmart/0001/samples/standard/input.json) is an example.
 
 ### For scripts and AI
 

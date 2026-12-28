@@ -9,6 +9,7 @@ export const labels = {
   'settings.payOnline': 'Print “Pay online”',
   'settings.footerReference': 'Repeat the amount due on every page',
   'settings.pricesExcludeTax': 'Print “(excl. tax)” above the prices',
+  'settings.reverseChargeNote': 'Note about reverse charge',
   'settings.bankInstructions': 'Payment instructions',
   accentColor: 'Color of the top bar',
   logo: 'Logo',
