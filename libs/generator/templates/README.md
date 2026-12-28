@@ -1,6 +1,6 @@
 # Templates
 
-Each template version has two Nx projects in `<document type>/<name>/<version>`: the `model`, which the CLI uses too, and the `page`, its form in the UI. It never imports another template; see [ADR 0002](../../../docs/adr/0002-each-template-owns-its-whole-stack.md). The examples to follow are [`invoice/wise-web/0001`](invoice/wise-web/0001), and [`invoice/wise-classic/0001`](invoice/wise-classic/0001) for content side by side and a banner on every page. [`transaction-statement/card-payment/0001`](transaction-statement/card-payment/0001) is no invoice and has page numbers.
+Each template version has two Nx projects in `<document type>/<name>/<version>`: the `model`, which the CLI uses too, and the `page`, its form in the UI. It never imports another template; see [ADR 0002](../../../docs/adr/0002-each-template-owns-its-whole-stack.md). Versions of one template may share what is the same for the same reason, in `common` next to them: [Stripe](invoice/stripe/common) shares everything but the measures. A version that needs another field or calculation gets its own copy instead of a condition. The examples to follow are [`invoice/wise-web/0001`](invoice/wise-web/0001), and [`invoice/wise-classic/0001`](invoice/wise-classic/0001) for content side by side and a banner on every page. [`transaction-statement/card-payment/0001`](transaction-statement/card-payment/0001) is no invoice and has page numbers.
 
 ## Parts of a model
 

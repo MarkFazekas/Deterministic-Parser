@@ -1,17 +1,11 @@
-import type { Template } from '@generator/shared';
-import { inter } from '@generator/shared/inter';
+import { makeTemplate } from '@generator/invoice-stripe-model';
 
-import body from '../body.liquid';
-import styles from '../styles.css';
-import { type InvoiceInput, invoiceInputSchema, templateId } from './input';
-import { presentInvoice } from './presentation';
+import measures from '../measures.css';
 
-/** Invoice / Stripe / 0001, the design that Stripe gives the invoices of every seller. */
-export const stripe0001: Template<InvoiceInput> = {
-  id: templateId,
-  inputSchema: invoiceInputSchema,
-  body,
-  styles,
-  fonts: inter,
-  present: presentInvoice,
-};
+/** Invoice / Stripe / 0001, the design of today. */
+export const stripe0001 = makeTemplate({
+  version: '0001',
+  period: 'from March 2025 on, as of December 2026',
+  measures,
+  isAmountAsWideAsTotal: false,
+});

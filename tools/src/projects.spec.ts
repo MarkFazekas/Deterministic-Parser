@@ -48,9 +48,23 @@ describe('boundaryConstraints', () => {
     ).toStrictEqual([
       {
         sourceTag: 'template:invoice/example/0001',
-        onlyDependOnLibsWithTags: ['template:invoice/example/0001', 'type:shared', 'type:form'],
+        onlyDependOnLibsWithTags: [
+          'template:invoice/example/0001',
+          'template:invoice/example',
+          'type:shared',
+          'type:form',
+        ],
       },
     ]);
+  });
+
+  it('keeps what the versions of a template share away from each version', () => {
+    const common: Project = { root: 'c', type: 'model', template: 'template:invoice/example' };
+
+    expect(boundaryConstraints([common])).toContainEqual({
+      sourceTag: 'template:invoice/example',
+      onlyDependOnLibsWithTags: ['template:invoice/example', 'type:shared', 'type:form'],
+    });
   });
 
   it('keeps Angular and RxJS out of everything the CLI uses', () => {
