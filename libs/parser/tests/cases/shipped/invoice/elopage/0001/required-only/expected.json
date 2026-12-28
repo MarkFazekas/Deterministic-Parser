@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "elopage",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice",
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "total": "0.00",
+    "net_total": "0.00",
+    "vat_total": "0.00",
+    "vat_rates": [
+      {
+        "rate": "0.00",
+        "net": "0.00",
+        "vat": "0.00"
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "payment_notice",
+      "text": "We ask you to pay this invoice at the latest by the date of payment deadline above.\nYou have several options to pay. Click here to pay or click the link in the email to get redirected to the payment page."
+    },
+    {
+      "name": "page_numbers",
+      "text": "Page 1 / 1"
+    }
+  ]
+}

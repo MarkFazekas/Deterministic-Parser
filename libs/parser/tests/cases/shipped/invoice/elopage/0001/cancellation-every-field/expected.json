@@ -1,0 +1,93 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "elopage",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Cancellation invoice",
+    "shop": "brightwater-shop",
+    "seller": "Brightwater Courses Ltd\n14 Example Street\nSample City, 12345, Exampleland\nbilling@brightwater.example.com",
+    "seller_tax_number": "0000000000",
+    "seller_vat_ids": [
+      {
+        "vat_id": "XX000000000"
+      }
+    ],
+    "buyer": "Northfield Test Industries Inc.\nAlex Sample\nalex@northfield.example.com\n200 Sample Avenue\nTest Springs, 54321, Testland",
+    "buyer_vat_id": "ZZ00000000",
+    "invoice_number": "100-20000-2-0000431",
+    "issue_date": "2027-01-08",
+    "cancelled_invoice_number": "100-20000-2-0000417",
+    "cancelled_invoice_date": "2026-12-27",
+    "customer_id": "1000001",
+    "customer_email": "alex@northfield.example.com",
+    "items": [
+      {
+        "position": 1,
+        "description": "Woodworking basics (complete course)",
+        "quantity": "2",
+        "net_unit_price": "-1240.50",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "-1240.50",
+        "gross_amount": "-2481.00",
+        "details": "Online course, performance period: 27.12.2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "40.10",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "40.10",
+            "gross_amount": "40.10"
+          }
+        ]
+      }
+    ],
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "total": "-2440.90",
+    "net_total": "-2440.90",
+    "vat_total": "0.00",
+    "vat_rates": [
+      {
+        "rate": "0.00",
+        "net": "-2440.90",
+        "vat": "0.00"
+      }
+    ],
+    "payment_received_on": "2027-01-09",
+    "transaction_id": "1000000002",
+    "payment_method": "Credit card (**** **** **** 0002)",
+    "bank_recipient": "Brightwater Courses Ltd",
+    "bank_iban": "XX00 0000 0000 0000",
+    "bank_bic": "XXXXXXXX",
+    "payment_status": "Paid",
+    "payment_updated_on": "2027-01-09",
+    "payment_updated_at": "23:59:00"
+  },
+  "variable_texts": [
+    {
+      "name": "payment_notice",
+      "text": "We ask you to pay this invoice at the latest by the date of payment deadline above.\nYou have several options to pay. Click here to pay or click the link in the email to get redirected to the payment page."
+    },
+    {
+      "name": "page_numbers",
+      "text": "Page 1 / 2\nPage 2 / 2"
+    },
+    {
+      "name": "vat_notes",
+      "text": "* The customer pays the tax.\n** Recipient of the service is liable for VAT according to reverse charge mechanism. Valid VAT ID was applied, due to reverse charge mechanism the VAT\nwas set to 0,00, and the VAT amount of Testland (20.5%) of -500,40 € has been deducted."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "invalid_iban",
+      "message": "The IBAN is not valid: its check digits or its form are wrong. It is returned as it is printed.",
+      "page": 2
+    }
+  ]
+}

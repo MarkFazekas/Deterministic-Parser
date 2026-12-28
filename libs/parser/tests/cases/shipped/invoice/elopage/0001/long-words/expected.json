@@ -1,0 +1,89 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "elopage",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice",
+    "shop": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR\nRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR\nRRRRRRRRRRRRRRRRRRRRRR",
+    "seller": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS\nSSSSSSSSSSSSSSSSSSSSSSSS\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\nAAAAAAAAAAAAAAAAAAAAAAAA\neeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\neeeeeeeeeee",
+    "seller_tax_number": "1111111111111111111111111111111111111111111111111111111111111111111111111111111\n11111111111",
+    "seller_vat_ids": [
+      {
+        "vat_id": "2222222222222222222222222222222222222222222222222222222222222222222222222222222\n22222222222"
+      }
+    ],
+    "buyer": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC\nCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC\ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\ncccccccccccccccccccccccccccccccccccc\nmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm\nmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm\nmmmm\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "buyer_vat_id": "3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333\n333333333333333333333333333333333333",
+    "invoice_number": "5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555\n555555555555555555555555555555555555555555555555555555555555555555",
+    "issue_date": "2026-12-27",
+    "customer_id": "4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444\n444444444444444444444444444444444444444444444444444444444444444444",
+    "customer_email": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm\nmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm\nmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+    "items": [
+      {
+        "position": 1,
+        "description": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\nWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\nWWWWWWWWWWWWWWWWWWWWWW",
+        "quantity": "888888888.888888",
+        "net_unit_price": "888888888888.888888",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "888888888888.89",
+        "gross_amount": "790123456790122665876.54",
+        "details": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT\nTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount\n(DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD\nDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD\nDDD)",
+            "quantity": "1",
+            "net_unit_price": "-888888888888.88",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-888888888888.88",
+            "gross_amount": "-888888888888.88"
+          }
+        ]
+      }
+    ],
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "total": "790123455901233776987.66",
+    "net_total": "790123455901233776987.66",
+    "vat_total": "0.00",
+    "vat_rates": [
+      {
+        "rate": "0.00",
+        "net": "790123455901233776987.66",
+        "vat": "0.00"
+      }
+    ],
+    "payment_received_on": "2026-12-27",
+    "transaction_id": "6666666666666666666666666666666\n6666666666666666666666666666666\n6666666666666666666666666666",
+    "payment_method": "MMMMMMMMMMMMMMMMMMMM\nMMMMMMMMMMMMMMMMMMMM\nMMMMMMMMMMMMMMMMMMMM\nMMMMMMMMMMMMMMMMMMMM\nMMMMMMMMMM (**** **** **** 0002)",
+    "bank_recipient": "PPPPPPPPPPPPPPPPPPPPPPPPP\nPPPPPPPPPPPPPPPPPPPPPPPPP\nPPPPPPPPPPPPPPPPPPPPPPPPP\nPPPPPPPPPPPPPPP",
+    "bank_iban": "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII\nIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "bank_bic": "BBBBBBBBBBBBBBBBBBBBBBBBB\nBBBBBBBBBBBBBBBBBBBBBBBBB\nBBBBBBBBBBBBBBBBBBBBBBBBB\nBBBBBBBBBBBBBBB",
+    "payment_status": "Paid"
+  },
+  "variable_texts": [
+    {
+      "name": "payment_notice",
+      "text": "We ask you to pay this invoice at the latest by the date of payment deadline above.\nYou have several options to pay. Click here to pay or click the link in the email to get redirected to the payment page."
+    },
+    {
+      "name": "page_numbers",
+      "text": "Page 1 / 2\nPage 2 / 2"
+    },
+    {
+      "name": "vat_notes",
+      "text": "*\nNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN\nNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN\n** Recipient of the service is liable for VAT according to reverse charge mechanism. Valid VAT ID was applied, due to reverse charge mechanism the VAT\nwas set to 0,00, and the VAT amount of\nLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL\nLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL (100.123456%) of 791.098.910.714.951.204.159,38 € has been deducted."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "invalid_iban",
+      "message": "The IBAN is not valid: its check digits or its form are wrong. It is returned as it is printed.",
+      "page": 2
+    }
+  ]
+}
