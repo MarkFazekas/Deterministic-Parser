@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from deterministic_parser.extraction import FilledField
 from deterministic_parser.layout import PageLayout
-from deterministic_parser.result import Box, FormField, Leftover, ParseWarning, VariableText
+from deterministic_parser.result import FormField, Leftover, ParseWarning, VariableText
 from deterministic_parser.text import SchemaError, Text
 from deterministic_parser.wording import split_where
 
@@ -111,5 +111,4 @@ def _describe(layout: PageLayout, claimed: bytearray) -> Iterator[Leftover]:
 
     for run in split_where(is_apart, unclaimed):
         text = Text(layout, unclaimed[run.start : run.stop])
-        box = Box(left=text.left, top=text.top, right=text.right, bottom=text.bottom)
-        yield Leftover(text=text.text, page=text.page, box=box)
+        yield Leftover(text=text.text, page=text.page, box=text.box)

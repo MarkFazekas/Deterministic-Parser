@@ -99,6 +99,41 @@ def test_visible_text_is_offered(make_library: MakeLibrary, drawing: bytes) -> N
     assert answer.warnings == ()
 
 
+FRAME = b" 0 g 5 5 585 832 re 10 10 575 822 re f* "
+GLYPH_FONT = (
+    b"/Font << /F1 << /Type /Font /Subtype /Type3 /FontBBox [0 0 1 1] /FontMatrix [1 0 0 1 0 0] "
+    b"/CharProcs << /a 1000 0 R >> /Encoding << /Differences [97 /a] >> /FirstChar 97 /LastChar 97 /Widths [10] "
+    b"/Resources << >> /ToUnicode 1001 0 R >> >>"
+)
+GLYPH_NAMES = (
+    b"/CIDInit /ProcSet findresource begin begincmap 1 begincodespacerange <00> <FF> endcodespacerange "
+    b"1 beginbfchar <61> <0041> endbfchar endcmap end"
+)
+
+
+def test_frame_around_the_page_hides_nothing(make_library: MakeLibrary) -> None:
+    # A picture of the page is too coarse for text of this size.
+    pdf = make_pdf(draw_text(50, 100, "Tiny", 0.2) + FRAME)
+
+    assert parse_as(Complete, pdf, make_library({"first": READ_ALL})).warnings == ()
+
+
+def test_coarse_picture_proves_nothing(make_library: MakeLibrary) -> None:
+    pdf = make_pdf(b"1 g " + SECRET).replace(b"/MediaBox [0 0 595 842]", b"/MediaBox [0 0 9000 9000]")
+
+    assert parse_as(Complete, pdf, make_library({"first": READ_ALL})).warnings == ()
+
+
+@pytest.mark.parametrize("after", [b"", FRAME, b" 1 g 0 0 595 842 re f"], ids=["alone", "in a frame", "under white"])
+def test_drawn_glyphs_are_visible(make_library: MakeLibrary, after: bytes) -> None:
+    # The glyph is drawn far above the place that its font states.
+    glyph = make_stream(b"10 0 0 0 1 1 d1 0 5 10 4 re f")
+    drawing = b"0 g BT /F1 1 Tf 50 600 Td (a) Tj ET" + after
+    pdf = make_pdf(drawing, resources=GLYPH_FONT, extra={1000: glyph, 1001: make_stream(GLYPH_NAMES)})
+
+    assert parse_as(Complete, pdf, make_library({"first": READ_ALL})).warnings == ()
+
+
 def test_only_invisible_text_is_no_readable_text() -> None:
     answer = parse_pdf(make_pdf(b"3 Tr " + SECRET))
 

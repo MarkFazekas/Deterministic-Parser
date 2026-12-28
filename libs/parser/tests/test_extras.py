@@ -14,13 +14,19 @@ if TYPE_CHECKING:
 READ_ALL = 'document.data.read("text", page)'
 FONT = b"/Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >>"
 APPEARANCE = make_stream(b"BT /F1 10 Tf 2 2 Td (Added later) Tj ET", FORM + FONT)
+SHOWN_VALUE = make_stream(b"BT /F1 10 Tf 2 2 Td (An) Tj (n) Tj ET", FORM + FONT)
 PLACE = b"/Rect [100 700 200 720]"
 PLACE_BOX = Box(left=100, top=122, right=200, bottom=142)
 
 
+# The font is not in the resources, so that a viewer takes a similar one.
+OWN_FONT = make_stream(b"BT /Helv 10 Tf 2 2 Td (Added later) Tj ET", FORM)
+CHECK_MARK = make_stream(b"BT /F1 10 Tf (4) Tj ET", FORM + FONT)
+
+
 def make_annotated_pdf(entries: bytes, appearance: bytes = APPEARANCE, drawing: bytes = HELLO) -> bytes:
     annotation = b"<< /Type /Annot %b %b >>" % (PLACE, entries)
-    return make_pdf(drawing, page=b"/Annots [1000 0 R]", extra={1000: annotation, 1001: appearance})
+    return make_pdf(drawing, page=b"/Annots [1000 0 R]", extra={1000: annotation, 1001: appearance, 1002: OWN_FONT})
 
 
 def make_form_pdf(field: bytes, drawing: bytes = HELLO) -> bytes:
@@ -31,14 +37,21 @@ def make_form_pdf(field: bytes, drawing: bytes = HELLO) -> bytes:
         drawing,
         page=b"/Annots [1000 0 R]",
         catalog=form,
-        extra={1000: body, 1001: APPEARANCE, 1002: b"<< /T (form) >>", 1003: make_stream(b"In a stream")},
+        extra={
+            1000: body,
+            1001: APPEARANCE,
+            1002: b"<< /T (form) >>",
+            1003: make_stream(b"In a stream"),
+            1004: SHOWN_VALUE,
+            1005: CHECK_MARK,
+        },
     )
 
 
 @pytest.mark.parametrize(
     ("field", "name", "text"),
     [
-        (b"/FT /Tx /T (customer) /V (Ann) /AP << /N 1001 0 R >>", "customer", "Ann"),
+        (b"/FT /Tx /T (customer) /V (Ann) /AP << /N 1004 0 R >>", "customer", "Ann"),
         (
             b"/FT /Tx /T (customer) /V <FEFF00C1> /Parent 1002 0 R",
             "form.customer",
@@ -46,7 +59,7 @@ def make_form_pdf(field: bytes, drawing: bytes = HELLO) -> bytes:
         ),
         (b"/FT /Ch /T (country) /V (hu) /Opt [[(at) (Austria)] [(hu) (Hungary)]]", "country", "Hungary"),
         (b"/FT /Ch /T (days) /V [(Mon) (Tue)] /Opt [(Mon) (Tue)]", "days", "Mon\nTue"),
-        (b"/FT /Btn /T (agreed) /AS /Yes /V /Yes", "agreed", "Yes"),
+        (b"/FT /Btn /T (agreed) /AS /Yes /V /Yes /AP << /N << /Yes 1005 0 R >> >>", "agreed", "Yes"),
         (b"/FT /Tx /T (long) /V 1003 0 R", "long", "In a stream"),
     ],
     ids=["text", "name with a parent", "choice", "several choices", "check box", "stream"],
@@ -59,6 +72,18 @@ def test_filled_form_field(make_library: MakeLibrary, field: bytes, name: str, t
 
     assert answer.form_fields == (FormField(name=name, text=text, page=1, box=PLACE_BOX),)
     assert answer.leftovers == ()
+
+
+@pytest.mark.parametrize("kind", [b"/FT /Tx", b"/FT /Ch /Opt [(Ann) (Bob)]"], ids=["text", "choice"])
+def test_field_that_shows_something_else_prevents_a_success(make_library: MakeLibrary, kind: bytes) -> None:
+    pdf = make_form_pdf(kind + b" /T (customer) /V (Ann) /AP << /N 1001 0 R >>")
+    body = 'document.data.read("text", page, document.form_field("customer"))'
+
+    answer = parse_as(Incomplete, pdf, make_library({"first": body}))
+
+    assert answer.form_fields == ()
+    leftover = only(answer.leftovers)
+    assert (leftover.text, leftover.box) == ("Added later", PLACE_BOX)
 
 
 def test_schema_can_claim_a_form_field_once(make_library: MakeLibrary) -> None:
@@ -92,11 +117,12 @@ def test_form_field_cannot_be_claimed_twice(make_library: MakeLibrary) -> None:
         b"/FT /Tx /T (customer)",
         b"/FT /Tx /T (customer) /V ( )",
         b"/FT /Btn /T (agreed) /AS /Off /V /Off",
+        b"/FT /Btn /T (agreed) /AS /Off /AP << /N << /Off 1005 0 R >> >>",
         b"/FT /Btn /T (send) /Ff 65536 /V /Yes",
         b"/FT /Tx /T (customer) /V (Ann) /F 2 /AP << /N 1001 0 R >>",
         b"/FT /Sig /T (signature)",
     ],
-    ids=["empty", "blank", "not checked", "button", "hidden", "not signed"],
+    ids=["empty", "blank", "not checked", "box of a font", "button", "hidden", "not signed"],
 )
 def test_field_without_visible_content_blocks_nothing(make_library: MakeLibrary, field: bytes) -> None:
     parse_as(Complete, make_form_pdf(field), make_library({"first": READ_ALL}))
@@ -130,8 +156,24 @@ def test_page_with_only_form_fields_has_readable_text(make_library: MakeLibrary)
         b"/Subtype /Stamp /AS /On /AP << /N << /On 1001 0 R >> >>",
         b"/Subtype /Widget /FT /Sig /AP << /N 1001 0 R >>",
         b"/Subtype /Widget /FT /Btn /Ff 65536 /AP << /N 1001 0 R >>",
+        b"/Subtype /Widget /FT /Btn /Ff 65536 /MK << /CA (Added later) >>",
+        b"/Subtype /FreeText /RC (<body><p>Added <b>later</b></p></body>)",
+        b"/Subtype /Line /Cap true /Contents (Added later)",
+        b"/Subtype /Redact /OverlayText (Added later)",
+        b"/Subtype /Stamp /AP << /N 1002 0 R >>",
     ],
-    ids=["text box", "text box without a drawing", "stamp", "signature", "button"],
+    ids=[
+        "text box",
+        "text box without a drawing",
+        "stamp",
+        "signature",
+        "button",
+        "caption",
+        "formatted",
+        "line",
+        "redaction",
+        "own font",
+    ],
 )
 def test_text_of_an_annotation_prevents_a_success(make_library: MakeLibrary, entries: bytes) -> None:
     answer = parse_as(Incomplete, make_annotated_pdf(entries), make_library({"first": READ_ALL}))
@@ -148,12 +190,21 @@ def test_text_of_an_annotation_prevents_a_success(make_library: MakeLibrary, ent
         (b"/Subtype /Popup /AP << /N 1001 0 R >>", APPEARANCE),
         (b"/Subtype /Highlight /Contents (A note) /AP << /N 1001 0 R >>", make_stream(b"0 0 9 9 re f", FORM)),
         (b"/Subtype /Text /Contents (A note)", APPEARANCE),
+        (b"/Subtype /Line /Contents (A note)", APPEARANCE),
         (b"/Subtype /FreeText /AP << /N 1001 0 R >>", make_stream(b"BT 3 Tr /F1 9 Tf (no) Tj ET", FORM + FONT)),
     ],
-    ids=["hidden", "popup", "highlight", "note", "invisible text"],
+    ids=["hidden", "popup", "highlight", "note", "line", "invisible text"],
 )
 def test_annotation_without_text_blocks_nothing(make_library: MakeLibrary, entries: bytes, appearance: bytes) -> None:
     parse_as(Complete, make_annotated_pdf(entries, appearance), make_library({"first": READ_ALL}))
+
+
+def test_annotation_without_a_font_prevents_a_success(make_library: MakeLibrary) -> None:
+    pdf = make_annotated_pdf(b"/Subtype /Stamp /AP << /N 1001 0 R >>", make_stream(b"BT (Lost) Tj ET", FORM))
+
+    answer = parse_as(Incomplete, pdf, make_library({"first": READ_ALL}))
+
+    assert set(only(answer.leftovers).text) == {"\N{REPLACEMENT CHARACTER}"}
 
 
 def test_page_with_only_a_text_box_has_readable_text() -> None:

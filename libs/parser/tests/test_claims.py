@@ -133,6 +133,26 @@ def test_memory_limit_is_no_fault_of_the_schema(make_library: MakeLibrary) -> No
     assert_unreadable(NAME_AND_TOTAL, UnreadableReason.TOO_MUCH_MEMORY, library)
 
 
+def test_leaving_the_program_only_fails_the_schema(make_library: MakeLibrary) -> None:
+    library = make_library({"first": "raise SystemExit(3)", "second": READ_ALL})
+
+    assert parse_as(Complete, NAME_AND_TOTAL, library).schema_version.name == "second"
+
+
+@pytest.mark.parametrize("kind", ["float", "tuple[float | None, ...]", "Rate", "dict[str, Rate]"])
+def test_model_with_a_float_is_refused(make_library: MakeLibrary, tmp_path: Path, kind: str) -> None:
+    library = make_library({"first": READ_ALL})
+    path = only(tuple(tmp_path.glob("*/note/first/v0001/schema.py")))
+    code = path.read_text().replace(
+        "class Data(Base):", f"class Rate(BaseModel):\n    rate: float\nclass Data(Base):\n    odd: {kind} = 0"
+    )
+    path.write_text(code)
+
+    answer = parse_as(Incomplete, NAME_AND_TOTAL, library)
+
+    assert "a float cannot hold" in str(answer.failure)
+
+
 def test_error_does_not_stop_other_schemas(make_library: MakeLibrary) -> None:
     library = make_library({"first": "raise RuntimeError", "second": READ_ALL})
 

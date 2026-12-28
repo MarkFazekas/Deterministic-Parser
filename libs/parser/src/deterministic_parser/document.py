@@ -112,8 +112,15 @@ class Document:
             return False
         self._progress.claim([text])
         if not label.is_known(text.text):
-            message = f'"{text.text}" is not a known wording of the label "{label.role}"; its place says what it is.'
-            self.warn("unknown_label", message, text.page)
+            warning = ParseWarning(
+                code="unknown_label",
+                message=f'"{text.text}" is not a known wording of the label "{label.role}"; its place says what it is.',
+                page=text.page,
+                label=label.role,
+                text=text.text,
+                box=text.box,
+            )
+            self._progress.warnings.append(warning)
         return True
 
     def fixed_text(self, region: Text, wording: str) -> bool:

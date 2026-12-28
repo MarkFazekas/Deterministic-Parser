@@ -10,15 +10,16 @@ from pdfplumber.utils.exceptions import PdfminerException
 from deterministic_parser.extraction.content import PageContent
 from deterministic_parser.extraction.extras import read_annotations, read_field, walk_fields
 from deterministic_parser.extraction.geometry import find_frame
+from deterministic_parser.extraction.pdfium import SecondOpinion
 from deterministic_parser.extraction.records import ExtractedDocument, ExtractedPage, FilledField
 from deterministic_parser.extraction.strictness import check_pages, strict
-from deterministic_parser.extraction.visibility import PictureMaker
-from deterministic_parser.result import Leftover, UnreadableReason
+from deterministic_parser.result import UnreadableReason
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
     from deterministic_parser.extraction.extras import Annotation
+    from deterministic_parser.result import Leftover
 
 
 class ExtractionError(Exception):
@@ -57,17 +58,21 @@ def _read(pdf: bytes, max_pages: int) -> ExtractedDocument:
             raise ExtractionError(UnreadableReason.DAMAGED)
         if len(pages) > max_pages:
             raise ExtractionError(UnreadableReason.TOO_MANY_PAGES)
+        opinion = SecondOpinion(pdf)
+        # pdfminer.six leaves out a page that does not say that it is one.
+        if len(pages) != opinion.page_count:
+            raise ExtractionError(UnreadableReason.DAMAGED)
         with strict():
             check_pages(pages)
-        return _DocumentReader(document, PictureMaker(pdf)).read()
+        return _DocumentReader(document, opinion).read()
 
 
 class _DocumentReader:
     """Reads the pages one after another."""
 
-    def __init__(self, document: pdfplumber.pdf.PDF, pictures: PictureMaker) -> None:
+    def __init__(self, document: pdfplumber.pdf.PDF, opinion: SecondOpinion) -> None:
         self._document = document
-        self._pictures = pictures
+        self._opinion = opinion
         self._fields: dict[object, FilledField] = {}
 
     def read(self) -> ExtractedDocument:
@@ -86,21 +91,21 @@ class _DocumentReader:
             self._fields.setdefault((filled.name, filled.text, place), filled)
 
     def _read_page(self, page: pdfplumber.page.Page) -> ExtractedPage:
-        number, frame = page.page_number, find_frame(page.page_obj)
-        drawn = PageContent(page.layout, frame, self._pictures)
-        pattern_texts = getattr(page.layout, "pattern_texts", ())
+        number = page.page_number
+        frame = find_frame(page.page_obj)
+        drawn = PageContent(page.layout, frame, self._opinion)
         # Its objects take far more memory than the characters.
         page.close()
         annotations = list(read_annotations(page.page_obj.annots, number, frame))
-        patterns = [Leftover(text=text, page=number, box=frame.area.box) for text in pattern_texts if text]
+        links = [annotation.read_link() for annotation in annotations if annotation.kind == "Link"]
         return ExtractedPage(
             number=number,
             characters=drawn.readable,
             undecodable=drawn.undecodable,
-            outside_content=(*patterns, *self._read_annotations(annotations)),
+            outside_content=(*drawn.pattern_texts, *self._read_annotations(annotations)),
             invisible_count=drawn.invisible_count,
             images=drawn.images,
-            links=tuple(annotation.read_link() for annotation in annotations if annotation.kind == "Link"),
+            links=tuple(links),
         )
 
     def _read_annotations(self, annotations: list[Annotation]) -> Iterator[Leftover]:
@@ -109,6 +114,6 @@ class _DocumentReader:
                 continue
             filled = read_field(annotation.entries, annotation.page, annotation.box)
             self._add_field(filled)
-            text = None if filled else annotation.read_text(self._document.rsrcmgr)
+            text = annotation.read_text(self._document.rsrcmgr, filled)
             if text is not None:
                 yield text

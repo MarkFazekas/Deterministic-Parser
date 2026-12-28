@@ -1,5 +1,6 @@
 """Reads what lies on top of the content of a page: links, form fields and other annotations."""
 
+import re
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
@@ -10,6 +11,7 @@ from pdfminer.utils import decode_text
 from deterministic_parser.extraction.interpreter import collect_text
 from deterministic_parser.extraction.records import FilledField
 from deterministic_parser.result import Leftover, Link
+from deterministic_parser.wording import squash
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -27,6 +29,7 @@ NO_VIEW_FLAG = 32
 PUSH_BUTTON_FLAG = 65536
 # More levels than any form has; it stops a field that is its own parent.
 MAX_FIELD_DEPTH = 32
+MARKUP = re.compile("<[^>]*>")
 
 
 @dataclass(frozen=True, slots=True)
@@ -46,56 +49,82 @@ class Annotation:
     def is_visible(self) -> bool:
         """Tells whether a viewer shows it."""
         flags = int_value(self.entries.get("F", 0))
-        return not flags & (HIDDEN_FLAG | NO_VIEW_FLAG) and self.kind != "Popup"
+        is_hidden = flags & HIDDEN_FLAG or flags & NO_VIEW_FLAG
+        return not is_hidden and self.kind != "Popup"
 
     def read_link(self) -> Link:
         """Reads where a link leads."""
         action = dict_value(self.entries.get("A", {}))
         address = resolve1(action.get("URI"))
-        return Link(page=self.page, box=self.box, url=decode_text(address) if isinstance(address, bytes) else None)
+        url = decode_text(address) if isinstance(address, bytes) else None
+        return Link(page=self.page, box=self.box, url=url)
 
-    def read_text(self, manager: PDFResourceManager) -> Leftover | None:
-        """Reads the text that the annotation shows and that is not part of the content of the page."""
+    def read_text(self, manager: PDFResourceManager, filled: FilledField | None) -> Leftover | None:
+        """Reads the text that the annotation shows, unless it is the content of its form field."""
         appearance = self._find_appearance()
-        text = ""
-        if appearance:
-            text = collect_text(manager, appearance, {})
-        elif self.kind == "FreeText":
-            # A viewer draws it from the text itself.
-            text = _read_text(self.entries.get("Contents"))
-        return Leftover(text=text, page=self.page, box=self.box) if text.strip() else None
+        text = self._read_own_text() if appearance is None else collect_text(manager, appearance, {})
+        shown = squash(text)
+        if not shown or self._is_mark(shown):
+            return None
+        if filled is not None and squash(filled.text) == shown:
+            return None
+        return Leftover(text=text, page=self.page, box=self.box)
 
     def _find_appearance(self) -> PDFStream | None:
-        appearance = resolve1(dict_value(self.entries.get("AP", {})).get("N"))
+        appearances = dict_value(self.entries.get("AP", {}))
+        appearance = resolve1(appearances.get("N"))
         if isinstance(appearance, dict):
-            appearance = resolve1(appearance.get(_read_name(self.entries.get("AS"))))
+            state = _read_name(self.entries.get("AS"))
+            appearance = resolve1(appearance.get(state))
         return appearance if isinstance(appearance, PDFStream) else None
+
+    def _read_own_text(self) -> str:
+        """Reads the text that a viewer draws by itself when the PDF has no drawing of the annotation."""
+        entries = self.entries
+        if self.kind == "FreeText":
+            return _read_text(entries.get("Contents")) or MARKUP.sub("", _read_text(entries.get("RC")))
+        if self.kind == "Line" and resolve1(entries.get("Cap")):
+            return _read_text(entries.get("Contents"))
+        if self.kind == "Redact":
+            return _read_text(entries.get("OverlayText"))
+        if _is_push_button(entries):
+            look = dict_value(entries.get("MK", {}))
+            return _read_text(look.get("CA"))
+        return ""
+
+    def _is_mark(self, shown: str) -> bool:
+        """Tells whether it is only the mark or the empty box of a check box, which many fonts have as a letter."""
+        is_check_box = _read_kind(self.entries) == "Btn" and not _is_push_button(self.entries)
+        return is_check_box and len(shown) == 1
 
 
 def read_annotations(references: object, page: int, frame: Frame) -> Iterator[Annotation]:
     """Reads the annotations of a page."""
     for reference in list_value(references or []):
         entries = dict_value(reference)
+        corners = list_value(entries.get("Rect", []))
         # An annotation without a place is not shown.
-        if len(list_value(entries.get("Rect", []))) == CORNER_NUMBERS:
-            yield Annotation(entries, page, frame.place_raw(entries["Rect"]).box)
+        if len(corners) == CORNER_NUMBERS:
+            yield Annotation(entries, page, frame.place_raw(corners).box)
 
 
 def read_field(entries: Dictionary, page: int | None = None, box: Box | None = None) -> FilledField | None:
     """Reads a form field, unless it is empty or cannot be filled."""
-    kind = _read_name(_inherit(entries, "FT"))
-    if kind == "Btn":
-        text = _read_button(entries)
+    kind = _read_kind(entries)
+    text = ""
+    if kind == "Btn" and not _is_push_button(entries):
+        text = _read_check_box(entries)
     elif kind in {"Tx", "Ch"}:
         text = _read_values(entries)
-    else:
-        text = ""
-    return FilledField(_read_field_name(entries), text, page, box) if text.strip() else None
+    if not text.strip():
+        return None
+    return FilledField(_read_field_name(entries), text, page, box)
 
 
 def walk_fields(form: object) -> Iterator[Dictionary]:
     """Finds the fields of a document that have no fields below them."""
-    waiting = list(list_value(dict_value(form).get("Fields", [])))
+    fields = dict_value(form).get("Fields", [])
+    waiting = list(list_value(fields))
     seen: set[int] = set()
     while waiting:
         reference = waiting.pop(0)
@@ -110,30 +139,47 @@ def walk_fields(form: object) -> Iterator[Dictionary]:
             yield entries
 
 
-def _read_button(entries: Dictionary) -> str:
-    if int_value(_inherit(entries, "Ff") or 0) & PUSH_BUTTON_FLAG:
-        return ""
-    state = _read_name(entries.get("AS") or _inherit(entries, "V"))
-    return "" if state == "Off" else state
+def _read_kind(entries: Dictionary) -> str:
+    return _read_name(_inherit(entries, "FT"))
+
+
+def _is_push_button(entries: Dictionary) -> bool:
+    flags = int_value(_inherit(entries, "Ff") or 0)
+    return _read_kind(entries) == "Btn" and bool(flags & PUSH_BUTTON_FLAG)
+
+
+def _read_check_box(entries: Dictionary) -> str:
+    state = entries.get("AS") or _inherit(entries, "V")
+    name = _read_name(state)
+    return "" if name == "Off" else name
 
 
 def _read_values(entries: Dictionary) -> str:
     stored = _inherit(entries, "V")
     chosen = stored if isinstance(stored, list) else [stored]
-    # A choice may show another text than the one it stores.
-    options = [list_value(option) for option in _inherit(entries, "Opt") or [] if isinstance(resolve1(option), list)]
-    shown = {_read_text(option[0]): _read_text(option[1]) for option in options if len(option) > 1}
+    shown = dict(_read_options(entries))
     texts = [_read_text(choice) for choice in chosen]
     return "\n".join(shown.get(text, text) for text in texts)
 
 
+def _read_options(entries: Dictionary) -> Iterator[tuple[str, str]]:
+    """Reads the choices that show another text than the one they store."""
+    for reference in _inherit(entries, "Opt") or []:
+        option = resolve1(reference)
+        if isinstance(option, list) and len(option) > 1:
+            yield _read_text(option[0]), _read_text(option[1])
+
+
 def _read_field_name(entries: Dictionary) -> str:
-    names = [_read_text(level["T"]) for level in _climb(entries) if "T" in level]
-    return ".".join(reversed(names))
+    levels = [level for level in _climb(entries) if "T" in level]
+    return ".".join(_read_text(level["T"]) for level in reversed(levels))
 
 
 def _inherit(entries: Dictionary, key: str) -> Any:  # noqa: ANN401 -- a PDF may have anything there
-    return next((resolve1(level[key]) for level in _climb(entries) if key in level), None)
+    for level in _climb(entries):
+        if key in level:
+            return resolve1(level[key])
+    return None
 
 
 def _climb(entries: Dictionary) -> Iterator[Dictionary]:

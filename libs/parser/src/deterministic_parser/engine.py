@@ -89,7 +89,7 @@ def _try_candidates(laid_out: LaidOutDocument, library: SchemaLibrary) -> Iterat
         # A check that raises an error cannot rule the file out, and the error must not stay unnoticed.
         try:
             is_match = type_entry.might_match(first_page)
-        except Exception as error:  # noqa: BLE001 -- the code of a document type may raise anything
+        except (Exception, SystemExit) as error:  # noqa: BLE001 -- the code of a document type may raise anything
             yield from (_give_up(entry, Progress(laid_out), error) for entry in type_entry.schemas)
         else:
             attempts = (_try_schema(entry, laid_out, first_page) for entry in type_entry.schemas if is_match)
@@ -107,7 +107,7 @@ def _try_schema(entry: SchemaEntry, laid_out: LaidOutDocument, first_page: Text)
     progress = Progress(laid_out)
     try:
         return _read(entry, laid_out, progress) if entry.might_match(first_page) else None
-    except Exception as error:  # noqa: BLE001 -- the code of a schema may raise anything
+    except (Exception, SystemExit) as error:  # noqa: BLE001 -- the code of a schema may raise anything
         return _give_up(entry, progress, error)
 
 
@@ -121,7 +121,7 @@ def _read(entry: SchemaEntry, laid_out: LaidOutDocument, progress: Progress) -> 
     return Attempt(entry.version, progress, data)
 
 
-def _give_up(entry: SchemaEntry, progress: Progress, error: Exception) -> Attempt:
+def _give_up(entry: SchemaEntry, progress: Progress, error: Exception | SystemExit) -> Attempt:
     if isinstance(error, MemoryError):
         # It is a limit of the file and not a fault of the schema.
         raise error

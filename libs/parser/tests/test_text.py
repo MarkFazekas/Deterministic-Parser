@@ -43,6 +43,9 @@ def test_unknown_wording_at_a_certain_place_is_a_label(make_library: MakeLibrary
     assert (warning.code, warning.page) == ("unknown_label", 1)
     assert '"Pay until"' in warning.message
     assert '"due date"' in warning.message
+    assert (warning.label, warning.text) == ("due date", "Pay until")
+    assert warning.box is not None
+    assert list(warning.box.model_dump().values()) == pytest.approx([50, 92.07, 90.02, 102.07])
 
 
 def test_known_wording_causes_no_warning(make_library: MakeLibrary) -> None:

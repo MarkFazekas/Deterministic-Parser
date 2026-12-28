@@ -4,7 +4,9 @@ import re
 from dataclasses import dataclass
 from importlib import import_module
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, TypeAliasType, get_args
+
+from pydantic import BaseModel
 
 from deterministic_parser.result import SchemaVersion
 from deterministic_parser.schema import DocumentType, Schema
@@ -51,6 +53,7 @@ class SchemaEntry:
         if not isinstance(schema, Schema) or not issubclass(schema.model, parent):
             message = f"SCHEMA must be a Schema whose model inherits from {parent.__name__}"
             raise SchemaError(message)
+        _refuse_floats(schema.model)
         return schema
 
     def _load(self, module: str) -> ModuleType:
@@ -91,6 +94,29 @@ class SchemaLibrary:
                     for version in _list_folders(name)
                 )
                 yield TypeEntry(package, tuple(schemas))
+
+
+def _refuse_floats(model: type[BaseModel]) -> None:
+    """Looks through a model and everything that its fields can hold."""
+    waiting: list[object] = [model]
+    seen: list[object] = []
+    while waiting:
+        kind = waiting.pop()
+        if kind is float:
+            message = f"{model.__name__} has a field of the type float; a float cannot hold most amounts exactly"
+            raise SchemaError(message)
+        if kind not in seen:
+            seen.append(kind)
+            waiting += _list_parts(kind)
+
+
+def _list_parts(kind: object) -> list[object]:
+    """Lists the types in a type, such as those of the fields of a model or of the rows in a list."""
+    if isinstance(kind, type) and issubclass(kind, BaseModel):
+        return [field.annotation for field in kind.model_fields.values()]
+    if isinstance(kind, TypeAliasType):
+        return [kind.__value__]
+    return list(get_args(kind))
 
 
 def _load_type(package: str) -> DocumentType:

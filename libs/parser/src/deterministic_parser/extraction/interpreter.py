@@ -1,16 +1,21 @@
 """Extends how pdfplumber runs the drawing commands of a page, for what it does not report itself.
 
-It keeps the render mode of a character, which says whether the character is drawn at all, and finds text in tiling
-patterns, which pdfminer.six does not draw.
+pdfminer.six leaves out text without a word: a string without a font, codes that it does not know, and tiling patterns.
+All of it is noted here, so that such a page is never complete. It also forgets how a character was drawn, which says
+whether anybody can see it.
 """
 
+from dataclasses import dataclass
 from math import copysign, hypot
 from typing import TYPE_CHECKING, Any
 
+from pdfminer.cmapdb import IdentityCMap, IdentityCMapByte
+from pdfminer.layout import LTRect
 from pdfminer.pdfdevice import PDFTextDevice
-from pdfminer.pdffont import PDFUnicodeNotDefined
+from pdfminer.pdffont import PDFCIDFont, PDFType3Font, PDFUnicodeNotDefined
 from pdfminer.pdfinterp import PDFPageInterpreter, PDFResourceManager
-from pdfminer.pdftypes import PDFStream, dict_value, resolve1
+from pdfminer.pdftypes import PDFObjRef, PDFStream, dict_value, list_value, num_value, resolve1
+from pdfminer.psparser import literal_name
 from pdfplumber import page as pdfplumber_page
 
 if TYPE_CHECKING:
@@ -19,8 +24,20 @@ if TYPE_CHECKING:
     from pdfminer.utils import Matrix
 
 INVISIBLE_MODE = 3
+CLIP_MODE = 7
 TILING_PATTERN = 1
 UNDECODABLE = "\N{REPLACEMENT CHARACTER}"
+State = tuple[Any, Any]
+
+
+@dataclass(slots=True)
+class Unread:
+    """Text of a page that pdfminer.six does not return."""
+
+    pattern_texts: tuple[str, ...] = ()
+    # Codes for which there is no font, or which the font does not know.
+    visible_codes: int = 0
+    invisible_codes: int = 0
 
 
 class _PageDevice(pdfplumber_page.PDFPageAggregatorWithMarkedContent):
@@ -29,7 +46,15 @@ class _PageDevice(pdfplumber_page.PDFPageAggregatorWithMarkedContent):
     def __init__(self, *args: Any, **options: Any) -> None:  # noqa: ANN401 -- it passes them on
         super().__init__(*args, **options)
         self.pattern_texts: dict[object, str] = {}
+        self._unread = Unread()
         self._render_mode = 0
+
+    def note_unread(self, code_count: int, render_mode: int) -> None:
+        """Notes codes that will not become characters."""
+        if render_mode == INVISIBLE_MODE:
+            self._unread.invisible_codes += code_count
+        else:
+            self._unread.visible_codes += code_count
 
     def render_string(self, textstate: Any, *args: Any) -> None:  # noqa: ANN401 -- pdfminer.six defines them
         """Remembers the render mode, which pdfminer.six does not pass on to the characters."""
@@ -43,11 +68,23 @@ class _PageDevice(pdfplumber_page.PDFPageAggregatorWithMarkedContent):
         character.render_mode = self._render_mode
         character.font_size = abs(fontsize) * hypot(matrix[2], matrix[3])
         character.direction = copysign(1, fontsize * scaling)
+        character.is_drawing = isinstance(font, PDFType3Font)
         return advance
 
+    def paint_path(self, gstate: Any, stroke: Any, fill: Any, evenodd: Any, path: Any) -> None:  # noqa: ANN401 -- pdfminer.six defines them
+        """Marks the rectangles that were drawn alone; several in one path may leave a hole."""
+        shapes: list[Any] = self.cur_item._objs  # noqa: SLF001 -- this is where the shapes are added
+        first = len(shapes)
+        # It calls itself for each part of a path with several parts.
+        super().paint_path(gstate, stroke, fill, evenodd, path)
+        is_alone = len(shapes) == first + 1
+        for shape in shapes[first:]:
+            shape.is_single_rectangle = is_alone and isinstance(shape, LTRect)
+
     def end_page(self, page: PDFPage) -> None:
-        """Adds the texts of the patterns to the page."""
-        self.cur_item.pattern_texts = tuple(self.pattern_texts.values())  # type: ignore[attr-defined]
+        """Adds to the page what was not read."""
+        self._unread.pattern_texts = tuple(self.pattern_texts.values())
+        self.cur_item.unread = self._unread  # type: ignore[attr-defined]
         super().end_page(page)
 
 
@@ -62,7 +99,13 @@ class _TextCollector(PDFTextDevice):
     @property
     def text(self) -> str:
         """Everything that was drawn, with one space between two strings."""
-        return " ".join("".join([*self._parts, *self.pattern_texts.values()]).split())
+        drawn = "".join(self._parts) + "".join(self.pattern_texts.values())
+        return " ".join(drawn.split())
+
+    def note_unread(self, code_count: int, render_mode: int) -> None:
+        """Keeps a mark for each code that will not become a character."""
+        if render_mode != INVISIBLE_MODE:
+            self._parts.append(UNDECODABLE * code_count)
 
     def render_string(self, textstate: Any, *args: Any) -> None:  # noqa: ANN401 -- pdfminer.six defines them
         """Leaves out strings that are not drawn."""
@@ -81,9 +124,46 @@ class _TextCollector(PDFTextDevice):
 
 
 class _Interpreter(PDFPageInterpreter):
-    """Looks into every tiling pattern that becomes the colour."""
+    """Runs the drawing commands with fewer gaps than pdfminer.six."""
 
     device: _PageDevice | _TextCollector
+    inherited_state: State | None = None
+
+    def subinterp(self) -> _Interpreter:
+        """Lets a drawing start with the font and the colours of the page that draws it."""
+        inner: _Interpreter = super().subinterp()  # type: ignore[assignment]
+        inner.inherited_state = self.textstate.copy(), self.graphicstate.copy()
+        return inner
+
+    def init_state(self, ctm: Matrix) -> None:
+        """Sets the state at the start of a drawing."""
+        super().init_state(ctm)
+        if self.inherited_state is not None:
+            self.textstate, self.graphicstate = self.inherited_state
+
+    def do_gs(self, name: object) -> None:
+        """Takes the font from a graphics state, the only entry that matters for text."""
+        states = dict_value(self.resources.get("ExtGState", {}))
+        state = dict_value(states.get(literal_name(name), {}))
+        if "Font" in state:
+            reference, size = list_value(state["Font"])
+            number = reference.objid if isinstance(reference, PDFObjRef) else None
+            self.textstate.font = self.rsrcmgr.get_font(number, dict_value(reference))
+            self.textstate.fontsize = num_value(size)
+
+    def do_TJ(self, seq: Any) -> None:  # noqa: ANN401, N802 -- pdfminer.six defines them
+        """Shows text, after a look at what will be lost."""
+        font = self.textstate.font
+        lost = sum(_count_unknown(font, part) for part in seq if isinstance(part, bytes))
+        if lost:
+            self.device.note_unread(lost, self.textstate.render)
+        super().do_TJ(seq)
+
+    def do__w(self, aw: Any, ac: Any, s: Any) -> None:  # noqa: ANN401 -- pdfminer.six defines them
+        """Shows text on the next line, which pdfminer.six forgets here."""
+        self.do_Tw(aw)
+        self.do_Tc(ac)
+        self.do__q(s)
 
     def do_SCN(self) -> None:  # noqa: N802 -- the name is the drawing command
         """Sets the colour of lines."""
@@ -110,6 +190,25 @@ class _Interpreter(PDFPageInterpreter):
 
 def _is_tiling(pattern: object) -> bool:
     return isinstance(pattern, PDFStream) and resolve1(pattern.get("PatternType")) == TILING_PATTERN
+
+
+def _count_unknown(font: PDFFont | None, codes: bytes) -> int:
+    """Counts the bytes of a string that pdfminer.six would pass over."""
+    if font is None:
+        return len(codes)
+    if not isinstance(font, PDFCIDFont):
+        return 0
+    if isinstance(font.cmap, IdentityCMap):
+        is_cut = len(codes) % 2 and not isinstance(font.cmap, IdentityCMapByte)
+        return int(is_cut)
+    unknown = 0
+    # A code of several bytes leads through several tables.
+    table = root = getattr(font.cmap, "code2cid", {})
+    for code in codes:
+        found = table.get(code)
+        unknown += found is None
+        table = found if isinstance(found, dict) else root
+    return unknown + (table is not root)
 
 
 def collect_text(

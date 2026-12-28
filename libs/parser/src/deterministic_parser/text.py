@@ -4,6 +4,7 @@ from functools import cached_property
 from math import inf
 from typing import TYPE_CHECKING
 
+from deterministic_parser.result import Box
 from deterministic_parser.wording import WordSearch, search_pattern, split_where
 
 if TYPE_CHECKING:
@@ -66,6 +67,11 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
     def bottom(self) -> float:
         """The bottom edge."""
         return max(self._measure(self._layout.characters.bottom))
+
+    @property
+    def box(self) -> Box:
+        """All four edges."""
+        return Box(left=self.left, top=self.top, right=self.right, bottom=self.bottom)
 
     @property
     def size(self) -> float:

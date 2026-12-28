@@ -12,6 +12,8 @@ if TYPE_CHECKING:
     from pdfminer.pdfpage import PDFPage
     from pdfminer.utils import Matrix, Rect
 
+    from deterministic_parser.extraction.records import Character
+
 
 class Area(NamedTuple):
     """A rectangle in our coordinates."""
@@ -22,9 +24,24 @@ class Area(NamedTuple):
     bottom: float
 
     @property
+    def height(self) -> float:
+        """The distance from the top to the bottom."""
+        return self.bottom - self.top
+
+    @property
     def box(self) -> Box:
         """The same for a result."""
-        return Box(left=self.left, top=self.top, right=self.right, bottom=self.bottom)
+        return Box.model_validate(self._asdict())
+
+    def contains(self, character: Character) -> bool:
+        """Tells whether the whole character is inside."""
+        is_inside_across = self.left <= character.left and character.right <= self.right
+        return is_inside_across and self.top <= character.top and character.bottom <= self.bottom
+
+    def is_apart(self, character: Character) -> bool:
+        """Tells whether the whole character is outside."""
+        is_apart_across = character.right < self.left or character.left > self.right
+        return is_apart_across or character.bottom < self.top or character.top > self.bottom
 
 
 @dataclass(frozen=True, slots=True)
@@ -40,16 +57,21 @@ class Frame:
     @property
     def area(self) -> Area:
         """The whole visible part."""
-        return Area(0, 0, self.right - self.left, self.top - self.bottom)
+        return self.place((self.left, self.bottom, self.right, self.top))
 
     def place(self, rectangle: Rect) -> Area:
         """Moves a rectangle."""
         left, bottom, right, top = rectangle
-        return Area(left - self.left, self.top - top, right - self.left, self.top - bottom)
+        return Area(
+            left=left - self.left,
+            top=self.top - top,
+            right=right - self.left,
+            bottom=self.top - bottom,
+        )
 
     def place_raw(self, rectangle: object) -> Area:
         """Places a rectangle that is written in the PDF and does not come from pdfminer.six."""
-        corners = [float(num_value(number)) for number in list_value(rectangle)]
+        corners = [num_value(number) for number in list_value(rectangle)]
         # Any two opposite corners are allowed.
         left, right = sorted(corners[::2])
         bottom, top = sorted(corners[1::2])
@@ -61,10 +83,11 @@ def find_frame(page: PDFPage) -> Frame:
     matrix = _find_matrix(page)
     media = apply_matrix_rect(matrix, page.mediabox)
     crop = apply_matrix_rect(matrix, page.cropbox)
-    lower = [max(corner) for corner in zip(media[:2], crop[:2], strict=True)]
-    upper = [min(corner) for corner in zip(media[2:], crop[2:], strict=True)]
-    is_empty = any(start >= end for start, end in zip(lower, upper, strict=True))
-    return Frame(matrix, *(media if is_empty else (*lower, *upper)))
+    left, bottom = map(max, media[:2], crop[:2], strict=True)
+    right, top = map(min, media[2:], crop[2:], strict=True)
+    if left >= right or bottom >= top:
+        return Frame(matrix, *media)
+    return Frame(matrix, left, bottom, right, top)
 
 
 def _find_matrix(page: PDFPage) -> Matrix:
