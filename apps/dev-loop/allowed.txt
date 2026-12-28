@@ -30,18 +30,14 @@ Date Issued
 Date Of Issue
 Date Paid
 Delivery Date
-Discount
 Document Type
 Due Date
-electronic
 electronic invoice
-explanation
 file name of the
 french
 Grand Total
 Gray
 Helvetica
-identity
 Inc Invoice
 Invoice Amount
 Invoice Date
@@ -49,9 +45,7 @@ Invoice No
 Invoice Number
 Invoice Total
 Issue Date
-issuer
 Item Description
-languages
 Net Amount
 Order Date
 Order Number
@@ -65,12 +59,10 @@ Payment Terms
 PayPal Transaction
 PDF Invoice Invoice Number
 Phone Number
-photo
 Postal Code
 Purchase Order
 Receipt Number
 Reference Number
-remembers
 Reverse Charge
 Sales Tax
 Ship To
@@ -92,9 +84,6 @@ Total Excluding Tax
 Total Price
 Transaction Date
 Transaction ID
-transformation
-trust
-understand
 Unit Cost
 Unit Price
 VAT Amount

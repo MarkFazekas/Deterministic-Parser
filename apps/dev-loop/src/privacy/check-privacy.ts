@@ -1,5 +1,6 @@
 import type { DocumentRecord } from '../inventory/document-record.ts';
 import { hashBytes, isSameImage } from '../pdf/fingerprint.ts';
+import { readCommonWords } from './common-words.ts';
 import { findTraces, type Traces } from './find-traces.ts';
 import { type PushedPart, readPart, textsOf } from './read-part.ts';
 
@@ -65,17 +66,23 @@ export async function checkPrivacy(
 function makeTextCheck(originals: Traces, allowed: Traces): Check {
   const isRare = (word: string): boolean =>
     !originals.words.has(word) && !allowed.words.has(word) && !allowed.mentions.has(word);
+  const isCommon = readCommonWords();
   const pairs = originals.pairs.difference(allowed.pairs);
   return ({ file, texts }) => {
     const traces = findTraces(texts);
+    // Says nothing alone, but still counts in a pair and beside its neighbour in an address.
+    const isOrdinary = (word: string): boolean => !traces.names.has(word) && isCommon(word);
     const found = {
       code: traces.codes.intersection(originals.codes).difference(allowed.codes),
       address: traces.addresses.intersection(originals.addresses).difference(allowed.addresses),
       phrase: traces.phrases.intersection(originals.phrases).difference(allowed.phrases),
       name: [
-        ...[...traces.mentions.intersection(originals.names)].filter((name) => isRare(name)),
+        ...[...traces.mentions.intersection(originals.names)].filter((name) => isRare(name) && !isOrdinary(name)),
         ...[...traces.nearby.intersection(pairs)].filter(
           (pair) => traces.pairs.has(pair) || pair.split(' ').some((word) => isRare(word)),
+        ),
+        ...[...traces.nearby.intersection(originals.addressPairs)].filter((pair) =>
+          pair.split(' ').some((word) => originals.names.has(word) && isRare(word) && isOrdinary(word)),
         ),
       ],
     };
