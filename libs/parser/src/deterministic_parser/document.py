@@ -146,9 +146,9 @@ class Document:  # noqa: WPS214 -- it has everything that a schema can do with a
         """Tells whether the document is in a language that the schema does not know.
 
         Give it every text of the whole document that may be a label, except for a part whose labels never change with
-        the language. A single one that starts with a known wording, such as "VAT ID: 17", is enough for a
-        known language, and then an unknown wording means something else, such as a late fee. A word that is the same in several languages, such as "Description", tells nothing.
-        Without any text the answer is false.
+        the language. A single one that starts with a known wording, such as "VAT ID: 17", is enough for a known
+        language, and then an unknown wording means something else, such as a late fee. A word that is the same in
+        several languages, such as "Description", tells nothing. Without any text the answer is false.
         """
         wordings = {text.text for text in printed if text}
         telling = WordingSet(wording for label in self._labels for wording in label.telling)
