@@ -3,7 +3,7 @@
 from typing import Any
 
 import pytest
-from made_receipts import NARROW, MadeReceipt
+from made_stripe import NARROW, MadeReceipt
 from stripe import (
     BANK,
     RECEIPT,

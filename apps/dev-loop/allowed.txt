@@ -45,6 +45,7 @@ Date Paid
 Delivery Address
 Delivery Date
 descriptor
+Discount Subtotal Tax Rate
 Discount Subtotal Tax Total USD
 Document Type
 Due Date

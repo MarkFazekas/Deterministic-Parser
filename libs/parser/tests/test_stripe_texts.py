@@ -3,8 +3,8 @@
 from typing import TYPE_CHECKING
 
 import pytest
-from made_receipts import LEFT
 from made_statements import measure
+from made_stripe import LEFT
 from stripe import (
     BANK,
     PAYMENTS,
@@ -20,7 +20,7 @@ from stripe import (
 )
 
 if TYPE_CHECKING:
-    from made_receipts import MadeReceipt
+    from made_stripe import MadeReceipt
 
 MARK = "[1]"
 LABELS, PAYMENT = PAYMENTS

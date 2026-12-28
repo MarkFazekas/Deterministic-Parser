@@ -1,0 +1,40 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "teachable",
+    "version": "0001"
+  },
+  "data": {
+    "contact_name": "Casey Example",
+    "invoice_number": "20417",
+    "purchase_date": "2027-03-09",
+    "issue_date": "2027-03-11",
+    "payment_method": "Visa- *0000\nCasey Example",
+    "product": "Pottery at Home",
+    "price": "8400",
+    "discount": "-333",
+    "subtotal": "8067",
+    "tax_rate": "10.0",
+    "tax": "807",
+    "total": "8874",
+    "currency": "JPY",
+    "currency_symbol": "¥",
+    "school": "Brightwater Art School",
+    "supplier": "Teachable"
+  },
+  "variable_texts": [
+    {
+      "name": "heading",
+      "text": "Thanks for purchasing Pottery at Home"
+    },
+    {
+      "name": "school_on_top",
+      "text": "Brightwater Art School"
+    },
+    {
+      "name": "contact_note",
+      "text": "Questions about this payment? Contact Brightwater Art School"
+    }
+  ]
+}

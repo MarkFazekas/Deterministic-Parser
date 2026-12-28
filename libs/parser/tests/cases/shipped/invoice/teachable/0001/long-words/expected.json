@@ -1,0 +1,55 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "teachable",
+    "version": "0001"
+  },
+  "data": {
+    "contact_name": "Customer0001Customer0002Customer0\n003Customer0004Customer0005Custom\ner0006Customer0007Customer0008Cus\ntomer0009Customer0010Customer0011\nCustomer0012",
+    "contact_email": "casey@department0001department0002\ndepartment0003department0004departm\nent0005department0006department0007\ndepartment0008department0009.exampl\ne.com",
+    "buyer": "Billing0001Billing0002Billing0003Billing0\n004Billing0005Billing0006Billing0007Billi\nng0008Billing0009Billing0010Billing0011\nBilling0012Billing0013Billing0014\nTest Springs",
+    "buyer_tax_id": "Number0001Number0002Number0003N\number0004Number0005Number0006Nu\nmber0007Number0008Number0009Num\nber0010Number0011Number0012",
+    "delivery_address": "Delivery0001Delivery0002Delivery0003D\nelivery0004Delivery0005Delivery0006De\nlivery0007Delivery0008Delivery0009Deli\nvery0010Delivery0011Delivery0012",
+    "invoice_number": "Order0001Order0002Order0003Order0\n004Order0005Order0006Order0007Or\nder0008Order0009Order0010Order001\n1",
+    "purchase_date": "2027-03-09",
+    "issue_date": "2027-03-11",
+    "payment_method": "Payment0001Payment0002Payment000\n3Payment0004Payment0005Payment00\n06Payment0007Payment0008Payment0\n009Payment0010\nHolder0001Holder0002Holder0003Holde\nr0004Holder0005Holder0006Holder0007\nHolder0008Holder0009Holder0010Holde\nr0011",
+    "product": "Course0001Course0002Course0003C\nourse0004Course0005Course0006Cou\nrse0007Course0008Course0009Cours\ne0010Course0011Course0012Course0\n013Course0014Course0015Course001\n6",
+    "product_id": "Identifier0001Identifier0002Identifier00\n03Identifier0004Identifier0005Identifier\n0006Identifier0007Identifier0008",
+    "price": "999999999999.999",
+    "discount_code": "Code0001Code0002Code0003Code000\n4Code0005Code0006Code0007Code00\n08Code0009Code0010Code0011Code0\n012Code0013Code0014Code0015Code\n0016",
+    "discount": "-999999999999.998",
+    "subtotal": "0.001",
+    "tax": "0",
+    "total": "0.001",
+    "currency": "KWD",
+    "currency_symbol": "KWD",
+    "school": "School0001School0002School0003Scho\nol0004School0005School0006School000\n7School0008School0009School0010Sch\nool0011School0012",
+    "provider": "Owner0001Owner0002Owner0003Owne\nr0004Owner0005Owner0006Owner0007\nOwner0008Owner0009Owner0010Owne\nr0011Owner0012Owner0013Owner0014",
+    "supplier": "Teachable\nSupplier0001Supplier0002Supplier0003S\nupplier0004Supplier0005Supplier0006Su\npplier0007Supplier0008Supplier0009Sup\nplier0010Supplier0011Supplier0012",
+    "supplier_tax_id": "Tax0001Tax0002Tax0003Tax0004Tax000\n5Tax0006Tax0007Tax0008Tax0009Tax00\n10Tax0011Tax0012Tax0013Tax0014Tax0\n015Tax0016"
+  },
+  "variable_texts": [
+    {
+      "name": "heading",
+      "text": "Thanks for purchasing\nCourse0001Course0002Course0003Course0\n004Course0005Course0006Course0007Cour\nse0008Course0009Course0010Course0011C\nourse0012Course0013Course0014Course00\n15Course0016"
+    },
+    {
+      "name": "legal_notice",
+      "text": "This invoice is subject to the reverse charge rule in the country of\nreceipt."
+    },
+    {
+      "name": "school_on_top",
+      "text": "School0001School0002School0003School0004School0005School0006Scho\nol0007School0008School0009School0010School0011School0012"
+    },
+    {
+      "name": "contact_note",
+      "text": "Questions about this payment? Contact\nSchool0001School0002School0003School0004School0005School0006School000\n7School0008School0009School0010School0011School0012"
+    },
+    {
+      "name": "copyright",
+      "text": "©\nOwner0001Owner0002Owner0003Owner0004Owner0005Owner0006Owner0007\nOwner0008Owner0009Owner0010Owner0011Owner0012Owner0013Owner0014"
+    }
+  ]
+}

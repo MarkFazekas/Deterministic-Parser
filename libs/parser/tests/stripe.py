@@ -5,7 +5,7 @@ from typing import Any
 
 from checks import parse_as
 from deterministic_parser import SHIPPED_LIBRARY, Complete, Incomplete
-from made_receipts import MadeReceipt, make_receipt
+from made_stripe import MadeReceipt, make_receipt
 
 PLAIN = MadeReceipt()
 PAYMENTS = (

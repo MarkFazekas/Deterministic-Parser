@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 from deterministic_parser import SHIPPED_LIBRARY, UnknownLayout, parse_pdf
-from made_receipts import LEFT_ALIGNED, NARROW, PAGE_BREAK, WIDE, Design, MadeReceipt, make_receipt
+from made_stripe import LEFT_ALIGNED, NARROW, PAGE_BREAK, WIDE, Design, MadeReceipt, make_receipt
 from stripe import BANK, PAYMENTS, PLAIN, RECEIPT, list_warnings, read_fields, vary, with_total
 
 if TYPE_CHECKING:
