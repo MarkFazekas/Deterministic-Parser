@@ -5,56 +5,11 @@ import * as z from 'zod';
 
 import { calculateAmounts } from './calculation';
 import { currencyCodes } from './currency';
+import { entrySchema, itemSchema, taxIdsSchema } from './input-parts';
 import { settingsSchema } from './settings';
 
 /** The colour of the original for a seller who has chosen none. */
 export const defaultAccentColor = '#525f7f';
-
-/** A price, which is negative for a credit. */
-const priceSchema = z
-  .string({ error: 'Must be a decimal number in quotes, such as "1249.50"' })
-  .regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/, {
-    error: 'Must be a number such as 1249.50, or -1249.50 for a credit, without thousands separator',
-    abort: true,
-  })
-  .regex(/^-?\d{1,12}(?:\.\d{1,6})?$/, { error: 'Must have at most 12 digits before the point and 6 after it' });
-
-const itemSchema = z.strictObject(
-  {
-    description: textSchema.default('').meta({
-      description:
-        'What is sold, such as "Team plan\\nMar 9–Apr 9, 2027". The original prints the period of a subscription ' +
-        'in a line of its own, so write it after a line break (\\n). Without a description the cell stays empty.',
-    }),
-    unitCost: priceSchema.default('0').meta({
-      description:
-        'Price of one unit in the currency of the invoice, such as "12.50", or "-12.50" for a credit. It may have more ' +
-        'decimals than the currency. Like the original, a credit prints only its amount and no unit price. Without it ' +
-        'the price is 0, which is printed.',
-    }),
-    quantity: decimalSchema(9).default('0').meta({
-      description: 'Number of units, such as "1" or "7.5". Without it the quantity is 0, which is printed.',
-    }),
-  },
-  { error: 'Must be an item in curly brackets, such as { "description": "Widget", "unitCost": "5" }' },
-);
-
-/** Text beside its name. The name keeps to its column, whose width follows the longest one. */
-function entrySchema(nameHelp: string, valueHelp: string): z.ZodObject<{ name: z.ZodString; value: z.ZodString }> {
-  return z.strictObject(
-    {
-      name: textSchema.meta({ description: nameHelp }),
-      value: textSchema.meta({ description: valueHelp }),
-    },
-    { error: 'Must be a name and a value in curly brackets, such as { "name": "VAT", "value": "XX00000000" }' },
-  );
-}
-
-const taxIdsSchema = z
-  .array(entrySchema('Kind of the number, such as "VAT".', 'The number, such as "XX00000000".'), {
-    error: 'Must be a list of tax numbers in square brackets',
-  })
-  .default([]);
 
 /** What one version of the template prints differently, for the descriptions of the fields. */
 export interface InputDescription {
@@ -106,14 +61,33 @@ export function makeFieldsSchema(templateId: TemplateId) {
       }),
     issueDate: dateSchema.optional().meta({
       description:
-        'Day the invoice is issued, as YYYY-MM-DD. "2027-03-09" is printed as "March 9, 2027". Without it the label ' +
+        'Day the invoice is issued, as YYYY-MM-DD; not printed on a receipt. "2027-03-09" is printed as "March 9, 2027". Without it the label ' +
         'Date of issue is not printed either; today is never filled in.',
     }),
     dueDate: dateSchema.optional().meta({
       description:
-        'Last day of payment, as YYYY-MM-DD. "2027-03-09" is printed as "March 9, 2027", also in the heading "$35.00 ' +
+        'Last day of payment, as YYYY-MM-DD; not printed on a receipt. "2027-03-09" is printed as "March 9, 2027", also in the heading "$35.00 ' +
         'USD due March 9, 2027". It is not compared with issueDate. Without it the label Date due is not printed ' +
         'either, and the heading ends with "due".',
+    }),
+    receiptNumber: textSchema
+      .max(100, { error: 'Must have at most 100 characters' })
+      .default('')
+      .meta({
+        description:
+          'Number that identifies the receipt, such as "0000-0014". Also in the line at the bottom of every page and in ' +
+          'the title of the PDF. Only a receipt prints it; see the setting kind. Without it its label is not printed either.',
+      }),
+    paidDate: dateSchema.optional().meta({
+      description:
+        'Day of the payment, as YYYY-MM-DD. "2027-03-09" is printed as "March 9, 2027", also in the heading "$35.00 paid ' +
+        'on March 9, 2027". Only a receipt prints it. Without it the label Date paid is not printed either, and the ' +
+        'heading ends with "paid".',
+    }),
+    paymentMethod: textSchema.default('').meta({
+      description:
+        'How the buyer paid, such as "Visa - 0000". Only a receipt prints it: version 0001 in a table with the payment, ' +
+        'the older versions below the date. Without it the label is not printed either; version 0001 leaves the cell empty.',
     }),
     customFields: z
       .array(
@@ -224,6 +198,11 @@ export function makeFieldsSchema(templateId: TemplateId) {
       description:
         'Text below the totals, such as terms or the registered address of the seller. Line breaks (\\n) are kept.',
     }),
+    closingNote: textSchema.default('').meta({
+      description:
+        'Small text at the bottom of the page, or after the rest if that is longer, such as "The plan ' +
+        'goes on until you end it.". Only a receipt prints it.',
+    }),
     accountHolder: textSchema.default('').meta({
       description:
         'Holder of the bank account to pay to. With at least one of the five bank fields, the invoice explains how to pay ' +
@@ -259,7 +238,7 @@ export function makeInputSchema({ id, period }: InputDescription): z.ZodType<Inv
     .meta({
       title: `Invoice / Stripe / ${id.version}`,
       description:
-        `Input document of an invoice in the design that Stripe gave the invoices of its customers ${period}. The ` +
+        `Input document of an invoice, or of a receipt for it, in the design that Stripe gave the invoices of its customers ${period}. The ` +
         'seller is any company. Subtotal, tax and amount due are calculated, so they are not fields. Money, ' +
         'quantities and percentages are strings, so that they stay exact. Also checked, but not expressed in this ' +
         'JSON Schema: no text contains control characters other than tabs and line breaks, or broken Unicode (half of ' +

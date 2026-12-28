@@ -37,6 +37,7 @@ for (const name of [
   'jpy-at-end-no-link-no-reference',
   'usd-ach-excluding-tax',
   'eur-reverse-charge-in-totals',
+  'receipt',
 ]) {
   test(`prints ${name}, typed by hand, exactly as the core fills it`, async ({ page }) => {
     const file = samples.find((sample) => path.basename(path.dirname(sample)) === name) ?? name;
