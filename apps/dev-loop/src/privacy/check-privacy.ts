@@ -10,8 +10,8 @@ import { type PushedPart, readPart, textsOf } from './read-part.ts';
 export interface PushedFile {
   readonly file: string;
   readonly bytes: Uint8Array;
-  /** Its public version, if there is one. */
-  readonly before?: Uint8Array;
+  /** Its versions in the commits before, whose texts are public or were checked there. */
+  readonly before?: readonly Uint8Array[];
 }
 
 /** What may be public although it is in an original. */
