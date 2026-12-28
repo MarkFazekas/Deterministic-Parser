@@ -118,8 +118,10 @@ Order of work: the generator first, then the parser once the generator produces 
 - A parse is complete when every visible non-whitespace character is accounted for exactly once, as data, a label, fixed text or variable text, and no filled form field is left unhandled. Repeated headers and page numbers count too. A character that cannot be decoded is an error. If the PDF gives a character no valid Unicode value, it is read only when a standard glyph name, or an outline exactly equal to that of a known free font, says with certainty which letter it is; a warning reports it.
 - Text that looks fixed is not always fixed. Legal text, for example, may differ between two documents of the same layout. The schema recognises such variable text by its place and surroundings, and returns it.
 - A schema recognises a label by its place and role. Its wording is only one signal, so one schema can read a layout in several languages.
+  - How strict a schema is with a label whose wording it does not know is decided by the schema, for each label, because in one layout the wording does not matter and in another it changes the meaning. The next two points are the rules to choose from.
   - Where the place is unambiguous, any wording is accepted. One that the schema does not know is returned in the result with a warning.
   - Where it is not, such as in totals whose rows disappear when empty, a known wording or another certain signal is needed, such as amounts that add up in only one way. Without one the row stays a leftover. The schema never guesses.
+- Hungarian text stays out of the repository, also as a wording to recognise, and a schema is not fitted to texts more than necessary: place, form and structure come first.
 - What is visible counts. Text that a reader cannot see, such as text outside the page, does not prevent a success and is not data; a warning reports it.
 - Images and links are listed in the result and do not prevent a success.
 - If more than one schema parses the file completely, the result is an "ambiguous" error with the data of each.
