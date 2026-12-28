@@ -1,0 +1,82 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "elopage",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Rechnung",
+    "seller": "Brightwater Courses Ltd\n14 Example Street\nSample City, 12345, Exampleland\nbilling@brightwater.example.com",
+    "seller_tax_number": "0000000000",
+    "seller_vat_ids": [
+      {
+        "vat_id": "XX000000000"
+      }
+    ],
+    "buyer": "Northfield Test Industries Inc.\nalex@northfield.example.com",
+    "invoice_number": "100-20000-2-0000432",
+    "issue_date": "2027-03-04",
+    "customer_id": "1000001",
+    "customer_email": "alex@northfield.example.com",
+    "items": [
+      {
+        "position": 1,
+        "description": "Pottery evening",
+        "quantity": "2.5",
+        "net_unit_price": "33.61",
+        "vat_rate": "19.00",
+        "gross_unit_price": "40.00",
+        "gross_amount": "100.00",
+        "details": "Leistungszeitraum: 02.03.2027",
+        "adjustments": [
+          {
+            "description": "Rabatt",
+            "quantity": "1",
+            "net_unit_price": "-5.00",
+            "vat_rate": "19.00",
+            "gross_unit_price": "-5.95",
+            "gross_amount": "-5.95"
+          }
+        ]
+      }
+    ],
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "total": "94.05",
+    "net_total": "79.03",
+    "vat_total": "15.02",
+    "vat_rates": [
+      {
+        "rate": "19.00",
+        "net": "79.03",
+        "vat": "15.02"
+      }
+    ],
+    "payment_received_on": "2027-03-05",
+    "payment_method": "Bank transfer",
+    "bank_recipient": "Brightwater Courses Ltd",
+    "bank_iban": "XX00 0000 0000 0000",
+    "bank_bic": "XXXXXXXX",
+    "payment_status": "Bezahlt",
+    "payment_updated_on": "2027-03-05",
+    "payment_updated_at": "08:15:00"
+  },
+  "variable_texts": [
+    {
+      "name": "payment_notice",
+      "text": "Wir bitten diese Rechnung spätestens bis zum oben angegebenem Zahlungsziel zu bezahlen.\nVerschiedene Zahlungsarten stehen zur Verfügung. Zum Bezahlen hier klicken oder den Link in der E-Mail-Benachrichtigung zu dieser Rechnung aufrufen, um zum\nZahlungsformular zu gelangen."
+    },
+    {
+      "name": "page_numbers",
+      "text": "Seite 1 / 2\nSeite 2 / 2"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "invalid_iban",
+      "message": "The IBAN is not valid: its check digits or its form are wrong. It is returned as it is printed.",
+      "page": 2
+    }
+  ]
+}

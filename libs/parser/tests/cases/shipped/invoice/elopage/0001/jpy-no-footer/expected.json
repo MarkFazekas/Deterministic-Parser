@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "elopage",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice",
+    "seller": "Brightwater Courses Ltd",
+    "buyer": "Northfield Test Industries Inc.",
+    "issue_date": "2026-12-27",
+    "invoice_number": "INV-2026-0417",
+    "items": [
+      {
+        "position": 1,
+        "description": "Juggling lesson",
+        "quantity": "1",
+        "net_unit_price": "12800",
+        "vat_rate": "10.00",
+        "gross_unit_price": "14080",
+        "gross_amount": "14080"
+      }
+    ],
+    "currency": "JPY",
+    "currency_symbol": "JPY",
+    "total": "14080",
+    "net_total": "12800",
+    "vat_total": "1280",
+    "vat_rates": [
+      {
+        "rate": "10.00",
+        "net": "12800",
+        "vat": "1280"
+      }
+    ]
+  }
+}

@@ -1,0 +1,737 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "elopage",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice",
+    "shop": "brightwater-shop",
+    "seller": "Brightwater Courses Ltd\n14 Example Street\nSample City, 12345, Exampleland\nbilling@brightwater.example.com",
+    "seller_vat_ids": [
+      {
+        "vat_id": "XX000000000"
+      }
+    ],
+    "buyer": "Northfield Test Industries Inc.\nAlex Sample\nalex@northfield.example.com\n200 Sample Avenue\nTest Springs, 54321, Testland",
+    "buyer_vat_id": "ZZ00000000",
+    "invoice_number": "100-20000-2-0000434",
+    "issue_date": "2026-12-27",
+    "customer_id": "1000001",
+    "customer_email": "alex@northfield.example.com",
+    "items": [
+      {
+        "position": 1,
+        "description": "Lesson 1: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "21.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "21.40",
+        "gross_amount": "21.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "description": "Lesson 2: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "22.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "22.40",
+        "gross_amount": "22.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "description": "Lesson 3: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "23.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "23.40",
+        "gross_amount": "23.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "description": "Lesson 4: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "24.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "24.40",
+        "gross_amount": "24.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "description": "Lesson 5: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "25.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "25.40",
+        "gross_amount": "25.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 6,
+        "description": "Lesson 6: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "26.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "26.40",
+        "gross_amount": "26.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 7,
+        "description": "Lesson 7: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "27.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "27.40",
+        "gross_amount": "27.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 8,
+        "description": "Lesson 8: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "28.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "28.40",
+        "gross_amount": "28.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 9,
+        "description": "Lesson 9: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "29.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "29.40",
+        "gross_amount": "29.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 10,
+        "description": "Lesson 10: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "30.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "30.40",
+        "gross_amount": "30.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 11,
+        "description": "Lesson 11: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "31.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "31.40",
+        "gross_amount": "31.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 12,
+        "description": "Lesson 12: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "32.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "32.40",
+        "gross_amount": "32.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 13,
+        "description": "Lesson 13: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "33.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "33.40",
+        "gross_amount": "33.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 14,
+        "description": "Lesson 14: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "34.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "34.40",
+        "gross_amount": "34.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 15,
+        "description": "Lesson 15: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "35.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "35.40",
+        "gross_amount": "35.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 16,
+        "description": "Lesson 16: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "36.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "36.40",
+        "gross_amount": "36.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 17,
+        "description": "Lesson 17: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "37.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "37.40",
+        "gross_amount": "37.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 18,
+        "description": "Lesson 18: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "38.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "38.40",
+        "gross_amount": "38.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 19,
+        "description": "Lesson 19: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "39.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "39.40",
+        "gross_amount": "39.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 20,
+        "description": "Lesson 20: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "40.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "40.40",
+        "gross_amount": "40.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 21,
+        "description": "Lesson 21: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "41.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "41.40",
+        "gross_amount": "41.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 22,
+        "description": "Lesson 22: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "42.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "42.40",
+        "gross_amount": "42.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 23,
+        "description": "Lesson 23: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "43.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "43.40",
+        "gross_amount": "43.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 24,
+        "description": "Lesson 24: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "44.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "44.40",
+        "gross_amount": "44.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 25,
+        "description": "Lesson 25: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "45.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "45.40",
+        "gross_amount": "45.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 26,
+        "description": "Lesson 26: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "46.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "46.40",
+        "gross_amount": "46.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 27,
+        "description": "Lesson 27: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "47.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "47.40",
+        "gross_amount": "47.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 28,
+        "description": "Lesson 28: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "48.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "48.40",
+        "gross_amount": "48.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 29,
+        "description": "Lesson 29: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "49.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "49.40",
+        "gross_amount": "49.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 30,
+        "description": "Lesson 30: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "50.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "50.40",
+        "gross_amount": "50.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      },
+      {
+        "position": 31,
+        "description": "Lesson 31: a title that is long enough to need a second line in its\ncolumn",
+        "quantity": "1",
+        "net_unit_price": "51.40",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "51.40",
+        "gross_amount": "51.40",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-2.15",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-2.15",
+            "gross_amount": "-2.15"
+          }
+        ]
+      }
+    ],
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "total": "1061.75",
+    "net_total": "1061.75",
+    "vat_total": "0.00",
+    "vat_rates": [
+      {
+        "rate": "0.00",
+        "net": "1061.75",
+        "vat": "0.00"
+      }
+    ],
+    "payment_received_on": "2026-12-28",
+    "payment_method": "PayPal",
+    "payment_status": "Paid"
+  },
+  "variable_texts": [
+    {
+      "name": "payment_notice",
+      "text": "We ask you to pay this invoice at the latest by the date of payment deadline above.\nYou have several options to pay. Click here to pay or click the link in the email to get redirected to the payment page."
+    },
+    {
+      "name": "page_numbers",
+      "text": "Page 1 / 4\nPage 2 / 4\nPage 3 / 4\nPage 4 / 4"
+    },
+    {
+      "name": "vat_notes",
+      "text": "* Recipient of the service is liable for VAT according to reverse charge mechanism.\n** Recipient of the service is liable for VAT according to reverse charge mechanism. Valid VAT ID was applied, due to reverse charge mechanism the VAT\nwas set to 0,00, and the VAT amount of Testland (20.0%) of 212,35 € has been deducted."
+    }
+  ]
+}
