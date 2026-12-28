@@ -1,0 +1,6 @@
+# The texts of a receipt where one follows the other on the page.
+Date Paid March Payment Method Visa
+Mar Apr Subtotal Total Amount Paid Tax to be
+PDF Page of Receipt Invoice Number
+Paid on March Description Qty
+Receipt Number Date Paid March

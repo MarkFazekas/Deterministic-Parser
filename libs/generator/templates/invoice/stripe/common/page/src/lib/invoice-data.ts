@@ -12,6 +12,7 @@ import {
   type CurrencyCode,
   defaultSettings,
   type InvoiceDraft,
+  type Kind,
   type ReverseChargeNote,
   type Rounding,
 } from '@generator/invoice-stripe-model';
@@ -30,6 +31,10 @@ const emptyFields = {
   invoiceNumber: '',
   issueDate: '',
   dueDate: '',
+  receiptNumber: '',
+  paidDate: '',
+  paymentMethod: '',
+  closingNote: '',
   sellerName: '',
   sellerHandle: '',
   sellerAddress: '',
@@ -69,6 +74,7 @@ export type InvoiceData = Readonly<typeof emptyFields> &
     readonly items: readonly ItemData[];
     readonly reverseCharge: boolean;
     readonly settings: {
+      readonly kind: Kind;
       readonly rounding: Rounding;
       readonly payOnline: boolean;
       readonly footerReference: boolean;

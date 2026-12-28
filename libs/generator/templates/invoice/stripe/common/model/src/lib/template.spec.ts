@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest';
 
 import { makeTemplate } from '../index';
 
-const template = makeTemplate({ version: '0001', period: 'now', measures: '', isAmountAsWideAsTotal: false });
+const template = makeTemplate({
+  version: '0001',
+  period: 'now',
+  measures: '',
+  hasPaymentHistory: false,
+  isAmountAsWideAsTotal: false,
+});
 
 const required = { template: 'invoice/stripe/0001', currency: 'USD' };
 
@@ -226,6 +232,68 @@ describe('presentation', () => {
 
     expect(present({ settings, invoiceNumber: '22', bankName: 'Example Bank' })).toMatchObject({
       values: { isAch: true, bankAccount: [{ name: 'Bank name', value: 'Example Bank' }] },
+    });
+  });
+});
+
+describe('a receipt', () => {
+  const receipt = {
+    settings: { kind: 'receipt' },
+    invoiceNumber: '0009-22',
+    receiptNumber: '0000-0014',
+    issueDate: '2027-03-09',
+    dueDate: '2027-03-24',
+    paidDate: '2027-03-12',
+    paymentMethod: 'Visa - 0000',
+    closingNote: 'Goodbye.',
+    items: [{ unitCost: '40', quantity: '1' }],
+  };
+
+  it('prints the payment instead of what is due', () => {
+    expect(present(receipt)).toMatchObject({
+      title: 'Receipt 0000-0014',
+      values: {
+        heading: 'Receipt',
+        details: [
+          { name: 'Invoice number', value: '0009-22' },
+          { name: 'Receipt number', value: '0000-0014' },
+          { name: 'Date paid', value: 'March 12, 2027' },
+          { name: 'Payment method', value: 'Visa - 0000' },
+        ],
+        due: '$40.00 paid on March 12, 2027',
+        reference: '0000-0014 · $40.00 paid on March 12, 2027',
+        payOnline: false,
+        totalLabel: 'Amount paid',
+        amountDue: '$40.00',
+        hasPaymentHistory: false,
+        closingNote: 'Goodbye.',
+      },
+    });
+  });
+
+  it('has the payment method in the table of a version with one', () => {
+    const newer = makeTemplate({
+      version: '0001',
+      period: 'now',
+      measures: '',
+      hasPaymentHistory: true,
+      isAmountAsWideAsTotal: false,
+    });
+    const { values } = newer.present(newer.inputSchema.parse({ ...required, ...receipt }));
+
+    expect(values).toMatchObject({ hasPaymentHistory: true, details: [{}, {}, { name: 'Date paid' }] });
+  });
+
+  it('needs no date', () => {
+    expect(present({ settings: { kind: 'receipt' } })).toMatchObject({
+      title: 'Receipt',
+      values: { due: '$0.00 paid' },
+    });
+  });
+
+  it('leaves its fields out of an invoice', () => {
+    expect(present({ ...receipt, settings: {} })).toMatchObject({
+      values: { heading: 'Invoice', closingNote: '', details: [{}, { name: 'Date of issue' }, { name: 'Date due' }] },
     });
   });
 });
