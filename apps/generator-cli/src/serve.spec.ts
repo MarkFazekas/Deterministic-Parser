@@ -96,7 +96,8 @@ describe('starting', () => {
     expect(output.join('')).toMatch(/^The render server runs at http:\/\/localhost:\d+\nEnter this address .+\n$/);
     expect(errors).toStrictEqual([]);
     await expect(stop()).resolves.toBe(0);
-    await expect(send(address, 'GET', '/')).rejects.toThrow('ECONNREFUSED');
+    // By its code, because the message is empty where localhost stands for two addresses.
+    await expect(send(address, 'GET', '/')).rejects.toMatchObject({ code: 'ECONNREFUSED' });
   });
 
   it('listens on this machine only, unless told otherwise', async () => {
