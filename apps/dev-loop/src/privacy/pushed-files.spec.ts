@@ -42,22 +42,26 @@ it('reads every version of the new files, every message and the public texts', (
   expect(readPush(repository, 'main').publicTexts).toStrictEqual(['old.pdf', 'public.txt', 'one', 'two']);
 });
 
-it('takes only committed lines of the allow list, and tells the new ones', () => {
+it('takes only committed lines of the allow lists, and tells the new ones', () => {
   const { repository, commit } = makeRepository();
   const file = 'apps/dev-loop/allowed.txt';
+  const template = 'libs/generator/templates/invoice/acme/0001';
   mkdirSync(path.join(repository, 'apps/dev-loop'), { recursive: true });
+  mkdirSync(path.join(repository, template, 'samples'), { recursive: true });
 
-  expect(readPush(repository, 'main').allowList).toStrictEqual({ lines: [], added: [] });
+  expect(readPush(repository, 'main').allowLists).toStrictEqual([]);
 
   commit('allow', file, '# Comment\n\nInvoice Number\n');
   runGit(repository, 'branch', '-f', 'main', 'HEAD');
   commit('allow more', file, '# Comment\n\nInvoice Number\nAmount Due\n');
+  commit('allow for a template', `${template}/allowed.txt`, 'Acme\n');
+  commit('not a list', `${template}/samples/allowed.txt`, 'Other\n');
   writeFileSync(path.join(repository, file), 'not committed');
 
-  expect(readPush(repository, 'main').allowList).toStrictEqual({
-    lines: ['Invoice Number', 'Amount Due'],
-    added: ['Amount Due'],
-  });
+  expect(readPush(repository, 'main').allowLists).toStrictEqual([
+    { file, lines: ['Invoice Number', 'Amount Due'], added: ['Amount Due'] },
+    { file: `${template}/allowed.txt`, lines: ['Acme'], added: ['Acme'] },
+  ]);
 });
 
 it('reads what a merge changed', () => {

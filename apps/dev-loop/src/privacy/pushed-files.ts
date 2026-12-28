@@ -1,4 +1,6 @@
 import { runGit, splitEntries } from '../run-git.ts';
+import { templateFolderOf } from '../template-folder.ts';
+import { type AllowList, isAllowList } from './allow-list.ts';
 import type { PushedFile } from './check-privacy.ts';
 
 /** Everything that a branch adds to what is public already. */
@@ -10,11 +12,16 @@ export interface Push {
   readonly files: readonly PushedFile[];
   /** Names and lines of the text files where the branch started. */
   readonly publicTexts: readonly string[];
-  /** The lines of the allow list, and those of them that are not public yet. */
-  readonly allowList: { readonly lines: readonly string[]; readonly added: readonly string[] };
+  readonly allowLists: readonly PushedList[];
+  /** Folders of template versions that are not public yet. */
+  readonly newTemplates: readonly string[];
 }
 
-const allowListFile = 'apps/dev-loop/allowed.txt';
+/** A list with those of its lines that are not public yet. */
+export interface PushedList extends AllowList {
+  readonly added: readonly string[];
+}
+
 const binaryFile = /\.(?:pdf|woff2|png|jpe?g)$/i;
 
 /** Reads the new commits of a branch, with their messages, and the files that are public already. */
@@ -22,15 +29,23 @@ export function readPush(repository: string, base: string): Push {
   const commits = runGit(repository, 'rev-list', 'HEAD', `^${base}`).toString('utf8').split('\n').filter(Boolean);
   const start = runGit(repository, 'merge-base', base, 'HEAD').toString('utf8').trim();
   const branch = runGit(repository, 'rev-parse', '--abbrev-ref', 'HEAD');
-  const lines = readAllowList(repository, 'HEAD');
-  const publicBlobs = new Set(listBlobs(repository, start).values());
+  const publicFiles = listBlobs(repository, start);
+  const publicTemplates = new Set(Array.from(publicFiles.keys(), (file) => templateFolderOf(file)));
+  const files = commits.flatMap((commit) => readCommit(repository, commit, new Set(publicFiles.values())));
   return {
     files: [
       { file: 'name of the branch', bytes: branch },
-      ...commits.flatMap((commit) => readCommit(repository, commit, publicBlobs)),
+      ...files.map(({ file, bytes }) =>
+        publicFiles.has(file) ? { file, bytes, before: readFile(repository, start, file) } : { file, bytes },
+      ),
+    ],
+    newTemplates: [
+      ...new Set(files.map(({ file }) => templateFolderOf(file)).filter((folder) => folder !== undefined)).difference(
+        publicTemplates,
+      ),
     ],
     publicTexts: readPublicTexts(repository, start),
-    allowList: { lines, added: [...new Set(lines).difference(new Set(readAllowList(repository, start)))] },
+    allowLists: readAllowLists(repository, start),
   };
 }
 
@@ -49,15 +64,28 @@ function readCommit(repository: string, commit: string, publicBlobs: ReadonlySet
   ];
 }
 
-/** Reads the committed list, because a line that is only on this machine would hide something unseen. */
-function readAllowList(repository: string, commit: string): string[] {
-  const isThere = runGit(repository, 'ls-tree', '--name-only', commit, allowListFile).length > 0;
-  const text = isThere ? readFile(repository, commit, allowListFile).toString('utf8') : '';
+/** Reads the committed lists, because a line that is only on this machine would hide something unseen. */
+function readAllowLists(repository: string, start: string): PushedList[] {
+  const known = new Set(listFiles(repository, start));
+  const lists = listFiles(repository, 'HEAD').filter((file) => isAllowList(file));
+  return lists.map((file) => {
+    const lines = readLines(repository, 'HEAD', file);
+    const before = known.has(file) ? readLines(repository, start, file) : [];
+    return { file, lines, added: [...new Set(lines).difference(new Set(before))] };
+  });
+}
+
+function readLines(repository: string, commit: string, file: string): string[] {
+  const text = readFile(repository, commit, file).toString('utf8');
   return text.split('\n').filter((line) => line !== '' && !line.startsWith('#'));
 }
 
+function listFiles(repository: string, commit: string): string[] {
+  return splitEntries(runGit(repository, 'ls-tree', '-r', '-z', '--name-only', commit));
+}
+
 function readPublicTexts(repository: string, commit: string): string[] {
-  const files = splitEntries(runGit(repository, 'ls-tree', '-r', '-z', '--name-only', commit));
+  const files = listFiles(repository, commit);
   const texts = files
     .filter((file) => !binaryFile.test(file))
     .map((file) => readFile(repository, commit, file).toString('utf8'));
