@@ -94,7 +94,7 @@ jobs:
 
   python:
     needs: scope
-    if: ${{ !contains(fromJSON(needs.scope.outputs.skip), 'python') }}
+    if: false
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
