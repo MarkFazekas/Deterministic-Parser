@@ -57,6 +57,7 @@ Gray
 Helvetica
 HUF Ft
 Inc Invoice
+Interest Total
 Invoice Amount
 Invoice Date
 Invoice No
