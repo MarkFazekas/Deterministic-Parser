@@ -15,6 +15,7 @@ export interface SampleInvoice extends Readonly<Partial<Record<keyof typeof labe
     readonly payOnline?: boolean;
     readonly footerReference?: boolean;
     readonly pricesExcludeTax?: boolean;
+    readonly reverseChargeNote?: string;
     readonly bankInstructions?: string;
   };
   readonly logo?: string;
@@ -61,7 +62,7 @@ export async function fillForm(page: Page, invoice: SampleInvoice): Promise<void
   }
   await chooseCurrency(page, invoice.currency);
   await chooseSettings(page, invoice.settings);
-  await page.getByLabel('Reverse charge').setChecked(invoice.reverseCharge ?? false);
+  await page.getByLabel('Reverse charge', { exact: true }).setChecked(invoice.reverseCharge ?? false);
   await fillEntries(page, 'field', invoice.customFields);
   await fillEntries(page, 'own tax number', invoice.sellerTaxIds);
   await fillEntries(page, 'client tax number', invoice.clientTaxIds);
@@ -73,8 +74,9 @@ export async function fillForm(page: Page, invoice: SampleInvoice): Promise<void
 
 async function chooseSettings(page: Page, settings: SampleInvoice['settings'] = {}): Promise<void> {
   const { rounding = 'per-line', payOnline = true, footerReference = true } = settings;
-  const { pricesExcludeTax = false, bankInstructions = 'bank-transfer' } = settings;
+  const { pricesExcludeTax = false, reverseChargeNote = 'items', bankInstructions = 'bank-transfer' } = settings;
   await page.getByLabel('Print “(excl. tax)” above the prices').setChecked(pricesExcludeTax);
+  await page.getByLabel('Note about reverse charge').selectOption(reverseChargeNote);
   await page.getByLabel('Payment instructions').selectOption(bankInstructions);
   await page.getByLabel('Rounding').selectOption(rounding);
   await page.getByLabel('Print “Pay online”').setChecked(payOnline);

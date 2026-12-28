@@ -18,6 +18,7 @@ import {
   type BankInstructions,
   currencyCodes,
   defaultAccentColor,
+  type ReverseChargeNote,
   type Rounding,
 } from '@generator/invoice-stripe-model';
 
@@ -36,6 +37,11 @@ const roundingChoices: Readonly<Record<Rounding, { readonly label: string; reado
 const bankChoices: Readonly<Record<BankInstructions, string>> = {
   'bank-transfer': 'Bank transfer, with amount and reference',
   ach: 'ACH, for a bank in the USA',
+};
+
+const reverseChargeNoteChoices: Readonly<Record<ReverseChargeNote, string>> = {
+  items: 'Beside each item, with a note at the end',
+  totals: 'As a line of the totals',
 };
 
 /** The form of every version of the Stripe invoice, with the amounts that the invoice will print. */
@@ -106,5 +112,6 @@ export class StripeForm {
   protected readonly currencyCodes = currencyCodes;
   protected readonly roundingChoices = Object.entries(roundingChoices);
   protected readonly roundingHint = computed(() => roundingChoices[this.editor().invoice().settings.rounding].hint);
+  protected readonly reverseChargeNoteChoices = Object.entries(reverseChargeNoteChoices);
   protected readonly bankChoices = Object.entries(bankChoices);
 }
