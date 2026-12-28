@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "files": ["../shared/src/assets.d.ts"],
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts"]
+}

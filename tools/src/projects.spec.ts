@@ -48,7 +48,7 @@ describe('boundaryConstraints', () => {
     ).toStrictEqual([
       {
         sourceTag: 'template:invoice/example/0001',
-        onlyDependOnLibsWithTags: ['template:invoice/example/0001', 'type:shared'],
+        onlyDependOnLibsWithTags: ['template:invoice/example/0001', 'type:shared', 'type:form'],
       },
     ]);
   });

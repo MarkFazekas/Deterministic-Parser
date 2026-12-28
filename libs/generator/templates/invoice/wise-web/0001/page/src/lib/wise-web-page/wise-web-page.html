@@ -4,88 +4,88 @@
   <section class="section" aria-labelledby="invoice-heading">
     <h2 id="invoice-heading" class="heading">Invoice</h2>
     <div class="fields">
-      <gen-invoice-field [label]="labels.invoiceNumber" [field]="form.invoiceNumber" [important]="true" />
-      <gen-invoice-field [label]="labels.purchaseOrder" [field]="form.purchaseOrder" />
-      <gen-invoice-field
+      <gen-input-field important="invoices" [label]="labels.invoiceNumber" [field]="form.invoiceNumber" />
+      <gen-input-field [label]="labels.purchaseOrder" [field]="form.purchaseOrder" />
+      <gen-input-field
         kind="date"
         [label]="labels.issueDate"
         [field]="form.issueDate"
         [hint]="dates().issueDate && `Prints as ${dates().issueDate}`"
       />
-      <gen-invoice-field
+      <gen-input-field
         kind="date"
         [label]="labels.dueDate"
         [field]="form.dueDate"
         [hint]="dates().dueDate && `Prints as ${dates().dueDate}`"
       />
-      <gen-currency-field [field]="form.currency" />
-      <gen-logo-field [field]="form.logo" />
+      <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+      <gen-logo-field hint="Prints at the top right." [field]="form.logo" />
     </div>
   </section>
 
   <section class="section" aria-labelledby="parties-heading">
     <h2 id="parties-heading" class="heading">Parties</h2>
     <div class="fields">
-      <gen-invoice-field
+      <gen-input-field
         hint="Your name, address and contact"
         kind="lines"
+        important="invoices"
         [label]="labels.companyDetails"
         [field]="form.companyDetails"
-        [important]="true"
       />
-      <gen-invoice-field
+      <gen-input-field
         hint="Your customer's name and address"
         kind="lines"
+        important="invoices"
         [label]="labels.billTo"
         [field]="form.billTo"
-        [important]="true"
       />
     </div>
   </section>
 
   <section class="section" aria-labelledby="items-heading">
     <h2 id="items-heading" class="heading">Items</h2>
-    <gen-items-editor [amounts]="itemAmounts()" [items]="form.items" />
+    <gen-items-editor [items]="form.items" [labels]="itemLabels" [printed]="amounts().items" />
   </section>
 
   <section class="section" aria-labelledby="totals-heading">
     <h2 id="totals-heading" class="heading">Totals</h2>
     <div class="fields">
       <div class="column">
-        <gen-invoice-field
+        <gen-input-field
           kind="number"
           [label]="labels.discount"
           [field]="form.discount"
           [unit]="form.currency().value()"
         />
-        <gen-invoice-field
+        <gen-input-field
           hint="Applies after the discount, not to shipping"
           kind="number"
           unit="%"
           [label]="labels.taxRate"
           [field]="form.taxRate"
         />
-        <gen-invoice-field
+        <gen-input-field
           kind="number"
           [label]="labels.shipping"
           [field]="form.shipping"
           [unit]="form.currency().value()"
         />
       </div>
-      <gen-invoice-totals [amounts]="amounts()" [preliminary]="hasWrongNumber()" />
+      <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
     </div>
   </section>
 
   <section class="section" aria-labelledby="payment-heading">
     <h2 id="payment-heading" class="heading">Payment</h2>
     <div class="fields">
-      <gen-invoice-field kind="lines" [label]="labels.terms" [field]="form.terms" />
-      <gen-invoice-field
+      <gen-input-field kind="lines" [label]="labels.terms" [field]="form.terms" />
+      <gen-input-field
         hint="Bank, account number, IBAN or anything your customer needs to pay"
         kind="lines"
+        important="invoices"
         [label]="labels.bankDetails"
         [field]="form.bankDetails"
-        [important]="true"
       />
     </div>
   </section>
@@ -118,6 +118,6 @@
 
   <section class="section" aria-labelledby="open-points-heading">
     <h2 id="open-points-heading" class="heading">Before you send it</h2>
-    <gen-open-points [form]="form" />
+    <gen-open-points documents="invoices" [form]="form" [missing]="missing()" />
   </section>
 </form>

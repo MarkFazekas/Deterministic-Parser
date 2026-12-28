@@ -1,0 +1,11 @@
+<dl class="totals">
+  @for (line of lines(); track line.label) {
+  <div class="line" [class.total]="$last">
+    <dt>{{ line.label }}</dt>
+    <dd class="value">{{ line.value }}</dd>
+  </div>
+  }
+</dl>
+@if (preliminary()) {
+<p class="note">Not final: correct the marked numbers first.</p>
+}
