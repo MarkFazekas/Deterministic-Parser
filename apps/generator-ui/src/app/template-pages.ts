@@ -28,5 +28,9 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-wise-classic-0001-page');
     return library.wiseClassicForm;
   },
+  'invoice/elopage/0001': async () => {
+    const library = await import('@generator/invoice-elopage-0001-page');
+    return library.elopageForm;
+  },
   ...localPages,
 };

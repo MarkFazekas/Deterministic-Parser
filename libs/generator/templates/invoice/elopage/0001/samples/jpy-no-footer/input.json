@@ -1,0 +1,19 @@
+{
+  "template": "invoice/elopage/0001",
+  "currency": "JPY",
+  "settings": {
+    "footer": false
+  },
+  "sellerName": "Brightwater Courses Ltd",
+  "customerName": "Northfield Test Industries Inc.",
+  "invoiceNumber": "INV-2026-0417",
+  "issueDate": "2026-12-27",
+  "items": [
+    {
+      "description": "Juggling lesson",
+      "unitCost": "12800",
+      "quantity": "1"
+    }
+  ],
+  "taxRate": "10"
+}

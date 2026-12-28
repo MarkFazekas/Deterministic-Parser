@@ -23,6 +23,14 @@ const otherFields = new Set([
   'generatedDate',
   'valueDate',
   'amount',
+  'kind',
+  'resellerLogo',
+  'cancelledInvoiceDate',
+  'performanceDate',
+  'reverseChargeRate',
+  'reverseChargeAmount',
+  'paymentDate',
+  'paymentUpdatedDate',
 ]);
 
 /** Collects the texts of an input document. */
