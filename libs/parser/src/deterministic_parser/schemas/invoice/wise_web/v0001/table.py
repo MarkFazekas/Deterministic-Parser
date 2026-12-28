@@ -47,14 +47,6 @@ class Table:
         self.size = header.size
         self.unit_cost = header.cells[1]
 
-    def take_left_side(self, line: Text) -> Text:
-        """Returns what is not right of the unit costs, such as the terms."""
-        return line.take_column(right=self.unit_cost.right)
-
-    def take_right_side(self, line: Text) -> Text:
-        """Returns what is right of the unit costs, such as the totals."""
-        return line.take_column(left=self.unit_cost.right)
-
     def is_at_the_start(self, text: Text) -> bool:
         """Tells whether a text starts where the table starts."""
         return is_same_place(text.left, self.header.left, self.size)
@@ -63,16 +55,21 @@ class Table:
         """Tells whether a text ends where the table ends."""
         return is_same_place(text.right, self.header.right, self.size)
 
+    def is_before_the_start(self, line: Text) -> bool:
+        """Tells whether a line starts in the left margin of the page, where the layout has no text."""
+        return line.left < self.header.left and not self.is_at_the_start(line)
+
+    def is_after_the_end(self, line: Text) -> bool:
+        """Tells whether a line ends in the right margin of the page."""
+        return line.right > self.header.right and not self.is_at_the_end(line)
+
     def take_usual_text(self, region: Text) -> Text:
         """Leaves out text of another size than the header; only the title, labels and the total have one."""
         return region.pick(filter(self._is_usual, region.cells))
 
     def has_content(self, line: Text) -> bool:
         """Tells whether a line belongs to the invoice, and not to what a browser adds at the edges of the page."""
-        header = self.header
-        if line.left < header.left and not self.is_at_the_start(line):
-            return False
-        if line.right > header.right and not self.is_at_the_end(line):
+        if self.is_before_the_start(line) or self.is_after_the_end(line):
             return False
         return all(map(self._has_usual_size, line.cells))
 
@@ -97,7 +94,7 @@ def find_table(pages: Sequence[Text]) -> Table:
     return Table(headers[0])
 
 
-def read_header(document: Document, table: Table) -> list[Text]:
+def read_header(document: Document, table: Table, pages: Sequence[Text]) -> list[Text]:
     """Reads the header on all pages, and returns the lines of the table and of what follows it."""
     header = table.header
     labels = zip(header.cells, COLUMNS, strict=True)
@@ -105,9 +102,9 @@ def read_header(document: Document, table: Table) -> list[Text]:
     if not all(is_accepted):
         message = "The header of the table has a label at the place of another one"
         raise SchemaError(message)
-    first_page = document.pages[header.page - 1]
+    first_page = pages[header.page - 1]
     regions = [first_page.within(top=header.bottom)]
-    later_pages = document.pages[header.page :]
+    later_pages = pages[header.page :]
     regions += [_read_repeated_header(document, header, page) for page in later_pages]
     lines = [line for region in regions for line in region.lines]
     return list(filter(table.has_content, lines))

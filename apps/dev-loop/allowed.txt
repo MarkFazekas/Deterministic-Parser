@@ -65,6 +65,7 @@ Invoice Number Date Of Issue March Date Due March
 Invoice Number Purchased Date
 Invoice PDF
 Invoice Total
+Invoice Total US$ jsPDF
 Issue Date
 Issued Date
 Item Description
@@ -90,6 +91,7 @@ PayPal Transaction
 PDF Invoice Invoice Number
 Phone Number
 Postal Code
+premium
 Purchase Date Issue Date
 Purchase Order
 Purchased Date

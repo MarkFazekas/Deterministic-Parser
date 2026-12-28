@@ -1,0 +1,52 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "wise-web",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "INV-2026-0417",
+    "issue_date": "2026-12-27",
+    "due_date": "2027-01-11",
+    "currency": "USD",
+    "total": "5376.93",
+    "currency_symbol": "US$",
+    "purchase_order": "PO-88231",
+    "seller": "Brightwater Widgets\nLLC\n100 Example Street,\nSuite 5\nSpringfield, IL 00000\nUnited States\nbilling@brightwater.exa\nmple.com\nTax ID: 00-0000000",
+    "buyer": "Northfield Test\nIndustries Inc.\n200 Sample Avenue\nFaketown, NY 00000\nUnited States\nap@northfield.example.\ncom",
+    "items": [
+      {
+        "description": "Blue widget, standard size",
+        "unit_cost": "12.5",
+        "quantity": "40",
+        "amount": "500"
+      },
+      {
+        "description": "Consulting services (hourly)",
+        "unit_cost": "95",
+        "quantity": "7.5",
+        "amount": "712.5"
+      },
+      {
+        "description": "Premium widget assembly with extended description text\nthat should wrap onto a second line of the table, including",
+        "unit_cost": "1249.99",
+        "quantity": "3",
+        "amount": "3749.97"
+      },
+      {
+        "description": "Rounding check item",
+        "unit_cost": "10.555",
+        "quantity": "3",
+        "amount": "31.665"
+      }
+    ],
+    "subtotal": "4994.13",
+    "discount": "-50",
+    "tax_rate": "8.25",
+    "tax": "407.89",
+    "shipping": "24.90",
+    "terms": "Payment is due within 15 days.\nPlease quote the invoice number on your transfer.\nLate payments are charged 1.5% per month.",
+    "bank_details": "Example Bank (fictional)\nAccount holder: Brightwater Widgets LLC\nAccount number: 000000000000\nRouting number: 000000000\nSWIFT: XXXXXXXX"
+  }
+}
