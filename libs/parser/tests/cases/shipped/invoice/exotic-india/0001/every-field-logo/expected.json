@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "exotic-india",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "INV-2027-0417",
+    "issue_date": "2027-03-09",
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "total": "1378.80",
+    "customer_name": "Casey Example",
+    "items": [
+      {
+        "name": "TST100: Garden Lantern",
+        "details": "Painted steel\nFor candles",
+        "quantity": "1",
+        "amount": "1286.40"
+      },
+      {
+        "name": "TST200: Clay Teapot | Glazed in Blue",
+        "quantity": "2",
+        "amount": "52.00"
+      },
+      {
+        "name": "TST400: Desk Tray ( M | Sea Green )",
+        "details": "Oak",
+        "quantity": "1",
+        "amount": "48"
+      }
+    ],
+    "adjustment": "-7.60",
+    "exporter_address": "Brightwater Widgets LLC\n14 Example Street, Third Floor\nSample City 00014\nTAX ID EX000000014\nEXAMPLELAND",
+    "billing_address": "Northfield Test Industries Inc.\nCasey Example\n200 Sample Avenue\nTest Springs\nSample County 00200\nEX"
+  },
+  "variable_texts": [
+    {
+      "name": "message",
+      "text": "We've got your order! Your world is about to look a whole lot better."
+    }
+  ]
+}

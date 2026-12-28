@@ -1,0 +1,171 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "exotic-india",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "INV-88",
+    "issue_date": "2027-05-14",
+    "currency_symbol": "$",
+    "total": "1191.70",
+    "customer_name": "Alex Sample",
+    "items": [
+      {
+        "name": "TST101: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "41.35"
+      },
+      {
+        "name": "TST102: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "42.35"
+      },
+      {
+        "name": "TST103: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "43.35"
+      },
+      {
+        "name": "TST104: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "44.35"
+      },
+      {
+        "name": "TST105: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "45.35"
+      },
+      {
+        "name": "TST106: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "46.35"
+      },
+      {
+        "name": "TST107: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "47.35"
+      },
+      {
+        "name": "TST108: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "48.35"
+      },
+      {
+        "name": "TST109: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "49.35"
+      },
+      {
+        "name": "TST110: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "50.35"
+      },
+      {
+        "name": "TST111: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "51.35"
+      },
+      {
+        "name": "TST112: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "52.35"
+      },
+      {
+        "name": "TST113: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "53.35"
+      },
+      {
+        "name": "TST114: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "54.35"
+      },
+      {
+        "name": "TST115: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "55.35"
+      },
+      {
+        "name": "TST116: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "56.35"
+      },
+      {
+        "name": "TST117: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "57.35"
+      },
+      {
+        "name": "TST118: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "58.35"
+      },
+      {
+        "name": "TST119: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "59.35"
+      },
+      {
+        "name": "TST120: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "60.35"
+      },
+      {
+        "name": "TST121: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "61.35"
+      },
+      {
+        "name": "TST122: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "62.35"
+      },
+      {
+        "name": "TST123: Clay Tile",
+        "details": "Glazed in blue",
+        "quantity": "1",
+        "amount": "63.35"
+      }
+    ],
+    "adjustment": "-12.35",
+    "exporter_address": "Example Tiles GmbH\nSample Street 1\nTest Springs",
+    "billing_address": "Alex Sample\n9 Test Row\nTest Springs"
+  },
+  "variable_texts": [
+    {
+      "name": "message",
+      "text": "We've got your order! Your world is about to look a whole lot better."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"$\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 4
+    }
+  ]
+}
