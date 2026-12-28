@@ -9,6 +9,7 @@ adobe
 AI Invoice
 Amount Due
 Amount Paid
+ascent
 austria
 Balance Due
 Bank Account
@@ -39,6 +40,7 @@ Date Of Issue
 Date Paid
 Delivery Address
 Delivery Date
+descriptor
 Discount Subtotal Tax Total USD
 Document Type
 Due Date
