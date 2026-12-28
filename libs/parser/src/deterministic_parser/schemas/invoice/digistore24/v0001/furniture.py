@@ -8,11 +8,13 @@ from deterministic_parser.schemas.invoice.digistore24.v0001.frame import (
     LINE,
     PAGE_NUMBER,
     PAGE_NUMBER_END,
+    PAGE_TOPS,
     SMALL,
     find_page_numbers,
     is_near,
 )
 from deterministic_parser.schemas.invoice.digistore24.v0001.labels import has_label
+from deterministic_parser.schemas.text_flow import Body, TextFlow
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -22,6 +24,8 @@ if TYPE_CHECKING:
 
 # In units of the usual font size, up to the number of the page.
 FOOTER_DISTANCE = 8.88
+# The other text ends above this, whether there are details of the seller or not.
+BODY_DISTANCE = 10.3
 # The lines are centred, so the space on both sides differs by no more than this.
 SAME_MARGINS = 0.6
 FOOTER_LINES = (LINE * SMALL, 2 * LINE * SMALL)
@@ -40,8 +44,15 @@ class Page(NamedTuple):
         return [line.text for line in self.footer]
 
 
-def read_furniture(document: Document, frame: Frame) -> list[Text]:
-    """Reads the numbers of the pages and the details of the seller, and returns the other lines of all pages."""
+class PageText(NamedTuple):
+    """The other lines of all pages, and where they can go on at the next page."""
+
+    lines: Sequence[Text]
+    flow: TextFlow
+
+
+def read_furniture(document: Document, frame: Frame) -> PageText:
+    """Reads the numbers of the pages and the details of the seller, and returns what is left."""
     count = len(document.pages)
     pages = [_split_page(frame, page, count) for page in document.pages]
     numbers = [page.number for page in pages]
@@ -50,7 +61,18 @@ def read_furniture(document: Document, frame: Frame) -> list[Text]:
     document.data.read("seller_details", *first.footer)
     for other in others:
         _read_repeated_footer(document, other, first)
-    return [line for part in pages for line in part.lines]
+    lines = [line for part in pages for line in part.lines]
+    return PageText(lines, _measure_flow(frame, numbers))
+
+
+def _measure_flow(frame: Frame, numbers: Sequence[Text]) -> TextFlow:
+    """Measures the space above the number of each page."""
+    top = min(PAGE_TOPS) * frame.unit
+    distance = BODY_DISTANCE * frame.unit
+    bodies = {}
+    for number in numbers:
+        bodies[number.page] = Body(top, number.top - distance)
+    return TextFlow(bodies)
 
 
 def _read_repeated_footer(document: Document, page: Page, first: Page) -> None:

@@ -1,5 +1,6 @@
 """Tests of page breaks and of labels inside the texts of Invoice / Digistore24."""
 
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
@@ -18,6 +19,9 @@ PRICES = ("EUR 1.00", "1", "EUR 1.00")
 ITEM_COUNT = 4
 ROWS = ("C-1", "C-2", "C-3", "C-4", "Discount", "Net sum:", "VAT (0%):", "Total sum:", SERVICE_DATE)
 LONG_CODE = "W" * 24
+# The description goes on at the next page.
+BROKEN_LINES = ("Clay", PAGE_BREAK, "Paid")
+BROKEN = vary(items=(("7001", BROKEN_LINES, *PRICES), CLAY))
 
 
 def make_long(broken: int) -> MadeSale:
@@ -44,6 +48,25 @@ def test_every_row_can_start_a_page(broken: int) -> None:
     assert numbers == ["C-1", "C-2", "C-3", "C-4"]
     assert (fields["discount"], fields["total"]) == ("0.00", "4.00")
     assert fields["service_date"] == "2031-05-24"
+
+
+# One line of space can be left.
+@pytest.mark.parametrize("room", [0, 10])
+def test_description_goes_on_after_a_full_page(room: float) -> None:
+    fields = read_fields(replace(BROKEN, room=room))
+
+    assert repr("Clay\nPaid") in str(fields["items"])
+
+
+def test_description_does_not_go_on_after_room() -> None:
+    assert list_leftovers(replace(BROKEN, room=30)) == ["Paid"]
+
+
+def test_note_after_a_page_with_room_is_a_leftover() -> None:
+    notes = ((4, "Nothing here is real."), (1, f"{PAGE_BREAK}Paid"))
+
+    assert "notes" in read_fields(vary(notes=notes))
+    assert "Paid" in list_leftovers(vary(notes=notes, room=100))
 
 
 def test_long_code_at_the_start_of_a_page() -> None:

@@ -1,5 +1,6 @@
 """Reads the text below the totals: the date of the service, the payment conditions and notes."""
 
+from itertools import pairwise
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.invoice.digistore24.v0001.dates import parse_date
@@ -20,11 +21,13 @@ if TYPE_CHECKING:
 # In units of the usual font size: three or five empty lines are below the totals, and one or two between paragraphs.
 CLOSING_DISTANCES = (4 * LINE, 6 * LINE)
 PARAGRAPH_DISTANCES = (2 * LINE, 3 * LINE)
+# A browser does not break a paragraph with so few lines, because no line may stand alone.
+KEPT_LINES = 3
 
 
 def read_closing(document: Document, frame: Frame, above: Text, lines: Sequence[Text]) -> None:
     """Reads the paragraphs, if every line is where a line of them must be."""
-    paragraphs = _find_paragraphs(frame, above, lines)
+    paragraphs = _find_paragraphs(document, frame, above, lines)
     notes = [line for paragraph in paragraphs for line in paragraph]
     if notes and starts_with(notes[0], SERVICE_DATE):
         _read_service_date(document, notes[0])
@@ -38,15 +41,21 @@ def read_closing(document: Document, frame: Frame, above: Text, lines: Sequence[
         document.data.read("notes", *notes)
 
 
-def _find_paragraphs(frame: Frame, above: Text, lines: Sequence[Text]) -> list[list[Text]]:
+def _find_paragraphs(
+    document: Document,
+    frame: Frame,
+    above: Text,
+    lines: Sequence[Text],
+) -> list[list[Text]]:
     """Groups the lines, or returns nothing if one is not at its place. A new page starts a new group."""
     paragraphs: list[list[Text]] = []
     distances = CLOSING_DISTANCES
-    for line in lines:
+    for place, line in enumerate(lines):
         is_near = frame.follows(above, line, LINE)
+        rest = lines[place:]
         if paragraphs and is_near and line.page == above.page:
             paragraphs[-1].append(line)
-        elif frame.follows(above, line, *distances):
+        elif _starts_paragraph(document, frame, (above, *rest), distances):
             paragraphs.append([line])
         else:
             return []
@@ -54,6 +63,19 @@ def _find_paragraphs(frame: Frame, above: Text, lines: Sequence[Text]) -> list[l
         distances = PARAGRAPH_DISTANCES
     are_texts = all(map(frame.is_text, lines))
     return paragraphs if are_texts else []
+
+
+def _starts_paragraph(document: Document, frame: Frame, lines: Sequence[Text], distances: Sequence[float]) -> bool:
+    """Tells whether a paragraph starts below the first of the lines, or on the page after it if it had no space."""
+    above, first, *_ = lines
+    start = [first]
+    for before, line in pairwise(lines[1 : KEPT_LINES + 1]):
+        is_same_page = before.page == line.page
+        if not is_same_page or not frame.follows(before, line, LINE):
+            break
+        start.append(line)
+    whole = document.pages[first.page - 1].pick(start)
+    return frame.follows(above, whole, *distances)
 
 
 def _find_conditions(paragraphs: Sequence[list[Text]]) -> list[Text] | None:

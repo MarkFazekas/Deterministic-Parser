@@ -4,6 +4,7 @@ From top to bottom: the seller and the buyer, the title with the numbers of the 
 may continue on the next pages, three totals, and notes. Each page ends with details of the seller and its number.
 """
 
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schema import Schema, SchemaError
@@ -39,7 +40,8 @@ def read(document: Document) -> None:
     if heading is None:
         message = "The title is not on the first page"
         raise SchemaError(message)
-    lines = read_furniture(document, heading.frame)
+    lines, flow = read_furniture(document, heading.frame)
+    heading = heading._replace(frame=replace(heading.frame, flow=flow))
     header = find_header(heading.frame, lines)
     kind = _read_top(document, heading, lines[:header])
     table = Table(heading.frame, lines[header])

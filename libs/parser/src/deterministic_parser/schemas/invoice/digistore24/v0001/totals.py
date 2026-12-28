@@ -10,7 +10,7 @@ from deterministic_parser.schemas.invoice.digistore24.v0001.amounts import (
     parse_money,
     parse_percentage,
 )
-from deterministic_parser.schemas.invoice.digistore24.v0001.frame import LINE
+from deterministic_parser.schemas.invoice.digistore24.v0001.frame import LINE, can_start
 from deterministic_parser.schemas.invoice.digistore24.v0001.labels import KINDS, NET_SUM, TAX, TOTAL, TOTAL_LABELS
 from deterministic_parser.schemas.sums import Sums
 
@@ -112,7 +112,7 @@ def find_totals(frame: Frame, above: Text, lines: Sequence[Text]) -> TotalRows:
     """Finds the rows. Another number of rows is not certain."""
     rows: list[Row] = []
     for line in lines:
-        is_near = frame.follows(above, line, LINE if rows else TOTALS_DISTANCE)
+        is_near = can_start(frame, above, line, LINE if rows else TOTALS_DISTANCE)
         if not is_near or not _add_line(frame, rows, line):
             break
         above = line
