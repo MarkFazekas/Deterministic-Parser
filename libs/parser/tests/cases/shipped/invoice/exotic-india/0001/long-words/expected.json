@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "exotic-india",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "Number0001Number0002Number0003Number0004Number0005Numb\ner0006Number0007Number0008Number0009Number0010Number001\n1Number0012",
+    "issue_date": "2027-03-09",
+    "currency": "KWD",
+    "currency_symbol": "KWD",
+    "total": "999999997999999000000.002",
+    "customer_name": "Client0001Client0002Client0003Client0004Client0005Client0006Client0007Client0008Clie\nnt0009Client0010Client0011Client0012Client0013Client0014Client0015Client0016Client0\n017Client0018Client0019",
+    "items": [
+      {
+        "name": "Name0001Name0002Name0003Name0004\nName0005Name0006Name0007Name0008\nName0009Name0010Name0011Name0012\nName0013Name0014Name0015Name0016\nName0017Name0018Name0019",
+        "details": "Detail0001Detail0002Detail0003Detail0004Detail000\n5Detail0006Detail0007Detail0008Detail0009Detail00\n10Detail0011Detail0012Detail0013Detail0014Detail0\n015Detail0016Detail0017Detail0018Detail0019",
+        "quantity": "999999999",
+        "amount": "999999998999999000000.001"
+      }
+    ],
+    "adjustment": "-999999999999.999",
+    "exporter_address": "Seller0001Seller0002Seller0003Seller0004\nSeller0005Seller0006Seller0007Seller0008\nSeller0009Seller0010Seller0011Seller0012\nSample City",
+    "billing_address": "Billing0001Billing0002Billing0003Billing00\n04Billing0005Billing0006Billing0007Billing\n0008Billing0009Billing0010Billing0011Billi\nng0012\nTest Springs"
+  },
+  "variable_texts": [
+    {
+      "name": "message",
+      "text": "We've got your order! Your world is about to look a whole lot better."
+    }
+  ]
+}

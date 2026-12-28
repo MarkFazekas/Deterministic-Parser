@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "purchase-confirmed",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "receipt",
+    "invoice_number": "Number0001Nu\nmber0002Numbe\nr0003Number000\n4Number0005Nu\nmber0006Numbe\nr0007Number000\n8Number0009",
+    "issue_date": "2027-03-09",
+    "currency": "CHF",
+    "total": "1098765431111.10",
+    "amount_paid": "1098765431111.10",
+    "seller": "Seller0001Seller0002Seller0003Seller0004Seller00\n05Seller0006Seller0007Seller0008Seller0009Seller\n0010Seller0011Seller0012\noffice0001office0002office0003office0004office0005o\nffice0006office0007office0008office0009office0010off\nice0011office0012@example.com",
+    "seller_address": "Street0001Street0002Street000\n3Street0004Street0005Street00\n06Street0007Street0008Street0\n009Street0010Street0011Street\n0012Street0013Street0014",
+    "seller_tax_number": "Registration0001Registration00\n02Registration0003Registration\n0004Registration0005Registrati\non0006Registration0007Registr\nation0008",
+    "buyer": "Customer0001C\nustomer0002Cus\ntomer0003Custo\nmer0004Custom\ner0005Customer\n0006Customer00\n07Customer0008\nCustomer0009C\nustomer0010\ndepartment0001\ndepartment0002\ndepartment0003\ndepartment0004\ndepartment0005\ndepartment0006\ndepartment0007\ndepartment0008\n@example.com\nAvenue0001Ave\nnue0002Avenue0\n003Avenue0004\nAvenue0005Ave\nnue0006Avenue0\n007Avenue0008\nAvenue0009Ave\nnue0010Avenue0\n011Avenue0012",
+    "transaction_number": "Transaction0001\nTransaction0002\nTransaction0003\nTransaction0004\nTransaction0005\nTransaction0006\nTransaction0007\nTransaction0008\nTransaction0009",
+    "payment_method": "Method0001Meth\nod0002Method00\n03Method0004Me\nthod0005Method0\n006Method0007M\nethod0008Method\n0009",
+    "product": "Product0001Product0002Product0003Produ\nct0004Product0005Product0006Product0007\nProduct0008Product0009Product0010Produ\nct0011Product0012Product0013Product0014\nProduct0015Product0016",
+    "price": "888888888888.88",
+    "subtotal": "888888888888.88",
+    "coupon_code": "Coupon0001Coupon0002\nCoupon0003Coupon0004\nCoupon0005Coupon0006\nCoupon0007Coupon0008\nCoupon0009Coupon0010",
+    "coupon_amount": "777777777777.77",
+    "coupon_duration": "Duration0001Duration000\n2Duration0003Duration00\n04Duration0005Duration0\n006Duration0007Duration\n0008Duration0009Duratio\nn0010",
+    "discount": "-777777777777.77",
+    "tax_rate": "888.888888",
+    "tax": "987654319999.99"
+  }
+}

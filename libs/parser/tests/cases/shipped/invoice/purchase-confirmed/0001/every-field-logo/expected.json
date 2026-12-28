@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "purchase-confirmed",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "receipt",
+    "invoice_number": "20418",
+    "issue_date": "2027-03-12",
+    "currency": "EUR",
+    "total": "1116.24",
+    "amount_paid": "1116.24",
+    "seller": "Brightwater Art School\nhello@brightwater.example.com",
+    "seller_address": "Brightwater Widgets LLC\n14 Example Street, Building B,\nsecond floor\nSample City, 00000\nSampleland",
+    "seller_tax_number": "EX000000014",
+    "buyer": "Casey Example\ncasey@example.\ncom\n200 Sample\nAvenue\nNorthfield Test\nIndustries Inc.\nSample City, EX,\n00000",
+    "transaction_number": "0TX00000EXAMP\nLE18",
+    "payment_method": "PayPal",
+    "product": "Pottery at Home",
+    "price": "1249.90",
+    "subtotal": "1249.90",
+    "coupon_code": "WELCOME",
+    "coupon_rate": "17.5",
+    "coupon_duration": "once",
+    "discount": "-218.73",
+    "tax_rate": "8.25",
+    "tax": "85.07"
+  }
+}
