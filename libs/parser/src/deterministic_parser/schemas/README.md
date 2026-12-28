@@ -14,7 +14,7 @@ schemas/
         schema.py           output model and `read`
 ```
 
-`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that several schemas share goes into a module beside them, not into a folder.
+`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that several schemas share goes into a module beside them, not into a folder; [`currencies.py`](currencies.py) finds the currency of a printed symbol or code. A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
 
 Import from `deterministic_parser.schema` and Pydantic only. Never import pdfplumber.
 
@@ -44,11 +44,11 @@ def read(document: Document) -> None:
     document.fixed_text(page, "Acme Ltd")
     # In this layout the first line with two parts is always the due date.
     label, day = next(line.cells for line in page.lines if len(line.cells) == 2)
-    document.label_by_place(label, DUE_DATE)
-    document.data.read("due_date", day, convert=date.fromisoformat)
+    if document.label_by_place(label, DUE_DATE):
+        document.data.read("due_date", day, convert=date.fromisoformat)
 
 
-SCHEMA = Schema(model=AcmeInvoice, read=read)
+SCHEMA = Schema(model=AcmeInvoice, read=read, labels=(DUE_DATE,))
 ```
 
 First find a `Text`, then claim it. Finding claims nothing.
@@ -57,6 +57,7 @@ First find a `Text`, then claim it. Finding claims nothing.
 | -------------------------------------------------- | -------------------------------------------------------- |
 | Lines, or parts that lie clearly apart             | `text.lines`, `text.cells`                               |
 | What is between some edges                         | `text.within(top=label.bottom, right=other.left)`        |
+| The part of a page or line that is one column      | `text.take_column(left=buyer.left, right=seller.left)`   |
 | Whole words, or any known wording of a label       | `text.find_words("Total")`, `text.find_words(TOTAL)`     |
 | The columns of a table                             | `Columns`, see below                                     |
 | A pattern                                          | `text.search(r"\d+")`                                    |
@@ -64,7 +65,11 @@ First find a `Text`, then claim it. Finding claims nothing.
 
 `find_words` and `search` return the first place in reading order, or `None`. Narrow the region down first, because the same words may also be in a description.
 
+Use `take_column` and not `within` to separate columns. `within` cuts a text that is too long for its column in the middle of a word, and `take_column` leaves it out, so that it becomes a leftover.
+
 Wordings must match exactly, except for gaps, line breaks and ligatures. Upper and lower case differ, and a colon counts: list `Due date`, `DUE DATE` and `Due date:` if a layout may have all of them.
+
+Declare all labels in `Schema(labels=...)`; using another one is an error. `label_by_place` accepts any wording except one that is known for another label of the schema, because then the document is not what the schema expects. It returns whether it accepted the label. Read the text of a label only if it did.
 
 | To claim                            | Use                                                                     |
 | ----------------------------------- | ----------------------------------------------------------------------- |
@@ -77,6 +82,7 @@ Wordings must match exactly, except for gaps, line breaks and ligatures. Upper a
 | A filled form field                 | `document.data.read("name", document.form_field("customer"))`           |
 
 - `document.data.derive("currency", "USD")` stores something that has no characters of its own. `document.warn(code, message)` tells the user what to check, such as amounts that do not add up.
+- If `convert` returns `None` or raises an error such as those of `Decimal` and `date`, the text stays a leftover and `read` returns `None`. So a schema need not check first whether a text is an amount or a date.
 - `read` takes several texts, for one that continues on the next page, and joins them with a line break. If there is no text, the field stays empty.
 - Data keeps the characters of the PDF. `find_words`, `search` and the labels see a ligature as its letters.
 - A field holds text, a whole number, a `Decimal`, a date or a time. Floats are refused, also as the type of a field, because they change amounts.
@@ -113,6 +119,7 @@ The tiny schema of [River Bank](../../../tests/tiny_schemas/bank_statement/river
 - Never claim "everything else" as variable text. It would hide what the schema does not understand.
 - Rely on relative places, such as below the header or left of the amount. Exact coordinates and font names differ between producers.
 - Claiming a character twice, a field that the model does not have, and any error make the schema fail. What it had read until then is in the result.
+- Texts that are printed over each other on one line are not offered to a schema and are always leftovers, because their letters are mixed. Two texts whose lines lie between each other are offered. If a block of the layout can run into another one, compare the distances of its lines, as [Wise Web](invoice/wise_web/v0001/spacing.py) does.
 - Characters without a Unicode value, text that the parser could not read, and text in annotations or patterns cannot be claimed and are always leftovers. Invisible text is not offered at all.
 - A letter that is drawn again at almost the same place, for a bold look or a shadow, is offered once, and a warning gives the number of such letters. If it is not certain whether a letter repeats another one, it cannot be claimed and is a leftover.
 
@@ -141,6 +148,6 @@ cases/shipped/invoice/acme/0001/two-pages/
   expected.json
 ```
 
-Write `expected.json` from what the page shows, never from the output of the parser. It has the fields of a [result](../../../../../README.md#run-the-parser); one that is empty may be left out, and images and links are compared only if you state them. The [tiny cases](../../../tests/cases/tiny) are examples, and their schemas are in [`tiny_schemas`](../../../tests/tiny_schemas).
+Write `expected.json` from what the page shows, never from the output of the parser. It has the fields of a [result](../../../../../README.md#run-the-parser). Empty fields may be left out, images and links are compared only if you state them, and boxes are never compared. The [tiny cases](../../../tests/cases/tiny) are examples, and their schemas are in [`tiny_schemas`](../../../tests/tiny_schemas).
 
 Use made-up documents without personal data. Then run `npx nx test parser`, or one case with `uv run pytest libs/parser/tests -k two-pages`. While you work on a schema, `uv run deterministic-parser parse file.pdf` shows the data so far, the leftovers with their places, and the error.

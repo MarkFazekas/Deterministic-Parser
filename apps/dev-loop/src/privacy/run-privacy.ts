@@ -12,6 +12,8 @@ import { type Push, readPush } from './pushed-files.ts';
 
 /** A template has fewer of its fixed texts in a layout that it does not copy. The right ones had 35% to 78%. */
 const smallestShare = 0.3;
+/** In full, because a local branch can be called `origin/main` too. */
+const publicBranch = 'refs/remotes/origin/main';
 
 /**
  * Fails when the new commits, the name of the branch, or a file given besides, contain a part of an original, and also
@@ -31,7 +33,7 @@ export async function runPrivacy(args: readonly string[], context: Context): Pro
     options: { layout: { type: 'string', multiple: true, default: [] } },
     allowPositionals: true,
   });
-  const push = readPush(context.workspace, 'origin/main');
+  const push = readPush(context.workspace, context.publicCommit ?? publicBranch);
   const places = { workspace: context.workspace, devLoopFolder, originals: originals.records };
   const choice = chooseLayouts(places, push.templates, values.layout);
   const files = [...push.files, ...positionals.map((argument) => readArgument(argument))];

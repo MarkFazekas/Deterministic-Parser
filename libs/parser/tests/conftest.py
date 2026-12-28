@@ -24,6 +24,7 @@ from decimal import Decimal
 from deterministic_parser.schema import Columns, Label, Schema, SchemaError
 from pydantic import BaseModel
 from {package}.{kind}.document_type import Base
+LABELS = ({labels})
 class Row(BaseModel):
     text: str
 class Data({parent}):
@@ -33,7 +34,7 @@ class Data({parent}):
 def read(document):
     page = document.pages[0]
 {body}
-SCHEMA = Schema(model=Data, read=read)
+SCHEMA = Schema(model=Data, read=read, labels=LABELS)
 """
 
 
@@ -47,6 +48,7 @@ class MakeLibrary(Protocol):
         check: str = "True",
         type_check: str = "True",
         parent: str = "Base",
+        labels: str = "",
     ) -> SchemaLibrary:
         """Writes the library; a name may start with the document type, as in `letter/first`."""
 
@@ -64,6 +66,7 @@ def make_library(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> MakeLibrary
         check: str = "True",
         type_check: str = "True",
         parent: str = "Base",
+        labels: str = "",
     ) -> SchemaLibrary:
         for name, body in bodies.items():
             kind, _, schema = name.rpartition("/")
@@ -74,6 +77,7 @@ def make_library(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> MakeLibrary
                 package=package,
                 kind=type_folder.name,
                 parent=parent,
+                labels=labels,
                 body=indent(dedent(body), " " * 4),
             )
             (type_folder / "document_type.py").write_text(DOCUMENT_TYPE.format(check=type_check))

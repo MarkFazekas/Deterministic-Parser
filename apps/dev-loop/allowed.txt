@@ -68,6 +68,7 @@ Invoice Total
 Issue Date
 Issued Date
 Item Description
+llc
 March Description Qty Unit
 Net Amount
 Order Date

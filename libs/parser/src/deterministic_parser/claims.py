@@ -23,6 +23,7 @@ class LaidOutDocument:
         """Keeps what was read from the PDF."""
         self.extracted = extracted
         self._pages: dict[int, PageLayout] = {}
+        self._readable: dict[int, Sequence[int]] = {}
 
     def lay_out(self, index: int) -> PageLayout:
         """Puts one page in reading order."""
@@ -32,9 +33,10 @@ class LaidOutDocument:
         return self._pages[index]
 
     def select_page(self, index: int) -> Text:
-        """Returns the text of one page."""
-        layout = self.lay_out(index)
-        return Text(layout, range(len(layout.characters)))
+        """Returns the text of one page that can be read; texts that are printed over each other stay leftovers."""
+        if index not in self._readable:
+            self._readable[index] = self.lay_out(index).list_readable()
+        return Text(self.lay_out(index), self._readable[index])
 
 
 class Progress:

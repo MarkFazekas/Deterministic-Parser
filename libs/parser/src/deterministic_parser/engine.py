@@ -125,7 +125,7 @@ def _try_schema(entry: SchemaEntry, laid_out: LaidOutDocument, first_page: Text)
 
 def _read(entry: SchemaEntry, laid_out: LaidOutDocument, progress: Progress) -> Attempt:
     schema = entry.load()
-    schema.read(Document(laid_out, progress))
+    schema.read(Document(laid_out, progress, schema.labels))
     if progress.double_claim is not None:
         raise SchemaError(progress.double_claim)
     # A field that the model does not have would otherwise be dropped without a word.

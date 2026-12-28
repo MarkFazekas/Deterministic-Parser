@@ -7,6 +7,7 @@ bdc
 bmc
 bt
 byref
+casefold
 cdll
 chdir
 cmap
@@ -39,6 +40,7 @@ fdopen
 fi
 fillvalue
 fium
+fontmetrics
 fontname
 fontsize
 fpdf
@@ -76,6 +78,8 @@ ipaddress
 ipv6
 isalnum
 isascii
+isclose
+isdecimal
 isdisjoint
 isgenerated
 islice
@@ -145,6 +149,7 @@ rlimit
 rmdir
 rpartition
 rsrcmgr
+scaleb
 scn
 scolor
 scs
@@ -163,11 +168,13 @@ subinterp
 subparsers
 sysconf
 syspath
+takewhile
 textpage
 textstate
 tj
 tmp
 tobytes
+tol
 tw
 type3
 uid
@@ -180,6 +187,7 @@ unprocessable
 untyped
 utils
 uvicorn
+v0001
 ws
 x0
 xobjid

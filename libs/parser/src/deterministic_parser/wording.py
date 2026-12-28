@@ -20,6 +20,11 @@ def squash(wording: str) -> str:
     return "".join(normalize("NFKD", wording).split())
 
 
+def simplify(wording: str) -> str:
+    """Leaves out also the punctuation and the difference between upper and lower case."""
+    return "".join(filter(str.isalnum, squash(wording).casefold()))
+
+
 class WordSearch:
     """Finds whole words, no matter where gaps and line breaks are."""
 
