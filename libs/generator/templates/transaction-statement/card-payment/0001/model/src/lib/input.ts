@@ -11,6 +11,12 @@ export const templateId: TemplateId = {
   version: '0001',
 };
 
+/** Code of a currency that the template offers. */
+export type CurrencyCode = keyof typeof currencyDecimals;
+
+/** The currencies to choose from, by code. */
+export const currencyCodes = Object.keys(currencyDecimals) as readonly CurrencyCode[];
+
 /** The rules of an image that JSON Schema cannot express, for the descriptions. */
 const imageRules =
   'a PNG or JPEG file as a data URL, "data:image/png;base64,..." or "data:image/jpeg;base64,...". Also checked, but ' +
@@ -32,6 +38,14 @@ const contactSchema = z.strictObject(
   { error: 'Must be a contact in curly brackets, such as { "title": "Customer service", "detail": "+00 555 0100" }' },
 );
 
+const ibanForm = /^[A-Z]{2}\d{2}[A-Z\d]{11,30}$/;
+
+/** Whether the amount and the currency are right, whatever the other fields are. */
+function hasAmount({ value, issues }: z.core.ParsePayload): boolean {
+  const isDocument = typeof value === 'object' && value !== null && 'amount' in value && 'currency' in value;
+  return isDocument && issues.every(({ path }) => path?.[0] !== 'amount' && path?.[0] !== 'currency');
+}
+
 /** The input document of this template version. */
 export const statementInputSchema = z
   .strictObject({
@@ -39,7 +53,7 @@ export const statementInputSchema = z
       .literal(formatTemplateId(templateId))
       .meta({ description: 'Document type, name and version of the template that this document fills. Not printed.' }),
     currency: z
-      .enum(Object.keys(currencyDecimals) as (keyof typeof currencyDecimals)[], {
+      .enum(currencyCodes, {
         error: 'Must be the code of an active currency, such as "USD"',
       })
       .meta({
@@ -77,11 +91,11 @@ export const statementInputSchema = z
     }),
     iban: z
       .string({ error: 'Must be text in quotes' })
-      .regex(/^[A-Z]{2}\d{2}[A-Z\d]{11,30}$/, {
+      // Not with `abort`, which would also skip the check of the amount.
+      .regex(ibanForm, {
         error: 'Must be an IBAN in capital letters and digits without spaces, such as "GB21TEST00000012345678"',
-        abort: true,
       })
-      .refine(hasValidCheckDigits, {
+      .refine((iban) => !ibanForm.test(iban) || hasValidCheckDigits(iban), {
         error: 'Must have the right check digits; at least one character of this IBAN is wrong',
       })
       .optional()
@@ -157,23 +171,25 @@ export const statementInputSchema = z
         'of generatedDate. Without it the name of the bank is printed there.',
     }),
   })
-  .superRefine(({ amount, currency }, context) => {
-    // Zod gets here even with a wrong amount or currency.
-    if (context.issues.length > 0 || countDecimals(amount) <= currencyDecimals[currency]) {
-      return;
-    }
-    const message = `Must not have more than ${String(currencyDecimals[currency])} decimals, like every amount in ${currency}`;
-    context.addIssue({ code: 'custom', path: ['amount'], message });
-  })
+  .superRefine(
+    ({ amount, currency }, context) => {
+      if (countDecimals(amount) <= currencyDecimals[currency]) {
+        return;
+      }
+      const message = `Must not have more than ${String(currencyDecimals[currency])} decimals, like every amount in ${currency}`;
+      context.addIssue({ code: 'custom', path: ['amount'], message });
+    },
+    // Otherwise Zod skips the check when another field is wrong.
+    { when: hasAmount },
+  )
   .meta({
     title: 'Transaction Statement / Card Payment / 0001',
     description:
       'Input document of a one-page confirmation of a single card payment from a bank account. Everything that ' +
       'identifies the bank is a field. The amount is a string, so that it stays exact. Also checked, but not expressed ' +
       'in this JSON Schema: no text contains control characters other than tabs and line breaks, or broken Unicode ' +
-      '(half of a surrogate pair), and the fields logo, qrImage, iban and amount have rules in their descriptions. That ' +
-      'of amount is checked only once all other fields are valid. Not reported: of a key that is written twice in one ' +
-      'object, only the last value counts.',
+      '(half of a surrogate pair), and the fields logo, qrImage, iban and amount have rules in their descriptions. Not ' +
+      'reported: of a key that is written twice in one object, only the last value counts.',
   });
 
 /** A validated input document. */

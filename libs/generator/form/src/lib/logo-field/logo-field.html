@@ -1,21 +1,28 @@
-<div class="logo" role="group" aria-label="Logo">
+<div class="logo" role="group" [attr.aria-label]="label()">
   @if (logo()) {
   <!-- eslint-disable-next-line @angular-eslint/template/prefer-ngsrc -- it refuses data URLs -->
-  <img class="image" alt="Chosen logo" [src]="logo()" />
+  <img class="image" [alt]="`Chosen ${name()}`" [src]="logo()" />
   } @else {
-  <p class="placeholder">No logo</p>
+  <p class="placeholder">No {{ name() }}</p>
   }
   <div class="side">
     <div class="actions">
       <button #chooseButton="matButton" matButton="outlined" type="button" (click)="picker.click()">
-        {{ logo() ? 'Replace logo' : 'Choose logo' }}
+        {{ logo() ? 'Replace' : 'Choose' }} {{ name() }}
       </button>
       @if (logo()) {
-      <button matButton type="button" (click)="remove(chooseButton)">Remove logo</button>
+      <button matButton type="button" (click)="remove(chooseButton)">Remove {{ name() }}</button>
       }
     </div>
     <p class="hint">PNG or JPEG, up to 5 MB. {{ hint() }}</p>
   </div>
-  <input #picker hidden type="file" accept="image/png,image/jpeg" aria-label="Logo file" (change)="choose(picker)" />
+  <input
+    #picker
+    hidden
+    type="file"
+    accept="image/png,image/jpeg"
+    [attr.aria-label]="`${label()} file`"
+    (change)="choose(picker)"
+  />
 </div>
 <p class="problem" role="alert">{{ problem() }}</p>

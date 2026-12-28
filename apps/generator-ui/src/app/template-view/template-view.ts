@@ -33,6 +33,9 @@ export class TemplateView {
   /** The document as it was opened or last saved. */
   protected savedText = '';
 
+  /** The errors of the untouched page, such as a required field that is still empty. */
+  private openedErrors = '';
+
   /** The open question, so that a second press of the Back button does not ask again. */
   private question: Promise<boolean> | undefined;
 
@@ -41,6 +44,7 @@ export class TemplateView {
       page.loadDocument(this.brought.document);
     }
     this.savedText = writeDocument(page.toDocument());
+    this.openedErrors = JSON.stringify(page.listErrors());
     this.page.set(page);
   }
 
@@ -58,7 +62,12 @@ export class TemplateView {
   /** The document does not show an unfinished date, but the errors do. */
   private hasUnsavedChanges(): boolean {
     const page = this.page();
-    return page !== undefined && (page.listErrors().length > 0 || writeDocument(page.toDocument()) !== this.savedText);
+    if (page === undefined) {
+      return false;
+    }
+    const errors = page.listErrors();
+    const hasNewErrors = errors.length > 0 && JSON.stringify(errors) !== this.openedErrors;
+    return hasNewErrors || writeDocument(page.toDocument()) !== this.savedText;
   }
 
   private async ask(): Promise<boolean> {
