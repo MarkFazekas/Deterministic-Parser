@@ -1,29 +1,31 @@
 <ul class="contacts">
   @for (contact of contacts(); track contact) {
-  <li class="contact" role="group" [attr.aria-label]="`Contact ${$index + 1}`">
-    <gen-input-field
-      hint="Such as “Customer service”"
-      important="contacts"
-      [label]="labels['contacts[].title']"
-      [field]="contact.title"
-    />
-    <gen-input-field
-      hint="Such as a phone number or an address"
-      [label]="labels['contacts[].detail']"
-      [field]="contact.detail"
-    />
-    <button
-      matIconButton
-      class="remove"
-      type="button"
-      [attr.aria-label]="`Remove contact ${$index + 1}`"
-      (click)="remove($index, addButton)"
-    >
-      <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-        <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5" />
-      </svg>
-    </button>
+  <li>
+    <div class="contact" role="group" [attr.aria-label]="`Contact ${$index + 1}`">
+      <gen-input-field
+        hint="Such as “Customer service”"
+        important="contacts"
+        [label]="labels['contacts[].title']"
+        [field]="contact.title"
+      />
+      <gen-input-field
+        hint="Such as a phone number or an address"
+        [label]="labels['contacts[].detail']"
+        [field]="contact.detail"
+      />
+      <button
+        matIconButton
+        class="remove"
+        type="button"
+        [attr.aria-label]="`Remove contact ${$index + 1}`"
+        (click)="remove($index, lastButton)"
+      >
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5" />
+        </svg>
+      </button>
+    </div>
   </li>
   }
 </ul>
-<button #addButton="matButton" matButton="tonal" type="button" (click)="add()">Add contact</button>
+<button #lastButton="matButton" matButton="tonal" type="button" (click)="add()">Add contact</button>

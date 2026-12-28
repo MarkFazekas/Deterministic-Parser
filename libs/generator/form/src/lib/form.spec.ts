@@ -31,7 +31,8 @@ const itemLabels = { description: 'Description', unitCost: 'Unit cost', quantity
     <gen-logo-field hint="Prints on the right." [field]="form.logo" />
     <gen-items-editor [items]="form.items" [labels]="itemLabels" [printed]="printed()" />
     <gen-totals [lines]="lines" [preliminary]="problems().length > 0" />
-    <gen-open-points documents="orders" [form]="form" [missing]="missing()" />
+    <gen-logo-field name="QR image" [field]="form.code" />
+    <gen-open-points documents="orders" [form]="form" [missing]="missing()" [required]="required()" />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -42,6 +43,7 @@ class TestForm {
     rate: '',
     currency: 'USD',
     logo: '',
+    code: '',
     items: [createItem()],
   });
 
@@ -53,6 +55,11 @@ class TestForm {
       validateTree(path, ({ fieldTree }) => placeProblems(fieldTree, this.problems(), listUsedRows(this.data().items)));
     },
     { name: 'test' },
+  );
+
+  readonly isPhoneRequired = signal(false);
+  protected readonly required = computed(() =>
+    this.isPhoneRequired() ? [{ label: 'Phone', field: this.form.phone }] : [],
   );
 
   protected readonly codes = ['CHF', 'EUR', 'HUF', 'CAD', 'USD'];
@@ -160,6 +167,28 @@ it('names what most documents need, and leads to an empty important field', asyn
   await page.click('Name');
 
   expect(document.activeElement).toBe(page.field('Name'));
+});
+
+it('names an empty required field apart from the wrong values', async () => {
+  page.instance.isPhoneRequired.set(true);
+  await report({ path: ['phone'], message: 'Must not be empty' });
+  expect(page.element.textContent).toContain('there is no PDF without them');
+  expect(page.element.textContent).not.toMatch(/needs? correction/);
+
+  await report({ path: ['phone'], message: 'Must not be empty' }, { path: ['rate'], message: 'Wrong' });
+  expect(page.element.textContent).toContain('1 value needs correction.');
+  await page.click('Go to the first');
+  expect(document.activeElement).toBe(page.field('Rate'));
+  await page.click('Phone');
+  expect(document.activeElement).toBe(page.field('Phone'));
+});
+
+it('calls another image than the logo by its own name', () => {
+  const group = page.element.querySelector('[role="group"][aria-label="QR image"]');
+
+  expect(group?.textContent).toContain('No QR image');
+  expect(page.button('Choose QR image')).toBeDefined();
+  expect(group?.querySelector('input')?.ariaLabel).toBe('QR image file');
 });
 
 describe('items', () => {

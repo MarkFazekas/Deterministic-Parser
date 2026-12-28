@@ -70,7 +70,7 @@ export function toDocument({
   ...texts
 }: StatementData): StatementDraft {
   return {
-    template: formatTemplateId(templateId) as StatementDraft['template'],
+    template: formatTemplateId(templateId),
     currency,
     bankName,
     generatedDate,

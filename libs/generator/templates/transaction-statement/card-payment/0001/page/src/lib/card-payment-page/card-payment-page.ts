@@ -4,8 +4,9 @@ import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import {
   CurrencyField,
   describeDate,
-  findPath,
+  focusFirstError,
   InputField,
+  listErrors,
   LogoField,
   OpenPoints,
   placeProblems,
@@ -37,9 +38,7 @@ export class CardPaymentPage implements TemplatePage {
   protected readonly form = form(
     this.statement,
     (path) => {
-      validateTree(path, ({ fieldTree }) =>
-        placeProblems(fieldTree, this.review().problems, [...this.statement().contacts.keys()]),
-      );
+      validateTree(path, ({ fieldTree }) => placeProblems(fieldTree, this.review().problems));
     },
     { name: 'statement' },
   );
@@ -80,14 +79,12 @@ export class CardPaymentPage implements TemplatePage {
 
   /** Lists the wrong values and the empty required ones, also an unfinished date, which the data does not show. */
   listErrors(): readonly FieldPath[] {
-    return this.form()
-      .errorSummary()
-      .map(({ fieldTree }) => findPath(fieldTree));
+    return listErrors(this.form);
   }
 
   /** Leads to the first wrong value. */
   focusFirstError(): void {
-    this.form().errorSummary()[0]?.fieldTree().focusBoundControl();
+    focusFirstError(this.form);
   }
 
   /** Writes the input document of the statement as filled in. */

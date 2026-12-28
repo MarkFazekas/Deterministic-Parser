@@ -32,12 +32,12 @@ export class ContactsEditor {
     void this.announcer.announce(`Contact ${String(count)} added`);
   }
 
-  protected remove(index: number, addButton: MatButton): void {
+  protected remove(index: number, lastButton: MatButton): void {
     this.contacts()().value.update((contacts) => contacts.toSpliced(index, 1));
     this.afterRender(() => {
       const next = this.contacts()[Math.min(index, this.contacts().length - 1)];
       if (next === undefined) {
-        addButton.focus();
+        lastButton.focus();
       } else {
         next.title().focusBoundControl();
       }

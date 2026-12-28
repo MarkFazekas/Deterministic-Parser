@@ -41,6 +41,10 @@
       },
       "defaultConfiguration": "production"
     },
+    "build-local": {
+      "executor": "nx:run-commands",
+      "options": { "command": "nx run generator-ui:build:local" }
+    },
     "serve": {
       "executor": "@angular/build:dev-server",
       "continuous": true,

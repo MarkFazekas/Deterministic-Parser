@@ -32,6 +32,6 @@ export function reviewStatement(draft: StatementDraft): StatementReview {
   };
 }
 
-function isEmpty(draft: StatementDraft, [field]: FieldProblem['path']): boolean {
-  return (draft as Readonly<Partial<Record<PropertyKey, unknown>>>)[field ?? ''] === '';
+function isEmpty(draft: StatementDraft, [field = '']: FieldProblem['path']): boolean {
+  return (draft as Readonly<Partial<Record<PropertyKey, unknown>>>)[field] === '';
 }

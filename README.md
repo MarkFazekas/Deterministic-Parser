@@ -4,7 +4,7 @@ Turns born-digital (not scanned) PDF files into structured data with a library o
 
 A separate generator fills HTML + CSS templates to make PDF documents, both for real use and as test data for the parser. Invoices come first; other document types follow.
 
-The generator is under construction. Its command line turns a JSON file into a PDF with three templates: the invoices Wise Web and Wise Classic, and Card Payment, a bank's confirmation of one payment. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the forms of Wise Web and Wise Classic and shows the amounts while you type; the print dialog of the browser makes the PDF, or one click with a [render server](#one-click-pdf-in-the-ui). A document can be saved as a JSON file, which the command line accepts too, and loaded again.
+The generator is under construction. Its command line turns a JSON file into a PDF with three templates: the invoices Wise Web and Wise Classic, and Card Payment, a bank's confirmation of one payment. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the forms of Wise Web and Wise Classic and shows the amounts while you type; the form of Card Payment is only in a [UI that you run yourself](#run-the-ui). In both, the print dialog of the browser makes the PDF, or one click with a [render server](#one-click-pdf-in-the-ui). A document can be saved as a JSON file, which the command line accepts too, and loaded again.
 
 ## Set up
 
@@ -177,7 +177,9 @@ The server uses the original fonts that are installed on its machine. It makes u
 npm start
 ```
 
-This serves the UI at <http://localhost:4200> and reloads it on every change.
+This serves the UI at <http://localhost:4200> and reloads it on every change. It has every template, also Card Payment, whose form the published page leaves out so that a public page makes no payment confirmations. The published page refuses a saved statement with this reason. A local UI also works with the [render server](#one-click-pdf-in-the-ui).
+
+[`unpublished-templates.ts`](libs/generator/core/src/lib/unpublished-templates.ts) lists the templates that are not published, and a browser test searches the built site for their texts. `npx nx run generator-ui:build:local` builds the UI with all of them into `dist/apps/generator-ui-local`; do not publish that folder.
 
 ## Publish
 
