@@ -6,8 +6,7 @@ from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import SchemaError
-from deterministic_parser.schemas.currencies import CODES
-from deterministic_parser.schemas.invoice.teachable.v0001.amounts import fits_currency
+from deterministic_parser.schemas.currencies import CODES, can_stand_for
 from deterministic_parser.schemas.invoice.teachable.v0001.flow import is_between, is_wrapped
 from deterministic_parser.schemas.invoice.teachable.v0001.frame import Frame
 from deterministic_parser.schemas.money import parse_money
@@ -92,7 +91,7 @@ def _understand_total(index: int, amount: Text, label: Text) -> Total | None:
     frame = Frame(label.left, amount.right, label.size)
     distance = measure_distance(amount, label)
     is_beside = is_between(distance, TOTAL_DISTANCE) and amount.left > frame.second
-    is_understood = currency in CODES and fits_currency(money.symbol, currency)
+    is_understood = currency in CODES and can_stand_for(money.symbol, currency)
     if not is_beside or not is_understood:
         return None
     return Total(frame, index, amount, label, currency, money.symbol)

@@ -1,33 +1,14 @@
 """Understands the amounts of the receipt, such as `$1,249.60`, `$81`, `-¥333` and `KWD 0.001`."""
 
-from types import MappingProxyType
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schemas.currencies import THREE_DECIMALS, WHOLE_CURRENCIES, find_currency
+from deterministic_parser.schemas.currencies import count_usual_decimals
 from deterministic_parser.schemas.money import parse_money
 from deterministic_parser.schemas.sums import HALF, PERCENT, ZERO, count_decimals
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
     from decimal import Decimal
-
-# spell-checker:disable -- currency codes are no words
-# Symbols that several currencies use. The label of the total has the code, so a symbol only has to fit it.
-SHARED_SYMBOLS: Mapping[str, frozenset[str]] = MappingProxyType(
-    {
-        "$": frozenset(("AUD", "CAD", "HKD", "MXN", "NZD", "SGD", "USD")),
-        "¥": frozenset(("CNY", "JPY")),
-        "£": frozenset(("GBP",)),
-    }
-)
-# spell-checker:enable
-USUAL_DECIMALS = 2
-
-
-def fits_currency(symbol: str, currency: str) -> bool:
-    """Tells whether a symbol can stand for a currency."""
-    possible = SHARED_SYMBOLS.get(symbol, ())
-    return find_currency(symbol) == currency or currency in possible
 
 
 def parse_amount(text: str, symbol: str, currency: str) -> Decimal | None:
@@ -38,7 +19,7 @@ def parse_amount(text: str, symbol: str, currency: str) -> Decimal | None:
     money = parse_money(text)
     if money is None or money.symbol != symbol:
         return None
-    allowed = (0, _find_decimals(currency))
+    allowed = (0, count_usual_decimals(currency))
     is_usual = text.startswith(symbol) and "-" not in text
     return money.amount if is_usual and count_decimals(money.amount) in allowed else None
 
@@ -70,9 +51,3 @@ def _agrees(tax: Decimal, subtotal: Decimal, rate: Decimal) -> bool:
     difference = abs(tax - subtotal * rate * PERCENT)
     from_rate = HALF.scaleb(-count_decimals(rate)) * PERCENT * subtotal
     return difference - from_rate <= HALF.scaleb(-count_decimals(tax))
-
-
-def _find_decimals(currency: str) -> int:
-    if currency in WHOLE_CURRENCIES:
-        return 0
-    return 3 if currency in THREE_DECIMALS else USUAL_DECIMALS
