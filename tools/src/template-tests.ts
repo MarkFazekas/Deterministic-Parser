@@ -38,14 +38,27 @@ export function selectTests(
   const unchanged = templates.filter((template) => !changed.includes(template));
   return {
     sharedFiles: changedFiles.filter((file) => isShared(file)),
-    skippedTests: unchanged.length === 0 ? '' : skipPattern(unchanged, changedTests),
+    skippedTests: unchanged.length === 0 ? '' : skipPattern(unchanged, changed, changedTests),
   };
 }
 
-/** Leaves out the tests of the templates, but no test of a changed file. */
-function skipPattern(templates: readonly string[], changedTests: readonly string[]): string {
-  const kept = changedTests.map((test) => String.raw`(?!(?:.* )?${test}\.spec\.ts )`).join('');
-  return `^${kept}.*(?:${templates.map((template) => ownPattern(template).source).join('|')})`;
+/**
+ * Matches the tests of the unchanged templates, but no test of a changed file or template. CLI tests carry no document
+ * type, so an invoice and a receipt of the same name share them.
+ */
+function skipPattern(
+  unchanged: readonly string[],
+  changed: readonly string[],
+  changedTests: readonly string[],
+): string {
+  const kept = [
+    // Matches nothing, because without any other pattern the group would match everything.
+    '(?!)',
+    ...changedTests.map((test) => String.raw`(?:^|.* )${test}\.spec\.ts `),
+    ...changed.map((template) => `.*${ownPattern(template).source}`),
+  ];
+  const skipped = unchanged.map((template) => ownPattern(template).source);
+  return `^(?!${kept.join('|')}).*(?:${skipped.join('|')})`;
 }
 
 /**

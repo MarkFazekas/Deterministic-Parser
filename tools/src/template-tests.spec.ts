@@ -51,6 +51,17 @@ describe('selectTests', () => {
     },
   );
 
+  it('keeps the CLI tests that a changed template shares with one of another type', () => {
+    const { skippedTests } = selectTests(
+      ['invoice/shop', 'receipt/shop'],
+      ['libs/generator/templates/invoice/shop/0001/a.ts'],
+      () => [],
+    );
+
+    expect(' shop-pages.spec.ts repeats the heading').not.toMatch(new RegExp(skippedTests));
+    expect(' samples.spec.ts receipt/shop/0001/samples/standard').toMatch(new RegExp(skippedTests));
+  });
+
   it('runs a changed shared test for every template', () => {
     const { sharedFiles, isSkipped } = select(['apps/generator-cli-e2e/src/samples.spec.ts']);
 
