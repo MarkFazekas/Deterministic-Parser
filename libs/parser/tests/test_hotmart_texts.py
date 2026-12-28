@@ -162,6 +162,7 @@ def test_unclear_label_of_the_buyer(above: tuple[str, ...], line: str) -> None:
         ("seller", "Tax ID: 55"),
         ("seller", "Phone:555"),
         ("seller", "VAT ID: 5"),
+        ("seller", "2nd Tax ID: 5"),
         ("buyer", "Tax ID: 55"),
         ("buyer", "SHIP TO: Bob"),
     ],

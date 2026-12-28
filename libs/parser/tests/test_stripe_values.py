@@ -170,8 +170,14 @@ def test_prices_that_include_the_tax() -> None:
         (vary(seller=("Maple", "Phone: 5 55"), seller_tax_ids=()), ["Phone: 5 55"]),
         (vary(buyer=("Sam", "DATE DUE as agreed")), ["DATE DUE as agreed"]),
         (vary(buyer=("Sam", "VAT no: QQ 5", "c/o: Kim")), ["VAT no: QQ 5"]),
-        (vary(delivery=("Ship to the back", "Hall 7: left")), ["Ship to the back"]),
+        (vary(delivery=("Ship to the back", "Hall 7: left")), ["Ship to the back", "Hall 7: left"]),
+        (vary(buyer=("Sam", "8 Lane, date due 7")), ["8 Lane, date due 7"]),
+        (vary(buyer=("Total Tools Ltd", "8 Lane")), []),
         (vary(seller_tax_ids=("Tax ID: QQ000",)), []),
+        (vary(seller_tax_ids=("QQ VAT QQ000", "VAT no: QQ 5")), []),
+        (vary(seller_tax_ids=("Phone: 5 55",)), ["Phone: 5 55"]),
+        (vary(seller_tax_ids=("Tax ID: QQ000 Phone: 5",)), ["Tax ID: QQ000 Phone: 5"]),
+        (vary(seller_tax_ids=("Tax ID: QQ000 Date due 5",)), ["Tax ID: QQ000 Date due 5"]),
         # Without an address, nothing tells the tax number from it.
         (vary(seller=("Maple",), design=NARROW), ["QQ VAT QQ000"]),
         (vary(seller=("Maple", "Hut 12"), seller_tax_ids=(), design=NARROW), []),
@@ -189,6 +195,7 @@ def test_labelled_line_in_a_name_or_an_address(receipt: MadeReceipt, lines: list
         (vary(notes=("Phone: 5 55", "Bank name: Oak Bank")), ["Bank name: Oak Bank"]),
         (with_number(3, "Date due", "ask us"), ["Date due"]),
         (with_number(3, "Fax", "5 55"), []),
+        (with_number(3, "Course", "Pottery Fax: 5"), ["Pottery Fax: 5"]),
     ],
 )
 def test_known_label_in_a_text_of_the_seller(receipt: MadeReceipt, lines: list[str]) -> None:

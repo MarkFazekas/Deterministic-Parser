@@ -3,8 +3,9 @@
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.free_text import read_free_text
 from deterministic_parser.schemas.invoice.shift_network.v0001.frame import BLOCK, LABELS, LINE
-from deterministic_parser.schemas.invoice.shift_network.v0001.labels import BUYER, Labels, contains_label, is_labelled
+from deterministic_parser.schemas.invoice.shift_network.v0001.labels import BUYER, CLEAR, Labels
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -56,18 +57,10 @@ class _Party(NamedTuple):
         last = self.lines[-1]
         is_below = frame.follows(above, first, self.distance_above)
         if is_below and frame.follows(last, below, *self.distances_below):
-            document.data.read(self.name, *self.lines)
-            self._warn_about_labels(document)
-
-    def _warn_about_labels(self, document: Document) -> None:
-        for line in filter(is_labelled, self.lines):
-            message = f'"{line.text}" looks like a label with a value. It is returned as a part of the text around it.'
-            document.warn("labelled_line_in_text", message, line)
+            read_free_text(document, self.name, self.lines, clear=CLEAR)
 
     def _is_block(self, frame: Frame) -> bool:
-        """Tells whether the lines stand right below each other and have no known label."""
-        if any(map(contains_label, self.lines)):
-            return False
+        """Tells whether the lines stand right below each other."""
         are_texts = [frame.is_text(line, BLOCK) for line in self.lines]
         pairs = pairwise(self.lines)
         are_near = [frame.follows(*pair, LINE) for pair in pairs]

@@ -4,6 +4,7 @@ from itertools import product
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schema import SchemaError
+from deterministic_parser.schemas.free_text import warn_about_labels
 from deterministic_parser.schemas.invoice.stripe.v0001.frame import LARGE, squash
 from deterministic_parser.schemas.invoice.stripe.v0001.labelled_lines import starts_with_label, warn_about
 from deterministic_parser.schemas.invoice.stripe.v0001.labels import FORMS, KINDS, NUMBERS, TITLE
@@ -87,6 +88,7 @@ class _NumberReader:
             row.read("name", *pair.label)
             row.read("text", *pair.text)
             warn_about(self._document, filter(starts_with_label, pair.label[:1]))
+            warn_about_labels(self._document, pair.text)
 
     def _read_number(self, pair: Pair, named: NamedLabel) -> None:
         name, label = named

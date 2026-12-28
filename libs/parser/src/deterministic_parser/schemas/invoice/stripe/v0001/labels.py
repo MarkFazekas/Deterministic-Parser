@@ -88,6 +88,19 @@ LABELS = (
     PAYMENT_HISTORY,
     DATE_COLUMN,
 )
+# These are no usual words. The layout has examples of names and addresses with them, so they are only a reason for a
+# warning there.
+TOLERATED = (
+    *(label for _, label in NUMBERS),
+    BILL_TO,
+    SHIP_TO,
+    UNIT_PRICE,
+    TOTAL_WITHOUT_TAX,
+    AMOUNT_DUE,
+    AMOUNT_PAID,
+    *(label for name, label in BANK_DETAILS if name != "bank_reference"),
+    PAYMENT_HISTORY,
+)
 
 
 class Kind(NamedTuple):

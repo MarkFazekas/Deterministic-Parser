@@ -61,7 +61,11 @@ def read_top(
     *,
     is_foreign: bool,
 ) -> None:
-    """Reads the lines above the table and those beside it."""
+    """Reads the lines above the table and those beside it.
+
+    The user types the seller and the buyer, and samples have lines such as "Phone: 17" and even labels of the layout
+    there. So neither is a reason for a doubt, as it is for `read_free_text`.
+    """
     beside = parts.table[0]
     sides = [line.cut_before(header.left)[0] for line in beside]
     details = frame.take_aligned(sides, frame.left)

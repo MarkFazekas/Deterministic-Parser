@@ -117,3 +117,11 @@ def test_other_total_on_the_payment_page_is_a_leftover(paid: str) -> None:
     invoice = replace(SHARED_SIGN, payment_right=(("Total:", paid),))
 
     assert list_leftovers(invoice) == [paid]
+
+
+def test_unknown_label_in_an_address_is_a_warning() -> None:
+    changed = vary(buyer=("Kim Placeholder", "Phone: 77", "VAT ID: ZZ31"))
+    fields = read_fields(changed)
+
+    assert (fields["buyer"], fields["buyer_vat_id"]) == ("Kim Placeholder\nPhone: 77", "ZZ31")
+    assert list_warnings(changed) == ["labelled_line_in_text"]
