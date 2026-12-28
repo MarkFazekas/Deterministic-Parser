@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING, NamedTuple
 from deterministic_parser.schema import SchemaError
 from deterministic_parser.schemas.invoice.digistore24.v0001.amounts import (
     NUMBER,
-    count_usual_decimals,
     parse_money,
     parse_percentage,
 )
@@ -131,7 +130,7 @@ def read_totals(document: Document, rows: TotalRows, items: Sequence[ItemAmounts
     number = parse_percentage(rate.text) if rate else None
     if rate is None or number is None:
         return
-    sums = Sums(items, rows.total.number, count_usual_decimals(rows.currency))
+    sums = Sums(items, rows.total.number, rows.total.money.usual_decimals)
     amounts = {
         "subtotal": rows.net.number - discount,
         "discount": discount,

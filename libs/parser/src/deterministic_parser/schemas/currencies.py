@@ -47,11 +47,23 @@ SYMBOLS: Mapping[str, str] = MappingProxyType(
 
 # Those that are divided into 1000 parts.
 THREE_DECIMALS = frozenset(("BHD", "IQD", "JOD", "KWD", "LYD", "OMR", "TND"))
+# Those that have no smaller unit (ISO 4217).
+# spell-checker:disable-next-line -- currency codes are no words
+WHOLE_CODES = "BIF CLP DJF GNF ISK JPY KMF KRW PYG RWF UGX VND VUV XAF XOF XPF"
+WHOLE_CURRENCIES = frozenset(WHOLE_CODES.split())
+USUAL_DECIMALS = 2
 
 
 def find_currency(printed: str) -> str | None:
     """Returns the ISO 4217 code, or nothing if the printed symbol or code does not say for certain which one it is."""
     return printed if printed in CODES else SYMBOLS.get(printed)
+
+
+def count_usual_decimals(currency: str | None) -> int:
+    """Counts the decimals to which amounts in a currency are rounded."""
+    if currency in WHOLE_CURRENCIES:
+        return 0
+    return USUAL_DECIMALS + 1 if currency in THREE_DECIMALS else USUAL_DECIMALS
 
 
 def derive_currency(document: Document, symbol: str, page: int) -> None:
