@@ -130,6 +130,14 @@
           </mat-checkbox>
           <p id="reverse-charge-hint" class="check-hint">The client pays the tax. Leave the tax rate empty.</p>
         </div>
+        <mat-form-field>
+          <mat-label>{{ labels['settings.reverseChargeNote'] }}</mat-label>
+          <select matNativeControl [formField]="form().settings.reverseChargeNote">
+            @for (choice of reverseChargeNoteChoices; track choice[0]) {
+            <option [value]="choice[0]">{{ choice[1] }}</option>
+            }
+          </select>
+        </mat-form-field>
       </div>
       <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
     </div>

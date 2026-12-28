@@ -77,7 +77,7 @@
           <th scope="col">Description</th>
           <th scope="col">Qty</th>
           <th scope="col">{% if pricesExcludeTax %}<span class="first-line">Unit price</span> (excl. tax){% else %}Unit price{% endif %}</th>
-          {%- if reverseCharge %}
+          {%- if hasTaxColumn %}
           <th scope="col">Tax</th>
           {%- endif %}
           <th scope="col">{% if pricesExcludeTax %}<span class="first-line">Amount</span> (excl. tax){% else %}Amount{% endif %}{% if isAmountAsWideAsTotal %}<span class="width-of-total" aria-hidden="true">{{ amountDue }}</span>{% endif %}</th>
@@ -89,7 +89,7 @@
           <td>{{ item.description }}</td>
           <td>{{ item.quantity }}</td>
           <td>{{ item.unitCost }}</td>
-          {%- if reverseCharge %}
+          {%- if hasTaxColumn %}
           <td>0%<sup>[1]</sup></td>
           {%- endif %}
           <td>{{ item.amount }}</td>
@@ -107,8 +107,8 @@
   {%- if footer != blank %}
   <p class="footer">{{ footer }}</p>
   {%- endif %}
-  {%- if reverseCharge %}
-  <p class="note">[1] Tax to be paid on reverse charge basis</p>
+  {%- if hasTaxColumn %}
+  <p class="note">[1] {{ reverseChargeText }}</p>
   {%- endif %}
   {%- if bankAccount.size > 0 %}
   <section class="bank">

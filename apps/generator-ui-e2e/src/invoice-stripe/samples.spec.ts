@@ -9,7 +9,7 @@ import { expect, test } from '../test';
 import { fillForm, type SampleInvoice } from './fill-form';
 
 const samples = listSamples('invoice/stripe/0001');
-const olderSamples = listSamples('invoice/stripe/0002');
+const olderSamples = ['0002', '0003'].flatMap((version) => listSamples(`invoice/stripe/${version}`));
 
 // The trace recorder puts a script into every frame, which the frame for printing refuses with an error.
 test.use({ trace: 'off' });
@@ -36,6 +36,7 @@ for (const name of [
   'eur-reverse-charge',
   'jpy-at-end-no-link-no-reference',
   'usd-ach-excluding-tax',
+  'eur-reverse-charge-in-totals',
 ]) {
   test(`prints ${name}, typed by hand, exactly as the core fills it`, async ({ page }) => {
     const file = samples.find((sample) => path.basename(path.dirname(sample)) === name) ?? name;

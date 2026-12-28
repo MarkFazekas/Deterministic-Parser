@@ -41,7 +41,7 @@ test('calculates a credit, a discount and the tax as the invoice prints them', a
 
 test('refuses a tax rate with reverse charge', async ({ page }) => {
   await page.getByLabel('Tax rate').fill('10');
-  await page.getByLabel('Reverse charge').check();
+  await page.getByLabel('Reverse charge', { exact: true }).check();
   await page.getByRole('button', { name: 'Correct 1 value to print' }).click();
 
   await expect(page.getByLabel('Tax rate')).toBeFocused();

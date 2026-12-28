@@ -1,0 +1,42 @@
+{
+  "template": "invoice/stripe/0003",
+  "currency": "CHF",
+  "accentColor": "#5b21b6",
+  "invoiceNumber": "Number0001Number0002Number0003Number0004Number0005Number0006Number0007Number0008Number0009",
+  "issueDate": "2027-03-19",
+  "dueDate": "2027-03-29",
+  "customFields": [
+    {
+      "name": "Label0001Label0002Label0003Label0004Label0005Label0006Label0007Label0008Label0009Label0010",
+      "value": "Value0001Value0002Value0003Value0004Value0005Value0006Value0007Value0008Value0009Value0010"
+    }
+  ],
+  "sellerName": "Seller0001Seller0002Seller0003Seller0004Seller0005Seller0006Seller0007Seller0008Seller0009Seller0010",
+  "sellerHandle": "@Handle0001Handle0002Handle0003Handle0004Handle0005Handle0006Handle0007Handle0008Handle0009Handle0010",
+  "sellerAddress": "Street0001Street0002Street0003Street0004Street0005Street0006Street0007Street0008Street0009Street0010",
+  "sellerEmail": "Mail0001Mail0002Mail0003Mail0004Mail0005Mail0006Mail0007Mail0008Mail0009Mail0010@example.com",
+  "sellerTaxIds": [
+    {
+      "name": "Kind0001Kind0002Kind0003Kind0004Kind0005Kind0006Kind0007Kind0008Kind0009Kind0010",
+      "value": "Code0001Code0002Code0003Code0004Code0005Code0006Code0007Code0008Code0009Code0010"
+    }
+  ],
+  "clientName": "Client0001Client0002Client0003Client0004Client0005Client0006Client0007Client0008Client0009Client0010",
+  "clientAddress": "Avenue0001Avenue0002Avenue0003Avenue0004Avenue0005Avenue0006Avenue0007Avenue0008Avenue0009Avenue0010",
+  "shipTo": "Warehouse0001Warehouse0002Warehouse0003Warehouse0004Warehouse0005Warehouse0006Warehouse0007Warehouse0008Warehouse0009Warehouse0010",
+  "memo": "Memo0001Memo0002Memo0003Memo0004Memo0005Memo0006Memo0007Memo0008Memo0009Memo0010",
+  "items": [
+    {
+      "description": "Item0001Item0002Item0003Item0004Item0005Item0006Item0007Item0008Item0009Item0010",
+      "unitCost": "888888888888.888888",
+      "quantity": "888888888.888888"
+    }
+  ],
+  "discountName": "Discount0001Discount0002Discount0003Discount0004Discount0005Discount0006Discount0007Discount0008Discount0009Discount0010",
+  "discount": "0.05",
+  "taxName": "Tax0001Tax0002Tax0003Tax0004Tax0005Tax0006Tax0007Tax0008Tax0009Tax0010",
+  "taxRate": "999.999999",
+  "footer": "Footer0001Footer0002Footer0003Footer0004Footer0005Footer0006Footer0007Footer0008Footer0009Footer0010",
+  "bankName": "Bank0001Bank0002Bank0003Bank0004Bank0005Bank0006Bank0007Bank0008Bank0009Bank0010",
+  "accountNumber": "Account0001Account0002Account0003Account0004Account0005Account0006Account0007Account0008Account0009Account0010"
+}

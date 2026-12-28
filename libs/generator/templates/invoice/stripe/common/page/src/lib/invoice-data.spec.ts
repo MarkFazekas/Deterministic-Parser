@@ -8,6 +8,7 @@ const settings = {
   payOnline: true,
   footerReference: true,
   pricesExcludeTax: false,
+  reverseChargeNote: 'items',
   bankInstructions: 'bank-transfer',
 };
 const templateId = { documentType: 'invoice', name: 'stripe', version: '0001' };
