@@ -224,6 +224,30 @@ A negative `unitCost` is a credit. An invoice has either a `taxRate`, which adds
 
 `invoice/digistore24/0001` copies the invoice and the credit note of the reseller Digistore24, on A4. The seller is a field like the client, so any company can use it. The setting `invoiceKind` is `invoice` by default; `credit-note` prints other labels and every amount with a minus sign. The discount is an amount (`discount`) or a percentage (`discountRate`). `rounding` and `dateFormat` are those of Wise Classic. [Standard](libs/generator/templates/invoice/digistore24/0001/samples/standard/input.json) is an example.
 
+### Teachable
+
+`invoice/teachable/0001` copies the receipt that Teachable shows the buyer of an online course, as of July 2025, on A4. The school is any company; Teachable is the supplier, whose address and tax number are fields too. A receipt has one course.
+
+```json
+{
+  "template": "invoice/teachable/0001",
+  "currency": "USD",
+  "schoolName": "Brightwater Art School",
+  "ownerName": "Brightwater Widgets LLC",
+  "customerName": "Casey Example",
+  "orderNumber": "20417",
+  "purchaseDate": "2027-03-09",
+  "paymentMethod": "Visa- *0000",
+  "productName": "Watercolour Basics",
+  "price": "64",
+  "discountCode": "WELCOME",
+  "discount": "12.80",
+  "reverseCharge": true
+}
+```
+
+A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The settings are `numberLabel`, "Order Number" by default or "Invoice Number", and `schoolNameOnTop`.
+
 ### For scripts and AI
 
 `schema <template>` prints the input schema as [JSON Schema](https://json-schema.org/) 2020-12, with the meaning, the format and the default of every field. JSON Schema cannot express every rule. The descriptions name the others, so a file that matches the JSON Schema can still be invalid; `validate` decides.
