@@ -2,6 +2,7 @@
 
 from datetime import date, time
 from decimal import Decimal
+from functools import cached_property
 from typing import TYPE_CHECKING, overload
 
 from deterministic_parser.result import ParseWarning, VariableText
@@ -87,7 +88,7 @@ class Document:
         self._laid_out = laid_out
         self._progress = progress
 
-    @property
+    @cached_property
     def pages(self) -> tuple[Text, ...]:
         """The visible text of each page."""
         return tuple(self._laid_out.select_page(index) for index in range(len(self._laid_out.extracted.pages)))
