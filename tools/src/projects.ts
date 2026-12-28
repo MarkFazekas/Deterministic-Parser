@@ -13,6 +13,9 @@ const allowedImports = {
   app: ['shared', 'core', 'page'],
   site: [],
   e2e: ['shared', 'core'],
+  // The parser shares no code with the generator (ADR 0001).
+  'parser-app': [],
+  'parser-e2e': [],
   tool: [],
   python: [],
 } as const satisfies Record<string, readonly string[]>;

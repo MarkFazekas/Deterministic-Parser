@@ -1,0 +1,19 @@
+{
+  "name": "parser-ui-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/parser-ui-e2e/src",
+  "projectType": "application",
+  "tags": ["type:parser-e2e"],
+  "implicitDependencies": ["parser-api", "site"],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": { "command": "tsc -p {projectRoot}/tsconfig.json" }
+    },
+    "e2e": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["site:build"],
+      "options": { "command": "playwright test -c {projectRoot}/playwright.config.mts" }
+    }
+  }
+}

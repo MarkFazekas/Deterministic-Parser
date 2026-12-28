@@ -4,11 +4,11 @@
   "sourceRoot": "apps/site/src",
   "projectType": "application",
   "tags": ["type:site"],
-  "implicitDependencies": ["generator-ui"],
+  "implicitDependencies": ["generator-ui", "parser-ui"],
   "targets": {
     "build": {
       "executor": "nx:run-commands",
-      "dependsOn": ["generator-ui:build"],
+      "dependsOn": ["generator-ui:build", "parser-ui:build"],
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "options": {
         "parallel": false,
@@ -16,7 +16,8 @@
           "rm -rf dist/{projectRoot}",
           "mkdir -p dist/{projectRoot}",
           "cp {projectRoot}/src/index.html dist/{projectRoot}",
-          "cp -r dist/apps/generator-ui/browser dist/{projectRoot}/generator"
+          "cp -r dist/apps/generator-ui/browser dist/{projectRoot}/generator",
+          "cp -r dist/apps/parser-ui/browser dist/{projectRoot}/parser"
         ]
       }
     }
