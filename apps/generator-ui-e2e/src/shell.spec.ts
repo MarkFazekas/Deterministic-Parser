@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 
+import { expectPublishedTemplates } from './offered-templates';
 import { expect, test } from './test';
 
 test.beforeEach(async ({ page }) => {
@@ -9,15 +10,7 @@ test.beforeEach(async ({ page }) => {
 test('shows the templates and the disclaimer', async ({ page }) => {
   await expect(page).toHaveTitle('Document Generator');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose a template');
-  const templates = page.getByRole('navigation', { name: 'Templates' });
-  await expect(templates.getByRole('heading', { level: 2 })).toHaveText(['Invoice']);
-  await expect(templates.getByRole('link')).toHaveText([
-    'Wise Web / 0001',
-    'Wise Classic / 0001',
-    'Stripe / 0001',
-    'Stripe / 0002',
-    'Elopage / 0001',
-  ]);
+  await expectPublishedTemplates(page);
   await expect(page.locator('footer')).toHaveText('Not certified invoicing software.');
 });
 
