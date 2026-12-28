@@ -18,7 +18,7 @@ const link =
 const pictureLeak = 'picture: the same as in 2026/Sample Garden Services.pdf';
 const originalPdf = makePdf({
   pages: [
-    `${write([10, 80, 'Invoice Number 7654321'], [10, 60, 'Alex Sample'], [10, 20, 'Kim Li'], [10, 40, 'Repair of the blue garden bench'])}\n${drawing}`,
+    `${write([10, 80, 'Invoice Number 7654321'], [10, 60, 'Alex Sample'], [10, 20, 'Kim Li'], [100, 20, 'Daisy Baker'], [100, 60, 'repair@windmill.example'], [10, 40, 'Repair of the blue garden bench'])}\n${drawing}`,
   ],
   properties: '/Author (Morgan Placeholder)',
   image,
@@ -54,6 +54,21 @@ function encodePicture(type: 'image/png' | 'image/webp'): Buffer {
 
 it('passes invented data and allowed labels', async () => {
   expect(await check('input.json', '{ "label": "Invoice Number", "seller": "Brightwater Widgets" }')).toStrictEqual([]);
+});
+
+it('passes a common word alone in small letters', async () => {
+  expect(await check('src/repair.ts', 'repair(garden); // how to repair a bench')).toStrictEqual([]);
+});
+
+it.each([
+  ['a common word with a capital', 'Repair it, then repair more', ['name: repair']],
+  ['a name that is also a word', 'the baker', ['name: baker']],
+  ['a name of two words in small letters', 'files/daisy-baker/', ['name: daisy', 'name: baker', 'name: daisy baker']],
+  ['such a name in two fields', '{ "first": "daisy",\n  "last": "baker" }', ['name: daisy baker']],
+  ['an address in a file name', 'files/repair-windmill-example.json', ['name: repair windmill']],
+  ['a name beside a common word', 'garden services', ['name: garden services']],
+])('still finds %s', async (_, text, leaks) => {
+  expect(await check('notes.md', text)).toStrictEqual(expect.arrayContaining(leaks));
 });
 
 it.each([

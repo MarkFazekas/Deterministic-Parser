@@ -10,6 +10,8 @@ export interface Traces {
   readonly codes: ReadonlySet<string>;
   /** E-mail and web addresses. */
   readonly addresses: ReadonlySet<string>;
+  /** Two words in a row of an address, without its last part, such as `info shop` of `info@shop.example`. */
+  readonly addressPairs: ReadonlySet<string>;
   /** Four words in a row, such as a part of a sentence. */
   readonly phrases: ReadonlySet<string>;
   /** Words that start with a capital letter, alone and written together with the next one. */
@@ -47,6 +49,7 @@ export function findTraces(texts: Iterable<string>): Traces {
   const traces = {
     codes: new Set<string>(),
     addresses: new Set<string>(),
+    addressPairs: new Set<string>(),
     phrases: new Set<string>(),
     names: new Set<string>(),
     pairs: new Set<string>(),
@@ -58,7 +61,7 @@ export function findTraces(texts: Iterable<string>): Traces {
   for (const text of texts) {
     const cleaned = cleanText(text);
     findCodes(cleaned, traces.codes);
-    addAddresses(cleaned, traces.addresses);
+    addAddresses(cleaned, traces);
     addOrdinaryWords(cleaned, traces.words);
     const words = splitWords(cleaned);
     addNames(words, traces);
@@ -76,7 +79,10 @@ function splitWords(text: string): string[] {
   return text.match(/\p{Lu}?\p{Ll}+|\p{Lu}+(?!\p{Ll})/gu) ?? [];
 }
 
-function addAddresses(text: string, addresses: Set<string>): void {
+function addAddresses(
+  text: string,
+  { addresses, addressPairs }: Record<'addresses' | 'addressPairs', Set<string>>,
+): void {
   for (const token of text.toLowerCase().split(/[^\w.@+-]+/)) {
     const address = token.replaceAll(/^[.+-]+|[.+-]$/g, '').replace(/^www\./, '');
     const [host = ''] = address.split('@').slice(-1);
@@ -86,6 +92,10 @@ function addAddresses(text: string, addresses: Set<string>): void {
 
     addresses.add(address);
     addresses.add(host);
+    const words = splitWords(address.slice(0, address.lastIndexOf('.')));
+    for (const [index, word] of words.slice(1).entries()) {
+      addressPairs.add(`${words[index] ?? ''} ${word}`);
+    }
   }
 }
 

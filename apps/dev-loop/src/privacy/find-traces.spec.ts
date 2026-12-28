@@ -17,6 +17,10 @@ it.each([
   expect(find('addresses', text)).toStrictEqual(addresses);
 });
 
+it('finds the neighbouring words of an address', () => {
+  expect(find('addressPairs', 'Billing@garden-shop.example')).toStrictEqual(['billing garden', 'garden shop']);
+});
+
 it('finds each four words in a row that are long enough, also across lines', () => {
   const phrases = ['monthly fee for garden', 'fee for garden work'];
 
