@@ -49,6 +49,10 @@ def draw_at(baselines: Iterable[int]) -> bytes:
         ((650,), (60,), SHORT_PAPER, False),
         # The text on the next page does not start at its top.
         ((785,), (100,), b"", False),
+        # It stands a little above the content of the page, or in the margin.
+        ((785,), (55,), b"", True),
+        ((785,), (45,), b"", False),
+        ((785,), (20,), b"", False),
         # A header is repeated there.
         ((785,), (75, 100), b"", True),
         # Something is printed at the end of the page.
@@ -88,7 +92,9 @@ def test_block_kept_together_needs_its_whole_height(
     body = f"""
         from deterministic_parser.schemas.text_flow import TextFlow
         flow = TextFlow.between(document.pages, (50, 50))
-        assert flow.goes_on(page, document.pages[1], 12) is {expected}
+        block = document.pages[1].lines
+        assert flow.can_start(page, block, 12) is {expected}
+        assert flow.can_start(block[0], block, 12)
         document.data.read("text", *document.pages)
     """
     block = draw_at(range(60, end, 12))

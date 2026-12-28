@@ -14,6 +14,8 @@ if TYPE_CHECKING:
 KEPT_SPACE = 2
 # Below a repeated header, a text starts up to 2.6 lower than the header ends.
 LOWEST_START = 3
+# Fonts state the top of their letters differently.
+HIGHEST_START = -0.5
 
 
 class Body(NamedTuple):
@@ -61,20 +63,22 @@ class TextFlow:
     def goes_on(self, before: Text, after: Text, distance: float) -> bool:
         """Tells whether a text at the top of the next page can follow the last line of a page.
 
-        It can if it had no space on the page before. The distance is the one between the two on the same page, from top
-        to top in points. If the layout keeps several lines together, such as a label and the text below it, `after` is
-        all of them.
+        It can if it had no space on the page before. A text in the margin above the body of its page does not. The
+        distance is the one between the two on the same page, from top to top in points.
         """
-        body = self._bodies.get(before.page)
-        next_body = self._bodies.get(after.page)
-        is_next = after.page == before.page + 1
-        if body is None or next_body is None or not is_next:
-            return False
-        # Where the text would end if it stood on the page before.
-        shift = before.top + distance - after.top
-        end = after.bottom + shift + KEPT_SPACE * after.size
-        start = after.top - next_body.top
-        return end > body.bottom and start <= LOWEST_START * after.size
+        return self._had_no_space(before, after, after.bottom, distance)
+
+    def can_start(self, before: Text, block: Sequence[Text], distance: float) -> bool:
+        """Tells whether a new text can start here: on the page of the line above it, or on the next one.
+
+        On the next page it is told from a stray text only by its height. The layout keeps the block together, such as a
+        label and the text below it, so all of it had no space on the page before.
+        """
+        first = block[0]
+        if first.page == before.page:
+            return True
+        bottoms = [line.bottom for line in block if line.page == first.page]
+        return self._had_no_space(before, first, max(bottoms), distance)
 
     def take_connected(self, lines: Sequence[Text], distance: float) -> list[Text]:
         """Takes the lines of a column until a page break at which its text does not go on."""
@@ -85,3 +89,16 @@ class TextFlow:
                 break
             run.append(after)
         return run
+
+    def _had_no_space(self, before: Text, first: Text, bottom: float, distance: float) -> bool:
+        """Tells whether what goes from the first line down to an edge had no space below a line of the page before."""
+        body = self._bodies.get(before.page)
+        next_body = self._bodies.get(first.page)
+        is_next = first.page == before.page + 1
+        if body is None or next_body is None or not is_next:
+            return False
+        # Where it would end if it stood on the page before.
+        shift = before.top + distance - first.top
+        end = bottom + shift + KEPT_SPACE * first.size
+        start = (first.top - next_body.top) / first.size
+        return end > body.bottom and HIGHEST_START <= start <= LOWEST_START
