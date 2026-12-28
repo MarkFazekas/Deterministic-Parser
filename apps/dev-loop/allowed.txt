@@ -1,5 +1,6 @@
 # Texts that may be public although they occur in an original: generic labels, names of issuing companies whose design
 # we copy, the fixed text of a design, and ordinary words. One text per line; case and punctuation do not matter.
+# Texts of one template belong into `allowed.txt` in the folder of its version instead.
 # Never add a name, an address, a number or a description that belongs to a person or a customer.
 # A font or image file is allowed by a line "file <SHA-256> <reason>".
 
@@ -107,6 +108,7 @@ Sold By
 Sold To
 Sub Total
 Subtotal Tax Total USD This invoice is subject
+Subtotal Tax to be paid on reverse charge basis Total Amount Due
 Subtotal Total Amount Due Tax to be paid on reverse charge basis
 Subtotal Total Excluding Tax Tax On Total Amount Due USD
 Supplier
@@ -255,3 +257,7 @@ Gnome Foundation
 Foundation
 Foundation, and Bitstream Inc
 Foundation Inc
+
+# Invented dates in earlier commits of #90. Delete these two lines once it is merged.
+2026-05-02
+2026-11-02

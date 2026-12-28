@@ -1,0 +1,29 @@
+/* What this version measures differently from the others, in the common styles. */
+:root {
+  --details-gap: 14.85pt;
+  --seller-width: 50%;
+  --name-gap: 0;
+  --pay-online-gap: 7.45pt;
+  --total-padding: 3.75pt;
+}
+
+/* Half of the width for the description, and equal shares of the rest. A longer number takes more. */
+th:first-child,
+td:first-child {
+  width: 50%;
+}
+
+th:not(:first-child),
+td:not(:first-child) {
+  width: 16.66%;
+}
+
+tr:has(> :nth-child(5)) > :not(:first-child) {
+  width: 12.5%;
+}
+
+th:not(:first-child, :last-child),
+td:not(:first-child, :last-child) {
+  padding-right: 6pt;
+  text-align: left;
+}

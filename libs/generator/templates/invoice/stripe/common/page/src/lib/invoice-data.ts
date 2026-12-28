@@ -12,6 +12,7 @@ import {
   type CurrencyCode,
   defaultSettings,
   type InvoiceDraft,
+  type ReverseChargeNote,
   type Rounding,
 } from '@generator/invoice-stripe-model';
 import { formatTemplateId, type TemplateId } from '@generator/shared';
@@ -72,6 +73,7 @@ export type InvoiceData = Readonly<typeof emptyFields> &
       readonly payOnline: boolean;
       readonly footerReference: boolean;
       readonly pricesExcludeTax: boolean;
+      readonly reverseChargeNote: ReverseChargeNote;
       readonly bankInstructions: BankInstructions;
     };
   };

@@ -217,7 +217,7 @@ export function makeFieldsSchema(templateId: TemplateId) {
       .meta({
         description:
           'Whether the buyer pays the tax to the tax office. If true, each item has the tax rate 0% with a note, "Tax to ' +
-          'be paid on reverse charge basis". Also checked, but not expressed in this JSON Schema: there is no taxRate ' +
+          'be paid on reverse charge basis"; the setting reverseChargeNote can move it. Also checked, but not expressed in this JSON Schema: there is no taxRate ' +
           'then.',
       }),
     footer: textSchema.default('').meta({

@@ -1,0 +1,38 @@
+{
+  "template": "invoice/stripe/0003",
+  "currency": "EUR",
+  "accentColor": "#000000",
+  "invoiceNumber": "NL2E8KTV-0023",
+  "issueDate": "2027-03-17",
+  "dueDate": "2027-03-17",
+  "sellerName": "Blue Pattern Example Works for Fictional Signs Ltd",
+  "sellerAddress": "3 Pattern Lane\nExample Harbour",
+  "sellerEmail": "hello@bluepattern.example.com",
+  "sellerTaxIds": [
+    {
+      "name": "EX VAT",
+      "value": "EX000000003"
+    }
+  ],
+  "clientName": "Sample Buyer",
+  "clientAddress": "8 Trial Road\nSample Town",
+  "clientTaxIds": [
+    {
+      "name": "TL VAT",
+      "value": "TL000000008"
+    }
+  ],
+  "items": [
+    {
+      "description": "Sign editor licence\nMar 17–Apr 17, 2027",
+      "unitCost": "27.30",
+      "quantity": "4"
+    },
+    {
+      "description": "Set-up",
+      "unitCost": "45",
+      "quantity": "1"
+    }
+  ],
+  "reverseCharge": true
+}

@@ -25,7 +25,9 @@ function expectedBlocks(count: number): string[] {
 }
 
 // The first two pages hold fewer than 20 of these items, so every block meets the end of a page.
-const ranges = ['0001', '0002'].flatMap((version) => [1, 6, 11, 16].map((firstCount) => ({ version, firstCount })));
+const ranges = ['0001', '0002', '0003'].flatMap((version) =>
+  [1, 6, 11, 16].map((firstCount) => ({ version, firstCount })),
+);
 
 for (const { version, firstCount } of ranges) {
   const counts = Array.from({ length: 5 }, (_, index) => firstCount + index);
@@ -39,7 +41,7 @@ for (const { version, firstCount } of ranges) {
   });
 }
 
-for (const version of ['0001', '0002']) {
+for (const version of ['0001', '0002', '0003']) {
   test(`an invoice of 100 items splits no block in ${version}`, async ({}, testInfo) => {
     expect(await renderItems(version, 100, testInfo.outputPath('100'))).toEqual(expectedBlocks(100));
   });

@@ -8,6 +8,7 @@ import { readRecord } from './inventory/document-record.ts';
 import { noteFolder } from './inventory/originals.ts';
 import { defaultLimits, readFolder } from './inventory/read-folder.ts';
 import { describePdf } from './measure/describe-pdf.ts';
+import { hashBytes } from './pdf/fingerprint.ts';
 import { drawPages, readPdf } from './pdf/open-pdf.ts';
 import { scaffoldTemplate } from './scaffold/scaffold-template.ts';
 
@@ -44,7 +45,7 @@ export async function runInventory(
 export async function runMeasure(args: readonly string[], context: Context): Promise<boolean> {
   const [file] = takeArguments(args, ['PDF file']);
   const bytes = readFileSync(file);
-  const folder = stateFolder(context, 'measured', path.parse(file).name);
+  const folder = resultFolder(context, 'measured', file);
   const description = describePdf(await readPdf(bytes));
   writeFileSync(path.join(folder, 'measurements.txt'), description);
   const pages = await drawPages(bytes, pictureScale);
@@ -58,7 +59,7 @@ export async function runMeasure(args: readonly string[], context: Context): Pro
 /** Compares our PDF with the original against the written limits. */
 export async function runCompare(args: readonly string[], context: Context): Promise<boolean> {
   const files = takeArguments(args, ['original PDF', 'our PDF']);
-  const folder = stateFolder(context, 'compared', path.parse(files[0]).name);
+  const folder = resultFolder(context, 'compared', ...files);
   const { differences, pictures } = await compareDocuments(readFileSync(files[0]), readFileSync(files[1]));
   for (const { page, kind, message } of differences) {
     context.print(page === undefined ? `${kind}: ${message}` : `page ${String(page)}, ${kind}: ${message}`);
@@ -92,6 +93,12 @@ function stateFolder({ privateFolder }: Context, ...names: string[]): string {
   const folder = path.join(privateFolder, 'dev-loop', ...names);
   mkdirSync(folder, { recursive: true });
   return folder;
+}
+
+/** A folder that no other files share: the name of the first file, and a hash of where all of them are. */
+function resultFolder(context: Context, kind: string, ...files: readonly [string, ...string[]]): string {
+  const places = files.map((file) => path.resolve(file)).join('\n');
+  return stateFolder(context, kind, `${path.parse(files[0]).name}-${hashBytes(Buffer.from(places)).slice(0, 8)}`);
 }
 
 /** Returns exactly the named arguments. */
