@@ -23,7 +23,7 @@
       "quantity": "40"
     },
     { "description": "Spare parts", "unitCost": "1249.99", "quantity": "3" },
-    { "description": "Largest numbers", "unitCost": "999999999999.999999", "quantity": "999999999.999999" }
+    { "description": "Largest numbers", "unitCost": "888888888888.888888", "quantity": "777777777.777777" }
   ],
   "discount": "50",
   "taxRate": "8.25",
