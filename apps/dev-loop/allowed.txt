@@ -192,3 +192,37 @@ yellow
 file 88666354e5aa7df02f43011a01b5e31c1c64df3a9bab166afeed6b6801448e7d Inter 3.19 Medium, SIL Open Font License
 file addfdbb7a67ec650612b690f3f9c2bdf6b2b6620fee3e97c6a97c2a20a5ceffe Inter 3.19 Regular, SIL Open Font License
 file 7504b70298f752f85fc47ac46a9240f9ec693cc7b68ecd04e3cb825af21d82a4 Inter 3.19 SemiBold, SIL Open Font License
+
+# The fixed texts of invoice/digistore24, also in the order in which they are printed
+Digistore24
+Digistore24 Invoice
+Tax Invoice Invoice no
+Credit note due to cancellation Credit note no
+Original invoice no
+Product Unit price Quantity Total price
+Discount code
+Net sum
+Total sum
+Credit note amount (net)
+Payout amount
+Date of service performance
+You have agreed to the following payment conditions
+Tax Invoice Invoice no INV
+USD USD Discount code
+USD Net sum USD VAT
+USD Total sum USD Date of service performance
+EUR EUR Discount code
+EUR Net sum EUR VAT
+EUR Total sum EUR Date of service performance
+EUR Credit note amount (net) EUR VAT
+EUR Payout amount EUR Date of service performance
+Amount USD Discount USD
+USD Tax USD Total USD
+file 98abbe9bc17790cdb18f62a87ac9da2632457c2d3a404e072d1639ef78d52676 DejaVu Sans 2.37, Bitstream Vera licence
+file 282dae8aae4a67c5cb8e75996672ec2c5248a384de850c5cdbe9c29bccb4f076 DejaVu Sans Bold 2.37, Bitstream Vera licence
+
+# The licence of that font
+Gnome Foundation
+Foundation
+Foundation, and Bitstream Inc
+Foundation Inc

@@ -14,9 +14,11 @@ const otherFields = new Set([
   'accentColor',
   'issueDate',
   'dueDate',
+  'serviceDate',
   'unitCost',
   'quantity',
   'discount',
+  'discountRate',
   'taxRate',
   'shipping',
   'bankName', // only without a logo

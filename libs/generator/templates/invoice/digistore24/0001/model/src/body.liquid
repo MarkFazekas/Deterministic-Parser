@@ -1,0 +1,96 @@
+<main>
+  <header>
+    <div class="top">
+      {%- if logo != blank %}
+      <img class="logo" src="{{ logo }}" alt="Logo">
+      {%- endif %}
+      <div class="seller">
+        <p class="bold">{{ sellerName }}</p>
+        <p>{{ sellerAddress }}</p>
+      </div>
+    </div>
+    <p class="sender">{{ sender }}</p>
+    <div class="client">
+      {%- if clientName != blank %}
+      <p>{{ clientName }}</p>
+      {%- endif %}
+      {%- if clientAddress != blank %}
+      <p>{{ clientAddress }}</p>
+      {%- endif %}
+    </div>
+  </header>
+  <h1>{{ labels.heading }}</h1>
+  <div class="numbers">
+    <div>
+      <p>{{ labels.number }}: {{ invoiceNumber }}</p>
+      {%- if orderNumber != blank %}
+      <p>Order no: {{ orderNumber }}</p>
+      {%- endif %}
+      {%- if customerNumber != blank %}
+      <p>Customer no: {{ customerNumber }}</p>
+      {%- endif %}
+      {%- if originalInvoiceNumber != blank %}
+      <p>Original invoice no: {{ originalInvoiceNumber }}</p>
+      {%- endif %}
+    </div>
+    <p>{{ issueDate }}</p>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col" colspan="2">Product</th>
+        <th scope="col">Unit price</th>
+        <th scope="col">Quantity</th>
+        <th scope="col">Total price</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for item in items %}
+      <tr>
+        <td>{{ item.productNumber }}</td>
+        <td>{{ item.description }}</td>
+        <td><span>{{ item.unitCost }}</span></td>
+        <td><span>{{ item.quantity }}</span></td>
+        <td><span>{{ item.amount }}</span></td>
+      </tr>
+      {%- endfor %}
+      {%- if discount != blank %}
+      <tr class="discount">
+        <td></td>
+        <td class="bold" colspan="2">{% if discountCode != blank %}Discount code "{{ discountCode }}"{% else %}Discount{% endif %}</td>
+        <td><span>{{ discountRate }}</span></td>
+        <td class="bold"><span>{{ discount }}</span></td>
+      </tr>
+      {%- endif %}
+    </tbody>
+  </table>
+  <dl class="totals">
+    <dt>{{ labels.net }}:</dt><dd>{{ net }}</dd>
+    <dt>VAT {% if taxCountry != blank %}{{ taxCountry }} {% endif %}({{ taxRate }}):</dt><dd>{{ tax }}</dd>
+    <dt class="bold">{{ labels.total }}:</dt><dd class="bold">{{ total }}</dd>
+  </dl>
+  <div class="texts{% if isCreditNote %} after-credit{% endif %}">
+    {%- if serviceDate != blank %}
+    <p>Date of service performance: {{ serviceDate }}</p>
+    {%- endif %}
+    {%- if taxNote != blank %}
+    <p>{{ taxNote }}</p>
+    {%- endif %}
+    {%- if paymentConditions != blank %}
+    <p class="payment">You have agreed to the following payment conditions: {{ paymentConditions }}</p>
+    {%- endif %}
+    {%- if paymentNote != blank %}
+    <p class="payment">{{ paymentNote }}</p>
+    {%- endif %}
+    {%- if notes != blank %}
+    <p class="notes">{{ notes }}</p>
+    {%- endif %}
+  </div>
+  <footer>
+    <p>{{ imprint }}</p>
+    {%- if sellerTaxIds != blank %}
+    <p>{{ sellerTaxIds }}</p>
+    {%- endif %}
+    <p class="website">{{ sellerWebsite }}</p>
+  </footer>
+</main>

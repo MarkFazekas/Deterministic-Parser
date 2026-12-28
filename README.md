@@ -220,6 +220,10 @@ A negative `unitCost` is a credit. An invoice has either a `taxRate`, which adds
 
 `invoice/elopage/0001` copies the invoice of the sales platform elopage, on A4, with labels in English or German. An item can have a period and a discount, the VAT can be left to the customer (reverse charge), and an invoice can be cancelled. With any field about the payment, a page with the payment details follows. [Standard](libs/generator/templates/invoice/elopage/0001/samples/standard/input.json) is an example.
 
+### Digistore24
+
+`invoice/digistore24/0001` copies the invoice and the credit note of the reseller Digistore24, on A4. The seller is a field like the client, so any company can use it. The setting `invoiceKind` is `invoice` by default; `credit-note` prints other labels and every amount with a minus sign. The discount is an amount (`discount`) or a percentage (`discountRate`). `rounding` and `dateFormat` are those of Wise Classic. [Standard](libs/generator/templates/invoice/digistore24/0001/samples/standard/input.json) is an example.
+
 ### For scripts and AI
 
 `schema <template>` prints the input schema as [JSON Schema](https://json-schema.org/) 2020-12, with the meaning, the format and the default of every field. JSON Schema cannot express every rule. The descriptions name the others, so a file that matches the JSON Schema can still be invalid; `validate` decides.

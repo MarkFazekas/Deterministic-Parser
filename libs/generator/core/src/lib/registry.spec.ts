@@ -4,6 +4,7 @@ import { listTemplates } from '../index';
 
 it('lists every template version', () => {
   expect(listTemplates()).toStrictEqual([
+    { documentType: 'invoice', name: 'digistore24', version: '0001' },
     { documentType: 'invoice', name: 'elopage', version: '0001' },
     { documentType: 'invoice', name: 'stripe', version: '0001' },
     { documentType: 'invoice', name: 'wise-classic', version: '0001' },
