@@ -129,9 +129,7 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
         places = [place for place in found if place]
         if not places:
             return None
-        # Of two wordings at the same place, such as "Total" and "Total due", the longer one counts.
-        first = min(places, key=lambda place: (place.start, -place.stop))
-        return self._take(first)
+        return self._take(min(places, key=_order_places))
 
     def search(self, pattern: str) -> Text | None:
         """Finds the first match of a regular expression in the text, in which ligatures equal their letters."""
@@ -168,3 +166,8 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
 
 def _find_middle(start: float, end: float) -> float:
     return (start + end) / 2
+
+
+def _order_places(place: range) -> tuple[int, int]:
+    """Puts the longer of two wordings at the same place first, such as "Total due" before "Total"."""
+    return place.start, -place.stop
