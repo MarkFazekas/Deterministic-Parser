@@ -4,6 +4,7 @@ atan2
 attrgetter
 bbox
 byref
+casefold
 cdll
 chdir
 cmap
@@ -30,6 +31,7 @@ fdopen
 fi
 fillvalue
 fium
+fontmetrics
 fontsize
 fpdftext
 fromhex
@@ -55,6 +57,9 @@ ipaddress
 ipv6
 isalnum
 isascii
+isclose
+isdecimal
+isdisjoint
 isgenerated
 islice
 isprintable
@@ -116,6 +121,7 @@ rlimit
 rmdir
 rpartition
 rsrcmgr
+scaleb
 scn
 scolor
 scs
@@ -134,11 +140,13 @@ subinterp
 subparsers
 sysconf
 syspath
+takewhile
 textpage
 textstate
 tj
 tmp
 tobytes
+tol
 tw
 type3
 uid
@@ -151,5 +159,6 @@ unprocessable
 untyped
 utils
 uvicorn
+v0001
 ws
 x0

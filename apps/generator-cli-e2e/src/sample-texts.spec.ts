@@ -16,6 +16,7 @@ const otherFields = new Set([
   'purchaseDate',
   'dueDate',
   'paidDate',
+  'date',
   'serviceDate',
   'unitCost',
   'price',

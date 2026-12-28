@@ -14,6 +14,10 @@ if TYPE_CHECKING:
     from deterministic_parser.layout import PageLayout
 
 
+# In units of the font size.
+EDGE_TOLERANCE = 0.1
+
+
 class SchemaError(Exception):
     """A schema did something that is not allowed, or relied on something that the document does not have."""
 
@@ -112,6 +116,19 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
             if left <= across < right and top <= down < bottom:
                 kept.append(index)
         return Text(self._layout, kept)
+
+    def take_column(self, *, left: float = -inf, right: float = inf) -> Text:
+        """Keeps the cells that lie completely between the edges of a column.
+
+        A cell that crosses an edge is in no column, because it may be one text that is too long, or two that touch.
+        """
+        kept = []
+        for cell in self.cells:
+            tolerance = EDGE_TOLERANCE * cell.size
+            starts_inside = cell.left >= left - tolerance
+            if starts_inside and cell.right <= right + tolerance:
+                kept.append(cell)
+        return self.pick(kept)
 
     def pick(self, parts: Iterable[Text]) -> Text:
         """Puts some parts of this text together again."""

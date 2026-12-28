@@ -26,7 +26,7 @@ The parser needs [uv](https://docs.astral.sh/uv/getting-started/installation/), 
 uv run deterministic-parser parse invoice.pdf
 ```
 
-The command prints the result as JSON. The schema library is still empty, so no PDF can be read into data yet; the [guide for schema authors](libs/parser/src/deterministic_parser/schemas/README.md) tells how to add a schema. The exit code tells the status:
+The command prints the result as JSON. The schema library has one schema, for the invoices of the Wise web generator; the [guide for schema authors](libs/parser/src/deterministic_parser/schemas/README.md) tells how to add a schema. The exit code tells the status:
 
 | Exit code | `status`           | Meaning                                                                                                   |
 | --------- | ------------------ | --------------------------------------------------------------------------------------------------------- |
@@ -252,6 +252,10 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 
 `invoice/hotmart/0001` copies the invoice of the sales platform Hotmart, on A4. The seller is a field like the client, so any company can use it. The invoice says "Amount is paid in full". `taxNote` prints a note such as "Reverse charge" below the totals, with an asterisk at the tax. `rounding` is that of Wise Classic, and `dateFormat` is `DD/MM/YYYY` by default. [Standard](libs/generator/templates/invoice/hotmart/0001/samples/standard/input.json) is an example.
 
+### Shift Network
+
+`invoice/shift-network/0001` copies the invoice that The Shift Network sends by e-mail for its online courses, on A4. The seller is a field like the client. A discount is an item with a negative `unitCost`, and a sales tax is an item of its own, as in the original. `payments` lists what has been paid; the balance is calculated. The only setting is `rounding`, as in Wise Classic. [Standard](libs/generator/templates/invoice/shift-network/0001/samples/standard/input.json) is an example.
+
 ### For scripts and AI
 
 `schema <template>` prints the input schema as [JSON Schema](https://json-schema.org/) 2020-12, with the meaning, the format and the default of every field. JSON Schema cannot express every rule. The descriptions name the others, so a file that matches the JSON Schema can still be invalid; `validate` decides.
@@ -303,6 +307,16 @@ This serves the UI at <http://localhost:4200> and reloads it on every change. It
 To add an app, change only `apps/site` (copy the build in `project.json`, link it on the start page) and the paths that start [`pages.yml`](.github/workflows/pages.yml).
 
 ## Check a change
+
+Before a push, check only the project that you changed. The [push hook](#dev-loop) checks privacy, and CI does the rest:
+
+```sh
+npx nx run-many -t lint typecheck test -p generator-core
+```
+
+In a pull request, CI runs the projects and end-to-end tests that the change can affect, by the project graph and the `inputs` in each `project.json`; `node tools/src/print-ci-scope.ts origin/main` prints them for your commits. A file that no project knows makes everything run, and so does a push to `main`.
+
+These commands check the whole workspace and load the machine heavily:
 
 | Command                | What it does                                                          |
 | ---------------------- | --------------------------------------------------------------------- |

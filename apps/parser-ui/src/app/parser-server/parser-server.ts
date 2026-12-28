@@ -56,6 +56,8 @@ export class ParserServer {
   remove(): void {
     this.running.abort();
     this.latestCheck += 1;
+    // The next PDF must not wait for the check of the old address.
+    this.runningCheck = Promise.resolve();
     forgetAddress();
     this.enteredAddress.set('');
     this.lastStatus.set('none');

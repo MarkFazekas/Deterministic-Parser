@@ -1,0 +1,41 @@
+{
+  "template": "invoice/shift-network/0001",
+  "currency": "USD",
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACWCAMAAAAL34HQAAAAYFBMVEUAAAB6T6PZgyQ7Kk07Kk07Kk07Kk07Kk07Kk07Kk07Kk1eP31kQoYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACYu41/AAAAIHRSTlMA///9k2yvzwxNL///AAAAAAAAAAAAAAAAAAAAAAAAAHHDgvoAAAOpSURBVHja7dzbmoIgEABgGEQO9f7PuxxEy7ZCnMHJTy52KxH+hvFQKUJc5Sp8i1wVdqDjcbKqcDT1lcnNhSWKHiZ3lO6o1npkKMz6SCqylbrsyAlhO1smgu1vlcKF0iS2C609VBjPtpAzAj/w6HnKB4XSKNHOGW9fQ3bE2LMy5fG1x5pA7mpSAbmrZa0trKYOWlXErqa3spG1vZN2FaWrLRu3szZ2tEfV5qJXUbnkESxJrqJxtR0UmlmV/SGoKFw8WSgqdBeSCtvFk4WmwnXxZCGqMF28WSiqNhfFmcMe14e+cYOFFS7sYCGFCztYSOFCD1ZTuOjHEGUUCVQY4eLJ2vGBFcn1r4BG1eI6JwsA2fU7LDLVPtdZWAD4rv0sAALXWVkAFK4XBGmw2sNFG6zmcJ2CBUDk2sUCoHKdkAVA5jofC4DOdToWAKGrmQVA6ToZC4DUdS4WAK2r8YSLmNV4dgpA68L4QEZQLtYpWRxcSN9vXSymLHm4Sgpe4cL7Xr4fS/Iaw8PDhfrDXTeW5DWGB4fr62/V71yDUvrbKwTBehBrlYrRtprllBq/9f2hTtXlGRPruRVKlqxlGWFDK8p/6qYTa16aWEJkVuzcGeUmRHhodO5gWmKcEKZENywZ0hKf1rd6SYe5jrCDmV6bmrhXXZG0RCuvOYZHE8vlpgtrTE/d0qVN78jEuj4+L/kwPLB8SRFbmrhXXcB1K7nl8lApZ8uQhbYH601hhSVDejwPUOjFWjWJ8hhbn99gqWPianaMi1MT98qr3WbWmDnDnElTB7qwhtSZeWCFRc7FEMR+fR4v9cQqwYrPUhO1Fwfe0iD6NBRzYheWmZM3L/HPrPB0GJQeVexdWFMI/h1LV19Kecud64fO30TrlRUS3RjldQzYkOp7K15YdtmY79XXnS7RWrPWuTWz4l9bkit063NqJkJMv8gqdVIb1rvRVbPEU26VHcTCWm2JM8um13Ue4LxFxpjkQQzhiy2VOn7ZooavW+E/rNGLNWu93xJzupmJZfP/Mb8cE3+0mTXX8Wm/NTpbz6q6JrtsnWiHaLnvaB7efdjl6G+HJZQzhy117TS+urvqc2TdWJKu6xA2VO+k6uTqdVsUuaqDa+cdd5JYJQUjV9/bOXu0zfOWXK43MHO93VswvTlecJ1KgOvEC1ynqRBMJ/UQXKdA4TphjGA6vc5/zbOYjEhwnbpJMJ3o6lOHvzphWb+v9n98MjzRtXA01djE0YUd6CpXeV/+AMVgKzQskmajAAAAAElFTkSuQmCC",
+  "sellerName": "Brightwater Courses Ltd",
+  "sellerAddress": "14 Example Street\nSample City 10001\nExampleland",
+  "clientName": "Alex Sample",
+  "clientAddress": "Northfield Test Industries Inc.\n200 Sample Avenue\nTest Springs 20002\nSampleland",
+  "invoiceNumber": "88104",
+  "issueDate": "2027-03-09",
+  "dueDate": "2027-03-09",
+  "items": [
+    {
+      "productNumber": "PAINT01_27-standard",
+      "description": "Five modules about watercolour, with recordings and printed exercises for every week of the course. Ask for your money back within ten days if you do not like it.",
+      "unitCost": "235.00",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "SPRING05_27 20% Off",
+      "unitCost": "-47.00",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "Sales Tax",
+      "unitCost": "0",
+      "quantity": "1"
+    }
+  ],
+  "payments": [
+    {
+      "date": "2027-03-09",
+      "method": "Credit Card - Approved  (Visa XXXXX-0000)",
+      "amount": "188.00"
+    }
+  ],
+  "accessUrl": "https://brightwater.example.com/access",
+  "offersUrl": "https://brightwater.example.com/courses",
+  "supportEmail": "help@brightwater.example.com",
+  "supportPhone": "+1-555-0100"
+}

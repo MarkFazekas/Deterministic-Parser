@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "wise-web",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": null,
+    "issue_date": null,
+    "due_date": null,
+    "currency": "USD",
+    "total": "0",
+    "currency_symbol": "US$",
+    "purchase_order": null,
+    "seller": null,
+    "buyer": null,
+    "items": [],
+    "subtotal": "0",
+    "discount": null,
+    "tax_rate": "0",
+    "tax": "0",
+    "shipping": "0",
+    "terms": null,
+    "bank_details": null
+  }
+}

@@ -1,7 +1,7 @@
 import { globSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 
 import type { Command } from '../command.ts';
 import { runInventory } from '../commands.ts';
@@ -269,4 +269,35 @@ it('finds a value that somebody typed while resolving a conflict', async () => {
   change('shared.ts', 'clean again');
 
   expect(await run(runPrivacy)).toStrictEqual([false, expect.stringContaining('shared.ts: amount: 47.35') as string]);
+});
+
+it('checks the new name of a file whose content is public, also of an empty one', async () => {
+  const { workspace, run, change } = await prepareLayout();
+  change('empty.txt', '');
+  runGit(workspace, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
+  change('samples/alex-sample.txt', '');
+  runGit(workspace, 'mv', `${acme}/a.ts`, `${acme}/amount_47.35.ts`);
+  commitAll(workspace, 'rename');
+
+  const [isGood, output] = await run(runPrivacy);
+
+  expect(isGood).toBe(false);
+  expect(output).toMatch(/name of a file in [\da-f]{8}: name: alex sample/);
+  expect(output).toMatch(/No amount was compared for:\n {2}invoice\/acme\/0001/);
+});
+
+it('trusts neither a local branch called origin/main nor, with the commit of the remote, its note of it', async () => {
+  const { workspace, originals, run, change } = await prepareLayout();
+  const publicCommit = runGit(workspace, 'rev-parse', 'refs/remotes/origin/main').toString('utf8').trim();
+  change('notes.md', 'for alex');
+  runGit(workspace, 'branch', 'origin/main', 'HEAD');
+
+  expect(await run(runPrivacy)).toStrictEqual([false, expect.stringContaining('notes.md: name: alex') as string]);
+
+  runGit(workspace, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
+  const privateFolder = path.join(path.dirname(originals), 'private');
+  const print = vi.fn<(text: string) => void>();
+
+  expect(await runPrivacy([], { workspace, privateFolder, publicCommit, print })).toBe(false);
+  expect(print).toHaveBeenCalledWith(expect.stringContaining('notes.md: name: alex'));
 });

@@ -1,0 +1,119 @@
+<h1 class="title">Shift Network invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="invoice-heading">
+    <h2 id="invoice-heading" class="heading">Invoice</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="invoices" [label]="labels.invoiceNumber" [field]="form.invoiceNumber" />
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          kind="date"
+          [label]="labels.issueDate"
+          [field]="form.issueDate"
+          [hint]="describeDate(form.issueDate().value(), dates().issueDate)"
+        />
+        <gen-input-field
+          important="invoices"
+          kind="date"
+          [label]="labels.dueDate"
+          [field]="form.dueDate"
+          [hint]="describeDate(form.dueDate().value(), dates().dueDate)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">From</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Your company, or you"
+          important="invoices"
+          [label]="labels.sellerName"
+          [field]="form.sellerName"
+        />
+        <gen-input-field kind="lines" [label]="labels.sellerAddress" [field]="form.sellerAddress" />
+      </div>
+      <gen-logo-field hint="Prints at the top left, in a square." [field]="form.logo" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="client-heading">
+    <h2 id="client-heading" class="heading">Client</h2>
+    <div class="fields">
+      <gen-input-field important="invoices" [label]="labels.clientName" [field]="form.clientName" />
+      <gen-input-field
+        hint="Also a company and its tax number"
+        kind="lines"
+        [label]="labels.clientAddress"
+        [field]="form.clientAddress"
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <p class="introduction">
+      A code prints before the description, with the price after it. For a discount, add an item with a negative price.
+    </p>
+    <gen-items-editor [items]="form.items" [labels]="itemLabels" [printed]="amounts().items" />
+  </section>
+
+  <section class="section" aria-labelledby="payments-heading">
+    <h2 id="payments-heading" class="heading">Payments made</h2>
+    <gen-payments-editor
+      [currency]="form.currency().value()"
+      [payments]="form.payments"
+      [printedDates]="dates().payments"
+    />
+  </section>
+
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">Totals</h2>
+    <div class="fields">
+      <mat-form-field>
+        <mat-label>{{ labels['settings.rounding'] }}</mat-label>
+        <select matNativeControl [formField]="form.settings.rounding">
+          @for (choice of roundingChoices; track choice[0]) {
+          <option [value]="choice[0]">{{ choice[1].label }}</option>
+          }
+        </select>
+        <mat-hint>{{ roundingHint() }}</mat-hint>
+      </mat-form-field>
+      <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="contact-heading">
+    <h2 id="contact-heading" class="heading">Links and support</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Prints after “Access to Your Purchase:”"
+          kind="url"
+          [label]="labels.accessUrl"
+          [field]="form.accessUrl"
+        />
+        <gen-input-field
+          hint="Prints after “Explore additional online programs and featured offerings here:”"
+          kind="url"
+          [label]="labels.offersUrl"
+          [field]="form.offersUrl"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field kind="email" [label]="labels.supportEmail" [field]="form.supportEmail" />
+        <gen-input-field kind="tel" [label]="labels.supportPhone" [field]="form.supportPhone" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="invoices" [form]="form" [missing]="missing()" />
+  </section>
+</form>

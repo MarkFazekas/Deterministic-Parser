@@ -30,11 +30,11 @@ export function readPush(repository: string, base: string): Push {
   const start = runGit(repository, 'merge-base', base, 'HEAD').toString('utf8').trim();
   const branch = runGit(repository, 'rev-parse', '--abbrev-ref', 'HEAD');
   const publicBlobs = new Set(listWords(repository, 'rev-list', '--objects', '--no-object-names', base));
-  const files = commits.flatMap((commit) => readCommit(repository, commit, publicBlobs));
+  const changes = commits.map((commit) => readCommit(repository, commit, publicBlobs));
   return {
-    files: [{ file: 'name of the branch', bytes: branch }, ...files],
+    files: [{ file: 'name of the branch', bytes: branch }, ...changes.flatMap(({ files }) => files)],
     templates: listTemplates(
-      files.map(({ file }) => file),
+      changes.flatMap(({ paths }) => paths),
       listFiles(repository, 'HEAD'),
     ),
     publicTexts: [...readPublicTexts(repository, start), ...readOlderTexts(repository, base, start)],
@@ -42,27 +42,44 @@ export function readPush(repository: string, base: string): Push {
   };
 }
 
+/** The paths that a commit adds or changes, and everything of it that has to be checked. */
+interface Change {
+  readonly paths: readonly string[];
+  readonly files: readonly PushedFile[];
+}
+
 /**
- * The message and the new or changed files of a commit, without those whose content is or was public. In a merge these
- * are the files that differ from every parent, such as one with a conflict that somebody resolved.
+ * Reads the message and the new or changed files of a commit. In a merge these are the files that differ from every
+ * parent, such as one with a conflict that somebody resolved. Of a file whose content is or was public, only a new path
+ * is checked.
  */
-function readCommit(repository: string, commit: string, publicBlobs: ReadonlySet<string>): PushedFile[] {
+function readCommit(repository: string, commit: string, publicBlobs: ReadonlySet<string>): Change {
   const options = ['-r', '-z', '-c', '--root', '--no-commit-id', '--name-only', '--no-renames'];
-  const changes = splitEntries(runGit(repository, 'diff-tree', ...options, commit));
   const blobs = listBlobs(repository, commit);
-  const files = changes.filter((file) => blobs.has(file) && !publicBlobs.has(String(blobs.get(file))));
+  const changed = splitEntries(runGit(repository, 'diff-tree', ...options, commit)).filter((file) => blobs.has(file));
   const parents = listWords(repository, 'rev-parse', `${commit}^@`).map((parent) => ({
     parent,
     blobs: listBlobs(repository, parent),
   }));
-  return [
-    { file: `message of ${commit.slice(0, 8)}`, bytes: runGit(repository, 'log', '-1', '--format=%B', commit) },
-    ...files.map((file) => ({
-      file,
-      bytes: readFile(repository, commit, file),
-      before: parents.filter((known) => known.blobs.has(file)).map(({ parent }) => readFile(repository, parent, file)),
-    })),
-  ];
+  const { known = [], fresh = [] } = Object.groupBy(changed, (file) =>
+    publicBlobs.has(String(blobs.get(file))) ? 'known' : 'fresh',
+  );
+  const moved = known.filter((file) => parents.every((before) => !before.blobs.has(file)));
+  const name = commit.slice(0, 8);
+  return {
+    paths: [...fresh, ...moved],
+    files: [
+      { file: `message of ${name}`, bytes: runGit(repository, 'log', '-1', '--format=%B', commit) },
+      ...moved.map((file) => ({ file: `name of a file in ${name}`, bytes: Buffer.from(file) })),
+      ...fresh.map((file) => ({
+        file,
+        bytes: readFile(repository, commit, file),
+        before: parents
+          .filter((before) => before.blobs.has(file))
+          .map(({ parent }) => readFile(repository, parent, file)),
+      })),
+    ],
+  };
 }
 
 /**

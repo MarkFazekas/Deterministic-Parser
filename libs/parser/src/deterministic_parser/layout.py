@@ -4,6 +4,9 @@ from itertools import pairwise, zip_longest
 from math import inf
 from typing import TYPE_CHECKING
 
+from deterministic_parser.crowding import find_crowded
+from deterministic_parser.wording import split_where
+
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
@@ -24,6 +27,15 @@ class PageLayout:
         self.page_number = page_number
         self.characters = characters.select([index for _, _, index in order])
         self._lines = [line for line, _, _ in order]
+
+    def list_readable(self) -> Sequence[int]:
+        """Lists the characters without the cells in which texts are printed over each other."""
+        everything = range(len(self.characters))
+        crowded = find_crowded(self.characters, self._lines)
+        if not crowded:
+            return everything
+        cells = split_where(self.is_new_cell, everything)
+        return [index for cell in cells if crowded.isdisjoint(cell) for index in cell]
 
     def is_new_line(self, before: int, after: int) -> bool:
         """Tells whether two characters are on different lines."""

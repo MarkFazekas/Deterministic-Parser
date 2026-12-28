@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from conftest import MakeLibrary
 
 DUE = draw_lines("Pay until", "2026-01-02")
-DUE_LABEL = 'Label("due date", "Due date", "Payable by")'
+DUE_LABEL = 'Label("due date", "Due date", "Payable by"),'
 # A font whose codes A, B and C mean the ligature fi, the letter x and nothing.
 LIGATURE_FONT = MappingProxyType(
     {
@@ -32,12 +32,13 @@ def make_ligature_pdf(codes: str) -> bytes:
 
 
 def test_unknown_wording_at_a_certain_place_is_a_label(make_library: MakeLibrary) -> None:
-    body = f"""
-        document.label_by_place(page.lines[0], {DUE_LABEL})
+    body = """
+        document.label_by_place(page.lines[0], LABELS[0])
         document.data.read("text", page.lines[1])
     """
 
-    answer = parse_as(Complete, make_pdf(DUE), make_library({"first": body}))
+    library = make_library({"first": body}, labels=DUE_LABEL)
+    answer = parse_as(Complete, make_pdf(DUE), library)
 
     warning = only(answer.warnings).model_dump()
     message = '"Pay until" is not a known wording of the label "due date"; its place says what it is.'
@@ -55,22 +56,24 @@ def test_unknown_wording_at_a_certain_place_is_a_label(make_library: MakeLibrary
 
 
 def test_known_wording_causes_no_warning(make_library: MakeLibrary) -> None:
-    body = f"""
-        document.label_by_place(page.lines[0], {DUE_LABEL})
-        document.label(page.lines[1], {DUE_LABEL})
+    body = """
+        document.label_by_place(page.lines[0], LABELS[0])
+        document.label(page.lines[1], LABELS[0])
     """
     pdf = make_pdf(draw_lines("Due date", "Payable by"))
+    library = make_library({"first": body}, labels=DUE_LABEL)
 
-    assert parse_as(Complete, pdf, make_library({"first": body})).warnings == ()
+    assert parse_as(Complete, pdf, library).warnings == ()
 
 
 def test_unknown_wording_at_unsure_place_is_a_leftover(make_library: MakeLibrary) -> None:
-    body = f"""
-        assert document.label(page.lines[0], {DUE_LABEL}) is False
+    body = """
+        assert document.label(page.lines[0], LABELS[0]) is False
         document.data.read("text", page.lines[1])
     """
 
-    answer = parse_as(Incomplete, make_pdf(DUE), make_library({"first": body}))
+    library = make_library({"first": body}, labels=DUE_LABEL)
+    answer = parse_as(Incomplete, make_pdf(DUE), library)
 
     assert answer.failure is None
     assert [leftover.text for leftover in answer.leftovers] == ["Pay until"]
@@ -78,10 +81,10 @@ def test_unknown_wording_at_unsure_place_is_a_leftover(make_library: MakeLibrary
 
 
 def test_missing_text_is_not_claimed(make_library: MakeLibrary) -> None:
-    body = f"""
+    body = """
         nothing = page.within(top=500)
-        assert not document.label(nothing, {DUE_LABEL})
-        assert not document.label_by_place(page.find_words("missing"), {DUE_LABEL})
+        assert not document.label(nothing, LABELS[0])
+        assert not document.label_by_place(page.find_words("missing"), LABELS[0])
         assert not document.fixed_text(page, "missing")
         assert document.data.read("total", nothing, None, convert=Decimal) is None
         assert (nothing.text, nothing.lines, nothing.cells) == ("", (), ())
@@ -89,7 +92,8 @@ def test_missing_text_is_not_claimed(make_library: MakeLibrary) -> None:
         document.data.read("text", page)
     """
 
-    answer = parse_as(Complete, make_pdf(DUE), make_library({"first": body}))
+    library = make_library({"first": body}, labels=DUE_LABEL)
+    answer = parse_as(Complete, make_pdf(DUE), library)
 
     assert answer.data.model_dump() == {"text": "Pay until\n2026-01-02", "total": None, "rows": ()}
     assert answer.variable_texts == ()
@@ -120,13 +124,14 @@ def test_wording_is_found_as_whole_words(
 
 
 def test_longest_wording_of_a_label_is_found(make_library: MakeLibrary) -> None:
+    labels = 'Label("total", "Total", "Total due", "Sum"), Label("longer total", "Total due")'
     body = """
-        document.label(page.find_words(Label("total", "Total", "Total due", "Sum")), Label("total", "Total due"))
+        document.label(page.find_words(LABELS[0]), LABELS[1])
         document.data.read("text", page.search("[0-9]+"))
     """
 
     pdf = make_pdf(draw_lines("Total due 5"))
-    parse_as(Complete, pdf, make_library({"first": body}))
+    parse_as(Complete, pdf, make_library({"first": body}, labels=labels))
 
 
 def test_pattern_is_searched_in_the_text(make_library: MakeLibrary) -> None:
