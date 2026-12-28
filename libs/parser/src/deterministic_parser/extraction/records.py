@@ -1,17 +1,22 @@
 """What is read from a PDF, in our own terms."""
 
+import re
 from array import array
 from dataclasses import dataclass, fields
 from operator import attrgetter
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.extraction.geometry import Area
+from deterministic_parser.extraction.overprint import Placed
 from deterministic_parser.result import FormField
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.result import Box, Image, Leftover, Link
+
+# What pdfminer.six writes for a character that has no Unicode value.
+UNKNOWN_CID = re.compile(r"\(cid:\d+\)")
 
 
 class Character(NamedTuple):
@@ -29,6 +34,11 @@ class Character(NamedTuple):
     baseline: float
     start: float
     end: float
+
+    @property
+    def placed(self) -> Placed:
+        """Tells what it is and where it starts."""
+        return Placed(self.text, self.start, self.baseline)
 
     @property
     def area(self) -> Area:
@@ -69,11 +79,13 @@ class CharacterTable:
 
     def select(self, indexes: Sequence[int]) -> CharacterTable:
         """Takes some of the characters, in the given order."""
-        names = [column.name for column in fields(self)]
-        texts, *columns = map(self.__getattribute__, names)
-        chosen = [[column[index] for index in indexes] for column in columns]
-        numbers = (array("d", column) for column in chosen)
-        return CharacterTable([texts[index] for index in indexes], *numbers)
+        texts = [self.texts[index] for index in indexes]
+        _, *columns = fields(self)
+        numbers = []
+        for column in columns:
+            known = getattr(self, column.name)
+            numbers.append(array("d", [known[index] for index in indexes]))
+        return CharacterTable(texts, *numbers)
 
 
 @dataclass(frozen=True, slots=True)

@@ -1,6 +1,7 @@
 """Turns the coordinates of a PDF into ours, which count from the top left corner of the visible part of the page."""
 
 from dataclasses import dataclass
+from math import atan2, cos, degrees, hypot, radians, sin
 from typing import TYPE_CHECKING, NamedTuple
 
 from pdfminer.pdftypes import list_value, num_value
@@ -13,6 +14,8 @@ if TYPE_CHECKING:
     from pdfminer.utils import Matrix, Rect
 
     from deterministic_parser.extraction.records import Character
+
+FULL_TURN = 360
 
 
 class Area(NamedTuple):
@@ -76,6 +79,29 @@ class Frame:
         left, right = sorted(corners[::2])
         bottom, top = sorted(corners[1::2])
         return self.place(apply_matrix_rect(self.to_page, (left, bottom, right, top)))
+
+
+class Direction(NamedTuple):
+    """The direction in which a text runs."""
+
+    # In whole degrees.
+    angle: int
+    stretch: float
+
+    @classmethod
+    def measure(cls, matrix: Matrix, sign: float) -> Direction:
+        """Reads it from the matrix of a character; a negative font size turns it round."""
+        across = matrix[0] * sign
+        up = matrix[1] * sign
+        angle = round(degrees(atan2(up, across)))
+        return cls(angle % FULL_TURN, hypot(across, up))
+
+    def turn(self, across: float, down: float) -> tuple[float, float]:
+        """Returns the start and the baseline of a character in the page that is turned until its text is horizontal."""
+        angle = radians(self.angle)
+        start = across * cos(angle) - down * sin(angle)
+        baseline = down * cos(angle) + across * sin(angle)
+        return start, baseline
 
 
 def find_frame(page: PDFPage) -> Frame:

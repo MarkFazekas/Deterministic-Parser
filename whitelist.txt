@@ -3,6 +3,7 @@ anyio
 atan2
 attrgetter
 bbox
+byref
 cdll
 chdir
 cmap
@@ -38,6 +39,7 @@ fsize
 fullmatch
 getaddrinfo
 getattribute
+getcharorigin
 getresponse
 getrlimit
 getsignal

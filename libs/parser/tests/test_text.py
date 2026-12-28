@@ -247,3 +247,55 @@ def test_table_with_other_columns_is_refused(make_library: MakeLibrary) -> None:
     answer = parse_as(Incomplete, make_pdf(TABLE_HEADER), library)
 
     assert "has 2 cells instead of 3" in str(answer.failure)
+
+
+# In Helvetica each of these ends at 330 or 385, where the headers of the quantity and of the net amount end.
+ITEM = draw_text(50, 100, "Item")
+NET_HEADER = draw_text(291.09, 100, "Quantity") + draw_text(369.44, 100, "Net")
+NET_ROW = ITEM + NET_HEADER + draw_text(324.44, 115, "2")
+CENTRED_HEADER = ITEM + draw_text(239, 100, "QTY")
+LONG_TEXT = draw_text(50, 115, "Steel bracket with four holes, grey, box")
+
+
+@pytest.mark.parametrize(
+    ("drawing", "expected"),
+    [
+        (NET_ROW + draw_text(338.3, 115, "100 812.50"), ["2 100 812.50"]),
+        (NET_ROW + draw_text(329.96, 115, "1 100 812.50"), ["21 100 812.50"]),
+        (
+            CENTRED_HEADER + LONG_TEXT + draw_text(230, 115, "1250.75"),
+            ["Steel bracket with four holes, grey, box 1250.75"],
+        ),
+    ],
+    ids=["small gap", "no gap", "centred"],
+)
+def test_two_values_are_never_one(
+    make_library: MakeLibrary,
+    drawing: bytes,
+    expected: list[str],
+) -> None:
+    body = """
+        header, line = page.lines
+        document.variable_text("header", header)
+        names = ("item", "quantity", "net")[: len(header.cells)]
+        for name, cell in Columns(header, *names).split(line).items():
+            document.data.add_row("rows").read("text", cell) if cell else None
+    """
+
+    answer = parse_as(Incomplete, make_pdf(drawing), make_library({"first": body}))
+
+    assert answer.failure is None
+    assert [leftover.text for leftover in answer.leftovers] == expected
+
+
+def test_wide_value_beside_other_headers_is_read(make_library: MakeLibrary) -> None:
+    body = """
+        header, line = page.lines
+        document.variable_text("header", header)
+        document.data.read("text", Columns(header, "item", "quantity").split(line)["item"])
+    """
+
+    pdf = make_pdf(CENTRED_HEADER + LONG_TEXT)
+    answer = parse_as(Complete, pdf, make_library({"first": body}))
+
+    assert read_text(answer) == "Steel bracket with four holes, grey, box"

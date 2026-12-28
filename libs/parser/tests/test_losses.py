@@ -6,7 +6,7 @@ import pytest
 from checks import assert_unreadable, only, parse_as, read_text
 from deterministic_parser import Complete, Incomplete, UnreadableReason
 from deterministic_parser.result import Box
-from made_pdfs import DRAWING, FORM, HELLO, draw_lines, make_pdf, make_stream
+from made_pdfs import DRAWING, FORM, HELLO, draw_lines, draw_text, make_pdf, make_stream
 
 if TYPE_CHECKING:
     from conftest import MakeLibrary
@@ -28,6 +28,7 @@ CMAP = (
 )
 TO_UNICODE = make_stream(CMAP % b"1 beginbfrange <0000> <00FF> <0000> endbfrange")
 OWN_CMAP = make_stream(CMAP % b"1 begincidrange <0000> <00FF> 0 endcidrange", b"/Type /CMap /CMapName /Own")
+MATHEMATICAL_LETTER = make_stream(CMAP % b"1 beginbfchar <45> <D835DC00> endbfchar")
 # An image of 16 bytes, one of which looks like the end of the image.
 INLINE_IMAGE = b" q 9 0 0 9 300 300 cm BI /W 4 /H 4 /BPC 8 /CS /G ID abc EI (defghijk EI Q "
 
@@ -115,6 +116,34 @@ def test_text_swallowed_by_an_image_is_a_leftover(make_library: MakeLibrary) -> 
 
     lost = only(answer.leftovers)
     assert (lost.text, lost.page) == ("\N{REPLACEMENT CHARACTER}" * 7, 2)
+
+
+@pytest.mark.parametrize("distance", [0.2, 1], ids=["bold", "shadow"])
+def test_text_printed_twice_hides_no_loss(make_library: MakeLibrary, distance: float) -> None:
+    heading = draw_text(50, 300, "Heading")
+    copy = draw_text(50 + distance, 300 + distance, "Heading")
+    pdf = make_pdf(heading + copy + INLINE_IMAGE + draw_lines("Total 99"))
+
+    answer = parse_as(Incomplete, pdf, make_library({"first": READ_ALL}))
+
+    assert only(answer.leftovers).text == "\N{REPLACEMENT CHARACTER}" * 7
+
+
+def test_text_printed_twice_is_no_loss(make_library: MakeLibrary) -> None:
+    # PDFium takes the second one for other text, because it does not start with the same letter.
+    heading = draw_text(50, 300, "Balloon")
+    pdf = make_pdf(heading + draw_text(56.67, 300, "alloon"))
+
+    parse_as(Complete, pdf, make_library({"first": READ_ALL}))
+
+
+def test_character_of_two_units_is_no_loss(make_library: MakeLibrary) -> None:
+    font = b"/Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /ToUnicode 1000 0 R >> >>"
+    pdf = make_pdf(draw_lines("E"), resources=font, extra={1000: MATHEMATICAL_LETTER})
+
+    answer = parse_as(Complete, pdf, make_library({"first": READ_ALL}))
+
+    assert read_text(answer) == "\N{MATHEMATICAL BOLD CAPITAL A}"
 
 
 @pytest.mark.parametrize("kind", [b"             ", b" /Type /Pagx "], ids=["missing", "wrong"])

@@ -83,7 +83,7 @@ Wordings must match exactly, except for gaps, line breaks and ligatures. Upper a
 
 ## Tables
 
-`Columns` finds the columns by the line with their headers. A cell belongs to the column whose header has the same left edge or the same right edge, so amounts that are aligned to the right need nothing special. A cell that fits no column or two columns is in none of them and stays a leftover.
+`Columns` finds the columns by the line with their headers. A cell belongs to the column whose header has the same left edge or the same right edge, so amounts that are aligned to the right need nothing special. A cell that reaches below two headers is in no column and stays a leftover, because two values that nearly touch look like one cell. So does a cell that has no edge in common with its header. Read such a layout with `within`.
 
 An item may take several lines and continue on the next page, below a repeated header. Collect its lines first, and then read them together:
 
@@ -114,6 +114,14 @@ The tiny schema of [River Bank](../../../tests/tiny_schemas/bank_statement/river
 - Rely on relative places, such as below the header or left of the amount. Exact coordinates and font names differ between producers.
 - Claiming a character twice, a field that the model does not have, and any error make the schema fail. What it had read until then is in the result.
 - Characters without a Unicode value, text that the parser could not read, and text in annotations or patterns cannot be claimed and are always leftovers. Invisible text is not offered at all.
+
+## Known limits
+
+Documents with one of these are never read completely, whatever the schema does:
+
+- Text in a font with its own code table (an embedded CMap), as some Asian documents have.
+- A form field that shows its value in another format than the stored one, such as `1,234.50` for `1234.5`.
+- Text that states a longer replacement for itself (`/ActualText`) than it draws.
 
 ## A test case
 

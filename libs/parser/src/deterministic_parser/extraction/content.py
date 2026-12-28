@@ -1,15 +1,14 @@
 """Reads what the drawing commands of a page draw."""
 
-import re
 from functools import cached_property
-from math import atan2, cos, degrees, hypot, radians, sin
-from typing import TYPE_CHECKING, Any, NamedTuple
-from unicodedata import category, normalize
+from typing import TYPE_CHECKING, Any
+from unicodedata import category
 
 from pdfminer.layout import LTChar, LTContainer, LTCurve, LTImage
 
+from deterministic_parser.extraction.geometry import Direction
 from deterministic_parser.extraction.interpreter import UNDECODABLE
-from deterministic_parser.extraction.records import Character, CharacterTable
+from deterministic_parser.extraction.records import UNKNOWN_CID, Character, CharacterTable
 from deterministic_parser.extraction.visibility import DrawnCharacter, PageDrawing, Shape, find_invisible
 from deterministic_parser.result import Image, Leftover
 
@@ -22,17 +21,12 @@ if TYPE_CHECKING:
     from deterministic_parser.extraction.interpreter import Operand, Unread
     from deterministic_parser.extraction.pdfium import Colour, SecondOpinion
 
-# What pdfminer.six writes for a character that has no Unicode value.
-UNKNOWN_CID = re.compile(r"\(cid:\d+\)")
 # Control characters, halves of a character, and code points without a meaning. Private use is allowed, because the
 # bullets of Word have it.
 INVALID_CATEGORIES = frozenset(("Cc", "Cs", "Cn"))
 WHITESPACE = " \t\n\r\f\v"
-# Ligatures and letters of a certain shape, which the second library counts as the letters that they stand for.
-PRESENTATION_FORMS = re.compile("[\ufb00-\ufdff\ufe70-\ufeff]")
 STROKE_MODES = frozenset((1, 5))
 FULL_COLOUR = 255
-FULL_TURN = 360
 COLOUR_SPACES = frozenset(("DeviceGray", "CalGray", "DeviceRGB", "CalRGB", "DeviceCMYK", "ICCBased"))
 
 
@@ -51,8 +45,9 @@ class PageContent:
         self._unread: Unread = layout.unread  # type: ignore[attr-defined]  # our interpreter adds it
         self._invisible = find_invisible(self._drawing, opinion)
         # It finds whatever pdfplumber lost without our noticing.
-        expected_count = opinion.count_characters(self._page - 1)
-        self._missing_count = max(0, expected_count - self._count_drawn())
+        characters = [drawn.character for drawn in self._drawing.characters]
+        unread_count = self._unread.visible_codes + self._unread.invisible_codes
+        self._missing_count = opinion.count_missing(self._page - 1, characters, unread_count)
 
     @property
     def invisible_count(self) -> int:
@@ -95,12 +90,6 @@ class PageContent:
     def _describe(self, text: str, area: Area) -> Leftover:
         return Leftover(text=text or UNDECODABLE, page=self._page, box=area.box)
 
-    def _count_drawn(self) -> int:
-        """Counts all characters in the way of PDFium."""
-        texts = [drawn.character.text for drawn in self._drawing.characters]
-        unread_count = self._unread.visible_codes + self._unread.invisible_codes
-        return sum(map(_count_letters, texts)) + unread_count
-
 
 class _DrawingReader:
     """Turns the objects of pdfminer.six into ours."""
@@ -124,7 +113,7 @@ class _DrawingReader:
             self.drawing.shapes.append(_read_shape(part, position, area))
 
     def _read_character(self, part: Operand, area: Area) -> DrawnCharacter:
-        direction = _Direction.measure(part)
+        direction = Direction.measure(part.matrix, part.direction)
         start, baseline = direction.turn(
             across=part.matrix[4] - self._frame.left,
             down=self._frame.top - part.matrix[5],
@@ -146,42 +135,12 @@ class _DrawingReader:
         )
 
 
-class _Direction(NamedTuple):
-    """The direction in which a text runs."""
-
-    # In whole degrees.
-    angle: int
-    stretch: float
-
-    @classmethod
-    def measure(cls, part: Operand) -> _Direction:
-        """Reads it from the matrix of a character."""
-        across = part.matrix[0] * part.direction
-        up = part.matrix[1] * part.direction
-        angle = round(degrees(atan2(up, across)))
-        return cls(angle % FULL_TURN, hypot(across, up))
-
-    def turn(self, across: float, down: float) -> tuple[float, float]:
-        """Returns the start and the baseline of a character in the page that is turned until its text is horizontal."""
-        angle = radians(self.angle)
-        start = across * cos(angle) - down * sin(angle)
-        baseline = down * cos(angle) + across * sin(angle)
-        return start, baseline
-
-
 def _walk(container: LTContainer[Any]) -> Iterator[LTComponent]:
     for part in container:
         if isinstance(part, LTContainer):
             yield from _walk(part)
         else:
             yield part
-
-
-def _count_letters(text: str) -> int:
-    if UNKNOWN_CID.fullmatch(text):
-        return 1
-    shown = normalize("NFKC", text) if PRESENTATION_FORMS.search(text) else text
-    return max(1, len(shown))
 
 
 def _is_blank(text: str) -> bool:
