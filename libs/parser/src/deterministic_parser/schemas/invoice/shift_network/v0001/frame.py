@@ -1,8 +1,10 @@
 """Knows the places of the layout, which are measured from the header of the table in units of the usual font size."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
+
+from deterministic_parser.schemas.text_flow import TextFlow
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -26,6 +28,7 @@ END = 53.667
 HEADER_END = 53.583
 # From the top of one line to the top of the next. A letter of another font moves the top of a line a little.
 LINE = 1.167
+CLOSING_LINE = 1.25
 SAME_DISTANCE = 0.09
 TITLE_TO_LABELS = 2.877
 # A table that continues on another page starts there with its heading, which stands a little lower than the title.
@@ -48,6 +51,8 @@ class Frame:
     left: float
     top: float
     unit: float
+    # Nothing goes on at the next page until the pages are known.
+    flow: TextFlow = field(default_factory=lambda: TextFlow({}))
 
     def place(self, distance: float) -> float:
         """Returns the place that lies this far from the left edge."""
@@ -99,7 +104,7 @@ class Frame:
         A long word is broken at any letter, and then it fills its line as well.
         """
         word = after.search(FIRST_WORD)
-        if word is None:
+        if word is None or not _is_reached(self, before, after):
             return False
         needed = self.measure_width(before) + self.measure_width(word)
         return needed + WORD_GAP > width
@@ -117,6 +122,13 @@ class Heading(NamedTuple):
 def is_near(distance: float, distances: Sequence[float]) -> bool:
     """Tells whether a distance is one of those of the layout."""
     return any(abs(distance - usual) <= SAME_DISTANCE for usual in distances)
+
+
+def _is_reached(frame: Frame, before: Text, after: Text) -> bool:
+    """Tells whether a text comes to a line: always on its own page, and on the next one only if its own is full."""
+    if before.page == after.page:
+        return True
+    return frame.flow.goes_on(before, after, CLOSING_LINE * frame.unit)
 
 
 def find_heading(page: Text) -> Heading | None:
