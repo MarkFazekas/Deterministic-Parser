@@ -29,6 +29,7 @@ Billing Info
 Billing Period
 Card Number
 Chromium Skia PDF m
+Company Ltd
 Company Name
 Contact Information
 Course ID Subtotal Tax Total
