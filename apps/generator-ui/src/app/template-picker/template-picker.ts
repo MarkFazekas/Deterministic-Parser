@@ -4,11 +4,12 @@ import { RouterLink } from '@angular/router';
 
 import { LoadButton } from '../document-file/load-button/load-button';
 import type { OfferedTemplate } from '../offered-template';
+import { ServerSetting } from '../render-server/server-setting/server-setting';
 
 /** Start page: the templates to choose from, by document type, or a note while there is none. */
 @Component({
   selector: 'gen-template-picker',
-  imports: [LoadButton, MatListItem, MatListSubheaderCssMatStyler, MatNavList, RouterLink],
+  imports: [LoadButton, MatListItem, MatListSubheaderCssMatStyler, MatNavList, RouterLink, ServerSetting],
   templateUrl: './template-picker.html',
   styleUrl: './template-picker.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

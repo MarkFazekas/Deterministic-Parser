@@ -188,6 +188,7 @@ describe('presentation', () => {
         ],
         terms: '',
         bankDetails: '',
+        hasSymbol: true,
         subtotal: '$ 4,994.14',
         discount: '',
         taxRate: '0 %',

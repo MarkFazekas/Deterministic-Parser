@@ -1,8 +1,8 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import type { Locator, Page } from '@playwright/test';
 
+import { currencyField, fillItem, item, total } from '../form-parts';
 import { expect, test } from '../test';
-import { currencyField, fillItem, item } from './fill-form';
 
 // The smallest PNG file: one transparent pixel.
 const pixel = Buffer.from(
@@ -26,11 +26,6 @@ async function centerOf(locator: Locator): Promise<readonly [number, number]> {
     throw new Error('Not visible');
   }
   return [box.x + box.width / 2, box.y + box.height / 2];
-}
-
-/** The value beside a label in the totals. */
-function total(page: Page, label: string): Locator {
-  return page.getByRole('definition').and(page.locator(`dt:text-is("${label}") + dd`));
 }
 
 async function fillThreeItems(page: Page): Promise<void> {
@@ -209,6 +204,58 @@ test('shows an error at its field, and a discount above the subtotal although ot
   await expect(page.getByLabel('Discount')).toBeFocused();
 });
 
+test.describe('in a browser of another language', () => {
+  test.use({ locale: 'hu-HU' });
+
+  test('names the month in English while a date is typed, also to screen readers', async ({ page }) => {
+    const dueDate = page.getByLabel('Due date');
+    await dueDate.fill('2027-02-11');
+    await expect(dueDate).toHaveAccessibleDescription('Prints as 11/02/2027 (11 February 2027)');
+
+    // One part of the date changes, and the focus stays.
+    await dueDate.press('ArrowUp');
+    await expect(dueDate).not.toHaveValue('2027-02-11');
+    await expect(dueDate).toBeFocused();
+    await expect(dueDate).not.toHaveAccessibleDescription(/11 February 2027/);
+    await expect(dueDate).toHaveAccessibleDescription(/^Prints as .+ \(\d+ (?:February|March) \d+\)$/);
+  });
+});
+
+test('warns about a due date before the date of issue, and still prints', async ({ page }) => {
+  await page.getByLabel('Due date').fill('2026-02-11');
+
+  await expect(page.getByLabel('Due date')).toHaveAccessibleDescription(
+    /^Before the date of issue\. .+ Prints as 11\/02\/2026 \(11 February 2026\)$/,
+  );
+  await expect(page.getByRole('button', { name: 'Print or save as PDF' })).toBeVisible();
+});
+
+test('shows the hint directly below its field, also with a warning', async ({ page }) => {
+  await page.getByLabel('Due date').fill('2026-02-11');
+
+  for (const [label, text] of [
+    ['Date of issue', /^Prints as 27/],
+    ['Due date', /Before the date of issue/],
+  ] as const) {
+    const field = await page.getByLabel(label).boundingBox();
+    const hint = await page.getByText(text).first().boundingBox();
+    expect((hint?.y ?? Infinity) - (field?.y ?? 0) - (field?.height ?? 0)).toBeLessThan(28);
+  }
+});
+
+test('does not describe the old date while a part of the new one is missing', async ({ page }) => {
+  const dueDate = page.getByLabel('Due date');
+  await dueDate.fill('2026-02-11');
+  await expect(dueDate).toHaveAccessibleDescription(/11 February 2026/);
+
+  await dueDate.press('Backspace');
+  await expect(dueDate).toBeFocused();
+  await expect(dueDate).not.toHaveAccessibleDescription(/February|Before the date/);
+
+  await dueDate.fill('2027-02-11');
+  await expect(dueDate).toHaveAccessibleDescription('Prints as 11/02/2027 (11 February 2027)');
+});
+
 test('says when a date does not exist', async ({ page }) => {
   await page.getByLabel('Due date').click();
   await page.getByLabel('Due date').press('Backspace');
@@ -241,6 +288,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
   }) => {
     await page.emulateMedia({ colorScheme });
     await fillThreeItems(page);
+    await page.getByLabel('Due date').fill('2026-02-11');
     await page.getByLabel('Billed to').focus();
     await page.getByLabel('Shipping').fill('-1');
     await page.getByLabel('Shipping').blur();

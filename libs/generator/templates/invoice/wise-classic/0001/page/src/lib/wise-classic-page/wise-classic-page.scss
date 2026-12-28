@@ -1,0 +1,59 @@
+.title {
+  margin: 0 0 0.5rem;
+  font: var(--mat-sys-headline-large);
+}
+
+.introduction {
+  margin: 0 0 1.5rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.section {
+  min-width: 0;
+  padding: 1.25rem 1rem;
+  background-color: var(--mat-sys-surface-container-low);
+  border-radius: var(--mat-sys-corner-large);
+}
+
+.heading {
+  margin: 0 0 1rem;
+  font: var(--mat-sys-title-large);
+}
+
+.fields {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+
+.column {
+  display: grid;
+  gap: 1rem;
+}
+
+.banner {
+  display: grid;
+}
+
+.banner-hint {
+  // In line with the text of the checkbox.
+  margin: 0 0 0 2.75rem;
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+@media (width >= 48rem) {
+  .section {
+    padding: 1.5rem;
+  }
+
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+  }
+}

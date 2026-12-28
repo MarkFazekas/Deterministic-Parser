@@ -19,7 +19,7 @@ async function readFonts(pdf: string): Promise<string[]> {
 
 // Windows and macOS have the real Arial, so there the comparison of the sample pairs covers this.
 if (process.platform === 'linux') {
-  test('an installed substitute for Arial gets into the HTML document but not into the PDF', async ({}, testInfo) => {
+  test('an installed substitute for Arial gets into the HTML document but never into a PDF', async ({}, testInfo) => {
     const input = wiseWeb?.input ?? '';
     const fontConfig = testInfo.outputPath('fonts.conf');
     writeFileSync(
@@ -36,9 +36,13 @@ if (process.platform === 'linux') {
     await browser.close();
     const rendered = testInfo.outputPath('rendered.pdf');
     runCli(['render', input, rendered], environment);
+    const originals = testInfo.outputPath('originals.pdf');
+    runCli(['render', input, originals, '--original-fonts'], environment);
 
     expect(await readFonts(printed)).toEqual(['LiberationSans', 'LiberationSans-Bold']);
     expect(await readFonts(rendered)).toEqual(['Arimo-Bold', 'Arimo-Regular']);
+    // The substitute has another name of its own, so it does not count as an installed Arial.
+    expect(await readFonts(originals)).toEqual(['Arimo-Bold', 'Arimo-Regular']);
   });
 }
 

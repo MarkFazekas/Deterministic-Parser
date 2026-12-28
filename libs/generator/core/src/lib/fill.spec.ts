@@ -143,7 +143,7 @@ describe('a filled Wise Web invoice', () => {
   });
 
   it('can hide an installed Arial behind the bundled font', () => {
-    const outcome = fillDocument(minimal, { bundledFontsOnly: true });
+    const outcome = fillDocument(minimal, { fontSource: 'bundled' });
     const html = outcome.ok ? outcome.html : '';
 
     expect(html.match(/@font-face { font-family: "Arial"/g)).toHaveLength(2);

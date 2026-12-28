@@ -21,6 +21,20 @@ export async function drawPdf(file: string): Promise<Buffer[]> {
   return mapPages(file, draw);
 }
 
+/** Finds where each text of a PDF ends, in points from the left edge of its page. */
+export async function readTextEnds(file: string): Promise<Map<string, number>> {
+  const pages = await mapPages(file, async (page) => {
+    const { items } = await page.getTextContent();
+    return items
+      .filter((item) => 'str' in item)
+      .map(({ str, transform, width }): [string, number] => {
+        const left = (transform as [number, number, number, number, number, number])[4];
+        return [str, left + width];
+      });
+  });
+  return new Map(pages.flat());
+}
+
 async function mapPages<Outcome>(
   file: string,
   read: (page: PDFPageProxy, pdf: PDFDocumentProxy) => Promise<Outcome>,

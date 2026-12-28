@@ -118,7 +118,7 @@ export function present({ heading }: Input): Presentation {
 
 function makeTemplate({ constant, title }: TemplateName): string {
   return `import type { Template } from '@generator/shared';
-import { arimo } from '@generator/shared/model';
+import { arimo } from '@generator/shared/arimo';
 
 import body from '../body.liquid';
 import styles from '../styles.css';

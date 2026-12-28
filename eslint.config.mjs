@@ -235,12 +235,12 @@ export default defineConfig([
   },
 
   // Browser globals that a forgotten variable would silently read.
-  ...forFiles(filesOf(projects, ['app', 'page'], 'ts'), [
+  ...forFiles(filesOf(projects, ['app', 'page', 'form'], 'ts'), [
     rxjsX.configs.strict,
     { rules: { 'no-restricted-globals': ['error', 'event', 'name', 'status', 'length'] } },
   ]),
 
-  ...forFiles(filesOf(projects, ['app', 'page'], 'ts'), [
+  ...forFiles(filesOf(projects, ['app', 'page', 'form'], 'ts'), [
     ...angular.configs.tsAll,
     {
       languageOptions: { globals: globals.browser },
@@ -262,7 +262,7 @@ export default defineConfig([
       },
     },
   ]),
-  ...forFiles(filesOf(projects, ['app', 'page'], 'html'), [
+  ...forFiles(filesOf(projects, ['app', 'page', 'form'], 'html'), [
     ...angular.configs.templateAll,
     {
       rules: {

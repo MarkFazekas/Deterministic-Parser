@@ -1,4 +1,4 @@
-import { currencyDecimals, formatTemplateId, type TemplateId } from '@generator/shared';
+import { currencyDecimals, type FieldProblem, formatTemplateId, type TemplateId } from '@generator/shared';
 import { countDecimals, dateSchema, decimalSchema, logoSchema, textSchema } from '@generator/shared/model';
 import Big from 'big.js';
 import * as z from 'zod';
@@ -30,7 +30,7 @@ const itemSchema = z.strictObject(
 );
 
 /** Every field of the input document, before the checks that need more than one of them. */
-const fieldsSchema = z.strictObject({
+export const fieldsSchema = z.strictObject({
   template: z
     .literal(formatTemplateId(templateId))
     .meta({ description: 'Document type, name and version of the template that this document fills. Not printed.' }),
@@ -159,8 +159,8 @@ export const invoiceInputSchema = fieldsSchema
     if (context.issues.length > 0) {
       return;
     }
-    for (const message of findDiscountProblems(input)) {
-      context.addIssue({ code: 'custom', path: ['discount'], message });
+    for (const { path, message } of [...findPrecisionProblems(input), ...findDiscountProblems(input)]) {
+      context.addIssue({ code: 'custom', path: [...path], message });
     }
   })
   .meta({
@@ -170,22 +170,24 @@ export const invoiceInputSchema = fieldsSchema
       'total are calculated, so they are not fields. Money, quantities and percentages are strings, so that they stay ' +
       'exact. Also checked, but not expressed in this JSON Schema: no text contains control characters other than tabs ' +
       'and line breaks, or broken Unicode (half of a surrogate pair), and the fields logo and discount have rules in ' +
-      'their descriptions. Not reported: of a key that is written twice in one object, only the last value counts.',
+      'their descriptions. That of discount is checked only once all other fields are valid. Not reported: of a key ' +
+      'that is written twice in one object, only the last value counts.',
   });
 
 /** A validated input document, with a default for each setting, text, number and list that was left out. */
 export type InvoiceInput = z.output<typeof invoiceInputSchema>;
 
-/** Checks the decimals of the discount, and compares it with the subtotal as it is printed. */
-function findDiscountProblems(input: InvoiceInput): string[] {
+/** Finds a discount with more decimals than the currency has. */
+export function findPrecisionProblems({ currency, discount }: InvoiceInput): FieldProblem[] {
+  const decimals = currencyDecimals[currency];
+  const message = `Must not have more than ${String(decimals)} decimals, like every amount in ${currency}`;
+  return countDecimals(discount) > decimals ? [{ path: ['discount'], message }] : [];
+}
+
+/** Compares the discount with the subtotal as it is printed. */
+export function findDiscountProblems(input: InvoiceInput): FieldProblem[] {
   const decimals = currencyDecimals[input.currency];
   const subtotal = calculateAmounts(input).subtotal.round(decimals, Big.roundHalfUp);
-  return [
-    ...(countDecimals(input.discount) > decimals
-      ? [`Must not have more than ${String(decimals)} decimals, like every amount in ${input.currency}`]
-      : []),
-    ...(subtotal.lt(input.discount)
-      ? [`Must not be larger than the subtotal, which is ${subtotal.toFixed(decimals)}`]
-      : []),
-  ];
+  const message = `Must not be larger than the subtotal, which is ${subtotal.toFixed(decimals)}`;
+  return subtotal.lt(input.discount) ? [{ path: ['discount'], message }] : [];
 }

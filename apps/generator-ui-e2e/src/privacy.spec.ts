@@ -5,7 +5,7 @@ import { blockForeignRequests, findStoredData } from './privacy';
 // The guard behind every other test must notice what it is there for.
 
 test('a request to another origin is noticed', async ({ baseURL, context, page }) => {
-  const blocked = await blockForeignRequests(context, baseURL);
+  const blocked = await blockForeignRequests(context, [String(baseURL)]);
   await page.goto('./');
 
   await page.evaluate(async () => {

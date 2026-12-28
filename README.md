@@ -4,7 +4,7 @@ Turns born-digital (not scanned) PDF files into structured data with a library o
 
 A separate generator fills HTML + CSS templates to make PDF documents, both for real use and as test data for the parser. Invoices come first; other document types follow.
 
-The generator is under construction. Its command line turns a JSON file into a PDF with three templates: the invoices Wise Web and Wise Classic, and Card Payment, a bank's confirmation of one payment. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the form of Wise Web and shows the amounts while you type; the print dialog of the browser makes the PDF. A document can be saved as a JSON file, which the command line accepts too, and loaded again.
+The generator is under construction. Its command line turns a JSON file into a PDF with three templates: the invoices Wise Web and Wise Classic, and Card Payment, a bank's confirmation of one payment. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the forms of Wise Web and Wise Classic and shows the amounts while you type; the print dialog of the browser makes the PDF, or one click with a [render server](#one-click-pdf-in-the-ui). A document can be saved as a JSON file, which the command line accepts too, and loaded again.
 
 ## Set up
 
@@ -106,12 +106,12 @@ Card Payment (`transaction-statement/card-payment/0001`) prints a transaction st
 | Exit code | Meaning                                                                       |
 | --------- | ----------------------------------------------------------------------------- |
 | 0         | Success                                                                       |
-| 2         | Wrong command, or a file that cannot be read or written                       |
-| 3         | Invalid input, also a file that is too long or not JSON                       |
+| 2         | Wrong command, or a file or address that cannot be used                       |
+| 3         | Invalid input, also a file that is too long, not JSON or not in UTF-8         |
 | 4         | The PDF could not be made, for example because it took longer than 30 seconds |
 | 5         | Unknown template; the message lists the valid ones                            |
 
-A PDF from the CLI uses the bundled free font even where the original, such as Arial, is installed. Characters that the bundled font lacks, such as Chinese, Hebrew or emoji, come from the fonts of the machine, so they can look different elsewhere. The HTML document prefers the original font where it is installed.
+A PDF from `render` uses the bundled free font even where the original, such as Arial, is installed. With `--original-fonts` it uses an installed original, and the bundled font only where that is missing. A substitute that Linux offers under the name of the original does not count. Characters that the bundled font lacks, such as Chinese, Hebrew or emoji, come from the fonts of the machine, so they can look different elsewhere. The HTML document prefers the original font where it is installed.
 
 ### Wise Classic
 
@@ -153,6 +153,24 @@ A PDF from the CLI uses the bundled free font even where the original, such as A
 - Rules that need several fields, such as the limit of the discount, are checked once every field is right by itself. Validate again after a correction.
 - Of a key written twice in one object, the last value counts, and no problem is reported.
 
+### One-click PDF in the UI
+
+```sh
+npm run -s cli -- serve
+```
+
+This starts a render server and prints its address, `http://localhost:4280`. Enter it on the start page of the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/); every form then has the button "Download the PDF". The published page and a local one work the same way. Chrome asks once whether the page may reach your own computer. If you refuse, the page says that the server cannot be reached; change it in the settings of the site, to the left of the address. Safari may refuse such a connection altogether.
+
+The server uses the original fonts that are installed on its machine. It makes up to four PDFs at once and refuses more with a message. It stores and logs nothing of a document.
+
+| Option               | Effect                                                                                                           |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `--port <number>`    | Another port than 4280; with 0 the system chooses a free one                                                     |
+| `--origin <address>` | Also answers the web page at this address. Only the published page and `http://localhost:4200` are built in      |
+| `--host <address>`   | Listens on another address than 127.0.0.1, so that other machines can reach it. It has no password or encryption |
+
+`POST /pdf` takes the JSON document as `application/json` and returns the PDF, or problems in the form of `validate --json`: status 422 for invalid input, 413 and 415 for a wrong size or type, 503 when it is busy, 500 when the PDF could not be made. `GET /` names the service. Every request needs the `Origin` of an allowed page, and a `Host` that is `localhost`, an address in numbers or the value of `--host`; otherwise the answer is 403.
+
 ## Run the UI
 
 ```sh
@@ -184,7 +202,7 @@ To add an app, change only `apps/site` (copy the build in `project.json`, link i
 | `npm run suppressions` | Reasons of suppression comments outside TypeScript                    |
 | `npm run audit`        | Fails on high and critical vulnerabilities in any npm dependency      |
 
-The tests of the renderer, the CLI and the UI need the Chromium of the [setup](#set-up). In the browser tests, import `test` from `apps/generator-ui-e2e/src/test.ts`: it fails any test whose page contacts another origin, leaves something in the browser or reports an error.
+The tests of the renderer, the CLI and the UI need the Chromium of the [setup](#set-up). In the browser tests, import `test` from `apps/generator-ui-e2e/src/test.ts`: it fails any test whose page contacts another origin, leaves something in the browser or reports an error. A test that asks for the fixture `renderServer` gets a running one, which its page may contact and whose address it may store.
 
 `npx nx test parser` checks one project. The Python lint configuration is in `pyproject.toml` and `.flake8`; it is taken over from [ApplicantFilterSystemO](https://github.com/MarkFazekas/ApplicantFilterSystemO/tree/main/manager_backend). `uv run ruff format .` formats the Python code. flake8 checks the spelling of names too: add a new correct word to `whitelist.txt`.
 
@@ -224,6 +242,7 @@ To add a sample, write `samples/<name>/input.json` in the folder of the template
 | `apps/site`                | The published site: its start page, and the build that puts the apps beside it         |
 | `apps/parser-api`          | The parser's HTTP service; still empty                                                 |
 | `libs/generator/core`      | Validates a document and fills its template, free of any framework, DOM or Node API    |
+| `libs/generator/form`      | Parts of a form that several template pages use, such as the currency and the items    |
 | `libs/generator/renderer`  | Turns an HTML document into a PDF with Chromium                                        |
 | `libs/generator/shared`    | The template contract, and building blocks for template models                         |
 | `libs/generator/templates` | The templates, with a [guide for template authors](libs/generator/templates/README.md) |
@@ -232,9 +251,9 @@ To add a sample, write `samples/<name>/input.json` in the folder of the template
 
 The picker offers the templates that have a page in `apps/generator-ui/src/app/template-pages.ts`, grouped by document type. The names there are all that the start page downloads; a page and its model come when the user opens it. So the shell must not import `@generator/core`, which holds every template; it checks files with `@generator/core/check-document` and fills the template of the open page with `@generator/core/fill-template`. The shell moves the focus to the `h1` of an opened page, so every page needs one from the start.
 
-The shell adds the print button to every page. It prints the filled document from a hidden frame in which no script can run. The title of the document, which its template chooses, becomes the suggested file name.
+The shell adds the print button to every page. It prints the filled document from a hidden frame in which no script can run. While a render server answers, a second button sends the document there and downloads the PDF. The title of the document, which its template chooses, becomes the suggested file name.
 
-The shell also saves and loads every page. It checks a file with its template before it leaves the open page, and then opens the template with a new page. It asks before unsaved changes are lost: a page has some when its document differs from the one it was opened with or last saved, or when a value needs correction. Nothing is kept in the browser.
+The shell also saves and loads every page. It checks a file with its template before it leaves the open page, and then opens the template with a new page. It asks before unsaved changes are lost: a page has some when its document differs from the one it was opened with or last saved, or when a value needs correction. The browser keeps nothing but the address of the render server.
 
 ## Project tags
 
@@ -246,7 +265,8 @@ The tags in `project.json` decide which rules a project gets and what it may imp
 | `type:model`    | Input schema, calculation, HTML and CSS of a template | `shared`                     |
 | `type:core`     | Template registry and filling                         | `shared`, `model`            |
 | `type:renderer` | HTML to PDF                                           | nothing                      |
-| `type:page`     | Angular page of a template                            | `shared`, `model`            |
+| `type:form`     | Shared parts of the template pages                    | `shared`                     |
+| `type:page`     | Angular page of a template                            | `shared`, `model`, `form`    |
 | `type:cli`      | Command line                                          | `shared`, `core`, `renderer` |
 | `type:app`      | UI shell                                              | `shared`, `core`, `page`     |
 | `type:site`     | Published site                                        | nothing                      |

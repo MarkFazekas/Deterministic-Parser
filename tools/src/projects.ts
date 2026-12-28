@@ -7,7 +7,8 @@ const allowedImports = {
   model: ['shared'],
   core: ['shared', 'model'],
   renderer: [],
-  page: ['shared', 'model'],
+  form: ['shared'],
+  page: ['shared', 'model', 'form'],
   cli: ['shared', 'core', 'renderer'],
   app: ['shared', 'core', 'page'],
   site: [],
@@ -78,7 +79,7 @@ export function boundaryConstraints(projects: readonly Project[]): BoundaryConst
     })),
     ...Array.from(templates, (template) => ({
       sourceTag: template,
-      onlyDependOnLibsWithTags: [template, 'type:shared'],
+      onlyDependOnLibsWithTags: [template, 'type:shared', 'type:form'],
     })),
   ];
 }

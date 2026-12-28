@@ -1,6 +1,12 @@
 /** The keys and list positions, counted from 0, that lead to a field. */
 export type FieldPath = readonly PropertyKey[];
 
+/** One reason why a value of an input document is not valid. */
+export interface FieldProblem {
+  readonly path: FieldPath;
+  readonly message: string;
+}
+
 /** What the UI shell needs from the page of a template. The shell also calls the methods while it renders. */
 export interface TemplatePage {
   /**

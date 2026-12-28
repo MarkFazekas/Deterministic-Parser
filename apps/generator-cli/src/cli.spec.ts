@@ -5,8 +5,9 @@ import { formatTemplateId } from '@generator/shared';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { describe, expect, it, vi } from 'vitest';
 
-import { type CliContext, runCli } from './cli';
+import { runCli } from './cli';
 import type { ExitCode } from './cli-error';
+import type { CliContext } from './context';
 
 interface Outcome {
   exitCode: ExitCode;
@@ -14,11 +15,16 @@ interface Outcome {
   error: string;
 }
 
+function encode(text: string): Uint8Array {
+  return new TextEncoder().encode(text);
+}
+
 const doNothing: Omit<CliContext, 'writeOutput' | 'writeError'> = {
   templates: [],
-  readFile: String,
+  readFile: encode,
   writeFile: () => undefined,
   renderPdf: () => Promise.resolve(new Uint8Array()),
+  untilStopped: () => Promise.resolve(),
 };
 
 async function run(args: readonly string[], context: Partial<CliContext> = {}): Promise<Outcome> {
@@ -34,7 +40,7 @@ async function run(args: readonly string[], context: Partial<CliContext> = {}): 
 }
 
 function fill(text: string): Promise<Outcome> {
-  return run(['fill', 'invoice.json'], { readFile: (file) => (file === 'invoice.json' ? text : '') });
+  return run(['fill', 'invoice.json'], { readFile: (file) => encode(file === 'invoice.json' ? text : '') });
 }
 
 function failToAccess(): never {
@@ -94,6 +100,17 @@ describe('fill', () => {
     expect(error).toMatch(/^document: Not a JSON file: SyntaxError: /);
   });
 
+  it('rejects a file that is not in UTF-8 as a problem of the document', async () => {
+    // In Latin-1, the lone byte in the middle is a letter.
+    const bytes = Uint8Array.of(0x22, 0xe9, 0x22);
+
+    expect(await run(['fill', 'invoice.json'], { readFile: () => bytes })).toStrictEqual({
+      exitCode: 3,
+      output: '',
+      error: 'document: The file is not in UTF-8. Save it again with this encoding\n',
+    });
+  });
+
   it.each([
     { text: '{ "cardNumber": 4000000000000002x }', place: 'position 32 (line 1 column 33)' },
     { text: '{\n  "cardNumber": tree, "iban": "4000000000000002"\n}', place: 'position 20 (line 2 column 19)' },
@@ -123,7 +140,7 @@ describe('fill', () => {
 });
 
 function validate(text: string, ...options: string[]): Promise<Outcome> {
-  return run(['validate', 'invoice.json', ...options], { readFile: () => text });
+  return run(['validate', 'invoice.json', ...options], { readFile: () => encode(text) });
 }
 
 describe('validate', () => {
@@ -155,7 +172,9 @@ describe('validate', () => {
   it('prints every problem as JSON', async () => {
     const items = [{ unitCost: '1' }, { quantity: '1', price: '1' }];
     const text = JSON.stringify({ ...invoice, currency: 'usd', items, 'a.b': '' });
-    const { exitCode, output, error } = await run(['validate', '--json', 'invoice.json'], { readFile: () => text });
+    const { exitCode, output, error } = await run(['validate', '--json', 'invoice.json'], {
+      readFile: () => encode(text),
+    });
 
     expect({ exitCode, error }).toStrictEqual({ exitCode: 3, error: '' });
     expect(JSON.parse(output)).toStrictEqual({
@@ -244,6 +263,13 @@ describe('schema', () => {
     },
   );
 
+  it('names the longest file and the rules that wait for all others', async () => {
+    const { description } = await readSchema(invoice.template);
+
+    expect(description).toContain('at most 10000000 characters');
+    expect(description).toContain('discount and shipping are checked only once all other fields are valid');
+  });
+
   it('requires only the fields without a default', async () => {
     expect(await readSchema(invoice.template)).toMatchObject({ required: ['template', 'currency'] });
   });
@@ -301,8 +327,8 @@ async function isValidByJsonSchema(text: string): Promise<boolean> {
   return ajv.validate(await readSchema(invoice.template), JSON.parse(text));
 }
 
-function readInvoice(): string {
-  return JSON.stringify({ ...invoice, invoiceNumber: 'INV-1' });
+function readInvoice(): Uint8Array {
+  return encode(JSON.stringify({ ...invoice, invoiceNumber: 'INV-1' }));
 }
 
 function failToRender(): Promise<never> {
@@ -327,9 +353,20 @@ describe('render', () => {
     expect(renderPdf.mock.calls).toStrictEqual([[expect.stringMatching(/family: "Arial"[^]*INV-1/)]]);
   });
 
+  it('takes the original font on request, and the bundled one only where it is missing', async () => {
+    const renderPdf = vi.fn<CliContext['renderPdf']>().mockResolvedValue(pdf);
+    const { exitCode } = await run(['render', '--original-fonts', 'invoice.json', 'invoice.pdf'], {
+      readFile: readInvoice,
+      renderPdf,
+    });
+
+    expect(exitCode).toBe(0);
+    expect(renderPdf.mock.lastCall?.[0]).toMatch(/family: "Arial"; font-weight: 400; src: local\("Arial"\), url/);
+  });
+
   it('writes no file for invalid input', async () => {
     const writeFile = vi.fn<CliContext['writeFile']>();
-    const outcome = await run(['render', 'invoice.json', 'invoice.pdf'], { readFile: () => '{}', writeFile });
+    const outcome = await run(['render', 'invoice.json', 'invoice.pdf'], { readFile: () => encode('{}'), writeFile });
 
     expect(outcome.exitCode).toBe(3);
     expect(outcome.error).toMatch(/^template: /);
@@ -395,6 +432,7 @@ describe('help', () => {
 
     expect(exitCode).toBe(0);
     expect(output).toContain('List the available templates');
+    expect(output).toMatch(/Exit codes:\n {2}0 .+\n {2}2 .+\n {2}3 .+\n {2}4 .+\n {2}5 .+\n$/);
     expect(error).toBe('');
   });
 });
