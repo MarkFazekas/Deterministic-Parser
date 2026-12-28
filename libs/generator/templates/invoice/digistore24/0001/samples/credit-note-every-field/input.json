@@ -1,0 +1,39 @@
+{
+  "template": "invoice/digistore24/0001",
+  "currency": "EUR",
+  "settings": {
+    "invoiceKind": "credit-note",
+    "rounding": "per-line",
+    "dateFormat": "MM/DD/YYYY"
+  },
+  "logo": "data:image/png;base64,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",
+  "sellerName": "Brightwater Courses Ltd",
+  "sellerAddress": "Sample Court\n14 Example Street\nSample City 10001\nExampleland",
+  "sellerEmail": "help@brightwater.example.com",
+  "sellerTaxIds": "VAT ID Exampleland: EX0000000XX\nVAT ID Sampleland: 000000000",
+  "sellerWebsite": "www.brightwater.example.com",
+  "clientName": "Northfield Test Industries Inc.",
+  "clientAddress": "Alex Sample\n200 Sample Avenue\nTest Springs 20002\nSampleland",
+  "invoiceNumber": "CN-2027-0021",
+  "orderNumber": "ORDER-88",
+  "customerNumber": "CUSTOMER-7",
+  "originalInvoiceNumber": "INV-2027-0417",
+  "issueDate": "2027-04-02",
+  "items": [
+    {
+      "productNumber": "100234",
+      "description": "Watercolour course with printed exercises",
+      "unitCost": "1315.5",
+      "quantity": "2"
+    }
+  ],
+  "discountCode": "SPRING-SAMPLE",
+  "discount": "131.55",
+  "taxCountry": "Sampleland",
+  "taxRate": "19",
+  "serviceDate": "2027-03-15",
+  "taxNote": "The tax was paid by the seller.\nThis credit note is an example.",
+  "paymentConditions": "Refund of the whole amount",
+  "paymentNote": "The amount goes back to your example account.",
+  "notes": "This document is an example."
+}

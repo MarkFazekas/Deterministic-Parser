@@ -4,7 +4,7 @@ Turns born-digital (not scanned) PDF files into structured data with a library o
 
 A separate generator fills HTML + CSS templates to make PDF documents, both for real use and as test data for the parser. Invoices come first; other document types follow.
 
-The generator is under construction. Its command line turns a JSON file into a PDF with three templates: the invoices Wise Web and Wise Classic, and Card Payment, a bank's confirmation of one payment. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the forms of Wise Web and Wise Classic and shows the amounts while you type; the form of Card Payment is only in a [UI that you run yourself](#run-the-ui). In both, the print dialog of the browser makes the PDF, or one click with a [render server](#one-click-pdf-in-the-ui). A document can be saved as a JSON file, which the command line accepts too, and loaded again.
+The generator is under construction. Its command line turns a JSON file into a PDF with four templates: the invoices Wise Web, Wise Classic and Digistore24, and Card Payment, a bank's confirmation of one payment. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the forms of the invoices and shows the amounts while you type; the form of Card Payment is only in a [UI that you run yourself](#run-the-ui). In both, the print dialog of the browser makes the PDF, or one click with a [render server](#one-click-pdf-in-the-ui). A document can be saved as a JSON file, which the command line accepts too, and loaded again.
 
 ## Set up
 
@@ -193,6 +193,10 @@ A PDF from `render` uses the bundled free font even where the original, such as 
 ```
 
 `rounding` is `per-line` by default or `at-end`. `dateFormat` is `MM/DD/YYYY` by default, or one of the other two formats above. `banner` prints "Send money abroad with Wise." with the logo of Wise at the bottom of every page.
+
+### Digistore24
+
+`invoice/digistore24/0001` copies the invoice and the credit note of the reseller Digistore24, on A4. The seller is a field like the client, so any company can use it. The setting `invoiceKind` is `invoice` by default; `credit-note` prints other labels and every amount with a minus sign. The discount is an amount (`discount`) or a percentage (`discountRate`). `rounding` and `dateFormat` are those of Wise Classic. [Standard](libs/generator/templates/invoice/digistore24/0001/samples/standard/input.json) is an example.
 
 ### For scripts and AI
 

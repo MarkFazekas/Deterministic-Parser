@@ -28,5 +28,9 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-wise-classic-0001-page');
     return library.wiseClassicForm;
   },
+  'invoice/digistore24/0001': async () => {
+    const library = await import('@generator/invoice-digistore24-0001-page');
+    return library.digistore24Form;
+  },
   ...localPages,
 };

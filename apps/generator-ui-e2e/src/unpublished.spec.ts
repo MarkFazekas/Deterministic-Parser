@@ -51,6 +51,7 @@ for (const template of unpublishedTemplates) {
     await expect(page.getByRole('navigation', { name: 'Templates' }).getByRole('link')).toHaveText([
       'Wise Web / 0001',
       'Wise Classic / 0001',
+      'Digistore24 / 0001',
     ]);
 
     await loadFile(page, listSamples(template)[0] ?? '');
