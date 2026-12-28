@@ -100,10 +100,10 @@ describe('fill', () => {
   });
 
   it('rejects a file that is not in UTF-8 as a problem of the document', async () => {
-    // In Latin-1, a lone byte stands for the letter.
-    const readFile = (): Uint8Array => Uint8Array.of(0x22, 0xe9, 0x22);
+    // In Latin-1, the lone byte in the middle is a letter.
+    const bytes = Uint8Array.of(0x22, 0xe9, 0x22);
 
-    expect(await run(['fill', 'invoice.json'], { readFile })).toStrictEqual({
+    expect(await run(['fill', 'invoice.json'], { readFile: () => bytes })).toStrictEqual({
       exitCode: 3,
       output: '',
       error: 'document: The file is not in UTF-8. Save it again with this encoding\n',

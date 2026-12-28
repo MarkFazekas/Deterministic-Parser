@@ -1,4 +1,3 @@
-import { once } from 'node:events';
 import { readFileSync } from 'node:fs';
 
 import { listTemplates } from '@generator/core';
@@ -12,7 +11,17 @@ process.exitCode = await runCli(process.argv.slice(2), {
   readFile: (file) => readFileSync(file),
   writeFile: writeWholeFile,
   renderPdf,
-  untilStopped: () => Promise.race([once(process, 'SIGINT'), once(process, 'SIGTERM')]),
+  untilStopped,
   writeOutput: (text) => process.stdout.write(text),
   writeError: (text) => process.stderr.write(text),
 });
+
+function untilStopped(): Promise<void> {
+  return new Promise((resolve) => {
+    for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+      process.once(signal, () => {
+        resolve();
+      });
+    }
+  });
+}

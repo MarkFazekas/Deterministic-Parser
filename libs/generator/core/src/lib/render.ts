@@ -51,14 +51,14 @@ function fillLiquid(source: string, values: object): string {
 }
 
 function fontFaceRule(font: FontFace, fontSource: RenderOptions['fontSource']): string {
-  const { weight, woff2, standsInFor: original } = font;
+  const { standsInFor: original = font.family, weight, woff2 } = font;
   // Under the name of the original, the rule hides what the system has under this name.
-  const family = fontSource === undefined ? font.family : (original ?? font.family);
-  // Unlike a family name, `local` matches only a font whose own full name this is, never a substitute.
-  const installed =
-    fontSource === 'original' && original !== undefined
-      ? `local("${weight === 700 ? `${original} Bold` : original}"), `
-      : '';
-  const source = `${installed}url("data:font/woff2;base64,${woff2}") format("woff2")`;
-  return `@font-face { font-family: "${family}"; font-weight: ${String(weight)}; src: ${source}; }`;
+  const family = fontSource === undefined ? font.family : original;
+  const sources = [`url("data:font/woff2;base64,${woff2}") format("woff2")`];
+  if (fontSource === 'original' && font.standsInFor !== undefined) {
+    const fullName = weight === 700 ? `${original} Bold` : original;
+    // Unlike a family name, `local` matches only a font whose own full name this is, never a substitute.
+    sources.unshift(`local("${fullName}")`);
+  }
+  return `@font-face { font-family: "${family}"; font-weight: ${String(weight)}; src: ${sources.join(', ')}; }`;
 }

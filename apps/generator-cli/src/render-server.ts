@@ -78,10 +78,10 @@ export async function startRenderServer(options: ServerOptions, surroundings: Su
 function createRequestListener(
   { host, origins }: ServerOptions,
   surroundings: Surroundings,
-): (request: IncomingMessage, response: ServerResponse) => Promise<void> {
+): (request: IncomingMessage, response: ServerResponse) => void {
   const makePdf = limitDocuments((request) => answerWithPdf(request, surroundings));
 
-  return async (request, response) => {
+  const respond = async (request: IncomingMessage, response: ServerResponse): Promise<void> => {
     const { origin = '' } = request.headers;
     const isAllowed = isOwnHost(request.headers.host, host) && origins.has(origin);
     const { status, headers, body } = isAllowed ? await answer(request, makePdf) : refuseCaller();
@@ -93,6 +93,9 @@ function createRequestListener(
       ...headers,
     });
     response.end(body);
+  };
+  return (request, response) => {
+    void respond(request, response);
   };
 }
 
@@ -113,14 +116,18 @@ type Respond = (request: IncomingMessage) => Answer | Promise<Answer>;
 
 function route(request: IncomingMessage, makePdf: Respond): ReturnType<Respond> {
   switch (`${request.method ?? ''} ${request.url ?? ''}`) {
-    case 'GET /':
+    case 'GET /': {
       return { status: 200, headers: json, body: '{"service":"generator-render-server"}\n' };
-    case 'POST /pdf':
+    }
+    case 'POST /pdf': {
       return makePdf(request);
-    case 'OPTIONS /pdf':
+    }
+    case 'OPTIONS /pdf': {
       return allowUpload(request);
-    default:
+    }
+    default: {
       return refuse(404, 'There is nothing at this address');
+    }
   }
 }
 
@@ -187,7 +194,8 @@ async function readBody(request: IncomingMessage): Promise<Uint8Array> {
   const chunks: Uint8Array[] = [];
   let size = 0;
   // The stream stays open, or the browser would get no answer. Node then drops the rest of the body.
-  for await (const chunk of request.iterator({ destroyOnReturn: false }) as AsyncIterable<Uint8Array>) {
+  const arriving: AsyncIterable<Uint8Array> = request.iterator({ destroyOnReturn: false });
+  for await (const chunk of arriving) {
     size += chunk.length;
     chunks.push(chunk);
     if (size > maxBytes) {

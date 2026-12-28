@@ -1,4 +1,4 @@
-import { stripVTControlCharacters, parseArgs } from 'node:util';
+import { parseArgs, stripVTControlCharacters } from 'node:util';
 
 import { CliError, exitCodes } from './cli-error';
 import type { CliContext } from './context';
