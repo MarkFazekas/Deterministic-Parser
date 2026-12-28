@@ -6,25 +6,31 @@ export const pixel = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42m
 
 /** A form in the page of a unit test, used by the names that a user sees. */
 export class OpenForm<Form> {
-  readonly element: HTMLElement;
-  readonly instance: Form;
+  private fixture: ComponentFixture<Form> | undefined;
 
-  private constructor(private readonly fixture: ComponentFixture<Form>) {
-    this.element = fixture.nativeElement as HTMLElement;
-    this.instance = fixture.componentInstance;
-  }
+  /** Takes the page of a template, which `open` shows. */
+  constructor(private readonly component: Type<Form>) {}
 
   /** Shows a new form instead of that of the test before. */
-  static async open<Form>(component: Type<Form>): Promise<OpenForm<Form>> {
-    const form = new OpenForm(TestBed.createComponent(component));
-    document.body.replaceChildren(form.element);
-    await form.settle();
-    return form;
+  async open(): Promise<void> {
+    this.fixture = TestBed.createComponent(this.component);
+    document.body.replaceChildren(this.element);
+    await this.settle();
+  }
+
+  /** The component itself, as the shell uses it. */
+  get instance(): Form {
+    return this.opened().componentInstance;
+  }
+
+  /** Everything that the user sees of the form. */
+  get element(): HTMLElement {
+    return this.opened().nativeElement as HTMLElement;
   }
 
   /** Waits until the form shows its last change. */
   settle(): Promise<void> {
-    return this.fixture.componentRef.injector.get(ApplicationRef).whenStable();
+    return TestBed.inject(ApplicationRef).whenStable();
   }
 
   /** The rows of the items. */
@@ -59,6 +65,13 @@ export class OpenForm<Form> {
   async click(name: string): Promise<void> {
     this.button(name).click();
     await this.settle();
+  }
+
+  private opened(): ComponentFixture<Form> {
+    if (this.fixture === undefined) {
+      throw new Error('Open the form first');
+    }
+    return this.fixture;
   }
 }
 

@@ -3,11 +3,9 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { WiseClassicPage } from './wise-classic-page';
 
-let page: OpenForm<WiseClassicPage>;
+const page = new OpenForm(WiseClassicPage);
 
-beforeEach(async () => {
-  page = await OpenForm.open(WiseClassicPage);
-});
+beforeEach(() => page.open());
 
 describe('amounts', () => {
   it('follow the items although another field is wrong', async () => {

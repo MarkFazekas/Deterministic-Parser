@@ -71,11 +71,9 @@ class TestForm {
   );
 }
 
-let page: OpenForm<TestForm>;
+const page = new OpenForm(TestForm);
 
-beforeEach(async () => {
-  page = await OpenForm.open(TestForm);
-});
+beforeEach(() => page.open());
 
 function descriptions(): string[] {
   return page.rows().map((row) => page.field('Description', row).value);
@@ -83,6 +81,14 @@ function descriptions(): string[] {
 
 function amounts(): (string | undefined)[] {
   return page.rows().map((row) => row.querySelector('.amount-value')?.textContent);
+}
+
+function logoProblem(): string | undefined {
+  return page.element.querySelector('[role="alert"]')?.textContent;
+}
+
+function logoState(): string {
+  return `${logoProblem() ?? ''} ${page.element.querySelector('img')?.src ?? ''}`;
 }
 
 async function report(...problems: readonly FieldProblem[]): Promise<void> {
@@ -219,14 +225,6 @@ describe('items', () => {
 describe('logo', () => {
   const image = Uint8Array.from(atob(pixel), (character) => character.codePointAt(0) ?? 0);
 
-  function problem(): string | undefined {
-    return page.element.querySelector('[role="alert"]')?.textContent;
-  }
-
-  function logoState(): string {
-    return `${problem() ?? ''} ${page.element.querySelector('img')?.src ?? ''}`;
-  }
-
   async function pickLogo(name: string, bytes: Uint8Array<ArrayBuffer>): Promise<void> {
     const picker = page.element.querySelector<HTMLInputElement>('input[type="file"]')!;
     Object.defineProperty(picker, 'files', { value: [new File([bytes], name)], configurable: true });
@@ -251,21 +249,21 @@ describe('logo', () => {
     await pickLogo('logo.png', image);
     await pickLogo('broken.png', image.slice(0, 40));
 
-    expect(problem()).toMatch(/^broken\.png: Must be a real PNG file/);
+    expect(logoProblem()).toMatch(/^broken\.png: Must be a real PNG file/);
     expect(page.element.querySelector('img')).not.toBeNull();
   });
 
   it('must be a PNG or JPEG image', async () => {
     await pickLogo('logo.svg', new TextEncoder().encode('<svg/>'));
 
-    expect(problem()).toBe('logo.svg: Must be a PNG or JPEG image');
+    expect(logoProblem()).toBe('logo.svg: Must be a PNG or JPEG image');
   });
 
   it('says when the file cannot be read', async () => {
     vi.spyOn(Blob.prototype, 'arrayBuffer').mockRejectedValueOnce(new Error('deleted'));
     await pickLogo('logo.png', image);
 
-    expect(problem()).toBe('logo.png: Could not be read');
+    expect(logoProblem()).toBe('logo.png: Could not be read');
   });
 
   it('stays without a file when the user cancels', () => {

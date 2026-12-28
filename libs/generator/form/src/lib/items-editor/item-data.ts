@@ -48,5 +48,5 @@ function fromDocumentItem({ description = '', unitCost = '', quantity = '' }: Pa
 
 /** Tells whether the amount of an item, or of any item in a list, is unknown because of a wrong number. */
 export function hasWrongNumber(rows: Iterable<FieldTree<ItemData>>): boolean {
-  return Array.from(rows).some((row) => row.unitCost().invalid() || row.quantity().invalid());
+  return [...rows].some((row) => row.unitCost().invalid() || row.quantity().invalid());
 }

@@ -3,11 +3,9 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { WiseWebPage } from './wise-web-page';
 
-let page: OpenForm<WiseWebPage>;
+const page = new OpenForm(WiseWebPage);
 
-beforeEach(async () => {
-  page = await OpenForm.open(WiseWebPage);
-});
+beforeEach(() => page.open());
 
 describe('amounts', () => {
   it('follow the items although another field is wrong', async () => {

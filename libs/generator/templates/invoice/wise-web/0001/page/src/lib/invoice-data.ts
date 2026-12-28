@@ -1,12 +1,4 @@
 import {
-  type CurrencyCode,
-  type DateFormat,
-  defaultSettings,
-  type InvoiceDraft,
-  type Rounding,
-  templateId,
-} from '@generator/invoice-wise-web-0001-model';
-import {
   createItem,
   fromDocumentItems,
   type ItemData,
@@ -15,6 +7,14 @@ import {
   toDocumentItems,
   toIsoDate,
 } from '@generator/form';
+import {
+  type CurrencyCode,
+  type DateFormat,
+  defaultSettings,
+  type InvoiceDraft,
+  type Rounding,
+  templateId,
+} from '@generator/invoice-wise-web-0001-model';
 import { formatTemplateId } from '@generator/shared';
 
 /** The fields of the form as typed; an empty field is an empty text. */
