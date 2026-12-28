@@ -1,0 +1,31 @@
+{
+  "template": "invoice/wise-classic/0001",
+  "currency": "CHF",
+  "sellerName": "Pearl Example Metals",
+  "clientName": "Tidewater Sample Refinery",
+  "invoiceNumber": "CH-0059",
+  "issueDate": "2027-01-21",
+  "items": [
+    {
+      "description": "Long numbers",
+      "unitCost": "8888888.8888",
+      "quantity": "77777.777"
+    },
+    {
+      "description": "Smallest numbers",
+      "unitCost": "0.000001",
+      "quantity": "0.000001"
+    },
+    {
+      "unitCost": "0",
+      "quantity": "0"
+    },
+    {
+      "description": "Long unit cost",
+      "unitCost": "6543210.98",
+      "quantity": "0.002"
+    }
+  ],
+  "taxRate": "0.05",
+  "terms": "Payment is due within 14 days."
+}
