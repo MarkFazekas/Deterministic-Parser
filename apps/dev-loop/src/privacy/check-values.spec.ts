@@ -12,7 +12,7 @@ async function check(text: string, before?: string, lists: AllowList[] = []): Pr
   const pushed = {
     file: 'a.ts',
     bytes: Buffer.from(text),
-    ...(before !== undefined && { before: Buffer.from(before) }),
+    ...(before !== undefined && { before: [Buffer.from(before)] }),
   };
   return checkValues([pushed], layout, lists);
 }

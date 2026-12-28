@@ -210,3 +210,63 @@ it('remembers the layout of a branch that touches no template', async () => {
 
   expect(await run(runPrivacy)).toStrictEqual([true, expect.not.stringContaining('this branch') as string]);
 });
+
+/** Commits a change on the public branch and merges it into the branch `work`. */
+function mergePublic(workspace: string, change: () => void, resolve?: () => void): void {
+  runGit(workspace, 'switch', '-q', '--detach', 'refs/remotes/origin/main');
+  change();
+  runGit(workspace, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
+  runGit(workspace, 'switch', '-q', 'work');
+  if (resolve === undefined) {
+    runGit(workspace, 'merge', '-q', '--no-edit', 'refs/remotes/origin/main');
+  } else {
+    runGit(workspace, 'merge', '-q', '--no-commit', '-s', 'ours', 'refs/remotes/origin/main');
+    resolve();
+  }
+}
+
+const lines = Array.from({ length: 9 }, (_, index) => `line ${String(index)}`);
+
+it('compares nothing that a merge brings from main, also older states of it', async () => {
+  const { workspace, run, change, layout } = await prepareLayout();
+  const other = 'libs/generator/templates/invoice/other/0001/a.ts';
+  mergePublic(workspace, () => {
+    change('shared.ts', lines.join('\n'));
+  });
+  change('shared.ts', ['branch', ...lines].join('\n'));
+  await run(runPrivacy, '--layout', layout);
+  // The next state of main adds an amount, which the merge joins with the change of the branch.
+  mergePublic(workspace, () => {
+    change('shared.ts', [...lines, 'EUR 47.35, for Alex'].join('\n'));
+    change(other, 'EUR 47.35');
+  });
+  // Main takes it away again, so only its history has it.
+  mergePublic(workspace, () => {
+    change('shared.ts', lines.join('\n'));
+    change(other, 'nothing');
+  });
+
+  const [isGood, output] = await run(runPrivacy);
+
+  expect(output).toContain(`this branch: ${layout}`);
+  expect(output).not.toMatch(/47\.35|alex|invoice\/other/i);
+  expect(isGood).toBe(true);
+});
+
+it('finds a value that somebody typed while resolving a conflict', async () => {
+  const { workspace, run, change, layout } = await prepareLayout();
+  change('shared.ts', 'ours');
+  await run(runPrivacy, '--layout', layout);
+  mergePublic(
+    workspace,
+    () => {
+      change('shared.ts', 'theirs');
+    },
+    () => {
+      change('shared.ts', 'ours\ntheirs\nEUR 47.35');
+    },
+  );
+  change('shared.ts', 'clean again');
+
+  expect(await run(runPrivacy)).toStrictEqual([false, expect.stringContaining('shared.ts: amount: 47.35') as string]);
+});
