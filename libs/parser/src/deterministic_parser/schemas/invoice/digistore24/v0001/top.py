@@ -4,7 +4,6 @@ import re
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schema import Label
 from deterministic_parser.schemas.invoice.digistore24.v0001.dates import parse_date
 from deterministic_parser.schemas.invoice.digistore24.v0001.frame import (
     LINE,
@@ -12,29 +11,21 @@ from deterministic_parser.schemas.invoice.digistore24.v0001.frame import (
     SELLER_START,
     SMALL,
 )
+from deterministic_parser.schemas.invoice.digistore24.v0001.labels import (
+    INVOICE_NUMBER,
+    KINDS,
+    OTHER_NUMBERS,
+    TITLE,
+    Kind,
+    has_label,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
 
-    from deterministic_parser.schema import Document, Text
+    from deterministic_parser.schema import Document, Label, Text
     from deterministic_parser.schemas.invoice.digistore24.v0001.frame import Frame
 
-TITLE = Label("title", "Tax Invoice", "Credit note due to cancellation")
-KINDS = (
-    ("invoice", "Tax Invoice", Label("invoice number", "Invoice no:")),
-    ("credit note", "Credit note due to cancellation", Label("credit note number", "Credit note no.:")),
-)
-# In the order in which they are printed, below the number of the document. A line disappears when it is empty.
-OTHER_NUMBERS = (
-    ("order_number", Label("order number", "Order no:")),
-    ("customer_number", Label("customer number", "Customer no:")),
-    ("original_invoice_number", Label("original invoice number", "Original invoice no:")),
-)
-TOP_LABELS = (
-    TITLE,
-    *(label for _, _, label in KINDS),
-    *(label for _, label in OTHER_NUMBERS),
-)
 # In units of the usual font size, from the top of one line to the top of the next.
 TITLE_TO_NUMBER = 3.29
 BUYER_TO_TITLE = 8.48
@@ -76,20 +67,20 @@ def _is_buyer(frame: Frame, sender: Sequence[Text], buyer: Sequence[Text], title
     return frame.follows(last, title, BUYER_TO_TITLE)
 
 
-def read_title(document: Document, title: Text) -> Label | None:
-    """Reads the title, and returns the label that the number of such a document has, if that is known."""
+def read_title(document: Document, title: Text) -> Kind | None:
+    """Reads the title, and returns the kind of the document, if the title is known."""
     # An unknown wording with digits is more than a title.
     claim = document.label if title.search("[0-9]") else document.label_by_place
     if not claim(title, TITLE):
         return None
-    for kind, wording, label in KINDS:
-        if title.text == wording:
-            document.data.derive("kind", kind)
-            return label
+    for kind in KINDS:
+        if title.text == kind.title:
+            document.data.derive("kind", kind.name)
+            return kind
     return None
 
 
-def read_numbers(document: Document, frame: Frame, lines: Sequence[Text], known: Label | None) -> None:
+def read_numbers(document: Document, frame: Frame, lines: Sequence[Text], kind: Kind | None) -> None:
     """Reads the lines from the title to the table: labels with numbers, and the date at the end of the first."""
     title, first, *others = lines
     if not frame.follows(title, first, TITLE_TO_NUMBER):
@@ -99,7 +90,7 @@ def read_numbers(document: Document, frame: Frame, lines: Sequence[Text], known:
         document.data.read("issue_date", rest[0], convert=parse_date)
     label = number.search(SOME_LABEL)
     if label and frame.is_text(number):
-        found = known or _find_known(label)
+        found = kind.number if kind else _find_known(label)
         invoice_number = number.within(left=label.right)
         entries = [Entry("invoice_number", found, label, [invoice_number])]
         _add_entries(frame, entries, number, others)
@@ -125,7 +116,8 @@ def _add_entries(frame: Frame, entries: list[Entry], before: Text, lines: Sequen
 def _is_block(frame: Frame, lines: Sequence[Text], distance: float) -> bool:
     """Tells whether there are lines, which all follow each other."""
     are_near = [frame.follows(*pair, distance) for pair in pairwise(lines)]
-    return bool(lines) and all(are_near)
+    has_labels = any(map(has_label, lines))
+    return bool(lines) and all(are_near) and not has_labels
 
 
 def _read_seller(document: Document, seller: Sequence[Text], sender: Sequence[Text]) -> None:
@@ -152,9 +144,8 @@ def _squash(lines: Iterable[Text]) -> str:
 
 def _find_known(text: Text) -> Label:
     """Finds the label whose wording this is. An unknown one is taken for the number of an invoice."""
-    labels = [label for _, _, label in KINDS]
-    known = [label for label in labels if label.is_known(text.text)]
-    return (known or labels)[0]
+    known = [kind.number for kind in KINDS if kind.number.is_known(text.text)]
+    return known[0] if known else INVOICE_NUMBER
 
 
 def _find_entry(line: Text) -> Entry | None:

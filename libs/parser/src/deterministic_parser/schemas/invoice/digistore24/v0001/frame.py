@@ -26,7 +26,8 @@ DESCRIPTION_START = 10.51
 LINE = 1.25
 SAME_DISTANCE = 0.12
 # The text of a page starts here, or a line lower: below a repeated header, and where the totals come first.
-PAGE_TOPS = (2.42, 3.7)
+ROW_TOP = 3.7
+PAGE_TOPS = (2.42, ROW_TOP)
 # A space.
 WORD_GAP = 0.32
 

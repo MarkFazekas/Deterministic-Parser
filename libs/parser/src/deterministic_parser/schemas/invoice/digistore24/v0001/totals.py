@@ -4,7 +4,7 @@ from itertools import product
 from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schema import Label, SchemaError
+from deterministic_parser.schema import SchemaError
 from deterministic_parser.schemas.invoice.digistore24.v0001.amounts import (
     NUMBER,
     count_usual_decimals,
@@ -12,21 +12,19 @@ from deterministic_parser.schemas.invoice.digistore24.v0001.amounts import (
     parse_percentage,
 )
 from deterministic_parser.schemas.invoice.digistore24.v0001.frame import LINE
-from deterministic_parser.schemas.invoice.digistore24.v0001.sums import Sums, Totals
+from deterministic_parser.schemas.invoice.digistore24.v0001.labels import KINDS, NET_SUM, TAX, TOTAL, TOTAL_LABELS
+from deterministic_parser.schemas.sums import Sums
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
     from decimal import Decimal
 
-    from deterministic_parser.schema import Document, Text
+    from deterministic_parser.schema import Document, Label, Text
     from deterministic_parser.schemas.invoice.digistore24.v0001.amounts import Money
     from deterministic_parser.schemas.invoice.digistore24.v0001.frame import Frame
-    from deterministic_parser.schemas.invoice.digistore24.v0001.sums import Discount, ItemAmounts
+    from deterministic_parser.schemas.invoice.digistore24.v0001.labels import Kind
+    from deterministic_parser.schemas.sums import ItemAmounts
 
-NET_SUM = Label("net sum", "Net sum:", "Credit note amount (net):")
-TAX = Label("tax", "VAT")
-TOTAL = Label("total", "Total sum:", "Payout amount:")
-TOTAL_LABELS = (NET_SUM, TAX, TOTAL)
 ROWS: Mapping[str, Label] = MappingProxyType({"net_sum": NET_SUM, "total": TOTAL})
 AMOUNT = rf"(?<=\s)[A-Z]{{3}} {NUMBER}$"
 RATE = r"(?<=\()[^()]*%(?=\):$)"
@@ -100,10 +98,6 @@ class TotalRows(NamedTuple):
         known = [label for printed, label in pairs if printed.find_words(label)]
         return self.total.number != 0 and not known
 
-    def get_totals(self, tax_rate: Decimal) -> Totals:
-        """Returns the amounts."""
-        return Totals(self.net.number, tax_rate, self.tax.number, self.total.number)
-
 
 def find_first_total(frame: Frame, lines: Sequence[Text]) -> int:
     """Returns the place of the first line that has only a label with a colon and an amount."""
@@ -129,7 +123,7 @@ def find_totals(frame: Frame, above: Text, lines: Sequence[Text]) -> TotalRows:
     return TotalRows(*rows)
 
 
-def read_totals(document: Document, rows: TotalRows, items: Sequence[ItemAmounts], discount: Discount) -> None:
+def read_totals(document: Document, rows: TotalRows, items: Sequence[ItemAmounts], discount: Decimal) -> None:
     """Reads the rows, and warns if the amounts do not add up."""
     page = document.pages[rows.tax.amount.page - 1]
     tax_label = page.pick(rows.tax.labels)
@@ -137,9 +131,14 @@ def read_totals(document: Document, rows: TotalRows, items: Sequence[ItemAmounts
     number = parse_percentage(rate.text) if rate else None
     if rate is None or number is None:
         return
-    totals = rows.get_totals(number)
-    sums = Sums(items, discount, count_usual_decimals(rows.currency))
-    mistakes = tuple(sums.find_mistakes(totals))
+    sums = Sums(items, rows.total.number, count_usual_decimals(rows.currency))
+    amounts = {
+        "subtotal": rows.net.number - discount,
+        "discount": discount,
+        "tax_rate": number,
+        "tax": rows.tax.number,
+    }
+    mistakes = [*sums.find_item_mistakes(), *sums.find_mistakes(amounts)]
     # In another language no label is known. Then the amounts tell what they are, if they add up.
     is_foreign = not mistakes and rows.is_foreign
     _read_row(document, "net_sum", rows.net, is_foreign=is_foreign)
@@ -149,6 +148,16 @@ def read_totals(document: Document, rows: TotalRows, items: Sequence[ItemAmounts
         _read_amount(document, "tax", rows.tax)
     for mistake in mistakes:
         document.warn("amounts_do_not_add_up", mistake)
+
+
+def warn_about_kind(document: Document, kind: Kind | None, rows: TotalRows) -> None:
+    """Warns if the title says something else than the labels of the totals. A label that is not known says nothing."""
+    printed = {row.labels[0].text for row in rows}
+    others = [other for other in KINDS if kind not in {None, other}]
+    wordings = [wording for other in others for wording in (other.net_sum, other.total)]
+    if printed.intersection(wordings):
+        message = "The title and the labels of the totals belong to different kinds of documents."
+        document.warn("kinds_differ", message, rows.last_line.page)
 
 
 def _add_line(frame: Frame, rows: list[Row], line: Text) -> bool:

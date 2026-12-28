@@ -4,20 +4,18 @@ from functools import partial
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.digistore24.v0001.amounts import (
-    count_decimals,
     count_usual_decimals,
-    is_rounded,
     parse_money,
     parse_number,
     parse_price,
 )
-from deterministic_parser.schemas.invoice.digistore24.v0001.frame import LINE
-from deterministic_parser.schemas.invoice.digistore24.v0001.sums import ItemAmounts
+from deterministic_parser.schemas.invoice.digistore24.v0001.frame import LINE, ROW_TOP, is_near
 from deterministic_parser.schemas.invoice.digistore24.v0001.table import (
     NUMBERS,
     TOTAL_PRICE,
     UNIT_PRICE,
 )
+from deterministic_parser.schemas.sums import ItemAmounts, count_decimals
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -27,8 +25,7 @@ if TYPE_CHECKING:
     from deterministic_parser.schemas.invoice.digistore24.v0001.frame import Frame
     from deterministic_parser.schemas.invoice.digistore24.v0001.table import Row, Table
 
-# In units of the usual font size. One empty line is above the discount.
-DISCOUNT_DISTANCE = 2 * LINE
+# In units of the usual font size.
 # A product number that is longer than this goes on in the next line.
 PRODUCT_WIDTH = 9.8
 # A number is broken only if it is longer than its column. Every line but the last one is as wide as this.
@@ -73,14 +70,13 @@ class Rows(NamedTuple):
 def find_rows(table: Table, lines: Sequence[Text]) -> Rows:
     """Puts the lines of each row together. A line that is not certain is left out."""
     rows = Rows([], [])
-    follows = table.frame.follows
     above = table.header
     for line in lines:
         row = table.split(line)
-        if row and follows(above, line, LINE):
-            _add_next(table, rows, row)
-        elif row and follows(above, line, DISCOUNT_DISTANCE) and _is_discount(row):
+        if row and _is_discount(row) and _follows_space(table.frame, above, line):
             rows.discount.append(row)
+        elif row and not row.has_label and table.frame.follows(above, line, LINE):
+            _add_next(table, rows, row)
         above = line
     return rows
 
@@ -89,6 +85,15 @@ def read_items(document: Document, table: Table, items: Sequence[Item], currency
     """Reads the items, and returns the amounts of those that are clear."""
     amounts = [_read_item(document, table, item, currency) for item in items]
     return list(filter(None, amounts))
+
+
+def _follows_space(frame: Frame, above: Text, line: Text) -> bool:
+    """Tells whether one empty line is above a row, also below a repeated header."""
+    if line.page == above.page:
+        return frame.follows(above, line, 2 * LINE)
+    if line.page != above.page + 1:
+        return False
+    return is_near(line.top / frame.unit, (ROW_TOP + LINE,))
 
 
 def _add_next(table: Table, rows: Rows, row: Row) -> None:
@@ -165,9 +170,9 @@ def _understand(table: Table, item: Item, currency: str) -> ItemAmounts | None:
         return None
     amounts = ItemAmounts(unit_price.amount, quantity, total.amount)
     decimals = count_usual_decimals(currency)
-    if item.is_broken or _is_doubtful(amounts, decimals):
+    if item.is_broken or _is_doubtful(unit_price.amount, quantity, decimals):
         # Then the numbers are clear only if they agree with each other.
-        return amounts if is_rounded(amounts.total, amounts.exact, decimals) else None
+        return amounts if amounts.is_product(decimals) else None
     return amounts
 
 
@@ -183,14 +188,14 @@ def _join(frame: Frame, lines: Sequence[Text]) -> str:
     return "" if has_space else "".join(texts)
 
 
-def _is_doubtful(amounts: ItemAmounts, decimals: int) -> bool:
+def _is_doubtful(unit_price: Decimal, quantity: Decimal, decimals: int) -> bool:
     """Tells whether a point before three digits may separate thousands."""
-    if count_decimals(amounts.quantity) == DOUBTFUL_DECIMALS:
+    if count_decimals(quantity) == DOUBTFUL_DECIMALS:
         return True
     if decimals == DOUBTFUL_DECIMALS:
         return False
-    return count_decimals(amounts.unit_price) == DOUBTFUL_DECIMALS
+    return count_decimals(unit_price) == DOUBTFUL_DECIMALS
 
 
-def _replace(_: str, number: Decimal) -> Decimal:
+def _replace(_: str, number: Decimal | None) -> Decimal | None:
     return number

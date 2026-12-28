@@ -2,8 +2,9 @@
 
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schema import Label, SchemaError
+from deterministic_parser.schema import SchemaError
 from deterministic_parser.schemas.invoice.digistore24.v0001.frame import DESCRIPTION_START
+from deterministic_parser.schemas.invoice.digistore24.v0001.labels import COLUMNS, has_label
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
@@ -11,12 +12,6 @@ if TYPE_CHECKING:
     from deterministic_parser.schema import Document, Text
     from deterministic_parser.schemas.invoice.digistore24.v0001.frame import Frame
 
-COLUMNS = (
-    Label("product", "Product"),
-    Label("unit price", "Unit price"),
-    Label("quantity", "Quantity"),
-    Label("total price", "Total price"),
-)
 UNIT_PRICE = "unit_price"
 QUANTITY = "quantity"
 TOTAL_PRICE = "total_price"
@@ -33,6 +28,11 @@ class Row(NamedTuple):
     product: Text
     description: Text
     numbers: dict[str, Text]
+
+    @property
+    def has_label(self) -> bool:
+        """Tells whether a text starts with a label that has another place."""
+        return has_label(self.product) or has_label(self.description)
 
 
 class Table:

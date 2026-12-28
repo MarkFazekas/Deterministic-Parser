@@ -12,6 +12,7 @@ from deterministic_parser.schemas.invoice.digistore24.v0001.frame import (
     find_page_numbers,
     is_near,
 )
+from deterministic_parser.schemas.invoice.digistore24.v0001.labels import has_label
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -90,7 +91,7 @@ def _find_footer(frame: Frame, lines: Sequence[Text], number: Text) -> list[Text
         else:
             distance = frame.measure(line, number)
             is_expected = is_near(distance, (FOOTER_DISTANCE,))
-        if is_expected and _is_centred(frame, line):
+        if is_expected and _is_centred(frame, line) and not has_label(line):
             footer.append(line)
     return footer
 

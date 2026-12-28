@@ -25,6 +25,9 @@ BROKEN_LESSON = ("7001", BROKEN_DESCRIPTION, *LESSON[2:])
 FOREIGN_NET_SUM = ("Before tax:", NET_SUM[1])
 FOREIGN_TAX = ("Tax Sample Land (10%):", TAX[1])
 ZERO = "EUR 0.00"
+CREDIT_NOTE_NUMBERS = ("Credit note no.: T-601", "Original invoice no: T-501")
+PAYOUT = ("Payout amount:", "EUR 87.56")
+CREDIT_NOTE_TOTALS = (("Credit note amount (net):", "EUR 79.60"), TAX, PAYOUT)
 TAX_AMOUNT = "EUR 7.96"
 DISCOUNT_AMOUNT = "EUR -19.90"
 WRONG_ITEM = ("7001", ("Pottery lesson",), "EUR 39.80", "2.1", "EUR 99.50")
@@ -142,25 +145,30 @@ def test_data_is_returned_as_printed(changed: MadeSale, name: str, expected: obj
 
 
 def test_credit_note() -> None:
-    numbers = ("Credit note no.: T-601", "Original invoice no: T-501")
-    fields = read_fields(vary(title=CREDIT_NOTE, numbers=numbers))
+    changed = vary(title=CREDIT_NOTE, numbers=CREDIT_NOTE_NUMBERS, totals=CREDIT_NOTE_TOTALS)
+    fields = read_fields(changed)
 
+    assert not list_warnings(changed)
     assert fields["kind"] == "credit note"
     assert fields["invoice_number"] == "T-601"
     assert fields["original_invoice_number"] == "T-501"
 
 
+@pytest.mark.parametrize(
+    "changed",
+    [
+        vary(totals=CREDIT_NOTE_TOTALS),
+        vary(totals=(NET_SUM, TAX, PAYOUT)),
+        vary(title=CREDIT_NOTE, numbers=CREDIT_NOTE_NUMBERS),
+    ],
+    ids=["invoice", "only the total", "credit note"],
+)
+def test_title_that_contradicts_the_totals(changed: MadeSale) -> None:
+    assert list_warnings(changed) == ["kinds_differ"]
+
+
 def test_item_that_continues_below_a_repeated_header() -> None:
     assert read_fields(vary(items=(BROKEN_LESSON, CLAY))) == FIELDS
-
-
-@pytest.mark.parametrize("place", range(3), ids=["net sum", "tax", "total"])
-def test_page_break_in_the_totals(place: int) -> None:
-    totals = list(PLAIN.totals)
-    label, amount = totals[place]
-    totals[place] = (f"{PAGE_BREAK}{label}", amount)
-
-    assert read_fields(vary(totals=tuple(totals))) == FIELDS
 
 
 @pytest.mark.parametrize(

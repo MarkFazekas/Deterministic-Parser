@@ -5,6 +5,7 @@ from decimal import Decimal
 from typing import NamedTuple
 
 from deterministic_parser.schemas.currencies import CODES, THREE_DECIMALS
+from deterministic_parser.schemas.sums import count_decimals
 
 # Thousands are always separated.
 NUMBER = "-?(?:0|[1-9][0-9]{0,2}(?:,[0-9]{3})*)(?:[.][0-9]+)?"
@@ -14,7 +15,6 @@ PERCENTAGE = re.compile(rf"(?P<number>{NUMBER})\s?%")
 NO_DECIMALS_CODES = "BIF CLP DJF GNF ISK JPY KMF KRW PYG RWF UGX VND VUV XAF XOF XPF"
 NO_DECIMALS = frozenset(NO_DECIMALS_CODES.split())
 USUAL_DECIMALS = 2
-HALF = Decimal("0.5")
 
 
 class Money(NamedTuple):
@@ -59,17 +59,6 @@ def count_usual_decimals(currency: str) -> int:
     if currency in NO_DECIMALS:
         return 0
     return USUAL_DECIMALS + 1 if currency in THREE_DECIMALS else USUAL_DECIMALS
-
-
-def count_decimals(number: Decimal) -> int:
-    """Counts the digits after the decimal point."""
-    _, _, fraction = str(number).partition(".")
-    return len(fraction)
-
-
-def is_rounded(printed: Decimal, exact: Decimal, decimals: int) -> bool:
-    """Tells whether a number can be the rounded form of another one; a half may go up or down."""
-    return abs(printed - exact).scaleb(decimals) <= HALF
 
 
 def _to_decimal(number: str) -> Decimal:

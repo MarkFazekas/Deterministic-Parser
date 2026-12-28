@@ -7,37 +7,30 @@ may continue on the next pages, three totals, and notes. Each page ends with det
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schema import Schema, SchemaError
-from deterministic_parser.schemas.invoice.digistore24.v0001.closing import CLOSING_LABELS, read_closing
-from deterministic_parser.schemas.invoice.digistore24.v0001.discount import DISCOUNT, read_discount
+from deterministic_parser.schemas.invoice.digistore24.v0001.below import read_below
 from deterministic_parser.schemas.invoice.digistore24.v0001.frame import find_heading
 from deterministic_parser.schemas.invoice.digistore24.v0001.furniture import read_furniture
-from deterministic_parser.schemas.invoice.digistore24.v0001.items import find_rows, read_items
+from deterministic_parser.schemas.invoice.digistore24.v0001.labels import LABELS
 from deterministic_parser.schemas.invoice.digistore24.v0001.model import Digistore24Data
 from deterministic_parser.schemas.invoice.digistore24.v0001.table import (
-    COLUMNS,
     Table,
     drop_repeated_headers,
     find_header,
     read_header,
 )
 from deterministic_parser.schemas.invoice.digistore24.v0001.top import (
-    TOP_LABELS,
     read_numbers,
     read_parties,
     read_title,
 )
-from deterministic_parser.schemas.invoice.digistore24.v0001.totals import (
-    TOTAL_LABELS,
-    find_first_total,
-    find_totals,
-    read_totals,
-)
+from deterministic_parser.schemas.invoice.digistore24.v0001.totals import warn_about_kind
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Document, Text
     from deterministic_parser.schemas.invoice.digistore24.v0001.frame import Heading
+    from deterministic_parser.schemas.invoice.digistore24.v0001.labels import Kind
 
 
 def read(document: Document) -> None:
@@ -48,36 +41,23 @@ def read(document: Document) -> None:
         raise SchemaError(message)
     lines = read_furniture(document, heading.frame)
     header = find_header(heading.frame, lines)
-    _read_top(document, heading, lines[:header])
+    kind = _read_top(document, heading, lines[:header])
     table = Table(heading.frame, lines[header])
     read_header(document, table, lines[header - 1])
     below = drop_repeated_headers(document, table, lines[header + 1 :])
-    _read_below(document, table, below)
+    totals = read_below(document, table, below)
+    warn_about_kind(document, kind, totals)
 
 
-def _read_top(document: Document, heading: Heading, lines: Sequence[Text]) -> None:
-    """Reads what is above the table."""
+def _read_top(document: Document, heading: Heading, lines: Sequence[Text]) -> Kind | None:
+    """Reads what is above the table, and returns the kind of the document if it is known."""
     frame, title = heading
     first_page = [line for line in lines if line.page == title.page]
     above = [line for line in first_page if line.top < title.top]
     read_parties(document, frame, above, title)
-    label = read_title(document, title)
-    read_numbers(document, frame, lines[len(above) :], label)
+    kind = read_title(document, title)
+    read_numbers(document, frame, lines[len(above) :], kind)
+    return kind
 
 
-def _read_below(document: Document, table: Table, lines: Sequence[Text]) -> None:
-    """Reads the rows of the table, and what is below it."""
-    start = find_first_total(table.frame, lines)
-    row_lines = lines[:start]
-    above = row_lines[-1] if row_lines else table.header
-    totals = find_totals(table.frame, above, lines[start:])
-    rows = find_rows(table, row_lines)
-    items = read_items(document, table, rows.items, totals.currency)
-    discount = read_discount(document, rows.discount, totals.currency)
-    read_totals(document, totals, items, discount)
-    closing = lines[start + totals.line_count :]
-    read_closing(document, table.frame, totals.last_line, closing)
-
-
-LABELS = (*TOP_LABELS, *COLUMNS, DISCOUNT, *TOTAL_LABELS, *CLOSING_LABELS)
 SCHEMA = Schema(model=Digistore24Data, read=read, labels=LABELS)

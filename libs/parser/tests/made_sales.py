@@ -28,7 +28,10 @@ TOP = 25.5
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class MadeSale:
-    """What an invoice shows. A page break is a line of a description, or the start of a total or a note."""
+    """What an invoice shows.
+
+    A page break is a line of a description, or the start of a product number, a discount, a total or a note.
+    """
 
     seller: Lines = ("Maple Test Lessons", "8 Invented Lane", "Placeholder Town")
     sender: str = "Maple Test Lessons \N{BULLET} 8 Invented Lane \N{BULLET} Placeholder Town"
@@ -133,23 +136,27 @@ def _write_top(pages: _Pages, sale: MadeSale) -> None:
 def _write_table(pages: _Pages, sale: MadeSale) -> None:
     _write_row(pages, sale.header)
     for product, description, *numbers in sale.items:
-        pages.baseline += 10
-        _write_row(pages, (product, *numbers))
+        _start_row(pages, sale, product, 1)
+        _write_row(pages, (product.removeprefix(PAGE_BREAK), *numbers))
         pages.write(DESCRIPTION, description[0])
         for line in description[1:]:
             _write_next_line(pages, sale, line)
     if sale.discount:
         label, rate, amount = sale.discount
-        pages.baseline += 20
-        pages.write(DESCRIPTION, label)
+        _start_row(pages, sale, label, 2)
+        pages.write(DESCRIPTION, label.removeprefix(PAGE_BREAK))
         pages.write_up_to(QUANTITY, rate)
         pages.write_up_to(RIGHT, amount)
 
 
 def _write_totals(pages: _Pages, sale: MadeSale) -> None:
-    pages.baseline += 10
+    distance = 2
     for row_label, row_amount in sale.totals:
-        _go_on(pages, row_label, 1)
+        _go_on(pages, row_label, distance)
+        # On a new page, half of the space above the first row stays.
+        if distance == 2 and row_label.startswith(PAGE_BREAK):
+            pages.baseline += 10
+        distance = 1
         pages.write_up_to(QUANTITY, row_label.removeprefix(PAGE_BREAK))
         pages.write_up_to(RIGHT, row_amount)
 
@@ -162,6 +169,14 @@ def _write_next_line(pages: _Pages, sale: MadeSale, line: str) -> None:
     else:
         pages.baseline += 10
         pages.write(DESCRIPTION, line)
+
+
+def _start_row(pages: _Pages, sale: MadeSale, text: str, line_count: int) -> None:
+    """Goes to the line of the next row, which is below a repeated header if the row starts a new page."""
+    if text.startswith(PAGE_BREAK):
+        pages.start_page()
+        _write_row(pages, sale.header)
+    pages.baseline += 10 * line_count
 
 
 def _write_row(pages: _Pages, cells: Lines) -> None:

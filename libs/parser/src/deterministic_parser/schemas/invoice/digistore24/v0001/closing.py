@@ -2,9 +2,14 @@
 
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schema import Label
 from deterministic_parser.schemas.invoice.digistore24.v0001.dates import parse_date
 from deterministic_parser.schemas.invoice.digistore24.v0001.frame import LINE
+from deterministic_parser.schemas.invoice.digistore24.v0001.labels import (
+    CONDITIONS,
+    SERVICE_DATE,
+    has_label,
+    starts_with,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -12,9 +17,6 @@ if TYPE_CHECKING:
     from deterministic_parser.schema import Document, Text
     from deterministic_parser.schemas.invoice.digistore24.v0001.frame import Frame
 
-SERVICE_DATE = Label("service date", "Date of service performance:")
-CONDITIONS = Label("payment conditions", "You have agreed to the following payment conditions:")
-CLOSING_LABELS = (SERVICE_DATE, CONDITIONS)
 # In units of the usual font size: three or five empty lines are below the totals, and one or two between paragraphs.
 CLOSING_DISTANCES = (4 * LINE, 6 * LINE)
 PARAGRAPH_DISTANCES = (2 * LINE, 3 * LINE)
@@ -24,7 +26,7 @@ def read_closing(document: Document, frame: Frame, above: Text, lines: Sequence[
     """Reads the paragraphs, if every line is where a line of them must be."""
     paragraphs = _find_paragraphs(frame, above, lines)
     notes = [line for paragraph in paragraphs for line in paragraph]
-    if notes and _starts_with(notes[0], SERVICE_DATE):
+    if notes and starts_with(notes[0], SERVICE_DATE):
         _read_service_date(document, notes[0])
         notes = notes[1:]
     conditions = _find_conditions(paragraphs)
@@ -32,7 +34,7 @@ def read_closing(document: Document, frame: Frame, above: Text, lines: Sequence[
         _read_conditions(document, conditions)
         notes = [line for line in notes if line not in conditions]
     # A label at another place, or a second one, may be a part of a text or not.
-    if not any(map(_has_label, notes)):
+    if not any(map(has_label, notes)):
         document.data.read("notes", *notes)
 
 
@@ -56,7 +58,7 @@ def _find_paragraphs(frame: Frame, above: Text, lines: Sequence[Text]) -> list[l
 
 def _find_conditions(paragraphs: Sequence[list[Text]]) -> list[Text] | None:
     """Finds the paragraph that starts with the label, if it is certain where it ends."""
-    found = [paragraph for paragraph in paragraphs if _starts_with(paragraph[0], CONDITIONS)]
+    found = [paragraph for paragraph in paragraphs if starts_with(paragraph[0], CONDITIONS)]
     if len(found) != 1:
         return None
     conditions = found[0]
@@ -66,16 +68,9 @@ def _find_conditions(paragraphs: Sequence[list[Text]]) -> list[Text] | None:
     following = lines[place + 1 :]
     # Nobody can tell whether the text at the top of the next page continues the conditions.
     is_cut = bool(following) and following[0].page != last.page
-    return None if is_cut else conditions
-
-
-def _starts_with(line: Text, label: Label) -> bool:
-    found = line.find_words(label)
-    return found is not None and found.left == line.left
-
-
-def _has_label(line: Text) -> bool:
-    return any(_starts_with(line, label) for label in CLOSING_LABELS)
+    # A label below them is not a part of them for certain.
+    is_unclear = is_cut or any(map(has_label, conditions[1:]))
+    return None if is_unclear else conditions
 
 
 def _read_service_date(document: Document, line: Text) -> None:
@@ -88,6 +83,6 @@ def _read_service_date(document: Document, line: Text) -> None:
 def _read_conditions(document: Document, lines: Sequence[Text]) -> None:
     first, *others = lines
     label = first.find_words(CONDITIONS)
-    if label and document.label(label, CONDITIONS):
-        rest = first.within(left=label.right)
+    rest = first.within(left=label.right) if label else first
+    if not has_label(rest) and document.label(label, CONDITIONS):
         document.data.read("payment_conditions", rest, *others)
