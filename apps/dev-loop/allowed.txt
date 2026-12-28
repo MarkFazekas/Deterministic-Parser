@@ -258,3 +258,4 @@ Gnome Foundation
 Foundation
 Foundation, and Bitstream Inc
 Foundation Inc
+file b5cd64151b5e40c4cebb90110ca495d964229cdd9a3e2b221782092d645e3e9e outlines of Inter, made by libs/parser/scripts/collect_outlines.py from the official releases
