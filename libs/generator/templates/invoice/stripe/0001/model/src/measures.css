@@ -1,0 +1,7 @@
+/* What this version measures differently from the others, in the common styles. */
+:root {
+  --details-gap: 17.1pt;
+  --name-gap: 3pt;
+  --pay-online-gap: 6.7pt;
+  --total-padding: 0;
+}

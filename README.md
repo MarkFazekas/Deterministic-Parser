@@ -196,7 +196,7 @@ A PDF from `render` uses the bundled free font even where the original, such as 
 
 ### Stripe
 
-`invoice/stripe/0001` copies the invoice that Stripe makes for the sellers who use it, as of December 2026, on US Letter. The seller is any company, so its name, logo and colour are fields too.
+`invoice/stripe/0001` copies the invoice that Stripe makes for the sellers who use it, as of December 2026, on US Letter. `invoice/stripe/0002` is an older design, until January 2025; both take the same fields. The seller is any company, so its name, logo and colour are fields too.
 
 ```json
 {
@@ -214,7 +214,7 @@ A PDF from `render` uses the bundled free font even where the original, such as 
 }
 ```
 
-A negative `unitCost` is a credit. An invoice has either a `taxRate`, which adds the lines of the tax to the totals, or `reverseCharge`, which prints 0% beside each item with a note. The settings are `rounding`, as in Wise Classic, `payOnline` and `footerReference`; the last two switch off a line that some originals do not have.
+A negative `unitCost` is a credit. An invoice has either a `taxRate`, which adds the lines of the tax to the totals, or `reverseCharge`, which prints 0% beside each item with a note. The settings are `rounding`, as in Wise Classic; `payOnline` and `footerReference`, which switch off a line that some originals do not have; `pricesExcludeTax`, which prints "(excl. tax)" above the prices; and `bankInstructions`, `ach` for a bank in the USA.
 
 ### elopage
 
