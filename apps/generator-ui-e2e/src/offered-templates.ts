@@ -8,9 +8,10 @@ const templates = path.join(import.meta.dirname, '../../../libs/generator/templa
 
 /**
  * Every template version with a page that may be published, such as `invoice/wise-web/0001`. It comes from the folders
- * and not from the list of the UI, so that a page that nobody added there is noticed.
+ * and not from the list of the UI, so that a page that nobody added there is noticed. What versions share is no page of
+ * its own.
  */
-const publishedTemplates = globSync('*/*/*/page/project.json', { cwd: templates })
+const publishedTemplates = globSync('*/*/[0-9]*/page/project.json', { cwd: templates })
   .map((file) => path.dirname(path.dirname(file)).replaceAll('\\', '/'))
   .filter((template) => unpublishedTemplates.every((unpublished) => unpublished !== template));
 

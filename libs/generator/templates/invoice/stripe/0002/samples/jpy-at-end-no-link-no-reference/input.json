@@ -1,0 +1,27 @@
+{
+  "template": "invoice/stripe/0002",
+  "currency": "JPY",
+  "settings": {
+    "rounding": "at-end",
+    "payOnline": false,
+    "footerReference": false
+  },
+  "invoiceNumber": "JP-0031",
+  "issueDate": "2027-03-02",
+  "dueDate": "2027-03-27",
+  "sellerName": "Cloud Example Works",
+  "clientName": "Sea Sample Trading",
+  "items": [
+    {
+      "description": "Paper lantern",
+      "unitCost": "333.5",
+      "quantity": "3"
+    },
+    {
+      "description": "String light",
+      "unitCost": "120.25",
+      "quantity": "7"
+    }
+  ],
+  "taxRate": "10"
+}

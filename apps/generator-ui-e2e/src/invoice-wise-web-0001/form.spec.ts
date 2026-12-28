@@ -222,16 +222,16 @@ test.describe('in a browser of another language', () => {
 });
 
 test('warns about a due date before the date of issue, and still prints', async ({ page }) => {
-  await page.getByLabel('Due date').fill('2026-02-11');
+  await page.getByLabel('Due date').fill('2026-02-12');
 
   await expect(page.getByLabel('Due date')).toHaveAccessibleDescription(
-    /^Before the date of issue\. .+ Prints as 11\/02\/2026 \(11 February 2026\)$/,
+    /^Before the date of issue\. .+ Prints as 12\/02\/2026 \(12 February 2026\)$/,
   );
   await expect(page.getByRole('button', { name: 'Print or save as PDF' })).toBeVisible();
 });
 
 test('shows the hint directly below its field, also with a warning', async ({ page }) => {
-  await page.getByLabel('Due date').fill('2026-02-11');
+  await page.getByLabel('Due date').fill('2026-02-12');
 
   for (const [label, text] of [
     ['Date of issue', /^Prints as 27/],
@@ -245,8 +245,8 @@ test('shows the hint directly below its field, also with a warning', async ({ pa
 
 test('does not describe the old date while a part of the new one is missing', async ({ page }) => {
   const dueDate = page.getByLabel('Due date');
-  await dueDate.fill('2026-02-11');
-  await expect(dueDate).toHaveAccessibleDescription(/11 February 2026/);
+  await dueDate.fill('2026-02-12');
+  await expect(dueDate).toHaveAccessibleDescription(/12 February 2026/);
 
   await dueDate.press('Backspace');
   await expect(dueDate).toBeFocused();
@@ -288,7 +288,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
   }) => {
     await page.emulateMedia({ colorScheme });
     await fillThreeItems(page);
-    await page.getByLabel('Due date').fill('2026-02-11');
+    await page.getByLabel('Due date').fill('2026-02-12');
     await page.getByLabel('Billed to').focus();
     await page.getByLabel('Shipping').fill('-1');
     await page.getByLabel('Shipping').blur();

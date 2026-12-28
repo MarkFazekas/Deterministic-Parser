@@ -1,0 +1,243 @@
+/* All lengths are in pt, measured in the original, whose lines of 9pt text are 10.5pt high. */
+
+@page {
+  size: a4;
+
+  /* Whole pixels, 0.75pt each: with fractions, pages can drift. */
+  margin: 39pt 75pt 39pt 34.5pt;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font:
+    9pt/10.5pt Tahoma,
+    'Measured Sans',
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+p,
+td {
+  white-space: pre-wrap;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+/* The table stands a little to the right of the last texts. */
+header,
+.seller,
+.client,
+table {
+  margin-left: 2.25pt;
+}
+
+header {
+  display: flex;
+  gap: 12pt;
+  justify-content: space-between;
+  padding: 0 2.25pt;
+}
+
+/* Keeps its space without an image. */
+.logo {
+  flex: none;
+  width: 112.5pt;
+  height: 112.5pt;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+h1 {
+  margin: 0.75pt 0.75pt 0.75pt 0;
+  font-size: 18pt;
+  font-weight: 700;
+  line-height: 21.75pt;
+}
+
+table {
+  border-spacing: 0;
+}
+
+.numbers {
+  margin-left: 0;
+  text-align: center;
+  border-collapse: collapse;
+}
+
+.numbers th,
+.numbers td {
+  height: 19.5pt;
+  padding: 0 3.75pt;
+  font-weight: 400;
+  border: 1.5pt solid;
+}
+
+/* The two dates stay on one line, also beside a long number. */
+.numbers th,
+.numbers td:not(:nth-child(2)) {
+  white-space: nowrap;
+}
+
+.seller {
+  padding: 10.5pt 2.25pt 0;
+}
+
+.address,
+.items td,
+.payments td,
+.contact {
+  font-family: Arial, Arimo, sans-serif;
+}
+
+.address {
+  color: #15c;
+}
+
+.client {
+  margin-top: 18pt;
+  margin-bottom: 18pt;
+}
+
+.indented {
+  padding: 0 2.25pt;
+}
+
+.client p:first-child {
+  margin-bottom: 2.25pt;
+}
+
+.items,
+.payments {
+  width: 483pt;
+}
+
+/* Rows and what is due move to the next page as a whole; only a row taller than a page is split. */
+tr,
+.due,
+.contact p {
+  break-inside: avoid;
+}
+
+/* A sum stays with the row above it. */
+.sum {
+  break-before: avoid;
+}
+
+.items th,
+.payments th {
+  height: 21pt;
+  font-size: 11.25pt;
+  font-weight: 700;
+  line-height: 13.5pt;
+  color: #ababab;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.items td,
+.payments td {
+  vertical-align: top;
+}
+
+.sum {
+  font-weight: 700;
+}
+
+.items th:first-child,
+.items td:first-child {
+  width: 48.1pt;
+  padding-left: 2.25pt;
+}
+
+.items td:nth-child(2) {
+  padding-left: 2.25pt;
+}
+
+.items th:nth-child(2) {
+  padding-right: 7.1pt;
+  text-align: center;
+}
+
+.items th:nth-child(n + 3) {
+  width: 72.1pt;
+  text-align: right;
+}
+
+.items th:nth-child(3) {
+  padding-right: 4.4pt;
+}
+
+.items th:last-child {
+  padding-right: 0.75pt;
+}
+
+/* A number stays on one line up to this width, which leaves some room for the texts. */
+td span {
+  display: inline-block;
+  width: max-content;
+  max-width: 145pt;
+  padding-left: 4pt;
+  overflow-wrap: break-word;
+}
+
+td:first-child span {
+  padding-right: 4pt;
+  padding-left: 0;
+}
+
+.items td:nth-child(3),
+td:last-child {
+  text-align: right;
+}
+
+.payments {
+  margin-top: 15.75pt;
+}
+
+.payments th {
+  padding-left: 3.75pt;
+}
+
+/* The space below the header is also there when it is repeated on another page. */
+.payments thead::after {
+  display: table-row;
+  height: 1.5pt;
+  content: '';
+}
+
+.payments td:first-child {
+  width: 144.9pt;
+}
+
+.contact {
+  font-size: 9.75pt;
+  line-height: 11.25pt;
+}
+
+/* Not a space of the whole block, which could make an empty page when there is no text. */
+.contact p:first-child {
+  margin-top: 33pt;
+}
+
+.contact p + p {
+  margin-top: 9.75pt;
+}

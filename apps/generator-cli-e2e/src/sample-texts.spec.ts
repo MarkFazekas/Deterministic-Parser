@@ -15,6 +15,7 @@ const otherFields = new Set([
   'issueDate',
   'purchaseDate',
   'dueDate',
+  'date',
   'serviceDate',
   'unitCost',
   'price',
@@ -23,6 +24,7 @@ const otherFields = new Set([
   'discountRate',
   'taxRate',
   'shipping',
+  'installmentFee',
   'bankName', // only without a logo
   'qrImage',
   'generatedDate',

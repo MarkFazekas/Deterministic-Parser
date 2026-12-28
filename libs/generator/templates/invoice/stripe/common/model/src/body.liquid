@@ -1,0 +1,134 @@
+<div class="page">
+  <header class="header">
+    <div>
+      <h1>Invoice</h1>
+      {%- if details.size > 0 %}
+      <dl class="entries details">
+        {%- for detail in details %}
+        <div><dt>{{ detail.name }}</dt><dd>{{ detail.value }}</dd></div>
+        {%- endfor %}
+      </dl>
+      {%- endif %}
+    </div>
+    {%- if logo != blank %}
+    <img class="logo" src="{{ logo }}" alt="Logo">
+    {%- elsif sellerName != blank %}
+    <p class="logo-name">{{ sellerName }}</p>
+    {%- endif %}
+  </header>
+  <div class="parties{% if shipTo != blank %} with-delivery{% endif %}">
+    <div>
+      {%- if sellerName != blank %}
+      <p class="name">{{ sellerName }}{% if sellerHandle != blank %} <span class="handle">{{ sellerHandle }}</span>{% endif %}</p>
+      {%- endif %}
+      {%- if sellerAddress != blank %}
+      <p>{{ sellerAddress }}</p>
+      {%- endif %}
+      {%- if sellerPhone != blank %}
+      <p>{{ sellerPhone }}</p>
+      {%- endif %}
+      {%- if sellerEmail != blank %}
+      <p>{{ sellerEmail }}</p>
+      {%- endif %}
+      {%- if sellerTaxIds.size > 0 %}
+      <div class="seller-tax-ids">
+        {%- for taxId in sellerTaxIds %}
+        <p>{{ taxId.name }} <span class="tax-id">{{ taxId.value }}</span></p>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+    </div>
+    <div>
+      <h2 class="name">Bill to</h2>
+      {%- if clientName != blank %}
+      <p>{{ clientName }}</p>
+      {%- endif %}
+      {%- if clientAddress != blank %}
+      <p>{{ clientAddress }}</p>
+      {%- endif %}
+      {%- if clientPhone != blank %}
+      <p>{{ clientPhone }}</p>
+      {%- endif %}
+      {%- if clientEmail != blank %}
+      <p>{{ clientEmail }}</p>
+      {%- endif %}
+      {%- for taxId in clientTaxIds %}
+      <p>{{ taxId.name }} <span class="tax-id">{{ taxId.value }}</span></p>
+      {%- endfor %}
+    </div>
+    {%- if shipTo != blank %}
+    <div>
+      <h2 class="name">Ship to</h2>
+      <p>{{ shipTo }}</p>
+    </div>
+    {%- endif %}
+  </div>
+  <p class="due">{{ due }}</p>
+  {%- if payOnline %}
+  <p class="pay-online"><span>Pay online</span></p>
+  {%- endif %}
+  {%- if memo != blank %}
+  <p class="memo">{{ memo }}</p>
+  {%- endif %}
+  <main>
+    <table{% if pricesExcludeTax %} class="excluding-tax"{% endif %}>
+      <thead>
+        <tr>
+          <th scope="col">Description</th>
+          <th scope="col">Qty</th>
+          <th scope="col">{% if pricesExcludeTax %}<span class="first-line">Unit price</span> (excl. tax){% else %}Unit price{% endif %}</th>
+          {%- if hasTaxColumn %}
+          <th scope="col">Tax</th>
+          {%- endif %}
+          <th scope="col">{% if pricesExcludeTax %}<span class="first-line">Amount</span> (excl. tax){% else %}Amount{% endif %}{% if isAmountAsWideAsTotal %}<span class="width-of-total" aria-hidden="true">{{ amountDue }}</span>{% endif %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for item in items %}
+        <tr>
+          <td>{{ item.description }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.unitCost }}</td>
+          {%- if hasTaxColumn %}
+          <td>0%<sup>[1]</sup></td>
+          {%- endif %}
+          <td>{{ item.amount }}</td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    <dl class="totals">
+      {%- for line in totals %}
+      <div><dt>{{ line.name }}</dt><dd>{{ line.value }}</dd></div>
+      {%- endfor %}
+      <div class="amount-due"><dt>Amount due</dt><dd>{{ amountDue }}</dd></div>
+    </dl>
+  </main>
+  {%- if footer != blank %}
+  <p class="footer">{{ footer }}</p>
+  {%- endif %}
+  {%- if hasTaxColumn %}
+  <p class="note">[1] {{ reverseChargeText }}</p>
+  {%- endif %}
+  {%- if bankAccount.size > 0 %}
+  <section class="bank">
+    {%- if isAch %}
+    <h2>Pay with ACH or wire transfer</h2>
+    <p>Bank transfers, also known as ACH payments, can take up to five business days. To pay via ACH, transfer funds using the following bank information.</p>
+    {%- else %}
+    <h2>Pay {{ total }} with a bank transfer</h2>
+    <p>Bank transfers can take up to two business days. To pay via bank transfer, transfer funds using the following bank information.</p>
+    {%- endif %}
+    <dl class="entries">
+      {%- for entry in bankAccount %}
+      <div><dt>{{ entry.name }}</dt><dd>{{ entry.value }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </section>
+  {%- endif %}
+</div>
+<svg class="bar" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="1" fill="{{ accentColor }}"/></svg>
+<div class="line"></div>
+{%- if reference != blank %}
+<p class="reference">{{ reference }}</p>
+{%- endif %}

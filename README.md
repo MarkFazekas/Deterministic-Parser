@@ -196,7 +196,7 @@ A PDF from `render` uses the bundled free font even where the original, such as 
 
 ### Stripe
 
-`invoice/stripe/0001` copies the invoice that Stripe makes for the sellers who use it, as of December 2026, on US Letter. The seller is any company, so its name, logo and colour are fields too.
+`invoice/stripe/0001` copies the invoice that Stripe makes for the sellers who use it, as of December 2026, on US Letter. `invoice/stripe/0002` is the design of 2024 and `invoice/stripe/0003` that of 2023; all take the same fields. The seller is any company, so its name, logo and colour are fields too.
 
 ```json
 {
@@ -214,7 +214,7 @@ A PDF from `render` uses the bundled free font even where the original, such as 
 }
 ```
 
-A negative `unitCost` is a credit. An invoice has either a `taxRate`, which adds the lines of the tax to the totals, or `reverseCharge`, which prints 0% beside each item with a note. The settings are `rounding`, as in Wise Classic, `payOnline` and `footerReference`; the last two switch off a line that some originals do not have.
+A negative `unitCost` is a credit. An invoice has either a `taxRate`, which adds the lines of the tax to the totals, or `reverseCharge`, which prints 0% beside each item with a note. The settings are `rounding`, as in Wise Classic; `payOnline` and `footerReference`, which switch off a line that some originals do not have; `pricesExcludeTax`, which prints "(excl. tax)" above the prices; `reverseChargeNote`, which moves the note about the tax into the `totals`; and `bankInstructions`, `ach` for a bank in the USA.
 
 ### elopage
 
@@ -247,6 +247,14 @@ A negative `unitCost` is a credit. An invoice has either a `taxRate`, which adds
 ```
 
 A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The settings are `numberLabel`, "Order Number" by default or "Invoice Number", and `schoolNameOnTop`.
+
+### Hotmart
+
+`invoice/hotmart/0001` copies the invoice of the sales platform Hotmart, on A4. The seller is a field like the client, so any company can use it. The invoice says "Amount is paid in full". `taxNote` prints a note such as "Reverse charge" below the totals, with an asterisk at the tax. `rounding` is that of Wise Classic, and `dateFormat` is `DD/MM/YYYY` by default. [Standard](libs/generator/templates/invoice/hotmart/0001/samples/standard/input.json) is an example.
+
+### Shift Network
+
+`invoice/shift-network/0001` copies the invoice that The Shift Network sends by e-mail for its online courses, on A4. The seller is a field like the client. A discount is an item with a negative `unitCost`, and a sales tax is an item of its own, as in the original. `payments` lists what has been paid; the balance is calculated. The only setting is `rounding`, as in Wise Classic. [Standard](libs/generator/templates/invoice/shift-network/0001/samples/standard/input.json) is an example.
 
 ### For scripts and AI
 

@@ -2,7 +2,7 @@
 
 import path from 'node:path';
 
-import type { Canvas } from '@napi-rs/canvas';
+import { type Canvas, PngFilter } from '@napi-rs/canvas';
 import {
   getDocument,
   OPS,
@@ -21,6 +21,9 @@ const pdfjsFolder = path.join(import.meta.dirname, '../../../../node_modules/pdf
 
 /** Only for drawing: a font from here looks as if its file were in the PDF. */
 const drawingOptions = { standardFontDataUrl: `${pdfjsFolder}/standard_fonts/` };
+
+/** Writes a PNG about ten times as fast as usual, in a file twice as large. */
+export const fastPng = { compressionLevel: 1, filters: PngFilter.None } as const;
 
 /** A font in a PDF. */
 export interface EmbeddedFont {
@@ -180,5 +183,5 @@ async function drawPage(pdf: PDFDocumentProxy, page: PDFPageProxy, scale: number
   const whole = await draw(new Set());
   const shapes = await draw(new Set([OPS.showText]));
   const { data } = readPixels(whole);
-  return { width, height, data, png: whole.toBuffer('image/png'), shapes: readPixels(shapes) };
+  return { width, height, data, png: whole.toBuffer('image/png', fastPng), shapes: readPixels(shapes) };
 }

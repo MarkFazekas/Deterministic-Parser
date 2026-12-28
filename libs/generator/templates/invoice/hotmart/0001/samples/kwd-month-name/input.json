@@ -1,0 +1,23 @@
+{
+  "template": "invoice/hotmart/0001",
+  "currency": "KWD",
+  "settings": {
+    "dateFormat": "DD MMM YYYY"
+  },
+  "sellerName": "Brightwater Courses Ltd",
+  "invoiceNumber": "INV-2026-0420",
+  "transactionNumber": "TX-880420",
+  "purchaseDate": "2026-12-05",
+  "clientName": "Northfield Test Industries Inc.",
+  "clientVatNumber": "EX 00000000",
+  "items": [
+    {
+      "description": "Pottery course",
+      "unitCost": "48.1255",
+      "quantity": "2"
+    }
+  ],
+  "taxRate": "5.125",
+  "installmentFee": "1.125",
+  "helpWebsite": "help.brightwater.example.com"
+}

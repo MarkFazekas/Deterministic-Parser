@@ -35,6 +35,11 @@ function prepare(): {
   return { workspace, original, run };
 }
 
+/** The folder that a command prints at the end. */
+function readFolder(output: string): string {
+  return output.replace(/^[^]*: /, '');
+}
+
 it('sorts a folder into layouts and recognises an existing template', async () => {
   const { workspace, original, run } = prepare();
   cpSync(path.join(repository, sampleFolder), path.join(workspace, sampleFolder), { recursive: true });
@@ -63,14 +68,38 @@ it('says how many documents a stopped run left', async () => {
 });
 
 it('measures a PDF and draws its pages', async () => {
-  const { workspace, original, run } = prepare();
-  const folder = path.join(workspace, 'private/dev-loop/measured/one');
+  const { original, run } = prepare();
 
   const [, output] = await run(runMeasure, original);
+  const folder = readFolder(output);
 
   expect(output).toContain('| Alex Sample');
   expect(readFileSync(path.join(folder, 'measurements.txt'), 'utf8')).toContain('| Alex Sample');
   expect(existsSync(path.join(folder, 'page-1.png'))).toBe(true);
+});
+
+it('keeps the results of documents with the same name apart', async () => {
+  const { workspace, original, run } = prepare();
+  const other = path.join(workspace, 'other/one.pdf');
+  mkdirSync(path.dirname(other));
+  writeFileSync(other, makePdf({ pages: [page.replace('Alex', 'Another')] }));
+
+  const [[, first], [, second], [, again]] = [
+    await run(runMeasure, original),
+    await run(runMeasure, other),
+    await run(runMeasure, path.relative(process.cwd(), original)),
+  ];
+  const [[, compared], [, comparedOther]] = [
+    await run(runCompare, original, original),
+    await run(runCompare, original, other),
+  ];
+
+  const folder = readFolder(first);
+
+  expect(readFileSync(path.join(folder, 'measurements.txt'), 'utf8')).toContain('| Alex Sample');
+  expect(readFolder(second)).not.toBe(readFolder(first));
+  expect(readFolder(again)).toBe(readFolder(first));
+  expect(readFolder(comparedOther)).not.toBe(readFolder(compared));
 });
 
 it('compares two PDFs and draws their differences', async () => {
@@ -79,11 +108,15 @@ it('compares two PDFs and draws their differences', async () => {
   writeFileSync(ours, makePdf({ pages: [page.replace('Alex', 'Another'), page] }));
 
   expect(await run(runCompare, original, original)).toStrictEqual([true, expect.stringMatching(/^PASS\. /)]);
-  expect(await run(runCompare, original, ours)).toStrictEqual([
-    false,
-    expect.stringMatching(/^page count: 1 became 2\npage 1, text: "Alex Sample".*\nFAIL/),
-  ]);
-  expect(existsSync(path.join(workspace, 'private/dev-loop/compared/one/difference-1.png'))).toBe(true);
+
+  const [isGood, output] = await run(runCompare, original, ours);
+
+  expect(isGood).toBe(false);
+  expect(output).toMatch(/^page count: 1 became 2\npage 1, text: "Alex Sample".*\nFAIL/);
+
+  const folder = readFolder(output);
+
+  expect(existsSync(path.join(folder, 'difference-1.png'))).toBe(true);
 });
 
 it('says how a command is used', async () => {

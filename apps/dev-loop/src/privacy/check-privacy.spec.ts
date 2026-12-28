@@ -33,7 +33,11 @@ async function report(
   files: string[] = [],
 ): Promise<PrivacyReport> {
   const pushed = [{ file, bytes: Buffer.from(bytes) }];
-  return checkPrivacy(pushed, [original], { texts: ['Invoice Number', ...allowed], files: new Set(files) });
+  return checkPrivacy(pushed, [original], {
+    texts: ['Invoice Number', ...allowed],
+    lists: [],
+    files: new Set(files),
+  });
 }
 
 async function check(...args: Parameters<typeof report>): Promise<string[]> {
@@ -89,6 +93,23 @@ it.each([
   expect(await check('notes.md', text)).toContain(leak);
 });
 
+it('allows the list of a template for its files and for those of no template', async () => {
+  const folder = 'libs/generator/templates/invoice';
+  const files = [`${folder}/acme/0001/a.ts`, `${folder}/acme/0002/a.ts`, `${folder}/other/0001/a.ts`, 'tsconfig.json'];
+  const pushed = files.map((file) => ({ file, bytes: Buffer.from('for Alex, Morgan') }));
+  const lists = [
+    { file: `${folder}/acme/0001/allowed.txt`, lines: ['Alex'] },
+    { file: 'apps/dev-loop/allowed.txt', lines: ['Morgan'] },
+  ];
+
+  const { leaks } = await checkPrivacy(pushed, [original], { texts: ['invoice'], lists, files: new Set() });
+
+  expect(leaks.map(({ file, found }) => [file, found])).toStrictEqual([
+    [files[1], 'alex'],
+    [files[2], 'alex'],
+  ]);
+});
+
 it('reads PDFs, with their texts, pictures and links', async () => {
   const copy = makePdf({ pages: [`${write([20, 20, 'Alex Sample'])}\n${drawing}`], image, pageEntries: link });
 
@@ -122,7 +143,7 @@ it('finds the font files of an original', async () => {
   const sample = '../../../../libs/generator/templates/invoice/wise-web/0001/samples/required-only/output.pdf';
   const bytes = readFileSync(path.join(import.meta.dirname, sample));
   const { fonts } = await readRecord('sample.pdf', bytes);
-  const allowed = { texts: [], files: new Set<string>() };
+  const allowed = { texts: [], lists: [], files: new Set<string>() };
 
   const { leaks } = await checkPrivacy([{ file: 'x.pdf', bytes }], [{ ...original, texts: [], fonts }], allowed);
 

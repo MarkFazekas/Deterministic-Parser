@@ -34,6 +34,17 @@ it('finds a moved line in both places', async () => {
   expect(await compare(page.replaceAll(' 50 ', ' 46 '))).toStrictEqual([expect.stringMatching(/^look: .* 186 wide/)]);
 });
 
+it.each(['49.9', '50.1', '50.2', '50.3'])('accepts a thin line moved between the pixels to %s', async (y) => {
+  const thin = page.replace('0.7 w', '0.57 w');
+
+  expect(
+    await compare(
+      thin.replaceAll(' 50 ', () => ` ${y} `),
+      thin,
+    ),
+  ).toStrictEqual([]);
+});
+
 it('finds a line below a text', async () => {
   expect(await compare(`${page} 10 58.5 m 50 58.5 l S`)).toStrictEqual([expect.stringMatching(/^look: /)]);
 });
@@ -51,6 +62,6 @@ it('compares pages of different size, and only those that both have', async () =
 
   expect(differences.map(({ kind, page: number }) => [kind, number])).toContainEqual(['page count', undefined]);
   expect(differences.map(({ kind, page: number }) => [kind, number])).toContainEqual(['paper', 1]);
-  // The PNG header holds the width: three pages of 534 pixels.
-  expect(pictures.map((png) => Buffer.from(png).readUInt32BE(16))).toStrictEqual([1602]);
+  // The PNG header holds the width: three pages of 800 pixels.
+  expect(pictures.map((png) => Buffer.from(png).readUInt32BE(16))).toStrictEqual([2400]);
 });

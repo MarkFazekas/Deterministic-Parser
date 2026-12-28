@@ -1,5 +1,6 @@
 # Texts that may be public although they occur in an original: generic labels, names of issuing companies whose design
 # we copy, the fixed text of a design, and ordinary words. One text per line; case and punctuation do not matter.
+# Texts of one template belong into `allowed.txt` in the folder of its version instead.
 # Never add a name, an address, a number or a description that belongs to a person or a customer.
 # A font or image file is allowed by a line "file <SHA-256> <reason>".
 
@@ -8,6 +9,8 @@ Account Number
 adobe
 AI Invoice
 Amount Due
+Amount Due USD Pay with ACH or wire transfer Bank transfers, also known as ACH payments, can take up to five business days. To pay via ACH, transfer funds using
+Amount Due USD Tax
 Amount Paid
 ascent
 austria
@@ -88,6 +91,7 @@ Postal Code
 Purchase Date Issue Date
 Purchase Order
 Purchased Date
+Qty Unit price (excl. tax) Amount (excl. tax)
 Qty Unit Price Tax Amount
 Questions about this payment? Contact
 Receipt Number
@@ -105,6 +109,7 @@ Sold By
 Sold To
 Sub Total
 Subtotal Tax Total USD This invoice is subject
+Subtotal Tax to be paid on reverse charge basis Total Amount Due
 Subtotal Total Amount Due Tax to be paid on reverse charge basis
 Subtotal Total Excluding Tax Tax On Total Amount Due USD
 Supplier

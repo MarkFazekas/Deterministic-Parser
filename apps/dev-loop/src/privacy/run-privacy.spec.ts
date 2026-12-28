@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { globSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { expect, it } from 'vitest';
@@ -23,7 +23,10 @@ function prepare(): Workspace {
   const [workspace, originals] = [path.join(root, 'repository'), path.join(root, 'originals')];
   mkdirSync(path.join(workspace, 'apps/dev-loop'), { recursive: true });
   mkdirSync(originals);
-  writeFileSync(path.join(originals, 'one.pdf'), makePdf({ pages: [write([10, 80, 'Repair for Alex Sample'])] }));
+  writeFileSync(
+    path.join(originals, 'one.pdf'),
+    makePdf({ pages: [write([10, 80, 'Repair for Alex Sample'], [10, 60, 'EUR 47.35'], [10, 40, 'EUR 200.00'])] }),
+  );
   const writeText = (file: string, text: string): string => {
     writeFileSync(path.join(workspace, file), text);
     return path.join(workspace, file);
@@ -84,14 +87,186 @@ it('fails when an original was added after the inventory', async () => {
 it('shows what a push newly allows, and its pictures', async () => {
   const { workspace, originals, writeText, run } = prepare();
   await run(runInventory, originals);
+  const template = 'libs/generator/templates/invoice/acme/0001';
+  mkdirSync(path.join(workspace, template), { recursive: true });
   writeText('apps/dev-loop/allowed.txt', `Invoice Number\nAlex Sample\nfile ${'0'.repeat(64)} test\n`);
+  writeText(`${template}/allowed.txt`, 'Repair For Alex\n');
   writeText('input.json', '"data:image/png;base64,AAAA"');
   commitAll(workspace, 'for Alex Sample');
 
-  const [isGood, output] = await run(runPrivacy);
+  const [isGood, output] = await run(runPrivacy, '--layout', 'none');
 
   expect(isGood).toBe(true);
   expect(output).toContain(`Judge each line:\n  Alex Sample\n  file ${'0'.repeat(64)} test\n`);
+  expect(output).toContain(
+    `Newly allowed in ${template}/allowed.txt, so not reported. Judge each line:\n  Repair For Alex\n`,
+  );
   expect(output).not.toContain('  Invoice Number');
   expect(output).toContain('Look at each picture; its text is not checked:\n  input.json\n');
+});
+
+const acme = 'libs/generator/templates/invoice/acme/0001';
+
+/** A workspace with an inventory, a public template and the name of the layout of the only original. */
+async function prepareLayout(): Promise<Workspace & { layout: string; change: (file: string, text: string) => void }> {
+  const prepared = prepare();
+  const { workspace, originals, writeText, run } = prepared;
+  await run(runInventory, originals);
+  const change = (file: string, text: string): void => {
+    mkdirSync(path.dirname(path.join(workspace, file)), { recursive: true });
+    writeText(file, text);
+    commitAll(workspace, 'change');
+  };
+  change(`${acme}/a.ts`, 'public');
+  runGit(workspace, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
+  runGit(workspace, 'switch', '-q', '-c', 'work');
+  const [file = ''] = globSync('private/dev-loop/originals/layouts/*.md', { cwd: path.dirname(workspace) });
+  return { ...prepared, change, layout: path.parse(file).name };
+}
+
+it('fails until the layout of a changed template is named, and then remembers it for the next branch', async () => {
+  const { workspace, run, change, layout } = await prepareLayout();
+  change(`${acme}/a.ts`, '// EUR 47.35 and EUR 200');
+  const failure = [false, expect.stringMatching(/Judge each:\n {2}200: [^]*a\.ts: amount: 47\.35/) as string];
+
+  expect(await run(runPrivacy)).toStrictEqual([
+    false,
+    expect.stringMatching(/No amount was compared for:\n {2}invoice\/acme\/0001/) as string,
+  ]);
+  expect(await run(runPrivacy, '--layout', `${layout}-a`)).toStrictEqual(failure);
+
+  runGit(workspace, 'switch', '-q', '-c', 'next');
+
+  expect(await run(runPrivacy)).toStrictEqual(failure);
+});
+
+it('does not note a layout that does not exist', async () => {
+  const { run, change } = await prepareLayout();
+  change(`${acme}/a.ts`, 'new');
+
+  await expect(run(runPrivacy, '--layout', '00000000')).rejects.toThrow('No originals of a layout 00000000');
+  await expect(run(runPrivacy, '--layout', '../x')).rejects.toThrow('No originals of a layout ../x');
+  expect(await run(runPrivacy)).toStrictEqual([false, expect.stringContaining('No amount was compared for') as string]);
+});
+
+it('takes a template without originals only when somebody says so', async () => {
+  const { run, change } = await prepareLayout();
+  change('apps/x/invoice-acme-0001/a.ts', 'EUR 47.35');
+
+  expect(await run(runPrivacy, '--layout', 'none')).toStrictEqual([
+    true,
+    expect.stringContaining('invoice/acme/0001: nothing, because it was noted that it has no originals') as string,
+  ]);
+});
+
+it('wants the name of the template when a branch touches several', async () => {
+  const { run, change, layout } = await prepareLayout();
+  change(`${acme}/a.ts`, 'new');
+  change('libs/generator/templates/invoice/other/0001/a.ts', 'EUR 47.35');
+
+  await expect(run(runPrivacy, '--layout', layout)).rejects.toThrow('Name one: --layout invoice/acme/0001=<id>');
+
+  const [, output] = await run(
+    runPrivacy,
+    '--layout',
+    'invoice/acme/0001=none',
+    '--layout',
+    `invoice/other/0001=${layout}`,
+  );
+
+  expect(output).toContain('a.ts: amount: 47.35');
+});
+
+it('shows how many files a layout has, and warns when the texts of the template are not in it', async () => {
+  const { run, change, layout } = await prepareLayout();
+  const addSamples = (text: string): void => {
+    for (const sample of ['one', 'two']) {
+      change(`${acme}/samples/${sample}/output.pdf`, makePdf({ pages: [write([10, 80, text])] }).toString('latin1'));
+    }
+  };
+  change(`${acme}/a.ts`, 'new');
+
+  const [, withoutSamples] = await run(runPrivacy, '--layout', layout);
+  addSamples('Brightwater');
+  const [, wrong] = await run(runPrivacy);
+  addSamples('Repair for Alex Sample');
+  const [, right] = await run(runPrivacy);
+
+  expect(withoutSamples).toContain(`invoice/acme/0001: ${layout}, 1 files. Too few samples`);
+  expect(wrong).toContain('with 0% of the fixed texts of the template. WARNING: this looks like the wrong layout');
+  expect(right).toContain('with 100% of the fixed texts of the template\n');
+});
+
+it('remembers the layout of a branch that touches no template', async () => {
+  const { workspace, run, change, layout } = await prepareLayout();
+  change('notes.md', 'EUR 47.35');
+
+  await run(runPrivacy, '--layout', layout);
+
+  expect(await run(runPrivacy)).toStrictEqual([false, expect.stringContaining('notes.md: amount: 47.35') as string]);
+
+  runGit(workspace, 'switch', '-q', '--detach');
+  await run(runPrivacy, '--layout', layout);
+
+  expect(await run(runPrivacy)).toStrictEqual([true, expect.not.stringContaining('this branch') as string]);
+});
+
+/** Commits a change on the public branch and merges it into the branch `work`. */
+function mergePublic(workspace: string, change: () => void, resolve?: () => void): void {
+  runGit(workspace, 'switch', '-q', '--detach', 'refs/remotes/origin/main');
+  change();
+  runGit(workspace, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
+  runGit(workspace, 'switch', '-q', 'work');
+  if (resolve === undefined) {
+    runGit(workspace, 'merge', '-q', '--no-edit', 'refs/remotes/origin/main');
+  } else {
+    runGit(workspace, 'merge', '-q', '--no-commit', '-s', 'ours', 'refs/remotes/origin/main');
+    resolve();
+  }
+}
+
+const lines = Array.from({ length: 9 }, (_, index) => `line ${String(index)}`);
+
+it('compares nothing that a merge brings from main, also older states of it', async () => {
+  const { workspace, run, change, layout } = await prepareLayout();
+  const other = 'libs/generator/templates/invoice/other/0001/a.ts';
+  mergePublic(workspace, () => {
+    change('shared.ts', lines.join('\n'));
+  });
+  change('shared.ts', ['branch', ...lines].join('\n'));
+  await run(runPrivacy, '--layout', layout);
+  // The next state of main adds an amount, which the merge joins with the change of the branch.
+  mergePublic(workspace, () => {
+    change('shared.ts', [...lines, 'EUR 47.35, for Alex'].join('\n'));
+    change(other, 'EUR 47.35');
+  });
+  // Main takes it away again, so only its history has it.
+  mergePublic(workspace, () => {
+    change('shared.ts', lines.join('\n'));
+    change(other, 'nothing');
+  });
+
+  const [isGood, output] = await run(runPrivacy);
+
+  expect(output).toContain(`this branch: ${layout}`);
+  expect(output).not.toMatch(/47\.35|alex|invoice\/other/i);
+  expect(isGood).toBe(true);
+});
+
+it('finds a value that somebody typed while resolving a conflict', async () => {
+  const { workspace, run, change, layout } = await prepareLayout();
+  change('shared.ts', 'ours');
+  await run(runPrivacy, '--layout', layout);
+  mergePublic(
+    workspace,
+    () => {
+      change('shared.ts', 'theirs');
+    },
+    () => {
+      change('shared.ts', 'ours\ntheirs\nEUR 47.35');
+    },
+  );
+  change('shared.ts', 'clean again');
+
+  expect(await run(runPrivacy)).toStrictEqual([false, expect.stringContaining('shared.ts: amount: 47.35') as string]);
 });

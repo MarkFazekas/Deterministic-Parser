@@ -1,5 +1,7 @@
 import type { DocumentRecord } from '../inventory/document-record.ts';
 import { hashBytes, isSameImage } from '../pdf/fingerprint.ts';
+import { templateFolderOf } from '../template-folder.ts';
+import { type AllowList, linesFor } from './allow-list.ts';
 import { readCommonWords } from './common-words.ts';
 import { findTraces, type Traces } from './find-traces.ts';
 import { type PushedPart, readPart, textsOf } from './read-part.ts';
@@ -8,12 +10,15 @@ import { type PushedPart, readPart, textsOf } from './read-part.ts';
 export interface PushedFile {
   readonly file: string;
   readonly bytes: Uint8Array;
+  /** Its versions in the commits before, whose texts are public or were checked there. */
+  readonly before?: readonly Uint8Array[];
 }
 
 /** What may be public although it is in an original. */
 export interface Allowed {
-  /** Texts that are public already, and the lines of the allow list. */
+  /** Texts that are public already. */
   readonly texts: Iterable<string>;
+  readonly lists: readonly AllowList[];
   /** SHA-256 of font and image files. */
   readonly files: ReadonlySet<string>;
 }
@@ -42,7 +47,7 @@ export async function checkPrivacy(
 ): Promise<PrivacyReport> {
   const hashes = new Set(originals.map(({ hash }) => hash));
   const checks = [
-    makeTextCheck(findTraces(originals.flatMap((original) => textsOf(original))), findTraces(allowed.texts)),
+    makeTextChecks(findTraces(originals.flatMap((original) => textsOf(original))), allowed),
     makeImageCheck(originals),
     makeFontCheck(originals),
   ];
@@ -61,6 +66,19 @@ export async function checkPrivacy(
     }
   }
   return { leaks, pictures: [...pictures] };
+}
+
+/** Checks each file with the allow lists that count for it. */
+function makeTextChecks(originals: Traces, { texts, lists }: Allowed): Check {
+  const publicTexts = [...texts];
+  const checks = new Map<string | undefined, Check>();
+  return (part) => {
+    const template = templateFolderOf(part.file);
+    const check =
+      checks.get(template) ?? makeTextCheck(originals, findTraces([...publicTexts, ...linesFor(part.file, lists)]));
+    checks.set(template, check);
+    return check(part);
+  };
 }
 
 function makeTextCheck(originals: Traces, allowed: Traces): Check {

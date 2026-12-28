@@ -4,11 +4,11 @@ import { createCanvas, type SKRSContext2D } from '@napi-rs/canvas';
 
 import type { Pixels } from '../pdf/fingerprint.ts';
 import type { Box } from '../pdf/matrix.ts';
-import type { DrawnPage } from '../pdf/open-pdf.ts';
+import { type DrawnPage, fastPng } from '../pdf/open-pdf.ts';
 import { limits } from './compare-pdfs.ts';
 
-/** Pixels for each point of the paper. Fine enough for a line of half a point to have its full colour somewhere. */
-export const pixelsPerPoint = 8 / 3;
+/** Pixels for each point of the paper. A line of half a point covers a whole pixel, wherever it lies. */
+export const pixelsPerPoint = 4;
 /** Side of the squares in points in which differing pixels are counted and joined to places. */
 const squareSize = 6;
 /** In pixels. Fewer in a square come from the smoothing of edges. */
@@ -54,11 +54,12 @@ function putPixels(context: SKRSContext2D, { width, height, data }: Pixels, x: n
 /** Marks the pixels of a page whose colour the other page does not have nearby. */
 function markOutside(page: Pixels, other: Pixels, different: Uint8Array): void {
   for (let index = 0; index < page.data.length; index += 1) {
+    const pixel = Math.floor(index / 4);
     const color = page.data[index] ?? 0;
     const isSame = Math.abs(color - (other.data[index] ?? 0)) <= limits.color;
-    // Few pixels differ at the same place, so only they need the slow search.
-    if (!isSame && !hasColorNearby(other, index, color)) {
-      different[Math.floor(index / 4)] = 1;
+    // Few pixels differ at the same place, so only they need the slow search, and one channel of a pixel is enough.
+    if (!isSame && different[pixel] === 0 && !hasColorNearby(other, index, color)) {
+      different[pixel] = 1;
     }
   }
 }
@@ -140,9 +141,11 @@ function draw(pages: readonly Pixels[], different: Uint8Array, width: number): U
   for (const [index, page] of pages.entries()) {
     putPixels(context, page, index * width);
   }
-  const marks = Uint8ClampedArray.from({ length: different.length * 4 }, (_, index) =>
-    index % 4 === 0 || index % 4 === 3 || different[Math.floor(index / 4)] === 0 ? 255 : 0,
-  );
+  const marks = new Uint8ClampedArray(different.length * 4).fill(255);
+  for (let pixel = different.indexOf(1); pixel !== -1; pixel = different.indexOf(1, pixel + 1)) {
+    // Red, because green and blue go.
+    marks.fill(0, pixel * 4 + 1, pixel * 4 + 3);
+  }
   putPixels(context, { width, height, data: marks }, width * 2);
-  return canvas.toBuffer('image/png');
+  return canvas.toBuffer('image/png', fastPng);
 }
