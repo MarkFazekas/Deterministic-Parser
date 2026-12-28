@@ -100,12 +100,13 @@ class _DocumentReader:
         links = [annotation.read_link() for annotation in annotations if annotation.kind == "Link"]
         return ExtractedPage(
             number=number,
-            characters=drawn.readable,
+            characters=drawn.reading.table,
             undecodable=drawn.undecodable,
             outside_content=(*drawn.pattern_texts, *self._read_annotations(annotations)),
             doubtful=drawn.doubtful,
             invisible_count=drawn.invisible_count,
             repeated_count=drawn.repeated_count,
+            identified_count=drawn.reading.identified_count,
             images=drawn.images,
             links=tuple(links),
         )

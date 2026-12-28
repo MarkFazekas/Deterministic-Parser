@@ -120,6 +120,8 @@ class ExtractedPage:
     invisible_count: int
     # Letters that only repeat another one.
     repeated_count: int
+    # Letters without a valid Unicode value of which it is certain which ones they are.
+    identified_count: int
     images: tuple[Image, ...]
     links: tuple[Link, ...]
 

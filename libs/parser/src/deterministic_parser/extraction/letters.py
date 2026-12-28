@@ -2,6 +2,8 @@
 
 from typing import NamedTuple
 
+from deterministic_parser.extraction.validity import is_valid
+
 # In units of the font size. A repetition is at most this far away, in both directions.
 SAME_PLACE = 0.1
 # From here on nothing looks like a repetition.
@@ -24,6 +26,8 @@ class Letter(NamedTuple):
     """A letter, the way in which it is drawn, and its place when the page is turned until its text is horizontal."""
 
     text: str
+    # The number that the string states for it. Without a valid Unicode value only this tells two letters apart.
+    code: int
     angle: int
     start: float
     baseline: float
@@ -96,6 +100,7 @@ class Letter(NamedTuple):
         if is_next and self.width and self.is_level_with(other):
             limit = min(limit, CLEAR_OVERLAP * self.width)
         distance = max(across, down) - MARGIN
+        is_same = self.code == other.code or is_valid(self.text)
         # The size of letters that are drawn with commands is only an estimate.
-        is_comparable = self.looks_like(other) and not self.is_drawing
+        is_comparable = is_same and self.looks_like(other) and not self.is_drawing
         return is_comparable and distance <= limit

@@ -2,14 +2,13 @@
 
 from functools import cached_property
 from typing import TYPE_CHECKING
-from unicodedata import category
 
+from deterministic_parser.extraction.codes import UNDECODABLE
 from deterministic_parser.extraction.drawn_objects import DrawingReader
-from deterministic_parser.extraction.interpreter import UNDECODABLE, Unread
 from deterministic_parser.extraction.losses import count_missing
 from deterministic_parser.extraction.overprint import find_overprint
-from deterministic_parser.extraction.records import UNKNOWN_CID, Character, CharacterTable
 from deterministic_parser.extraction.tight_pairs import separate_tight_pairs
+from deterministic_parser.extraction.unnamed import Reading
 from deterministic_parser.extraction.visibility import find_invisible
 from deterministic_parser.result import Image, Leftover
 
@@ -17,12 +16,9 @@ if TYPE_CHECKING:
     from pdfminer.layout import LTPage
 
     from deterministic_parser.extraction.geometry import Area, Frame
+    from deterministic_parser.extraction.interpreter import Unread
     from deterministic_parser.extraction.pdfium import SecondOpinion
     from deterministic_parser.extraction.visibility import DrawnCharacter
-
-# Control characters, halves of a character, and code points without a meaning. Private use is allowed, because the
-# bullets of Word have it.
-INVALID_CATEGORIES = frozenset(("Cc", "Cs", "Cn"))
 
 
 class PageContent:
@@ -70,17 +66,18 @@ class PageContent:
         boxes = [area.box for area in self._images]
         return tuple(Image(page=self._page, box=box) for box in boxes)
 
-    @property
-    def readable(self) -> CharacterTable:
-        """The visible characters that have a valid Unicode value."""
-        valid = [character for character in self._visible if _is_valid(character.text)]
-        return CharacterTable.collect(valid)
+    @cached_property
+    def reading(self) -> Reading:
+        """The visible characters."""
+        left_out = self._overprint.repeated | self._overprint.doubtful
+        seen = enumerate(self._seen)
+        return Reading.sort(one for index, one in seen if index not in left_out)
 
     @property
     def undecodable(self) -> tuple[Leftover, ...]:
-        """The visible characters that have none; for those that were lost, only their number is known."""
-        invalid = (character for character in self._visible if not _is_valid(character.text))
-        leftovers = [self._describe(character.text, character.area) for character in invalid]
+        """Those of which nobody knows the letter; for those that were lost, only their number is known."""
+        unknown = self.reading.unknown
+        leftovers = [self._describe(character.text, character.area) for character in unknown]
         lost_count = self._unread.visible_codes + self._missing_count
         if lost_count:
             leftovers.append(self._describe(UNDECODABLE * lost_count, self._area))
@@ -97,19 +94,5 @@ class PageContent:
         drawn = enumerate(self._drawing.characters)
         return [one for index, one in drawn if index not in self._invisible]
 
-    @cached_property
-    def _visible(self) -> list[Character]:
-        left_out = self._overprint.repeated | self._overprint.doubtful
-        seen = enumerate(self._seen)
-        return [one.character for index, one in seen if index not in left_out]
-
     def _describe(self, text: str, area: Area) -> Leftover:
         return Leftover(text=text or UNDECODABLE, page=self._page, box=area.box)
-
-
-def _is_valid(text: str) -> bool:
-    if len(text) == 1 and text.isascii():
-        return text.isprintable()
-    if not text or UNDECODABLE in text or UNKNOWN_CID.fullmatch(text):
-        return False
-    return not INVALID_CATEGORIES.intersection(map(category, text))

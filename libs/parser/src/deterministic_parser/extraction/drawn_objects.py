@@ -94,6 +94,7 @@ class DrawingReader:
             clip=self._place_limit(clip.limit),
             outline=string.outline,
             letter=_read_letter(part, character, direction.turn(*origin)),
+            font_letters=string.font.letters,
         )
 
     def _place_limit(self, limit: Rect | None) -> Area | None:
@@ -140,6 +141,7 @@ def _read_letter(part: Operand, character: Character, place: Point) -> Letter:
     string = part.drawn_string
     return Letter(
         character.text,
+        part.code,
         character.angle,
         start,
         baseline,
