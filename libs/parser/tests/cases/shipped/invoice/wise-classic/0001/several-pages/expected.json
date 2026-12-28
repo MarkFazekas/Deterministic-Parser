@@ -1,0 +1,274 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "wise-classic",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "INV-2026-0431",
+    "issue_date": "2026-12-27",
+    "currency": null,
+    "total": "38233.94",
+    "currency_symbol": "$",
+    "seller_name": "Brightwater Widgets LLC",
+    "seller_address": "14 Example Street\nSample City, OR 00000\nUnited States",
+    "seller_contact": "555-0100\nbilling@brightwater.example.com\nwww.brightwater.example.com",
+    "buyer": "Northfield Test Industries Inc.\nAccounts Payable\n200 Sample Avenue\nTest Springs, NY 00000\nUnited States\n555-0199",
+    "items": [
+      {
+        "description": "Blue widget, standard\nsize (position 1)",
+        "unit_cost": "12.50",
+        "quantity": "40",
+        "amount": "500.00"
+      },
+      {
+        "description": "Red widget, large\n(position 2)",
+        "unit_cost": "18.75",
+        "quantity": "150",
+        "amount": "2812.50"
+      },
+      {
+        "description": "Packing foam, per foot\n(position 3)",
+        "unit_cost": "10.555",
+        "quantity": "25",
+        "amount": "263.88"
+      },
+      {
+        "description": "Steel bracket with four\nmounting holes (position\n4)",
+        "unit_cost": "4.20",
+        "quantity": "80",
+        "amount": "336.00"
+      },
+      {
+        "description": "Café table with a scratch-\nresistant top, delivered\nand assembled on the\nsecond floor (position 5)",
+        "unit_cost": "1249.99",
+        "quantity": "3",
+        "amount": "3749.97"
+      },
+      {
+        "description": "Consulting services\n(hourly) (position 6)",
+        "unit_cost": "95.00",
+        "quantity": "7.5",
+        "amount": "712.50"
+      },
+      {
+        "description": "Cable set (position 7)",
+        "unit_cost": "7.05",
+        "quantity": "4.25",
+        "amount": "29.96"
+      },
+      {
+        "description": "Replacement filter for the\ncompact workshop\nvacuum cleaner, pack of\nten (position 8)",
+        "unit_cost": "36.40",
+        "quantity": "12",
+        "amount": "436.80"
+      },
+      {
+        "description": "Paint, light grey (position\n9)",
+        "unit_cost": "22.00",
+        "quantity": "2",
+        "amount": "44.00"
+      },
+      {
+        "description": "Delivery box (position 10)",
+        "unit_cost": "1.15",
+        "quantity": "6",
+        "amount": "6.90"
+      },
+      {
+        "description": "Blue widget, standard\nsize (position 11)",
+        "unit_cost": "12.50",
+        "quantity": "40",
+        "amount": "500.00"
+      },
+      {
+        "description": "Red widget, large\n(position 12)",
+        "unit_cost": "18.75",
+        "quantity": "150",
+        "amount": "2812.50"
+      },
+      {
+        "description": "Packing foam, per foot\n(position 13)",
+        "unit_cost": "10.555",
+        "quantity": "25",
+        "amount": "263.88"
+      },
+      {
+        "description": "Steel bracket with four\nmounting holes (position\n14)",
+        "unit_cost": "4.20",
+        "quantity": "80",
+        "amount": "336.00"
+      },
+      {
+        "description": "Café table with a scratch-\nresistant top, delivered\nand assembled on the\nsecond floor (position 15)",
+        "unit_cost": "1249.99",
+        "quantity": "3",
+        "amount": "3749.97"
+      },
+      {
+        "description": "Consulting services\n(hourly) (position 16)",
+        "unit_cost": "95.00",
+        "quantity": "7.5",
+        "amount": "712.50"
+      },
+      {
+        "description": "Cable set (position 17)",
+        "unit_cost": "7.05",
+        "quantity": "4.25",
+        "amount": "29.96"
+      },
+      {
+        "description": "Replacement filter for the\ncompact workshop\nvacuum cleaner, pack of\nten (position 18)",
+        "unit_cost": "36.40",
+        "quantity": "12",
+        "amount": "436.80"
+      },
+      {
+        "description": "Paint, light grey (position\n19)",
+        "unit_cost": "22.00",
+        "quantity": "2",
+        "amount": "44.00"
+      },
+      {
+        "description": "Delivery box (position 20)",
+        "unit_cost": "1.15",
+        "quantity": "6",
+        "amount": "6.90"
+      },
+      {
+        "description": "Blue widget, standard\nsize (position 21)",
+        "unit_cost": "12.50",
+        "quantity": "40",
+        "amount": "500.00"
+      },
+      {
+        "description": "Red widget, large\n(position 22)",
+        "unit_cost": "18.75",
+        "quantity": "150",
+        "amount": "2812.50"
+      },
+      {
+        "description": "Packing foam, per foot\n(position 23)",
+        "unit_cost": "10.555",
+        "quantity": "25",
+        "amount": "263.88"
+      },
+      {
+        "description": "Steel bracket with four\nmounting holes (position\n24)",
+        "unit_cost": "4.20",
+        "quantity": "80",
+        "amount": "336.00"
+      },
+      {
+        "description": "Café table with a scratch-\nresistant top, delivered\nand assembled on the\nsecond floor (position 25)",
+        "unit_cost": "1249.99",
+        "quantity": "3",
+        "amount": "3749.97"
+      },
+      {
+        "description": "Consulting services\n(hourly) (position 26)",
+        "unit_cost": "95.00",
+        "quantity": "7.5",
+        "amount": "712.50"
+      },
+      {
+        "description": "Cable set (position 27)",
+        "unit_cost": "7.05",
+        "quantity": "4.25",
+        "amount": "29.96"
+      },
+      {
+        "description": "Replacement filter for the\ncompact workshop\nvacuum cleaner, pack of\nten (position 28)",
+        "unit_cost": "36.40",
+        "quantity": "12",
+        "amount": "436.80"
+      },
+      {
+        "description": "Paint, light grey (position\n29)",
+        "unit_cost": "22.00",
+        "quantity": "2",
+        "amount": "44.00"
+      },
+      {
+        "description": "Delivery box (position 30)",
+        "unit_cost": "1.15",
+        "quantity": "6",
+        "amount": "6.90"
+      },
+      {
+        "description": "Blue widget, standard\nsize (position 31)",
+        "unit_cost": "12.50",
+        "quantity": "40",
+        "amount": "500.00"
+      },
+      {
+        "description": "Red widget, large\n(position 32)",
+        "unit_cost": "18.75",
+        "quantity": "150",
+        "amount": "2812.50"
+      },
+      {
+        "description": "Packing foam, per foot\n(position 33)",
+        "unit_cost": "10.555",
+        "quantity": "25",
+        "amount": "263.88"
+      },
+      {
+        "description": "Steel bracket with four\nmounting holes (position\n34)",
+        "unit_cost": "4.20",
+        "quantity": "80",
+        "amount": "336.00"
+      },
+      {
+        "description": "Café table with a scratch-\nresistant top, delivered\nand assembled on the\nsecond floor (position 35)",
+        "unit_cost": "1249.99",
+        "quantity": "3",
+        "amount": "3749.97"
+      },
+      {
+        "description": "Consulting services\n(hourly) (position 36)",
+        "unit_cost": "95.00",
+        "quantity": "7.5",
+        "amount": "712.50"
+      },
+      {
+        "description": "Cable set (position 37)",
+        "unit_cost": "7.05",
+        "quantity": "4.25",
+        "amount": "29.96"
+      },
+      {
+        "description": "Replacement filter for the\ncompact workshop\nvacuum cleaner, pack of\nten (position 38)",
+        "unit_cost": "36.40",
+        "quantity": "12",
+        "amount": "436.80"
+      },
+      {
+        "description": "Paint, light grey (position\n39)",
+        "unit_cost": "22.00",
+        "quantity": "2",
+        "amount": "44.00"
+      },
+      {
+        "description": "Delivery box (position 40)",
+        "unit_cost": "1.15",
+        "quantity": "6",
+        "amount": "6.90"
+      }
+    ],
+    "subtotal": "35570.04",
+    "discount": "-250.00",
+    "tax_rate": "8.25",
+    "tax": "2913.90",
+    "terms": "Payment is due within 15 days.\n1. Please quote the invoice number\nwith your payment.\n2. Goods remain the property of the\nseller until they are paid in full.\n3. Report damaged goods within 5\ndays of delivery.\n4. Returns need a return number,\nwhich the billing address above issues\non request.\n5. Please quote the invoice number\nwith your payment.\n6. Goods remain the property of the\nseller until they are paid in full.\n7. Report damaged goods within 5\ndays of delivery.\n8. Returns need a return number,\nwhich the billing address above issues\non request.",
+    "bank_details": "Account holder: Brightwater Widgets LLC\nAccount number: 000000000000\nABA rtn: 000000000\nWire rtn: 000000000\nBank: Example Bank (fictional)\nSWIFT/BIC: XXXXXXXX"
+  },
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"$\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 4
+    }
+  ]
+}

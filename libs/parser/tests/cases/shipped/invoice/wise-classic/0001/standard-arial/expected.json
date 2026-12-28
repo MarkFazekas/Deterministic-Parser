@@ -1,0 +1,58 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "wise-classic",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "INV-2026-0417",
+    "issue_date": "2026-12-27",
+    "currency": null,
+    "total": "5352.03",
+    "currency_symbol": "$",
+    "seller_name": "Brightwater Widgets LLC",
+    "seller_address": "14 Example Street\nSample City, OR 00000\nUnited States",
+    "seller_contact": "555-0100\nbilling@brightwater.example.com\nwww.brightwater.example.com",
+    "buyer": "Northfield Test Industries Inc.\nAccounts Payable\n200 Sample Avenue\nTest Springs, NY 00000\nUnited States\n555-0199",
+    "items": [
+      {
+        "description": "Consulting services\n(hourly)",
+        "unit_cost": "95.00",
+        "quantity": "7.5",
+        "amount": "712.50"
+      },
+      {
+        "description": "Blue widget, standard\nsize",
+        "unit_cost": "12.50",
+        "quantity": "40",
+        "amount": "500.00"
+      },
+      {
+        "description": "Café table with a scratch-\nresistant top, delivered\nand assembled",
+        "unit_cost": "1249.99",
+        "quantity": "3",
+        "amount": "3749.97"
+      },
+      {
+        "description": "Packing foam, per foot",
+        "unit_cost": "10.555",
+        "quantity": "3",
+        "amount": "31.67"
+      }
+    ],
+    "subtotal": "4994.14",
+    "discount": "-50.00",
+    "tax_rate": "8.25",
+    "tax": "407.89",
+    "terms": "Payment is due within 15 days.\nPlease quote the invoice number with\nyour payment.",
+    "bank_details": "Account holder: Brightwater Widgets LLC\nAccount number: 000000000000\nABA rtn: 000000000\nWire rtn: 000000000\nBank: Example Bank (fictional)\nSWIFT/BIC: XXXXXXXX"
+  },
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"$\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 1
+    }
+  ]
+}

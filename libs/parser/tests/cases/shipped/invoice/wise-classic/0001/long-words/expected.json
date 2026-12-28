@@ -1,0 +1,51 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "wise-classic",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "Number0001Number0\n002Number0003Numb\ner0004Number0005N\number0006Number00\n07Number0008",
+    "issue_date": "2026-12-27",
+    "currency": "EUR",
+    "total": "748395061728394317902.69",
+    "currency_symbol": "€",
+    "seller_name": "Brightwater\nSeller0001Seller0002Seller0003Seller000\n4Seller0005Seller0006Seller0007Seller00\n08Seller0009Seller0010Seller0011Seller0\n012",
+    "seller_address": "Street0001Street0002Street0003Stree\nt0004Street0005Street0006Street0007\nStreet0008Street0009Street0010Stree\nt0011Street0012\nSample City",
+    "seller_contact": "Phone0001Phone0002Phone0003Phone0004P\nhone0005Phone0006Phone0007Phone0008Ph\none0009Phone0010\nbilling@department0001department0002depart\nment0003department0004department0005depa\nrtment0006department0007department0008.ex\nample.com\nwww.site0001site0002site0003site0004site0005\nsite0006site0007site0008site0009site0010site0\n011site0012.example.com",
+    "buyer": "Customer0001Customer0002Custome\nr0003Customer0004Customer0005Cu\nstomer0006Customer0007Customer0\n008Customer0009Customer0010\nAvenue0001Avenue0002Avenue0003\nAvenue0004Avenue0005Avenue0006\nAvenue0007Avenue0008Avenue0009\nAvenue0010Avenue0011Avenue0012\nAvenue0013Avenue0014\nTest Springs\nPhone0001Phone0002Phone0003Pho\nne0004Phone0005Phone0006Phone0\n007Phone0008",
+    "items": [
+      {
+        "description": "https://shop.ex\nample.com/pro\nduct0001produ\nct0002product\n0003product00\n04product0005\nproduct0006pr\noduct0007prod\nuct0008produc\nt0009product0\n010product001\n1product0012p\nroduct0013pro\nduct0014produ\nct0015product\n0016product00\n17product0018\nproduct0019pr\noduct0020prod\nuct0021produc\nt0022product0\n023product002\n4product0025p\nroduct0026pro\nduct0027produ\nct0028product\n0029product00\n30",
+        "unit_cost": "95.00",
+        "quantity": "7.5",
+        "amount": "712.50"
+      },
+      {
+        "description": "Item taller than\na page\nPart 001\nPart 002\nPart 003\nPart 004\nPart 005\nPart 006\nPart 007\nPart 008\nPart 009\nPart 010\nPart 011\nPart 012\nPart 013\nPart 014\nPart 015\nPart 016\nPart 017\nPart 018\nPart 019\nPart 020\nPart 021\nPart 022\nPart 023\nPart 024\nPart 025\nPart 026\nPart 027\nPart 028\nPart 029\nPart 030\nPart 031\nPart 032\nPart 033\nPart 034\nPart 035\nPart 036\nPart 037\nPart 038\nPart 039\nPart 040\nPart 041\nPart 042\nPart 043\nPart 044\nPart 045\nPart 046\nPart 047\nPart 048\nPart 049\nPart 050\nPart 051\nPart 052\nPart 053\nPart 054\nPart 055\nPart 056\nPart 057\nPart 058\nPart 059\nPart 060\nPart 061\nPart 062\nPart 063\nPart 064\nPart 065\nPart 066\nPart 067\nPart 068\nPart 069\nPart 070\nPart 071\nPart 072\nPart 073\nPart 074\nPart 075\nPart 076\nPart 077\nPart 078\nPart 079\nPart 080\nPart 081\nPart 082\nPart 083\nPart 084\nPart 085\nPart 086\nPart 087\nPart 088\nPart 089\nPart 090\nPart 091\nPart 092",
+        "unit_cost": "12.50",
+        "quantity": "40",
+        "amount": "500.00"
+      },
+      {
+        "description": "Spare parts",
+        "unit_cost": "1249.99",
+        "quantity": "3",
+        "amount": "3749.97"
+      },
+      {
+        "description": "Largest\nnumbers",
+        "unit_cost": "888888888888.888888",
+        "quantity": "777777777.777777",
+        "amount": "691358024691357332641.98"
+      }
+    ],
+    "subtotal": "691358024691357337604.45",
+    "discount": "-50.00",
+    "tax_rate": "8.25",
+    "tax": "57037037037036980348.24",
+    "terms": "See\nhttps://www.example.com/terms0001te\nrms0002terms0003terms0004terms000\n5terms0006terms0007terms0008terms\n0009terms0010terms0011terms0012te\nrms0013terms0014terms0015terms001\n6terms0017terms0018terms0019terms\n0020terms0021terms0022terms0023te\nrms0024terms0025terms0026terms002\n7terms0028terms0029terms0030terms\n0031terms0032terms0033terms0034te\nrms0035terms0036terms0037terms003\n8terms0039terms0040terms0041terms\n0042terms0043terms0044terms0045te\nrms0046terms0047terms0048terms004\n9terms0050terms0051terms0052terms\n0053terms0054terms0055terms0056te\nrms0057terms0058terms0059terms006\n0",
+    "bank_details": "Account holder:\nHolder0001Holder0002Holder0003Holder0\n004Holder0005Holder0006Holder0007Hold\ner0008Holder0009Holder0010Holder0011H\nolder0012\nAccount number:\nAccount0001Account0002Account0003Acc\nount0004Account0005Account0006Account\n0007Account0008Account0009Account001\n0Account0011Account0012\nABA rtn:\nAba0001Aba0002Aba0003Aba0004Aba000\n5Aba0006Aba0007Aba0008Aba0009Aba00\n10Aba0011Aba0012\nWire rtn:\nWire0001Wire0002Wire0003Wire0004Wire\n0005Wire0006Wire0007Wire0008Wire0009\nWire0010Wire0011Wire0012\nExample Bank (fictional)\nReference:\nBank0001Bank0002Bank0003Bank0004Ba\nnk0005Bank0006Bank0007Bank0008Bank\n0009Bank0010Bank0011Bank0012Bank00\n13Bank0014Bank0015Bank0016Bank0017\nBank0018Bank0019Bank0020Bank0021Ba\nnk0022Bank0023Bank0024Bank0025Bank\n0026Bank0027Bank0028Bank0029Bank00\n30Bank0031Bank0032Bank0033Bank0034\nBank0035Bank0036Bank0037Bank0038Ba\nnk0039Bank0040Bank0041Bank0042Bank\n0043Bank0044Bank0045Bank0046Bank00\n47Bank0048Bank0049Bank0050Bank0051\nBank0052Bank0053Bank0054Bank0055Ba\nnk0056Bank0057Bank0058Bank0059Bank\n0060"
+  }
+}

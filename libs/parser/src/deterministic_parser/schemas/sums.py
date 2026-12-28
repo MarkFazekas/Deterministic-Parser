@@ -30,6 +30,11 @@ class ItemAmounts(NamedTuple):
             return self.printed
         return self.unit_cost * self.quantity
 
+    def is_product(self, decimals: int) -> bool:
+        """Tells whether all three are printed and the amount is the unit cost times the quantity."""
+        is_complete = None not in {self.unit_cost, self.quantity, self.amount}
+        return is_complete and _is_rounded(self.printed, self.exact, decimals)
+
 
 class Sums:
     """The items and the total of an invoice, with which the other amounts have to agree."""
@@ -77,7 +82,8 @@ class Sums:
 
 def count_decimals(number: Decimal) -> int:
     """Counts the digits after the decimal point."""
-    _, _, fraction = str(number).partition(".")
+    # Without the format, a very small number would be written with an exponent.
+    _, _, fraction = f"{number:f}".partition(".")
     return len(fraction)
 
 

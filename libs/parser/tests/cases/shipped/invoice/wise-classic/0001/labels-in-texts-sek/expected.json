@@ -1,0 +1,51 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "wise-classic",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "SUBTOTAL 2027-0037",
+    "issue_date": "2027-01-18",
+    "currency": "SEK",
+    "total": "433.50",
+    "currency_symbol": "SEK",
+    "seller_name": "Invoice Paper Works",
+    "seller_address": "BILLED TO desk\nUnit 6, Mill Yard\n27 Placeholder Lane\nExample Bridge\nSample Region 00000\nExample Country",
+    "seller_contact": "Phone: 555-0142\norders@invoicepaper.example.com\nwww.paper-works.example.com",
+    "buyer": "Invoice\nTotal Amount Stationers\nINVOICE NUMBER 12, floor 2\n5 Description Road\nBack entrance\nTest Harbour 00000\nTest Country\nDATE OF ISSUE: 555-0143",
+    "items": [
+      {
+        "description": "Subtotal",
+        "unit_cost": "14.35",
+        "quantity": "12",
+        "amount": "172.20"
+      },
+      {
+        "description": "INVOICE TOTAL SEK\n250.00, on forms",
+        "unit_cost": "0.85",
+        "quantity": "40",
+        "amount": "34.00"
+      },
+      {
+        "description": "Rubber stamp TAX\nUNIT COST 23.60 QTY\n2",
+        "unit_cost": "23.60",
+        "quantity": "2",
+        "amount": "47.20"
+      },
+      {
+        "description": "Form pads with a\ncarbon copy",
+        "unit_cost": "6.05",
+        "quantity": "18",
+        "amount": "108.90"
+      }
+    ],
+    "subtotal": "362.30",
+    "discount": "-15.50",
+    "tax_rate": "25",
+    "tax": "86.70",
+    "terms": "Subtotal and tax are in kronor.\nSUBTOTAL SEK 60.00\nis our smallest order.\nINVOICE TOTAL\nSEK 30.00 is added when late.\nBANK ACCOUNT DETAILS\nPay only to the account below.",
+    "bank_details": "Account holder: Account number: see next\nline\nAccount number: 000000000037\nABA rtn: 000000000\nWire rtn: 000000000\nTERMS: the payer bears all costs.\nAccount holder: Invoice Paper Works\nWire rtn: on request"
+  }
+}
