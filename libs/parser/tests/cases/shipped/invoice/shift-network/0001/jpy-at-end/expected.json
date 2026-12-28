@@ -1,0 +1,55 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "shift-network",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "88106",
+    "issue_date": "2027-10-12",
+    "due_date": "2027-10-31",
+    "seller": "Brightwater Courses",
+    "buyer": "Alex Sample",
+    "items": [
+      {
+        "quantity": "3",
+        "description": "PAPER - ¥310.25",
+        "unit_price": "310.25",
+        "total": "931"
+      },
+      {
+        "quantity": "1.5",
+        "description": "Measured work",
+        "unit_price": "1234.5",
+        "total": "1852"
+      }
+    ],
+    "total": "2783",
+    "payments": [
+      {
+        "payment_date": "2027-10-12",
+        "description": "Cash",
+        "amount": "1000"
+      }
+    ],
+    "total_payments": "1000",
+    "payments_due": [
+      {
+        "due_date": "2027-10-31",
+        "status": "Current",
+        "amount": "1783"
+      }
+    ],
+    "outstanding_balance": "1783",
+    "balance_due": "1783",
+    "currency_symbol": "¥"
+  },
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"¥\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 1
+    }
+  ]
+}
