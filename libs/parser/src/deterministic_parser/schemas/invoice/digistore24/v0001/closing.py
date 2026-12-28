@@ -4,7 +4,7 @@ from itertools import pairwise
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.invoice.digistore24.v0001.dates import parse_date
-from deterministic_parser.schemas.invoice.digistore24.v0001.frame import LINE, can_start
+from deterministic_parser.schemas.invoice.digistore24.v0001.frame import LINE, is_row_place
 from deterministic_parser.schemas.invoice.digistore24.v0001.labels import (
     CONDITIONS,
     SERVICE_DATE,
@@ -69,7 +69,7 @@ def _starts_paragraph(frame: Frame, lines: Sequence[Text], distances: Sequence[f
         if not is_same_page or not frame.follows(before, line, LINE):
             break
         start.append(line)
-    if not can_start(frame, above, first, *distances):
+    if not is_row_place(frame, above, first, *distances):
         return False
     return frame.flow.can_start(above, start, max(distances) * frame.unit)
 

@@ -85,7 +85,7 @@ class Frame:
 
     def follows(self, before: Text, after: Text, *distances: float) -> bool:
         """Tells whether a text can go on here: one of these distances below a line, or on the page after a full one."""
-        if not can_start(self, before, after, *distances):
+        if not is_row_place(self, before, after, *distances):
             return False
         if after.page == before.page:
             return True
@@ -115,8 +115,8 @@ def is_near(distance: float, distances: Sequence[float]) -> bool:
     return any(abs(distance - usual) <= SAME_DISTANCE for usual in distances)
 
 
-def can_start(frame: Frame, before: Text, after: Text, *distances: float) -> bool:
-    """Tells the same as `follows` for a row, whose cells say what it is: it may move to the next page and leave space."""
+def is_row_place(frame: Frame, before: Text, after: Text, *distances: float) -> bool:
+    """Tells whether a row can stand here. Its cells say what it is, so it may start a page after one with room."""
     if after.page == before.page:
         return is_near(frame.measure(before, after), distances)
     is_next = after.page == before.page + 1

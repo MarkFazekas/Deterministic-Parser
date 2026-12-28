@@ -26,6 +26,7 @@
     "begincidrange",
     "begincmap",
     "begincodespacerange",
+    "capsys",
     "cmap",
     "cmapdb",
     "cofemel",

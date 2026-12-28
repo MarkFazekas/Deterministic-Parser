@@ -70,7 +70,8 @@ class Closing:
     def read(self, page_numbers: Sequence[Text], top: Printed, *, has_mark: bool) -> None:
         """Reads the parts that are at their places. The text of a page ends above its number.
 
-        `top` has what the first lines of the document say. The sentence about the tax belongs to a mark in the table; without one it is not certain.
+        `top` has what the first lines of the document say. The sentence about the tax belongs to a mark in the
+        table; without one it is not certain.
         """
         notes = self._lines[: min(self._starts)]
         flow = _measure_flow(self._frame, page_numbers)

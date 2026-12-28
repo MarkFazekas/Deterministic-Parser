@@ -182,7 +182,7 @@ def _read_description(document: Document, frame: Frame, header: Text, lines: Seq
 
 
 def _is_below_header(document: Document, frame: Frame, header: Text, lines: Sequence[Text]) -> bool:
-    """Tells whether the row starts where it must. If it does not fit below the header, all of it moves to a new page."""
+    """Tells whether the row starts where it must. If it does not fit there, all of it moves to a new page."""
     if not lines:
         return False
     number = lines[0].page

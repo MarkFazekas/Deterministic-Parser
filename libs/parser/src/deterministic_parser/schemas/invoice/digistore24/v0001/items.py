@@ -9,7 +9,7 @@ from deterministic_parser.schemas.invoice.digistore24.v0001.amounts import (
     parse_number,
     parse_price,
 )
-from deterministic_parser.schemas.invoice.digistore24.v0001.frame import LINE, ROW_TOP, can_start, is_near
+from deterministic_parser.schemas.invoice.digistore24.v0001.frame import LINE, ROW_TOP, is_near, is_row_place
 from deterministic_parser.schemas.invoice.digistore24.v0001.table import (
     NUMBERS,
     TOTAL_PRICE,
@@ -109,7 +109,7 @@ def _add_first(frame: Frame, rows: Rows, row: Row, lines: tuple[Text, Text]) -> 
         rows.discount.append(row)
         return True
     is_item = _is_first_line(row) and not row.has_label
-    if rows.discount or not is_item or not can_start(frame, *lines, LINE):
+    if rows.discount or not is_item or not is_row_place(frame, *lines, LINE):
         return False
     item = Item([], [], {name: [] for name in NUMBERS})
     item.add(row)

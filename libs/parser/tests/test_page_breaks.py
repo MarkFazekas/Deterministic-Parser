@@ -1,8 +1,9 @@
 """Checks for every schema that it joins no texts over a page break where the page before had room for more.
 
-It needs no code for a new schema, but a case in which a text goes on at the next page. Those that have none are listed. In each case with several pages, a page is opened where a text goes on at the next
-one: what is below that text moves down, or the text on the next page does. Then it is not certain any more that the
-two belong together, so the schema must not join them.
+It needs no code for a new schema, but a case in which a text goes on at the next page. Those that have none are listed.
+In each case with several pages, a page is opened where a text goes on at the next one: what is below that text moves
+down, or the text on the next page does. Then it is not certain any more that the two belong together, so the schema
+must not join them.
 """
 
 from array import array
@@ -34,7 +35,7 @@ if TYPE_CHECKING:
 
 FOLDER = CASES / "shipped"
 SHIPPED = tuple(path for path in PDFS if path.is_relative_to(FOLDER))
-# How far a page is opened, in lines. The notes of Digistore24 have no labels, and more space can be between two of them.
+# How far a page is opened, in lines. The notes of Digistore24 have no labels, and there can be more space between them.
 LINE = 1.2
 LINE_COUNTS = defaultdict(lambda: 4, {"digistore24": 8})
 # These are on every page and are no text that goes on.
@@ -62,7 +63,12 @@ def read(monkeypatch: pytest.MonkeyPatch) -> Read:
     read_field, claim_text = Fields.read, Document.variable_text
     joined: defaultdict[int, Pairs] = defaultdict(list)
 
-    def watch(fields: Fields, name: str, *parts: Text | None, **options: object) -> object:  # noqa: WPS430 -- it needs the list
+    def watch(  # noqa: WPS430 -- it needs the list
+        fields: Fields,
+        name: str,
+        *parts: Text | None,
+        **options: object,
+    ) -> object:
         answer = read_field(fields, name, *parts, **options)
         if answer is not None:
             remember(joined, parts)

@@ -10,7 +10,7 @@ from deterministic_parser.schemas.invoice.digistore24.v0001.frame import (
     SELLER,
     SELLER_START,
     SMALL,
-    can_start,
+    is_row_place,
 )
 from deterministic_parser.schemas.invoice.digistore24.v0001.labels import (
     INVOICE_NUMBER,
@@ -84,7 +84,7 @@ def read_title(document: Document, title: Text) -> Kind | None:
 def read_numbers(document: Document, frame: Frame, lines: Sequence[Text], kind: Kind | None) -> None:
     """Reads the lines from the title to the table: labels with numbers, and the date at the end of the first."""
     title, first, *others = lines
-    if not can_start(frame, title, first, TITLE_TO_NUMBER):
+    if not is_row_place(frame, title, first, TITLE_TO_NUMBER):
         return
     number, *rest = first.cells
     if len(rest) == 1 and frame.reaches_end(rest[0]):

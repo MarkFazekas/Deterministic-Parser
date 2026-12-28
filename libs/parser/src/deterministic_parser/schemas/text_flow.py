@@ -9,8 +9,8 @@ if TYPE_CHECKING:
     from deterministic_parser.schema import Text
 
 # In units of the font size.
-# A browser never leaves the first or the last line of a text alone. So if two lines are left, they move to the next page
-# together, and a full page can end one line early. The lines of all layouts are less than this apart.
+# A browser never leaves the first or the last line of a text alone. So if two lines are left, they move to the next
+# page together, and a full page can end one line early. The lines of all layouts are less than this apart.
 KEPT_SPACE = 2
 # Below a repeated header, a text starts up to 2.6 lower than the header ends.
 LOWEST_START = 3
