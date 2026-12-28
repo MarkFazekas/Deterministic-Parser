@@ -1,0 +1,208 @@
+{
+  "template": "invoice/wise-web/0001",
+  "currency": "GBP",
+  "settings": {
+    "rounding": "at-end",
+    "dateFormat": "DD MMM YYYY"
+  },
+  "purchaseOrder": "PO-5520",
+  "invoiceNumber": "INV-2027-0064",
+  "issueDate": "2027-01-26",
+  "dueDate": "2027-02-09",
+  "companyDetails": "Ribbon and Gift Example Shop",
+  "billTo": "Corner Gift Shop Sample",
+  "items": [
+    {
+      "description": "Paper bags, small",
+      "unitCost": "3.15",
+      "quantity": "2"
+    },
+    {
+      "description": "Paper bags, large",
+      "unitCost": "10.50",
+      "quantity": "7"
+    },
+    {
+      "description": "Gift boxes, square",
+      "unitCost": "6.85",
+      "quantity": "3"
+    },
+    {
+      "description": "Gift boxes, long",
+      "unitCost": "13.20",
+      "quantity": "8"
+    },
+    {
+      "description": "Ribbon, red",
+      "unitCost": "9.55",
+      "quantity": "4"
+    },
+    {
+      "description": "Ribbon, green",
+      "unitCost": "5.90",
+      "quantity": "9"
+    },
+    {
+      "description": "Tissue paper, white",
+      "unitCost": "12.25",
+      "quantity": "5"
+    },
+    {
+      "description": "Tissue paper, blue",
+      "unitCost": "8.60",
+      "quantity": "10"
+    },
+    {
+      "description": "Labels, round",
+      "unitCost": "4.95",
+      "quantity": "6"
+    },
+    {
+      "description": "Labels, oval",
+      "unitCost": "11.30",
+      "quantity": "2"
+    },
+    {
+      "description": "String, natural",
+      "unitCost": "7.65",
+      "quantity": "7"
+    },
+    {
+      "description": "String, waxed",
+      "unitCost": "3.00",
+      "quantity": "3"
+    },
+    {
+      "description": "Envelopes, small",
+      "unitCost": "10.35",
+      "quantity": "8"
+    },
+    {
+      "description": "Envelopes, large",
+      "unitCost": "6.70",
+      "quantity": "4"
+    },
+    {
+      "description": "Postcards, plain",
+      "unitCost": "13.05",
+      "quantity": "9"
+    },
+    {
+      "description": "Postcards, folded",
+      "unitCost": "9.45",
+      "quantity": "5"
+    },
+    {
+      "description": "Stickers, gold",
+      "unitCost": "5.75",
+      "quantity": "10"
+    },
+    {
+      "description": "Stickers, silver",
+      "unitCost": "12.10",
+      "quantity": "6"
+    },
+    {
+      "description": "Tape, clear",
+      "unitCost": "8.45",
+      "quantity": "2"
+    },
+    {
+      "description": "Tape, printed",
+      "unitCost": "4.80",
+      "quantity": "7"
+    },
+    {
+      "description": "Boxes for bottles",
+      "unitCost": "11.15",
+      "quantity": "3"
+    },
+    {
+      "description": "Boxes for cups",
+      "unitCost": "7.50",
+      "quantity": "8"
+    },
+    {
+      "description": "Paper wool",
+      "unitCost": "3.85",
+      "quantity": "4"
+    },
+    {
+      "description": "Shipping tubes",
+      "unitCost": "10.20",
+      "quantity": "9"
+    },
+    {
+      "description": "Name tags",
+      "unitCost": "6.55",
+      "quantity": "5"
+    },
+    {
+      "description": "Wooden pegs",
+      "unitCost": "13.90",
+      "quantity": "10"
+    },
+    {
+      "description": "Wax seals",
+      "unitCost": "9.25",
+      "quantity": "6"
+    },
+    {
+      "description": "Stamps, floral",
+      "unitCost": "5.60",
+      "quantity": "2"
+    },
+    {
+      "description": "Ink pads, black",
+      "unitCost": "12.95",
+      "quantity": "7"
+    },
+    {
+      "description": "Ink pads, brown",
+      "unitCost": "8.30",
+      "quantity": "3"
+    },
+    {
+      "description": "Pens, black",
+      "unitCost": "4.65",
+      "quantity": "8"
+    },
+    {
+      "description": "Pens, silver",
+      "unitCost": "11.00",
+      "quantity": "4"
+    },
+    {
+      "description": "Glue sticks",
+      "unitCost": "7.35",
+      "quantity": "9"
+    },
+    {
+      "description": "Glue dots",
+      "unitCost": "3.70",
+      "quantity": "5"
+    },
+    {
+      "description": "Foam sheets",
+      "unitCost": "10.05",
+      "quantity": "10"
+    },
+    {
+      "description": "Cork sheets",
+      "unitCost": "6.40",
+      "quantity": "6"
+    },
+    {
+      "description": "Gift tags, star",
+      "unitCost": "13.75",
+      "quantity": "2"
+    },
+    {
+      "description": "Delivery to the shop",
+      "unitCost": "18.40",
+      "quantity": "1"
+    }
+  ],
+  "taxRate": "20",
+  "bankDetails": "Example Bank (fictional)\nAccount number: 000000000064"
+}

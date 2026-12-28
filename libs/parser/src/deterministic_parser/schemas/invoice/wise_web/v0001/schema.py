@@ -5,14 +5,13 @@ totals, and the bank details.
 """
 
 from decimal import Decimal  # noqa: TC003 -- Pydantic needs it at run time
-from functools import partial
-from itertools import takewhile
 from typing import TYPE_CHECKING
 
 from pydantic import BaseModel
 
 from deterministic_parser.schema import Schema
 from deterministic_parser.schemas.invoice.document_type import Invoice
+from deterministic_parser.schemas.invoice.wise_web.v0001.browser import find_browser_lines
 from deterministic_parser.schemas.invoice.wise_web.v0001.closing import BANK_DETAILS, TERMS, read_closing
 from deterministic_parser.schemas.invoice.wise_web.v0001.table import COLUMNS, find_table, read_header, read_items
 from deterministic_parser.schemas.invoice.wise_web.v0001.top import TOP_LABELS, read_top
@@ -21,8 +20,8 @@ from deterministic_parser.schemas.invoice.wise_web.v0001.totals import (
     find_rows,
     find_total,
     has_unknown_labels,
-    is_above_totals,
     read_totals,
+    split_lines,
 )
 
 if TYPE_CHECKING:
@@ -62,18 +61,18 @@ class WiseWebData(Invoice):
 
 def read(document: Document) -> None:
     """Reads the invoice from top to bottom."""
-    table = find_table(document.pages)
-    labels = read_top(document, table)
-    lines = read_header(document, table)
-    is_item = partial(is_above_totals, table)
-    item_lines = list(takewhile(is_item, lines))
-    closing = lines[len(item_lines) :]
+    browser_lines = find_browser_lines(document.pages)
+    pages = list(map(browser_lines.leave_out, document.pages))
+    table = find_table(pages)
+    browser_lines.claim(document, table)
+    labels = read_top(document, table, pages)
+    lines = read_header(document, table, pages)
+    item_lines, closing = split_lines(table, lines)
     items = read_items(document, table, item_lines, labels)
-    total = find_total(closing, table)
-    rows = find_rows(closing, total, table)
+    total = find_total(closing)
+    rows = find_rows(closing, total)
     read_totals(document, rows, total, items)
-    is_foreign = has_unknown_labels(rows, total)
-    read_closing(document, table, closing, total, is_foreign=is_foreign)
+    read_closing(document, closing, total, is_foreign=has_unknown_labels(rows, total))
 
 
 LABELS = (*TOP_LABELS, *COLUMNS, *TOTAL_LABELS, TERMS, BANK_DETAILS)

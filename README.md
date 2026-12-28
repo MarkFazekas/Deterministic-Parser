@@ -260,6 +260,10 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 
 `invoice/shift-network/0001` copies the invoice that The Shift Network sends by e-mail for its online courses, on A4. The seller is a field like the client. A discount is an item with a negative `unitCost`, and a sales tax is an item of its own, as in the original. `payments` lists what has been paid; the balance is calculated. The only setting is `rounding`, as in Wise Classic. [Standard](libs/generator/templates/invoice/shift-network/0001/samples/standard/input.json) is an example.
 
+### Purchase Confirmed
+
+`invoice/purchase-confirmed/0001` copies the receipt "Your purchase is confirmed" that the buyer of an online course gets by email, on A4. The originals do not name the software behind it. The seller is a field, so any company can use it. A receipt has one `productName` with a `price`. The discount of a coupon is an amount (`discount`) or a percentage (`discountRate`), and a `taxRate` adds a line for the tax. It has no settings. [Standard](libs/generator/templates/invoice/purchase-confirmed/0001/samples/standard/input.json) is an example.
+
 ### For scripts and AI
 
 `schema <template>` prints the input schema as [JSON Schema](https://json-schema.org/) 2020-12, with the meaning, the format and the default of every field. JSON Schema cannot express every rule. The descriptions name the others, so a file that matches the JSON Schema can still be invalid; `validate` decides.
@@ -339,7 +343,7 @@ These commands check the whole workspace and load the machine heavily:
 
 The tests of the renderer, the CLI and the UI need the Chromium of the [setup](#set-up). In the browser tests, import `test` from `apps/generator-ui-e2e/src/test.ts`: it fails any test whose page contacts another origin, leaves something in the browser or reports an error. A test that asks for the fixture `renderServer` gets a running one, which its page may contact and whose address it may store. The parser page has a guard of its own in `apps/parser-ui-e2e/src/test.ts`, with the fixtures `service`, the real one, and `preparedService`, whose prepared answers show the statuses that the schemas cannot bring about yet.
 
-`npx nx test parser` checks one project. The Python lint configuration is in `pyproject.toml` and `.flake8`; it is taken over from [ApplicantFilterSystemO](https://github.com/MarkFazekas/ApplicantFilterSystemO/tree/main/manager_backend). `uv run ruff format .` formats the Python code. flake8 checks the spelling of names too: add a new correct word to `whitelist.txt`.
+`npx nx test parser` checks one project. pytest runs two tests at a time in each Python project, and as many as there are cores in CI, where the tests are also divided between the parts of the job `python`; `python-coverage` then checks the coverage of all parts together. To choose another number, set `PYTEST_ADDOPTS=--numprocesses=4`, or 0 for a debugger. A test must therefore not depend on another one, on a fixed port or on the machine being idle. The Python lint configuration is in `pyproject.toml` and `.flake8`; it is taken over from [ApplicantFilterSystemO](https://github.com/MarkFazekas/ApplicantFilterSystemO/tree/main/manager_backend). `uv run ruff format .` formats the Python code. flake8 checks the spelling of names too: add a new correct word to `whitelist.txt`.
 
 Lint only through Nx: `npm run lint`, or `npx nx lint generator-core` for one project. Plain `eslint` can silently skip the boundary rule.
 

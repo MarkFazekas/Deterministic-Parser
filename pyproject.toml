@@ -30,6 +30,8 @@ dev = [
     "pypdf[crypto]==7.4.2",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
+    "pytest-split==0.11.0",
+    "pytest-xdist==3.9.0",
 ]
 
 [tool.uv]
@@ -46,6 +48,8 @@ deterministic-parser-api = { workspace = true }
 [tool.pytest.ini_options]
 # Warnings are errors, so that a deprecation surfaces before the version that removes the feature.
 filterwarnings = ["error"]
+# Two tests at a time leave the machine usable; CI asks for one on each core.
+addopts = ["--numprocesses=2"]
 strict = true
 # The tests of the service use the PDFs that the tests of the parser make.
 pythonpath = ["libs/parser/tests"]

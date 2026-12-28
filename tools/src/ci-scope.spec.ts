@@ -21,7 +21,7 @@ describe('decideScope', () => {
     expect(decideScope([], ['parser'])).toStrictEqual({
       typescript: [],
       python: [],
-      skip: ['typescript', 'python', 'cli-e2e', 'ui-e2e', 'parser-ui-e2e'],
+      skip: ['typescript', 'python', 'python-coverage', 'cli-e2e', 'ui-e2e', 'parser-ui-e2e'],
     });
   });
 
@@ -31,7 +31,7 @@ describe('decideScope', () => {
     expect(decideScope(affected, ['parser'])).toStrictEqual({
       typescript: ['generator-core', 'generator-cli-e2e', 'generator-ui-e2e'],
       python: [],
-      skip: ['python', 'parser-ui-e2e'],
+      skip: ['python', 'python-coverage', 'parser-ui-e2e'],
     });
   });
 

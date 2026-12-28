@@ -57,7 +57,7 @@ export function decideScope(
     python,
     skip: [
       ...(typescript.length === 0 ? ['typescript'] : []),
-      ...(python.length === 0 ? ['python'] : []),
+      ...(python.length === 0 ? ['python', 'python-coverage'] : []),
       ...idleJobs.map(([job]) => job),
     ],
   };
