@@ -4,7 +4,7 @@
   "sourceRoot": "apps/parser-ui-e2e/src",
   "projectType": "application",
   "tags": ["type:parser-e2e"],
-  "implicitDependencies": ["parser-api", "site"],
+  "implicitDependencies": ["parser-api", "parser-ui"],
   "targets": {
     "typecheck": {
       "executor": "nx:run-commands",
@@ -13,6 +13,7 @@
     "e2e": {
       "executor": "nx:run-commands",
       "dependsOn": ["site:build"],
+      "inputs": ["default", "^default", "{workspaceRoot}/apps/site/**/*"],
       "options": {
         "parallel": false,
         "commands": ["uv sync --locked", "playwright test -c {projectRoot}/playwright.config.mts"]

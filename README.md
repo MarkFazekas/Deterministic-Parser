@@ -308,6 +308,16 @@ To add an app, change only `apps/site` (copy the build in `project.json`, link i
 
 ## Check a change
 
+Before a push, check only the project that you changed. The [push hook](#dev-loop) checks privacy, and CI does the rest:
+
+```sh
+npx nx run-many -t lint typecheck test -p generator-core
+```
+
+In a pull request, CI runs the projects and end-to-end tests that the change can affect, by the project graph and the `inputs` in each `project.json`; `node tools/src/print-ci-scope.ts origin/main` prints them for your commits. A file that no project knows makes everything run, and so does a push to `main`.
+
+These commands check the whole workspace and load the machine heavily:
+
 | Command                | What it does                                                          |
 | ---------------------- | --------------------------------------------------------------------- |
 | `npm run check`        | Everything below but `e2e`; CI also scans the git history for secrets |

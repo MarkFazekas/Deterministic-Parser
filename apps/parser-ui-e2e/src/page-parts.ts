@@ -40,6 +40,29 @@ export async function dropFiles(page: Page, target: Locator, ...names: readonly 
   await target.dispatchEvent('drop', { dataTransfer: transfer });
 }
 
+/** Holds back the requests of one method to a service, like a busy one would, until the test lets them go on. */
+export async function holdRequests(
+  page: Page,
+  address: string,
+  method: 'GET' | 'POST',
+): Promise<{ readonly arrived: Promise<undefined>; readonly release: () => void }> {
+  const arrival = Promise.withResolvers<undefined>();
+  const gate = Promise.withResolvers<undefined>();
+  await page.route(`${address}/**`, async (route) => {
+    if (route.request().method() === method) {
+      arrival.resolve(undefined);
+      await gate.promise;
+    }
+    await route.fallback();
+  });
+  return {
+    arrived: arrival.promise,
+    release: () => {
+      gate.resolve(undefined);
+    },
+  };
+}
+
 /** What the page says about the PDF. */
 export function outcome(page: Page): Locator {
   return page.getByRole('region', { name: 'Your PDF' }).getByRole('status');
