@@ -113,6 +113,10 @@ header {
   margin-right: 10pt;
 }
 
+.address {
+  padding-bottom: 7.4pt; /* What four lines leave before the client; a longer address keeps it too. */
+}
+
 .client {
   padding-bottom: 10pt; /* Before the table, also after a long address. */
 }
@@ -144,6 +148,12 @@ header {
   grid-template-columns: 182.7pt 294.5pt;
   align-items: start;
   padding-left: 67.1pt;
+}
+
+/* The longest numbers take space from the column with the number and the date, and only then break. */
+.items {
+  grid-template-columns: minmax(0, 182.7pt) minmax(294.5pt, min-content);
+  width: 544.3pt;
 }
 
 h1 {
@@ -204,8 +214,8 @@ td:first-child {
   text-align: left;
 }
 
-/* The heading of the description may break, so that this column can make room for the longest numbers. */
-th:nth-child(n + 2) {
+/* No heading breaks inside a word. */
+th {
   overflow-wrap: normal;
 }
 
@@ -233,11 +243,11 @@ tr + tr td {
   border-top: 2.25pt solid #fff;
 }
 
-/* A number stays on one line up to these widths, which together leave some room for the description. */
+/* A number stays on one line up to these widths, which leave room for the number and the date beside the table. */
 td span {
   display: inline-block;
   width: max-content;
-  max-width: 76pt;
+  max-width: 96pt;
   overflow-wrap: break-word;
 }
 
@@ -246,7 +256,7 @@ td:nth-child(3) span {
 }
 
 td:last-child span {
-  max-width: 90pt;
+  max-width: 120pt;
 }
 
 td:nth-child(3),

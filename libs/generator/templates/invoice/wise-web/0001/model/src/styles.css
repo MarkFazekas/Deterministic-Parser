@@ -136,6 +136,11 @@ td {
   white-space: nowrap;
 }
 
+/* These columns are wide enough for a clear gap between two long numbers. */
+td:nth-child(n + 3) {
+  padding-left: 3.4mm;
+}
+
 td:first-child {
   padding-left: 0;
   text-align: left;
@@ -157,14 +162,20 @@ td span {
   line-height: 10.5pt;
 }
 
+/* The rule moves to the next page with the totals. */
+hr {
+  padding-bottom: 8.8mm;
+  border: 0 solid #5c7078;
+  border-top-width: 0.3mm;
+  break-after: avoid;
+}
+
 /* Beside long terms the totals keep their own height, as in the original, and so stay together. */
 .summary {
   display: grid;
   grid-template-columns: 1fr minmax(56mm, max-content);
   column-gap: 6mm;
   align-items: start;
-  padding-top: 8.8mm;
-  border-top: 0.3mm solid #5c7078;
 }
 
 .totals {
