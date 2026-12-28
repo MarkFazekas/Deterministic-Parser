@@ -32,10 +32,15 @@ TOTAL = Label("total", "INVOICE TOTAL")
 TOTAL_LABELS = (*ROWS.values(), TOTAL)
 
 
-def read_totals(document: Document, closing: Closing, items: Sequence[ItemAmounts]) -> None:
+def read_totals(
+    document: Document,
+    closing: Closing,
+    items: Sequence[ItemAmounts],
+    *,
+    is_foreign: bool,
+) -> None:
     """Reads the rows and the total, and warns if the amounts do not add up."""
     total = closing.total
-    is_foreign = _is_foreign(closing)
     names = _guess_names(closing) if is_foreign else _find_names(closing)
     amounts = _understand(closing, names)
     sums = Sums(items, total.money.amount, closing.style.decimals)
@@ -51,13 +56,6 @@ def read_totals(document: Document, closing: Closing, items: Sequence[ItemAmount
         _read_total(document, total)
     for mistake in mistakes:
         document.warn("amounts_do_not_add_up", mistake)
-
-
-def _is_foreign(closing: Closing) -> bool:
-    """Tells whether not a single label is known, as in a document in another language."""
-    printed = [closing.total.label.text]
-    printed.extend(row.label.text for row in closing.rows)
-    return not any(label.resembles(text) for label in TOTAL_LABELS for text in printed)
 
 
 def _find_names(closing: Closing) -> list[str]:

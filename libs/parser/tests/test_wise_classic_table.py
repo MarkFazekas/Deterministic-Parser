@@ -4,7 +4,7 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from wise_classic import PLAIN, list_leftovers, read_complete, read_fields, read_incomplete
+from wise_classic import PLAIN, change_chair, list_leftovers, read_complete, read_fields, read_incomplete
 
 if TYPE_CHECKING:
     from made_classic_invoices import ClassicInvoice, ExtraText
@@ -14,10 +14,6 @@ CHAIR_NUMBERS = ("$40.00", "2", "$80.00")
 # The lines of a description that ends at the end of the first page, and of one that fills the second page.
 FULL_PAGE = ("Part\n" * 29).strip()
 WHOLE_PAGE = ("More\n" * 47).strip()
-
-
-def change_chair(*numbers: str, description: str = "Garden chair") -> ClassicInvoice:
-    return replace(PLAIN, items=((description, *numbers), CUSHION))
 
 
 def read_descriptions(invoice: ClassicInvoice) -> list[str | None]:
@@ -68,23 +64,6 @@ def test_wrong_amount_causes_a_warning() -> None:
     answer = read_complete(change_chair("$40.00", "3", "$80.00"))
 
     assert "The amount of item 1 is not" in answer.warnings[-1].message
-
-
-def test_number_in_two_lines() -> None:
-    changed = change_chair("$40.00", "2", "$8\n0.00")
-
-    assert read_fields(changed) == read_fields(change_chair(*CHAIR_NUMBERS))
-
-
-@pytest.mark.parametrize(
-    ("quantity", "amount"),
-    [("2", "$80\n5.00"), ("2\n5", "$80.00")],
-)
-def test_two_lines_that_are_not_one_number(quantity: str, amount: str) -> None:
-    printed = f"$40.00\n{quantity}\n{amount}".split("\n")
-    leftovers = list_leftovers(change_chair("$40.00", quantity, amount))
-
-    assert sorted(leftovers) == sorted(printed)
 
 
 @pytest.mark.parametrize(

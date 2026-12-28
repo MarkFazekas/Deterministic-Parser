@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, NamedTuple
 from deterministic_parser.schema import SchemaError
 from deterministic_parser.schemas.invoice.wise_classic.v0001.amounts import find_style, parse_signed_money
 from deterministic_parser.schemas.invoice.wise_classic.v0001.blocks import is_at, take_block
+from deterministic_parser.schemas.invoice.wise_classic.v0001.runs import Run
 from deterministic_parser.schemas.invoice.wise_classic.v0001.words import is_single, join_lines, split_at_gaps
 
 if TYPE_CHECKING:
@@ -21,6 +22,9 @@ ROW_DISTANCE = (1.76, 0.18)
 LABEL_DISTANCE = (2.92, 0.25)
 # From the label to the total, and between its lines if it is very long.
 TOTAL_DISTANCES = ((3.63, 0.22), (3.15, 0.2))
+
+# The largest space left of a full line of the total: less than one of its large digits.
+FULL_LINE = 1.4
 
 
 class Row(NamedTuple):
@@ -112,8 +116,11 @@ def _find_total(frame: Frame, last_row: Row, sides: Sequence[Text]) -> Total | N
     aligned = [side for side in others if _is_at_the_end(frame, side)]
     large = list(filter(frame.is_large, aligned))
     lines = take_block(frame, label, large, TOTAL_DISTANCES)
+    # It only goes on in the next line if a line has no more space for a digit.
+    end = frame.middle + FULL_LINE * frame.unit
+    is_whole = Run(lines).has_full_lines(end)
     money = parse_signed_money(join_lines(lines))
-    return Total(label, lines, money) if money else None
+    return Total(label, lines, money) if money and is_whole else None
 
 
 def _is_at_the_end(frame: Frame, text: Text) -> bool:

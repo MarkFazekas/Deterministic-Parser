@@ -26,6 +26,8 @@ AMOUNT = "amount"
 NUMBERS = (UNIT_COST, QUANTITY, AMOUNT)
 # In units of the usual font size, from the top of the page: where the first text below a repeated header starts.
 BELOW_HEADER = 12
+# The space that a full line leaves: that between two columns, and less than one more digit.
+FULL_LINE = 1
 
 
 class Item(NamedTuple):
@@ -57,6 +59,8 @@ class Table:
         self._frame = frame
         self._left = header.left
         self._rights = header.rights
+        # Where the space of each number starts: right of the column before it.
+        self._starts = (header.labels[0].right, *header.rights)
 
     def find_items(self, pages: Iterable[Sequence[Text]]) -> list[Item]:
         """Finds the items in the lines below the header of each page."""
@@ -77,12 +81,9 @@ class Table:
         descriptions = [row[0] for row in rows]
         texts = self._frame.take_aligned(descriptions, self._left)
         numbers = {}
-        for column, name in enumerate(NUMBERS, start=1):
-            right = self._rights[column - 1]
-            cells = filter(None, (row[column] for row in rows))
-            aligned = [cell for cell in cells if self._frame.is_same(cell.right, right)]
-            single = list(filter(is_single, aligned))
-            numbers[name] = group_lines(self._frame, single)
+        for column, name in enumerate(NUMBERS):
+            cells = filter(None, (row[column + 1] for row in rows))
+            numbers[name] = self._find_numbers(cells, column)
         return PageRuns(group_lines(self._frame, texts), numbers)
 
     def _split(self, line: Text) -> tuple[Text, ...]:
@@ -100,6 +101,15 @@ class Table:
         if description and self._frame.is_same(description[-1].right, unit_cost_right):
             unit_cost.append(description.pop())
         return row.pick(description), row.pick(unit_cost), quantity, amount
+
+    def _find_numbers(self, cells: Iterable[Text], column: int) -> list[Run]:
+        """Finds the numbers of a column. One only goes on in the next line if its line has no more space."""
+        right = self._rights[column]
+        aligned = [cell for cell in cells if self._frame.is_same(cell.right, right)]
+        runs = group_lines(self._frame, list(filter(is_single, aligned)))
+        # Up to here a full line reaches to the left.
+        end = self._starts[column] + FULL_LINE * self._frame.unit
+        return [run for run in runs if run.has_full_lines(end)]
 
     def _match(self, runs: PageRuns) -> tuple[list[Item], int]:
         """Finds the items of a page, and the place of the first description that belongs to one of them.
@@ -125,9 +135,7 @@ class Table:
         numbers = {}
         for name in NUMBERS:
             for run in runs.numbers[name]:
-                # In a broken item, all numbers start at its top.
-                is_at_top = self._frame.is_same(run.top, amount.top)
-                if is_at_top or is_centered(self._frame, run, amount.center):
+                if is_centered(self._frame, run, amount.center):
                     numbers[name] = run
         return numbers
 

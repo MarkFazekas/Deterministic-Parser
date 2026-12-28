@@ -4,13 +4,13 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from wise_classic import PLAIN, UNKNOWN, list_leftovers, read_complete, read_fields, read_incomplete
+from wise_classic import FOREIGN, PLAIN, list_leftovers, read_complete, read_fields, read_incomplete
 
 if TYPE_CHECKING:
     from made_classic_invoices import ClassicInvoice
 
 SUBTOTAL, DISCOUNT, RATE, TAX = PLAIN.rows
-UNKNOWN_ROWS = UNKNOWN.rows
+UNKNOWN_ROWS = FOREIGN.rows
 WRONG_DECIMALS = ("$8", "$8.2", "$8.250", "$.25", "$ .25", "$8,25")
 WRONG_SYMBOLS = ("8.25", "$ 8.25", "$8.25 CR", "No$8.25", "CHF 8.25", "$-8.25")
 
@@ -121,29 +121,31 @@ def test_wrong_total_causes_a_warning() -> None:
     assert answer.warnings[-1].message == "The amounts do not add up to the total."
 
 
-def test_total_in_two_lines() -> None:
-    changed = replace(PLAIN, total=("INVOICE TOTAL", "$90", ".75"))
+@pytest.mark.parametrize("line", [".75", "1.75", "0"])
+def test_total_goes_on_only_if_its_line_is_full(line: str) -> None:
+    changed = replace(PLAIN, total=("INVOICE TOTAL", "$90", line))
 
-    assert read_fields(changed) == read_fields(PLAIN)
+    assert read_incomplete(changed).failure == "SchemaError: The total is missing"
 
 
-def test_two_lines_that_are_not_one_total() -> None:
-    changed = replace(PLAIN, total=("INVOICE TOTAL", "$90", "1.75"))
+def test_unknown_rows_beside_known_labels() -> None:
+    changed = replace(PLAIN, rows=UNKNOWN_ROWS, total=FOREIGN.total)
+    printed = [text for row in UNKNOWN_ROWS for text in row]
 
-    assert list_leftovers(changed) == ["INVOICE TOTAL", "$90", "1.75"]
+    assert list_leftovers(changed) == [*printed, *FOREIGN.total]
 
 
 def test_unknown_labels_are_read_by_their_sum() -> None:
-    assert read_fields(UNKNOWN) == read_fields(PLAIN)
+    assert read_fields(FOREIGN) == read_fields(PLAIN)
 
 
 @pytest.mark.parametrize(
     "changed",
     [
-        replace(UNKNOWN, total=("TO PAY", "$91.75")),
-        replace(UNKNOWN, rows=(*UNKNOWN_ROWS[:3], ("PAID", "-$8.25"))),
-        replace(UNKNOWN, rows=(*UNKNOWN_ROWS, ("PAID", "$0.00"))),
-        replace(UNKNOWN, rows=UNKNOWN_ROWS[:2]),
+        replace(FOREIGN, total=("TO PAY", "$91.75")),
+        replace(FOREIGN, rows=(*UNKNOWN_ROWS[:3], ("PAID", "-$8.25"))),
+        replace(FOREIGN, rows=(*UNKNOWN_ROWS, ("PAID", "$0.00"))),
+        replace(FOREIGN, rows=UNKNOWN_ROWS[:2]),
     ],
     ids=["wrong sum", "other row", "additional row", "missing rows"],
 )

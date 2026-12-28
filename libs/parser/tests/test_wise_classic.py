@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 from made_classic_invoices import ClassicInvoice, ExtraText
-from wise_classic import PLAIN, UNKNOWN, list_leftovers, read_complete, read_fields, read_incomplete
+from wise_classic import FOREIGN, PLAIN, list_leftovers, read_complete, read_fields, read_incomplete
 
 BANNER = "Send money abroad with Wise."
 
@@ -193,6 +193,35 @@ def test_label_with_another_meaning_is_a_leftover(changed: ClassicInvoice, label
     assert list_leftovers(changed)[0] == label
 
 
+@pytest.mark.parametrize("number", [("INVOICE NUMBER", "A-17"), ("INVOICE NUMBER", "A-17", "B-18")])
+def test_text_below_the_number_is_a_leftover(number: tuple[str, ...]) -> None:
+    # One line below the number. The date stays at its place, while a longer number would move it.
+    top = 351.7 + 13.2 * len(number)
+    extra = (70, top, "PAID", 10)
+    changed = replace(PLAIN, number=number, extra=(extra,))
+
+    assert "PAID" in list_leftovers(changed)
+
+
+def test_long_number_moves_the_date() -> None:
+    fields = read_fields(replace(PLAIN, number=("INVOICE NUMBER", "A-17", "B-18", "C-19")))
+
+    assert fields["invoice_number"] == "A-17\nB-18\nC-19"
+    assert fields["issue_date"] == "2026-12-27"
+
+
+def test_english_document_of_another_kind() -> None:
+    changed = replace(
+        PLAIN,
+        title="Quote",
+        buyer=("SHIP TO", *PLAIN.buyer[1:]),
+        number=("ORDER NUMBER", "A-17"),
+        day=("VALID UNTIL", "12/27/2026"),
+    )
+
+    assert {"Quote", "SHIP TO", "ORDER NUMBER", "VALID UNTIL"} <= set(list_leftovers(changed))
+
+
 def test_swapped_labels_are_leftovers() -> None:
     changed = replace(PLAIN, number=("DATE OF ISSUE", "A-17"), day=("INVOICE NUMBER", "12/27/2026"))
 
@@ -200,23 +229,27 @@ def test_swapped_labels_are_leftovers() -> None:
 
 
 def test_document_in_another_language() -> None:
-    foreign = replace(
-        PLAIN,
-        title="Bill",
-        buyer=("CUSTOMER", *PLAIN.buyer[1:]),
-        number=("REFERENCE", "A-17"),
-        day=("ISSUED", "12/27/2026"),
-        header=(("", "", "", ""), ("ARTICLE", "PRICE", "COUNT", "SUM")),
-        rows=UNKNOWN.rows,
-        total=UNKNOWN.total,
-        terms=("CONDITIONS", *PLAIN.terms[1:]),
-        bank=("ACCOUNT", *PLAIN.bank[1:]),
-    )
-    answer = read_complete(foreign)
+    answer = read_complete(FOREIGN)
 
     assert answer.data == read_complete(PLAIN).data
     codes = [warning.code for warning in answer.warnings]
     assert codes.count("unknown_label") == 15
+
+
+@pytest.mark.parametrize(
+    "known",
+    [
+        replace(FOREIGN, header=PLAIN.header),
+        replace(FOREIGN, rows=PLAIN.rows),
+        replace(FOREIGN, terms=PLAIN.terms),
+        replace(FOREIGN, bank=PLAIN.bank),
+    ],
+    ids=["table", "totals", "terms", "bank details"],
+)
+def test_one_known_label_tells_the_language(known: ClassicInvoice) -> None:
+    leftovers = list_leftovers(known)
+
+    assert {"Bill", "CUSTOMER", "REFERENCE", "ISSUED"} <= set(leftovers)
 
 
 @pytest.mark.parametrize(

@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from deterministic_parser.schema import Document, Text
     from deterministic_parser.schemas.invoice.wise_classic.v0001.frame import Frame
     from deterministic_parser.schemas.invoice.wise_classic.v0001.header import Header
+    from deterministic_parser.schemas.invoice.wise_classic.v0001.pages import Parts
 
 TITLE = Label("title", "Invoice")
 BUYER = Label("buyer", "BILLED TO")
@@ -40,7 +41,7 @@ NAME_HEIGHT = (10.46, 0.25)
 BUYER_DISTANCES = ((1.55, 0.17), ADDRESS_LINE)
 BELOW_TITLE = (3.53, 0.17)
 DETAIL_DISTANCES = ((1.83, 0.17), WRAPPED)
-# From the label of the number, or from the last line of a long number, to the label of the date.
+# To the label of the date, from the label of an empty number or from the last line of the number.
 BETWEEN_LABELS = (5.4, 0.17)
 ABOVE_DATE = (3.76, 0.35)
 
@@ -52,36 +53,23 @@ class Block(NamedTuple):
     lines: Sequence[Text]
 
 
-class Blocks(NamedTuple):
-    """The three blocks with labels, as far as they are at their place."""
-
-    buyer: Block | None
-    number: Block | None
-    day: Block | None
-
-    def is_foreign(self, title: Text) -> bool:
-        """Tells whether not a single label is known, as in a document in another language."""
-        printed = [title.text]
-        printed.extend(block.label.text for block in self if block)
-        return not any(label.resembles(text) for label in TOP_LABELS for text in printed)
-
-
 def read_top(
     document: Document,
     frame: Frame,
     header: Header,
-    above: Sequence[Text],
-    beside: Sequence[Text],
+    parts: Parts,
+    *,
+    is_foreign: bool,
 ) -> None:
     """Reads the lines above the table and those beside it."""
+    beside = parts.table[0]
     sides = [frame.cut_before(line, header.left)[0] for line in beside]
     details = frame.take_aligned(sides, frame.left)
     number, day = _find_details(frame, header.title, details)
-    buyer = _find_buyer(frame, above)
-    is_foreign = Blocks(buyer, number, day).is_foreign(header.title)
+    buyer = _find_buyer(frame, parts.above)
     _claim_label(document, header.title, TITLE, is_foreign=is_foreign)
     if buyer:
-        _read_seller(document, frame, above, buyer.label)
+        _read_seller(document, frame, parts.above, buyer.label)
         if _claim_label(document, buyer.label, BUYER, is_foreign=is_foreign):
             document.data.read("buyer", *buyer.lines)
     if number and _claim_label(document, number.label, INVOICE_NUMBER, is_foreign=is_foreign):
@@ -120,11 +108,12 @@ def _find_details(
     day = _take_detail(frame, below[end:])
     if not is_at(frame.measure(title, number.label), BELOW_TITLE):
         return None, None
-    is_near = is_at(frame.measure(number.label, day.label), BETWEEN_LABELS)
-    if number.lines and not is_near:
-        last = number.lines[-1]
-        is_near = is_at(frame.measure(last, day.label), ABOVE_DATE)
-    return number, day if is_near else None
+    # A longer number moves the date. If the date has not moved, the last line is no part of the number.
+    last, distance = number.label, BETWEEN_LABELS
+    if number.lines:
+        last, distance = number.lines[-1], ABOVE_DATE
+    is_near = is_at(frame.measure(last, day.label), distance)
+    return (number, day) if is_near else (None, None)
 
 
 def _take_detail(frame: Frame, lines: Sequence[Text]) -> Block:

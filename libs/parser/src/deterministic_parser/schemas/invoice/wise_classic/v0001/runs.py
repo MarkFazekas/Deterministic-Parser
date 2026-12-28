@@ -36,6 +36,11 @@ class Run(NamedTuple):
         """The middle between the top and the bottom edge."""
         return (self.top + self.lines[-1].bottom) / 2
 
+    def has_full_lines(self, end: float) -> bool:
+        """Tells whether all lines but the last one reach to the left as far as an edge."""
+        lefts = [line.left for line in self.lines[:-1]]
+        return max(lefts, default=end) <= end
+
 
 class Gap(NamedTuple):
     """The space between the middles of the items above and below another one."""
