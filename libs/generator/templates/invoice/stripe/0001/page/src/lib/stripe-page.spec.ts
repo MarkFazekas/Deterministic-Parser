@@ -1,11 +1,10 @@
 import { OpenForm } from '@generator/form/testing';
-import { stripe0001 } from '@generator/invoice-stripe-0001-model';
 import { expect, it } from 'vitest';
 
-import { StripePage } from './stripe-page';
+import { stripe0001Form } from '../index';
 
 it('makes documents of its own version', async () => {
-  const page = new OpenForm(StripePage);
+  const page = new OpenForm(stripe0001Form.page);
   await page.open();
   await page.type(page.field('Invoice number'), '0001-22');
 
@@ -13,5 +12,5 @@ it('makes documents of its own version', async () => {
 
   expect(page.element.querySelector('h1')?.textContent).toBe('Stripe invoice');
   expect(document).toMatchObject({ template: 'invoice/stripe/0001', invoiceNumber: '0001-22' });
-  expect(stripe0001.inputSchema.safeParse(document).success).toBe(true);
+  expect(stripe0001Form.template.inputSchema.safeParse(document).success).toBe(true);
 });

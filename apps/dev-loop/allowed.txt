@@ -112,6 +112,82 @@ VAT ID
 VAT Number
 VAT Rate
 XML electronic
+
+# The fixed texts of invoice/elopage, partly German
+# cspell:disable -- German has no dictionary here
+Payment provider and licensed reseller of
+Subtotal Net
+VAT
+Vat total
+Recipient of the service is liable for VAT according to reverse charge mechanism.
+Recipient of the service is liable for VAT according to reverse charge mechanism. Valid VAT ID was applied, due to reverse charge mechanism the VAT was set to 0,00, and the VAT amount of
+has been deducted.
+Payment status
+Paid
+We ask you to pay this invoice at the latest by the date of payment deadline above.
+You have several options to pay.
+Click here to pay
+or click the link in the email to get redirected to the payment page.
+Zahlungsanbieter und lizenzierter Händler von
+Steuernummer
+Stornorechnung für Rechnung Nr.
+vom
+Rechnungsnr.
+Kunden-ID
+Kunden-E-Mail
+Rechnungsdatum
+Leistungszeitraum
+Rabatt
+Nettosumme
+USt.
+USt. Gesamt
+Steuerschuldnerschaft des Leistungsempfängers (Reverse-Charge-Verfahren). Aufgrund gültiger USt.-ID wurde gemäß Reverse-Charge-Verfahren die USt. auf 0,00 gesetzt und der USt.-Betrag von
+in Höhe von
+nicht in Rechnung gestellt.
+Details der Zahlung
+Zuletzt geändert
+Zahlungseingang
+Transaktions-ID
+Zahlungsart
+Bankverbindung
+Rechnungsnummer
+Wir bitten diese Rechnung spätestens bis zum oben angegebenem Zahlungsziel zu bezahlen.
+Verschiedene Zahlungsarten stehen zur Verfügung. Zum Bezahlen
+hier klicken
+oder den Link in der E-Mail-Benachrichtigung zu dieser Rechnung aufrufen, um zum Zahlungsformular zu gelangen.
+Times New Roman
+Your VAT
+Customer VAT
+Pos Description Qty Net unit price Vat Gross unit price Total gross
+Pos Bezeichnung Anz. Stückpreis Netto USt. Stückpreis Brutto Bruttopreis
+Total Vat Subtotal Net VAT
+Gesamt USt. Nettosumme USt.
+
+# The same texts where one follows the other on the page or in a list of fields
+Invoice Invoice No INV Invoice Date
+Invoice No Customer ID Customer email
+com Invoice No Invoice Date
+Received payment Transaction ID Payment method
+Payment method Credit card
+Transaction ID Payment method PayPal Customer id Customer email
+December Total EUR Payment status Paid
+January Total EUR Payment status Paid
+has been deducted. We ask you to pay this invoice
+has been deducted. Payment details time updated
+to the payment page. Page Payment details time updated
+com Umsatzsteuer-IdNr.
+Rechnungsnr. Stornorechnung für Rechnung Nr.
+nicht in Rechnung gestellt. Wir bitten diese Rechnung
+Zahlungsformular zu gelangen. Seite Details der Zahlung
+Total EUR Zahlungsstatus Bezahlt Wir bitten diese Rechnung
+Tax Number
+Number Tax
+Ltd Tax
+Value EUR
+Montag Mai
+# cspell:enable
+
+file b6772a727634de321461203567c6ceb73c9bea249ac7452e3ec30e127e6a31ab Tinos of the footer of invoice/elopage, SIL Open Font License
 yellow
 file 88666354e5aa7df02f43011a01b5e31c1c64df3a9bab166afeed6b6801448e7d Inter 3.19 Medium, SIL Open Font License
 file addfdbb7a67ec650612b690f3f9c2bdf6b2b6620fee3e97c6a97c2a20a5ceffe Inter 3.19 Regular, SIL Open Font License

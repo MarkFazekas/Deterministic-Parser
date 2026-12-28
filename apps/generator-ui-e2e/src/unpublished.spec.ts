@@ -53,6 +53,7 @@ for (const template of unpublishedTemplates) {
       'Wise Classic / 0001',
       'Stripe / 0001',
       'Stripe / 0002',
+      'Elopage / 0001',
     ]);
 
     await loadFile(page, listSamples(template)[0] ?? '');
