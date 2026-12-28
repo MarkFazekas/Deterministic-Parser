@@ -116,6 +116,15 @@ class StateInterpreter(LayerInterpreter):
             self.textstate.font = self.rsrcmgr.get_font(number, dict_value(reference))
             self.textstate.fontsize = num_value(size)
         self.graphicstate.change_transparency(entries)
+        line_width = resolve1(entries.get("LW"))
+        if line_width is not None:
+            self.do_w(line_width)
+
+    def do_w(self, linewidth: Operand) -> None:
+        """Sets the width of lines, which outlined letters have too."""
+        super().do_w(linewidth)
+        if isinstance(linewidth, int | float):
+            self.graphicstate.line_width = abs(linewidth)
 
     def _enter(self, form: PDFStream) -> None:
         """Changes the state in the way in which the form does it before its first command."""

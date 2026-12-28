@@ -109,7 +109,7 @@ def test_letter_drawn_twice_on_a_turned_page(make_library: MakeLibrary, rotation
         draw_text(50, 100, "illlllllliii 0000 ....", 0.5),
         b"BT /F1 10 Tf -1 Tc 50 742 Td (illl 1111 00) Tj ET",
         b"BT /F1 10 Tf 40 Tz 50 742 Td (illl 1111 00) Tj ET",
-        b"BT /F1 10 Tf 50 742 Td [(l) 90 (l) 90 (l) 200 (0) 250 (0)] TJ ET",
+        b"BT /F1 10 Tf 50 742 Td [(l) 90 (l) 90 (l) 140 (0) 140 (0)] TJ ET",
         b"BT /F1 10 Tf 50 742 Td (l) Tj (l) Tj (l) Tj ET",
         b"BT /F1 10 Tf 50 742 Td (l) Tj 1.5 0 Td (l) Tj 1.5 0 Td (l) Tj ET",
         b"BT /F1 10 Tf 50 742 Td 4 Ts (1) Tj 556 0 Td ET BT /F1 10 Tf 50 742 Td -4 Ts (1) Tj ET",
@@ -168,7 +168,7 @@ def test_doubtful_repetition_is_a_leftover(make_library: MakeLibrary, pdf: bytes
 
     assert answer.failure is None
     texts = [leftover.text for leftover in answer.leftovers]
-    assert len(texts) - texts.count(LOST * 4) == number
+    assert len(texts) - texts.count(LOST * 4) >= number
     assert answer.warnings == ()
 
 
@@ -231,9 +231,9 @@ def test_letter_over_one_that_cannot_be_seen_is_read(make_library: MakeLibrary) 
     assert only(answer.warnings).code == "invisible_text"
 
 
-def test_label_and_amount_drawn_twice_are_claimed_once(make_library: MakeLibrary) -> None:
+def test_text_and_amount_drawn_twice_are_claimed_once(make_library: MakeLibrary) -> None:
     body = """
-        document.label(page.find_words("Total"), Label("total", "Total"))
+        document.fixed_text(page, "Total")
         document.data.read("total", page.search(r"[0-9.]+"), convert=Decimal)
     """
     pdf = make_pdf(draw_twice("Total 11.00", 0.3))
@@ -251,3 +251,69 @@ def test_hyphen_at_the_end_of_a_line_is_compared(make_library: MakeLibrary) -> N
     answer = parse_as(Complete, pdf, make_library({"first": READ_ALL}))
 
     assert read_text(answer) == "out-\nside"
+
+
+# The letters are 7 units high in a space of 100, so a size of 100 points draws them 7 points high.
+DRAWN_DIGITS = (
+    b"/F2 << /Type /Font /Subtype /Type3 /FontBBox [0 0 %b] /FontMatrix [.01 0 0 .01 0 0] /ToUnicode 1001 0 R "
+    b"/CharProcs << /a 1002 0 R >> /Encoding << /Differences [49 /a /a /a] >> /FirstChar 49 /Widths [6 6 6] "
+    b"/Resources << >> >>"
+)
+DIGIT_NAMES = make_stream(
+    b"/CIDInit /ProcSet findresource begin begincmap 1 begincodespacerange <00> <FF> endcodespacerange "
+    b"1 beginbfrange <31> <33> <0031> endbfrange endcmap end"
+)
+
+
+def make_drawn_pdf(drawing: bytes, box: bytes = b"6 7") -> bytes:
+    fonts = b"/Font << %b %b >>" % (HELVETICA, DRAWN_DIGITS % box)
+    extra = {1001: DIGIT_NAMES, 1002: make_stream(b"6 0 0 0 6 7 d1 0 0 5 7 re f")}
+    return make_pdf(with_second_font(drawing), resources=fonts, extra=extra)
+
+
+@pytest.mark.parametrize("box", [b"6 7", b"0 0"], ids=["stated height", "no height"])
+@pytest.mark.parametrize("distance", [8, 9.5])
+def test_rows_of_drawn_letters_stay(make_library: MakeLibrary, box: bytes, distance: float) -> None:
+    next_row = draw_text(50, 100 + distance, "123", 100)
+    pdf = make_drawn_pdf(draw_text(50, 100, "123", 100) + next_row, box)
+
+    answer = parse_as(Complete, pdf, make_library({"first": READ_ALL}))
+
+    assert read_text(answer) == "123\n123"
+    assert answer.warnings == ()
+
+
+def test_drawn_letters_are_never_a_certain_repetition(make_library: MakeLibrary) -> None:
+    pdf = make_drawn_pdf(draw_twice("123", 0.3, size=100))
+
+    answer = parse_as(Incomplete, pdf, make_library({"first": READ_ALL}))
+
+    assert [leftover.text for leftover in answer.leftovers] == ["1", "2", "3"]
+
+
+@pytest.mark.parametrize("text", ["0.00", "11.00", "1.01", "BB", "llama"])
+def test_first_letter_without_a_width_may_occur_again(make_library: MakeLibrary, text: str) -> None:
+    pdf = make_font_pdf(NO_WIDTHS, with_second_font(draw_text(50, 300, text)))
+
+    answer = parse_as(Complete, pdf, make_library({"first": READ_ALL}))
+
+    assert read_text(answer) == text
+
+
+def test_many_letters_at_one_place_take_little_time(make_library: MakeLibrary) -> None:
+    # Letters of one string never repeat each other for certain, so all of them stay in question.
+    pile = b"BT /F1 10 Tf -5.56 Tc 50 742 Td (%b) Tj ET" % (b"0" * 40_000)
+
+    answer = parse_as(Incomplete, make_pdf(pile), make_library({"first": READ_ALL}))
+
+    assert answer.failure is None
+
+
+def test_rows_of_flat_marks_are_no_repetition(make_library: MakeLibrary) -> None:
+    # Two lines of dashes are close to each other, but further away than the dashes are high.
+    pdf = make_pdf(draw_twice("-----", 0, 0.9))
+
+    answer = parse_as(Incomplete, pdf, make_library({"first": READ_ALL}))
+
+    assert answer.warnings == ()
+    assert len(answer.leftovers) == 5

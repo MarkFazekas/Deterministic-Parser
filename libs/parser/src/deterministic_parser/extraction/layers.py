@@ -5,6 +5,7 @@ None if they disagree or cannot be read, and such a layer counts as visible.
 """
 
 from collections.abc import Callable, Iterable
+from functools import lru_cache
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Any
 
@@ -12,28 +13,40 @@ from pdfminer.pdftypes import PDFObjRef, resolve1
 from pdfminer.psparser import PSLiteral, literal_name
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Iterator, Mapping
+
+    from pdfminer.pdfdocument import PDFDocument
 
 State = bool | None
 Dictionary = dict[str, Any]
 
-# More levels than any expression has; it stops one that contains itself.
-MAX_EXPRESSION_DEPTH = 32
+# More parts than any expression has; it stops one that contains itself.
+MAX_EXPRESSION_PARTS = 200
 SWITCHES: Mapping[str, State] = MappingProxyType({"ON": True, "OFF": False})
 
 
 def is_switched_off(reference: object) -> bool:
     """Tells whether a viewer certainly hides what belongs to a layer, or to a membership in several layers."""
+    if isinstance(reference, PDFObjRef) and reference.doc is not None:
+        return _judge(reference.doc, reference.objid) is False
     entries = _read_dictionary(reference)
     is_membership = _read_name(entries.get("Type")) == "OCMD"
-    state = _judge_membership(entries) if is_membership else _judge_group(reference)
-    return state is False
+    return is_membership and _judge_membership(entries) is False
+
+
+# A page may name the same layer for each of its strings.
+@lru_cache
+def _judge(document: PDFDocument, number: int) -> State:
+    reference = PDFObjRef(document, number)
+    entries = _read_dictionary(reference)
+    is_membership = _read_name(entries.get("Type")) == "OCMD"
+    return _judge_membership(entries) if is_membership else _judge_group(reference)
 
 
 def _judge_membership(entries: Dictionary) -> State:
     expression = resolve1(entries.get("VE"))
     if isinstance(expression, list):
-        return _judge_expression(expression, 0)
+        return _judge_expression(expression, iter(range(MAX_EXPRESSION_PARTS)))
     groups = entries.get("OCGs")
     members = _read_list(groups) or [groups]
     states = [_judge_group(member) for member in members if resolve1(member)]
@@ -44,11 +57,13 @@ def _judge_membership(entries: Dictionary) -> State:
     return judge(states) if judge else None
 
 
-def _judge_expression(expression: list[Any], depth: int) -> State:
+def _judge_expression(expression: list[Any], budget: Iterator[int]) -> State:
+    """Judges an expression as long as the budget, which it shares with the expressions inside it, is not used up."""
     operator, *operands = expression or [None]
-    if not operands or depth > MAX_EXPRESSION_DEPTH:
+    affordable = zip(operands, budget, strict=False)
+    states = [_judge_operand(operand, budget) for operand, _ in affordable]
+    if not states or len(states) < len(operands):
         return None
-    states = [_judge_operand(operand, depth) for operand in operands]
     name = _read_name(operator)
     if name == "Not" and len(states) == 1:
         return _negate(states[0])
@@ -56,10 +71,10 @@ def _judge_expression(expression: list[Any], depth: int) -> State:
     return judge(states) if judge else None
 
 
-def _judge_operand(operand: object, depth: int) -> State:
+def _judge_operand(operand: object, budget: Iterator[int]) -> State:
     inner = resolve1(operand)
     if isinstance(inner, list):
-        return _judge_expression(inner, depth + 1)
+        return _judge_expression(inner, budget)
     return _judge_group(operand)
 
 

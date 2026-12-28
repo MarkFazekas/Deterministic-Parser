@@ -122,7 +122,7 @@ Documents with one of these are never read completely, whatever the schema does:
 
 - Text in a font with its own code table (an embedded CMap), as some Asian documents have.
 - A form field that shows its value in another format than the stored one, such as `1,234.50` for `1234.5`.
-- A shadow that is more than a tenth of the font size away from its text, letters set so tightly that they lie on top of each other, and bold text made by drawing it twice in a font that states no widths.
+- A shadow that is more than a tenth of the font size away from its text, letters set so tightly that they lie on top of each other, and bold text made by drawing it twice in a font that states no widths or that draws its letters with commands (Type 3).
 
 These are offered although nobody sees them, because it is not certain enough:
 

@@ -37,17 +37,16 @@ class PageContent:
         self._images = reader.images
         self._drawing = reader.drawing
         self._unread: Unread = layout.unread  # type: ignore[attr-defined]  # our interpreter adds it
-        letters = [drawn.letter for drawn in reader.drawing.characters]
         with opinion.open_page(self._page - 1, frame) as page_opinion:
             self._invisible = find_invisible(self._drawing, page_opinion)
-            self._overprint = find_overprint(letters)
+            drawn = self._drawing.characters
+            self._overprint = find_overprint(drawn, page_opinion)
             # It finds whatever pdfplumber lost without our noticing.
             unread_count = self._unread.visible_codes + self._unread.invisible_codes
-            near = self._overprint.near
-            self._missing_count = page_opinion.count_missing(self._drawing.characters, near, unread_count)
-        if self._invisible:
-            # A letter may repeat one that cannot be seen, and then it is the only one.
-            self._overprint = find_overprint([drawn.letter for drawn in self._seen])
+            self._missing_count = page_opinion.count_missing(drawn, self._overprint.near, unread_count)
+            if self._invisible and (self._overprint.repeated or self._overprint.doubtful):
+                # A letter may repeat one that cannot be seen, and then it is the only one.
+                self._overprint = find_overprint(self._seen, page_opinion)
         # How many visible characters only repeat another one.
         self.repeated_count = len(self._overprint.repeated)
 

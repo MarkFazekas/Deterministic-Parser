@@ -158,3 +158,17 @@ def test_annotation_in_a_layer_that_is_off(make_library: MakeLibrary) -> None:
     pdf = make_layer_pdf(OFF, drawing=b"", page=b"/Annots [1003 0 R]")
 
     parse_as(Complete, pdf, make_library({"first": READ_ALL}))
+
+
+def test_expression_that_contains_itself(make_library: MakeLibrary) -> None:
+    membership = b"<< /Type /OCMD /VE 1000 0 R >>"
+    endless = make_pdf(
+        SEEN + IN_LAYER,
+        resources=b"/Properties << /L0 %b >>" % membership,
+        catalog=LAYERS % OFF,
+        extra={1000: b"[/And 1000 0 R 1000 0 R 1001 0 R]", 1001: PLAIN_GROUP, 1002: PLAIN_GROUP},
+    )
+
+    answer = parse_as(Complete, endless, make_library({"first": READ_ALL}))
+
+    assert read_text(answer) == "Seen\nsecret text"

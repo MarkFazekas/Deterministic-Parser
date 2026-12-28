@@ -17,7 +17,13 @@ from pdfplumber import page as pdfplumber_page
 
 from deterministic_parser.extraction.codes import count_unknown
 from deterministic_parser.extraction.drawing_state import StateInterpreter
-from deterministic_parser.extraction.graphics import INVISIBLE_MODE, is_transparent
+from deterministic_parser.extraction.graphics import (
+    INVISIBLE_MODE,
+    STROKING_MODES,
+    find_scale,
+    is_transparent,
+    measure_glyphs,
+)
 
 if TYPE_CHECKING:
     from pdfminer.pdffont import PDFFont
@@ -57,6 +63,7 @@ class _PageDevice(pdfplumber_page.PDFPageAggregatorWithMarkedContent):
         self._line_matrix: Matrix | None = None
         self._line = 0
         self._string = 0
+        self._outline: float = 0
 
     def note_unread(self, code_count: int, *, is_visible: bool) -> None:
         """Notes codes that will not become characters."""
@@ -74,6 +81,9 @@ class _PageDevice(pdfplumber_page.PDFPageAggregatorWithMarkedContent):
             self._line_matrix = textstate.matrix
             self._line += 1
         self._string += 1
+        self._outline = 0
+        if textstate.render in STROKING_MODES:
+            self._outline = graphicstate.line_width * find_scale(self.ctm) / 2
         super().render_string(textstate, seq, ncs, graphicstate)
 
     def render_char(self, matrix: Matrix, font: PDFFont, fontsize: float, scaling: float, *args: Operand) -> float:
@@ -84,18 +94,24 @@ class _PageDevice(pdfplumber_page.PDFPageAggregatorWithMarkedContent):
         stretch = hypot(*matrix[2:4])
         character.font_size = abs(fontsize) * stretch
         character.direction = copysign(1, fontsize * scaling)
+        character.stated_size = character.font_size
         character.is_drawing = isinstance(font, PDFType3Font)
+        if isinstance(font, PDFType3Font):
+            character.font_size *= measure_glyphs(font)
+        character.outline = self._outline
         character.is_unseen = self._is_unseen
         character.line = self._line
         character.string = self._string
         character.rise = args[0]
         character.has_width = True
+        character.has_any_width = True
         if advance:
             return advance
         # pdfminer.six takes a width that is not stated for zero.
         widths = font.widths
         is_any_stated = any(widths.values())
         character.has_width = is_any_stated and args[1] in widths
+        character.has_any_width = is_any_stated
         if is_any_stated or not character.get_text().isspace():
             return advance
         # Without this step the words of the string would have no gap between them.

@@ -1,7 +1,7 @@
 """The part of the graphics state that decides whether text can be seen, which pdfminer.six does not follow."""
 
 from itertools import batched
-from math import inf
+from math import hypot, inf
 from typing import TYPE_CHECKING, Any, NamedTuple
 
 from pdfminer import pdfinterp
@@ -79,6 +79,8 @@ class GraphicState(pdfinterp.PDFGraphicState):
         super().__init__()
         self.fill_alpha: float = 1
         self.stroke_alpha: float = 1
+        # As the commands state it; the scale of the page is not in it.
+        self.line_width: float = 1
         self.is_masked = False
         self._clip = Clip()
         self._next_path: Sequence[PathPart] = ()
@@ -153,6 +155,22 @@ def is_transparent(font: PDFFont | None, state: GraphicState, render_mode: int) 
         return state.is_transparent(render_mode)
     # Its characters may be filled and stroked, whatever the render mode is.
     return max(state.fill_alpha, state.stroke_alpha) <= 0 and not font.may_change_transparency
+
+
+def find_scale(matrix: Matrix) -> float:
+    """Returns by how much a matrix enlarges, in the direction in which it enlarges more."""
+    axes = matrix[:2], matrix[2:4]
+    return max(hypot(*axis) for axis in axes)
+
+
+def measure_glyphs(font: PDFType3Font) -> float:
+    """Returns how large the letters of a font are at the size 1; unlike other fonts it may have any scale."""
+    height: float = abs(font.get_height())
+    if height:
+        return height
+    # Many fonts state an empty box. Letters are about as high as the widest of them is wide.
+    widest: float = max(font.widths.values(), default=0)
+    return abs(widest * font.hscale) or 1
 
 
 # pdfminer.six has no other way to replace it.

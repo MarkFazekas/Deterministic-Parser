@@ -8,7 +8,7 @@ from pdfminer.layout import LTChar, LTContainer, LTCurve, LTImage
 from pdfminer.utils import apply_matrix_pt
 
 from deterministic_parser.extraction.geometry import Direction
-from deterministic_parser.extraction.overprint import Letter
+from deterministic_parser.extraction.letters import Letter
 from deterministic_parser.extraction.records import Character
 from deterministic_parser.extraction.visibility import DrawnCharacter, PageDrawing, Shape
 
@@ -89,6 +89,7 @@ class DrawingReader:
             is_masked=part.graphicstate.is_masked or clip.is_rough,
             origin=origin,
             clip=self._place_limit(clip.limit),
+            outline=part.outline,
             letter=_read_letter(part, character, place),
         )
 
@@ -123,7 +124,10 @@ def _read_letter(part: Operand, character: Character, place: Point) -> Letter:
         font=part.fontname,
         line=part.line,
         string=part.string,
+        is_drawing=part.is_drawing,
+        stated_size=part.stated_size,
         has_width=part.has_width,
+        has_any_width=part.has_any_width,
     )
 
 

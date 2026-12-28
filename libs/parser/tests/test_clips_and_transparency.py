@@ -258,3 +258,30 @@ def test_mark_above_its_box_is_visible(make_library: MakeLibrary, drawing: bytes
     answer = parse_as(Complete, pdf, make_library({"first": READ_ALL}))
 
     assert answer.warnings == ()
+
+
+@pytest.mark.parametrize(
+    "drawing",
+    [
+        b"40 650 100 30 re W n 2 Tr 6 w " + SECRET,
+        b"40 650 100 30 re W n 1 Tr 6 w " + SECRET,
+        b"40 650 100 30 re W n 2 Tr /Thick gs " + SECRET,
+        b"40 650 100 30 re W n 2 Tr 6 0 0 6 0 0 cm BT /F1 1.6667 Tf 8.33 107 Td (secret text) Tj ET",
+        b"2 Tr 8 w " + draw_text(50, -3, "secret text"),
+    ],
+    ids=["filled", "only a line", "width of a state", "width of a larger scale", "at the edge of the page"],
+)
+def test_thick_outline_is_visible(make_library: MakeLibrary, drawing: bytes) -> None:
+    states = b"/ExtGState << /Thick << /LW 6 >> >>"
+
+    pdf = make_pdf(drawing, resources=states)
+
+    assert parse_as(Complete, pdf, make_library({"first": READ_ALL})).warnings == ()
+
+
+def test_thin_outline_reaches_nowhere(make_library: MakeLibrary) -> None:
+    pdf = make_pdf(SEEN + b"q 40 655 100 30 re W n 2 Tr 0.5 w %b Q" % SECRET)
+
+    answer = parse_as(Complete, pdf, make_library({"first": READ_ALL}))
+
+    assert only(answer.warnings).character_count == 10

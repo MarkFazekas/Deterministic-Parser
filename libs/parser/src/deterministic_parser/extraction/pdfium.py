@@ -86,7 +86,7 @@ class PageOpinion:
         pdfium_functions.FPDFText_GetCharBox(self._text, position, *map(byref, edges))
         left, right, bottom, top = [edge.value for edge in edges]
         ink = self._frame.place_raw([left, bottom, right, top])
-        return None if ink.is_empty else ink
+        return None if ink.is_empty else ink.widen(drawn.outline)
 
     def count_missing(self, drawn: Sequence[DrawnCharacter], near: set[int], unread_count: int) -> int:
         """Counts the characters that PDFium has and that we did not find, visible or not.
@@ -108,11 +108,19 @@ class PageOpinion:
         """Returns the letters that are not compared, and the positions of their twins in the text of PDFium."""
         left_out = set(near)
         positions: set[int] = set()
-        for index in near:
-            twins = set(self._find_units(drawn[index]))
+        known: dict[object, list[int]] = {}
+        for index in sorted(near):
+            one = drawn[index]
+            place = one.character.text, one.origin, one.letter.em
+            if place not in known:
+                known[place] = list(self._find_units(one))
+            twins = known[place]
+            if not one.letter.has_any_width:
+                # PDFium guesses the widths and may have the letter at another place. All letters of ours seem to be at
+                # the first place, so only one of them can be the one that PDFium has there.
+                twins = [position for position in twins if position not in positions][:1]
             positions.update(twins)
-            # If the font states no widths, PDFium guesses them and may have the letter at another place.
-            if not twins and not drawn[index].letter.has_width:
+            if not twins and not one.letter.has_width:
                 left_out.remove(index)
         return left_out, positions
 

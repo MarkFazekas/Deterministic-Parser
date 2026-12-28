@@ -51,6 +51,15 @@ class Area(NamedTuple):
             bottom=max(self.bottom, other.bottom),
         )
 
+    def widen(self, distance: float) -> Area:
+        """Moves all edges outwards."""
+        return Area(
+            left=self.left - distance,
+            top=self.top - distance,
+            right=self.right + distance,
+            bottom=self.bottom + distance,
+        )
+
     def contains(self, character: Character | Area) -> bool:
         """Tells whether the whole character is inside."""
         is_inside_across = self.left <= character.left and character.right <= self.right

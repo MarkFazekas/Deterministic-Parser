@@ -67,10 +67,10 @@ gettype
 getunicode
 glyphs
 graphicstate
-groupby
 gstate
 hashable
 helvetica
+hscale
 hypot
 ipaddress
 ipv6
@@ -82,6 +82,7 @@ islice
 isprintable
 isspace
 iterdir
+linewidth
 ljust
 loopback
 lru
@@ -118,7 +119,6 @@ pdfs
 pdftypes
 pil
 popen
-popleft
 prctl
 prepend
 prlimit

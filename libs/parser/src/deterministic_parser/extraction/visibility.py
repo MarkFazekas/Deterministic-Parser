@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from pdfminer.utils import Point
 
     from deterministic_parser.extraction.geometry import Area
-    from deterministic_parser.extraction.overprint import Letter
+    from deterministic_parser.extraction.letters import Letter
     from deterministic_parser.extraction.pdfium import PageOpinion
     from deterministic_parser.extraction.picture import Colour, Picture
     from deterministic_parser.extraction.records import Character
@@ -65,6 +65,8 @@ class DrawnCharacter:
     # Where it starts, and the area outside which it is not drawn, if there is one.
     origin: Point
     clip: Area | None
+    # How far its outline reaches out of its ink.
+    outline: float
     letter: Letter
 
     @property
