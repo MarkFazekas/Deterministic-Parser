@@ -108,7 +108,6 @@ describe('a field', () => {
     await page.type(page.field('Name'), ' ');
 
     expect(page.element.textContent).toContain('Empty. You can continue, but most orders need it.');
-    expect(page.element.textContent).toContain('but most orders need these:');
   });
 });
 
@@ -156,7 +155,8 @@ describe('problems', () => {
   });
 });
 
-it('leads to an empty important field', async () => {
+it('names what most documents need, and leads to an empty important field', async () => {
+  expect(page.element.textContent).toContain('but most orders need these:');
   await page.click('Name');
 
   expect(document.activeElement).toBe(page.field('Name'));
