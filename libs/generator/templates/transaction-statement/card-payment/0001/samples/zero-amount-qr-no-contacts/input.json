@@ -1,0 +1,14 @@
+{
+  "template": "transaction-statement/card-payment/0001",
+  "currency": "BHD",
+  "bankName": "Example Bank",
+  "generatedDate": "2027-01-22",
+  "address": "9 Placeholder Walk",
+  "county": "Sample County",
+  "bic": "TESTGB21",
+  "valueDate": "2027-01-21",
+  "amount": "0",
+  "paidTo": "EXAMPLE CARD CHECK",
+  "qrImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAH0AAAB9AQAAAACn+1GIAAAA+0lEQVR42q1Vuw2FMAw0jyIlI2QTWCwSSCwGm2QESheIe2fTvfLpUoChONn3ccx4ajlsBI6oP/Zz/vhhBbhrObHFAxCBHtaqDdg7zsuqEBS4xl7EoLYQTwkanPpwsV0dp6/6J0GLTn3kIV7NwjXjP0nsdBuJbaJOfcEOPNYMAe8iTtmkz7aGT0eRUOxv7D5Pd1pKNH5alOanpY5JZqnhislx07GsXNVpy1hRMtn4dBN3yUNOOf4mjKmF8J0fTWSpzBHfK8hpk/mUCY0mw1IrhFuKanGfQgf6bv6IfXDgOtDczz4AXdgpY7qHUNLbNLPvYSnh5s+sxpWqEeoLxHCy78B2RdgAAAAASUVORK5CYII=",
+  "legalText": "Example Bank is an invented company."
+}
