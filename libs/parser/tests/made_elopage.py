@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
-from made_pdfs import draw_text, make_pdf
+from made_pdfs import draw_text, make_pdf, move_down
 from pdfminer.fontmetrics import FONT_METRICS
 
 if TYPE_CHECKING:
@@ -25,6 +25,8 @@ SMALL_PITCH = 7.2
 # From the top edge of a line to its baseline, in units of the font size.
 ASCENT = 0.718
 PAGE_BREAK = "\f"
+# Where the next line would be below the last one of a full page.
+LAST_TOP = 714
 
 HEADER_ENDS = (355.2, 405.2, 455.1, 505.1, 554.3)
 RATE_ENDS = (451.1, 503.4, 555.4)
@@ -117,6 +119,8 @@ class MadeInvoice:
     has_payment: bool = True
     # The parts of the totals that start a new page: "rates", "rate rows", "sums" and "notes".
     page_breaks: tuple[str, ...] = ()
+    # The space that is left at the end of the first page above the notes, in points.
+    room: float = 0
     # Text at any place of the first or the last page.
     extra: tuple[ExtraText, ...] = ()
     late_extra: tuple[ExtraText, ...] = ()
@@ -294,8 +298,13 @@ def _write_rates(pages: _Pages, invoice: MadeInvoice) -> None:
 
 
 def _break_before(pages: _Pages, invoice: MadeInvoice, part: str) -> None:
-    if part in invoice.page_breaks:
-        pages.start_page()
+    if part not in invoice.page_breaks:
+        return
+    if part == "notes" and len(pages.drawings) == 1:
+        # The sums stand at the end of the page.
+        distance = LAST_TOP - invoice.room - pages.top
+        pages.drawings[0] = move_down(pages.drawings[0], distance)
+    pages.start_page()
 
 
 def _write_payment(pages: _Pages, invoice: MadeInvoice) -> None:

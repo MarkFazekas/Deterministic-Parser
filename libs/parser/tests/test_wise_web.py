@@ -6,7 +6,7 @@ import pytest
 from checks import only
 from deterministic_parser import SHIPPED_LIBRARY, UnknownLayout, parse_pdf
 from made_invoices import MadeInvoice, make_invoice
-from wise_web import PLAIN, list_leftovers, read_complete, read_fields, read_incomplete
+from wise_web import FOREIGN, PLAIN, list_leftovers, read_complete, read_fields, read_incomplete
 
 CHAIR = ("Garden chair", "40", "2", "80")
 CUSHION = ("Cushion", "12.5", "1", "12.5")
@@ -116,6 +116,21 @@ def test_item_over_two_pages() -> None:
 def test_text_on_the_page_after_one_with_room(changed: MadeInvoice, leftover: str) -> None:
     assert list_leftovers(replace(changed, room=40)) == [leftover]
     assert read_complete(replace(changed, room=11))
+
+
+@pytest.mark.parametrize("baseline", [12, 20, 30])
+def test_text_in_the_margin_of_the_next_page(baseline: float) -> None:
+    stray = replace(PLAIN, buyer=("Sample Buyer Inc.", None, "Paid"), next_top=baseline)
+
+    assert list_leftovers(stray) == ["Paid"]
+
+
+def test_unknown_heading_at_the_top_of_a_page() -> None:
+    terms = ("NOTES", *LONG_TERMS[1:])
+    changed = replace(FOREIGN, terms=terms, bank=(None, *FOREIGN.bank))
+
+    assert read_fields(changed)["bank_details"] == "Example Bank\nAccount number: 000"
+    assert "PAY INTO" in list_leftovers(replace(changed, room=200))
 
 
 def test_item_without_a_description() -> None:

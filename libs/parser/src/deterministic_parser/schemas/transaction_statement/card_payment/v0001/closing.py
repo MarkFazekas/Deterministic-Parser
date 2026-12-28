@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
 
     from deterministic_parser.schema import Document, Text
+    from deterministic_parser.schemas.transaction_statement.card_payment.v0001.transaction import Table
 
 # In units of the usual font size.
 # From the left edge of the contacts to that of the legal text.
@@ -30,6 +31,8 @@ BODY_SPACE = 1
 # A line of the usual size that is nearer to the last line than this could be the start of the copyright line.
 COPYRIGHT_SPACE = 1.6
 PARAGRAPH_DISTANCE = 2.5
+# From the last line of the table to the contacts or the legal text, if the page is full.
+BLOCK_DISTANCE = 4
 # The column right of the QR image. A short text there starts at the top of the image, whose bottom is at the usual
 # place, so the text itself ends further above the last line. The distance is from its top to the bottom of that line.
 BESIDE_PICTURE = 58.08
@@ -100,17 +103,21 @@ def read_closing(
     document: Document,
     frame: Frame,
     pages: Sequence[Page],
-    table_page: int,
+    table: Table,
     lines: Sequence[Text],
 ) -> None:
     """Reads the contacts and the legal text, if all lines below the table are where they must be."""
+    header_page = table.header.page
     for page in pages:
         number = page.number.page
         found = [line for line in lines if line.page == number]
-        if found and not _is_at_the_place(frame, page, found, is_later=number > table_page):
+        if found and not _is_at_the_place(frame, page, found, is_later=number > header_page):
             return
-    are_connected = [is_near(frame, *pair, PARAGRAPH_DISTANCE) for pair in pairwise(lines)]
-    if lines and all(are_connected):
+    are_connected = _are_connected(frame, lines)
+    if not lines or not are_connected:
+        return
+    above = table.lines[-1] if table.lines else table.header
+    if frame.flow.can_start(above, lines, BLOCK_DISTANCE * frame.unit):
         _read_columns(document, frame, lines)
 
 
@@ -119,8 +126,7 @@ def _is_at_the_place(frame: Frame, page: Page, lines: Sequence[Text], *, is_late
 
     Otherwise other text is among them, and nobody can tell which one. `is_later` means a page after that of the table.
     """
-    pairs = pairwise(lines)
-    if not all(is_near(frame, *pair, PARAGRAPH_DISTANCE) for pair in pairs):
+    if not _are_connected(frame, lines):
         return False
     first, last = lines[0], lines[-1]
     space = page.last.bottom - last.bottom
@@ -131,6 +137,11 @@ def _is_at_the_place(frame: Frame, page: Page, lines: Sequence[Text], *, is_late
     if is_later and first.top <= TOP * frame.unit:
         return True
     return space <= LARGEST_SPACE * frame.unit or _is_beside_picture(frame, page, first)
+
+
+def _are_connected(frame: Frame, lines: Sequence[Text]) -> bool:
+    pairs = pairwise(lines)
+    return all(is_near(frame, *pair, PARAGRAPH_DISTANCE) for pair in pairs)
 
 
 def _is_beside_picture(frame: Frame, page: Page, first: Text) -> bool:

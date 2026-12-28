@@ -33,8 +33,10 @@ DISTANCE_TOLERANCE = 0.1
 LINE_DISTANCE = 1.2
 # In points.
 SAME_POINT = 1
-# The space above and below the content of each page. The lines of a browser stand in it.
-MARGINS = (42.5, 25)
+# The space at the edges of each page, whatever the size of the print is. The lines of a browser stand in it.
+PAPER_MARGIN = 25
+# The other space above the content, in units of the font size.
+TOP_SPACE = 1.7
 
 
 class ItemLines(NamedTuple):
@@ -57,7 +59,8 @@ class Table:
         self.end = header.right + SAME_PLACE * header.size
         later_pages = pages[header.page :]
         repeated = [line for page in later_pages for line in _find_repeated(header, page)]
-        self._flow = TextFlow.between(pages, MARGINS, headers=repeated)
+        top = PAPER_MARGIN + TOP_SPACE * header.size
+        self._flow = TextFlow.between(pages, (top, PAPER_MARGIN), headers=repeated)
 
     def is_at_the_start(self, text: Text) -> bool:
         """Tells whether a text starts where the table starts."""
@@ -70,6 +73,10 @@ class Table:
     def goes_on(self, before: Text, after: Text) -> bool:
         """Tells whether a text can go on at the top of the next page."""
         return self._flow.goes_on(before, after, LINE_DISTANCE * self.size)
+
+    def can_start(self, above: Text, block: Sequence[Text], distance: float) -> bool:
+        """Tells whether a block can start below a line, or on the next page because it had no space."""
+        return self._flow.can_start(above, block, distance * self.size)
 
     def take_connected(self, lines: Sequence[Text]) -> list[Text]:
         """Takes the lines of a text until a page break at which it does not go on."""

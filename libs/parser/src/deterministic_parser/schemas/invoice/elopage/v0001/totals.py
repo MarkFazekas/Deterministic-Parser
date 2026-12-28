@@ -14,6 +14,7 @@ from deterministic_parser.schemas.invoice.elopage.v0001.frame import (
     follows,
 )
 from deterministic_parser.schemas.invoice.elopage.v0001.rows import match_rows
+from deterministic_parser.schemas.text_flow import TextFlow
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping, Sequence
@@ -55,6 +56,8 @@ NOTES_WIDTH = 499
 # From the last line of the totals to the first note.
 SHORTEST_TO_NOTES = 26
 LONGEST_TO_NOTES = 32
+# The space above the content of each page, and below it, where the page has its notice and its number.
+MARGINS = (28, 149)
 
 
 class Total(NamedTuple):
@@ -155,7 +158,19 @@ def _find_notes(frame: Frame, closing: Iterable[Text], sums: Cells) -> list[Text
         if not is_near or not (is_rest or line.text.startswith("*")):
             break
         notes.append(line)
-    return notes
+    last_sum = sums[LABEL].lines[-1]
+    return notes if _can_start(frame, last_sum, notes) else []
+
+
+def _can_start(frame: Frame, above: Text, notes: Sequence[Text]) -> bool:
+    """Tells whether the notes start on the page of the sums, or on the next one because that page is full."""
+    if not notes:
+        return True
+    top, bottom = MARGINS
+    scale = frame.scale
+    margins = (top * scale, bottom * scale)
+    flow = TextFlow.between((above, *notes), margins)
+    return flow.can_start(above, notes, LONGEST_TO_NOTES * scale)
 
 
 def _is_below_sums(frame: Frame, place: tuple[int, float], line: Text) -> bool:

@@ -80,7 +80,7 @@ def read(document: Document) -> None:
     table = Table(lines[place], rows)
     read_transaction(document, frame, table, heading.currency.text)
     end = below[len(rows) :]
-    read_closing(document, frame, pages, table.header.page, end)
+    read_closing(document, frame, pages, table, end)
 
 
 LABELS = (*TOP_LABELS, *TABLE_LABELS)

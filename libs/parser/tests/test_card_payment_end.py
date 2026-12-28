@@ -1,5 +1,6 @@
 """Tests of the end of Transaction statement / Card Payment: contacts, legal text, copyright line and page numbers."""
 
+from dataclasses import replace
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
@@ -52,6 +53,15 @@ def test_legal_text_does_not_go_on_after_room() -> None:
     changed = vary(legal_text=("One.", PAGE_BREAK, "Two.", PAGE_BREAK, "Three."), contacts=())
 
     assert list_leftovers(changed) == ["One.", "Two.", "Three."]
+
+
+def test_legal_text_that_starts_on_the_next_page() -> None:
+    changed = vary(contacts=(), legal_text=(PAGE_BREAK, "Paid"))
+    # A long address moves the table to the end of the page.
+    full = replace(changed, address=("7 Fictional Road",) * 39)
+
+    assert read_texts(full)["legal_notice"] == "Paid"
+    assert list_leftovers(changed) == ["Paid"]
 
 
 def test_page_number_with_another_wording() -> None:

@@ -25,6 +25,9 @@ HEADING_TOLERANCE = 0.2
 LONGEST_DISTANCE = 2.6
 LINE_DISTANCE = 1.15
 COUNT_TOLERANCE = 0.13
+# From the line above the bank details to their label, which stays with the first lines below it.
+BLOCK_DISTANCE = 4.5
+KEPT_LINES = 3
 # After more than four empty lines, a line may also be the footer of a browser.
 MOST_LINES = 5
 
@@ -56,7 +59,7 @@ def read_closing(document: Document, closing: Closing, total: Total, *, is_forei
     below_total = total.line_count + 1
     beside = lines[:below_total]
     below = _find_below(closing, beside[-1], lines[below_total:])
-    start = _find_bank_details(below, is_foreign=is_foreign)
+    start = _find_bank_details(closing.table, beside[-1], below, is_foreign=is_foreign)
     is_first = start in below.headings[:1]
     _read_terms(document, closing, beside, below, is_complete=is_first)
     if start is None:
@@ -102,8 +105,11 @@ def _find_labels(table: Table, lines: Sequence[Text]) -> list[int]:
     return places
 
 
-def _find_bank_details(below: Below, *, is_foreign: bool) -> int | None:
-    """Finds the only heading with the known wording, or the only one at all in a document with unknown labels."""
+def _find_bank_details(table: Table, above: Text, below: Below, *, is_foreign: bool) -> int | None:
+    """Finds the only heading with the known wording, or the only one at all in a document with unknown labels.
+
+    An unknown one at the top of a page can also be a stray text, unless the page before was full.
+    """
     lines = [below.lines[index] for index in below.headings]
     is_known = [BANK_DETAILS.is_known(line.text) for line in lines]
     possible = list(compress(below.headings, is_known))
@@ -111,7 +117,16 @@ def _find_bank_details(below: Below, *, is_foreign: bool) -> int | None:
         # With another text beside it, nobody can tell which of them is the label.
         is_single = [line.is_single for line in lines]
         possible = list(compress(below.headings, is_single))
+        printed = (above, *below.lines)
+        possible = [place for place in possible if _can_start(table, printed, place)]
     return possible[0] if len(possible) == 1 else None
+
+
+def _can_start(table: Table, lines: Sequence[Text], place: int) -> bool:
+    """Tells whether the bank details can start at a place, which counts from the second of the lines."""
+    end = place + KEPT_LINES
+    above, *block = lines[place : end + 1]
+    return table.can_start(above, block, BLOCK_DISTANCE)
 
 
 def _read_terms(

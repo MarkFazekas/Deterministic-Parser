@@ -42,7 +42,7 @@ def read_closing(
     distance = SAME_TOP
     terms = _take_block(frame, column, TERMS_DISTANCES)
     if terms and all(map(frame.is_usual, terms[1:])):
-        if not _is_below(document, frame, above, terms, distance):
+        if not _is_below(frame, above, terms, distance):
             return
         _read_block(document, "terms", TERMS, terms)
         column = column[len(terms) :]
@@ -50,7 +50,7 @@ def read_closing(
         distance = BLOCK_DISTANCE
     details = _take_block(frame, column, BANK_DISTANCES)
     is_small = all(map(frame.is_small, details))
-    if is_small and _is_below(document, frame, above, details, distance):
+    if is_small and _is_below(frame, above, details, distance):
         _read_block(document, "bank_details", BANK_DETAILS, details)
 
 
@@ -80,7 +80,6 @@ def _read_block(
 
 
 def _is_below(
-    document: Document,
     frame: Frame,
     above: Text,
     block: Sequence[Text],
@@ -92,11 +91,5 @@ def _is_below(
     label = block[0]
     if label.page == above.page:
         return is_at(frame.measure(above, label), distance)
-    page = document.pages[label.page - 1]
-    whole = page.pick(_keep_page(block, label.page))
     usual, _ = distance
-    return frame.goes_on(above, whole, usual)
-
-
-def _keep_page(lines: Sequence[Text], number: int) -> list[Text]:
-    return [line for line in lines if line.page == number]
+    return frame.flow.can_start(above, block, usual * frame.unit)

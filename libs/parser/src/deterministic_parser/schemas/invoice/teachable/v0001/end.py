@@ -28,6 +28,8 @@ QUESTIONS = "Questions about this payment? Contact"
 COPYRIGHT = "©"
 # From the last line of the legal notice to the labels.
 NOTICE_DISTANCE = (2.2, 2.55)
+# From the label of the total to the notice.
+NOTICE_START = 4
 # The notice wraps at this part of the width of the content.
 NOTICE_WIDTH = 0.85
 
@@ -116,14 +118,23 @@ def _read_notice(document: Document, total: Total, end: End) -> None:
     """Reads the legal notice above the labels, which is variable text at a certain place."""
     notice = end.notice
     has_label = any(map(has_known_label, notice))
-    if not notice or has_label or not _is_apart(total.label, notice[0]):
-        return
     frame = total.frame
+    if not notice or has_label:
+        return
+    if not _starts_below(frame, total.label, notice):
+        return
     wrapping_edge = frame.left + NOTICE_WIDTH * (frame.right - frame.left)
     is_at_the_left = all(_is_at_the_left(frame, line) for line in notice)
     is_one_text = is_at_the_left and count_breaks(frame, notice, wrapping_edge) == 0
     if is_one_text and _is_above(notice[-1], end.parties[0]):
         document.variable_text("legal_notice", *notice)
+
+
+def _starts_below(frame: Frame, label: Text, notice: Lines) -> bool:
+    """Tells whether the notice starts a new part. It is on the next page only if all of it had no space."""
+    if notice[0].page == label.page:
+        return _is_apart(label, notice[0])
+    return frame.flow.can_start(label, notice, NOTICE_START * frame.unit)
 
 
 def _is_above(notice: Text, labels: Text) -> bool:
