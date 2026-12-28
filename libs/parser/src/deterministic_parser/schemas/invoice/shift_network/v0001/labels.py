@@ -67,6 +67,9 @@ CLEAR = (
     *(label for _, label in CLOSING),
 )
 
+# Some words and a colon, but not the start of a web address.
+WORDS = r"[^\W\d_][^:0-9(),]{0,40}:(?!//)"
+
 
 class Labels(NamedTuple):
     """Claims labels. All of them are always printed, so an unknown wording beside known ones means something else."""
@@ -100,3 +103,22 @@ def has_label(text: Text) -> bool:
     """Tells whether a text starts with a clear label. Then nobody can tell whether it is a part of a free text."""
     found = filter(None, map(text.find_words, CLEAR))
     return any(label.left == text.left for label in found)
+
+
+def contains_label(text: Text) -> bool:
+    """Tells whether a text has a clear label anywhere, in upper or lower case."""
+    return _contains(text, CLEAR)
+
+
+def is_labelled(text: Text) -> bool:
+    """Tells whether a text looks like an unknown label with a value, such as `VAT ID: 5`."""
+    return text.search(f"^{WORDS}") is not None
+
+
+def is_plain_number(text: Text) -> bool:
+    """Tells whether a text can be only the number of an invoice, because no label is in it."""
+    return text.search(WORDS) is None and not _contains(text, LABELS)
+
+
+def _contains(text: Text, labels: Sequence[Label]) -> bool:
+    return any(text.find_words(label, any_case=True) for label in labels)

@@ -27,7 +27,12 @@ PATTERNS = (
     ("access_url", URL),
     ("offers_url", URL),
     ("contact_email", r"[^\s@]+@[^\s@]+"),
-    ("contact_phone", r"[-+0-9(). /]+"),
+    ("contact_phone", r"[-+(). /]*(?:[0-9][-+(). /]*){5,}"),
+)
+# A phone number may have the same marks as a date.
+DATES = (
+    re.compile(r"[0-9]{1,2}([-./])\s?[0-9]{1,2}\1\s?(?:[0-9]{2}){1,2}"),
+    re.compile(r"[0-9]{4}([-./])\s?[0-9]{1,2}\1\s?[0-9]{1,2}"),
 )
 
 
@@ -45,7 +50,8 @@ class Paragraph(NamedTuple):
         pattern = dict(PATTERNS)[self.name]
         # An address goes on in the next line without a space.
         joined = "".join(line.text for line in self.lines if line)
-        return re.fullmatch(pattern, joined) is not None
+        is_date = any(form.fullmatch(joined.strip()) for form in DATES)
+        return re.fullmatch(pattern, joined) is not None and not is_date
 
 
 def read_closing(document: Document, frame: Frame, above: Text, lines: Sequence[Text]) -> None:

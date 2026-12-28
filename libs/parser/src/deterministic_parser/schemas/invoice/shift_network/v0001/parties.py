@@ -4,7 +4,7 @@ from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.shift_network.v0001.frame import BLOCK, LABELS, LINE
-from deterministic_parser.schemas.invoice.shift_network.v0001.labels import BUYER, Labels, has_label
+from deterministic_parser.schemas.invoice.shift_network.v0001.labels import BUYER, Labels, contains_label, is_labelled
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -57,10 +57,16 @@ class _Party(NamedTuple):
         is_below = frame.follows(above, first, self.distance_above)
         if is_below and frame.follows(last, below, *self.distances_below):
             document.data.read(self.name, *self.lines)
+            self._warn_about_labels(document)
+
+    def _warn_about_labels(self, document: Document) -> None:
+        for line in filter(is_labelled, self.lines):
+            message = f'"{line.text}" looks like a label with a value. It is returned as a part of the text around it.'
+            document.warn("labelled_line_in_text", message, line)
 
     def _is_block(self, frame: Frame) -> bool:
-        """Tells whether the lines stand right below each other and have no label."""
-        if any(map(has_label, self.lines)):
+        """Tells whether the lines stand right below each other and have no known label."""
+        if any(map(contains_label, self.lines)):
             return False
         are_texts = [frame.is_text(line, BLOCK) for line in self.lines]
         pairs = pairwise(self.lines)

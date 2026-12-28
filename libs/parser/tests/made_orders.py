@@ -33,7 +33,7 @@ PAGE_TOP = 45.07
 # From the baseline of a text to its top, as a part of the font size.
 ASCENT = 0.793
 # The middles of the columns of the box.
-BOX = (385, 438.8, 489.9)
+BOX = (300, 400, 489.9)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

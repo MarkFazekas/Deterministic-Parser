@@ -25,6 +25,8 @@ def find_items(table: Table, lines: Sequence[Text]) -> list[Item]:
             items.append(item)
         elif items and _continues(table, items[-1], line):
             items[-1].descriptions.append(line)
+    if items:
+        table.drop_doubtful_lines(items)
     # If the columns are not clear, no line of them is certain.
     are_clear = bool(items) and table.has_clear_columns(items)
     return items if are_clear else []

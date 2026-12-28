@@ -10,6 +10,7 @@ from deterministic_parser.schemas.invoice.shift_network.v0001.labels import (
     INVOICE_NUMBER,
     ISSUE_DATE,
     Labels,
+    is_plain_number,
 )
 
 if TYPE_CHECKING:
@@ -80,8 +81,8 @@ def read_box(document: Document, labels: Labels, heading: Heading, lines: Sequen
     issue_date, number, due_date = heading.labels.cells
     numbers = box.find_column(number)
     line_count = max(len(numbers), 1)
-    is_wrapped = _is_one_number(heading.frame, numbers)
-    is_number = is_wrapped and box.is_centred(numbers, line_count)
+    is_one = _is_one_number(heading.frame, numbers)
+    is_number = is_one and box.is_centred(numbers, line_count)
     if labels.claim(number, INVOICE_NUMBER) and is_number:
         document.data.read("invoice_number", *numbers)
     days = box.find_column(issue_date)
@@ -93,6 +94,8 @@ def read_box(document: Document, labels: Labels, heading: Heading, lines: Sequen
 
 
 def _is_one_number(frame: Frame, lines: Sequence[Text]) -> bool:
-    """Tells whether each line but the first one is the rest of a long number."""
+    """Tells whether each line but the first one is the rest of a long number, and none has a label."""
+    if not all(map(is_plain_number, lines)):
+        return False
     pairs = pairwise(lines)
     return all(frame.is_wrapped(*pair, NUMBER_WIDTH) for pair in pairs)

@@ -69,7 +69,7 @@ class Frame:
 
     def is_single(self, text: Text, size: float = USUAL) -> bool:
         """Tells whether this is a single text of this size."""
-        return self.has_size(text, size) and len(text.cells) == 1
+        return text.is_single and self.has_size(text, size)
 
     def is_text(self, text: Text, start: float, size: float = USUAL) -> bool:
         """Tells whether this is a single text that starts at this place and ends in the content."""

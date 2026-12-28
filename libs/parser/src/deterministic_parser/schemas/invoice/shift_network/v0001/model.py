@@ -38,6 +38,7 @@ class Due(BaseModel):
 class ShiftNetworkData(Invoice):
     """The data of an invoice. Its total is that of the purchases, before any payment."""
 
+    # The total of the purchases. What is still to be paid is in `balance_due`.
     total: Decimal
     # The printed symbol or code of the currency.
     currency_symbol: str
@@ -48,6 +49,7 @@ class ShiftNetworkData(Invoice):
     payments: tuple[Payment, ...] = ()
     total_payments: Decimal
     payments_due: tuple[Due, ...]
+    # The total without the payments, and the part of it that has to be paid now.
     outstanding_balance: Decimal
     balance_due: Decimal
     access_url: str | None = None

@@ -27,3 +27,8 @@ def find_mistakes(totals: Totals, items: Sequence[ItemAmounts], paid: Decimal, d
         yield "The payments due do not add up to the outstanding balance."
     if total - totals.payments.number != outstanding:
         yield "The outstanding balance is not the total without the payments."
+    due_now = totals.due_now.number
+    # It is the outstanding balance or a part of it, so it lies between that and zero.
+    has_same_sign = due_now * outstanding >= 0
+    if not has_same_sign or abs(due_now) > abs(outstanding):
+        yield "The balance due now is not a part of the outstanding balance."

@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from collections.abc import Collection, Mapping
 
 _, DISCOUNT = PLAIN.items
+# A line of a description that has no space for another word.
+FULL_LINE = "Pottery lesson with a kiln, a wheel, some clay and tools for new hands"
 ACCESS, OFFERS, EMAIL, PHONE = PLAIN.closing
 ITEMS = (
     {
@@ -154,10 +156,11 @@ def test_every_line_can_start_a_page(broken: int) -> None:
 
 
 def test_item_that_continues_below_a_repeated_header() -> None:
-    description = ("POT-1 - $40.00 - Pottery lesson", f"{PAGE_BREAK}for two people")
-    broken = ("2", description, "$40.00", "$80.00")
+    broken = ("2", (FULL_LINE, f"{PAGE_BREAK}for two people"), "$40.00", "$80.00")
+    answer = read_complete(vary(items=(broken, DISCOUNT)))
+    row = answer.data.model_dump()["items"][0]
 
-    assert read_fields(vary(items=(broken, DISCOUNT))) == FIELDS
+    assert row["description"] == f"{FULL_LINE}\nfor two people"
 
 
 def test_two_payments_due() -> None:
@@ -210,8 +213,10 @@ def test_other_language_that_is_not_certain(changes: dict[str, object]) -> None:
         vary(payments=(("5/6/2031", ("Cash",), "$51.00"),)),
         vary(dues=(("6/7/2031", ("Current",), "$26.00"),)),
         vary(total_payments=("Total Payments & Adjustments", "$51.00")),
+        vary(balances=(PLAIN.balances[0], ("Balance Due Now", "$2,500.00"))),
+        vary(balances=(PLAIN.balances[0], ("Balance Due Now", "-$25.00"))),
     ],
-    ids=["total", "item", "payment", "due", "total of the payments"],
+    ids=["total", "item", "payment", "due", "total of the payments", "larger balance", "negative balance"],
 )
 def test_amounts_that_do_not_add_up(changed: MadeOrder) -> None:
     assert set(list_warnings(changed)) == {"amounts_do_not_add_up"}
@@ -224,6 +229,12 @@ def test_lines_that_a_browser_adds() -> None:
 
     assert answer.data == read_complete(PLAIN).data
     assert [text.name for text in answer.variable_texts] == ["browser_header", "browser_footer"]
+
+
+def test_balance_due_that_is_a_part() -> None:
+    changed = vary(balances=(PLAIN.balances[0], ("Balance Due Now", "$20.00")))
+
+    assert not list_warnings(changed)
 
 
 def test_other_layout() -> None:
