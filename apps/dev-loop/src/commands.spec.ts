@@ -5,6 +5,7 @@ import { expect, it } from 'vitest';
 
 import type { Command } from './command.ts';
 import { runCompare, runInventory, runMeasure, runScaffold } from './commands.ts';
+import { defaultLimits } from './inventory/read-folder.ts';
 import { makeFolder } from './testing/make-folder.ts';
 import { makePdf, write } from './testing/make-pdf.ts';
 
@@ -46,6 +47,19 @@ it('sorts a folder into layouts and recognises an existing template', async () =
   expect(readFileSync(path.join(workspace, 'private/dev-loop/documents/layouts.md'), 'utf8')).toMatch(
     /\| 1 \| 1 \| 2026-12 \| invoice\/wise-web\/0001 \|/,
   );
+});
+
+/** An inventory whose time is over at once. */
+const runStopped: Command = async (args, context) =>
+  runInventory(args, context, { ...defaultLimits, runMilliseconds: 0 });
+
+it('says how many documents a stopped run left', async () => {
+  const { original, run } = prepare();
+
+  expect(await run(runStopped, path.dirname(original))).toStrictEqual([
+    false,
+    '1 documents are left. Run the same command again.',
+  ]);
 });
 
 it('measures a PDF and draws its pages', async () => {

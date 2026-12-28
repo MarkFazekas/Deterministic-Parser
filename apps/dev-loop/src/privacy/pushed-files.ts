@@ -42,7 +42,7 @@ function readCommit(repository: string, commit: string, publicBlobs: ReadonlySet
   const options = ['-r', '-z', '--root', '--no-commit-id', '--name-only', '--no-renames', '--diff-filter=AMT'];
   const changes = runGit(repository, 'diff-tree', ...options, '--diff-merges=first-parent', commit);
   const blobs = listBlobs(repository, commit);
-  const files = splitEntries(changes).filter((file) => !publicBlobs.has(blobs.get(file) ?? ''));
+  const files = splitEntries(changes).filter((file) => !publicBlobs.has(String(blobs.get(file))));
   return [
     { file: `message of ${commit.slice(0, 8)}`, bytes: runGit(repository, 'log', '-1', '--format=%B', commit) },
     ...files.map((file) => ({ file, bytes: readFile(repository, commit, file) })),
@@ -64,11 +64,11 @@ function readPublicTexts(repository: string, commit: string): string[] {
   return [...files, ...texts.flatMap((text) => text.split('\n'))];
 }
 
-/** The files of a commit with the identifiers of their content. */
+/** The files of a commit with the mode and the identifier of their content. */
 function listBlobs(repository: string, commit: string): Map<string, string> {
   const entries = splitEntries(runGit(repository, 'ls-tree', '-r', '-z', commit));
   // Such as `100644 blob 1a2b3c`, a tab, and the path.
-  return new Map(entries.map((entry) => [entry.slice(entry.indexOf('\t') + 1), entry.split(/[ \t]/, 3)[2] ?? '']));
+  return new Map(entries.map((entry) => [entry.slice(entry.indexOf('\t') + 1), entry.slice(0, entry.indexOf('\t'))]));
 }
 
 function readFile(repository: string, commit: string, file: string): Buffer {

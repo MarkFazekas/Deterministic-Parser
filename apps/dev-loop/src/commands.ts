@@ -6,7 +6,7 @@ import { compareDocuments } from './compare/compare-documents.ts';
 import { describeInventory, describeLayout, takeInventory, type TemplateSample } from './inventory/describe-layouts.ts';
 import { readRecord } from './inventory/document-record.ts';
 import { noteFolder } from './inventory/originals.ts';
-import { readFolder } from './inventory/read-folder.ts';
+import { defaultLimits, readFolder } from './inventory/read-folder.ts';
 import { describePdf } from './measure/describe-pdf.ts';
 import { drawPages, readPdf } from './pdf/open-pdf.ts';
 import { scaffoldTemplate } from './scaffold/scaffold-template.ts';
@@ -14,11 +14,15 @@ import { scaffoldTemplate } from './scaffold/scaffold-template.ts';
 const pictureScale = 2;
 
 /** Sorts the documents of a folder into layouts. Continues where the last run stopped. */
-export async function runInventory(args: readonly string[], context: Context): Promise<boolean> {
+export async function runInventory(
+  args: readonly string[],
+  context: Context,
+  limits = defaultLimits,
+): Promise<boolean> {
   const [folder] = takeArguments(args, ['folder with documents']);
   const batch = stateFolder(context, path.basename(path.resolve(folder)));
   noteFolder(batch, folder);
-  const { records, remaining } = await readFolder(folder, path.join(batch, 'documents.jsonl'));
+  const { records, remaining } = await readFolder(folder, path.join(batch, 'documents.jsonl'), limits);
   if (remaining > 0) {
     context.print(`${String(remaining)} documents are left. Run the same command again.`);
     return false;
