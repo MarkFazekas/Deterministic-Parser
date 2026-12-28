@@ -166,6 +166,24 @@ def test_number_below_a_total_is_a_leftover(row: int, below: str) -> None:
     assert below in " ".join(list_leftovers(vary(extra=(extra,))))
 
 
+@pytest.mark.parametrize("below", ["0", "5", "."])
+@pytest.mark.parametrize("place", ["price", "item", "subtotal", "total"])
+def test_text_behind_an_amount_in_euros(place: str, below: str) -> None:
+    # The sign of the euro has no width in this file, so a digit seems to stand directly behind the amount.
+    printed = "€ 64.90"
+    item: MadeItem = ("1", ("Clay",), "1", printed, printed)
+    totals = make_totals(printed, "€ 0.00")
+    invoice = vary(items=(item,), totals=totals, small=())
+    price_end = 403.6 + measure("0 64.90", TABLE) / 2
+    end = price_end if place == "price" else AMOUNT_END
+    baseline = {"subtotal": 391.5, "total": 450}.get(place, 354.75)
+    extra = (end - measure("0", TABLE), baseline, below, TABLE)
+
+    assert read_fields(invoice)["total"] == "64.90"
+    leftovers = list_leftovers(replace(invoice, extra=(extra,)))
+    assert below in " ".join(leftovers)
+
+
 # Broken as in the layout: no line has space for the next digit, or for the number behind the currency.
 LONG = "CHF\n800,000,000,000,0\n00,888,088.89"
 LONG_PRICE = "CHF\n888,888,888,888.8\n88888"

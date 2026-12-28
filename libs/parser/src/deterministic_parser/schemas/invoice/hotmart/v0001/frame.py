@@ -26,8 +26,11 @@ SELLER_END = 239.5
 CONTENT_END = 576.4
 SAME_EDGE = 0.8
 SPACE = 0.278
+EURO = "€"
 # The first text of a page is above this.
 PAGE_TOP = 90
+# A page is only continued on the next one if its text comes this near to its end, which leaves room for two lines.
+FULL_PAGE = 770
 
 
 # The shortest and the longest distance from the top of one line to the top of the next.
@@ -41,11 +44,14 @@ LINE: Distance = (16.2, 18.4)
 
 
 @dataclass(frozen=True, slots=True)
-class Frame:
+class Frame:  # noqa: WPS214 -- it answers every question about places
     """The place and the scale of a page's content."""
 
     start: float
     scale: float
+    # As a part of the font size: the width of the sign of the euro that the file does not state. Then everything behind
+    # the sign seems to stand further left.
+    missing_width: float = 0
 
     def place(self, distance: float) -> float:
         """Returns the place that lies this far from the left edge of the page."""
@@ -86,10 +92,25 @@ class Frame:
         return shortest <= self.measure(before, after) <= longest
 
     def follows(self, before: Text, after: Text, distance: Distance) -> bool:
-        """Tells whether a text stands at the right distance below another one, or at the top of the next page."""
-        if after.page != before.page + 1:
-            return self.is_below(before, after, distance)
-        return after.top <= PAGE_TOP * self.scale
+        """Tells whether a text stands at the right distance below another one, or continues it on the next page."""
+        if self.is_at_the_top(before, after):
+            return self.is_full(before)
+        return self.is_below(before, after, distance)
+
+    def is_at_the_top(self, before: Text, after: Text) -> bool:
+        """Tells whether a text is at the top of the page after that of another one."""
+        is_next_page = after.page == before.page + 1
+        return is_next_page and after.top <= PAGE_TOP * self.scale
+
+    def is_full(self, last: Text) -> bool:
+        """Tells whether a text is at the end of its page, so that the next line had no space there."""
+        return last.bottom >= FULL_PAGE * self.scale
+
+    def get_end(self, text: Text) -> float:
+        """Returns the right edge of an amount as it is printed."""
+        if EURO not in text.text:
+            return text.right
+        return text.right + self.missing_width * text.size
 
     def is_wrapped(self, before: Text, after: Text, width: float) -> bool:
         """Tells whether a line can be the rest of the one above it, which had no space for the next word.

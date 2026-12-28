@@ -3,6 +3,7 @@
 from typing import TYPE_CHECKING
 
 import pytest
+from checks import only
 from hotmart import PLAIN, list_leftovers, read_complete, read_fields, read_incomplete, vary
 from made_course_invoices import PAGE_BREAK
 
@@ -83,6 +84,134 @@ def test_what_is_not_certain_is_a_leftover(changed: CourseInvoice, leftovers: li
     assert list_leftovers(changed) == leftovers
 
 
+@pytest.mark.parametrize(
+    "printed",
+    [
+        "T-501 Due 5",
+        "T-501 Paid",
+        "T-501 88",
+        "T-501 Order: 7",
+        "T-501 VAT# 7",
+        "T-501 PURCHASE DATE",
+        "Fax: 23",
+        "PAID",
+        "23/05/2031",
+        "2031-05-23",
+        "23 May 2031",
+    ],
+)
+@pytest.mark.parametrize("place", [0, 1])
+def test_what_is_no_code_is_a_leftover(place: int, printed: str) -> None:
+    rows = [NUMBER, TRANSACTION]
+    rows[place] = (rows[place][0], printed)
+
+    assert printed in list_leftovers(vary(numbers=tuple(rows)))
+
+
+@pytest.mark.parametrize(
+    "printed", ["MAPLE Order: 7", "MAPLE Issue Date", "MAPLE issue date 5", "MAPLE Subtotal", "Fax: 23"]
+)
+def test_label_in_the_descriptor_is_a_leftover(printed: str) -> None:
+    numbers = (NUMBER, ("Statement Descriptor", printed))
+
+    assert printed in list_leftovers(vary(numbers=numbers))
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "VAT# QQ1 Tax 5",
+        "VAT# QQ1 88",
+        "VAT# QQ1 Phone: 5",
+        "VAT# QQ1 VAT# QQ2",
+        "VAT# n/a",
+        "8 Lane VAT# QQ1",
+        "vat# QQ1",
+        "VAT: 5",
+        "VAT 55",
+        "Total 7",
+    ],
+)
+def test_unclear_label_of_the_seller(line: str) -> None:
+    assert list_leftovers(vary(seller=("Maple", line))) == ["Maple", line]
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "E-Mail: a@b.example Phone: 5",
+        "E-Mail: a@b.example VAT QQ 123456",
+        "VAT QQ 123456 5",
+        "VAT QQ 123456 Phone: 5",
+        "VAT QQ 123456 E-Mail: a@b.example",
+        "VAT Phone: 5",
+        "8 Lane E-Mail: a@b.example",
+        "E-mail: a@b.example",
+    ],
+)
+@pytest.mark.parametrize("above", [("Sam",), ("Sam", "E-Mail: s@b.example")])
+def test_unclear_label_of_the_buyer(above: tuple[str, ...], line: str) -> None:
+    buyer = (*above, line)
+
+    assert list_leftovers(vary(buyer=buyer)) == list(buyer)
+
+
+@pytest.mark.parametrize(
+    ("name", "line"),
+    [
+        ("seller", "Tax ID: 55"),
+        ("seller", "Phone:555"),
+        ("seller", "VAT ID: 5"),
+        ("buyer", "Tax ID: 55"),
+        ("buyer", "SHIP TO: Bob"),
+    ],
+)
+def test_unknown_label_in_an_address_is_a_warning(name: str, line: str) -> None:
+    printed = read_complete(vary(**{name: ("Maple", line, "Nowhere")}))
+    warning = only(printed.warnings)
+
+    assert printed.data.model_dump()[name] == f"Maple\n{line}\nNowhere"
+    assert (warning.code, warning.text) == ("labelled_line_in_text", line)
+
+
+@pytest.mark.parametrize("line", ["c/o: Bob", "Open 10:30", "https://maple.example"])
+def test_colon_that_makes_no_label(line: str) -> None:
+    assert not read_complete(vary(seller=("Maple", line))).warnings
+
+
+@pytest.mark.parametrize(
+    "note",
+    ["* Pretend tax Issue Date 5", "* Due: 5", "* Pretend tax Phone: 5", "* Pretend tax subtotal 5"],
+)
+def test_label_in_the_note_is_a_leftover(note: str) -> None:
+    assert note in list_leftovers(vary(small=((41.25, note), HELP)))
+
+
+@pytest.mark.parametrize("address", ["5.00", "maple.5", "help.maple.example.com:5", "help@maple.example"])
+def test_unclear_web_address_is_a_leftover(address: str) -> None:
+    line = f"If you have any questions, access our Help Center {address}"
+
+    assert line in list_leftovers(vary(small=(NOTE, (21.75, line))))
+
+
+@pytest.mark.parametrize("line", ["Online", "Due: 5", "5"])
+def test_text_below_a_page_that_is_not_full(line: str) -> None:
+    description = ("Pottery lesson", f"{PAGE_BREAK}{line}")
+    item: MadeItem = ("1", description, *LESSON[2:])
+
+    assert line in list_leftovers(vary(items=(item, CLAY)))
+
+
+@pytest.mark.parametrize("repeats_header", [True, False])
+@pytest.mark.parametrize("place", [0, 1], ids=["note", "help"])
+def test_small_print_below_a_page_that_is_not_full(place: int, *, repeats_header: bool) -> None:
+    small = list(PLAIN.small)
+    distance, text = small[place]
+    small[place] = (distance, f"{PAGE_BREAK}{text}")
+
+    assert text in list_leftovers(vary(small=tuple(small), repeats_header=repeats_header))
+
+
 @pytest.mark.parametrize("wording", ["Ship To", "Sold By"])
 def test_other_label_of_the_buyer(wording: str) -> None:
     partial = read_incomplete(vary(buyer_label=wording))
@@ -147,7 +276,7 @@ def test_stray_text_on_a_later_page_is_a_leftover() -> None:
     description = ("Pottery lesson", f"{PAGE_BREAK}Online")
     item: MadeItem = ("1", description, *LESSON[2:])
     extra = (26.2, 64.5, "5", 11)
-    changed = vary(items=(item, CLAY), late_extra=(extra,))
+    changed = vary(items=(item, CLAY), late_extra=(extra,), table_top=755)
 
     assert "5" in " ".join(list_leftovers(changed))
 

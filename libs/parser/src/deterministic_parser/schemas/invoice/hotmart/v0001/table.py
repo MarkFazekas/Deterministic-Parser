@@ -11,7 +11,6 @@ if TYPE_CHECKING:
 
     from deterministic_parser.schema import Document, Text
     from deterministic_parser.schemas.invoice.hotmart.v0001.frame import Distance, Frame
-    from deterministic_parser.schemas.invoice.hotmart.v0001.labels import Language
 
 # The left edges of the table and of its last three columns, and the right edge.
 START = 24.3
@@ -27,9 +26,6 @@ ITEM_TO_ITEM: Distance = (19, 20.9)
 PADDING = 1.5
 # A text is centred with this accuracy.
 SAME_MIDDLE = 0.8
-# As a part of the font size. Some producers do not state how wide the sign of the euro is, so that everything behind it
-# seems to stand further left.
-EURO_WIDTH = 0.556
 
 
 class Column(NamedTuple):
@@ -55,9 +51,9 @@ class Column(NamedTuple):
         if not part:
             return True
         middle = frame.place((self.start + self.end) / 2)
-        middles = [(part.left + end) / 2 for end in list_ends(part)]
-        nearest = min(abs(each - middle) for each in middles)
-        return nearest <= SAME_MIDDLE * frame.scale and self.has(frame, part)
+        printed_middle = (part.left + frame.get_end(part)) / 2
+        offset = abs(printed_middle - middle)
+        return offset <= SAME_MIDDLE * frame.scale and self.has(frame, part)
 
 
 AMOUNT_COLUMN = Column(TOTAL_START, END)
@@ -67,6 +63,7 @@ NUMBER_COLUMNS = (Column(QUANTITY_START, PRICE_START), Column(PRICE_START, TOTAL
 class Row(NamedTuple):
     """The parts of a line of the table; a part is empty where the line has nothing."""
 
+    line: Text
     number: Text
     description: Text
     # The quantity, the unit price and the total.
@@ -88,7 +85,7 @@ class Table:
         number, description, *numbers = parts
         count = sum(len(part.indexes) for part in parts)
         is_whole = count == len(line.indexes) and self._are_at_their_places(parts)
-        return Row(number, description, tuple(numbers)) if is_whole else None
+        return Row(line, number, description, tuple(numbers)) if is_whole else None
 
     def _are_at_their_places(self, parts: Sequence[Text]) -> bool:
         """Tells whether the last part ends at the right edge, and the others are in the middle of their columns."""
@@ -100,17 +97,10 @@ class Table:
         return all(are_centred)
 
 
-def list_ends(text: Text) -> list[float]:
-    """Lists where a text can end, which depends on whether the width of the sign of the euro is known."""
-    if "€" in text.text:
-        return [text.right, text.right + EURO_WIDTH * text.size]
-    return [text.right]
-
-
 def is_amount(frame: Frame, part: Text) -> bool:
     """Tells whether a text is a single one at the right edge of the table."""
-    ends = [frame.is_at(end, AMOUNT_END) for end in list_ends(part)]
-    return any(ends) and AMOUNT_COLUMN.has(frame, part)
+    end = frame.get_end(part)
+    return frame.is_at(end, AMOUNT_END) and AMOUNT_COLUMN.has(frame, part)
 
 
 def find_header(frame: Frame, lines: Sequence[Text]) -> int:
@@ -122,14 +112,11 @@ def find_header(frame: Frame, lines: Sequence[Text]) -> int:
     raise SchemaError(message)
 
 
-def read_header(document: Document, header: Text, language: Language) -> None:
+def read_header(document: Document, header: Text) -> None:
     """Reads the labels of the columns. Only the places of the first two say for certain what they are."""
     for cell, label in zip(header.cells, COLUMNS, strict=True):
-        if label in {NUMBER_COLUMN, ITEM_COLUMN}:
-            is_read = document.label_by_place(cell, label)
-        else:
-            is_read = language.claim(document, cell, label)
-        if not is_read:
+        claim = document.label_by_place if label in {NUMBER_COLUMN, ITEM_COLUMN} else document.label
+        if not claim(cell, label):
             message = "The header of the table is not as expected"
             raise SchemaError(message)
 

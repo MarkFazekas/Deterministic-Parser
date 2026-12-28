@@ -2,8 +2,9 @@
 
 from datetime import date  # noqa: TC003 -- Pydantic needs it at run time
 from decimal import Decimal  # noqa: TC003 -- Pydantic needs it at run time
+from typing import Self
 
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 from deterministic_parser.schemas.invoice.document_type import Invoice
 
@@ -42,7 +43,17 @@ class HotmartData(Invoice):
     tax: Decimal
     # What the asterisk at the tax refers to, such as a reverse charge.
     tax_note: str | None = None
-    # What paying in instalments costs. Older invoices call it interest.
-    installment_fee: Decimal
+    # An invoice has exactly one of these two. Every known one with interest prints zero, so nothing tells whether it
+    # means the same as the fee of the others.
+    installment_fee: Decimal | None = None
+    interest: Decimal | None = None
     # The address of a web page.
     help_center: str | None = None
+
+    @model_validator(mode="after")
+    def check_fee(self) -> Self:
+        """Refuses data without one of the two fees."""
+        if (self.installment_fee is None) == (self.interest is None):
+            message = "Either the installment fee or the interest is required"
+            raise ValueError(message)
+        return self

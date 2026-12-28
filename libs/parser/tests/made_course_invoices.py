@@ -65,6 +65,8 @@ class CourseInvoice:
         (41.25, "* Pretend tax"),
         (21.75, "If you have any questions, access our Help Center help.maple.example.com"),
     )
+    # The highest place of the table; one near the end of the page makes it full.
+    table_top: float = 336.75
     # Whether the table header is repeated on the next pages.
     repeats_header: bool = True
     # Text at any place of the first page and of the last one, which is not scaled.
@@ -162,7 +164,7 @@ def _write_top(pages: _Pages, invoice: CourseInvoice) -> None:
 
 
 def _write_table(pages: _Pages, invoice: CourseInvoice) -> None:
-    pages.baseline = max(pages.baseline + 24, 336.75)
+    pages.baseline = max(pages.baseline + 24, invoice.table_top)
     pages.write_header()
     distance: float = 18
     for number, description, *amounts in invoice.items:

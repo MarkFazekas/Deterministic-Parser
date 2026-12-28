@@ -85,10 +85,12 @@ def _add_line(table: Table, items: list[Item], line: Text, above: Text, distance
         is_first = is_next and all(row.numbers)
         items.extend([Item([row])] if is_first else [])
         return is_first
-    # An item goes on only below a repeated header, whose place is on the same page.
+    # An item goes on at the next page only below a repeated header, whose place is on the same page.
     if not items or not table.frame.is_below(above, line, TABLE_LINE):
         return False
-    is_next = items[-1].has_numbers_above(row)
+    last = items[-1].rows[-1].line
+    is_joined = last.page == line.page or table.frame.is_full(last)
+    is_next = is_joined and items[-1].has_numbers_above(row)
     items[-1].rows.extend([row] if is_next else [])
     return is_next
 

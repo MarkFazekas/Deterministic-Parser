@@ -10,22 +10,21 @@ from deterministic_parser.schemas.invoice.hotmart.v0001.frame import (
     SMALL,
     SMALL_START,
 )
-from deterministic_parser.schemas.invoice.hotmart.v0001.labels import HELP, has_label, starts_with
+from deterministic_parser.schemas.invoice.hotmart.v0001.labels import COLON, HELP, has_label
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Document, Text
     from deterministic_parser.schemas.invoice.hotmart.v0001.frame import Distance, Frame
-    from deterministic_parser.schemas.invoice.hotmart.v0001.labels import Language
 
 TOTAL_TO_NOTE: Distance = (41.5, 44.8)
 SMALL_LINE: Distance = (15.8, 18.2)
 NOTE_TO_HELP: Distance = (20.8, 23.5)
 WIDTH = CONTENT_END - SMALL_START - 1
 ASTERISK = r"^\*"
-WEB_ADDRESS = re.compile(r"[^\s@]+[.][^\s@]+")
-BEFORE_LAST_WORD = r"^\S[\s\S]*(?=\s\S+$)"
+# The last part of the name has a letter, so an amount is no address.
+WEB_ADDRESS = re.compile(r"(?:https?://)?(?:[^\s@:/.]+[.])+(?=[^\s@:/.]*[^\W\d_])[^\s@:/.]+(?:/[^\s@:]*)?")
 
 
 class Closing(NamedTuple):
@@ -33,16 +32,6 @@ class Closing(NamedTuple):
 
     note: Sequence[Text]
     question: Sequence[Text]
-
-    @property
-    def help_label(self) -> Text | None:
-        """The sentence before the address of the help center."""
-        if not self.question:
-            return None
-        first = self.question[0]
-        if starts_with(first, HELP):
-            return first.find_words(HELP)
-        return first.search(BEFORE_LAST_WORD)
 
 
 def find_closing(frame: Frame, above: Text, lines: Sequence[Text]) -> Closing:
@@ -60,20 +49,21 @@ def read_note(document: Document, note: Sequence[Text], asterisk: Text | None) -
     if mark is None or asterisk is None:
         return
     lines = _cut(note, mark)
-    has_other = any(map(has_label, lines))
+    colons = [line for line in lines if line.search(COLON)]
+    has_other = bool(colons) or any(map(has_label, lines))
     if lines and not has_other and all(line.is_single for line in note):
         document.fixed_text(mark, "*")
         document.fixed_text(asterisk, "*")
         document.data.read("tax_note", *lines)
 
 
-def read_help(document: Document, frame: Frame, closing: Closing, language: Language) -> None:
+def read_help(document: Document, frame: Frame, question: Sequence[Text]) -> None:
     """Reads the address of the help center. The sentence before it is a label."""
-    label = closing.help_label
+    label = question[0].find_words(HELP) if question else None
     if label is None or not frame.is_text(label, SMALL, SMALL_START):
         return
-    lines = _cut(closing.question, label)
-    if _is_address(frame, lines) and language.claim(document, label, HELP):
+    lines = _cut(question, label)
+    if _is_address(frame, lines) and document.label(label, HELP):
         document.data.read("help_center", *lines)
 
 

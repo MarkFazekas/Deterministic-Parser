@@ -1,4 +1,4 @@
-"""Reads the four rows below the table: the subtotal, the tax, the fee and the total."""
+"""Reads the four rows below the table: the subtotal, the tax, a fee and the total."""
 
 from typing import TYPE_CHECKING, NamedTuple
 
@@ -19,12 +19,14 @@ if TYPE_CHECKING:
     from deterministic_parser.schemas.invoice.hotmart.v0001.total_rows import Row
     from deterministic_parser.schemas.sums import ItemAmounts
 
-FEE = "installment_fee"
-ROWS = (
-    ("subtotal", labels.SUBTOTAL),
-    ("tax", labels.TAX),
-    (FEE, labels.INSTALLMENT_FEE),
-    ("total", labels.TOTAL),
+FEE = "fee"
+ROW_NAMES = ("subtotal", "tax", FEE, "total")
+# In the order of the rows. The third row is one of two.
+KNOWN_LABELS = (
+    (("subtotal", labels.SUBTOTAL),),
+    (("tax", labels.TAX),),
+    (("installment_fee", labels.INSTALLMENT_FEE), ("interest", labels.INTEREST)),
+    (("total", labels.TOTAL),),
 )
 AMOUNT_WIDTH = 92.4
 # A label such as "VAT Total (8.25%) *", whose asterisk refers to a note.
@@ -84,19 +86,18 @@ def find_totals(frame: Frame, above: Text, lines: Sequence[Text]) -> Totals:
     return totals
 
 
-def read_totals(document: Document, totals: Totals, items: Sequence[ItemAmounts], language: labels.Language) -> None:
+def read_totals(document: Document, totals: Totals, items: Sequence[ItemAmounts]) -> None:
     """Reads the rows, and warns if the amounts do not add up."""
     mistakes = totals.find_mistakes(items)
-    is_broken = totals.line_count > ROW_COUNT
-    if mistakes and (is_broken or language.is_foreign):
-        # Then only the sums can tell whether the rows are what they seem.
-        return
-    if language.is_foreign and not totals.amounts["total"]:
+    if mistakes and totals.line_count > ROW_COUNT:
+        # Only the sums can tell whether the lines of a long amount belong together.
         return
     texts = totals.label_texts
-    for place, (name, label) in enumerate(ROWS):
-        if language.claim(document, texts[place], label):
-            _read_amount(document, name, totals.rows[place], totals.amounts[name])
+    for place, known in enumerate(KNOWN_LABELS):
+        amount = totals.amounts[ROW_NAMES[place]]
+        for name, label in known:
+            if document.label(texts[place], label):
+                _read_amount(document, name, totals.rows[place], amount)
     _read_rate(document, totals.tax_label)
     derive_currency(document, totals.style.symbol, totals.last_line.page)
     for mistake in mistakes:
@@ -113,7 +114,7 @@ def _understand(frame: Frame, rows: Sequence[Row]) -> Totals | None:
     if style is None or rate is None:
         return None
     amounts = {}
-    for (name, _), text in zip(ROWS, texts, strict=True):
+    for name, text in zip(ROW_NAMES, texts, strict=True):
         amount = style.parse_rounded(text)
         if amount is not None:
             amounts[name] = amount

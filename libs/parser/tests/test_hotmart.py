@@ -75,32 +75,9 @@ EMPTY_FIELDS: Mapping[str, tuple[str, ...]] = MappingProxyType(
 )
 COUNTS = range(len(OPTIONAL_PARTS) + 1)
 COMBINATIONS = tuple(missing for count in COUNTS for missing in combinations(OPTIONAL_PARTS, count))
-# In a language that nobody has declared.
-FOREIGN = vary(
-    title="Slip",
-    numbers=(
-        ("Serial", "T-501"),
-        ("Booking", "TR-9"),
-        ("Shown as", "MAPLE LESSONS"),
-        ("Bought", "23/05/2031"),
-        ("Written", "24/05/2031"),
-    ),
-    buyer_label="For",
-    buyer=("Sam Placeholder",),
-    seller=("Maple Test Lessons",),
-    header=("#", "Thing", "Count", "Each", "Together"),
-    totals=(
-        ("Without levy", SUBTOTAL[1]),
-        ("Levy  (10.00%) *", "EUR 9.95"),
-        ("Splitting", FEE[1]),
-        ("Settled", TOTAL[1]),
-    ),
-    small=(NOTE, (21.75, "Unsure? help.maple.example.com")),
-)
-# What older invoices print beside the fee.
+# What older invoices print in the row of the fee.
 OLDER_FEE = "Interest Total"
 ZERO = "EUR 0.00"
-FOREIGN_ZEROS = tuple((label, ZERO) for label, _ in FOREIGN.totals)
 # Every line that can start a page: four items, the totals and the small print.
 SMALL_PRINT = (NOTE[1], HELP[1])
 TOTAL_LABELS = ("Subtotal", "VAT Total  (0.00%) *", "Installment fee", "Amount is paid in full")
@@ -124,6 +101,8 @@ def break_before(place: int) -> CourseInvoice:
         items=tuple((number, *FREE_ITEM) for number in numbers),
         totals=tuple((label, ZERO) for label in labels),
         small=((41.25, note), (21.75, question)),
+        # So that the page is full above the small print.
+        table_top=550,
     )
 
 
@@ -173,11 +152,11 @@ def test_every_row_can_start_a_page(place: int, *, repeats_header: bool) -> None
     assert (fields["tax_note"], fields["help_center"]) == ("Pretend tax", "help.maple.example.com")
 
 
-def test_description_that_continues_on_the_next_page() -> None:
+def test_description_that_continues_below_a_full_page() -> None:
     description = ("Pottery lesson", f"{PAGE_BREAK}Online")
     item: MadeItem = ("1", description, *LESSON[2:])
 
-    assert read_fields(vary(items=(item, CLAY))) == FIELDS
+    assert read_fields(vary(items=(item, CLAY), table_top=755)) == FIELDS
 
 
 def test_empty_invoice_number() -> None:
@@ -209,45 +188,38 @@ def test_unknown_label_at_a_certain_place_is_a_warning(wording: str) -> None:
     assert (warning.code, warning.text) == ("unknown_label", wording)
 
 
-def test_another_language() -> None:
-    assert read_fields(FOREIGN) == leave_out(
-        "seller", "seller_vat_number", "buyer", "buyer_email", "buyer_vat_number"
-    ) | {
-        "seller": "Maple Test Lessons",
-        "buyer": "Sam Placeholder",
-    }
-    assert set(list_warnings(FOREIGN)) == {"unknown_label"}
+def test_another_language_is_not_certain() -> None:
+    # Rows can be missing, so in another language nobody knows which ones are there.
+    changed = vary(
+        title="Slip",
+        numbers=(("Serial", "T-501"), ("Booking", "TR-9")),
+        buyer_label="For",
+        header=("#", "Thing", "Count", "Each", "Together"),
+        totals=(
+            ("Without levy", SUBTOTAL[1]),
+            ("Levy  (10.00%) *", "EUR 9.95"),
+            ("Splitting", FEE[1]),
+            ("Settled", TOTAL[1]),
+        ),
+        small=(NOTE,),
+    )
+    partial = read_incomplete(changed)
+
+    assert not partial.data.keys() & {"invoice_number", "transaction_number", "installment_fee", "total"}
 
 
-@pytest.mark.parametrize(
-    "changes",
-    [
-        {"title": PLAIN.title},
-        {"buyer_label": PLAIN.buyer_label},
-        {"numbers": PLAIN.numbers},
-        {"header": PLAIN.header},
-        {"totals": PLAIN.totals},
-        {"small": PLAIN.small},
-        {"seller": PLAIN.seller},
-        {"buyer": PLAIN.buyer},
-    ],
-    ids=lambda changes: next(iter(changes)),
-)
-def test_one_known_label_makes_the_language_known(changes: dict[str, object]) -> None:
-    assert read_incomplete(replace(FOREIGN, **changes))  # type: ignore[arg-type]
+def test_interest_is_not_the_installment_fee() -> None:
+    interest = (OLDER_FEE, FEE[1])
+    changed = vary(totals=(SUBTOTAL, TAX, interest, TOTAL))
+
+    assert read_fields(changed) == leave_out("installment_fee") | {"interest": "1.25"}
+    assert not list_warnings(changed)
 
 
-@pytest.mark.parametrize(
-    "changes",
-    [
-        {"numbers": FOREIGN.numbers[:4]},
-        {"totals": (*FOREIGN.totals[:3], ("Still open", "EUR 80.00"))},
-        {"items": (), "totals": FOREIGN_ZEROS},
-    ],
-    ids=["missing row", "wrong sum", "nothing to add"],
-)
-def test_places_that_tell_nothing_in_another_language(changes: dict[str, object]) -> None:
-    assert read_incomplete(replace(FOREIGN, **changes))  # type: ignore[arg-type]
+def test_interest_counts_in_the_sum() -> None:
+    changed = vary(totals=(SUBTOTAL, TAX, (OLDER_FEE, "EUR 3.25"), TOTAL))
+
+    assert list_warnings(changed) == ["amounts_do_not_add_up"]
 
 
 @pytest.mark.parametrize(
@@ -271,7 +243,6 @@ def test_amounts_that_do_not_add_up(changed: CourseInvoice) -> None:
         (SUBTOTAL, TAX, ("Late fee", FEE[1]), TOTAL),
         (SUBTOTAL, TAX, FEE, ("Balance due", TOTAL[1])),
         (("Installment fee", SUBTOTAL[1]), TAX, ("Subtotal", FEE[1]), TOTAL),
-        FOREIGN.totals,
         (SUBTOTAL, ("VAT Total", "EUR 9.95"), FEE, TOTAL),
         (SUBTOTAL, TAX, TOTAL),
         (SUBTOTAL, (TAX[0], "USD 9.95"), FEE, TOTAL),

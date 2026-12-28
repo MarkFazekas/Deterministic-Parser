@@ -3,6 +3,7 @@
 from itertools import product
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.invoice.hotmart.v0001.codes import is_code
 from deterministic_parser.schemas.invoice.hotmart.v0001.dates import parse_date
 from deterministic_parser.schemas.invoice.hotmart.v0001.frame import (
     CONTENT_END,
@@ -11,19 +12,19 @@ from deterministic_parser.schemas.invoice.hotmart.v0001.frame import (
     USUAL,
     VALUE_START,
 )
-from deterministic_parser.schemas.invoice.hotmart.v0001.labels import NUMBERS, TITLE, has_label
+from deterministic_parser.schemas.invoice.hotmart.v0001.labels import NUMBERS, TITLE, has_any_label
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Document, Label, Text
     from deterministic_parser.schemas.invoice.hotmart.v0001.frame import Distance, Frame, Heading
-    from deterministic_parser.schemas.invoice.hotmart.v0001.labels import Language
 
 # From the last line of a value to the next label, which is smaller, and from a label without a value to the next one.
 NEXT_ROW: Distance = (22, 25)
 AFTER_EMPTY: Distance = (16.5, 23.2)
 VALUE_WIDTH = CONTENT_END - VALUE_START - 4
+CODES = ("invoice_number", "transaction_number")
 DATES = ("purchase_date", "issue_date")
 
 
@@ -34,7 +35,18 @@ class Row(NamedTuple):
     lines: list[Text]
 
 
-def find_rows(heading: Heading, lines: Sequence[Text]) -> list[Row]:
+def read_panel(document: Document, heading: Heading, lines: Sequence[Text]) -> None:
+    """Reads the title, and the rows if their labels are certain."""
+    document.label(heading.title, TITLE)
+    rows = _find_rows(heading, lines)
+    pairs = zip(_find_known(rows), rows, strict=False)
+    for (name, label), row in pairs:
+        if _is_clear(name, row.lines):
+            document.label(row.label, label)
+            _read_row(document, name, row)
+
+
+def _find_rows(heading: Heading, lines: Sequence[Text]) -> list[Row]:
     """Finds the rows below the title, until one is not where the next row must be."""
     rows: list[Row] = []
     for line in lines:
@@ -43,14 +55,11 @@ def find_rows(heading: Heading, lines: Sequence[Text]) -> list[Row]:
     return rows
 
 
-def read_panel(document: Document, heading: Heading, rows: Sequence[Row], language: Language) -> None:
-    """Reads the title, and the rows if their labels are certain."""
-    language.claim(document, heading.title, TITLE)
-    entries = _find_foreign(rows) if language.is_foreign else _find_known(rows)
-    for (name, label), row in zip(entries, rows, strict=False):
-        has_other = any(map(has_label, row.lines))
-        if not has_other and language.claim(document, row.label, label):
-            _read_row(document, name, row)
+def _is_clear(name: str, lines: Sequence[Text]) -> bool:
+    """Tells whether the lines have the form of this value and no second label."""
+    if name in CODES:
+        return not lines or is_code(lines)
+    return not any(map(has_any_label, lines))
 
 
 def _read_row(document: Document, name: str, row: Row) -> None:
@@ -58,11 +67,6 @@ def _read_row(document: Document, name: str, row: Row) -> None:
         document.data.read(name, *row.lines, convert=parse_date)
     else:
         document.data.read(name, *row.lines)
-
-
-def _find_foreign(rows: Sequence[Row]) -> Sequence[tuple[str, Label]]:
-    """Returns the labels by their places. Any row but the first one can be missing, so only all of them are certain."""
-    return NUMBERS if len(rows) == len(NUMBERS) else ()
 
 
 def _find_known(rows: Sequence[Row]) -> Sequence[tuple[str, Label]]:
