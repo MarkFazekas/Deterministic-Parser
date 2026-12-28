@@ -57,7 +57,7 @@ const json = { 'Content-Type': 'application/json' };
 export async function startRenderServer(options: ServerOptions, surroundings: Surroundings): Promise<RenderServer> {
   const { host, port, uploadTimeLimit = 30_000 } = options;
   const server = createServer(
-    { requestTimeout: uploadTimeLimit, connectionsCheckingInterval: uploadTimeLimit },
+    { requestTimeout: uploadTimeLimit, connectionsCheckingInterval: 1000 },
     createRequestListener(options, surroundings),
   );
   server.listen(port, host);

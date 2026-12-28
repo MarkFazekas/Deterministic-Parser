@@ -77,12 +77,15 @@ describe('the setting', () => {
     expect(Object.entries(localStorage)).toStrictEqual([['render-server', address]]);
   });
 
-  it.each(['ftp://localhost', 'http://', 'not an address'])('refuses "%s"', async (typed) => {
-    connect(await openSetting(), typed);
+  it.each(['ftp://localhost', 'http://', 'not an address', 'http:/localhost:4280', 'http:localhost'])(
+    'refuses "%s"',
+    async (typed) => {
+      connect(await openSetting(), typed);
 
-    await expectMessage('This is not an address');
-    expect([request.mock.calls.length, localStorage.length]).toStrictEqual([0, 0]);
-  });
+      await expectMessage('This is not an address');
+      expect([request.mock.calls.length, localStorage.length]).toStrictEqual([0, 0]);
+    },
+  );
 
   it('checks a stored address again when the page opens', async () => {
     localStorage.setItem('render-server', 'http://localhost:4280');
@@ -154,6 +157,20 @@ async function connectServer(): Promise<RenderServer> {
   });
   return server;
 }
+
+it('ignores an older check that fails after a newer one', async () => {
+  const server = TestBed.inject(RenderServer);
+  const late = Promise.withResolvers<Response>();
+  request.mockReturnValueOnce(late.promise);
+  server.enter('localhost:4280');
+  await server.check();
+  late.reject(new DOMException('Too late', 'TimeoutError'));
+  await new Promise((resolve) => {
+    setTimeout(resolve, 0);
+  });
+
+  expect(server.status()).toBe('available');
+});
 
 describe('a PDF', () => {
   it('comes from the text of the document', async () => {

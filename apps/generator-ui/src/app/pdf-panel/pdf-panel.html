@@ -2,9 +2,14 @@
   <h2 id="pdf-heading" class="heading">Make the PDF</h2>
   <div class="actions">
     @if (server.status() === 'available') {
-    <button matButton="filled" type="button" (click)="download()">{{ downloadLabel() }}</button>
+    <button #downloadButton matButton="filled" type="button" (click)="download()">{{ downloadLabel() }}</button>
     }
-    <button type="button" [matButton]="server.status() === 'available' ? 'outlined' : 'filled'" (click)="print()">
+    <button
+      #printButton
+      type="button"
+      [matButton]="server.status() === 'available' ? 'outlined' : 'filled'"
+      (click)="print()"
+    >
       {{ printLabel() }}
     </button>
   </div>
@@ -12,7 +17,7 @@
   <p class="problem" role="alert">{{ problem() }}</p>
   @if (server.status() === 'unreachable') {
   <p class="hint">The render server at {{ server.address() }} cannot be reached. Printing still works.</p>
-  <button matButton type="button" (click)="server.check()">Check the server again</button>
+  <button matButton type="button" (click)="checkServer()">Check the server again</button>
   }
   <p class="hint">
     In the print dialog, choose “Save as PDF”. Under “More settings”, switch off “Headers and footers”, or the browser

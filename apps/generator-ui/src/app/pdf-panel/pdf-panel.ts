@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, type OnInit, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  input,
+  type OnInit,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { checkDocument, maxFileLength } from '@generator/core/check-document';
 import { fillTemplate } from '@generator/core/fill-template';
@@ -22,6 +32,11 @@ export class PdfPanel implements OnInit {
 
   readonly page = input.required<TemplatePage>();
   readonly template = input.required<Template>();
+
+  private readonly downloadButton = viewChild<string, ElementRef<HTMLElement>>('downloadButton', { read: ElementRef });
+  private readonly printButton = viewChild.required<string, ElementRef<HTMLElement>>('printButton', {
+    read: ElementRef,
+  });
 
   private isPrinting = false;
 
@@ -71,6 +86,7 @@ export class PdfPanel implements OnInit {
     this.progress.set(working);
     const outcome = await this.server.makePdf(text);
     if (!outcome.ok) {
+      this.keepFocus();
       this.progress.set('');
       this.problem.set(`No PDF was made. ${outcome.reason} Your form is unchanged.`);
       return;
@@ -78,6 +94,20 @@ export class PdfPanel implements OnInit {
     const fileName = `${toFileName(checked.title)}.pdf`;
     downloadFile(outcome.pdf, fileName);
     this.progress.set(`Saved as “${fileName}” in the downloads of your browser.`);
+  }
+
+  protected async checkServer(): Promise<void> {
+    // The button that was clicked is about to disappear.
+    this.printButton().nativeElement.focus();
+    await this.server.check();
+  }
+
+  /** Moves the focus from the download button, which disappears with the server, to the one that stays. */
+  private keepFocus(): void {
+    const button = this.downloadButton()?.nativeElement;
+    if (this.server.status() !== 'available' && button?.matches(':focus')) {
+      this.printButton().nativeElement.focus();
+    }
   }
 
   /** Moves the focus to the first value that needs correction, if there is one. */

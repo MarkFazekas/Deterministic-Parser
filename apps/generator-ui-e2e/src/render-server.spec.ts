@@ -92,9 +92,10 @@ test('says that a stopped server cannot be reached, and finds it again', async (
       json: { service: 'generator-render-server' },
     }),
   );
-  await checkButton.click();
+  await checkButton.press('Enter');
   await expect(page.getByRole('button', downloadButton)).toBeVisible();
   await expect(checkButton).toBeHidden();
+  await expect(page.getByRole('button', printButton)).toBeFocused();
 });
 
 test('keeps the form when the server disappears', async ({ page, renderServer }) => {
@@ -105,7 +106,7 @@ test('keeps the form when the server disappears', async ({ page, renderServer })
   await expect(page.getByRole('button', downloadButton)).toBeVisible();
 
   await renderServer.stop();
-  await page.getByRole('button', downloadButton).click();
+  await page.getByRole('button', downloadButton).press('Enter');
 
   const panel = page.getByRole('region', { name: 'Make the PDF' });
   await expect(panel.getByRole('alert')).toHaveText(
@@ -113,7 +114,7 @@ test('keeps the form when the server disappears', async ({ page, renderServer })
   );
   await expect(page.getByRole('button', downloadButton)).toBeHidden();
   await expect(page.getByLabel('Invoice number')).toHaveValue('INV-1');
-  await expect(page.getByRole('button', printButton)).toBeVisible();
+  await expect(page.getByRole('button', printButton)).toBeFocused();
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations).toStrictEqual([]);
 });

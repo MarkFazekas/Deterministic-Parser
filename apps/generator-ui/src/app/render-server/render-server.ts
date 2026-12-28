@@ -29,6 +29,9 @@ export class RenderServer {
   private readonly enteredAddress = signal(readAddress());
   private readonly lastStatus = signal<ServerStatus>('none');
 
+  /** Counts the checks and changes, because only the answer to the latest one says how it is now. */
+  private latestCheck = 0;
+
   readonly address = this.enteredAddress.asReadonly();
   readonly status = this.lastStatus.asReadonly();
 
@@ -47,6 +50,7 @@ export class RenderServer {
 
   /** Forgets the address, also in the browser. */
   remove(): void {
+    this.latestCheck += 1;
     forgetAddress();
     this.enteredAddress.set('');
     this.lastStatus.set('none');
@@ -62,9 +66,10 @@ export class RenderServer {
     if (this.status() !== 'available') {
       this.lastStatus.set('checking');
     }
+    this.latestCheck += 1;
+    const thisCheck = this.latestCheck;
     const isAvailable = await isRenderServer(address);
-    // The user may have changed the address in the meantime.
-    if (address === this.address()) {
+    if (thisCheck === this.latestCheck) {
       this.lastStatus.set(isAvailable ? 'available' : 'unreachable');
     }
   }
@@ -83,6 +88,7 @@ export class RenderServer {
       return response.ok ? { ok: true, pdf: await response.blob() } : { ok: false, reason: await readReason(response) };
     } catch {
       if (address === this.address()) {
+        this.latestCheck += 1;
         this.lastStatus.set('unreachable');
       }
       return { ok: false, reason: 'The render server did not answer.' };

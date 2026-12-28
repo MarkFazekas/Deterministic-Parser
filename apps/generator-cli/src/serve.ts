@@ -11,6 +11,10 @@ const knownOrigins = ['https://markfazekas.github.io', 'http://localhost:4200'];
 /** Reads the arguments of `serve`; a wrong one is a usage error. */
 export function parseServerOptions(args: readonly string[]): ServerOptions {
   const { host, port, origin } = parseOptions(args);
+  // Node would listen on every address.
+  if (host.trim() === '') {
+    throw usageError('Missing address after --host.');
+  }
   if (!/^\d{1,5}$/.test(port) || Number(port) > 65_535) {
     throw usageError(`Not a port: ${port}`);
   }

@@ -132,6 +132,7 @@ describe('starting', () => {
 
   it.each([
     { args: ['--port', '65536'], error: 'Not a port: 65536' },
+    { args: ['--host='], error: 'Missing address after --host.' },
     { args: ['--port', 'x'], error: 'Not a port: x' },
     { args: ['--origin', 'example.com'], error: 'Not the address of a web page, such as https://example.com' },
     { args: ['--origin', 'file:///page.html'], error: 'Not the address of a web page' },

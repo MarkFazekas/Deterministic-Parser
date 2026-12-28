@@ -4,6 +4,10 @@ const storageKey = 'render-server';
 /** Turns what a user types, such as `localhost:4280`, into the address of a server. */
 export function toServerAddress(text: string): string | undefined {
   const typed = text.trim();
+  // A browser would take a space, or a protocol without both slashes, as a part of the name of the server.
+  if (/\s|^[a-z]+:(?!\/\/|\d)/i.test(typed)) {
+    return undefined;
+  }
   const url = URL.parse(/^[a-z]+:\/\//i.test(typed) ? typed : `http://${typed}`);
   return url !== null && /^https?:$/.test(url.protocol) ? url.origin : undefined;
 }

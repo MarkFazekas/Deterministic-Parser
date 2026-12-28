@@ -52,16 +52,20 @@ it('reads a file that starts with a byte order mark', async () => {
   expect(output).toContain('INVOICE TOTAL');
 });
 
-it('serves until the user presses Ctrl+C', async () => {
-  const running = runMain('serve', '--port', '0');
-  await vi.waitFor(
-    () => {
-      expect(process.stdout.write).toHaveBeenCalledWith(expect.stringContaining('Press Ctrl+C to stop'));
-    },
-    { timeout: 30_000 },
-  );
-  process.emit('SIGINT');
-  await running;
+it.each(['SIGINT', 'SIGTERM', 'SIGHUP'] as const)(
+  'serves until %s arrives',
+  async (signal) => {
+    const running = runMain('serve', '--port', '0');
+    await vi.waitFor(
+      () => {
+        expect(process.stdout.write).toHaveBeenCalledWith(expect.stringContaining('Press Ctrl+C to stop'));
+      },
+      { timeout: 30_000 },
+    );
+    process.emit(signal);
+    await running;
 
-  expect(process.exitCode).toBe(0);
-}, 40_000);
+    expect(process.exitCode).toBe(0);
+  },
+  40_000,
+);
