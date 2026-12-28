@@ -45,6 +45,12 @@
       ],
       "@generator/invoice-hotmart-0001-model": ["./libs/generator/templates/invoice/hotmart/0001/model/src/index.ts"],
       "@generator/invoice-hotmart-0001-page": ["./libs/generator/templates/invoice/hotmart/0001/page/src/index.ts"],
+      "@generator/invoice-purchase-confirmed-0001-model": [
+        "./libs/generator/templates/invoice/purchase-confirmed/0001/model/src/index.ts"
+      ],
+      "@generator/invoice-purchase-confirmed-0001-page": [
+        "./libs/generator/templates/invoice/purchase-confirmed/0001/page/src/index.ts"
+      ],
       "@generator/invoice-shift-network-0001-model": [
         "./libs/generator/templates/invoice/shift-network/0001/model/src/index.ts"
       ],
