@@ -142,7 +142,7 @@ These are offered although nobody sees them, because it is not certain enough:
 - Text in a layer whose settings contradict each other or depend on the viewer, such as on the zoom.
 - Text in a font that draws its letters with commands (Type 3), if it lies outside the area to which the drawing is limited.
 
-In a font that states no widths, all letters of a word seem to be at the same place, so the right edge of a text is too far left. Its letters may also be much smaller or larger than the size that it states, and then rows, words and columns are not told apart correctly. For every other font the widths show how large the letters are.
+In a font that states no widths, all letters of a word seem to be at the same place, so the right edge of a text is too far left. Its letters may also be much smaller or larger than the size that it states, and then rows, words and columns are not told apart correctly. The same holds for a font of which a page has only symbols. For every other font the widths show how large the letters are.
 
 ## A test case
 

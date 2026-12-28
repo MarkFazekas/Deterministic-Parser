@@ -35,6 +35,10 @@ SCRIPTS = MappingProxyType(
         "letter": b"0410",
         "square": b"4E00",
         "accent": b"0100",
+        "Hebrew": b"05D0",
+        "joined letters": b"0641",
+        "Thai": b"0E01",
+        "letters below a line": b"0915",
     }
 )
 BOXES = MappingProxyType({"right box": b"0 0 6 7", "small box": b"0 0 .1 .1", "empty box": b"0 0 0 0"})

@@ -16,7 +16,7 @@ type ListPlaces = Callable[[int], Sequence[Unit]]
 # The baseline of a character, and its position.
 type Level = tuple[float, int]
 # In units of the font size. The direction of a line is known in whole degrees only, so its end may be a little off.
-SAME_LINE = 0.3
+LINE_TOLERANCE = 0.3
 
 
 class LineSearch:
@@ -69,7 +69,7 @@ def _find_line(levels: Sequence[Level], drawn: DrawnCharacter) -> range:
     """Returns which of the characters are on the same line as one of ours."""
     direction = Direction(drawn.letter.angle, 1)
     _, baseline = direction.turn(*drawn.origin)
-    reach = SAME_LINE * drawn.letter.size
+    reach = LINE_TOLERANCE * drawn.letter.size
     highest = baseline + reach
     first = bisect_left(levels, (baseline - reach,))
     end = bisect_right(levels, (highest, inf))

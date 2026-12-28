@@ -7,6 +7,7 @@ on a page count together, so that a dot or a dash does not make its font small.
 
 from collections import defaultdict
 from statistics import median_high, median_low
+from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 from unicodedata import category, east_asian_width, normalize
 
@@ -26,6 +27,17 @@ UNITS_PER_SIZE = 1000
 # In units of the font size: the width of every letter in a font in which all have the same one.
 FIXED_WIDTH = 0.6
 SQUARE_WIDTH = 1
+# The letters of scripts without capital letters, such as Hebrew and Thai, are often this narrow.
+NARROW_WIDTH = 0.35
+# By the category of the character. Symbols are missing, because they may have any width.
+OTHER_WIDTHS: Mapping[str, float] = MappingProxyType(
+    {
+        "Lu": FIXED_WIDTH,
+        "Ll": FIXED_WIDTH,
+        "Nd": FIXED_WIDTH,
+        "Lo": NARROW_WIDTH,
+    }
+)
 # Very narrow and very wide fonts differ from the usual widths by less than this factor.
 MAX_DIFFERENCE = 1.8
 # The smallest and the largest size that a letter may have.
@@ -113,4 +125,4 @@ def _find_usual_width(text: str) -> float:
         return usual / UNITS_PER_SIZE
     if east_asian_width(letter) == "W":
         return SQUARE_WIDTH
-    return FIXED_WIDTH if category(letter) in {"Lu", "Ll", "Nd"} else 0
+    return OTHER_WIDTHS.get(category(letter), 0)

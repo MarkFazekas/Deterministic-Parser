@@ -19,6 +19,8 @@ PAIRS = (
     ("P", 250, ", 7"),
     ("7", 230, ".50"),
     ("T", 230, "o"),
+    ("F", 230, "."),
+    ("A", 467, "."),
 )
 
 
@@ -62,6 +64,9 @@ OVER_EACH_OTHER = (
     ("12", 300, "34"),
     ("0", 400, "."),
     ("r", 300, "n"),
+    ("e", 456, "i"),
+    ("note", 296, "in"),
+    ("O", 560, "-"),
 )
 
 
@@ -71,6 +76,20 @@ def test_letters_over_each_other_are_leftovers(
 ) -> None:
     pdf = make_tight_pdf(before, distance, after)
 
+    answer = parse_as(Incomplete, pdf, make_library({"first": READ_ALL}))
+
+    assert answer.failure is None
+
+
+def draw_white_over_black(left: float, black: str, white: str) -> bytes:
+    first = b"0 g " + draw_text(left, 300, black)
+    return first + b"1 g " + draw_text(left + 1, 300, white)
+
+
+def test_letters_of_two_colours_are_not_set_tightly(make_library: MakeLibrary) -> None:
+    drawing = draw_white_over_black(50, "T", "M")
+
+    pdf = make_pdf(drawing + draw_white_over_black(59, "V", "W"))
     answer = parse_as(Incomplete, pdf, make_library({"first": READ_ALL}))
 
     assert answer.failure is None
