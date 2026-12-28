@@ -30,6 +30,7 @@
     "mypy",
     "nfkc",
     "ngsrc",
+    "nosniff",
     "noto",
     "nums",
     "nvmrc",

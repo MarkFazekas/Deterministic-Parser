@@ -8,7 +8,8 @@ const messages: Readonly<Record<ServerStatus, string>> = {
   checking: 'Checking whether the server answers…',
   available: 'Connected. Every form now has the button “Download the PDF”.',
   unreachable:
-    'This server cannot be reached. Check that it runs and answers this page, and connect again. Printing still works.',
+    'This server cannot be reached. Check that it runs and that your browser allows this page to reach it, then connect ' +
+    'again. Printing still works.',
 };
 
 /** Lets the user enter, change and remove the address of a render server. */
