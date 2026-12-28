@@ -1,3 +1,5 @@
 /docs/
 package-lock.json
 *.liquid
+# openapi-typescript writes it, and CI compares it with a new one.
+apps/parser-ui/src/app/parser-server/service-api.d.ts

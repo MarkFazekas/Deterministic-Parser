@@ -23,6 +23,7 @@ export interface RunningService {
 /** Starts a service that answers the pages of one origin. */
 export async function startService(kind: 'real' | 'prepared', origin: string): Promise<RunningService> {
   const program = kind === 'real' ? realService : preparedService;
+  // eslint-disable-next-line sonarjs/no-os-command-from-path -- uv is wherever the user has installed it
   const service = spawn('uv', ['run', '--locked', ...program, 'serve', '--port', '0', '--origin', origin], {
     cwd: workspace,
     stdio: ['ignore', 'pipe', 'inherit'],

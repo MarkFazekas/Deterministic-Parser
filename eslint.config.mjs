@@ -25,6 +25,8 @@ const projects = readProjects(import.meta.dirname);
 export default defineConfig([
   ...nx.configs['flat/base'],
   globalIgnores(['**/dist', '**/coverage', '**/.angular', '**/.nx', '**/node_modules']),
+  // Generated from the description of the parser service; `npm run api-types` would undo every change.
+  globalIgnores(['apps/parser-ui/src/app/parser-server/service-api.d.ts']),
   { linterOptions: { reportUnusedDisableDirectives: 'error' } },
   comments.recommended,
   { rules: { '@eslint-community/eslint-comments/require-description': ['error', { ignore: ['eslint-enable'] }] } },

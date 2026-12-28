@@ -1,5 +1,6 @@
 import { Service, signal } from '@angular/core';
 
+import { type ParseOutcome, privateRequest, requestParse } from './parse-request';
 import { forgetAddress, readAddress, storeAddress, toServerAddress } from './server-address';
 import type { components } from './service-api';
 
@@ -13,13 +14,10 @@ const serviceName: ServiceStatus['service'] = 'deterministic-parser';
 /** Long enough to answer a browser that asks for permission first. */
 const checkTime = 60_000;
 
-/** Nothing about the user or the page goes along, and no other server can take the place of this one. */
-const privateRequest: RequestInit = {
-  cache: 'no-store',
-  credentials: 'omit',
-  redirect: 'error',
-  referrerPolicy: 'no-referrer',
-};
+const noAddress = 'Enter the address of your server first. Nothing was sent.';
+const notReached = 'The server cannot be reached. Nothing was sent.';
+const noAnswer = 'The server did not answer.';
+const givenUp: ParseOutcome = { ok: false, reason: 'The server was changed before it answered.' };
 
 /** The parser service at the address that the user entered. Without an address, it contacts nothing. */
 @Service()
@@ -27,6 +25,9 @@ export class ParserServer {
   /** The address that the user entered, or an empty text. */
   private readonly enteredAddress = signal(readAddress());
   private readonly lastStatus = signal<ServerStatus>('none');
+
+  /** Ends the parse that is running, if there is one. */
+  private running = new AbortController();
 
   /** Counts the checks and changes, because only the answer to the latest one says how it is now. */
   private latestCheck = 0;
@@ -40,6 +41,9 @@ export class ParserServer {
     if (address === undefined) {
       return false;
     }
+    if (address !== this.address()) {
+      this.running.abort();
+    }
     storeAddress(address);
     this.enteredAddress.set(address);
     this.lastStatus.set('none');
@@ -49,6 +53,7 @@ export class ParserServer {
 
   /** Forgets the address, also in the browser. */
   remove(): void {
+    this.running.abort();
     this.latestCheck += 1;
     forgetAddress();
     this.enteredAddress.set('');
@@ -68,6 +73,42 @@ export class ParserServer {
     if (thisCheck === this.latestCheck) {
       this.lastStatus.set(isAvailable ? 'available' : 'unreachable');
     }
+  }
+
+  /**
+   * Sends a PDF, without its name, and returns the answer. It gives up the PDF that was sent before. There is no time
+   * limit, because the service lets a file wait as long as it is busy with others.
+   */
+  async parse(pdf: Blob): Promise<ParseOutcome> {
+    this.running.abort();
+    const run = new AbortController();
+    this.running = run;
+    // Another program may have taken the place of a server that did not answer, and must not get the PDF.
+    if (this.status() !== 'available') {
+      await this.check();
+    }
+    if (run.signal.aborted) {
+      return givenUp;
+    }
+    if (this.status() !== 'available') {
+      return { ok: false, reason: this.address() === '' ? noAddress : notReached };
+    }
+    return this.send(pdf, run.signal);
+  }
+
+  private async send(pdf: Blob, stop: AbortSignal): Promise<ParseOutcome> {
+    try {
+      return await requestParse(this.address(), pdf, stop);
+    } catch {
+      return stop.aborted ? givenUp : await this.explainFailure();
+    }
+  }
+
+  /** Finds out whether the server is gone or only this connection. */
+  private async explainFailure(): Promise<ParseOutcome> {
+    await this.check();
+    const reason = this.status() === 'available' ? 'The connection to the server broke off. Try again.' : noAnswer;
+    return { ok: false, reason };
   }
 }
 

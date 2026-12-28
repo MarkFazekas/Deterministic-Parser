@@ -2,6 +2,7 @@
   "$schema": "./node_modules/knip/schema.json",
   "ignoreExportsUsedInFile": true,
   "ignoreBinaries": ["uv"],
+  "ignoreIssues": { "apps/parser-ui/src/app/parser-server/service-api.d.ts": ["types"] },
   "vitest": {
     "config": ["**/vitest.config.mts"],
     "entry": ["**/*.spec.ts"]

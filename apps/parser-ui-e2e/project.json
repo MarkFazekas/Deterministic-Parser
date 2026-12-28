@@ -13,7 +13,10 @@
     "e2e": {
       "executor": "nx:run-commands",
       "dependsOn": ["site:build"],
-      "options": { "command": "playwright test -c {projectRoot}/playwright.config.mts" }
+      "options": {
+        "parallel": false,
+        "commands": ["uv sync --locked", "playwright test -c {projectRoot}/playwright.config.mts"]
+      }
     }
   }
 }
