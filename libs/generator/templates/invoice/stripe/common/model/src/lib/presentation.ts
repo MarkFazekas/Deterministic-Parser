@@ -30,7 +30,7 @@ export interface PrintedAmounts {
   /** The lines above the amount due, with only those that the invoice needs. */
   readonly totals: readonly Entry[];
   readonly total: string;
-  /** The total as the original writes what is still to be paid. */
+  /** The total as the original writes it for what is due, or for what was paid. */
   readonly amountDue: string;
 }
 
@@ -38,44 +38,98 @@ export interface PrintedAmounts {
 export interface PrintedDates {
   readonly issueDate: string;
   readonly dueDate: string;
+  readonly paidDate: string;
 }
 
-/**
- * Calculates an invoice and formats everything its body prints.
- * @param input - The validated input document.
- * @param isAmountAsWideAsTotal - Whether the column of the amounts is at least as wide as the amount due.
- */
-export function presentInvoice(input: InvoiceInput, isAmountAsWideAsTotal: boolean): Presentation {
+/** What a version prints elsewhere or wider than the others. */
+export interface Layout {
+  /** Whether the column of the amounts is at least as wide as the amount due. */
+  readonly isAmountAsWideAsTotal: boolean;
+  /** Whether a receipt has a table with the payment, instead of the payment method below the date. */
+  readonly hasPaymentHistory: boolean;
+}
+
+/** Calculates an invoice or a receipt and formats everything its body prints. */
+export function presentInvoice(input: InvoiceInput, layout: Layout): Presentation {
   const amounts = presentAmounts(input);
-  const { issueDate, dueDate } = presentDates(input);
-  const due = `${amounts.amountDue} due ${dueDate}`.trim();
-  const { settings, invoiceNumber } = input;
+  const kind =
+    input.settings.kind === 'receipt' ? presentReceipt(input, layout, amounts) : presentDemand(input, amounts);
+  const { settings } = input;
   return {
-    title: `Invoice ${invoiceNumber}`.trim(),
+    title: `${kind.heading} ${kind.number}`.trim(),
     values: {
       ...input,
       ...amounts,
+      ...layout,
+      ...kind,
       logo: input.logo ?? '',
-      details: [
-        ...listFilled({ 'Invoice number': invoiceNumber, 'Date of issue': issueDate, 'Date due': dueDate }),
-        ...input.customFields,
-      ],
-      due,
-      payOnline: settings.payOnline,
+      details: [...listFilled(kind.details), ...input.customFields],
       hasTaxColumn: input.reverseCharge && settings.reverseChargeNote === 'items',
       reverseChargeText,
       pricesExcludeTax: settings.pricesExcludeTax,
       isAch: settings.bankInstructions === 'ach',
-      isAmountAsWideAsTotal,
       bankAccount: listBankAccount(input),
-      reference: settings.footerReference ? joinReference(invoiceNumber, due) : '',
+      reference: settings.footerReference ? joinReference(kind.number, kind.due) : '',
     },
   };
 }
 
+/** What only one of the two kinds of document prints. */
+interface KindValues {
+  readonly heading: string;
+  readonly number: string;
+  readonly details: Readonly<Record<string, string>>;
+  /** The line in large letters. */
+  readonly due: string;
+  readonly payOnline: boolean;
+  readonly totalLabel: string;
+  readonly hasPaymentHistory: boolean;
+  readonly paidDate: string;
+  readonly closingNote: string;
+}
+
+function presentDemand(input: InvoiceInput, { amountDue }: PrintedAmounts): KindValues {
+  const { issueDate, dueDate } = presentDates(input);
+  return {
+    heading: 'Invoice',
+    number: input.invoiceNumber,
+    details: { 'Invoice number': input.invoiceNumber, 'Date of issue': issueDate, 'Date due': dueDate },
+    due: `${amountDue} due ${dueDate}`.trim(),
+    payOnline: input.settings.payOnline,
+    totalLabel: 'Amount due',
+    hasPaymentHistory: false,
+    paidDate: '',
+    closingNote: '',
+  };
+}
+
+function presentReceipt(input: InvoiceInput, layout: Layout, { amountDue }: PrintedAmounts): KindValues {
+  const { paidDate } = presentDates(input);
+  return {
+    heading: 'Receipt',
+    number: input.receiptNumber,
+    details: {
+      'Invoice number': input.invoiceNumber,
+      'Receipt number': input.receiptNumber,
+      'Date paid': paidDate,
+      'Payment method': layout.hasPaymentHistory ? '' : input.paymentMethod,
+    },
+    due: paidDate === '' ? `${amountDue} paid` : `${amountDue} paid on ${paidDate}`,
+    payOnline: false,
+    totalLabel: 'Amount paid',
+    hasPaymentHistory: layout.hasPaymentHistory,
+    paidDate,
+    closingNote: input.closingNote,
+  };
+}
+
 /** Formats the dates. */
-export function presentDates({ issueDate, dueDate }: InvoiceInput): PrintedDates {
-  return { issueDate: formatLongDate(issueDate), dueDate: formatLongDate(dueDate) };
+export function presentDates({ issueDate, dueDate, paidDate }: InvoiceInput): PrintedDates {
+  return {
+    issueDate: formatLongDate(issueDate),
+    dueDate: formatLongDate(dueDate),
+    paidDate: formatLongDate(paidDate),
+  };
 }
 
 /** Calculates and formats the items and the totals. */
@@ -110,7 +164,7 @@ export function presentAmounts(input: InvoiceInput): PrintedAmounts {
       { name: 'Total', value: print(total) },
     ],
     total: print(total),
-    amountDue: formatAmountDue(total, currency),
+    amountDue: input.settings.kind === 'receipt' ? print(total) : formatAmountDue(total, currency),
   };
 }
 
@@ -143,6 +197,6 @@ function nameOr(name: string, fallback: string): string {
   return name.trim() === '' ? fallback : name;
 }
 
-function joinReference(invoiceNumber: string, due: string): string {
-  return invoiceNumber.trim() === '' ? due : `${invoiceNumber} · ${due}`;
+function joinReference(number: string, due: string): string {
+  return number.trim() === '' ? due : `${number} · ${due}`;
 }

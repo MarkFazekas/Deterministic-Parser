@@ -25,6 +25,11 @@
       "executor": "nx:run-commands",
       "dependsOn": ["generator-cli:build"],
       "options": { "command": "node {projectRoot}/src/make-original-samples.ts" }
+    },
+    "browser-samples": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["generator-cli:build"],
+      "options": { "command": "node {projectRoot}/src/make-browser-samples.ts" }
     }
   }
 }

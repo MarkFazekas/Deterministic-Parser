@@ -1,0 +1,8 @@
+# The texts of a receipt where one follows the other on the page.
+Mar Apr Subtotal Total Amount Paid Tax to be
+PDF Page of Receipt Invoice Number
+Paid on March Description Qty
+Payment History Payment Method Date Amount Paid Receipt Number Visa
+Receipt Number Date Paid March
+# The labels of both kinds, beside each other in the code
+Amount Paid Amount Due

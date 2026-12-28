@@ -7,5 +7,6 @@ export const stripe0003 = makeTemplate({
   version: '0003',
   period: 'in 2023',
   measures,
+  hasPaymentHistory: false,
   isAmountAsWideAsTotal: false,
 });

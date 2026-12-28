@@ -292,8 +292,61 @@ sup {
   margin-top: 9.2pt;
 }
 
+.payments {
+  margin-top: 22pt;
+  break-inside: avoid;
+}
+
+.payments h2 {
+  margin-bottom: 23.2pt;
+  font-size: 13.5pt;
+  line-height: 18.75pt;
+}
+
+/* Equal in every version, so more specific than the columns of the items. */
+.payments th:nth-child(n),
+.payments td:nth-child(n) {
+  padding-right: 6pt;
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.payments th:nth-child(1),
+.payments td:nth-child(1) {
+  width: 283.5pt;
+}
+
+.payments th:nth-child(2),
+.payments td:nth-child(2) {
+  width: 103.1pt;
+}
+
+.payments th:nth-child(4),
+.payments td:nth-child(4) {
+  width: 90pt;
+  padding-inline-end: 0;
+  text-align: right;
+}
+
 .bank .entries {
   margin-top: 3.75pt;
+}
+
+/* As high as a page, so that the note is at its bottom. */
+.with-closing-note {
+  display: flex;
+  flex-direction: column;
+  min-height: 786pt;
+  padding-bottom: 53.8pt;
+}
+
+.closing-note {
+  padding-top: 15.3pt;
+  margin-top: auto;
+  font-size: 7.5pt;
+  line-height: 10.5pt;
+  border-top: 0.75pt solid #ebebeb;
 }
 
 /* On every page. These come last, so their text does too. */

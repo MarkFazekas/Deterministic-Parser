@@ -11,6 +11,7 @@ interface SampleEntry {
 export interface SampleInvoice extends Readonly<Partial<Record<keyof typeof labels, string>>> {
   readonly currency: string;
   readonly settings?: {
+    readonly kind?: string;
     readonly rounding?: string;
     readonly payOnline?: boolean;
     readonly footerReference?: boolean;
@@ -31,6 +32,10 @@ const labels = {
   invoiceNumber: 'Invoice number',
   issueDate: 'Date of issue',
   dueDate: 'Date due',
+  receiptNumber: 'Receipt number',
+  paidDate: 'Date paid',
+  paymentMethod: 'Payment method',
+  closingNote: 'Text at the bottom',
   accentColor: 'Color of the top bar',
   sellerName: 'Your name',
   sellerHandle: 'Your account name',
@@ -72,15 +77,26 @@ export async function fillForm(page: Page, invoice: SampleInvoice): Promise<void
   }
 }
 
-async function chooseSettings(page: Page, settings: SampleInvoice['settings'] = {}): Promise<void> {
-  const { rounding = 'per-line', payOnline = true, footerReference = true } = settings;
-  const { pricesExcludeTax = false, reverseChargeNote = 'items', bankInstructions = 'bank-transfer' } = settings;
-  await page.getByLabel('Print “(excl. tax)” above the prices').setChecked(pricesExcludeTax);
-  await page.getByLabel('Note about reverse charge').selectOption(reverseChargeNote);
-  await page.getByLabel('Payment instructions').selectOption(bankInstructions);
-  await page.getByLabel('Rounding').selectOption(rounding);
-  await page.getByLabel('Print “Pay online”').setChecked(payOnline);
-  await page.getByLabel('Repeat the amount due on every page').setChecked(footerReference);
+/** The settings of a new form. */
+const defaultSettings = {
+  kind: 'invoice',
+  rounding: 'per-line',
+  payOnline: true,
+  footerReference: true,
+  pricesExcludeTax: false,
+  reverseChargeNote: 'items',
+  bankInstructions: 'bank-transfer',
+};
+
+async function chooseSettings(page: Page, settings: SampleInvoice['settings']): Promise<void> {
+  const chosen = { ...defaultSettings, ...settings };
+  await page.getByLabel('Kind of document').selectOption(chosen.kind);
+  await page.getByLabel('Rounding').selectOption(chosen.rounding);
+  await page.getByLabel('Print “Pay online”').setChecked(chosen.payOnline);
+  await page.getByLabel('Repeat the amount due on every page').setChecked(chosen.footerReference);
+  await page.getByLabel('Print “(excl. tax)” above the prices').setChecked(chosen.pricesExcludeTax);
+  await page.getByLabel('Note about reverse charge').selectOption(chosen.reverseChargeNote);
+  await page.getByLabel('Payment instructions').selectOption(chosen.bankInstructions);
 }
 
 async function fillEntries(page: Page, kind: string, entries: readonly SampleEntry[] = []): Promise<void> {
