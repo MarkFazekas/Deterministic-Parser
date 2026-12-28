@@ -6,13 +6,13 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Label, SchemaError
 from deterministic_parser.schemas.currencies import find_currency
-from deterministic_parser.schemas.invoice.wise_web.v0001.amounts import (
+from deterministic_parser.schemas.invoice.wise_web.v0001.sums import Sums, count_decimals
+from deterministic_parser.schemas.money import (
     Money,
     parse_money,
     parse_number,
     parse_percentage,
 )
-from deterministic_parser.schemas.invoice.wise_web.v0001.sums import Sums, count_decimals
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence

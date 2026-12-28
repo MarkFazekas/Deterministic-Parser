@@ -1,7 +1,6 @@
-"""Understands the numbers, amounts and dates of the layout. What it does not understand for certain is nothing."""
+"""Understands printed numbers and amounts. What it does not understand for certain is nothing."""
 
 import re
-from datetime import date
 from decimal import Decimal
 from typing import NamedTuple
 
@@ -13,24 +12,6 @@ SIGN = "[$\u00a2-\u00a5\u20a0-\u20cf]"
 SYMBOL = rf"F\s?CFA|(?:{LETTERS})?{SIGN}|{LETTERS}(?:[.](?![0-9]))?"
 MONEY = re.compile(rf"(?P<before>{SYMBOL})?\s?(?P<number>{NUMBER})\s?(?P<after>{SYMBOL})?")
 PERCENTAGE = re.compile(rf"(?P<number>{NUMBER})\s?%")
-# The day always comes first when the parts are separated by slashes.
-SLASH_DATE = re.compile("(?P<day>[0-9]{1,2})/(?P<month>[0-9]{1,2})/(?P<year>[0-9]{4})")
-ISO_DATE = re.compile("(?P<year>[0-9]{4})-(?P<month>[0-9]{2})-(?P<day>[0-9]{2})")
-NAMED_DATE = re.compile("(?P<day>[0-9]{1,2}) (?P<month>[A-Z][a-z]{2,8}) (?P<year>[0-9]{4})")
-MONTHS = (
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-)
 
 
 class Money(NamedTuple):
@@ -62,27 +43,5 @@ def parse_percentage(text: str) -> Decimal | None:
     return _to_decimal(match["number"]) if match else None
 
 
-def parse_date(text: str) -> date | None:
-    """Understands the three formats of the layout: 27/12/2026, 2026-12-27 and 27 Dec 2026."""
-    matches = (form.fullmatch(text) for form in (SLASH_DATE, ISO_DATE, NAMED_DATE))
-    match = next(filter(None, matches), None)
-    if match is None:
-        return None
-    month = match["month"]
-    month_number = int(month) if month.isdecimal() else _find_month(month)
-    year = int(match["year"])
-    try:
-        return date(year, month_number, int(match["day"]))
-    except ValueError:
-        return None
-
-
 def _to_decimal(number: str) -> Decimal:
     return Decimal(number.replace(",", ""))
-
-
-def _find_month(name: str) -> int:
-    """Returns the number of a month from its name or the start of it, or 0."""
-    months = enumerate(MONTHS, start=1)
-    numbers = [number for number, month in months if month.startswith(name)]
-    return numbers[0] if numbers else 0
