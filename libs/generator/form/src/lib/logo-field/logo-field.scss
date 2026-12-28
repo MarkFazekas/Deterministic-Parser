@@ -41,6 +41,13 @@
   gap: 0.5rem;
 }
 
+// Grows with a long name, which wraps on a narrow screen. Material gives a button a fixed height.
+.actions button {
+  height: auto;
+  min-height: 2.5rem;
+  padding-block: 0.5rem;
+}
+
 .hint {
   margin: 0.5rem 0 0;
   font: var(--mat-sys-body-small);

@@ -69,3 +69,13 @@ test('fits a narrow phone with long texts and amounts', async ({ page }) => {
 
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test('keeps the long name of the picture button inside its border on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const button = page.getByRole('button', { name: 'Choose product picture' });
+  const frame = await button.boundingBox();
+  const text = await button.getByText('Choose product picture').boundingBox();
+
+  expect(text?.height).toBeGreaterThan(20); // Two lines.
+  expect(text?.height).toBeLessThan(frame?.height ?? 0);
+});
