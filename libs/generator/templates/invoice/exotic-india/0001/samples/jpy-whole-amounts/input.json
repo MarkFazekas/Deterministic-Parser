@@ -1,0 +1,22 @@
+{
+  "template": "invoice/exotic-india/0001",
+  "currency": "JPY",
+  "clientName": "Northfield",
+  "invoiceNumber": "A-88231",
+  "issueDate": "2027-11-24",
+  "items": [
+    {
+      "description": "TST100: Garden Lantern\nPainted steel",
+      "unitCost": "8400",
+      "quantity": "1"
+    },
+    {
+      "description": "TST200: Clay Teapot",
+      "unitCost": "2350",
+      "quantity": "3"
+    }
+  ],
+  "discount": "450",
+  "sellerAddress": "Example Pottery Ltd\n7 Sample Lane\nEXAMPLELAND",
+  "billingAddress": "Alex Sample\n3 Test Road\nTest Harbour"
+}
