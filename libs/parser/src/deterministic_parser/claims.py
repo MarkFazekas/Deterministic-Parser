@@ -114,3 +114,5 @@ def _describe(layout: PageLayout, claimed: bytearray) -> Iterator[Leftover]:
     for run in split_where(is_apart, unclaimed):
         text = Text(layout, unclaimed[run.start : run.stop])
         yield Leftover(text=text.text, page=text.page, box=text.box)
+
+# Trial.
