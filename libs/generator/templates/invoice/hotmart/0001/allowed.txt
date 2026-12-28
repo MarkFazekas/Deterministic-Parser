@@ -1,0 +1,12 @@
+# The fixed texts of invoice/hotmart, also in the order in which they are printed
+Hotmart
+Hotmart Invoice
+Installment
+Statement Descriptor
+VAT Total
+Help Center
+Purchase date Issue Date Bill To
+Item Quantity Unit Price Total
+Subtotal VAT Total Installment fee Amount is paid in full
+Reverse charge If you have any questions, access our Help Center help
+EUR INR
