@@ -7,7 +7,7 @@
 </div>
 } @if (missing().length > 0) {
 <div class="point">
-  <p class="text">Still empty. You can continue without them, but most invoices need these:</p>
+  <p class="text">Still empty. You can continue without them, but most {{ documents() }} need these:</p>
   <ul class="fields">
     @for (point of missing(); track point.label) {
     <li>

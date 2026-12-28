@@ -46,11 +46,23 @@ it('names the empty important fields', async () => {
   expect(section?.textContent).toContain('Bank account details');
   expect(page.element.textContent).toContain('Empty. You can continue');
 
-  // Any of the bank fields tells the customer where to pay.
-  await page.type(page.field('Other bank details'), 'IBAN: XX00 0000 0000 0000');
-  expect(page.element.textContent).not.toContain('Empty. You can continue');
+  await page.type(page.field('Account number'), '000000000000');
   expect(section?.textContent.trim()).toBe('Every important field is filled in.');
 });
+
+it.each(['Account holder', 'Account number', 'ABA routing number', 'Wire routing number', 'Other bank details'])(
+  'needs no other bank field than %s',
+  async (label) => {
+    const section = page.element.querySelector('gen-open-points');
+    await page.type(page.field('Account number'), '');
+    expect(section?.textContent).toContain('Bank account details');
+
+    await page.type(page.field(label), '000000000');
+
+    expect(section?.textContent).not.toContain('Bank account details');
+    expect(page.element.textContent).not.toContain('Empty. You can continue');
+  },
+);
 
 describe('for the shell', () => {
   it('writes the document as filled in', async () => {

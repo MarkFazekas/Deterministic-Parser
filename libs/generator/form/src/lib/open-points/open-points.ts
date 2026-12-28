@@ -20,6 +20,9 @@ export class OpenPoints {
   readonly form = input.required<ReadonlyFieldTree<unknown>>();
   readonly missing = input.required<readonly EmptyField[]>();
 
+  /** What the form makes, in the plural, such as `invoices`. */
+  readonly documents = input.required<string>();
+
   protected readonly errors = computed(() => this.form()().errorSummary());
 
   protected focusFirstError(): void {

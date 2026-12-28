@@ -24,14 +24,14 @@ const itemLabels = { description: 'Description', unitCost: 'Unit cost', quantity
   selector: 'gen-test-form',
   imports: [CurrencyField, InputField, ItemsEditor, LogoField, OpenPoints, Totals],
   template: `
-    <gen-input-field label="Name" [field]="form.name" [important]="true" />
+    <gen-input-field label="Name" [field]="form.name" important="orders" />
     <gen-input-field label="Phone" kind="tel" [field]="form.phone" />
     <gen-input-field label="Rate" kind="number" unit="%" hint="In percent" [field]="form.rate" />
     <gen-currency-field label="Currency" [codes]="codes" [field]="form.currency" />
     <gen-logo-field hint="Prints on the right." [field]="form.logo" />
     <gen-items-editor [items]="form.items" [labels]="itemLabels" [printed]="printed()" />
     <gen-totals [lines]="lines" [preliminary]="problems().length > 0" />
-    <gen-open-points [form]="form" [missing]="missing()" />
+    <gen-open-points documents="orders" [form]="form" [missing]="missing()" />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -107,7 +107,8 @@ describe('a field', () => {
     expect(page.element.textContent).not.toContain('Empty. You can continue');
     await page.type(page.field('Name'), ' ');
 
-    expect(page.element.textContent).toContain('Empty. You can continue');
+    expect(page.element.textContent).toContain('Empty. You can continue, but most orders need it.');
+    expect(page.element.textContent).toContain('but most orders need these:');
   });
 });
 

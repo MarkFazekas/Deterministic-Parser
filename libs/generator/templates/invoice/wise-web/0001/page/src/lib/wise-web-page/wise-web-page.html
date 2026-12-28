@@ -4,7 +4,7 @@
   <section class="section" aria-labelledby="invoice-heading">
     <h2 id="invoice-heading" class="heading">Invoice</h2>
     <div class="fields">
-      <gen-input-field [label]="labels.invoiceNumber" [field]="form.invoiceNumber" [important]="true" />
+      <gen-input-field important="invoices" [label]="labels.invoiceNumber" [field]="form.invoiceNumber" />
       <gen-input-field [label]="labels.purchaseOrder" [field]="form.purchaseOrder" />
       <gen-input-field
         kind="date"
@@ -29,16 +29,16 @@
       <gen-input-field
         hint="Your name, address and contact"
         kind="lines"
+        important="invoices"
         [label]="labels.companyDetails"
         [field]="form.companyDetails"
-        [important]="true"
       />
       <gen-input-field
         hint="Your customer's name and address"
         kind="lines"
+        important="invoices"
         [label]="labels.billTo"
         [field]="form.billTo"
-        [important]="true"
       />
     </div>
   </section>
@@ -83,9 +83,9 @@
       <gen-input-field
         hint="Bank, account number, IBAN or anything your customer needs to pay"
         kind="lines"
+        important="invoices"
         [label]="labels.bankDetails"
         [field]="form.bankDetails"
-        [important]="true"
       />
     </div>
   </section>
@@ -118,6 +118,6 @@
 
   <section class="section" aria-labelledby="open-points-heading">
     <h2 id="open-points-heading" class="heading">Before you send it</h2>
-    <gen-open-points [form]="form" [missing]="missing()" />
+    <gen-open-points documents="invoices" [form]="form" [missing]="missing()" />
   </section>
 </form>

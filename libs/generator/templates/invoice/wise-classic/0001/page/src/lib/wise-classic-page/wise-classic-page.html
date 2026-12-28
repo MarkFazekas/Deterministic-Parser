@@ -4,7 +4,7 @@
   <section class="section" aria-labelledby="invoice-heading">
     <h2 id="invoice-heading" class="heading">Invoice</h2>
     <div class="fields">
-      <gen-input-field [label]="labels.invoiceNumber" [field]="form.invoiceNumber" [important]="true" />
+      <gen-input-field important="invoices" [label]="labels.invoiceNumber" [field]="form.invoiceNumber" />
       <gen-input-field
         kind="date"
         [label]="labels.issueDate"
@@ -22,9 +22,9 @@
       <div class="column">
         <gen-input-field
           hint="Your company, or you"
+          important="invoices"
           [label]="labels.sellerName"
           [field]="form.sellerName"
-          [important]="true"
         />
         <gen-input-field kind="lines" [label]="labels.sellerAddress" [field]="form.sellerAddress" />
       </div>
@@ -40,7 +40,7 @@
     <h2 id="client-heading" class="heading">Billed to</h2>
     <div class="fields">
       <div class="column">
-        <gen-input-field [label]="labels.clientName" [field]="form.clientName" [important]="true" />
+        <gen-input-field important="invoices" [label]="labels.clientName" [field]="form.clientName" />
         <gen-input-field kind="lines" [label]="labels.clientAddress" [field]="form.clientAddress" />
       </div>
       <gen-input-field kind="tel" [label]="labels.clientPhone" [field]="form.clientPhone" />
@@ -80,7 +80,11 @@
       <gen-input-field kind="lines" [label]="labels.terms" [field]="form.terms" />
       <div class="column">
         <gen-input-field [label]="labels.accountHolder" [field]="form.accountHolder" />
-        <gen-input-field [label]="labels.accountNumber" [field]="form.accountNumber" [important]="isBankMissing()" />
+        <gen-input-field
+          [label]="labels.accountNumber"
+          [field]="form.accountNumber"
+          [important]="isBankMissing() ? 'invoices' : ''"
+        />
         <gen-input-field
           hint="Only for a bank in the USA"
           [label]="labels.abaRoutingNumber"
@@ -135,6 +139,6 @@
 
   <section class="section" aria-labelledby="open-points-heading">
     <h2 id="open-points-heading" class="heading">Before you send it</h2>
-    <gen-open-points [form]="form" [missing]="missing()" />
+    <gen-open-points documents="invoices" [form]="form" [missing]="missing()" />
   </section>
 </form>

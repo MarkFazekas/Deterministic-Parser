@@ -26,8 +26,8 @@ export class InputField {
   /** A unit after the value. */
   readonly unit = input('');
   readonly hint = input('');
-  /** Whether to warn when the user leaves the field empty. */
-  readonly important = input(false);
+  /** What the form makes, in the plural, such as `invoices`, if the user should be warned when the field is left empty. */
+  readonly important = input('');
 
   protected readonly inputMode = computed(() => inputModes[this.kind()]);
 
@@ -39,6 +39,6 @@ export class InputField {
 
   protected readonly isMissing = computed(() => {
     const { value, touched } = this.field()();
-    return this.important() && touched() && value().trim() === '';
+    return this.important() !== '' && touched() && value().trim() === '';
   });
 }
