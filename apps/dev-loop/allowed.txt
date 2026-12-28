@@ -99,90 +99,32 @@ XML electronic
 
 # The fixed texts of invoice/elopage, partly German
 # cspell:disable -- German has no dictionary here
-January
-February
-March
-April
-May
-June
-July
-August
-September
-October
-November
-December
 Payment provider and licensed reseller of
-Tax number
-Invoice
-Cancellation invoice
-Cancellation invoice for invoice no.
-dated
-Customer ID
-Customer email
-Pos
-Description
-Qty
-Net unit price
-Vat %
-Gross unit price
-Total gross
-performance period
-Total
 Subtotal Net
 VAT
 Vat total
 Recipient of the service is liable for VAT according to reverse charge mechanism.
 Recipient of the service is liable for VAT according to reverse charge mechanism. Valid VAT ID was applied, due to reverse charge mechanism the VAT was set to 0,00, and the VAT amount of
 has been deducted.
-time updated
-Received payment
-Recipient
-Customer id
 Payment status
 Paid
 We ask you to pay this invoice at the latest by the date of payment deadline above.
 You have several options to pay.
 Click here to pay
 or click the link in the email to get redirected to the payment page.
-Januar
-Februar
-März
-Mai
-Juni
-Juli
-Oktober
-Dezember
-Sonntag
-Montag
-Dienstag
-Mittwoch
-Donnerstag
-Freitag
-Samstag
 Zahlungsanbieter und lizenzierter Händler von
-Umsatzsteuer-IdNr.
 Steuernummer
-Rechnung
-Stornorechnung
 Stornorechnung für Rechnung Nr.
 vom
 Rechnungsnr.
 Kunden-ID
 Kunden-E-Mail
 Rechnungsdatum
-Bezeichnung
-Anz.
-Stückpreis Netto
-USt. %
-Stückpreis Brutto
-Bruttopreis
 Leistungszeitraum
 Rabatt
-Gesamt
 Nettosumme
 USt.
 USt. Gesamt
-Steuerschuldnerschaft des Leistungsempfängers (Reverse charge)
 Steuerschuldnerschaft des Leistungsempfängers (Reverse-Charge-Verfahren). Aufgrund gültiger USt.-ID wurde gemäß Reverse-Charge-Verfahren die USt. auf 0,00 gesetzt und der USt.-Betrag von
 in Höhe von
 nicht in Rechnung gestellt.
@@ -192,17 +134,12 @@ Zahlungseingang
 Transaktions-ID
 Zahlungsart
 Bankverbindung
-Empfänger
-Kunden E-Mail
 Rechnungsnummer
-Zahlungsstatus
-Bezahlt
 Wir bitten diese Rechnung spätestens bis zum oben angegebenem Zahlungsziel zu bezahlen.
 Verschiedene Zahlungsarten stehen zur Verfügung. Zum Bezahlen
 hier klicken
 oder den Link in der E-Mail-Benachrichtigung zu dieser Rechnung aufrufen, um zum Zahlungsformular zu gelangen.
 Times New Roman
-Seite
 Your VAT
 Customer VAT
 Pos Description Qty Net unit price Vat Gross unit price Total gross
@@ -212,11 +149,9 @@ Gesamt USt. Nettosumme USt.
 
 # The same texts where one follows the other on the page or in a list of fields
 Invoice Invoice No INV Invoice Date
-Invoice No Invoice Date
 Invoice No Customer ID Customer email
 com Invoice No Invoice Date
 Received payment Transaction ID Payment method
-Payment transaction ID Payment method
 Payment method Credit card
 Transaction ID Payment method PayPal Customer id Customer email
 December Total EUR Payment status Paid
