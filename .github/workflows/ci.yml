@@ -48,8 +48,11 @@ jobs:
     timeout-minutes: 5
     outputs:
       typescript: ${{ steps.scope.outputs.typescript }}
+      typescript-parts: ${{ steps.scope.outputs.typescript-parts }}
       python: ${{ steps.scope.outputs.python }}
       skip: ${{ steps.scope.outputs.skip }}
+      test-parts: ${{ steps.scope.outputs.test-parts }}
+      skipped-tests: ${{ steps.scope.outputs.skipped-tests }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -70,6 +73,10 @@ jobs:
   typescript:
     needs: scope
     if: ${{ !contains(fromJSON(needs.scope.outputs.skip), 'typescript') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        targets: ${{ fromJSON(needs.scope.outputs.typescript-parts) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -84,9 +91,10 @@ jobs:
           version: 0.14.0
       - env:
           PROJECTS: ${{ needs.scope.outputs.typescript }}
-        run: npx nx run-many -t lint typecheck test build --projects="$PROJECTS"
+          TARGETS: ${{ matrix.targets }}
+        run: npx nx run-many -t $TARGETS --projects="$PROJECTS"
       - name: Run the built CLI
-        if: contains(format(',{0},', needs.scope.outputs.typescript), ',generator-cli,')
+        if: contains(matrix.targets, 'build') && contains(format(',{0},', needs.scope.outputs.typescript), ',generator-cli,')
         run: |
           npm run -s cli -- list
           echo '{ "template": "invoice/wise-web/0001", "currency": "USD" }' > "$RUNNER_TEMP/invoice.json"
@@ -114,6 +122,10 @@ jobs:
   cli-e2e:
     needs: scope
     if: ${{ !contains(fromJSON(needs.scope.outputs.skip), 'cli-e2e') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.scope.outputs.test-parts) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -122,11 +134,13 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/install-packages
       - uses: ./.github/actions/install-chromium
-      - run: npx nx e2e generator-cli-e2e
+      - env:
+          SKIPPED_TESTS: ${{ needs.scope.outputs.skipped-tests }}
+        run: npx nx e2e generator-cli-e2e --shard=${{ matrix.part }}
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: sample-differences
+          name: sample-differences-${{ strategy.job-index }}
           path: dist/test-results/generator-cli-e2e/**/*.png
           if-no-files-found: ignore
           retention-days: 7
@@ -134,6 +148,10 @@ jobs:
   ui-e2e:
     needs: scope
     if: ${{ !contains(fromJSON(needs.scope.outputs.skip), 'ui-e2e') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.scope.outputs.test-parts) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -142,7 +160,9 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/install-packages
       - uses: ./.github/actions/install-chromium
-      - run: npx nx e2e generator-ui-e2e
+      - env:
+          SKIPPED_TESTS: ${{ needs.scope.outputs.skipped-tests }}
+        run: npx nx e2e generator-ui-e2e --shard=${{ matrix.part }}
 
   # The page of the parser with the real service.
   parser-ui-e2e:

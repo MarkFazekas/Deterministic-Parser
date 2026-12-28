@@ -12,6 +12,7 @@
       "{workspaceRoot}/nx.json",
       "{workspaceRoot}/package-lock.json",
       "{workspaceRoot}/package.json",
+      "{workspaceRoot}/tools/src/{ci-scope,print-ci-scope,template-tests}.ts",
       "{workspaceRoot}/vitest.base.mts"
     ],
     "rootConfigs": ["{workspaceRoot}/*.mjs", "{workspaceRoot}/*.mts", "{workspaceRoot}/tsconfig.json"],
