@@ -7,6 +7,7 @@ Quantity Adjustments (Coupon) Order Total EXPORTER ADDRESS
 Quantity Order Total EXPORTER ADDRESS
 
 # Its fonts, and two of its colours, which look like numbers.
+# cspell:ignore opensans playfairdisplay -- names of files and projects
 Open Sans
 opensans
 Playfair Display
