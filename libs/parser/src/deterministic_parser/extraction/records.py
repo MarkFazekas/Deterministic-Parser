@@ -26,7 +26,10 @@ class Character(NamedTuple):
     top: float
     right: float
     bottom: float
+    # The font size, which is corrected if the letters are drawn in another one. `em` is the same size along the line; it
+    # differs only if the text is condensed or stretched, and gaps are measured in it.
     size: float
+    em: float
     # The direction in which the text runs, in whole degrees; 0 is horizontal.
     angle: int
     # Where the character lies when the page is turned until its text is horizontal.
@@ -54,6 +57,7 @@ class CharacterTable:
     right: Sequence[float]
     bottom: Sequence[float]
     size: Sequence[float]
+    em: Sequence[float]
     angle: Sequence[float]
     baseline: Sequence[float]
     start: Sequence[float]

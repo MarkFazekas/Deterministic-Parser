@@ -64,6 +64,8 @@ First find a `Text`, then claim it. Finding claims nothing.
 | A pattern                                          | `text.search(r"\d+")`                                    |
 | Where it is, how large it is, and what it contains | `left`, `top`, `right`, `bottom`, `page`, `size`, `text` |
 
+`size` is the size that the font states, so text that looks the same has the same size, bold or not. Only if the letters are much smaller or larger than that, it is estimated from their widths. The parser measures lines, gaps and columns in the same size.
+
 `find_words` and `search` return the first place in reading order, or `None`. Narrow the region down first, because the same words may also be in a description.
 
 Use `take_column` and not `within` to separate columns. `within` cuts a text that is too long for its column in the middle of a word, and `take_column` leaves it out, so that it becomes a leftover.
@@ -123,7 +125,7 @@ The tiny schema of [River Bank](../../../tests/tiny_schemas/bank_statement/river
 - Rely on relative places, such as below the header or left of the amount. Exact coordinates and font names differ between producers.
 - A browser can add a header and a footer to each page, and prints a document at any scale. Leave out its lines before you read a list or a text that may continue on the next page, as [Wise Web](invoice/wise_web/v0001/browser.py) does. Return them as variable text only if their place in the margin of the page is certain, and leave them as leftovers otherwise. Their size does not tell them apart, because a scaled text can have the same.
 - Claiming a character twice, a field that the model does not have, and any error make the schema fail. What it had read until then is in the result.
-- Texts that are printed over each other on one line are not offered to a schema and are always leftovers, because their letters are mixed. Two texts whose lines lie between each other are offered. If a block of the layout can run into another one, compare the distances of its lines, as [Wise Web](invoice/wise_web/v0001/closing.py) does with [`spacing.py`](spacing.py).
+- Texts that are printed over each other on one line are not offered to a schema and are always leftovers, because their letters are mixed. Letters that are only set tightly, such as the "r." of a web address, are offered. Two texts whose lines lie between each other are offered. If a block of the layout can run into another one, compare the distances of its lines, as [Wise Web](invoice/wise_web/v0001/closing.py) does with [`spacing.py`](spacing.py).
 - Characters without a Unicode value, text that the parser could not read, and text in annotations or patterns cannot be claimed and are always leftovers. Invisible text is not offered at all.
 - A letter that is drawn again at almost the same place, for a bold look or a shadow, is offered once, and a warning gives the number of such letters. If it is not certain whether a letter repeats another one, it cannot be claimed and is a leftover.
 
@@ -140,7 +142,7 @@ These are offered although nobody sees them, because it is not certain enough:
 - Text in a layer whose settings contradict each other or depend on the viewer, such as on the zoom.
 - Text in a font that draws its letters with commands (Type 3), if it lies outside the area to which the drawing is limited.
 
-In a font that states no widths, all letters of a word seem to be at the same place, so the right edge of a text is too far left.
+In a font that states no widths, all letters of a word seem to be at the same place, so the right edge of a text is too far left. Its letters may also be much smaller or larger than the size that it states, and then rows, words and columns are not told apart correctly. The same holds for a font of which a page has only symbols. For every other font the widths show how large the letters are.
 
 ## A test case
 

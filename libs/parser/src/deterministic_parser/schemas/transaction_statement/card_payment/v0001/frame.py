@@ -24,9 +24,8 @@ ACCOUNT_VALUE = 16.51
 LINE_DISTANCE = 2
 # A narrow gap between two words.
 WORD_GAP = 0.2
-# The size of a bold font can be stated an eighth smaller than that of the regular one that looks as large.
-SMALLEST_USUAL = 0.82
-LARGEST_USUAL = 1.2
+# Headings and small lines differ from the usual font size by more than this factor.
+OTHER_SIZE = 1.2
 
 
 @dataclass(frozen=True, slots=True)
@@ -71,11 +70,11 @@ class Frame:
 
     def is_large(self, line: Text) -> bool:
         """Tells whether a text has the font size of a heading or a name."""
-        return line.size > LARGEST_USUAL * self.unit
+        return line.size > OTHER_SIZE * self.unit
 
     def is_small(self, line: Text) -> bool:
         """Tells whether a text is smaller than usual."""
-        return line.size < SMALLEST_USUAL * self.unit
+        return line.size * OTHER_SIZE < self.unit
 
     def _list_parts(self, lines: Iterable[Text], column: float, end: float) -> list[Text]:
         """Lists the lines in a column. Those with two texts are left out."""

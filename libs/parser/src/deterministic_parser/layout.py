@@ -61,9 +61,9 @@ class PageLayout:
 
     def _measure_gap(self, before: int, after: int) -> float:
         characters = self.characters
-        size = max(characters.size[before], characters.size[after])
+        em = max(characters.em[before], characters.em[after])
         distance = characters.start[after] - characters.end[before]
-        return distance / size if size else 0
+        return distance / em if em else 0
 
 
 def _sort(characters: CharacterTable) -> list[tuple[int, float, int]]:
