@@ -1,14 +1,12 @@
-import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import type { Page } from '@playwright/test';
-
-import { type Printout, recordPrintouts } from '../record-printouts';
-import { runCli } from '../run-cli';
+import { fillItem, item } from '../form-parts';
+import { fillWithCore, printForComparison, printForm } from '../print-form';
+import { recordPrintouts } from '../record-printouts';
 import { listSamples } from '../samples';
 import { expect, test } from '../test';
-import { fillForm, fillItem, item, type SampleInvoice } from './fill-form';
+import { fillForm, type SampleInvoice } from './fill-form';
 
 const samples = listSamples('invoice/wise-web/0001');
 
@@ -19,39 +17,13 @@ test.beforeEach(async ({ page }) => {
   await page.goto('./#/invoice/wise-web/0001');
 });
 
-/** Chooses the print button and returns the only document that the browser prints. */
-async function printForm(page: Page): Promise<Printout> {
-  const printouts = await recordPrintouts(page);
-  await page.getByRole('button', { name: 'Print or save as PDF' }).press('Enter');
-  await expect.poll(() => printouts.evaluate(({ length }) => length)).toBe(1);
-  const [printout = { html: '', titles: [] }] = await printouts.jsonValue();
-  return printout;
-}
-
-/** Writes an HTML document as the browser does after reading it. */
-function normalize(page: Page, html: string): Promise<string> {
-  return page.evaluate(
-    (source) => new DOMParser().parseFromString(source, 'text/html').documentElement.outerHTML,
-    html,
-  );
-}
-
-/** Leaves out the title, which becomes a file name, and replaces fonts and images by hashes to keep a failure readable. */
-function condense(html: string): string {
-  return html
-    .replace(/<title>.*<\/title>/, '')
-    .replaceAll(/(?<=;base64,)[\w+/=]+/g, (data) => createHash('sha256').update(data).digest('hex'));
-}
-
 for (const file of samples) {
   test(`prints ${path.basename(path.dirname(file))} exactly as the core fills it`, async ({ page }) => {
     const invoice = JSON.parse(readFileSync(file, 'utf8')) as SampleInvoice;
     test.slow((invoice.items?.length ?? 0) > 20, 'types many items');
     await fillForm(page, invoice);
 
-    const { html } = await printForm(page);
-    const expected = await normalize(page, runCli('fill', file));
-    expect(condense(html)).toBe(condense(expected));
+    expect(await printForComparison(page)).toBe(await fillWithCore(page, file));
   });
 }
 

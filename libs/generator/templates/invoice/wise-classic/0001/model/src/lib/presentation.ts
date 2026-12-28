@@ -8,11 +8,27 @@ import { calculateAmounts } from './calculation';
 import { type CurrencyCode, formatMoney } from './currency';
 import type { InvoiceInput } from './input';
 
+/** An item with its numbers as they are printed. */
+interface PrintedItem {
+  readonly description: string;
+  readonly unitCost: string;
+  readonly quantity: string;
+  readonly amount: string;
+}
+
+/** Everything calculated, as it is printed. */
+export interface PrintedAmounts {
+  readonly items: readonly PrintedItem[];
+  readonly subtotal: string;
+  /** Empty without a discount, so that its label disappears. */
+  readonly discount: string;
+  readonly taxRate: string;
+  readonly tax: string;
+  readonly total: string;
+}
+
 /** Calculates an invoice and formats everything its body prints. */
 export function presentInvoice(input: InvoiceInput): Presentation {
-  const { currency } = input;
-  const discount = new Big(input.discount);
-  const { items, subtotal, tax, total } = calculateAmounts(input);
   return {
     title: `Invoice ${input.invoiceNumber}`.trim(),
     values: {
@@ -21,20 +37,34 @@ export function presentInvoice(input: InvoiceInput): Presentation {
       banner: input.settings.banner,
       // Empty when the logo file was deleted.
       wiseLogo,
-      issueDate: formatDate(input.issueDate, input.settings.dateFormat),
-      items: items.map(({ description, unitCost, quantity, amount }) => ({
-        description,
-        unitCost: formatUnitCost(unitCost, currency),
-        quantity: formatNumber(new Big(quantity)),
-        amount: formatMoney(amount, currency),
-      })),
-      subtotal: formatMoney(subtotal, currency),
-      // Empty without a discount, so that its label disappears.
-      discount: discount.eq(0) ? '' : `-${formatMoney(discount, currency)}`,
-      taxRate: `${formatNumber(new Big(input.taxRate))}%`,
-      tax: formatMoney(tax, currency),
-      total: formatMoney(total, currency),
+      issueDate: presentIssueDate(input),
+      ...presentAmounts(input),
     },
+  };
+}
+
+/** Formats the date of issue; a missing one is empty. */
+export function presentIssueDate({ issueDate, settings }: InvoiceInput): string {
+  return formatDate(issueDate, settings.dateFormat);
+}
+
+/** Calculates and formats the items and the totals. */
+export function presentAmounts(input: InvoiceInput): PrintedAmounts {
+  const { currency } = input;
+  const discount = new Big(input.discount);
+  const { items, subtotal, tax, total } = calculateAmounts(input);
+  return {
+    items: items.map(({ description, unitCost, quantity, amount }) => ({
+      description,
+      unitCost: formatUnitCost(unitCost, currency),
+      quantity: formatNumber(new Big(quantity)),
+      amount: formatMoney(amount, currency),
+    })),
+    subtotal: formatMoney(subtotal, currency),
+    discount: discount.eq(0) ? '' : `-${formatMoney(discount, currency)}`,
+    taxRate: `${formatNumber(new Big(input.taxRate))}%`,
+    tax: formatMoney(tax, currency),
+    total: formatMoney(total, currency),
   };
 }
 

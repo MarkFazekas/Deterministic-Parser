@@ -5,10 +5,10 @@ import { AxeBuilder } from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 
 import { leaveDialog, loadFile, saveFile } from '../document-files';
+import { currencyField, fillItem, item } from '../form-parts';
 import { runCli } from '../run-cli';
 import { listSamples } from '../samples';
 import { expect, test } from '../test';
-import { currencyField, fillItem, item } from './fill-form';
 
 const samples = listSamples('invoice/wise-web/0001');
 const formUrl = './#/invoice/wise-web/0001';
@@ -256,7 +256,7 @@ test('stays on the page and in the history when the Back button is refused', asy
 test('loads a file from the start page with the keyboard', async ({ page }) => {
   await page.goto('./');
   const chooser = page.waitForEvent('filechooser');
-  await page.getByRole('link', { name: 'Wise Web / 0001' }).focus();
+  await page.getByRole('link', { name: 'Wise Classic / 0001' }).focus();
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   const fileChooser = await chooser;

@@ -1,14 +1,7 @@
 import { wiseWeb0001 } from '@generator/invoice-wise-web-0001-model';
 import { describe, expect, it } from 'vitest';
 
-import {
-  createInvoice,
-  createItem,
-  fromDocument,
-  type InvoiceData,
-  type SavedInvoice,
-  toDocument,
-} from './invoice-data';
+import { createInvoice, fromDocument, type InvoiceData, type SavedInvoice, toDocument } from './invoice-data';
 
 const start = createInvoice(new Date(2026, 11, 27, 23, 59));
 
@@ -62,12 +55,6 @@ describe('the document of a filled form', () => {
       shipping: '0.9',
     });
   });
-
-  it('leaves out unused items and keeps those with any value', () => {
-    const items = [createItem(), { ...createItem(), quantity: '2' }, { ...createItem(), quantity: '' }];
-
-    expect(toDocument({ ...start, items }).items).toStrictEqual([{ quantity: '2' }]);
-  });
 });
 
 describe('the form of a saved document', () => {
@@ -82,15 +69,5 @@ describe('the form of a saved document', () => {
       rounding: 'at-end',
       dateFormat: 'DD/MM/YYYY',
     });
-  });
-
-  it('keeps an item that looks like an unused row, because it is printed', () => {
-    const items = [{}, { quantity: '1' }, { description: 'Widget' }];
-
-    expect(toDocument(fromDocument({ ...smallest, items })).items).toStrictEqual([
-      { unitCost: '0' },
-      { unitCost: '0', quantity: '1' },
-      { description: 'Widget' },
-    ]);
   });
 });

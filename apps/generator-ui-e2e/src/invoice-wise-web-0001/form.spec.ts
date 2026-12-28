@@ -1,8 +1,8 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import type { Locator, Page } from '@playwright/test';
 
+import { currencyField, fillItem, item, total } from '../form-parts';
 import { expect, test } from '../test';
-import { currencyField, fillItem, item } from './fill-form';
 
 // The smallest PNG file: one transparent pixel.
 const pixel = Buffer.from(
@@ -26,11 +26,6 @@ async function centerOf(locator: Locator): Promise<readonly [number, number]> {
     throw new Error('Not visible');
   }
   return [box.x + box.width / 2, box.y + box.height / 2];
-}
-
-/** The value beside a label in the totals. */
-function total(page: Page, label: string): Locator {
-  return page.getByRole('definition').and(page.locator(`dt:text-is("${label}") + dd`));
 }
 
 async function fillThreeItems(page: Page): Promise<void> {

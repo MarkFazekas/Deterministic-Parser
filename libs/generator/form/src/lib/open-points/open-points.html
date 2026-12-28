@@ -1,0 +1,21 @@
+@if (errors().length > 0) {
+<div class="point error">
+  <p class="text">
+    {{ errors().length === 1 ? '1 value needs correction.' : `${errors().length} values need correction.` }}
+  </p>
+  <button matButton type="button" (click)="focusFirstError()">Go to the first</button>
+</div>
+} @if (missing().length > 0) {
+<div class="point">
+  <p class="text">Still empty. You can continue without them, but most {{ documents() }} need these:</p>
+  <ul class="fields">
+    @for (point of missing(); track point.label) {
+    <li>
+      <button matButton="outlined" type="button" (click)="point.field().focusBoundControl()">{{ point.label }}</button>
+    </li>
+    }
+  </ul>
+</div>
+} @else if (errors().length === 0) {
+<p class="text">Every important field is filled in.</p>
+}

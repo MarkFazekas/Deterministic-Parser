@@ -1,4 +1,13 @@
 import {
+  createItem,
+  fromDocumentItems,
+  type ItemData,
+  omitEmpty,
+  readTypedNumber,
+  toDocumentItems,
+  toIsoDate,
+} from '@generator/form';
+import {
   type CurrencyCode,
   type DateFormat,
   defaultSettings,
@@ -7,15 +16,6 @@ import {
   templateId,
 } from '@generator/invoice-wise-web-0001-model';
 import { formatTemplateId } from '@generator/shared';
-
-import { readTypedNumber } from './typed-number';
-
-/** An item as typed. */
-export interface ItemData {
-  readonly description: string;
-  readonly unitCost: string;
-  readonly quantity: string;
-}
 
 /** The fields of the form as typed; an empty field is an empty text. */
 export interface InvoiceData {
@@ -54,17 +54,6 @@ const emptyFields = {
   bankDetails: '',
 };
 
-/** An item row that nobody has filled in yet. */
-export function createItem(): ItemData {
-  return { description: '', unitCost: '', quantity: '1' };
-}
-
-/** Tells whether an item row has been filled in; an unused one is not part of the invoice. */
-export function isItemUsed({ description, unitCost, quantity }: ItemData): boolean {
-  const unused = createItem();
-  return description.trim() !== '' || unitCost.trim() !== '' || !['', unused.quantity].includes(quantity.trim());
-}
-
 /** A new invoice, dated today and due 15 days later. */
 export function createInvoice(today: Date): InvoiceData {
   const dueDay = new Date(today.getFullYear(), today.getMonth(), today.getDate() + paymentDays);
@@ -86,7 +75,7 @@ export function toDocument({ currency, settings, items, ...fields }: InvoiceData
     currency,
     settings,
     ...omitEmpty(texts),
-    items: items.filter((item) => isItemUsed(item)).map((item) => omitEmpty(readNumbers(item))),
+    items: toDocumentItems(items),
     ...omitEmpty({
       discount: readTypedNumber(discount),
       taxRate: readTypedNumber(taxRate),
@@ -103,32 +92,12 @@ export type SavedInvoice = Pick<InvoiceData, 'currency'> & {
 } & Partial<typeof emptyFields>;
 
 /** Fills in the form from a saved document. What the document leaves out stays empty. */
-export function fromDocument({ template, currency, settings, items = [], ...fields }: SavedInvoice): InvoiceData {
+export function fromDocument({ template, currency, settings, items, ...fields }: SavedInvoice): InvoiceData {
   return {
     ...emptyFields,
     ...fields,
     currency,
-    items: items.length > 0 ? items.map((item) => fromDocumentItem(item)) : [createItem()],
+    items: fromDocumentItems(items),
     settings: { ...defaultSettings, ...settings },
   };
-}
-
-/** An item that would look like an unused row is printed all the same, so it gets the price that it stands for. */
-function fromDocumentItem({ description = '', unitCost = '', quantity = '' }: Partial<ItemData>): ItemData {
-  const item = { description, unitCost, quantity };
-  return isItemUsed(item) ? item : { ...item, unitCost: '0' };
-}
-
-function readNumbers({ description, unitCost, quantity }: ItemData): ItemData {
-  return { description, unitCost: readTypedNumber(unitCost), quantity: readTypedNumber(quantity) };
-}
-
-function omitEmpty<Fields extends object>(fields: Fields): Partial<Fields> {
-  return Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== '')) as Partial<Fields>;
-}
-
-/** The day of the local time zone, unlike `toISOString`. */
-function toIsoDate(day: Date): string {
-  const [year, month, date] = [day.getFullYear(), day.getMonth() + 1, day.getDate()].map(String);
-  return [year?.padStart(4, '0'), month?.padStart(2, '0'), date?.padStart(2, '0')].join('-');
 }

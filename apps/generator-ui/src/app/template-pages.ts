@@ -9,4 +9,8 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-wise-web-0001-page');
     return library.wiseWebForm;
   },
+  'invoice/wise-classic/0001': async () => {
+    const library = await import('@generator/invoice-wise-classic-0001-page');
+    return library.wiseClassicForm;
+  },
 };
