@@ -1,0 +1,50 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "digistore24",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "credit note",
+    "invoice_number": "CN-2027-0021",
+    "issue_date": "2027-04-02",
+    "currency": "EUR",
+    "total": "-2974.35",
+    "seller_name": "Brightwater Courses Ltd",
+    "seller_address": "Sample Court\n14 Example Street\nSample City 10001\nExampleland",
+    "seller_details": "Brightwater Courses Ltd | Sample Court | 14 Example Street | Sample City 10001 | Exampleland | help@brightwater.example.com\nVAT ID Exampleland: EX0000000XX | VAT ID Sampleland: 000000000\nwww.brightwater.example.com",
+    "buyer": "Northfield Test Industries Inc.\nAlex Sample\n200 Sample Avenue\nTest Springs 20002\nSampleland",
+    "order_number": "ORDER-88",
+    "customer_number": "CUSTOMER-7",
+    "original_invoice_number": "INV-2027-0417",
+    "items": [
+      {
+        "product_number": "100234",
+        "description": "Watercolour course with printed\nexercises",
+        "unit_price": "-1315.50",
+        "quantity": "2",
+        "total_price": "-2631.00"
+      }
+    ],
+    "discount_code": "SPRING-SAMPLE",
+    "discount": "131.55",
+    "net_sum": "-2499.45",
+    "tax_country": "Sampleland",
+    "tax_rate": "19",
+    "tax": "-474.90",
+    "service_date": "2027-03-15",
+    "payment_conditions": "Refund of the whole amount",
+    "notes": "The tax was paid by the seller.\nThis credit note is an example.\nThe amount goes back to your example account.\nThis document is an example."
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1/1"
+    },
+    {
+      "name": "sender",
+      "text": "Brightwater Courses Ltd • Sample Court • 14 Example Street • Sample City 10001 • Exampleland"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "digistore24",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "invoice_number": "INV-2027-0417",
+    "issue_date": "2027-03-14",
+    "currency": "USD",
+    "total": "284.49",
+    "seller_name": "Brightwater Courses Ltd",
+    "seller_address": "Sample Court\n14 Example Street\nSample City 10001\nExampleland",
+    "seller_details": "Brightwater Courses Ltd | Sample Court | 14 Example Street | Sample City 10001 | Exampleland | help@brightwater.example.com\nVAT ID Exampleland: EX0000000XX | VAT ID Sampleland: 000000000\nwww.brightwater.example.com",
+    "buyer": "Northfield Test Industries Inc.\nAlex Sample\n200 Sample Avenue\nTest Springs 20002\nSampleland",
+    "order_number": "ORDER-88",
+    "customer_number": "CUSTOMER-7",
+    "items": [
+      {
+        "product_number": "100234",
+        "description": "Watercolour course with printed\nexercises",
+        "unit_price": "248.00",
+        "quantity": "1",
+        "total_price": "248.00"
+      },
+      {
+        "product_number": "100235",
+        "description": "Brush set",
+        "unit_price": "17.45",
+        "quantity": "3",
+        "total_price": "52.35"
+      }
+    ],
+    "discount_code": "SPRING-SAMPLE",
+    "discount_rate": "-12.5",
+    "discount": "-37.54",
+    "net_sum": "262.81",
+    "tax_country": "Sampleland",
+    "tax_rate": "8.25",
+    "tax": "21.68",
+    "service_date": "2027-03-15",
+    "payment_conditions": "A single payment of $284.49",
+    "notes": "The amount is collected from your example account.\nType of product 100234: online course\nThis invoice is an example with invented companies."
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1/1"
+    },
+    {
+      "name": "sender",
+      "text": "Brightwater Courses Ltd • Sample Court • 14 Example Street • Sample City 10001 • Exampleland"
+    }
+  ]
+}
