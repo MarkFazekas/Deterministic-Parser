@@ -116,6 +116,7 @@ Order of work: the generator first, then the parser once the generator produces 
 
 - A parse is complete when every visible non-whitespace character is accounted for exactly once, as data, fixed text or variable text, and no filled form field is left unhandled. Repeated headers and page numbers count too. A character that cannot be decoded is an error.
 - Text that looks fixed is not always fixed. Legal text, for example, may differ between two documents of the same layout. The schema recognises such variable text by its place and surroundings, and returns it.
+- A schema recognises labels as labels. It is not tied to their fixed wording.
 - What is visible counts. Text that a reader cannot see, such as text outside the page, does not prevent a success and is not data; a warning reports it.
 - Images and links are listed in the result and do not prevent a success.
 - If more than one schema parses the file completely, the result is an "ambiguous" error with the data of each.
@@ -138,6 +139,10 @@ Order of work: the generator first, then the parser once the generator produces 
 
 - A developer takes the failed PDF and the error result, with the best-match data if there is any, and runs a skill in this repository (working name `update-schema-library`). The session reads the PDF both as an image and as parsed data, then creates or changes the generator template and the schema.
 - The loop takes a whole pile of documents at once and makes them work. The owner does not answer questions for each document; general questions can be discussed.
+- A layout is finished when the parser reads every original of it completely. What still fails is listed with the reason.
+- Frequent layouts come first. Layouts with a single document are built too, at the end.
+- A document of a new type is set aside, and the owner decides once for each type. A PayPal transaction page behaves like an invoice, not like a transaction statement.
+- Merging is not part of the loop. The user who runs it says so if they want it.
 - The product code never calls an AI and contains none.
 - Any human can do the same work by hand.
 
