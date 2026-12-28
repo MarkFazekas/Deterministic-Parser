@@ -52,6 +52,9 @@ def _limit_process(limits: Limits) -> None:
 
 
 def _set_limit(resource: ModuleType, kind: int, amount: int) -> None:
-    # A system may not support a limit, or already have a lower one.
+    # A system may not support a limit.
     with suppress(ValueError, OSError):
-        resource.setrlimit(kind, (amount, amount))
+        _, highest = resource.getrlimit(kind)
+        largest = sys.maxsize if highest == resource.RLIM_INFINITY else highest
+        limit = highest if amount > largest else amount
+        resource.setrlimit(kind, (limit, limit))

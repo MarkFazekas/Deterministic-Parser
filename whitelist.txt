@@ -3,6 +3,8 @@ dup
 dup2
 fdopen
 fromhex
+getrlimit
+islice
 ljust
 lzw
 lzwdecode
@@ -22,7 +24,9 @@ prog
 psparser
 pydantic
 pypdf
+resolve1
 rindex
+rlim
 rlimit
 rmdir
 setrlimit

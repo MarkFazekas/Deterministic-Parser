@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING
 import pytest
 from checks import assert_unreadable
 from deterministic_parser import (
-    DEFAULT_LIMITS,
     SHIPPED_LIBRARY,
     Limits,
     SchemaLibrary,
@@ -19,6 +18,7 @@ from deterministic_parser import (
     UnreadableReason,
     parse_pdf,
 )
+from deterministic_parser.limits import LONGEST_SECONDS
 from made_pdfs import HELLO, make_hanging_pdf, make_pdf
 
 if TYPE_CHECKING:
@@ -131,10 +131,14 @@ def test_memory_limit() -> None:
     )
 
 
-def test_limits_by_default() -> None:
-    gigabyte = 1024 * MEGABYTE
+def test_memory_limit_beyond_the_system_is_its_highest() -> None:
+    limits = Limits(max_memory_bytes=2**70)
 
-    assert Limits(10 * MEGABYTE, 250, 60, max_memory_bytes=gigabyte) == DEFAULT_LIMITS
+    assert parse_pdf(HELLO_PDF, limits=limits) == UnknownLayout()
+
+
+def test_longest_time_limit_works() -> None:
+    assert parse_pdf(HELLO_PDF, limits=Limits(max_seconds=LONGEST_SECONDS)) == UnknownLayout()
 
 
 def test_system_without_limits_works(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

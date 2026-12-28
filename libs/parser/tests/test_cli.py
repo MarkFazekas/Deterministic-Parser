@@ -27,6 +27,10 @@ def run_command(*arguments: str | Path) -> subprocess.CompletedProcess[str]:
     )
 
 
+def parse_file(path: Path, options: str = "") -> subprocess.CompletedProcess[str]:
+    return run_command("parse", path, *options.split())
+
+
 @pytest.mark.parametrize(
     ("pdf", "exit_code", "specific"),
     [
@@ -40,14 +44,14 @@ def test_output_and_exit_code(tmp_path: Path, pdf: bytes, exit_code: int, specif
     path = tmp_path / "invoice.pdf"
     path.write_bytes(pdf)
 
-    process = run_command("parse", path)
+    process = parse_file(path)
 
     assert json.loads(process.stdout) == {**EMPTY_ENVELOPE, **specific}
     assert process.stderr == ""
     assert process.returncode == exit_code
 
 
-@pytest.mark.parametrize("arguments", ["", "parse", "parse missing.pdf", "parse .", "parse --max-pages 0 invoice.pdf"])
+@pytest.mark.parametrize("arguments", ["", "parse", "parse missing.pdf", "parse .", "parse --max-pages x invoice.pdf"])
 def test_wrong_call_is_not_a_result(arguments: str) -> None:
     process = run_command(*arguments.split())
 
@@ -68,8 +72,8 @@ def test_limit_can_be_raised(tmp_path: Path, pdf: bytes, options: str) -> None:
     path = tmp_path / "large.pdf"
     path.write_bytes(pdf)
 
-    assert run_command("parse", path).returncode == 7
-    assert run_command("parse", path, *options.split()).returncode == 5
+    assert parse_file(path).returncode == 7
+    assert parse_file(path, options).returncode == 5
 
 
 @pytest.mark.parametrize(
@@ -89,6 +93,29 @@ def test_other_limits_reach_the_parser(tmp_path: Path, pdf: bytes, options: str,
     path = tmp_path / "costly.pdf"
     path.write_bytes(pdf)
 
-    process = run_command("parse", path, *options.split())
+    process = parse_file(path, options)
 
     assert json.loads(process.stdout)["reason"] == reason
+
+
+@pytest.mark.parametrize(
+    "option", ["--max-pages 0", "--max-seconds 10000000", "--max-megabytes 99999999999999", "--max-memory-megabytes 0"]
+)
+def test_limit_out_of_range_is_a_wrong_call(tmp_path: Path, option: str) -> None:
+    path = tmp_path / "invoice.pdf"
+    path.write_bytes(make_pdf(HELLO))
+
+    process = parse_file(path, option)
+
+    assert process.returncode == 2
+    assert "must be" in process.stderr
+    assert "Traceback" not in process.stderr
+
+
+def test_huge_limits_need_no_memory(tmp_path: Path) -> None:
+    path = tmp_path / "invoice.pdf"
+    path.write_bytes(make_pdf(HELLO))
+
+    options = "--max-megabytes 1000000000 --max-memory-megabytes 99999999999999"
+
+    assert parse_file(path, options).returncode == 5

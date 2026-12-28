@@ -93,6 +93,9 @@ def _read_page(page: pdfplumber.page.Page) -> Page:
 
 
 def _refuse_corrupt_data(data: bytes) -> bytes:
+    # Some producers mark an empty stream as compressed.
+    if not data:
+        return data
     message = f"{len(data)} bytes do not decompress"
     raise PDFException(message)
 
@@ -146,7 +149,10 @@ def _check_resources(resources: object, checked: set[int | None]) -> None:
 
 
 def _check_drawing(drawing: pdf_objects.PDFStream, checked: set[int | None]) -> None:
-    is_form = literal_name(drawing.get("Subtype")) == "Form"
+    kind = pdf_objects.resolve1(drawing.get("Subtype"))
+    # pdfminer.six does not follow a reference here and would leave out the drawing.
+    drawing.attrs["Subtype"] = kind
+    is_form = literal_name(kind) == "Form"
     if is_form and drawing.objid not in checked:
         checked.add(drawing.objid)
         # pdfminer.six leaves out a form without this entry.

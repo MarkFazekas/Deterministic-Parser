@@ -89,5 +89,26 @@ def test_drawing_that_draws_itself_is_read() -> None:
     assert parse_pdf(pdf) == UnknownLayout()
 
 
+def test_kind_of_a_drawing_may_be_a_reference() -> None:
+    form = make_stream(HELLO, b"/Subtype 1001 0 R /BBox [0 0 595 842]")
+    image = make_stream(b"x", b"/Subtype 1001 0 R /Width 1 /Height 1")
+    form_pdf = make_pdf(b"/X0 Do", extra={1000: form, 1001: b"/Form"}, resources=DRAWING)
+    image_pdf = make_pdf(b"/X0 Do", extra={1000: image, 1001: b"/Image"}, resources=DRAWING)
+
+    assert parse_pdf(form_pdf) == UnknownLayout()
+    assert parse_pdf(image_pdf) == NoReadableText()
+
+
+def test_compressed_stream_may_be_empty() -> None:
+    empty = make_stream(b"", b"%b /Filter /FlateDecode" % FORM)
+    drawing = b"%b /X0 Do" % HELLO
+    with_empty_form = make_pdf(drawing, extra={1000: empty}, resources=DRAWING)
+    # Object 11 is the content of the first page.
+    empty_page = make_pdf(b"", extra={11: make_stream(b"", b"/Filter /FlateDecode")})
+
+    assert parse_pdf(with_empty_form) == UnknownLayout()
+    assert parse_pdf(empty_page) == NoReadableText()
+
+
 def test_encrypted_file_without_password_is_read() -> None:
     assert parse_pdf(encrypt(HELLO_PDF, "")) == UnknownLayout()

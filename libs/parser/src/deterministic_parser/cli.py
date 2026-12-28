@@ -2,6 +2,8 @@
 
 import sys
 from argparse import ArgumentParser
+from functools import partial
+from itertools import islice
 from pathlib import Path
 from types import MappingProxyType
 from typing import TYPE_CHECKING
@@ -11,6 +13,7 @@ from deterministic_parser.parsing import parse_pdf
 from deterministic_parser.result import serialize_result
 
 if TYPE_CHECKING:
+    from argparse import Namespace
     from collections.abc import Mapping
 
 MEGABYTE = 1024 * 1024
@@ -31,12 +34,10 @@ def main() -> None:
     """Runs the command and exits with the code of its result."""
     parser = _create_parser()
     options = parser.parse_args()
-    limits = Limits(
-        max_bytes=options.max_megabytes * MEGABYTE,
-        max_pages=options.max_pages,
-        max_seconds=options.max_seconds,
-        max_memory_bytes=options.max_memory_megabytes * MEGABYTE,
-    )
+    try:
+        limits = _read_limits(options)
+    except ValueError as error:
+        parser.error(str(error))
     try:
         pdf = _read_file(options.file, limits)
     except OSError as error:
@@ -59,18 +60,22 @@ def _create_parser() -> ArgumentParser:
     }
     for name, default in limits.items():
         description = f"default: {default}"
-        command.add_argument(name, type=_positive_number, default=default, metavar="N", help=description)
+        command.add_argument(name, type=int, default=default, metavar="N", help=description)
     return parser
 
 
-def _positive_number(text: str) -> int:
-    number = int(text)
-    if number < 1:
-        raise ValueError(text)
-    return number
+def _read_limits(options: Namespace) -> Limits:
+    return Limits(
+        max_bytes=options.max_megabytes * MEGABYTE,
+        max_pages=options.max_pages,
+        max_seconds=options.max_seconds,
+        max_memory_bytes=options.max_memory_megabytes * MEGABYTE,
+    )
 
 
 def _read_file(path: Path, limits: Limits) -> bytes:
     with path.open("rb") as pdf:
-        # One byte over the limit is enough to refuse a huge file without loading it.
-        return pdf.read(limits.max_bytes + 1)
+        # One part over the limit is enough to refuse a huge file without loading it. A single read would reserve
+        # memory for the whole limit.
+        parts = iter(partial(pdf.read, MEGABYTE), b"")
+        return b"".join(islice(parts, limits.max_bytes // MEGABYTE + 1))
