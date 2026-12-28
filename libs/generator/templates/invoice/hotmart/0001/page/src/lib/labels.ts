@@ -1,0 +1,32 @@
+import type { FieldLabels } from '@generator/shared';
+
+/** The name of every field, in the form and in the messages of the shell. */
+export const labels = {
+  template: 'Template',
+  currency: 'Currency',
+  settings: 'Settings',
+  'settings.rounding': 'Rounding',
+  'settings.dateFormat': 'Date format',
+  logo: 'Logo',
+  sellerName: 'Your name',
+  sellerAddress: 'Your address',
+  sellerVatNumber: 'Your tax number',
+  invoiceNumber: 'Invoice number',
+  transactionNumber: 'Transaction number',
+  statementDescriptor: 'Name on the card statement',
+  purchaseDate: 'Date of purchase',
+  issueDate: 'Date of issue',
+  clientName: 'Client name',
+  clientAddress: 'Client address',
+  clientEmail: 'Client email',
+  clientVatNumber: 'Client tax number',
+  items: 'Items',
+  'items[]': 'Item',
+  'items[].description': 'Description',
+  'items[].unitCost': 'Unit price',
+  'items[].quantity': 'Quantity',
+  taxRate: 'Tax rate',
+  installmentFee: 'Installment fee',
+  taxNote: 'Note on the tax',
+  helpWebsite: 'Website for questions',
+} as const satisfies FieldLabels;
