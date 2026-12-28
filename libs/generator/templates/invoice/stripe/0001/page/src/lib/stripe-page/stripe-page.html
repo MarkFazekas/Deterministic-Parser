@@ -1,0 +1,194 @@
+<h1 class="title">Stripe invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="invoice-heading">
+    <h2 id="invoice-heading" class="heading">Invoice</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="invoices" [label]="labels.invoiceNumber" [field]="form.invoiceNumber" />
+        <gen-input-field
+          kind="date"
+          [label]="labels.issueDate"
+          [field]="form.issueDate"
+          [hint]="describeDate(form.issueDate().value(), dates().issueDate)"
+        />
+        <gen-input-field
+          important="invoices"
+          kind="date"
+          [label]="labels.dueDate"
+          [field]="form.dueDate"
+          [hint]="describeDate(form.dueDate().value(), dates().dueDate)"
+        />
+      </div>
+      <div class="column">
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+        <gen-input-field [label]="labels.accentColor" [field]="form.accentColor" [hint]="colorHint" />
+        <gen-logo-field hint="Prints at the top right, instead of your name." [field]="form.logo" />
+      </div>
+    </div>
+    <gen-entries-editor
+      class="entries"
+      kind="field"
+      nameHint="Such as “Purchase order”"
+      [entries]="form.customFields"
+      [nameLabel]="labels['customFields[].name']"
+      [valueLabel]="labels['customFields[].value']"
+    />
+  </section>
+
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">From</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Your company, or you"
+          important="invoices"
+          [label]="labels.sellerName"
+          [field]="form.sellerName"
+        />
+        <gen-input-field kind="lines" [label]="labels.sellerAddress" [field]="form.sellerAddress" />
+      </div>
+      <div class="column">
+        <gen-input-field kind="tel" [label]="labels.sellerPhone" [field]="form.sellerPhone" />
+        <gen-input-field kind="email" [label]="labels.sellerEmail" [field]="form.sellerEmail" />
+        <gen-input-field
+          hint="Such as “@example”, prints beside your name"
+          [label]="labels.sellerHandle"
+          [field]="form.sellerHandle"
+        />
+      </div>
+    </div>
+    <gen-entries-editor
+      class="entries"
+      kind="own tax number"
+      nameHint="Such as “VAT”"
+      [entries]="form.sellerTaxIds"
+      [nameLabel]="labels['sellerTaxIds[].name']"
+      [valueLabel]="labels['sellerTaxIds[].value']"
+    />
+  </section>
+
+  <section class="section" aria-labelledby="client-heading">
+    <h2 id="client-heading" class="heading">Bill to</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="invoices" [label]="labels.clientName" [field]="form.clientName" />
+        <gen-input-field kind="lines" [label]="labels.clientAddress" [field]="form.clientAddress" />
+      </div>
+      <div class="column">
+        <gen-input-field kind="tel" [label]="labels.clientPhone" [field]="form.clientPhone" />
+        <gen-input-field kind="email" [label]="labels.clientEmail" [field]="form.clientEmail" />
+        <gen-input-field
+          hint="Name and address, if goods go elsewhere"
+          kind="lines"
+          [label]="labels.shipTo"
+          [field]="form.shipTo"
+        />
+      </div>
+    </div>
+    <gen-entries-editor
+      class="entries"
+      kind="client tax number"
+      nameHint="Such as “VAT”"
+      [entries]="form.clientTaxIds"
+      [nameLabel]="labels['clientTaxIds[].name']"
+      [valueLabel]="labels['clientTaxIds[].value']"
+    />
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <gen-items-editor [items]="form.items" [labels]="itemLabels" [printed]="amounts().items" />
+  </section>
+
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">Totals</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          kind="number"
+          [label]="labels.discount"
+          [field]="form.discount"
+          [unit]="form.currency().value()"
+        />
+        <gen-input-field hint="Prints beside the discount" [label]="labels.discountName" [field]="form.discountName" />
+        <gen-input-field
+          hint="Applies after the discount. Leave it empty to print no tax"
+          kind="number"
+          unit="%"
+          [label]="labels.taxRate"
+          [field]="form.taxRate"
+        />
+        <gen-input-field hint="Such as “VAT”; “Tax” if empty" [label]="labels.taxName" [field]="form.taxName" />
+        <div>
+          <mat-checkbox aria-describedby="reverse-charge-hint" [formField]="form.reverseCharge">
+            {{ labels.reverseCharge }}
+          </mat-checkbox>
+          <p id="reverse-charge-hint" class="check-hint">The client pays the tax. Leave the tax rate empty.</p>
+        </div>
+      </div>
+      <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="texts-heading">
+    <h2 id="texts-heading" class="heading">Texts</h2>
+    <div class="fields">
+      <gen-input-field kind="lines" [label]="labels.memo" [field]="form.memo" />
+      <gen-input-field kind="lines" [label]="labels.footer" [field]="form.footer" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="payment-heading">
+    <h2 id="payment-heading" class="heading">Bank transfer</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field [label]="labels.accountHolder" [field]="form.accountHolder" />
+        <gen-input-field [label]="labels.bankName" [field]="form.bankName" />
+        <gen-input-field [label]="labels.accountNumber" [field]="form.accountNumber" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="Only for a bank in the USA"
+          [label]="labels.routingNumber"
+          [field]="form.routingNumber"
+        />
+        <gen-input-field hint="Also called BIC" [label]="labels.swiftCode" [field]="form.swiftCode" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="settings-heading">
+    <h2 id="settings-heading" class="heading">Settings</h2>
+    <div class="fields">
+      <mat-form-field>
+        <mat-label>{{ labels['settings.rounding'] }}</mat-label>
+        <select matNativeControl [formField]="form.settings.rounding">
+          @for (choice of roundingChoices; track choice[0]) {
+          <option [value]="choice[0]">{{ choice[1].label }}</option>
+          }
+        </select>
+        <mat-hint>{{ roundingHint() }}</mat-hint>
+      </mat-form-field>
+      <div class="column">
+        <div>
+          <mat-checkbox aria-describedby="pay-online-hint" [formField]="form.settings.payOnline">
+            {{ labels['settings.payOnline'] }}
+          </mat-checkbox>
+          <p id="pay-online-hint" class="check-hint">Below the amount due. It opens no address.</p>
+        </div>
+        <div>
+          <mat-checkbox aria-describedby="reference-hint" [formField]="form.settings.footerReference">
+            {{ labels['settings.footerReference'] }}
+          </mat-checkbox>
+          <p id="reference-hint" class="check-hint">At the bottom left, with the invoice number</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="invoices" [form]="form" [missing]="missing()" />
+  </section>
+</form>

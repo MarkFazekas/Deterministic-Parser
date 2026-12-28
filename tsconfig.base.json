@@ -36,6 +36,8 @@
       "@generator/invoice-digistore24-0001-page": [
         "./libs/generator/templates/invoice/digistore24/0001/page/src/index.ts"
       ],
+      "@generator/invoice-stripe-0001-model": ["./libs/generator/templates/invoice/stripe/0001/model/src/index.ts"],
+      "@generator/invoice-stripe-0001-page": ["./libs/generator/templates/invoice/stripe/0001/page/src/index.ts"],
       "@generator/invoice-wise-classic-0001-banner/wise-logo.svg": [
         "./libs/generator/templates/invoice/wise-classic/0001/model/src/banner/wise-logo.svg",
         "./libs/generator/templates/invoice/wise-classic/0001/model/src/banner/no-logo.svg"
@@ -52,6 +54,7 @@
       "@generator/shared": ["./libs/generator/shared/src/index.ts"],
       "@generator/shared/arimo": ["./libs/generator/shared/src/lib/arimo.ts"],
       "@generator/shared/model": ["./libs/generator/shared/src/model.ts"],
+      "@generator/shared/inter": ["./libs/generator/shared/src/lib/inter.ts"],
       "@generator/shared/roboto": ["./libs/generator/shared/src/lib/roboto.ts"],
       "@generator/transaction-statement-card-payment-0001-model": [
         "./libs/generator/templates/transaction-statement/card-payment/0001/model/src/index.ts"

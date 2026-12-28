@@ -116,7 +116,7 @@ describe('presentation', () => {
     issueDate: '2027-03-14',
     serviceDate: '2027-01-05',
     items: [
-      { productNumber: '100234', description: 'Course', unitCost: '1250', quantity: '2.0' },
+      { productNumber: '100234', description: 'Course', unitCost: '1340', quantity: '2.0' },
       { unitCost: '10.5550', quantity: '1.5' },
     ],
     discountCode: 'SAMPLE',
@@ -137,18 +137,18 @@ describe('presentation', () => {
           {
             productNumber: '100234',
             description: 'Course',
-            unitCost: 'USD 1,250.00',
+            unitCost: 'USD 1,340.00',
             quantity: '2',
-            amount: 'USD 2,500.00',
+            amount: 'USD 2,680.00',
           },
           { productNumber: '', description: '', unitCost: 'USD 10.555', quantity: '1.5', amount: 'USD 15.83' },
         ],
-        discount: 'USD -314.48',
+        discount: 'USD -336.98',
         discountRate: '-12.5%',
-        net: 'USD 2,201.35',
+        net: 'USD 2,358.85',
         taxRate: '8.25%',
-        tax: 'USD 181.61',
-        total: 'USD 2,382.96',
+        tax: 'USD 194.61',
+        total: 'USD 2,553.46',
       },
     });
   });
@@ -162,14 +162,14 @@ describe('presentation', () => {
         labels: { number: 'Credit note no.', net: 'Credit note amount (net)', total: 'Payout amount' },
         isCreditNote: true,
         items: [
-          { unitCost: 'USD -1,250.00', quantity: '2', amount: 'USD -2,500.00' },
+          { unitCost: 'USD -1,340.00', quantity: '2', amount: 'USD -2,680.00' },
           { unitCost: 'USD -10.555', quantity: '1.5', amount: 'USD -15.83' },
         ],
         discount: 'USD 15.83',
         discountRate: '',
-        net: 'USD -2,500.00',
+        net: 'USD -2,680.00',
         tax: 'USD 0.00',
-        total: 'USD -2,500.00',
+        total: 'USD -2,680.00',
       },
     });
   });

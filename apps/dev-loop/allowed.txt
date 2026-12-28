@@ -9,22 +9,22 @@ adobe
 AI Invoice
 Amount Due
 Amount Paid
-approx
 austria
 Balance Due
 Bank Account
 Bank Details
+Bank Information Account Holder
+Bank Information Bank Name
 Bank Name
+Bank transfers can take up to two business days. To pay via bank transfer, transfer funds using the following bank information. Account
 Bill To
 Billed To
 Billing Address
 Billing Details
 Billing Period
 Card Number
-centre
 Chromium Skia PDF m
 Company Name
-courier
 Credit Card
 Credit Note
 Customer Name
@@ -35,39 +35,36 @@ Date Issued
 Date Of Issue
 Date Paid
 Delivery Date
-Discount
 Document Type
 Due Date
-electronic
 electronic invoice
-explanation
 file name of the
 french
 glass
 Grand Total
 Gray
 Helvetica
-identity
+HUF Ft
 Inc Invoice
-inherited
 Invoice Amount
 Invoice Date
 Invoice No
 Invoice Number
 Invoice Number Bill To
+Invoice Number Date Of Issue March Date Due March
 Invoice PDF
 Invoice Total
 Issue Date
-issuer
 Item Description
-languages
-loss
+March Description Qty Unit
 Net Amount
 Order Date
 Order Number
 Order Summary
+Output PDF Page Of Invoice Invoice Number
 Page Of
 Paid On
+Pay with a bank transfer Bank transfers can
 Payment Date
 Payment Details
 Payment Method
@@ -75,13 +72,13 @@ Payment Terms
 PayPal Transaction
 PDF Invoice Invoice Number
 Phone Number
-photo
 Postal Code
 Purchase Order
+Qty Unit Price Tax Amount
 Receipt Number
 Reference Number
-remembers
 Reverse Charge
+Routing Number Account Number SWIFT Code
 Sales Tax
 Ship To
 Shipping Address
@@ -90,11 +87,14 @@ Skia PDF
 Sold By
 Sold To
 Sub Total
+Subtotal Total Amount Due Tax to be paid on reverse charge basis
+Subtotal Total Excluding Tax Tax On Total Amount Due USD
 Tax Amount
 Tax Invoice
 Tax Rate
 Thank You
 that remembers
+The following bank information Bank Name
 Total Amount
 Total Due
 Total EUR
@@ -102,17 +102,20 @@ Total Excluding Tax
 Total Price
 Transaction Date
 Transaction ID
-transformation
-trust
-understand
 Unit Cost
 Unit Price
+USD Due March Page Of
+USD Due March Pay Online Description Qty Unit Price Amount
+USD EUR
 VAT Amount
 VAT ID
 VAT Number
 VAT Rate
 XML electronic
 yellow
+file 88666354e5aa7df02f43011a01b5e31c1c64df3a9bab166afeed6b6801448e7d Inter 3.19 Medium, SIL Open Font License
+file addfdbb7a67ec650612b690f3f9c2bdf6b2b6620fee3e97c6a97c2a20a5ceffe Inter 3.19 Regular, SIL Open Font License
+file 7504b70298f752f85fc47ac46a9240f9ec693cc7b68ecd04e3cb825af21d82a4 Inter 3.19 SemiBold, SIL Open Font License
 
 # The fixed texts of invoice/digistore24, also in the order in which they are printed
 Digistore24

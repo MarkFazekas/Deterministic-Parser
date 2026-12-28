@@ -1,0 +1,133 @@
+import { currencyDecimals, type Presentation } from '@generator/shared';
+import { countDecimals, formatNumber } from '@generator/shared/model';
+import Big from 'big.js';
+
+import { calculateAmounts } from './calculation';
+import { type CurrencyCode, formatAmountDue, formatMoney } from './currency';
+import { formatLongDate } from './format';
+import type { InvoiceInput } from './input';
+
+/** An item with its numbers as they are printed. */
+interface PrintedItem {
+  readonly description: string;
+  /** Empty for a credit, as in the original. */
+  readonly unitCost: string;
+  readonly quantity: string;
+  readonly amount: string;
+}
+
+/** A name and what is printed beside it. */
+interface Entry {
+  readonly name: string;
+  readonly value: string;
+}
+
+/** Everything calculated, as it is printed. */
+export interface PrintedAmounts {
+  readonly items: readonly PrintedItem[];
+  /** The lines above the amount due, with only those that the invoice needs. */
+  readonly totals: readonly Entry[];
+  readonly total: string;
+  /** The total as the original writes what is still to be paid. */
+  readonly amountDue: string;
+}
+
+/** The dates as they are printed; a missing one is empty. */
+export interface PrintedDates {
+  readonly issueDate: string;
+  readonly dueDate: string;
+}
+
+/** Calculates an invoice and formats everything its body prints. */
+export function presentInvoice(input: InvoiceInput): Presentation {
+  const amounts = presentAmounts(input);
+  const { issueDate, dueDate } = presentDates(input);
+  const due = `${amounts.amountDue} due ${dueDate}`.trim();
+  const { settings, invoiceNumber } = input;
+  return {
+    title: `Invoice ${invoiceNumber}`.trim(),
+    values: {
+      ...input,
+      ...amounts,
+      logo: input.logo ?? '',
+      details: [
+        ...listFilled({ 'Invoice number': invoiceNumber, 'Date of issue': issueDate, 'Date due': dueDate }),
+        ...input.customFields,
+      ],
+      due,
+      payOnline: settings.payOnline,
+      bankAccount: listBankAccount(input),
+      reference: settings.footerReference ? joinReference(invoiceNumber, due) : '',
+    },
+  };
+}
+
+/** Formats the dates. */
+export function presentDates({ issueDate, dueDate }: InvoiceInput): PrintedDates {
+  return { issueDate: formatLongDate(issueDate), dueDate: formatLongDate(dueDate) };
+}
+
+/** Calculates and formats the items and the totals. */
+export function presentAmounts(input: InvoiceInput): PrintedAmounts {
+  const { currency, taxRate } = input;
+  const { items, subtotal, taxable, tax, total } = calculateAmounts(input);
+  const discount = new Big(input.discount);
+  const print = (amount: Big): string => formatMoney(amount, currency);
+  const discountName = nameOr(input.discountName, 'Discount');
+  return {
+    items: items.map(({ description, unitCost, quantity, amount }) => ({
+      description,
+      unitCost: formatUnitCost(new Big(unitCost), currency),
+      quantity: formatNumber(new Big(quantity)),
+      amount: print(amount),
+    })),
+    totals: [
+      { name: 'Subtotal', value: print(subtotal) },
+      ...(discount.eq(0) ? [] : [{ name: `${discountName} (${print(discount)} off)`, value: print(discount.neg()) }]),
+      ...(taxRate === undefined
+        ? []
+        : [
+            { name: 'Total excluding tax', value: print(taxable) },
+            {
+              name: `${nameOr(input.taxName, 'Tax')} (${formatNumber(new Big(taxRate))}% on ${print(taxable)})`,
+              value: print(tax),
+            },
+          ]),
+      { name: 'Total', value: print(total) },
+    ],
+    total: print(total),
+    amountDue: formatAmountDue(total, currency),
+  };
+}
+
+/** It never loses digits, although the currency may have fewer decimals. */
+function formatUnitCost(unitCost: Big, currency: CurrencyCode): string {
+  const decimals = Math.max(currencyDecimals[currency], countDecimals(unitCost.toFixed()));
+  return unitCost.lt(0) ? '' : formatMoney(unitCost, currency, decimals);
+}
+
+/** The account to pay to, with the reference that the original adds. Empty without any of its fields. */
+function listBankAccount(input: InvoiceInput): Entry[] {
+  const account = listFilled({
+    'Account holder': input.accountHolder,
+    'Bank name': input.bankName,
+    'Routing number': input.routingNumber,
+    'Account number': input.accountNumber,
+    'SWIFT code': input.swiftCode,
+  });
+  return account.length === 0 ? [] : [...account, ...listFilled({ Reference: input.invoiceNumber })];
+}
+
+function listFilled(values: Readonly<Record<string, string>>): Entry[] {
+  return Object.entries(values)
+    .filter(([, value]) => value.trim() !== '')
+    .map(([name, value]) => ({ name, value }));
+}
+
+function nameOr(name: string, fallback: string): string {
+  return name.trim() === '' ? fallback : name;
+}
+
+function joinReference(invoiceNumber: string, due: string): string {
+  return invoiceNumber.trim() === '' ? due : `${invoiceNumber} · ${due}`;
+}

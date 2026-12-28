@@ -18,7 +18,7 @@ Each template version has two Nx projects in `<document type>/<name>/<version>`:
 | `fonts/`              | Free fonts of this template only, as WOFF2, with their licence and origin                           |
 | `lib/template.ts`     | Puts the parts together as a `Template`, the contract in [`shared`](../shared/src/lib/template.ts)  |
 
-`@generator/shared/model` has what every kind of document needs: the schemas of a decimal number, a text, a date and an embedded image, and the formats of numbers and dates. The fonts are `@generator/shared/arimo`, which stands in for Arial, and `@generator/shared/roboto`, the regular Roboto; each has its own entry point, so that a page downloads only its own fonts. Use what fits; nothing is obligatory. Move code there only when the same reason would change it in every template. Labels, calculation, symbols and settings stay in the template. `readDraft` helps `lib/review.ts`: it reads an unfinished document although a value is wrong.
+`@generator/shared/model` has what every kind of document needs: the schemas of a decimal number, a text, a date and an embedded image, and the formats of numbers and dates. The fonts are `@generator/shared/arimo`, which stands in for Arial, `@generator/shared/roboto`, the regular Roboto, and `@generator/shared/inter`, the Inter 3 of Stripe in three weights; each has its own entry point, so that a page downloads only its own fonts. Use what fits; nothing is obligatory. Move code there only when the same reason would change it in every template. Labels, calculation, symbols and settings stay in the template. `readDraft` helps `lib/review.ts`: it reads an unfinished document although a value is wrong.
 
 The core does the rest: it finds the template by the `template` field of the document, validates, inlines the CSS and fonts, and escapes every value.
 
@@ -70,7 +70,7 @@ A document has no length limit, so a template must break well anywhere. [`styles
 
 - Lint bans `Number`, `Intl`, `Date` and similar, because the output must not depend on the machine.
 - A model also runs in the browser, so it cannot use Node APIs.
-- The body has no script and the CSS no web address. A value never goes into a style or a URL, except an image that the input schema has checked.
+- The body has no script and the CSS no web address. A value never goes into a style or a URL, except an image that the input schema has checked. A colour goes into the `fill` of an SVG shape, and the input schema allows only six hexadecimal digits; see Stripe.
 - Take the decimals of a currency from [`currency.ts`](../shared/src/lib/currency.ts) in `shared`. Which currencies a template offers, their symbols and where these go is up to the template.
 - A value missing from the presentation and an unknown filter are errors. An empty string is true in Liquid: compare with `blank`.
 - Describe the document and every field with `.meta()`, for a reader who has never seen the template: meaning, format, an example, and what is printed without it. The CLI prints this as JSON Schema, which leaves out every `refine` and `superRefine` without a warning, so state such a rule in the description of its field.

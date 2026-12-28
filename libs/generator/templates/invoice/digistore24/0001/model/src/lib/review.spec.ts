@@ -8,7 +8,7 @@ const draft: InvoiceDraft = {
   issueDate: '2027-03-14',
   serviceDate: '2027-03-15',
   items: [{ description: 'Course', unitCost: '12.5', quantity: '40' }],
-  discount: '50',
+  discount: '60',
   taxRate: '10',
 };
 
@@ -22,7 +22,7 @@ describe('reviewInvoice', () => {
     const { values } = digistore240001.present(digistore240001.inputSchema.parse(draft));
 
     expect(problems).toStrictEqual([]);
-    expect(amounts.total).toBe('USD 495.00');
+    expect(amounts.total).toBe('USD 484.00');
     expect(values).toMatchObject({ ...amounts, ...dates });
   });
 
@@ -30,7 +30,7 @@ describe('reviewInvoice', () => {
     const { problems, amounts, dates } = reviewInvoice({ ...draft, sellerName: '\0', issueDate: 'today' });
 
     expect(problems.map(({ path }) => path)).toStrictEqual([['sellerName'], ['issueDate']]);
-    expect(amounts.total).toBe('USD 495.00');
+    expect(amounts.total).toBe('USD 484.00');
     expect(dates).toStrictEqual({ issueDate: '', serviceDate: '03/15/2027' });
   });
 
@@ -48,7 +48,7 @@ describe('reviewInvoice', () => {
   });
 
   it('does not compare the discount with the sum of wrong items', () => {
-    expect(problemsOf({ items: [{ unitCost: '1,000', quantity: '1' }] })).toStrictEqual([
+    expect(problemsOf({ items: [{ unitCost: '2,345', quantity: '1' }] })).toStrictEqual([
       expect.stringMatching(/^items\.0\.unitCost: Must be a number/),
     ]);
   });

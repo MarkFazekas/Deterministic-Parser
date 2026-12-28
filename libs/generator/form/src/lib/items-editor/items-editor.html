@@ -83,7 +83,7 @@
 
 <div class="footer">
   <button matButton="tonal" type="button" (click)="add()">Add item</button>
-  <p class="tip">Press Enter in a cost or quantity to go to the next item.</p>
+  <p class="tip">Press Enter in “{{ labels().unitCost }}” or “{{ labels().quantity }}” to go to the next item.</p>
 </div>
 
 <mat-menu #moveMenu="matMenu">

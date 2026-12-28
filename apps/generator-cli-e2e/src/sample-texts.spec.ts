@@ -11,6 +11,7 @@ const otherFields = new Set([
   'currency',
   'settings',
   'logo',
+  'accentColor',
   'issueDate',
   'dueDate',
   'serviceDate',
