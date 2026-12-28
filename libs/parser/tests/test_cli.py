@@ -9,7 +9,7 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 import pytest
-from made_pdfs import HELLO, make_hanging_pdf, make_pdf
+from made_pdfs import HELLO, fill_up, make_hanging_pdf, make_pdf
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -64,7 +64,7 @@ def test_wrong_call_is_not_a_result(arguments: str) -> None:
     ("pdf", "options"),
     [
         (make_pdf(*repeat(HELLO, 251)), "--max-pages 251"),
-        (make_pdf(HELLO).ljust(11 * MEGABYTE), "--max-megabytes 11"),
+        (fill_up(make_pdf(HELLO), 11 * MEGABYTE), "--max-megabytes 11"),
     ],
     ids=["pages", "size"],
 )
