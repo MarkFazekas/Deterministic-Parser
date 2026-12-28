@@ -1,0 +1,428 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "digistore24",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "invoice_number": "INV-2027-0420",
+    "issue_date": "2027-03-20",
+    "currency": "USD",
+    "total": "5231.01",
+    "seller_name": "Brightwater Courses Ltd",
+    "seller_address": "Sample Court\n14 Example Street\nSample City 10001\nExampleland",
+    "seller_details": "Brightwater Courses Ltd | Sample Court | 14 Example Street | Sample City 10001 | Exampleland | help@brightwater.example.com\nVAT ID Exampleland: EX0000000XX | VAT ID Sampleland: 000000000\nwww.brightwater.example.com",
+    "buyer": "Northfield Test Industries Inc.\nAlex Sample\n200 Sample Avenue\nTest Springs 20002\nSampleland",
+    "order_number": "ORDER-89",
+    "customer_number": "CUSTOMER-7",
+    "items": [
+      {
+        "product_number": "C-101",
+        "description": "Lesson 1 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "11.07",
+        "quantity": "2",
+        "total_price": "22.14"
+      },
+      {
+        "product_number": "C-102",
+        "description": "Lesson 2 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "12.14",
+        "quantity": "3",
+        "total_price": "36.42"
+      },
+      {
+        "product_number": "C-103",
+        "description": "Lesson 3 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "13.21",
+        "quantity": "4",
+        "total_price": "52.84"
+      },
+      {
+        "product_number": "C-104",
+        "description": "Lesson 4 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "14.28",
+        "quantity": "1",
+        "total_price": "14.28"
+      },
+      {
+        "product_number": "C-105",
+        "description": "Lesson 5 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "15.35",
+        "quantity": "2",
+        "total_price": "30.70"
+      },
+      {
+        "product_number": "C-106",
+        "description": "Lesson 6 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "16.42",
+        "quantity": "3",
+        "total_price": "49.26"
+      },
+      {
+        "product_number": "C-107",
+        "description": "Lesson 7 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "17.49",
+        "quantity": "4",
+        "total_price": "69.96"
+      },
+      {
+        "product_number": "C-108",
+        "description": "Lesson 8 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "18.56",
+        "quantity": "1",
+        "total_price": "18.56"
+      },
+      {
+        "product_number": "C-109",
+        "description": "Lesson 9 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "19.63",
+        "quantity": "2",
+        "total_price": "39.26"
+      },
+      {
+        "product_number": "C-110",
+        "description": "Lesson 10 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "20.70",
+        "quantity": "3",
+        "total_price": "62.10"
+      },
+      {
+        "product_number": "C-111",
+        "description": "Lesson 11 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "21.77",
+        "quantity": "4",
+        "total_price": "87.08"
+      },
+      {
+        "product_number": "C-112",
+        "description": "Lesson 12 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "22.84",
+        "quantity": "1",
+        "total_price": "22.84"
+      },
+      {
+        "product_number": "C-113",
+        "description": "Lesson 13 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "23.91",
+        "quantity": "2",
+        "total_price": "47.82"
+      },
+      {
+        "product_number": "C-114",
+        "description": "Lesson 14 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "24.98",
+        "quantity": "3",
+        "total_price": "74.94"
+      },
+      {
+        "product_number": "C-115",
+        "description": "Lesson 15 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "25.05",
+        "quantity": "4",
+        "total_price": "100.20"
+      },
+      {
+        "product_number": "C-116",
+        "description": "Lesson 16 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "26.12",
+        "quantity": "1",
+        "total_price": "26.12"
+      },
+      {
+        "product_number": "C-117",
+        "description": "Lesson 17 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "27.19",
+        "quantity": "2",
+        "total_price": "54.38"
+      },
+      {
+        "product_number": "C-118",
+        "description": "Lesson 18 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "28.26",
+        "quantity": "3",
+        "total_price": "84.78"
+      },
+      {
+        "product_number": "C-119",
+        "description": "Lesson 19 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "29.33",
+        "quantity": "5",
+        "total_price": "146.65"
+      },
+      {
+        "product_number": "C-120",
+        "description": "Lesson 20 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "30.40",
+        "quantity": "1",
+        "total_price": "30.40"
+      },
+      {
+        "product_number": "C-121",
+        "description": "Lesson 21 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "31.47",
+        "quantity": "2",
+        "total_price": "62.94"
+      },
+      {
+        "product_number": "C-122",
+        "description": "Lesson 22 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "32.54",
+        "quantity": "3",
+        "total_price": "97.62"
+      },
+      {
+        "product_number": "C-123",
+        "description": "Lesson 23 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "33.61",
+        "quantity": "4",
+        "total_price": "134.44"
+      },
+      {
+        "product_number": "C-124",
+        "description": "Lesson 24 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "34.68",
+        "quantity": "1",
+        "total_price": "34.68"
+      },
+      {
+        "product_number": "C-125",
+        "description": "Lesson 25 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "35.75",
+        "quantity": "2",
+        "total_price": "71.50"
+      },
+      {
+        "product_number": "C-126",
+        "description": "Lesson 26 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "36.82",
+        "quantity": "3",
+        "total_price": "110.46"
+      },
+      {
+        "product_number": "C-127",
+        "description": "Lesson 27 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "37.89",
+        "quantity": "4",
+        "total_price": "151.56"
+      },
+      {
+        "product_number": "C-128",
+        "description": "Lesson 28 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "38.96",
+        "quantity": "1",
+        "total_price": "38.96"
+      },
+      {
+        "product_number": "C-129",
+        "description": "Lesson 29 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "39.03",
+        "quantity": "2",
+        "total_price": "78.06"
+      },
+      {
+        "product_number": "C-130",
+        "description": "Lesson 30 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "40.10",
+        "quantity": "3",
+        "total_price": "120.30"
+      },
+      {
+        "product_number": "C-131",
+        "description": "Lesson 31 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "41.17",
+        "quantity": "4",
+        "total_price": "164.68"
+      },
+      {
+        "product_number": "C-132",
+        "description": "Lesson 32 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "42.24",
+        "quantity": "1",
+        "total_price": "42.24"
+      },
+      {
+        "product_number": "C-133",
+        "description": "Lesson 33 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "43.31",
+        "quantity": "2",
+        "total_price": "86.62"
+      },
+      {
+        "product_number": "C-134",
+        "description": "Lesson 34 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "44.38",
+        "quantity": "3",
+        "total_price": "133.14"
+      },
+      {
+        "product_number": "C-135",
+        "description": "Lesson 35 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "45.45",
+        "quantity": "4",
+        "total_price": "181.80"
+      },
+      {
+        "product_number": "C-136",
+        "description": "Lesson 36 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "46.52",
+        "quantity": "1",
+        "total_price": "46.52"
+      },
+      {
+        "product_number": "C-137",
+        "description": "Lesson 37 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "47.59",
+        "quantity": "2",
+        "total_price": "95.18"
+      },
+      {
+        "product_number": "C-138",
+        "description": "Lesson 38 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "48.66",
+        "quantity": "3",
+        "total_price": "145.98"
+      },
+      {
+        "product_number": "C-139",
+        "description": "Lesson 39 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "49.73",
+        "quantity": "4",
+        "total_price": "198.92"
+      },
+      {
+        "product_number": "C-140",
+        "description": "Lesson 40 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "50.80",
+        "quantity": "1",
+        "total_price": "50.80"
+      },
+      {
+        "product_number": "C-141",
+        "description": "Lesson 41 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "51.87",
+        "quantity": "2",
+        "total_price": "103.74"
+      },
+      {
+        "product_number": "C-142",
+        "description": "Lesson 42 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "52.94",
+        "quantity": "3",
+        "total_price": "158.82"
+      },
+      {
+        "product_number": "C-143",
+        "description": "Lesson 43 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "53.01",
+        "quantity": "4",
+        "total_price": "212.04"
+      },
+      {
+        "product_number": "C-144",
+        "description": "Lesson 44 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "54.08",
+        "quantity": "1",
+        "total_price": "54.08"
+      },
+      {
+        "product_number": "C-145",
+        "description": "Lesson 45 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "55.15",
+        "quantity": "2",
+        "total_price": "110.30"
+      },
+      {
+        "product_number": "C-146",
+        "description": "Lesson 46 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "56.22",
+        "quantity": "3",
+        "total_price": "168.66"
+      },
+      {
+        "product_number": "C-147",
+        "description": "Lesson 47 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "57.29",
+        "quantity": "4",
+        "total_price": "229.16"
+      },
+      {
+        "product_number": "C-148",
+        "description": "Lesson 48 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "58.36",
+        "quantity": "1",
+        "total_price": "58.36"
+      },
+      {
+        "product_number": "C-149",
+        "description": "Lesson 49 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "59.43",
+        "quantity": "2",
+        "total_price": "118.86"
+      },
+      {
+        "product_number": "C-150",
+        "description": "Lesson 50 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "60.50",
+        "quantity": "3",
+        "total_price": "181.50"
+      },
+      {
+        "product_number": "C-151",
+        "description": "Lesson 51 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "61.57",
+        "quantity": "4",
+        "total_price": "246.28"
+      },
+      {
+        "product_number": "C-152",
+        "description": "Lesson 52 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "62.64",
+        "quantity": "1",
+        "total_price": "62.64"
+      },
+      {
+        "product_number": "C-153",
+        "description": "Lesson 53 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "63.71",
+        "quantity": "2",
+        "total_price": "127.42"
+      },
+      {
+        "product_number": "C-154",
+        "description": "Lesson 54 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "64.78",
+        "quantity": "3",
+        "total_price": "194.34"
+      },
+      {
+        "product_number": "C-155",
+        "description": "Lesson 55 of the course for painters, with\nexercises and a list of the materials",
+        "unit_price": "65.85",
+        "quantity": "4",
+        "total_price": "263.40"
+      }
+    ],
+    "discount_code": "SPRING-SAMPLE",
+    "discount_rate": "-10",
+    "discount": "-540.67",
+    "net_sum": "4866.06",
+    "tax_country": "Sampleland",
+    "tax_rate": "7.5",
+    "tax": "364.95",
+    "service_date": "2027-03-21",
+    "payment_conditions": "Three monthly payments",
+    "notes": "The amount is collected from your example account.\nCondition 1: this sentence is an example and has no legal meaning.\nCondition 2: this sentence is an example and has no legal meaning.\nCondition 3: this sentence is an example and has no legal meaning.\nCondition 4: this sentence is an example and has no legal meaning.\nCondition 5: this sentence is an example and has no legal meaning.\nCondition 6: this sentence is an example and has no legal meaning.\nCondition 7: this sentence is an example and has no legal meaning.\nCondition 8: this sentence is an example and has no legal meaning.\nCondition 9: this sentence is an example and has no legal meaning.\nCondition 10: this sentence is an example and has no legal meaning.\nCondition 11: this sentence is an example and has no legal meaning.\nCondition 12: this sentence is an example and has no legal meaning.\nCondition 13: this sentence is an example and has no legal meaning.\nCondition 14: this sentence is an example and has no legal meaning.\nCondition 15: this sentence is an example and has no legal meaning.\nCondition 16: this sentence is an example and has no legal meaning.\nCondition 17: this sentence is an example and has no legal meaning.\nCondition 18: this sentence is an example and has no legal meaning.\nCondition 19: this sentence is an example and has no legal meaning.\nCondition 20: this sentence is an example and has no legal meaning.\nCondition 21: this sentence is an example and has no legal meaning.\nCondition 22: this sentence is an example and has no legal meaning.\nCondition 23: this sentence is an example and has no legal meaning.\nCondition 24: this sentence is an example and has no legal meaning.\nCondition 25: this sentence is an example and has no legal meaning.\nCondition 26: this sentence is an example and has no legal meaning.\nCondition 27: this sentence is an example and has no legal meaning.\nCondition 28: this sentence is an example and has no legal meaning.\nCondition 29: this sentence is an example and has no legal meaning.\nCondition 30: this sentence is an example and has no legal meaning.\nCondition 31: this sentence is an example and has no legal meaning.\nCondition 32: this sentence is an example and has no legal meaning.\nCondition 33: this sentence is an example and has no legal meaning.\nCondition 34: this sentence is an example and has no legal meaning.\nCondition 35: this sentence is an example and has no legal meaning.\nCondition 36: this sentence is an example and has no legal meaning.\nCondition 37: this sentence is an example and has no legal meaning.\nCondition 38: this sentence is an example and has no legal meaning.\nCondition 39: this sentence is an example and has no legal meaning.\nCondition 40: this sentence is an example and has no legal meaning.\nCondition 41: this sentence is an example and has no legal meaning.\nCondition 42: this sentence is an example and has no legal meaning.\nCondition 43: this sentence is an example and has no legal meaning.\nCondition 44: this sentence is an example and has no legal meaning.\nCondition 45: this sentence is an example and has no legal meaning.\nCondition 46: this sentence is an example and has no legal meaning.\nCondition 47: this sentence is an example and has no legal meaning.\nCondition 48: this sentence is an example and has no legal meaning.\nCondition 49: this sentence is an example and has no legal meaning.\nCondition 50: this sentence is an example and has no legal meaning.\nCondition 51: this sentence is an example and has no legal meaning.\nCondition 52: this sentence is an example and has no legal meaning.\nCondition 53: this sentence is an example and has no legal meaning.\nCondition 54: this sentence is an example and has no legal meaning.\nCondition 55: this sentence is an example and has no legal meaning.\nCondition 56: this sentence is an example and has no legal meaning.\nCondition 57: this sentence is an example and has no legal meaning.\nCondition 58: this sentence is an example and has no legal meaning.\nCondition 59: this sentence is an example and has no legal meaning.\nCondition 60: this sentence is an example and has no legal meaning.\nCondition 61: this sentence is an example and has no legal meaning.\nCondition 62: this sentence is an example and has no legal meaning.\nCondition 63: this sentence is an example and has no legal meaning.\nCondition 64: this sentence is an example and has no legal meaning.\nCondition 65: this sentence is an example and has no legal meaning.\nCondition 66: this sentence is an example and has no legal meaning.\nCondition 67: this sentence is an example and has no legal meaning.\nCondition 68: this sentence is an example and has no legal meaning.\nCondition 69: this sentence is an example and has no legal meaning.\nCondition 70: this sentence is an example and has no legal meaning."
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1/4\nPage 2/4\nPage 3/4\nPage 4/4"
+    },
+    {
+      "name": "sender",
+      "text": "Brightwater Courses Ltd • Sample Court • 14 Example Street • Sample City 10001 • Exampleland"
+    }
+  ]
+}
