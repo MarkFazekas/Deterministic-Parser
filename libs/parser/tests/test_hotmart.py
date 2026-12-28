@@ -75,26 +75,27 @@ EMPTY_FIELDS: Mapping[str, tuple[str, ...]] = MappingProxyType(
 )
 COUNTS = range(len(OPTIONAL_PARTS) + 1)
 COMBINATIONS = tuple(missing for count in COUNTS for missing in combinations(OPTIONAL_PARTS, count))
+# In a language that nobody has declared.
 FOREIGN = vary(
-    title="Rechnung",
+    title="Slip",
     numbers=(
-        ("Nr.", "T-501"),
-        ("Vorgang", "TR-9"),
-        ("Text", "MAPLE LESSONS"),
-        ("Kauf", "23/05/2031"),
-        ("Datum", "24/05/2031"),
+        ("Serial", "T-501"),
+        ("Booking", "TR-9"),
+        ("Shown as", "MAPLE LESSONS"),
+        ("Bought", "23/05/2031"),
+        ("Written", "24/05/2031"),
     ),
-    buyer_label="An",
+    buyer_label="For",
     buyer=("Sam Placeholder",),
     seller=("Maple Test Lessons",),
-    header=("#", "Artikel", "Zahl", "Einzeln", "Gesamt"),
+    header=("#", "Thing", "Count", "Each", "Together"),
     totals=(
-        ("Vor Steuer", SUBTOTAL[1]),
-        ("Steuer  (10.00%) *", "EUR 9.95"),
-        ("Raten", FEE[1]),
-        ("Bezahlt", TOTAL[1]),
+        ("Without levy", SUBTOTAL[1]),
+        ("Levy  (10.00%) *", "EUR 9.95"),
+        ("Splitting", FEE[1]),
+        ("Settled", TOTAL[1]),
     ),
-    small=(NOTE, (21.75, "Fragen? help.maple.example.com")),
+    small=(NOTE, (21.75, "Unsure? help.maple.example.com")),
 )
 # What older invoices print beside the fee.
 OLDER_FEE = "Interest Total"
@@ -200,7 +201,7 @@ def test_sign_of_the_euro_without_a_width() -> None:
     assert fields["currency_symbol"] == "€"
 
 
-@pytest.mark.parametrize("wording", ["Service", "Produkt"])
+@pytest.mark.parametrize("wording", ["Service", "Thing"])
 def test_unknown_label_at_a_certain_place_is_a_warning(wording: str) -> None:
     changed = vary(header=("#", wording, "Quantity", "Unit Price", "Total"))
     warning = only(read_complete(changed).warnings)
@@ -240,7 +241,7 @@ def test_one_known_label_makes_the_language_known(changes: dict[str, object]) ->
     "changes",
     [
         {"numbers": FOREIGN.numbers[:4]},
-        {"totals": (*FOREIGN.totals[:3], ("Offen", "EUR 80.00"))},
+        {"totals": (*FOREIGN.totals[:3], ("Still open", "EUR 80.00"))},
         {"items": (), "totals": FOREIGN_ZEROS},
     ],
     ids=["missing row", "wrong sum", "nothing to add"],
