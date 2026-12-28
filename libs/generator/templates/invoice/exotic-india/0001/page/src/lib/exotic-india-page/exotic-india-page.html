@@ -1,0 +1,72 @@
+<h1 class="title">Exotic India invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="invoice-heading">
+    <h2 id="invoice-heading" class="heading">Invoice</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="invoices" [label]="labels.invoiceNumber" [field]="form.invoiceNumber" />
+        <gen-input-field
+          kind="date"
+          [label]="labels.issueDate"
+          [field]="form.issueDate"
+          [hint]="describeDate(form.issueDate().value(), issueDate())"
+        />
+      </div>
+      <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">From</h2>
+    <div class="fields">
+      <gen-input-field
+        hint="With your name on the first line, and your tax number"
+        important="invoices"
+        kind="lines"
+        [label]="labels.sellerAddress"
+        [field]="form.sellerAddress"
+      />
+      <gen-logo-field hint="Prints in the middle at the top." [field]="form.logo" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="client-heading">
+    <h2 id="client-heading" class="heading">Client</h2>
+    <div class="fields">
+      <gen-input-field hint="Prints in the greeting: “Hey …,”" [label]="labels.clientName" [field]="form.clientName" />
+      <gen-input-field
+        hint="With the name on the first line"
+        important="invoices"
+        kind="lines"
+        [label]="labels.billingAddress"
+        [field]="form.billingAddress"
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <p>The first line of a description prints in bold, the others small below it.</p>
+    <gen-items-editor [items]="form.items" [labels]="itemLabels" [printed]="amounts().items" />
+  </section>
+
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">Totals</h2>
+    <div class="fields">
+      <gen-input-field
+        hint="What a coupon takes off"
+        kind="number"
+        [label]="labels.discount"
+        [field]="form.discount"
+        [unit]="form.currency().value()"
+      />
+      <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="invoices" [form]="form" [missing]="missing()" />
+  </section>
+</form>

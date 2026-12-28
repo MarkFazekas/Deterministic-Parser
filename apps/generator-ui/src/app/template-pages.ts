@@ -29,6 +29,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-elopage-0001-page');
     return library.elopageForm;
   },
+  'invoice/exotic-india/0001': async () => {
+    const library = await import('@generator/invoice-exotic-india-0001-page');
+    return library.exoticIndiaForm;
+  },
   'invoice/digistore24/0001': async () => {
     const library = await import('@generator/invoice-digistore24-0001-page');
     return library.digistore24Form;

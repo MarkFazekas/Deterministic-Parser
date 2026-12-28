@@ -1,0 +1,17 @@
+{
+  "template": "invoice/exotic-india/0001",
+  "currency": "KWD",
+  "clientName": "Client0001Client0002Client0003Client0004Client0005Client0006Client0007Client0008Client0009Client0010Client0011Client0012Client0013Client0014Client0015Client0016Client0017Client0018Client0019",
+  "invoiceNumber": "Number0001Number0002Number0003Number0004Number0005Number0006Number0007Number0008Number0009Number0010Number0011Number0012",
+  "issueDate": "2027-03-09",
+  "items": [
+    {
+      "description": "Name0001Name0002Name0003Name0004Name0005Name0006Name0007Name0008Name0009Name0010Name0011Name0012Name0013Name0014Name0015Name0016Name0017Name0018Name0019\nDetail0001Detail0002Detail0003Detail0004Detail0005Detail0006Detail0007Detail0008Detail0009Detail0010Detail0011Detail0012Detail0013Detail0014Detail0015Detail0016Detail0017Detail0018Detail0019",
+      "unitCost": "999999999999.999",
+      "quantity": "999999999"
+    }
+  ],
+  "discount": "999999999999.999",
+  "sellerAddress": "Seller0001Seller0002Seller0003Seller0004Seller0005Seller0006Seller0007Seller0008Seller0009Seller0010Seller0011Seller0012\nSample City",
+  "billingAddress": "Billing0001Billing0002Billing0003Billing0004Billing0005Billing0006Billing0007Billing0008Billing0009Billing0010Billing0011Billing0012\nTest Springs"
+}
