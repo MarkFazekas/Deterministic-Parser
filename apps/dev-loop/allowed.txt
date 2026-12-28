@@ -6,8 +6,11 @@
 Account Name
 Account Number
 adobe
+AI Invoice
 Amount Due
 Amount Paid
+approx
+austria
 Balance Due
 Bank Account
 Bank Details
@@ -21,8 +24,10 @@ Billing Address
 Billing Details
 Billing Period
 Card Number
+centre
 Chromium Skia PDF m
 Company Name
+courier
 Credit Card
 Credit Note
 Customer Name
@@ -41,22 +46,27 @@ electronic invoice
 explanation
 file name of the
 french
+glass
 Grand Total
 Gray
 Helvetica
 HUF Ft
 identity
 Inc Invoice
+inherited
 Invoice Amount
 Invoice Date
 Invoice No
 Invoice Number
 Invoice Number Date Of Issue March Date Due March
+Invoice Number Bill To
+Invoice PDF
 Invoice Total
 Issue Date
 issuer
 Item Description
 languages
+loss
 Net Amount
 March Description Qty Unit
 Order Date
@@ -118,6 +128,7 @@ VAT ID
 VAT Number
 VAT Rate
 XML electronic
+yellow
 file 88666354e5aa7df02f43011a01b5e31c1c64df3a9bab166afeed6b6801448e7d Inter 3.19 Medium, SIL Open Font License
 file addfdbb7a67ec650612b690f3f9c2bdf6b2b6620fee3e97c6a97c2a20a5ceffe Inter 3.19 Regular, SIL Open Font License
 file 7504b70298f752f85fc47ac46a9240f9ec693cc7b68ecd04e3cb825af21d82a4 Inter 3.19 SemiBold, SIL Open Font License

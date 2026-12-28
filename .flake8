@@ -6,6 +6,8 @@ ignore =
     # Avoid enforcing where spaces and operators go (`E203`, `W503`), because the formatter decides.
     E203,
     W503,
+    # Avoid enforcing a line of its own for the `...` of an overload (`E704`), because the formatter decides.
+    E704,
     # Avoid enforcing that an exception class passes all args to `super().__init__()`, to work in edge cases of `pickle` and `copy.copy()`.
     B042,
     # Avoid enforcing an Error suffix, because we use Information and Warning level Exceptions as well.
@@ -22,7 +24,9 @@ per-file-ignores =
     # Avoid enforcing Found too many imported names from a module (`WPS235`) in tests files because it is valid for tests.
     # Avoid enforcing Found too many imports (`WPS201`) in tests files because it is valid for tests.
     # Avoid enforcing named numbers (`WPS432`) in tests files because a test states the expected value.
-    **/tests/*: S101,WPS201,WPS235,WPS432
+    # Avoid enforcing found overused expressions and strings (`WPS204`, `WPS226`) in tests files because each test shows its whole input.
+    # Avoid enforcing no explicit string concatenation (`WPS336`) in tests files because a made PDF is put together from drawing commands.
+    **/tests/*: S101,WPS201,WPS204,WPS226,WPS235,WPS336,WPS432
     # Avoid enforcing no `__all__` (`WPS410`, `WPS412`), because it is the only way to export that ruff, flake8 and mypy all accept.
     **/__init__.py: WPS410,WPS412
 max_complexity = 8
@@ -48,8 +52,8 @@ max-imports = 15
 max-methods = 10
 # Relates to WPS235
 max-import-from-members = 15
-# Relates to WPS110: the field of a result that holds what was read
-allowed-domain-names = data
+# Relates to WPS110: the field of a result that holds what was read, and the rows of an invoice
+allowed-domain-names = data,item,items
 eradicate-aggressive = True
 dictionaries = en_US,python,technical
 whitelist = whitelist.txt

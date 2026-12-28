@@ -320,6 +320,18 @@ export interface components {
              * @description How many characters it is about
              */
             character_count: number | null;
+            /**
+             * Label
+             * @description What the label stands for, if it is about one
+             */
+            label: string | null;
+            /**
+             * Text
+             * @description The printed text that it is about
+             */
+            text: string | null;
+            /** @description Where the text is */
+            box: components["schemas"]["Box"] | null;
         };
         /**
          * Refusal
