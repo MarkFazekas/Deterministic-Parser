@@ -10,7 +10,16 @@ HELLO = b"BT /F1 12 Tf 72 700 Td (Hello) Tj ET"
 
 PAGE_HEIGHT = 842
 
-ESCAPES = str.maketrans({"\N{BULLET}": r"\267", "(": r"\(", ")": r"\)"})
+ESCAPES = str.maketrans(
+    {
+        "\N{BULLET}": r"\267",
+        "\N{EN DASH}": r"\261",
+        "\N{MIDDLE DOT}": r"\264",
+        "\N{YEN SIGN}": r"\245",
+        "(": r"\(",
+        ")": r"\)",
+    }
+)
 
 ExtraObjects = dict[int, bytes]
 
@@ -20,7 +29,7 @@ FORM = b"/Type /XObject /Subtype /Form /BBox [0 0 595 842]"
 
 
 def draw_text(left: float, baseline: float, text: str, size: float = 10) -> bytes:
-    """Draws a text; the baseline counts from the top of the page. A bullet works too."""
+    """Draws a text; the baseline counts from the top of the page. The signs of `ESCAPES` work too."""
     encoded = text.translate(ESCAPES).encode("ascii")
     return b"BT /F1 %g Tf %g %g Td (%b) Tj ET " % (size, left, PAGE_HEIGHT - baseline, encoded)
 

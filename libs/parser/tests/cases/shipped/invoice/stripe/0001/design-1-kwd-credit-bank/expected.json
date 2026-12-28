@@ -1,0 +1,57 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "stripe",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "invoice_number": "KW-0007",
+    "issue_date": "2027-03-12",
+    "due_date": "2027-03-27",
+    "currency": "KWD",
+    "currency_symbol": "KWD",
+    "total": "185.737",
+    "amount_due": "185.737",
+    "subtotal": "185.737",
+    "brand": "Dune Example Supplies",
+    "seller_name": "Dune Example Supplies",
+    "seller": "Dune Example Supplies",
+    "buyer": "Pearl Test Market",
+    "items": [
+      {
+        "description": "Shelf unit",
+        "quantity": "6",
+        "amount": "247.650",
+        "unit_price": "41.275"
+      },
+      {
+        "description": "Returned shelf unit",
+        "quantity": "1.5",
+        "amount": "-61.913"
+      }
+    ],
+    "bank_account_holder": "Dune Example Supplies",
+    "bank_account_number": "000000000007",
+    "bank_reference": "KW-0007"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 1"
+    },
+    {
+      "name": "bank_transfer_note",
+      "text": "Bank transfers can take up to two business days. To pay via\nbank transfer, transfer funds using the following bank\ninformation."
+    },
+    {
+      "name": "headline",
+      "text": "KWD 185.737 due March 27, 2027"
+    },
+    {
+      "name": "page_footer",
+      "text": "KW-0007 · KWD 185.737 due March 27, 2027"
+    }
+  ]
+}

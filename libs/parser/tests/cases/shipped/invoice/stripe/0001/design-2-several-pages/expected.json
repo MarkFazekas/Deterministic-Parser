@@ -1,0 +1,237 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "stripe",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "invoice_number": "LONG7PLN-0088",
+    "issue_date": "2027-03-08",
+    "due_date": "2027-03-28",
+    "currency": "USD",
+    "currency_symbol": "$",
+    "total": "16788.00",
+    "amount_due": "16788.00",
+    "subtotal": "13990.00",
+    "brand": "Brightwater Widgets LLC",
+    "seller_name": "Brightwater Widgets LLC",
+    "seller": "Brightwater Widgets LLC\n14 Example Street\nSample City",
+    "buyer": "Northfield Test Industries Inc.\n200 Sample Avenue\nTest Springs",
+    "items": [
+      {
+        "description": "Workshop day 1\nRoom 101, with materials for 4 people",
+        "quantity": "2",
+        "amount": "287.00",
+        "unit_price": "143.50"
+      },
+      {
+        "description": "Workshop day 2\nRoom 102, with materials for 5 people",
+        "quantity": "3",
+        "amount": "438.00",
+        "unit_price": "146.00"
+      },
+      {
+        "description": "Workshop day 3\nRoom 103, with materials for 6 people",
+        "quantity": "4",
+        "amount": "598.00",
+        "unit_price": "149.50"
+      },
+      {
+        "description": "Workshop day 4\nRoom 104, with materials for 7 people",
+        "quantity": "1",
+        "amount": "152.00",
+        "unit_price": "152.00"
+      },
+      {
+        "description": "Workshop day 5\nRoom 105, with materials for 3 people",
+        "quantity": "2",
+        "amount": "311.00",
+        "unit_price": "155.50"
+      },
+      {
+        "description": "Workshop day 6\nRoom 106, with materials for 4 people",
+        "quantity": "3",
+        "amount": "474.00",
+        "unit_price": "158.00"
+      },
+      {
+        "description": "Workshop day 7\nRoom 107, with materials for 5 people",
+        "quantity": "4",
+        "amount": "646.00",
+        "unit_price": "161.50"
+      },
+      {
+        "description": "Workshop day 8\nRoom 108, with materials for 6 people",
+        "quantity": "1",
+        "amount": "164.00",
+        "unit_price": "164.00"
+      },
+      {
+        "description": "Workshop day 9\nRoom 109, with materials for 7 people",
+        "quantity": "2",
+        "amount": "335.00",
+        "unit_price": "167.50"
+      },
+      {
+        "description": "Workshop day 10\nRoom 110, with materials for 3 people",
+        "quantity": "3",
+        "amount": "510.00",
+        "unit_price": "170.00"
+      },
+      {
+        "description": "Workshop day 11\nRoom 111, with materials for 4 people",
+        "quantity": "4",
+        "amount": "694.00",
+        "unit_price": "173.50"
+      },
+      {
+        "description": "Workshop day 12\nRoom 112, with materials for 5 people",
+        "quantity": "1",
+        "amount": "176.00",
+        "unit_price": "176.00"
+      },
+      {
+        "description": "Workshop day 13\nRoom 113, with materials for 6 people",
+        "quantity": "2",
+        "amount": "359.00",
+        "unit_price": "179.50"
+      },
+      {
+        "description": "Workshop day 14\nRoom 114, with materials for 7 people",
+        "quantity": "3",
+        "amount": "546.00",
+        "unit_price": "182.00"
+      },
+      {
+        "description": "Workshop day 15\nRoom 115, with materials for 3 people",
+        "quantity": "4",
+        "amount": "742.00",
+        "unit_price": "185.50"
+      },
+      {
+        "description": "Workshop day 16\nRoom 116, with materials for 4 people",
+        "quantity": "1",
+        "amount": "188.00",
+        "unit_price": "188.00"
+      },
+      {
+        "description": "Workshop day 17\nRoom 117, with materials for 5 people",
+        "quantity": "2",
+        "amount": "383.00",
+        "unit_price": "191.50"
+      },
+      {
+        "description": "Workshop day 18\nRoom 118, with materials for 6 people",
+        "quantity": "3",
+        "amount": "582.00",
+        "unit_price": "194.00"
+      },
+      {
+        "description": "Workshop day 19\nRoom 119, with materials for 7 people",
+        "quantity": "4",
+        "amount": "790.00",
+        "unit_price": "197.50"
+      },
+      {
+        "description": "Workshop day 20\nRoom 120, with materials for 3 people",
+        "quantity": "1",
+        "amount": "200.00",
+        "unit_price": "200.00"
+      },
+      {
+        "description": "Workshop day 21\nRoom 121, with materials for 4 people",
+        "quantity": "2",
+        "amount": "407.00",
+        "unit_price": "203.50"
+      },
+      {
+        "description": "Workshop day 22\nRoom 122, with materials for 5 people",
+        "quantity": "3",
+        "amount": "618.00",
+        "unit_price": "206.00"
+      },
+      {
+        "description": "Workshop day 23\nRoom 123, with materials for 6 people",
+        "quantity": "4",
+        "amount": "838.00",
+        "unit_price": "209.50"
+      },
+      {
+        "description": "Workshop day 24\nRoom 124, with materials for 7 people",
+        "quantity": "1",
+        "amount": "212.00",
+        "unit_price": "212.00"
+      },
+      {
+        "description": "Workshop day 25\nRoom 125, with materials for 3 people",
+        "quantity": "2",
+        "amount": "431.00",
+        "unit_price": "215.50"
+      },
+      {
+        "description": "Workshop day 26\nRoom 126, with materials for 4 people",
+        "quantity": "3",
+        "amount": "654.00",
+        "unit_price": "218.00"
+      },
+      {
+        "description": "Workshop day 27\nRoom 127, with materials for 5 people",
+        "quantity": "4",
+        "amount": "886.00",
+        "unit_price": "221.50"
+      },
+      {
+        "description": "Workshop day 28\nRoom 128, with materials for 6 people",
+        "quantity": "1",
+        "amount": "224.00",
+        "unit_price": "224.00"
+      },
+      {
+        "description": "Workshop day 29\nRoom 129, with materials for 7 people",
+        "quantity": "2",
+        "amount": "455.00",
+        "unit_price": "227.50"
+      },
+      {
+        "description": "Workshop day 30\nRoom 130, with materials for 3 people",
+        "quantity": "3",
+        "amount": "690.00",
+        "unit_price": "230.00"
+      }
+    ],
+    "total_excluding_tax": "13990.00",
+    "taxes": [
+      {
+        "name": "Tax",
+        "rate": "20",
+        "base": "13990.00",
+        "amount": "2798.00"
+      }
+    ],
+    "notes": "1. This is a fictional term of the sample, so that the text below the totals fills several lines.\n2. This is a fictional term of the sample, so that the text below the totals fills several lines.\n3. This is a fictional term of the sample, so that the text below the totals fills several lines.\n4. This is a fictional term of the sample, so that the text below the totals fills several lines.\n5. This is a fictional term of the sample, so that the text below the totals fills several lines.\n6. This is a fictional term of the sample, so that the text below the totals fills several lines.\n7. This is a fictional term of the sample, so that the text below the totals fills several lines.\n8. This is a fictional term of the sample, so that the text below the totals fills several lines.\n9. This is a fictional term of the sample, so that the text below the totals fills several lines.\n10. This is a fictional term of the sample, so that the text below the totals fills several lines.\n11. This is a fictional term of the sample, so that the text below the totals fills several lines.\n12. This is a fictional term of the sample, so that the text below the totals fills several lines.",
+    "bank_account_holder": "Brightwater Widgets LLC",
+    "bank_name": "Example Bank (fictional)",
+    "bank_account_number": "000000000000",
+    "bank_reference": "LONG7PLN-0088"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 4\nPage 2 of 4\nPage 3 of 4\nPage 4 of 4"
+    },
+    {
+      "name": "bank_transfer_note",
+      "text": "Bank transfers can take up to two business days. To pay via\nbank transfer, transfer funds using the following bank\ninformation."
+    },
+    {
+      "name": "headline",
+      "text": "$16,788.00 USD due March 28, 2027"
+    },
+    {
+      "name": "page_footer",
+      "text": "LONG7PLN-0088 · $16,788.00 USD due March 28, 2027"
+    }
+  ]
+}

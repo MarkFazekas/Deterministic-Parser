@@ -1,0 +1,141 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "stripe",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "invoice_number": "RB-0067",
+    "issue_date": "2027-03-15",
+    "due_date": "2027-03-29",
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "total": "559.35",
+    "amount_due": "559.35",
+    "subtotal": "559.35",
+    "brand": "Ribbon and Gift Example Shop",
+    "seller_name": "Ribbon and Gift Example Shop",
+    "seller": "Ribbon and Gift Example Shop\n9 Placeholder Walk\nSample Hill",
+    "buyer": "Corner Gift Shop Sample\n31 Trial Street\nTest Springs\nshop@corner.example.com",
+    "items": [
+      {
+        "description": "Paper bags, small",
+        "quantity": "2",
+        "amount": "6.30",
+        "unit_price": "3.15",
+        "tax_rate": "0",
+        "tax_note_number": 1
+      },
+      {
+        "description": "Paper bags, large",
+        "quantity": "7",
+        "amount": "73.50",
+        "unit_price": "10.50",
+        "tax_rate": "0",
+        "tax_note_number": 1
+      },
+      {
+        "description": "Gift boxes, square",
+        "quantity": "3",
+        "amount": "20.55",
+        "unit_price": "6.85",
+        "tax_rate": "0",
+        "tax_note_number": 1
+      },
+      {
+        "description": "Gift boxes, long",
+        "quantity": "8",
+        "amount": "105.60",
+        "unit_price": "13.20",
+        "tax_rate": "0",
+        "tax_note_number": 1
+      },
+      {
+        "description": "Ribbon, red",
+        "quantity": "4",
+        "amount": "38.20",
+        "unit_price": "9.55",
+        "tax_rate": "0",
+        "tax_note_number": 1
+      },
+      {
+        "description": "Ribbon, green",
+        "quantity": "9",
+        "amount": "53.10",
+        "unit_price": "5.90",
+        "tax_rate": "0",
+        "tax_note_number": 1
+      },
+      {
+        "description": "Tissue paper, white",
+        "quantity": "5",
+        "amount": "61.25",
+        "unit_price": "12.25",
+        "tax_rate": "0",
+        "tax_note_number": 1
+      },
+      {
+        "description": "Tissue paper, blue",
+        "quantity": "10",
+        "amount": "86.00",
+        "unit_price": "8.60",
+        "tax_rate": "0",
+        "tax_note_number": 1
+      },
+      {
+        "description": "Labels, round",
+        "quantity": "6",
+        "amount": "29.70",
+        "unit_price": "4.95",
+        "tax_rate": "0",
+        "tax_note_number": 1
+      },
+      {
+        "description": "Labels, oval",
+        "quantity": "2",
+        "amount": "22.60",
+        "unit_price": "11.30",
+        "tax_rate": "0",
+        "tax_note_number": 1
+      },
+      {
+        "description": "String, natural",
+        "quantity": "7",
+        "amount": "53.55",
+        "unit_price": "7.65",
+        "tax_rate": "0",
+        "tax_note_number": 1
+      },
+      {
+        "description": "String, waxed",
+        "quantity": "3",
+        "amount": "9.00",
+        "unit_price": "3.00",
+        "tax_rate": "0",
+        "tax_note_number": 1
+      }
+    ],
+    "tax_notes": [
+      {
+        "number": 1,
+        "text": "Tax to be paid on reverse charge basis"
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 2\nPage 2 of 2"
+    },
+    {
+      "name": "headline",
+      "text": "€559.35 due March 29, 2027"
+    },
+    {
+      "name": "page_footer",
+      "text": "RB-0067 · €559.35 due March 29, 2027"
+    }
+  ]
+}

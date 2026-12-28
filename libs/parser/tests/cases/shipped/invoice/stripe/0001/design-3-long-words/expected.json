@@ -1,0 +1,79 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "stripe",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "invoice_number": "Number0001Number000\n2Number0003Number00\n04Number0005Number0\n006Number0007Number\n0008Number0009",
+    "issue_date": "2027-03-19",
+    "due_date": "2027-03-29",
+    "currency": "CHF",
+    "currency_symbol": "CHF",
+    "total": "8691358016790114756740.16",
+    "amount_due": "8691358016790114756740.16",
+    "subtotal": "790123456790122665876.54",
+    "custom_fields": [
+      {
+        "name": "Label0001Label0002Label\n0003Label0004Label0005\nLabel0006Label0007Label\n0008Label0009Label0010",
+        "text": "Value0001Value0002Valu\ne0003Value0004Value00\n05Value0006Value0007V\nalue0008Value0009Value\n0010"
+      }
+    ],
+    "brand": "Seller0001Seller0002Seller0003S\neller0004Seller0005Seller0006S\neller0007Seller0008Seller0009S\neller0010",
+    "seller_name": "Seller0001Seller0002Seller0003Seller0004Sell\ner0005Seller0006Seller0007Seller0008Seller0\n009Seller0010",
+    "seller": "Seller0001Seller0002Seller0003Seller0004Sell\ner0005Seller0006Seller0007Seller0008Seller0\n009Seller0010\nStreet0001Street0002Street0003Street0004Stre\net0005Street0006Street0007Street0008Street0\n009Street0010\nMail0001Mail0002Mail0003Mail0004Mail0005Ma\nil0006Mail0007Mail0008Mail0009Mail0010@exa\nmple.com",
+    "seller_handle": "@Handle0001Handle0002Handle0003Handle0\n004Handle0005Handle0006Handle0007Handl\ne0008Handle0009Handle0010",
+    "seller_tax_ids": "Kind0001Kind0002Kind0003Kind0004Kind0005\nKind0006Kind0007Kind0008Kind0009Kind0010\nCode0001Code0002Code0003Code0004Code0\n005Code0006Code0007Code0008Code0009Co\nde0010",
+    "buyer": "Client0001Client0002Client0003Clie\nnt0004Client0005Client0006Client0\n007Client0008Client0009Client0010\nAvenue0001Avenue0002Avenue000\n3Avenue0004Avenue0005Avenue00\n06Avenue0007Avenue0008Avenue0\n009Avenue0010",
+    "ship_to": "Warehouse0001Warehouse0002War\nehouse0003Warehouse0004Wareho\nuse0005Warehouse0006Warehouse\n0007Warehouse0008Warehouse000\n9Warehouse0010",
+    "memo": "Memo0001Memo0002Memo0003Memo0004Memo0005Memo0006Memo0007Memo0008Memo0009Memo0010",
+    "items": [
+      {
+        "description": "Item0001Item0002Item0003Item0\n004Item0005Item0006Item0007It\nem0008Item0009Item0010",
+        "quantity": "888888888.888888",
+        "amount": "790123456790122665876.54",
+        "unit_price": "888888888888.888888"
+      }
+    ],
+    "discounts": [
+      {
+        "name": "Discount0001Discount0002Discount0003Discount\n0004Discount0005Discount0006Discount0007Disc\nount0008Discount0009Discount0010",
+        "amount_off": "0.05",
+        "amount": "-0.05"
+      }
+    ],
+    "total_excluding_tax": "790123456790122665876.49",
+    "taxes": [
+      {
+        "name": "Tax0001Tax0002Tax0\n003Tax0004Tax0005\nTax0006Tax0007Tax\n0008Tax0009Tax001\n0",
+        "rate": "999.999999",
+        "base": "790123456790122665876.49",
+        "amount": "7901234559999992090863.67"
+      }
+    ],
+    "notes": "Footer0001Footer0002Footer0003Footer0004Footer0005Footer0006Footer0007Footer0008Footer0009Footer0010",
+    "bank_name": "Bank0001Bank0002Bank0003Bank0004Bank\n0005Bank0006Bank0007Bank0008Bank0009\nBank0010",
+    "bank_account_number": "Account0001Account0002Account0003Accou\nnt0004Account0005Account0006Account000\n7Account0008Account0009Account0010",
+    "bank_reference": "Number0001Number0002Number0003Numbe\nr0004Number0005Number0006Number0007\nNumber0008Number0009"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 2\nPage 2 of 2"
+    },
+    {
+      "name": "bank_transfer_note",
+      "text": "Bank transfers can take up to two business days. To pay via\nbank transfer, transfer funds using the following bank\ninformation."
+    },
+    {
+      "name": "headline",
+      "text": "CHF 8,691,358,016,790,114,756,740.16 due March 29, 2027"
+    },
+    {
+      "name": "page_footer",
+      "text": "Number0001Number0002Number0003Number0004Number0005Number0006Number0007Number0008Number0009 ·\nCHF 8,691,358,016,790,114,756,740.16 due March 29, 2027"
+    }
+  ]
+}
