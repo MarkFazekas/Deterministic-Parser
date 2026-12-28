@@ -39,14 +39,24 @@ export function readPush(repository: string, base: string): Push {
   const findSchemas = learnSchemas([...allFiles, ...paths], (file) =>
     allFiles.includes(file) ? readFile(repository, 'HEAD', file).toString('utf8') : '',
   );
+  // The name of a schema finds the template also for test data whose own path has no name.
+  const findTemplates = (files: readonly string[]): string[] =>
+    listTemplates([...files, ...files.flatMap((file) => findSchemas(file))], allFiles);
+  const findAlone = (files: readonly string[]): string[] =>
+    listSchemasAlone(files, [...allFiles, ...paths], findSchemas);
   return {
     files: [
       { file: 'name of the branch', bytes: branch },
-      ...changes.flatMap(({ files }) => files).map((file) => ({ ...file, schemas: findSchemas(file.file) })),
+      ...changes
+        .flatMap(({ files }) => files)
+        .map((file) => ({
+          ...file,
+          schemas: findSchemas(file.file),
+          owners: [...findTemplates([file.file]), ...findAlone([file.file])],
+        })),
     ],
-    // The name of a schema finds the template also for test data whose own path has no name.
-    templates: listTemplates([...paths, ...paths.flatMap((file) => findSchemas(file))], allFiles),
-    schemas: listSchemasAlone(paths, allFiles, findSchemas),
+    templates: findTemplates(paths),
+    schemas: findAlone(paths),
     publicTexts: [...readPublicTexts(repository, start), ...readOlderTexts(repository, base, start)],
     allowLists: readAllowLists(repository, start),
   };

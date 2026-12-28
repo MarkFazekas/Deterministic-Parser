@@ -230,7 +230,7 @@ it.each([
 
   expect(isGood).toBe(false);
   expect(output).toMatch(/--layout <name>=<id>[^]*No amount was compared for:\n {2}invoice\/new-web\/0001, a schema/);
-  expect(output).toMatch(new RegExp(`NOT compared: [^]*  ${file}\n`));
+  expect(output).toMatch(new RegExp(`NOT compared [^]*  ${file}: no layout is noted for invoice/new-web/0001\n`));
   expect(await run(runPrivacy, '--layout', `invoice/new-web/0001=${layout}`)).toStrictEqual(failure);
 
   runGit(workspace, 'switch', '-q', '-c', 'next');
@@ -246,15 +246,89 @@ it('takes a schema without originals when somebody says so, but tells which amou
 
   expect(isGood).toBe(true);
   expect(output).toContain('invoice/other/0001: nothing, because it was noted that it has no originals');
-  expect(output).toMatch(/NOT compared: .*:\n {2}libs\/parser\/tests\/cases\/shipped\/invoice\/other\/0001\//);
+  expect(output).toMatch(/NOT compared .*:\n {2}libs\/parser\/tests\/cases\/shipped\/invoice\/other\/0001\//);
+});
+
+it('lists each file that was not compared with a layout of its own, although another one was', async () => {
+  const { run, change, layout } = await prepareLayout();
+  const [money, other] = ['libs/parser/src/deterministic_parser/money.py', `${cases}/other/0001/plain/expected.json`];
+  change(`${acme}/a.ts`, 'EUR 61.80');
+  change(`${acme}/samples/61.80.txt`, '');
+  change(money, '# such as EUR 61.80');
+  change(other, '"61.80"');
+
+  const [isGood, output] = await run(
+    runPrivacy,
+    '--layout',
+    `invoice/acme/0001=${layout}`,
+    '--layout',
+    'invoice/other/0001=none',
+  );
+  const [, list = ''] = /NOT compared .*\n((?: {2}.*\n)*)/.exec(output) ?? [];
+
+  expect(isGood).toBe(true);
+  expect(
+    list
+      .trimEnd()
+      .split('\n')
+      .toSorted((left, right) => left.localeCompare(right)),
+  ).toStrictEqual([
+    `  ${money}: belongs to no single template or schema`,
+    `  ${other}: no layout is noted for invoice/other/0001`,
+  ]);
+});
+
+it('compares test data without a name with the layout of the template of its schema', async () => {
+  const { workspace, run, change, layout } = await prepareLayout();
+  change(`${cases}/acme/0001/plain/expected.json`, '{}');
+  change('libs/parser/tests/acme.py', 'from made_sales import make_sale');
+  runGit(workspace, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
+  change('libs/parser/tests/made_sales.py', 'TOTAL = "EUR 47.35"');
+
+  const [, output] = await run(runPrivacy, '--layout', `invoice/acme/0001=${layout}`);
+
+  expect(output).toContain('made_sales.py: amount: 47.35');
+  expect(output).not.toContain('NOT compared');
+});
+
+it('asks for the layout of a template although its schema was noted before', async () => {
+  const { run, change } = await prepareLayout();
+  change(`${cases}/other/0001/plain/expected.json`, '{}');
+
+  const [isGood] = await run(runPrivacy, '--layout', 'invoice/other/0001=none');
+
+  expect(isGood).toBe(true);
+
+  change('libs/generator/templates/invoice/other/0001/a.ts', 'new');
+
+  expect(await run(runPrivacy)).toStrictEqual([
+    false,
+    expect.stringMatching(/No amount was compared for:\n {2}invoice\/other\/0001\n/) as string,
+  ]);
+});
+
+it.each(['invoice/acme/0001=', '', 'invoice/acme/0001= '])('refuses the empty layout of "%s"', async (given) => {
+  const { run, change } = await prepareLayout();
+  change(`${acme}/a.ts`, 'new');
+
+  await expect(run(runPrivacy, `--layout=${given}`)).rejects.toThrow('has no id');
+  expect(await run(runPrivacy)).toStrictEqual([false, expect.stringContaining('No amount was compared') as string]);
+});
+
+it('refuses the layout of a name that the branch does not touch', async () => {
+  const { run, change } = await prepareLayout();
+  change(`${acme}/a.ts`, 'new');
+
+  await expect(run(runPrivacy, '--layout', 'invoice/acne/0001=none')).rejects.toThrow(
+    'does not touch invoice/acne/0001',
+  );
 });
 
 it('compares a schema with the layouts of all templates of the same name', async () => {
   const { run, change, layout } = await prepareLayout();
-  await run(runPrivacy, '--layout', `invoice/acme/0001=${layout}`);
   change(`${cases}/acme/0002/plain/expected.json`, '{ "total": "47.35" }');
 
-  const [isGood, output] = await run(runPrivacy);
+  const [isGood, output] = await run(runPrivacy, '--layout', `invoice/acme/0001=${layout}`);
 
   expect(isGood).toBe(false);
   expect(output).toContain(`invoice/acme/0001: ${layout}`);
@@ -284,7 +358,7 @@ it('says which amounts of shared code it did not compare', async () => {
   const [isGood, output] = await run(runPrivacy);
 
   expect(isGood).toBe(true);
-  expect(output).toMatch(/NOT compared: .*:\n {2}libs\/parser\/src\/deterministic_parser\/schemas\/money\.py\n/);
+  expect(output).toMatch(/NOT compared .*:\n {2}libs\/parser\/src\/deterministic_parser\/schemas\/money\.py: belongs/);
   expect(output).not.toContain('checks.py');
 });
 

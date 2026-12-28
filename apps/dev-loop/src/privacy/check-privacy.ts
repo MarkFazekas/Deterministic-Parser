@@ -7,6 +7,8 @@ import { type PushedPart, readPart, textsOf } from './read-part.ts';
 
 /** One file or message that is about to become public. */
 export interface PushedFile extends Owned {
+  /** The template versions, and the schema versions without a template, whose layouts are its own. */
+  readonly owners?: readonly string[];
   readonly bytes: Uint8Array;
   /** Its versions in the commits before, whose texts are public or were checked there. */
   readonly before?: readonly Uint8Array[];

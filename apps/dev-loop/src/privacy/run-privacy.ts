@@ -5,7 +5,7 @@ import { parseArgs } from 'node:util';
 import type { Context } from '../command.ts';
 import { type Originals, readOriginals } from '../inventory/originals.ts';
 import { checkPrivacy, type Leak, type PushedFile } from './check-privacy.ts';
-import { checkValues, listFilesWithValues } from './check-values.ts';
+import { checkValues, findFilesWithValues } from './check-values.ts';
 import { type Choice, chooseLayouts, type ChosenLayout } from './choose-layouts.ts';
 import { shareFixedTexts } from './compare-texts.ts';
 import { type Push, readPush } from './pushed-files.ts';
@@ -36,16 +36,14 @@ export async function runPrivacy(args: readonly string[], context: Context): Pro
   });
   const push = readPush(context.workspace, context.publicCommit ?? publicBranch);
   const places = { workspace: context.workspace, devLoopFolder, originals: originals.records };
-  const choice = chooseLayouts(places, [...push.templates, ...push.schemas], values.layout);
+  const choice = chooseLayouts(places, push, values.layout);
   const files = [...push.files, ...positionals.map((argument) => readArgument(argument))];
   await printChoice(choice, push.schemas, context);
-  if (choice.layouts.length === 0) {
-    printAll(
-      context.print,
-      'NOT compared: the amounts and dates in these files, because there is no layout. Read them yourself',
-      await listFilesWithValues(files),
-    );
-  }
+  printAll(
+    context.print,
+    'NOT compared with a layout of their own: the amounts and dates in these files. Read them yourself',
+    await listNotCompared(files, choice),
+  );
   const isClean = await compareAll({ ...push, files }, originals, choice, context.print);
   const isGood = isClean && originals.gaps.length === 0 && choice.unknown.length === 0;
   context.print(
@@ -75,6 +73,22 @@ async function printChoice(
       schemas.includes(owner) ? `${owner}, a schema without a template of the same name` : owner,
     ),
   );
+}
+
+/** The files with amounts or dates that no layout of their own was compared with, and why. */
+async function listNotCompared(files: readonly PushedFile[], { layouts }: Choice): Promise<string[]> {
+  const known = new Set(layouts.map(({ owner }) => owner));
+  const open = files.filter(({ owners = [] }) =>
+    // A layout without an owner was named for a branch, and so for the files that belong to nothing.
+    owners.length === 0 ? !known.has(undefined) : owners.every((owner) => !known.has(owner)),
+  );
+  const found = await findFilesWithValues(open);
+  const lines = found.map(({ file, owners = [] }) =>
+    owners.length === 0
+      ? `${file}: belongs to no single template or schema`
+      : `${file}: no layout is noted for ${owners.join(', ')}`,
+  );
+  return [...new Set(lines)];
 }
 
 async function describeLayout({ owner, id, documents }: ChosenLayout, workspace: string): Promise<string> {

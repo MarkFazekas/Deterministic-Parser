@@ -36,16 +36,16 @@ export async function checkValues(
   return { leaks: found.flatMap(({ leaks }) => leaks), doubts: found.flatMap(({ doubts }) => doubts) };
 }
 
-/** The files with an amount or a date that says something, which nobody has compared when there is no layout. */
-export async function listFilesWithValues(pushed: readonly PushedFile[]): Promise<string[]> {
-  const found = new Set<string>();
+/** The files with an amount or a date that says something. */
+export async function findFilesWithValues(pushed: readonly PushedFile[]): Promise<PushedFile[]> {
+  const found: PushedFile[] = [];
   for (const file of pushed) {
     const { amounts, dates } = findValues(await readNewTexts(file));
     if (dates.size > 0 || amounts.some((amount) => !saysNothing(amount))) {
-      found.add(file.file);
+      found.push(file);
     }
   }
-  return [...found];
+  return found;
 }
 
 function compareValues(file: PushedFile, values: Values, originals: Values, allowed: Values): FoundValues {
