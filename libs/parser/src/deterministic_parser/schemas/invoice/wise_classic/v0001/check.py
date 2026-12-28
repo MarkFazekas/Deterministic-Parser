@@ -1,4 +1,4 @@
-"""Recognises the invoices of the Wise Word template."""
+"""Recognises the invoices of Wise Classic, the Word file that Wise offers."""
 
 from typing import TYPE_CHECKING
 

@@ -1,4 +1,4 @@
-"""Makes invoices with the layout of the Wise Word template, so that a test can change one thing in them."""
+"""Makes invoices with the layout of Wise Classic, so that a test can change one thing in them."""
 
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING

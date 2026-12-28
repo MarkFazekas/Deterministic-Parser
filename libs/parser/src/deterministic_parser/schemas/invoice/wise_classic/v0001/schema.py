@@ -1,4 +1,4 @@
-"""Reads the invoices of the Wise Word template.
+"""Reads the invoices of Wise Classic, the Word file that Wise offers.
 
 From top to bottom: the seller, the buyer, the table with the title, the number and the date beside it, and the totals
 beside which stand the terms and the bank details. The table and what follows it may continue on the next pages.
