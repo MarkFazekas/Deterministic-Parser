@@ -1,0 +1,47 @@
+<ol class="items">
+  @for (item of items(); track item) {
+  <li>
+    <div class="item" role="group" [attr.aria-label]="`Item ${$index + 1}`">
+      <gen-input-field
+        class="wide"
+        important="invoices"
+        kind="lines"
+        [compact]="true"
+        [label]="labels['items[].description']"
+        [field]="item.description"
+      />
+      <gen-input-field kind="number" [label]="labels['items[].unitCost']" [field]="item.unitCost" [unit]="currency()" />
+      <gen-input-field kind="number" [label]="labels['items[].quantity']" [field]="item.quantity" />
+      <gen-input-field
+        hint="Such as “Online course”"
+        [label]="labels['items[].productType']"
+        [field]="item.productType"
+      />
+      <gen-input-field
+        kind="date"
+        [label]="labels['items[].performanceDate']"
+        [field]="item.performanceDate"
+        [hint]="describeDate(item.performanceDate().value(), printed()[$index]?.performanceDate ?? '')"
+      />
+      <gen-input-field kind="number" [label]="labels['items[].discount']" [field]="item.discount" [unit]="currency()" />
+      <gen-input-field [label]="labels['items[].discountCode']" [field]="item.discountCode" />
+      <p class="amount">
+        <span class="amount-label">Gross before the discount</span>
+        <span class="amount-value">{{ readAmount(item, $index) || '–' }}</span>
+      </p>
+      <button
+        matIconButton
+        class="remove"
+        type="button"
+        [attr.aria-label]="`Remove item ${$index + 1}`"
+        (click)="remove($index, lastButton)"
+      >
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5" />
+        </svg>
+      </button>
+    </div>
+  </li>
+  }
+</ol>
+<button #lastButton="matButton" matButton="tonal" type="button" (click)="add()">Add item</button>

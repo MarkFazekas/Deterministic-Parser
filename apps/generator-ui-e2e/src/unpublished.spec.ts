@@ -52,6 +52,7 @@ for (const template of unpublishedTemplates) {
       'Wise Web / 0001',
       'Wise Classic / 0001',
       'Stripe / 0001',
+      'Elopage / 0001',
       'Digistore24 / 0001',
     ]);
 

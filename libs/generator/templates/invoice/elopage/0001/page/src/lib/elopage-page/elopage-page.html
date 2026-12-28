@@ -1,0 +1,190 @@
+<h1 class="title">elopage invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="invoice-heading">
+    <h2 id="invoice-heading" class="heading">Invoice</h2>
+    <div class="fields">
+      <mat-form-field
+        ><mat-label>{{ labels.kind }}</mat-label
+        ><select matNativeControl [formField]="form.kind">
+          @for (choice of kindChoices; track choice[0]) {
+          <option [value]="choice[0]">{{ choice[1] }}</option>
+          }</select
+        ><mat-hint>A cancellation prints every amount with the opposite sign.</mat-hint></mat-form-field
+      ><gen-input-field
+        important="invoices"
+        [label]="labels.invoiceNumber"
+        [field]="form.invoiceNumber"
+      /><gen-input-field
+        kind="date"
+        [label]="labels.issueDate"
+        [field]="form.issueDate"
+        [hint]="describeDate(form.issueDate().value(), dates().issueDate)"
+      /><gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" /><gen-input-field
+        hint="Only for a cancellation"
+        [label]="labels.cancelledInvoiceNumber"
+        [field]="form.cancelledInvoiceNumber"
+      /><gen-input-field
+        kind="date"
+        [label]="labels.cancelledInvoiceDate"
+        [field]="form.cancelledInvoiceDate"
+        [hint]="describeDate(form.cancelledInvoiceDate().value(), dates().cancelledInvoiceDate)"
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">From</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Your company, or you"
+          important="invoices"
+          [label]="labels.sellerName"
+          [field]="form.sellerName"
+        /><gen-input-field kind="lines" [label]="labels.sellerAddress" [field]="form.sellerAddress" /><gen-input-field
+          kind="email"
+          [label]="labels.sellerEmail"
+          [field]="form.sellerEmail"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field [label]="labels.sellerTaxNumber" [field]="form.sellerTaxNumber" /><gen-input-field
+          hint="One on each line"
+          kind="lines"
+          [label]="labels.sellerVatIds"
+          [field]="form.sellerVatIds"
+        /><gen-logo-field hint="Prints at the top left." [field]="form.logo" />
+      </div>
+      <gen-input-field
+        hint="The shop whose products you resell, if any"
+        [label]="labels.resellerOf"
+        [field]="form.resellerOf"
+      /><gen-logo-field name="shop picture" hint="Prints in a circle beside the shop." [field]="form.resellerLogo" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="customer-heading">
+    <h2 id="customer-heading" class="heading">Customer</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          important="invoices"
+          [label]="labels.customerName"
+          [field]="form.customerName"
+        /><gen-input-field [label]="labels.customerContact" [field]="form.customerContact" /><gen-input-field
+          kind="email"
+          [label]="labels.customerEmail"
+          [field]="form.customerEmail"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field kind="lines" [label]="labels.customerAddress" [field]="form.customerAddress" /><gen-input-field
+          [label]="labels.customerVatId"
+          [field]="form.customerVatId"
+        /><gen-input-field [label]="labels.customerId" [field]="form.customerId" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <gen-items-list [items]="form.items" [printed]="amounts().items" [currency]="form.currency().value()" />
+  </section>
+
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">VAT and totals</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="0 with a reverse charge"
+          kind="number"
+          unit="%"
+          [label]="labels.taxRate"
+          [field]="form.taxRate"
+        /><gen-input-field
+          hint="If the customer pays the VAT in this country"
+          [label]="labels.reverseChargeCountry"
+          [field]="form.reverseChargeCountry"
+        /><gen-input-field
+          hint="Needed with a country"
+          kind="number"
+          unit="%"
+          [label]="labels.reverseChargeRate"
+          [field]="form.reverseChargeRate"
+        /><gen-input-field
+          hint="Only if it differs from what is calculated"
+          kind="number"
+          [label]="labels.reverseChargeAmount"
+          [field]="form.reverseChargeAmount"
+          [unit]="form.currency().value()"
+        /><gen-input-field
+          hint="Only if it differs from the usual sentence"
+          kind="lines"
+          [label]="labels.reverseChargeNote"
+          [field]="form.reverseChargeNote"
+        />
+      </div>
+      <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="payment-heading">
+    <h2 id="payment-heading" class="heading">Payment details</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          kind="date"
+          [label]="labels.paymentDate"
+          [field]="form.paymentDate"
+          [hint]="describeDate(form.paymentDate().value(), dates().paymentDate)"
+        /><gen-input-field [label]="labels.paymentTransactionId" [field]="form.paymentTransactionId" /><gen-input-field
+          hint="Such as “PayPal”"
+          [label]="labels.paymentMethod"
+          [field]="form.paymentMethod"
+        /><gen-input-field [label]="labels.cardLastDigits" [field]="form.cardLastDigits" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="Only for a bank transfer"
+          [label]="labels.paymentRecipient"
+          [field]="form.paymentRecipient"
+        /><gen-input-field [label]="labels.paymentIban" [field]="form.paymentIban" /><gen-input-field
+          [label]="labels.paymentBic"
+          [field]="form.paymentBic"
+        /><gen-input-field
+          kind="date"
+          [label]="labels.paymentUpdatedDate"
+          [field]="form.paymentUpdatedDate"
+          [hint]="describeDate(form.paymentUpdatedDate().value(), form.paymentUpdatedDate().value() && dates().paymentUpdated)"
+        /><gen-input-field hint="Such as 09:05" [label]="labels.paymentUpdatedTime" [field]="form.paymentUpdatedTime" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="settings-heading">
+    <h2 id="settings-heading" class="heading">Settings</h2>
+    <div class="fields">
+      <mat-form-field
+        ><mat-label>{{ labels['settings.language'] }}</mat-label
+        ><select matNativeControl [formField]="form.settings.language">
+          @for (choice of languageChoices; track choice[0]) {
+          <option [value]="choice[0]">{{ choice[1] }}</option>
+          }
+        </select></mat-form-field
+      ><mat-form-field
+        ><mat-label>{{ labels['settings.dateFormat'] }}</mat-label
+        ><select matNativeControl [formField]="form.settings.dateFormat">
+          @for (choice of dateFormatChoices; track choice[0]) {
+          <option [value]="choice[0]">{{ choice[1] }}</option>
+          }</select
+        ><mat-hint>The performance and payment dates</mat-hint></mat-form-field
+      ><mat-checkbox [formField]="form.settings.footer">{{ labels['settings.footer'] }}</mat-checkbox>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="invoices" [form]="form" [missing]="missing()" />
+  </section>
+</form>

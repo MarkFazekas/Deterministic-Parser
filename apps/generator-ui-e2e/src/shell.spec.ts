@@ -15,6 +15,7 @@ test('shows the templates and the disclaimer', async ({ page }) => {
     'Wise Web / 0001',
     'Wise Classic / 0001',
     'Stripe / 0001',
+    'Elopage / 0001',
     'Digistore24 / 0001',
   ]);
   await expect(page.locator('footer')).toHaveText('Not certified invoicing software.');

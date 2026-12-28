@@ -36,6 +36,8 @@
       "@generator/invoice-digistore24-0001-page": [
         "./libs/generator/templates/invoice/digistore24/0001/page/src/index.ts"
       ],
+      "@generator/invoice-elopage-0001-model": ["./libs/generator/templates/invoice/elopage/0001/model/src/index.ts"],
+      "@generator/invoice-elopage-0001-page": ["./libs/generator/templates/invoice/elopage/0001/page/src/index.ts"],
       "@generator/invoice-stripe-0001-model": ["./libs/generator/templates/invoice/stripe/0001/model/src/index.ts"],
       "@generator/invoice-stripe-0001-page": ["./libs/generator/templates/invoice/stripe/0001/page/src/index.ts"],
       "@generator/invoice-wise-classic-0001-banner/wise-logo.svg": [
