@@ -1,0 +1,148 @@
+/* All lengths are in pt, measured from an original of July 2025. A browser printed it from a web page and made it
+   smaller to fit the paper, so 1 px of the page is 0.6675 pt here. */
+
+@page {
+  size: a4;
+  margin: 36pt; /* Whole pixels. With fractions, pages can drift. */
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  width: 396.4pt;
+  padding-top: 70.2pt;
+  margin-left: 66.6pt;
+  font:
+    10.68pt/12.015pt Arial,
+    Arimo,
+    sans-serif;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+h1,
+h2,
+p,
+dt {
+  white-space: pre-wrap;
+}
+
+h1 {
+  font-size: 18.69pt;
+  font-weight: 400;
+  line-height: 26.7pt;
+}
+
+h2 {
+  font-size: inherit;
+  break-after: avoid;
+}
+
+header {
+  padding: 0 6.7pt 21.8pt;
+  text-align: center;
+}
+
+.school {
+  margin-bottom: 23.3pt;
+  font-weight: 700;
+}
+
+.logo {
+  display: block;
+  max-width: 100%;
+  height: 42.7pt;
+  margin: 0 auto 27pt;
+  object-fit: contain;
+}
+
+section,
+footer {
+  padding: 12.3pt 2pt 13pt;
+  border-top: 0.7pt solid #dbdbdb;
+}
+
+/* Not the section of the customer, whose addresses can be long. */
+.whole,
+footer {
+  break-inside: avoid;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 197.6pt 1fr;
+}
+
+.columns > div:first-child {
+  padding-right: 2.7pt;
+}
+
+.delivery {
+  margin-top: 10.7pt;
+}
+
+.delivery:first-child {
+  margin-top: 0;
+}
+
+.soft {
+  color: #222328;
+}
+
+.link {
+  color: #388559;
+  text-decoration: underline;
+  text-decoration-thickness: 0.7pt;
+  text-underline-offset: 0.7pt;
+}
+
+.amounts {
+  padding-bottom: 17.8pt;
+}
+
+dl > div {
+  display: grid;
+  grid-template-columns: 194.9pt 1fr;
+  gap: 2.7pt;
+  margin-bottom: 7.35pt;
+  break-inside: avoid;
+}
+
+dd {
+  text-align: right;
+}
+
+.product dt,
+.total {
+  font-weight: 700;
+}
+
+.total {
+  margin-bottom: 0;
+}
+
+/* Lower than its amount, as in the original. */
+.total dt {
+  padding-top: 10pt;
+}
+
+.reverse-charge {
+  max-width: 325pt;
+  margin-bottom: 13.3pt;
+}
+
+/* With the note, the right column is only as wide as its longest word, but not narrower than in the original. */
+.narrow {
+  display: grid;
+  grid-template-columns: minmax(50%, 1fr) minmax(67.5pt, min-content);
+  overflow-wrap: break-word;
+}
+
+footer {
+  text-align: center;
+}

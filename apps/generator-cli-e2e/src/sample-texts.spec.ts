@@ -17,6 +17,7 @@ const otherFields = new Set([
   'dueDate',
   'serviceDate',
   'unitCost',
+  'price',
   'quantity',
   'discount',
   'discountRate',

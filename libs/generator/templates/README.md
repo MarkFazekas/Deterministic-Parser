@@ -1,6 +1,6 @@
 # Templates
 
-Each template version has two Nx projects in `<document type>/<name>/<version>`: the `model`, which the CLI uses too, and the `page`, its form in the UI. It never imports another template; see [ADR 0002](../../../docs/adr/0002-each-template-owns-its-whole-stack.md). The examples to follow are [`invoice/wise-web/0001`](invoice/wise-web/0001), and [`invoice/wise-classic/0001`](invoice/wise-classic/0001) for content side by side and a banner on every page. [`transaction-statement/card-payment/0001`](transaction-statement/card-payment/0001) is no invoice and has page numbers.
+Each template version has two Nx projects in `<document type>/<name>/<version>`: the `model`, which the CLI uses too, and the `page`, its form in the UI. It never imports another template; see [ADR 0002](../../../docs/adr/0002-each-template-owns-its-whole-stack.md). Versions of one template may share what is the same for the same reason, in `common` next to them: [Stripe](invoice/stripe/common) shares everything but the measures. A version that needs another field or calculation gets its own copy instead of a condition. The examples to follow are [`invoice/wise-web/0001`](invoice/wise-web/0001), and [`invoice/wise-classic/0001`](invoice/wise-classic/0001) for content side by side and a banner on every page. [`transaction-statement/card-payment/0001`](transaction-statement/card-payment/0001) is no invoice and has page numbers.
 
 ## Parts of a model
 
@@ -76,4 +76,5 @@ A document has no length limit, so a template must break well anywhere. [`styles
 - Describe the document and every field with `.meta()`, for a reader who has never seen the template: meaning, format, an example, and what is printed without it. The CLI prints this as JSON Schema, which leaves out every `refine` and `superRefine` without a warning, so state such a rule in the description of its field.
 - Reject a field that the template does not print yet. Ignoring it would hide a mistake.
 - Bold text from a font that has only its regular weight here is made by the browser, with unchanged letter widths. In the PDF it is a Type 3 font of about 3 kB for each letter, and its text can be read as usual. Do not use `-webkit-text-stroke`: its text is in the PDF twice.
+- Draw a line thinner than 0.75 pt as an inset `box-shadow`, as [Hotmart](invoice/hotmart/0001/model/src/styles.css) does. A browser prints no border thinner than one pixel, which is 0.75 pt.
 - Name the original font first and the free one second. The free one needs the same letter widths, or lines break elsewhere. Name the original in `standsInFor` too; otherwise an installed original gets into the PDFs of the CLI.

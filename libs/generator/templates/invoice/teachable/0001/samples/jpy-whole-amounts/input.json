@@ -1,0 +1,15 @@
+{
+  "template": "invoice/teachable/0001",
+  "currency": "JPY",
+  "schoolName": "Brightwater Art School",
+  "customerName": "Casey Example",
+  "orderNumber": "20417",
+  "purchaseDate": "2027-03-09",
+  "issueDate": "2027-03-11",
+  "paymentMethod": "Visa- *0000",
+  "cardholder": "Casey Example",
+  "productName": "Pottery at Home",
+  "price": "8400",
+  "discount": "333",
+  "taxRate": "10"
+}
