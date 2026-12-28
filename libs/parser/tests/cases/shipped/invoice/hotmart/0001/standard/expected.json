@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "hotmart",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "INV-2026-0417",
+    "transaction_number": "TX-880417",
+    "purchase_date": "2026-12-26",
+    "issue_date": "2026-12-27",
+    "currency_symbol": "€",
+    "currency": "EUR",
+    "seller": "Brightwater Courses Ltd\n14 Example Street, 00000 Sample City\nSampleland",
+    "seller_vat_number": "EX0000000XX",
+    "buyer": "Northfield Test Industries Inc.\n200 Sample Avenue\nExampleland",
+    "buyer_email": "ap@northfield.example.com",
+    "buyer_vat_number": "EX 00000000",
+    "items": [
+      {
+        "number": 1,
+        "description": "Watercolour course with a certificate and twelve\nprinted lessons\nOnline lessons",
+        "quantity": "1",
+        "unit_price": "64.90",
+        "total": "64.90"
+      }
+    ],
+    "subtotal": "64.90",
+    "tax_rate": "0.00",
+    "tax": "0.00",
+    "installment_fee": "0.00",
+    "total": "64.90",
+    "tax_note": "Reverse charge",
+    "help_center": "help.brightwater.example.com"
+  }
+}
