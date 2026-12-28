@@ -45,7 +45,8 @@ export class ItemsEditor {
   readonly items = input.required<FieldTree<readonly ItemData[]>>();
   /** The items of the document as they are printed, without the unused ones. */
   readonly printed = input.required<readonly { readonly amount: string }[]>();
-  readonly labels = input.required<Readonly<Record<keyof ItemData, string>>>();
+  /** The rows have a product number if it has a label. */
+  readonly labels = input.required<ItemData>();
 
   /** The amount of each row; empty for an unused item and for one with a wrong number, whose amount nobody knows. */
   protected readonly rowAmounts = computed(() => {
@@ -60,15 +61,15 @@ export class ItemsEditor {
   protected readonly removed = signal<{ readonly index: number; readonly item: ItemData } | undefined>(undefined);
 
   protected add(): void {
-    this.items()().value.update((items) => [...items, createItem()]);
-    this.focusDescription(this.items().length - 1);
+    this.items()().value.update((items) => [...items, this.createItem()]);
+    this.focusFirstField(this.items().length - 1);
     this.announce(`Item ${String(this.items().length)} added`);
   }
 
   /** Lets the user type item after item: Enter goes to the next one and makes it if necessary. */
   protected goToNext(index: number): void {
     if (index + 1 < this.items().length) {
-      this.focusDescription(index + 1);
+      this.focusFirstField(index + 1);
     } else {
       this.add();
     }
@@ -77,8 +78,8 @@ export class ItemsEditor {
   protected remove(index: number): void {
     const item = this.items()[index]?.().value();
     this.removed.set(item && isItemUsed(item) ? { index, item } : undefined);
-    this.items()().value.update((items) => (items.length > 1 ? items.toSpliced(index, 1) : [createItem()]));
-    this.focusDescription(Math.min(index, this.items().length - 1));
+    this.items()().value.update((items) => (items.length > 1 ? items.toSpliced(index, 1) : [this.createItem()]));
+    this.focusFirstField(Math.min(index, this.items().length - 1));
     this.announce(`Item ${String(index + 1)} removed`);
   }
 
@@ -88,7 +89,7 @@ export class ItemsEditor {
       // The empty row that took the place of the only item.
       items.some((other) => isItemUsed(other)) ? items.toSpliced(index, 0, item) : [item],
     );
-    this.focusDescription(Math.min(index, this.items().length - 1));
+    this.focusFirstField(Math.min(index, this.items().length - 1));
     this.announce(`Item ${String(index + 1)} restored`);
   }
 
@@ -112,9 +113,14 @@ export class ItemsEditor {
     }
   }
 
-  private focusDescription(index: number): void {
+  private createItem(): ItemData {
+    return createItem(this.labels().productNumber !== undefined);
+  }
+
+  private focusFirstField(index: number): void {
     this.afterRender(() => {
-      this.items()[index]?.description().focusBoundControl();
+      const item = this.items()[index];
+      (item?.productNumber ?? item?.description)?.().focusBoundControl();
     });
   }
 

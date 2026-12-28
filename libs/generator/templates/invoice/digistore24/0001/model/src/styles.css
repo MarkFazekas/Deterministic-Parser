@@ -1,0 +1,228 @@
+/* All lengths are in pt, measured in the original, whose text stands on a grid of 10pt. */
+
+@page {
+  size: a4;
+
+  /* Whole pixels, 0.75pt each: with fractions, pages can drift. No side margin, because the page number stands further
+     to the right than the rest. */
+  margin: 18pt 0 36pt;
+
+  @bottom-right {
+    padding-top: 2.1pt;
+    margin-right: 38.2pt;
+    font:
+      6pt/7.5pt 'DejaVu Sans',
+      sans-serif;
+    font-kerning: none;
+    font-variant-ligatures: none;
+    vertical-align: top;
+    color: #85878b;
+    white-space: nowrap;
+    content: 'Page ' counter(page) '/' counter(pages);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* Not on the body, from which the page number inherits nothing: the browser would darken its grey. */
+html {
+  print-color-adjust: exact;
+}
+
+body {
+  font:
+    8pt/10pt 'DejaVu Sans',
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #2c2e35;
+  overflow-wrap: anywhere;
+}
+
+/* The rules for page breaks (`break-*`, `box-decoration-break`) are explained under "Pages" in the README of the
+   templates. */
+
+/* The padding at the bottom, repeated on each page, keeps the space of the footer free. */
+main {
+  padding: 0 45.35pt 79pt;
+  box-decoration-break: clone;
+}
+
+p,
+td {
+  white-space: pre-wrap;
+}
+
+.bold,
+h1,
+th {
+  font-weight: 700;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  min-height: 67.27pt;
+  padding-bottom: 10pt; /* Before the small line, also after a long address. */
+}
+
+.logo {
+  flex: none;
+  width: 350pt;
+  height: 34.1pt;
+  margin: 2.3pt 0 0 0.9pt;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.seller {
+  flex: none;
+  width: 121.9pt;
+  margin-top: 1.6pt;
+  margin-left: auto;
+  font-size: 7pt;
+  line-height: 8.75pt;
+}
+
+.sender,
+footer {
+  font-size: 6pt;
+  line-height: 7.5pt;
+  color: #85878b;
+}
+
+.sender {
+  min-height: 7.5pt;
+}
+
+.client {
+  margin-top: 6.6pt;
+}
+
+h1 {
+  margin: 56.5pt 0 10.2pt;
+  font-size: 14pt;
+  line-height: 17.5pt;
+  break-after: avoid; /* A heading stays with its text. */
+}
+
+.numbers {
+  display: flex;
+  gap: 20pt;
+  justify-content: space-between;
+  break-inside: avoid;
+}
+
+.numbers > :last-child {
+  flex: none;
+}
+
+table {
+  width: 504.6pt;
+  margin-top: 10pt;
+  border-spacing: 0;
+}
+
+/* Rows and totals move to the next page as a whole; only a row taller than a page is split. */
+tr,
+.totals {
+  break-inside: avoid;
+}
+
+th,
+td {
+  vertical-align: top;
+  text-align: right;
+}
+
+/* Six equal parts, of which the name of the product has two. A longer number takes its space from the names. */
+th {
+  width: 84.1pt;
+  white-space: nowrap;
+}
+
+th:first-child {
+  width: 252.3pt;
+}
+
+td:first-child {
+  width: 84.1pt;
+  padding-right: 4pt;
+}
+
+th:first-child,
+td:first-child,
+td:nth-child(2) {
+  text-align: left;
+}
+
+/* A number stays on one line up to these widths, which together leave some room for the names. */
+td span {
+  display: inline-block;
+  width: max-content;
+  max-width: 105pt;
+  padding-left: 4pt;
+  overflow-wrap: break-word;
+}
+
+td:nth-last-child(2) span {
+  max-width: 75pt;
+}
+
+td:last-child span {
+  max-width: 125pt;
+}
+
+/* After an empty line. */
+.discount td {
+  padding-top: 10pt;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: 1fr minmax(84.1pt, max-content);
+  padding-top: 9.5pt;
+  margin-top: -0.25pt; /* So that its line is printed where the original has it, and not a pixel lower. */
+  text-align: right;
+  border-top: 0.75pt solid;
+}
+
+.totals dd {
+  padding-left: 4pt;
+}
+
+/* Two empty lines before each group, and one inside it. */
+.payment,
+.notes {
+  margin-top: 20pt;
+}
+
+.payment + .payment {
+  margin-top: 10pt;
+}
+
+/* Not a space of the whole block, which would make an empty page when there is no text. */
+.texts > :first-child {
+  margin-top: 30pt;
+}
+
+.after-credit > :first-child {
+  margin-top: 50pt;
+}
+
+/* A fixed box is printed on every page. */
+footer {
+  position: fixed;
+  top: 719.2pt;
+  right: 45.35pt;
+  left: 45.35pt;
+  text-align: center;
+}
+
+.website {
+  margin-top: 7.5pt;
+}

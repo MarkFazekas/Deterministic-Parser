@@ -15,10 +15,12 @@ const otherFields = new Set([
   'issueDate',
   'purchaseDate',
   'dueDate',
+  'serviceDate',
   'unitCost',
   'price',
   'quantity',
   'discount',
+  'discountRate',
   'taxRate',
   'shipping',
   'bankName', // only without a logo

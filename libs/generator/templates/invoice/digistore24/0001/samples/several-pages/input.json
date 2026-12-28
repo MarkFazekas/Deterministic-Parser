@@ -1,0 +1,356 @@
+{
+  "template": "invoice/digistore24/0001",
+  "currency": "USD",
+  "logo": "data:image/png;base64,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",
+  "sellerName": "Brightwater Courses Ltd",
+  "sellerAddress": "Sample Court\n14 Example Street\nSample City 10001\nExampleland",
+  "sellerEmail": "help@brightwater.example.com",
+  "sellerTaxIds": "VAT ID Exampleland: EX0000000XX\nVAT ID Sampleland: 000000000",
+  "sellerWebsite": "www.brightwater.example.com",
+  "clientName": "Northfield Test Industries Inc.",
+  "clientAddress": "Alex Sample\n200 Sample Avenue\nTest Springs 20002\nSampleland",
+  "invoiceNumber": "INV-2027-0420",
+  "orderNumber": "ORDER-89",
+  "customerNumber": "CUSTOMER-7",
+  "issueDate": "2027-03-20",
+  "items": [
+    {
+      "productNumber": "C-101",
+      "description": "Lesson 1 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "11.07",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "C-102",
+      "description": "Lesson 2 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "12.14",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "C-103",
+      "description": "Lesson 3 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "13.21",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "C-104",
+      "description": "Lesson 4 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "14.28",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "C-105",
+      "description": "Lesson 5 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "15.35",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "C-106",
+      "description": "Lesson 6 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "16.42",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "C-107",
+      "description": "Lesson 7 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "17.49",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "C-108",
+      "description": "Lesson 8 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "18.56",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "C-109",
+      "description": "Lesson 9 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "19.63",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "C-110",
+      "description": "Lesson 10 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "20.70",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "C-111",
+      "description": "Lesson 11 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "21.77",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "C-112",
+      "description": "Lesson 12 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "22.84",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "C-113",
+      "description": "Lesson 13 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "23.91",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "C-114",
+      "description": "Lesson 14 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "24.98",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "C-115",
+      "description": "Lesson 15 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "25.05",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "C-116",
+      "description": "Lesson 16 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "26.12",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "C-117",
+      "description": "Lesson 17 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "27.19",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "C-118",
+      "description": "Lesson 18 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "28.26",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "C-119",
+      "description": "Lesson 19 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "29.33",
+      "quantity": "5"
+    },
+    {
+      "productNumber": "C-120",
+      "description": "Lesson 20 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "30.40",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "C-121",
+      "description": "Lesson 21 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "31.47",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "C-122",
+      "description": "Lesson 22 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "32.54",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "C-123",
+      "description": "Lesson 23 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "33.61",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "C-124",
+      "description": "Lesson 24 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "34.68",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "C-125",
+      "description": "Lesson 25 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "35.75",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "C-126",
+      "description": "Lesson 26 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "36.82",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "C-127",
+      "description": "Lesson 27 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "37.89",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "C-128",
+      "description": "Lesson 28 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "38.96",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "C-129",
+      "description": "Lesson 29 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "39.03",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "C-130",
+      "description": "Lesson 30 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "40.10",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "C-131",
+      "description": "Lesson 31 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "41.17",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "C-132",
+      "description": "Lesson 32 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "42.24",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "C-133",
+      "description": "Lesson 33 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "43.31",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "C-134",
+      "description": "Lesson 34 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "44.38",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "C-135",
+      "description": "Lesson 35 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "45.45",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "C-136",
+      "description": "Lesson 36 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "46.52",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "C-137",
+      "description": "Lesson 37 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "47.59",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "C-138",
+      "description": "Lesson 38 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "48.66",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "C-139",
+      "description": "Lesson 39 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "49.73",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "C-140",
+      "description": "Lesson 40 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "50.80",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "C-141",
+      "description": "Lesson 41 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "51.87",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "C-142",
+      "description": "Lesson 42 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "52.94",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "C-143",
+      "description": "Lesson 43 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "53.01",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "C-144",
+      "description": "Lesson 44 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "54.08",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "C-145",
+      "description": "Lesson 45 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "55.15",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "C-146",
+      "description": "Lesson 46 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "56.22",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "C-147",
+      "description": "Lesson 47 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "57.29",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "C-148",
+      "description": "Lesson 48 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "58.36",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "C-149",
+      "description": "Lesson 49 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "59.43",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "C-150",
+      "description": "Lesson 50 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "60.50",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "C-151",
+      "description": "Lesson 51 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "61.57",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "C-152",
+      "description": "Lesson 52 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "62.64",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "C-153",
+      "description": "Lesson 53 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "63.71",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "C-154",
+      "description": "Lesson 54 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "64.78",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "C-155",
+      "description": "Lesson 55 of the course for painters, with exercises and a list of the materials",
+      "unitCost": "65.85",
+      "quantity": "4"
+    }
+  ],
+  "discountCode": "SPRING-SAMPLE",
+  "discountRate": "10",
+  "taxCountry": "Sampleland",
+  "taxRate": "7.5",
+  "serviceDate": "2027-03-21",
+  "paymentConditions": "Three monthly payments",
+  "paymentNote": "The amount is collected from your example account.",
+  "notes": "Condition 1: this sentence is an example and has no legal meaning.\nCondition 2: this sentence is an example and has no legal meaning.\nCondition 3: this sentence is an example and has no legal meaning.\nCondition 4: this sentence is an example and has no legal meaning.\nCondition 5: this sentence is an example and has no legal meaning.\nCondition 6: this sentence is an example and has no legal meaning.\nCondition 7: this sentence is an example and has no legal meaning.\nCondition 8: this sentence is an example and has no legal meaning.\nCondition 9: this sentence is an example and has no legal meaning.\nCondition 10: this sentence is an example and has no legal meaning.\nCondition 11: this sentence is an example and has no legal meaning.\nCondition 12: this sentence is an example and has no legal meaning.\nCondition 13: this sentence is an example and has no legal meaning.\nCondition 14: this sentence is an example and has no legal meaning.\nCondition 15: this sentence is an example and has no legal meaning.\nCondition 16: this sentence is an example and has no legal meaning.\nCondition 17: this sentence is an example and has no legal meaning.\nCondition 18: this sentence is an example and has no legal meaning.\nCondition 19: this sentence is an example and has no legal meaning.\nCondition 20: this sentence is an example and has no legal meaning.\nCondition 21: this sentence is an example and has no legal meaning.\nCondition 22: this sentence is an example and has no legal meaning.\nCondition 23: this sentence is an example and has no legal meaning.\nCondition 24: this sentence is an example and has no legal meaning.\nCondition 25: this sentence is an example and has no legal meaning.\nCondition 26: this sentence is an example and has no legal meaning.\nCondition 27: this sentence is an example and has no legal meaning.\nCondition 28: this sentence is an example and has no legal meaning.\nCondition 29: this sentence is an example and has no legal meaning.\nCondition 30: this sentence is an example and has no legal meaning.\nCondition 31: this sentence is an example and has no legal meaning.\nCondition 32: this sentence is an example and has no legal meaning.\nCondition 33: this sentence is an example and has no legal meaning.\nCondition 34: this sentence is an example and has no legal meaning.\nCondition 35: this sentence is an example and has no legal meaning.\nCondition 36: this sentence is an example and has no legal meaning.\nCondition 37: this sentence is an example and has no legal meaning.\nCondition 38: this sentence is an example and has no legal meaning.\nCondition 39: this sentence is an example and has no legal meaning.\nCondition 40: this sentence is an example and has no legal meaning.\nCondition 41: this sentence is an example and has no legal meaning.\nCondition 42: this sentence is an example and has no legal meaning.\nCondition 43: this sentence is an example and has no legal meaning.\nCondition 44: this sentence is an example and has no legal meaning.\nCondition 45: this sentence is an example and has no legal meaning.\nCondition 46: this sentence is an example and has no legal meaning.\nCondition 47: this sentence is an example and has no legal meaning.\nCondition 48: this sentence is an example and has no legal meaning.\nCondition 49: this sentence is an example and has no legal meaning.\nCondition 50: this sentence is an example and has no legal meaning.\nCondition 51: this sentence is an example and has no legal meaning.\nCondition 52: this sentence is an example and has no legal meaning.\nCondition 53: this sentence is an example and has no legal meaning.\nCondition 54: this sentence is an example and has no legal meaning.\nCondition 55: this sentence is an example and has no legal meaning.\nCondition 56: this sentence is an example and has no legal meaning.\nCondition 57: this sentence is an example and has no legal meaning.\nCondition 58: this sentence is an example and has no legal meaning.\nCondition 59: this sentence is an example and has no legal meaning.\nCondition 60: this sentence is an example and has no legal meaning.\nCondition 61: this sentence is an example and has no legal meaning.\nCondition 62: this sentence is an example and has no legal meaning.\nCondition 63: this sentence is an example and has no legal meaning.\nCondition 64: this sentence is an example and has no legal meaning.\nCondition 65: this sentence is an example and has no legal meaning.\nCondition 66: this sentence is an example and has no legal meaning.\nCondition 67: this sentence is an example and has no legal meaning.\nCondition 68: this sentence is an example and has no legal meaning.\nCondition 69: this sentence is an example and has no legal meaning.\nCondition 70: this sentence is an example and has no legal meaning."
+}

@@ -1,0 +1,27 @@
+{
+  "template": "invoice/digistore24/0001",
+  "currency": "JPY",
+  "settings": {
+    "rounding": "at-end",
+    "dateFormat": "YYYY-MM-DD"
+  },
+  "sellerName": "Brightwater Courses",
+  "clientName": "Northfield Test Industries Inc.",
+  "invoiceNumber": "INV-2027-0418",
+  "issueDate": "2027-03-14",
+  "items": [
+    {
+      "description": "Measured work",
+      "unitCost": "1234.5",
+      "quantity": "1.5"
+    },
+    {
+      "description": "Paper",
+      "unitCost": "310.25",
+      "quantity": "3"
+    }
+  ],
+  "discount": "350",
+  "taxRate": "10",
+  "serviceDate": "2027-03-13"
+}

@@ -220,6 +220,10 @@ A negative `unitCost` is a credit. An invoice has either a `taxRate`, which adds
 
 `invoice/elopage/0001` copies the invoice of the sales platform elopage, on A4, with labels in English or German. An item can have a period and a discount, the VAT can be left to the customer (reverse charge), and an invoice can be cancelled. With any field about the payment, a page with the payment details follows. [Standard](libs/generator/templates/invoice/elopage/0001/samples/standard/input.json) is an example.
 
+### Digistore24
+
+`invoice/digistore24/0001` copies the invoice and the credit note of the reseller Digistore24, on A4. The seller is a field like the client, so any company can use it. The setting `invoiceKind` is `invoice` by default; `credit-note` prints other labels and every amount with a minus sign. The discount is an amount (`discount`) or a percentage (`discountRate`). `rounding` and `dateFormat` are those of Wise Classic. [Standard](libs/generator/templates/invoice/digistore24/0001/samples/standard/input.json) is an example.
+
 ### Teachable
 
 `invoice/teachable/0001` copies the receipt that Teachable shows the buyer of an online course, as of July 2025, on A4. The school is any company; Teachable is the supplier, whose address and tax number are fields too. A receipt has one course.

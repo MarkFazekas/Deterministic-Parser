@@ -1,0 +1,180 @@
+<h1 class="title">Digistore24 invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="invoice-heading">
+    <h2 id="invoice-heading" class="heading">Invoice</h2>
+    <div class="fields">
+      <div class="column">
+        <mat-form-field>
+          <mat-label>{{ labels['settings.invoiceKind'] }}</mat-label>
+          <select matNativeControl [formField]="form.settings.invoiceKind">
+            <option value="invoice">Invoice</option>
+            <option value="credit-note">Credit note</option>
+          </select>
+          @if (isCreditNote()) {
+          <mat-hint>Type the amounts without a sign. They print with a minus.</mat-hint>
+          }
+        </mat-form-field>
+        <gen-input-field important="invoices" [label]="labels.invoiceNumber" [field]="form.invoiceNumber" />
+        @if (isCreditNote()) {
+        <gen-input-field
+          important="credit notes"
+          [label]="labels.originalInvoiceNumber"
+          [field]="form.originalInvoiceNumber"
+        />
+        }
+        <gen-input-field
+          kind="date"
+          [label]="labels.issueDate"
+          [field]="form.issueDate"
+          [hint]="describeDate(form.issueDate().value(), dates().issueDate)"
+        />
+      </div>
+      <div class="column">
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+        <gen-input-field [label]="labels.orderNumber" [field]="form.orderNumber" />
+        <gen-input-field [label]="labels.customerNumber" [field]="form.customerNumber" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">From</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Your company, or you"
+          important="invoices"
+          [label]="labels.sellerName"
+          [field]="form.sellerName"
+        />
+        <gen-input-field kind="lines" [label]="labels.sellerAddress" [field]="form.sellerAddress" />
+        <gen-logo-field hint="Prints at the top left." [field]="form.logo" />
+      </div>
+      <div class="column">
+        <gen-input-field kind="email" [label]="labels.sellerEmail" [field]="form.sellerEmail" />
+        <gen-input-field kind="url" [label]="labels.sellerWebsite" [field]="form.sellerWebsite" />
+        <gen-input-field
+          hint="With their names, such as “VAT ID Exampleland: …”, one on each line"
+          kind="lines"
+          [label]="labels.sellerTaxIds"
+          [field]="form.sellerTaxIds"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="client-heading">
+    <h2 id="client-heading" class="heading">Client</h2>
+    <div class="fields">
+      <gen-input-field important="invoices" [label]="labels.clientName" [field]="form.clientName" />
+      <gen-input-field
+        hint="Also a contact person, on the first line"
+        kind="lines"
+        [label]="labels.clientAddress"
+        [field]="form.clientAddress"
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <gen-items-editor [items]="form.items" [labels]="itemLabels" [printed]="amounts().items" />
+  </section>
+
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">Totals</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field [label]="labels.discountCode" [field]="form.discountCode" />
+        <gen-input-field
+          kind="number"
+          [label]="labels.discount"
+          [field]="form.discount"
+          [unit]="form.currency().value()"
+        />
+        <gen-input-field
+          hint="Instead of the amount"
+          kind="number"
+          unit="%"
+          [label]="labels.discountRate"
+          [field]="form.discountRate"
+        />
+        <gen-input-field [label]="labels.taxCountry" [field]="form.taxCountry" />
+        <gen-input-field
+          hint="Applies after the discount"
+          kind="number"
+          unit="%"
+          [label]="labels.taxRate"
+          [field]="form.taxRate"
+        />
+      </div>
+      <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="texts-heading">
+    <h2 id="texts-heading" class="heading">Service and payment</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          kind="date"
+          [label]="labels.serviceDate"
+          [field]="form.serviceDate"
+          [hint]="describeDate(form.serviceDate().value(), dates().serviceDate)"
+        />
+        <gen-input-field
+          hint="Prints below the date of the service"
+          kind="lines"
+          [label]="labels.taxNote"
+          [field]="form.taxNote"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="Such as “A single payment of $120”, after “You have agreed to the following payment conditions:”"
+          [label]="labels.paymentConditions"
+          [field]="form.paymentConditions"
+        />
+        <gen-input-field
+          hint="Such as how the money is paid"
+          kind="lines"
+          [label]="labels.paymentNote"
+          [field]="form.paymentNote"
+        />
+        <gen-input-field kind="lines" [label]="labels.notes" [field]="form.notes" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="settings-heading">
+    <h2 id="settings-heading" class="heading">Settings</h2>
+    <div class="fields">
+      <mat-form-field>
+        <mat-label>{{ labels['settings.rounding'] }}</mat-label>
+        <select matNativeControl [formField]="form.settings.rounding">
+          @for (choice of roundingChoices; track choice[0]) {
+          <option [value]="choice[0]">{{ choice[1].label }}</option>
+          }
+        </select>
+        <mat-hint>{{ roundingHint() }}</mat-hint>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ labels['settings.dateFormat'] }}</mat-label>
+        <select matNativeControl [formField]="form.settings.dateFormat">
+          @for (choice of dateFormatChoices; track choice[0]) {
+          <option [value]="choice[0]">{{ choice[1] }}</option>
+          }
+        </select>
+        @if (dates().issueDate) {
+        <mat-hint>Prints as {{ dates().issueDate }}</mat-hint>
+        }
+      </mat-form-field>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="invoices" [form]="form" [missing]="missing()" />
+  </section>
+</form>
