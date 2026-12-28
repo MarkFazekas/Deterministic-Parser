@@ -1,3 +1,8 @@
+// Inline, it would ignore the margin that the page gives it.
+:host {
+  display: block;
+}
+
 .entries {
   display: grid;
   gap: 1rem;

@@ -63,6 +63,14 @@ test('adds and removes a tax number by keyboard, without losing the focus', asyn
   await expect(add).toBeFocused();
 });
 
+test('keeps an added row clear of the fields above it', async ({ page }) => {
+  await page.getByRole('button', { name: 'Add field' }).click();
+  const above = await page.getByRole('group', { name: 'Logo', exact: true }).boundingBox();
+  const row = await page.getByRole('group', { name: 'field 1', exact: true }).boundingBox();
+
+  expect((row?.y ?? 0) - ((above?.y ?? 0) + (above?.height ?? 0))).toBeGreaterThanOrEqual(16);
+});
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`has no accessibility violation in the ${colorScheme} colours, with a list and an error`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
