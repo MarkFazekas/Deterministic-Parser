@@ -25,10 +25,11 @@ SAME_SIZE = 0.05
 class PageLayout:
     """The characters of a page in reading order."""
 
-    def __init__(self, page_number: int, characters: CharacterTable) -> None:
+    def __init__(self, page_number: int, page_height: float, characters: CharacterTable) -> None:
         """Finds the lines."""
         order = _sort(characters)
         self.page_number = page_number
+        self.page_height = page_height
         self.characters = characters.select([index for _, _, index in order])
         self._lines = [line for line, _, _ in order]
         # The characters come in the order in which they are drawn.

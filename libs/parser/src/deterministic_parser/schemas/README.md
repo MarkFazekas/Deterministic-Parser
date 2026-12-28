@@ -14,7 +14,7 @@ schemas/
         schema.py           output model and `read`
 ```
 
-`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that several schemas share goes into a module beside them, not into a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the amounts of an invoice add up, and [`spacing.py`](spacing.py) measures the distances between lines. A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
+`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that several schemas share goes into a module beside them, not into a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the amounts of an invoice add up, [`spacing.py`](spacing.py) measures the distances between lines, and [`text_flow.py`](text_flow.py) tells whether a text [goes on at the next page](#texts-over-several-pages). A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
 
 Import from `deterministic_parser.schema` and Pydantic only. Never import pdfplumber.
 
@@ -66,6 +66,7 @@ First find a `Text`, then claim it. Finding claims nothing.
 | The columns of a table                              | `Columns`, see below                                       |
 | A pattern                                           | `text.search(r"\d+")`                                      |
 | Where it is, how large it is, and what it contains  | `left`, `top`, `right`, `bottom`, `page`, `size`, `text`   |
+| How high its page is                                | `page_height`                                              |
 
 `size` is the largest size in the text. It is the size that the font states, so text that looks the same has the same size, bold or not. Only if the letters are much smaller or larger than that, it is estimated from their widths. The parser measures lines, gaps and columns in the same size.
 
@@ -147,6 +148,30 @@ for lines in items:
 ```
 
 The tiny schema of [River Bank](../../../tests/tiny_schemas/bank_statement/river_bank/v0001/schema.py) does this with a footer on each page.
+
+## Texts over several pages
+
+A text goes on at the next page only if its own page is full. Otherwise a stray text or an unknown label at the top of a page is joined to the address, the description or the terms of the page before. The place of the later text says nothing about this, so ask `TextFlow` wherever lines of several pages come into one field:
+
+```python
+# The space above and below the content of each page, in points.
+MARGINS = (42.5, 25)
+
+flow = TextFlow.between(document.pages, MARGINS, headers=repeated_headers, footers=page_numbers)
+if flow.goes_on(last_line, first_line, distance=1.35 * size):
+    ...
+terms = flow.take_connected(terms, distance=1.35 * size)
+```
+
+- `goes_on` can be asked for any two texts. The answer is yes only if the second one stands at the top of the next page and had no space below the first one. The distance is the usual one from the top of a line to the top of the next, in points.
+- `take_connected` takes the lines of one column until a page break at which the text does not go on. It does not look at the distances of lines on the same page.
+- The margins are those of the layout. Measure them at full pages in several documents: from the edge of the paper to the lowest line that is ever printed, without the footer. If the stated margin is too large, a stray text can be joined; if it is too small, a normal document becomes incomplete. The height of the paper comes from the page, so other sizes, turned pages and crop boxes need nothing.
+- Give it the lines that are printed at the top or the end of a page if they reach into the content: the last line of a repeated table header as `headers`, a page number or a footer as `footers`. The lines of a browser stand in the margins. If the places of a layout are measured from its footer, state the edges yourself with `TextFlow({number: Body(top, bottom)})`, as [Digistore24](invoice/digistore24/v0001/furniture.py) does.
+- A page may end one line early, because a browser leaves no line of a text alone. If the layout keeps more together, such as a label with the text below it, that block needs its whole height. Then give all of it as the second text, as [Wise Classic](invoice/wise_classic/v0001/closing.py) does with the bank details.
+- A new row, or a part with a known label of its own, needs no such question, because nothing is joined.
+- A page that somebody has printed smaller in the corner of a larger paper never looks full, so a text that goes on there stays a leftover.
+
+You need not remember all places. [`test_page_breaks.py`](../../../tests/test_page_breaks.py) takes every case with several pages, moves the text around each page break at which `data.read` has joined something, so that the page has room, and fails if it is still joined. So give each schema a case in which a text goes on at the next page.
 
 ## Rules
 
