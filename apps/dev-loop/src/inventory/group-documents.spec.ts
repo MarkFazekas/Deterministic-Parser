@@ -5,9 +5,14 @@ import { groupDocuments, normalizeLabel } from './group-documents.ts';
 
 const owner = 'Northfield Test Industries';
 
+function join(members: readonly { file: string }[]): string {
+  return members.map(({ file }) => file).join('+');
+}
+
+/** The names of the documents of each layout, with a line between its wordings. */
 function group(...documents: ReturnType<typeof makeRecord>[]): string[] {
   return groupDocuments(documents)
-    .map((members) => members.map(({ file }) => file).join('+'))
+    .map((wordings) => wordings.map((members) => join(members)).join(' | '))
     .toSorted((left, right) => left.localeCompare(right));
 }
 
@@ -44,9 +49,35 @@ it('looks only at the first page', () => {
     group(
       makeRecord('a', ['Offer'], { texts: second, paper: [100, 100] }),
       makeRecord('b', ['Invoice', 'Amount due']),
-      makeRecord('c', ['Letter'], { paper: [200, 200] }),
+      makeRecord('c', [], { texts: [{ page: 1, x: 300, y: 50, size: 10, text: 'Letter' }], paper: [200, 200] }),
     ),
   ).toStrictEqual(['a', 'b', 'c']);
+});
+
+/** A document whose texts start at the given places. */
+function place(file: string, texts: readonly string[], columns: readonly number[]): ReturnType<typeof makeRecord> {
+  return makeRecord(file, [], {
+    texts: texts.map((text, index) => ({ page: 1, x: columns[index] ?? 0, y: 50, size: 10 + (index % 2), text })),
+  });
+}
+
+it('joins the languages of a layout by the places of the texts', () => {
+  const design = [40, 122, 310, 455];
+  const otherDesign = [60, 200, 280, 500];
+  const english = ['Invoice', 'Amount due', 'Date paid', 'Tax point'];
+  const french = ['Facture', 'Montant', 'Date', 'Total'];
+  const offer = ['Offer', 'Price', 'Until', 'Terms'];
+
+  const groups = group(
+    place('en1', english, design),
+    place('en2', english, design),
+    place('fr1', french, design),
+    place('fr2', french, design),
+    place('other1', offer, otherDesign),
+    place('other2', offer, otherDesign),
+  );
+
+  expect(groups).toStrictEqual(['en1+en2 | fr1+fr2', 'other1+other2']);
 });
 
 it('leaves out of a label what changes from document to document', () => {

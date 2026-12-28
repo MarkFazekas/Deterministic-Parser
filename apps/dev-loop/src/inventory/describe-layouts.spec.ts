@@ -30,8 +30,8 @@ it('describes the whole batch', () => {
   const text = describeInventory(inventory);
 
   expect(text).toContain('2 layouts, 1 documents set aside, 1 copies.');
-  expect(text).toMatch(/\| hash of\s+\| 2 \| 2026-12 \| invoice\/test\/0001 \| Program Two, Program \/ One \|/);
-  expect(text).toMatch(/\| 1 \| {2}\| {2}\| unknown program \|/);
+  expect(text).toMatch(/\| hash of\s+\| 2 \| 1 \| 2026-12 \| invoice\/test\/0001 \| Program Two, Program \/ One \|/);
+  expect(text).toMatch(/\| 1 \| 1 \| {2}\| {2}\| unknown program \|/);
   expect(text).toContain('- scan.pdf: no text, probably a scan');
 });
 

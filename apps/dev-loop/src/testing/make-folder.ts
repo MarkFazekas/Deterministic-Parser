@@ -17,14 +17,17 @@ export function makeFolder(): string {
   return folder;
 }
 
-/** Commits everything in a repository, without the settings of the developer. */
+/** Turns a folder into a repository that does not depend on the settings of the machine. */
+export function initRepository(folder: string): void {
+  runGit(folder, 'init', '-q', '-b', 'main');
+  runGit(folder, 'config', 'user.name', 'Test');
+  runGit(folder, 'config', 'user.email', 'test@example.com');
+  runGit(folder, 'config', 'commit.gpgsign', 'false');
+  runGit(folder, 'config', 'core.hooksPath', '/dev/null');
+}
+
+/** Commits everything in a repository. */
 export function commitAll(repository: string, message: string): void {
-  const settings = [
-    'user.name=Test',
-    'user.email=test@example.com',
-    'commit.gpgsign=false',
-    'core.hooksPath=/dev/null',
-  ];
   runGit(repository, 'add', '-A');
-  runGit(repository, ...settings.flatMap((setting) => ['-c', setting]), 'commit', '-q', '-m', message);
+  runGit(repository, 'commit', '-q', '-m', message);
 }

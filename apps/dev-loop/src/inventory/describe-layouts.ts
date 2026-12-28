@@ -1,5 +1,5 @@
 import type { DocumentRecord } from './document-record.ts';
-import { groupDocuments, normalizeLabel } from './group-documents.ts';
+import { groupDocuments, type LayoutGroup, normalizeLabel } from './group-documents.ts';
 
 /** One layout of the batch. */
 export interface Layout {
@@ -9,6 +9,8 @@ export interface Layout {
   readonly template?: string;
   /** Newest first, without copies. */
   readonly documents: readonly DocumentRecord[];
+  /** The same documents, those with the same wording together: languages, or states of the design. */
+  readonly wordings: LayoutGroup;
 }
 
 /** A committed sample PDF of a template, read like any other document. */
@@ -41,14 +43,24 @@ export function takeInventory(records: readonly DocumentRecord[], samples: reado
   };
 }
 
-function makeLayout(members: readonly DocumentRecord[], templates: ReadonlyMap<DocumentRecord, string>): Layout {
-  const documents = members.filter((member) => !templates.has(member));
+function makeLayout(group: LayoutGroup, templates: ReadonlyMap<DocumentRecord, string>): Layout {
+  const members = group.flat();
+  const first = members.find((member) => !templates.has(member));
   const template = members.map((member) => templates.get(member)).find((name) => name !== undefined);
+  const wordings = group
+    .map((wording) => newestFirst(wording.filter((member) => !templates.has(member))))
+    .filter((wording) => wording.length > 0)
+    .toSorted((left, right) => right.length - left.length);
   return {
-    id: documents[0]?.hash.slice(0, 8) ?? '',
+    id: first?.hash.slice(0, 8) ?? '',
     ...(template !== undefined && { template }),
-    documents: documents.toSorted((left, right) => monthOf(right).localeCompare(monthOf(left))),
+    documents: newestFirst(wordings.flat()),
+    wordings,
   };
+}
+
+function newestFirst(documents: readonly DocumentRecord[]): DocumentRecord[] {
+  return documents.toSorted((left, right) => monthOf(right).localeCompare(monthOf(left)));
 }
 
 /** The table of all layouts and the documents that are set aside, in Markdown. */
@@ -58,10 +70,12 @@ export function describeInventory({ layouts, setAside, copies }: Inventory): str
     '',
     `${String(layouts.length)} layouts, ${String(setAside.length)} documents set aside, ${String(copies)} copies.`,
     '',
-    '| Layout | Files | Newest | Looks like template | Made by |',
-    '| --- | --- | --- | --- | --- |',
-    ...layouts.map(({ id, template = '', documents }) =>
-      ['', id, documents.length, newestMonth(documents), template, producers(documents), ''].join(' | '),
+    '| Layout | Files | Wordings | Newest | Looks like template | Made by |',
+    '| --- | --- | --- | --- | --- | --- |',
+    ...layouts.map(({ id, template = '', documents, wordings }) =>
+      ['', id, documents.length, wordings.length, newestMonth(documents), template, producers(documents), ''].join(
+        ' | ',
+      ),
     ),
     '',
     '## Set aside',
@@ -71,14 +85,22 @@ export function describeInventory({ layouts, setAside, copies }: Inventory): str
   ].join('\n');
 }
 
-/** The files of a layout, and in how many of them each text of the first page occurs. */
-export function describeLayout({ id, template, documents }: Layout): string {
+/** The files of a layout, and in how many of them each text of the first page occurs, for each wording. */
+export function describeLayout({ id, template, wordings }: Layout): string {
   return [
     `# Layout ${id}`,
     '',
     template === undefined ? 'No template looks like it.' : `Looks like ${template}. Compare before you trust this.`,
     '',
-    '## Files, newest first',
+    ...wordings.flatMap((documents, index) => describeWording(documents, index + 1)),
+  ].join('\n');
+}
+
+function describeWording(documents: readonly DocumentRecord[], number: number): string[] {
+  return [
+    `## Wording ${String(number)}`,
+    '',
+    'Files, newest first:',
     '',
     ...documents.map(
       (document) =>
@@ -86,11 +108,11 @@ export function describeLayout({ id, template, documents }: Layout): string {
         `${producerOf(document)}: ${document.file}`,
     ),
     '',
-    '## Texts of the first page in more than one file',
+    'Texts of the first page in more than one file:',
     '',
     ...sharedTexts(documents).map(([text, count]) => `- ${String(count)}/${String(documents.length)} ${text}`),
     '',
-  ].join('\n');
+  ];
 }
 
 /** Texts by the number of documents that have them. Texts that differ only in digits count as one. */

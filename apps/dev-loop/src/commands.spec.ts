@@ -5,7 +5,7 @@ import { expect, it } from 'vitest';
 
 import { type Command, runCompare, runInventory, runMeasure, runPrivacy, runScaffold } from './commands.ts';
 import { runGit } from './run-git.ts';
-import { commitAll, makeFolder } from './testing/make-folder.ts';
+import { commitAll, initRepository, makeFolder } from './testing/make-folder.ts';
 import { makePdf, write } from './testing/make-pdf.ts';
 
 const repository = path.join(import.meta.dirname, '../../..');
@@ -44,7 +44,7 @@ it('sorts a folder into layouts and recognises an existing template', async () =
   expect(isGood).toBe(true);
   expect(output).toMatch(/^2 layouts: .*layouts\.md$/);
   expect(readFileSync(path.join(workspace, 'private/dev-loop/documents/layouts.md'), 'utf8')).toMatch(
-    /\| 1 \| 2026-12 \| invoice\/wise-web\/0001 \|/,
+    /\| 1 \| 1 \| 2026-12 \| invoice\/wise-web\/0001 \|/,
   );
 });
 
@@ -100,7 +100,7 @@ it('checks the new commits and other files against the originals', async () => {
   mkdirSync(path.join(workspace, 'apps/dev-loop'), { recursive: true });
   writeFileSync(path.join(workspace, 'apps/dev-loop/allowed.txt'), `Alex Sample\nfile ${'0'.repeat(64)} test\n`);
   writeFileSync(path.join(workspace, '.gitignore'), 'private\ndocuments\n');
-  runGit(workspace, 'init', '-q');
+  initRepository(workspace);
   commitAll(workspace, 'start');
   runGit(workspace, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
   writeFileSync(text, 'For Alex Sample: the blue garden bench');

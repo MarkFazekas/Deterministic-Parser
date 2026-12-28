@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Update the schema library
 
-Input: a folder of documents, usually private. A layout is **finished** when its generator template and its parser schema exist and the parser reads the originals completely. Everything here can be done by hand; the commands need no AI. `npm run -s dev-loop -- help` lists them.
+Input: a folder of documents, usually private. A layout is **finished** when its generator template and its parser schema exist and the parser reads every original of it completely. An original that still fails is listed with the reason. Everything here can be done by hand; the commands need no AI. `npm run -s dev-loop -- help` lists them.
 
 You coordinate; builders follow [builder.md](builder.md). Keep `batch.md` in the batch folder, `private/dev-loop/<name of the folder>/` of the main clone, up to date after every step: the state of each layout, its pull request, the decisions and the questions. A new session continues from it. Nothing worth keeping goes to `/tmp`, and nothing about an original goes to git, a pull request or an issue; the name of an issuing company may.
 
@@ -24,13 +24,13 @@ You coordinate; builders follow [builder.md](builder.md). Keep `batch.md` in the
 
    Done when every file has a status in `batch.md`.
 
-2. **Group.** `npm run -s dev-loop -- inventory <folder>` sorts the documents into layouts; repeat it until nothing is left. Take the layouts that contain unfinished files. Look at one page of each: a group can mix two designs, and a design can be split into two groups. Done when each unfinished file belongs to one layout or is set aside.
+2. **Group.** `npm run -s dev-loop -- inventory <folder>` sorts the documents into layouts; repeat it until nothing is left. Take the layouts that contain unfinished files. A layout with several wordings has several languages or states of the design; it stays one layout, because a schema is not tied to the wording of labels. Look at one page of each wording: a group can still mix two designs, or split one. Done when each unfinished file belongs to one layout or is set aside.
 
-3. **Choose.** Largest layout first, foreign before Hungarian. Of several designs of one issuer, the newest first; an older one becomes its own version when it has enough files. A layout that "looks like" a template is only compared with it. Done when `batch.md` lists the layouts of this batch in order.
+3. **Choose.** Foreign layouts before Hungarian ones, frequent ones first, single documents at the end. Of several designs of one issuer, the newest first. A layout that "looks like" a template is only compared with it. Done when `batch.md` lists the layouts of this batch in order.
 
-4. **Build.** Give each layout to one sub-agent with the path of its file in `layouts/`, the path of `builder.md` and nothing else to decide. At most 2 or 3 build at the same time, each in its own worktree, one pull request for each layout. Registration touches the same lines in every pull request, so merge one after the other. Another sub-agent reviews each pull request with fresh eyes. Done when each layout has a merged pull request or a reason why not.
+4. **Build.** Give each layout to one sub-agent with the path of its file in `layouts/` and the path of `builder.md`. At most 2 or 3 build at the same time, each in its own worktree, one pull request for each layout. Another sub-agent reviews each pull request with fresh eyes, and the builder corrects it. The loop ends with reviewed pull requests; merge only if the user who runs it asks for that. Every new template changes the same lines of the registration, so merge one after the other and update the next branch in between. Done when each layout has a reviewed pull request with green CI, or a reason why not.
 
-5. **Report.** Write to the owner, in the owner's language, on one page: finished, already covered, set aside with the reason, time and questions for each layout, and the [questions](#questions).
+5. **Report.** Write to the owner, in the owner's language, on one page: finished, already covered, not finished or set aside with the reason, time and questions for each layout, and the [questions](#questions).
 
 ## Decide without asking
 
@@ -42,7 +42,7 @@ Take the first that answers:
 
 ## Set aside
 
-Set a document aside, with the reason in `batch.md`, when it is a scan, damaged, or not a document type that the product covers. It never stops the others.
+Set a document aside, with the reason in `batch.md`, when it is a scan, damaged, or of a type that the product does not cover. Ask about a new type once, not about its documents. PayPal transaction pages count as an invoice layout. A document that is set aside never stops the others.
 
 ## Questions
 

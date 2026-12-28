@@ -5,7 +5,7 @@ import { expect, it } from 'vitest';
 
 import { findPrivateFolder } from '../private-folder.ts';
 import { runGit } from '../run-git.ts';
-import { commitAll, makeFolder } from '../testing/make-folder.ts';
+import { commitAll, initRepository, makeFolder } from '../testing/make-folder.ts';
 import { readPush } from './pushed-files.ts';
 
 /** A repository with a public commit on `main` and a branch `work`. */
@@ -15,7 +15,7 @@ function makeRepository(): { repository: string; commit: (message: string, file:
     writeFileSync(path.join(repository, file), text);
     commitAll(repository, message);
   };
-  runGit(repository, 'init', '-q', '-b', 'main');
+  initRepository(repository);
   writeFileSync(path.join(repository, 'old.pdf'), 'binary');
   commit('start', 'public.txt', 'one\ntwo');
   runGit(repository, 'switch', '-q', '-c', 'work');
