@@ -80,6 +80,9 @@ class ParseWarning(ResultModel):
     message: str = Field(description="For reading; the wording may change")
     page: int | None = Field(default=None, description="Counted from 1")
     character_count: int | None = Field(default=None, description="How many characters it is about")
+    label: str | None = Field(default=None, description="What the label stands for, if it is about one")
+    text: str | None = Field(default=None, description="The printed text that it is about")
+    box: Box | None = Field(default=None, description="Where the text is")
 
 
 class Image(ResultModel):

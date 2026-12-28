@@ -1,0 +1,142 @@
+"""What is read from a PDF, in our own terms."""
+
+import re
+from array import array
+from dataclasses import dataclass, fields
+from operator import attrgetter
+from typing import TYPE_CHECKING, NamedTuple
+
+from deterministic_parser.extraction.geometry import Area
+from deterministic_parser.extraction.overprint import Placed
+from deterministic_parser.result import FormField
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+
+    from deterministic_parser.result import Box, Image, Leftover, Link
+
+# What pdfminer.six writes for a character that has no Unicode value.
+UNKNOWN_CID = re.compile(r"\(cid:\d+\)")
+
+
+class Character(NamedTuple):
+    """One character of a page. Lengths are in points, from the top left corner of the visible part of the page."""
+
+    text: str
+    left: float
+    top: float
+    right: float
+    bottom: float
+    size: float
+    # The direction in which the text runs, in whole degrees; 0 is horizontal.
+    angle: int
+    # Where the character lies when the page is turned until its text is horizontal.
+    baseline: float
+    start: float
+    end: float
+
+    @property
+    def placed(self) -> Placed:
+        """Tells what it is and where it starts."""
+        return Placed(self.text, self.start, self.baseline)
+
+    @property
+    def area(self) -> Area:
+        """Tells where the character is."""
+        return Area(self.left, self.top, self.right, self.bottom)
+
+
+@dataclass(frozen=True, slots=True)
+class CharacterTable:
+    """The visible characters of a page that have a meaning.
+
+    It has one list for each property, because a file can have millions of characters and an object for each of them
+    would take too much memory.
+    """
+
+    texts: Sequence[str]
+    left: Sequence[float]
+    top: Sequence[float]
+    right: Sequence[float]
+    bottom: Sequence[float]
+    size: Sequence[float]
+    angle: Sequence[float]
+    baseline: Sequence[float]
+    start: Sequence[float]
+    end: Sequence[float]
+
+    @classmethod
+    def collect(cls, characters: Sequence[Character]) -> CharacterTable:
+        """Turns single characters into lists."""
+        texts = [character.text for character in characters]
+        getters = map(attrgetter, Character._fields[1:])
+        numbers = [array("d", map(getter, characters)) for getter in getters]
+        return cls(texts, *numbers)
+
+    def __len__(self) -> int:
+        """Counts the characters."""
+        return len(self.texts)
+
+    def select(self, indexes: Sequence[int]) -> CharacterTable:
+        """Takes some of the characters, in the given order."""
+        texts = [self.texts[index] for index in indexes]
+        _, *columns = fields(self)
+        numbers = []
+        for column in columns:
+            known = getattr(self, column.name)
+            numbers.append(array("d", [known[index] for index in indexes]))
+        return CharacterTable(texts, *numbers)
+
+
+@dataclass(frozen=True, slots=True)
+class FilledField:
+    """A filled form field."""
+
+    name: str
+    text: str
+    page: int | None
+    box: Box | None
+
+    def as_result(self) -> FormField:
+        """Describes the field in a result."""
+        return FormField(
+            name=self.name,
+            text=self.text,
+            page=self.page,
+            box=self.box,
+        )
+
+
+@dataclass(frozen=True, slots=True)
+class ExtractedPage:
+    """The content of one page."""
+
+    number: int
+    characters: CharacterTable
+    # Visible characters without a valid Unicode value.
+    undecodable: tuple[Leftover, ...]
+    # Visible text in annotations and tiling patterns, which pdfplumber does not return.
+    outside_content: tuple[Leftover, ...]
+    invisible_count: int
+    images: tuple[Image, ...]
+    links: tuple[Link, ...]
+
+    @property
+    def unclaimable(self) -> tuple[Leftover, ...]:
+        """The visible text that is not offered to the schemas, so that it always stays a leftover."""
+        return self.undecodable + self.outside_content
+
+
+@dataclass(frozen=True, slots=True)
+class ExtractedDocument:
+    """The content of a PDF."""
+
+    pages: tuple[ExtractedPage, ...]
+    form_fields: tuple[FilledField, ...]
+
+    @property
+    def has_readable_text(self) -> bool:
+        """Tells whether there is visible text that has a meaning; for all other files OCR may help."""
+        if self.form_fields:
+            return True
+        return any(page.characters.texts or page.outside_content for page in self.pages)

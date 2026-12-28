@@ -6,8 +6,11 @@
 Account Name
 Account Number
 adobe
+AI Invoice
 Amount Due
 Amount Paid
+approx
+austria
 Balance Due
 Bank Account
 Bank Details
@@ -18,8 +21,10 @@ Billing Address
 Billing Details
 Billing Period
 Card Number
+centre
 Chromium Skia PDF m
 Company Name
+courier
 Credit Card
 Credit Note
 Customer Name
@@ -38,20 +43,25 @@ electronic invoice
 explanation
 file name of the
 french
+glass
 Grand Total
 Gray
 Helvetica
 identity
 Inc Invoice
+inherited
 Invoice Amount
 Invoice Date
 Invoice No
 Invoice Number
+Invoice Number Bill To
+Invoice PDF
 Invoice Total
 Issue Date
 issuer
 Item Description
 languages
+loss
 Net Amount
 Order Date
 Order Number
@@ -240,5 +250,7 @@ Number Tax
 Ltd Tax
 Value EUR
 Montag Mai
+# cspell:enable
 
 file b6772a727634de321461203567c6ceb73c9bea249ac7452e3ec30e127e6a31ab Tinos of the footer of invoice/elopage, SIL Open Font License
+yellow

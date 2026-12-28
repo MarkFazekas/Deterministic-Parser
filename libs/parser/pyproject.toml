@@ -5,7 +5,7 @@ description = "Turns born-digital PDFs into structured data with a library of ve
 requires-python = ">=3.14"
 license = "LicenseRef-Proprietary"
 classifiers = ["Private :: Do Not Upload"]
-dependencies = ["pdfplumber==0.11.11", "pydantic==2.14.4"]
+dependencies = ["pdfplumber==0.11.11", "pydantic==2.14.4", "pypdfium2==5.16.1"]
 
 [project.scripts]
 deterministic-parser = "deterministic_parser.cli:main"

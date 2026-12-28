@@ -1,0 +1,140 @@
+# Adding a schema
+
+A schema reads the documents of one layout. It accounts for every visible character, and the engine reports what it leaves out. The terms are in the [glossary](../../../../../GLOSSARY.md).
+
+Adding a schema changes no other file. The folders name it, so its identity cannot clash or be mistyped:
+
+```text
+schemas/
+  invoice/                  document type
+    document_type.py        its output model and its cheap check
+    acme/                   name
+      v0001/                version
+        check.py            cheap check
+        schema.py           output model and `read`
+```
+
+`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that several schemas share goes into a module beside them, not into a folder.
+
+Import from `deterministic_parser.schema` and Pydantic only. Never import pdfplumber.
+
+## The check
+
+```python
+def check(first_page: Text) -> bool:
+    return first_page.find_words("Acme Ltd") is not None
+```
+
+It answers whether the file might be of this layout. It sees the first page that has text. Be generous: a wrong yes costs one parse, a wrong no loses the document. If the layout exists in several languages, do not rely on one wording. `check.py` runs for every file of the document type, so keep it fast and do not import `schema.py` or Pydantic in it.
+
+`document_type.py` has the same check for the whole type, as `DOCUMENT_TYPE = DocumentType(model=Invoice, check=check)`. A file may belong to several types.
+
+## The schema
+
+```python
+class AcmeInvoice(Invoice):
+    due_date: date | None = None
+
+
+DUE_DATE = Label("due date", "Due date", "Due date:", "Payable by")
+
+
+def read(document: Document) -> None:
+    page = document.pages[0]
+    document.fixed_text(page, "Acme Ltd")
+    # In this layout the first line with two parts is always the due date.
+    label, day = next(line.cells for line in page.lines if len(line.cells) == 2)
+    document.label_by_place(label, DUE_DATE)
+    document.data.read("due_date", day, convert=date.fromisoformat)
+
+
+SCHEMA = Schema(model=AcmeInvoice, read=read)
+```
+
+First find a `Text`, then claim it. Finding claims nothing.
+
+| To find                                            | Use                                                      |
+| -------------------------------------------------- | -------------------------------------------------------- |
+| Lines, or parts that lie clearly apart             | `text.lines`, `text.cells`                               |
+| What is between some edges                         | `text.within(top=label.bottom, right=other.left)`        |
+| Whole words, or any known wording of a label       | `text.find_words("Total")`, `text.find_words(TOTAL)`     |
+| The columns of a table                             | `Columns`, see below                                     |
+| A pattern                                          | `text.search(r"\d+")`                                    |
+| Where it is, how large it is, and what it contains | `left`, `top`, `right`, `bottom`, `page`, `size`, `text` |
+
+`find_words` and `search` return the first place in reading order, or `None`. Narrow the region down first, because the same words may also be in a description.
+
+Wordings must match exactly, except for gaps, line breaks and ligatures. Upper and lower case differ, and a colon counts: list `Due date`, `DUE DATE` and `Due date:` if a layout may have all of them.
+
+| To claim                            | Use                                                                     |
+| ----------------------------------- | ----------------------------------------------------------------------- |
+| Data                                | `document.data.read("total", text, convert=...)`                        |
+| A row of a list                     | `row = document.data.add_row("items")`, then `row.read(...)`            |
+| A label whose place says what it is | `document.label_by_place(text, LABEL)`; an unknown wording is a warning |
+| A label whose place does not say it | `document.label(text, LABEL)`; an unknown wording stays a leftover      |
+| Text that is always the same        | `document.fixed_text(region, "Thank you")`                              |
+| Text that may differ but is no data | `document.variable_text("notice", text)`                                |
+| A filled form field                 | `document.data.read("name", document.form_field("customer"))`           |
+
+- `document.data.derive("currency", "USD")` stores something that has no characters of its own. `document.warn(code, message)` tells the user what to check, such as amounts that do not add up.
+- `read` takes several texts, for one that continues on the next page, and joins them with a line break. If there is no text, the field stays empty.
+- Data keeps the characters of the PDF. `find_words`, `search` and the labels see a ligature as its letters.
+- A field holds text, a whole number, a `Decimal`, a date or a time. Floats are refused, also as the type of a field, because they change amounts.
+
+## Tables
+
+`Columns` finds the columns by the line with their headers. A cell belongs to the column whose header has the same left edge or the same right edge, so amounts that are aligned to the right need nothing special. A cell that reaches below two headers is in no column and stays a leftover, because two values that nearly touch look like one cell. So does a cell that has no edge in common with its header. Read such a layout with `within`.
+
+An item may take several lines and continue on the next page, below a repeated header. Collect its lines first, and then read them together:
+
+```python
+items: list[list[dict[str, Text]]] = []
+for page in document.pages:
+    header = next(line for line in page.lines if line.find_words("Description"))
+    document.fixed_text(header, "Description Amount")
+    columns = Columns(header, "description", "amount")
+    for line in page.within(top=header.bottom).lines:
+        cells = columns.split(line)
+        # Only the first line of an item has an amount.
+        if cells["amount"]:
+            items.append([])
+        items[-1].append(cells)
+for lines in items:
+    row = document.data.add_row("items")
+    row.read("description", *(cells["description"] for cells in lines))
+    row.read("amount", lines[0]["amount"], convert=Decimal)
+```
+
+The tiny schema of [River Bank](../../../tests/tiny_schemas/bank_statement/river_bank/v0001/schema.py) does this with a footer on each page.
+
+## Rules
+
+- Never guess. If neither the place nor the wording says for certain what a text is, do not claim it. A leftover is a good answer, and wrong data is not.
+- Never claim "everything else" as variable text. It would hide what the schema does not understand.
+- Rely on relative places, such as below the header or left of the amount. Exact coordinates and font names differ between producers.
+- Claiming a character twice, a field that the model does not have, and any error make the schema fail. What it had read until then is in the result.
+- Characters without a Unicode value, text that the parser could not read, and text in annotations or patterns cannot be claimed and are always leftovers. Invisible text is not offered at all.
+
+## Known limits
+
+Documents with one of these are never read completely, whatever the schema does:
+
+- Text in a font with its own code table (an embedded CMap), as some Asian documents have.
+- A form field that shows its value in another format than the stored one, such as `1,234.50` for `1234.5`.
+- Text that states a longer replacement for itself (`/ActualText`) than it draws.
+
+The opposite can go unnoticed: if text states a replacement that is shorter than what it draws, the check for lost text counts too few characters. It can then miss a loss on that page.
+
+## A test case
+
+A case needs no code. Put the PDF and the expected result into a folder of `libs/parser/tests/cases`:
+
+```text
+cases/shipped/invoice/acme/0001/two-pages/
+  document.pdf
+  expected.json
+```
+
+Write `expected.json` from what the page shows, never from the output of the parser. It has the fields of a [result](../../../../../README.md#run-the-parser); one that is empty may be left out, and images and links are compared only if you state them. The [tiny cases](../../../tests/cases/tiny) are examples, and their schemas are in [`tiny_schemas`](../../../tests/tiny_schemas).
+
+Use made-up documents without personal data. Then run `npx nx test parser`, or one case with `uv run pytest libs/parser/tests -k two-pages`. While you work on a schema, `uv run deterministic-parser parse file.pdf` shows the data so far, the leftovers with their places, and the error.
