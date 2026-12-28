@@ -46,10 +46,12 @@ Take the first that answers:
 
 `npm run -s dev-loop -- privacy` compares the new commits, their messages and the name of the branch with every original, and fails when an original is missing, new or changed since the inventory. Take the inventory of every folder that holds originals, not only that of the batch. It cannot see everything, so the reviewer:
 
-- judges each line that it prints under "Newly allowed": a generic label, a fixed text of the design or an issuing company may stay, everything else goes;
+- judges each line that it prints under "Newly allowed in", for the common list and for that of each template: a generic label, a fixed text of the design or an issuing company may stay, everything else goes;
 - opens each file under "Look at each picture", because text in a picture is not checked, nor a plain logo in another size;
-- compares every amount and every date of each sample with the originals of the layout, because most amounts under 1,000 and all dates pass the check;
-- reads the samples and tests for what else the check leaves out: other numbers with fewer than five digits, names of ordinary words in small letters, a common English word alone in small letters, descriptions of up to three words, and the owner's name, which is public already.
+- confirms each line under "Amounts and dates are compared with": that the layout is the one that the template copies, with the number of files that `batch.md` or `layouts.md` gives. A wrong layout hides a real amount, and the warning for one compares only the fixed texts of the samples. A push that touches a template fails until its layout was named once with `--layout <id>`, or `--layout none` when it has no originals; `private/dev-loop/template-layouts.json` keeps it for later changes;
+- judges the common amounts that it lists: round ones, and whole ones under 1,000 without a currency, such as `97`;
+- reads the samples, tests and comments for the amounts and dates that still pass: amounts in cents, such as `4735`; amounts with another separator in the name of a file, such as `47-35`; single digits without a currency; dates built from separate numbers, such as `new Date(2026, 2, 5)`, written over two lines, or without a year; and all of them in a change that touches no template;
+- reads the same files for what else the check leaves out: other numbers with fewer than five digits, names of ordinary words in small letters, a common English word alone in small letters, a first and a last name in fields far from each other when both are ordinary words, descriptions of up to three words, and the owner's name, which is public already.
 
 ## Set aside
 

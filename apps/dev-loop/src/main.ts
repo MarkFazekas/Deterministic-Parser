@@ -11,7 +11,10 @@ const usage = `Usage: npm run -s dev-loop -- <command>
   measure <pdf>              Print texts, fonts, colours, lines and images with their places
   compare <original> <ours>  Compare two PDFs; fails beyond the limits
   scaffold <template>        Write and register an empty template version
-  privacy [file...]          Fail if the new commits, or these files, contain a part of an original
+  privacy [--layout [<template>=]<id>] [file...]
+                             Fail if the new commits, or these files, contain a part of an original, or an amount or a
+                             date of the layout that a touched template copies. Name the layout of a template once;
+                             none stands for a template without originals
 
 Everything that shows a part of an original is written to private/dev-loop of the main clone.`;
 

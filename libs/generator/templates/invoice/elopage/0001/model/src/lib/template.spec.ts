@@ -100,11 +100,11 @@ describe('input', () => {
   });
 
   it('allows a discount up to the printed price of its item', () => {
-    const item = { unitCost: '10.555', quantity: '3' };
+    const item = { unitCost: '10.885', quantity: '3' };
 
-    expect(problems({ items: [{ ...item, discount: '31.67' }] })).toStrictEqual([]);
-    expect(problems({ items: [{ ...item, discount: '31.68' }] })).toStrictEqual([
-      'items.0.discount: Must not be larger than the price of the item, which is 31.67',
+    expect(problems({ items: [{ ...item, discount: '32.66' }] })).toStrictEqual([]);
+    expect(problems({ items: [{ ...item, discount: '32.67' }] })).toStrictEqual([
+      'items.0.discount: Must not be larger than the price of the item, which is 32.66',
     ]);
   });
 

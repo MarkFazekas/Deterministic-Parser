@@ -1,40 +1,110 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { parseArgs } from 'node:util';
 
 import type { Context } from '../command.ts';
 import { type Originals, readOriginals } from '../inventory/originals.ts';
-import { checkPrivacy, type PushedFile } from './check-privacy.ts';
-import { readPush } from './pushed-files.ts';
+import { checkPrivacy, type Leak, type PushedFile } from './check-privacy.ts';
+import { checkValues } from './check-values.ts';
+import { type Choice, chooseLayouts, type ChosenLayout } from './choose-layouts.ts';
+import { shareFixedTexts } from './compare-texts.ts';
+import { type Push, readPush } from './pushed-files.ts';
+
+/** A template has fewer of its fixed texts in a layout that it does not copy. The right ones had 35% to 78%. */
+const smallestShare = 0.3;
 
 /**
  * Fails when the new commits, the name of the branch, or a file given besides, contain a part of an original, and also
  * when it cannot know that because an original was not read. An argument such as `refs/heads/x` is a name to check.
+ *
+ * It also compares amounts and dates, with the originals of the layouts that the touched templates copy. Those are
+ * named once with `--layout <id>`, or `--layout none` for a template without originals.
  */
-export async function runPrivacy(
-  args: readonly string[],
-  { workspace, privateFolder, print }: Context,
-): Promise<boolean> {
-  const originals = readOriginals(path.join(privateFolder, 'dev-loop'));
+export async function runPrivacy(args: readonly string[], context: Context): Promise<boolean> {
+  const devLoopFolder = path.join(context.privateFolder, 'dev-loop');
+  const originals = readOriginals(devLoopFolder);
   if (originals.records.length === 0) {
     throw new Error('No originals to compare with. Take the inventory of their folder first.');
   }
-  const { files, publicTexts, allowList } = readPush(workspace, 'origin/main');
-  const all = [...files, ...args.map((argument) => readArgument(argument))];
-  const { leaks, pictures } = await checkPrivacy(all, originals.records, {
-    texts: [...publicTexts, ...allowList.lines],
-    files: new Set(allowList.lines.flatMap((line) => /^file ([\da-f]{64}) /.exec(line)?.[1] ?? [])),
+  const { values, positionals } = parseArgs({
+    args: [...args],
+    options: { layout: { type: 'string', multiple: true, default: [] } },
+    allowPositionals: true,
   });
-  printAll(print, 'Newly allowed, so not reported. Judge each line', allowList.added);
+  const push = readPush(context.workspace, 'origin/main');
+  const places = { workspace: context.workspace, devLoopFolder, originals: originals.records };
+  const choice = chooseLayouts(places, push.templates, values.layout);
+  const files = [...push.files, ...positionals.map((argument) => readArgument(argument))];
+  await printChoice(choice, context);
+  const isClean = await compareAll({ ...push, files }, originals, choice, context.print);
+  const isGood = isClean && originals.gaps.length === 0 && choice.unknown.length === 0;
+  context.print(
+    `${isGood ? 'PASS' : 'FAIL'}. Compared ${String(files.length)} files and messages with ${describe(originals)}`,
+  );
+  return isGood;
+}
+
+/** Prints what the amounts and dates are compared with, because a wrong layout would hide a real amount. */
+async function printChoice({ layouts, withoutOriginals, unknown }: Choice, context: Context): Promise<void> {
+  const lines = await Promise.all(layouts.map(async (layout) => describeLayout(layout, context.workspace)));
+  printAll(context.print, 'Amounts and dates are compared with these layouts. Confirm each', [
+    ...lines,
+    ...withoutOriginals.map((template) => `${template}: nothing, because it was noted that it has no originals`),
+  ]);
+  printAll(
+    context.print,
+    'Name the layout once with --layout <template>=<id>, or =none without originals. No amount was compared for',
+    unknown,
+  );
+}
+
+async function describeLayout({ template, id, documents }: ChosenLayout, workspace: string): Promise<string> {
+  const line = `${template ?? 'this branch'}: ${id}, ${String(documents.length)} files`;
+  if (template === undefined) {
+    return line;
+  }
+  const share = await shareFixedTexts(workspace, template, documents);
+  if (share === undefined) {
+    return `${line}. Too few samples to tell whether it is the right one`;
+  }
+  const found = `${line}, with ${String(Math.round(share * 100))}% of the fixed texts of the template`;
+  return share < smallestShare ? `${found}. WARNING: this looks like the wrong layout` : found;
+}
+
+/** Prints everything that the push has in common with the originals, and returns whether there is nothing. */
+async function compareAll(
+  { files, publicTexts, allowLists }: Push,
+  { records, gaps }: Originals,
+  { layouts }: Choice,
+  print: Context['print'],
+): Promise<boolean> {
+  const { leaks, pictures } = await checkPrivacy(files, records, {
+    texts: publicTexts,
+    lists: allowLists,
+    files: new Set(
+      allowLists.flatMap(({ lines }) => lines).flatMap((line) => /^file ([\da-f]{64}) /.exec(line)?.[1] ?? []),
+    ),
+  });
+  const documents = layouts.flatMap((layout) => layout.documents);
+  const values = await checkValues(files, documents, allowLists);
+  for (const { file, added } of allowLists) {
+    printAll(print, `Newly allowed in ${file}, so not reported. Judge each line`, added);
+  }
   printAll(print, 'Look at each picture; its text is not checked', pictures);
-  printAll(print, 'Take the inventory again. Not every original was compared', originals.gaps);
+  printAll(print, 'Common amounts that the layout has too. Judge each', groupByValue(values.doubts));
+  printAll(print, 'Take the inventory again. Not every original was compared', gaps);
+  const all = [...leaks, ...values.leaks];
   printAll(
     print,
     'Found in an original. Reword or invent first; allow only labels, fixed design text or the issuer',
-    leaks.map(({ file, kind, found }) => `${file}: ${kind}: ${found}`),
+    all.map(({ file, kind, found }) => `${file}: ${kind}: ${found}`),
   );
-  const isGood = leaks.length === 0 && originals.gaps.length === 0;
-  print(`${isGood ? 'PASS' : 'FAIL'}. Compared ${String(all.length)} files and messages with ${describe(originals)}`);
-  return isGood;
+  return all.length === 0;
+}
+
+function groupByValue(leaks: readonly Leak[]): string[] {
+  const groups = Map.groupBy(leaks, ({ found }) => found);
+  return Array.from(groups, ([value, all]) => `${value}: ${[...new Set(all.map(({ file }) => file))].join(', ')}`);
 }
 
 function readArgument(argument: string): PushedFile {
