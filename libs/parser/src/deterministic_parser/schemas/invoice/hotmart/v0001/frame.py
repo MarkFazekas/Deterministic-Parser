@@ -30,7 +30,7 @@ EURO = "€"
 # The first text of a page is above this.
 PAGE_TOP = 90
 # A page is only continued on the next one if its text comes this near to its end, which leaves room for two lines.
-FULL_PAGE = 770
+SPACE_AT_THE_END = 72
 
 
 # The shortest and the longest distance from the top of one line to the top of the next.
@@ -104,7 +104,8 @@ class Frame:  # noqa: WPS214 -- it answers every question about places
 
     def is_full(self, last: Text) -> bool:
         """Tells whether a text is at the end of its page, so that the next line had no space there."""
-        return last.bottom >= FULL_PAGE * self.scale
+        space = last.page_height - last.bottom
+        return space <= SPACE_AT_THE_END * self.scale
 
     def get_end(self, text: Text) -> float:
         """Returns the right edge of an amount as it is printed."""

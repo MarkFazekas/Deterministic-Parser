@@ -26,6 +26,7 @@
     "begincidrange",
     "begincmap",
     "begincodespacerange",
+    "capsys",
     "CLDR",
     "cmap",
     "cmapdb",

@@ -26,7 +26,7 @@ TWO_PAGES = (
     MadeInvoice(buyer=("Sample Buyer Inc.", None, "1 Example Street")),
     MadeInvoice(items=(CHAIR, None, CUSHION)),
     MadeInvoice(items=(CHAIR, None, ("in red",), CUSHION)),
-    MadeInvoice(terms=("TERMS", "Pay soon.", None, "Pay in full.")),
+    MadeInvoice(terms=("TERMS", *("Pay soon.",) * 20, None, "Pay in full.")),
     MadeInvoice(bank=(BANK_LABEL, "Example Bank", None, "Account number: 000")),
 )
 BREAKS = ("buyer", "items", "description", "terms", "bank details")

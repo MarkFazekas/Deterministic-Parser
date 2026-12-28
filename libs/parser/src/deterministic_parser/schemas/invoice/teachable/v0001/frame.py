@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Text
+    from deterministic_parser.schemas.text_flow import TextFlow
 
     # The texts of the two columns.
     Pair = tuple[Text | None, Text | None]
@@ -26,11 +27,12 @@ SAME_SIZE = 0.05
 
 @dataclass(frozen=True, slots=True)
 class Frame:
-    """The edges of the content and its usual font size."""
+    """The edges of the content, its usual font size, and where the text of each page can go on."""
 
     left: float
     right: float
     unit: float
+    flow: TextFlow
 
     @property
     def middle(self) -> float:
@@ -62,8 +64,7 @@ class Frame:
     def is_centred(self, line: Text) -> bool:
         """Tells whether a line is a single text in the middle of the content."""
         middle = (line.left + line.right) / 2
-        is_single = len(line.cells) == 1
-        return is_single and self.is_same(middle, self.middle)
+        return line.is_single and self.is_same(middle, self.middle)
 
     def split(self, line: Text, edge: float) -> Pair:
         """Returns the text of each column, if it is a single one that starts at the left edge of the column.
@@ -87,7 +88,7 @@ class Frame:
         return is_exact and gap >= COLUMN_GAP * self.unit
 
     def _take(self, text: Text, left: float, right: float) -> Text | None:
-        if len(text.cells) != 1 or not self.is_usual(text):
+        if not text.is_single or not self.is_usual(text):
             return None
         is_inside = text.right <= right + TOLERANCE * self.unit
         return text if is_inside and self.is_same(text.left, left) else None

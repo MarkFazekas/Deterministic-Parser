@@ -1,4 +1,4 @@
-import { templateFolderOf } from '../template-folder.ts';
+import { templateFolderOf, templatesFolder } from '../template-folder.ts';
 
 const commonList = 'apps/dev-loop/allowed.txt';
 
@@ -8,6 +8,12 @@ export interface AllowList {
   readonly lines: readonly string[];
 }
 
+/** A file with the names of the schemas that it belongs to, such as `invoice/acme`. */
+export interface Owned {
+  readonly file: string;
+  readonly schemas?: readonly string[];
+}
+
 /** Whether a file of the repository is a list. */
 export function isAllowList(file: string): boolean {
   const folder = templateFolderOf(file);
@@ -15,14 +21,20 @@ export function isAllowList(file: string): boolean {
 }
 
 /**
- * The allowed texts that count for a file. The list of a template does not count for the files of another one. A file
- * outside of all templates, such as a message or a registration, may name what any template may.
+ * The allowed texts that count for a file. The list of a template counts for its own files and for those of the schemas
+ * with its name, because they describe the same layout, but not for those of another template or schema. A file outside
+ * of all of them, such as a message, a registration or shared code, may name what any template may.
  */
-export function linesFor(file: string, lists: readonly AllowList[]): string[] {
+export function linesFor({ file, schemas = [] }: Owned, lists: readonly AllowList[]): string[] {
   const template = templateFolderOf(file);
   const counting = lists.filter((list) => {
     const owner = templateFolderOf(list.file);
-    return template === undefined || owner === undefined || owner === template;
+    if (owner === undefined) {
+      return true;
+    }
+    return template === undefined
+      ? schemas.length === 0 || schemas.some((name) => owner.startsWith(`${templatesFolder}/${name}/`))
+      : owner === template;
   });
   return counting.flatMap(({ lines }) => lines);
 }

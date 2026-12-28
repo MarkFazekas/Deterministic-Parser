@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from operator import add
 
-from made_pdfs import draw_text, make_pdf
+from made_pdfs import draw_text, make_pdf, move_down
 from made_statements import measure
 
 Lines = tuple[str, ...]
@@ -24,6 +24,8 @@ SMALL = 6
 PAGE_BREAK = "\f"
 # The first baseline of a page, and the one below a repeated header.
 TOP = 25.5
+# The last baseline of a full page.
+END = 725
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -63,13 +65,16 @@ class MadeSale:
     # Text at any place of the first page and of the last one.
     extra: tuple[ExtraText, ...] = ()
     late_extra: tuple[ExtraText, ...] = ()
+    # The space that is left at the end of the first page, in points.
+    room: float = 0
 
 
 class _Pages:
     """The drawings of the pages so far, and the place of the last line."""
 
-    def __init__(self) -> None:
+    def __init__(self, end: float = END) -> None:
         self.drawings = [b""]
+        self._end = end
         self.baseline: float = 0
 
     def write(self, left: float, text: str, size: float = USUAL) -> None:
@@ -85,13 +90,17 @@ class _Pages:
             self.baseline += 1.25 * size
 
     def start_page(self) -> None:
+        """Starts a page. The last line above it is at the end of its page, if that is the first one."""
+        if len(self.drawings) == 1:
+            distance = self._end - self.baseline
+            self.drawings[0] = move_down(self.drawings[0], distance)
         self.drawings.append(b"")
         self.baseline = TOP
 
 
 def make_sale(sale: MadeSale, page: bytes = b"") -> bytes:
     """Draws an invoice; `page` adds entries to each page."""
-    pages = _Pages()
+    pages = _Pages(END - sale.room)
     _write_top(pages, sale)
     _write_table(pages, sale)
     _write_totals(pages, sale)

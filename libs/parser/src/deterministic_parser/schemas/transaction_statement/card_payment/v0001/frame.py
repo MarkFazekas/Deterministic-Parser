@@ -1,7 +1,7 @@
 """Knows the places of the columns, and what belongs together in one of them."""
 
 from dataclasses import dataclass
-from itertools import pairwise, takewhile
+from itertools import pairwise
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.spacing import drop_crowded
@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
 
     from deterministic_parser.schema import Document, Label, Text
+    from deterministic_parser.schemas.text_flow import TextFlow
 
 # All lengths are in units of the usual font size.
 TOLERANCE = 0.12
@@ -35,6 +36,8 @@ class Frame:
     right: float
     # The usual font size.
     unit: float
+    # Where the text of each page can go on.
+    flow: TextFlow
 
     def place(self, column: float) -> float:
         """Returns the left edge of a column."""
@@ -90,25 +93,28 @@ def claim_label(document: Document, text: Text, label: Label) -> bool:
     return document.label_by_place(text, label)
 
 
-def is_near(before: Text, after: Text, distance: float = LINE_DISTANCE) -> bool:
-    """Tells whether a line follows another one. A text may go on at the top of the next page."""
-    if after.page != before.page:
-        return after.page == before.page + 1
+def is_near(frame: Frame, before: Text, after: Text, distance: float = LINE_DISTANCE) -> bool:
+    """Tells whether a line follows another one. A text may go on at the top of the next page if its own is full."""
     size = max(before.size, after.size)
+    if after.page != before.page:
+        return frame.flow.goes_on(before, after, distance * size)
     return after.top - before.top <= distance * size
 
 
-def is_wrapped(before: Text, after: Text, end: float) -> bool:
+def is_wrapped(frame: Frame, before: Text, after: Text, end: float) -> bool:
     """Tells whether a line can only be the rest of the one above it, whose end had no space for the next word."""
     word = after.search(r"^\S+")
-    if word is None or not is_near(before, after):
+    if word is None or not is_near(frame, before, after):
         return False
     start = before.right + WORD_GAP * before.size
     return start + word.right - word.left > end
 
 
-def take_run(lines: Sequence[Text]) -> list[Text]:
+def take_run(frame: Frame, lines: Sequence[Text]) -> list[Text]:
     """Takes the lines from the first one until the first large gap."""
-    following = takewhile(lambda pair: is_near(*pair), pairwise(lines))
-    run = [after for _, after in following]
-    return [*lines[:1], *run]
+    run = list(lines[:1])
+    for before, after in pairwise(lines):
+        if not is_near(frame, before, after):
+            break
+        run.append(after)
+    return run

@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import SchemaError
-from deterministic_parser.schemas.invoice.digistore24.v0001.frame import DESCRIPTION_START
+from deterministic_parser.schemas.invoice.digistore24.v0001.frame import DESCRIPTION_START, is_row_place
 from deterministic_parser.schemas.invoice.digistore24.v0001.labels import COLUMNS, has_label
 
 if TYPE_CHECKING:
@@ -107,7 +107,7 @@ def read_header(document: Document, table: Table, above: Text) -> None:
     header = table.header
     pairs = zip(header.cells, COLUMNS, strict=True)
     is_accepted = [document.label_by_place(*pair) for pair in pairs]
-    is_near = table.frame.follows(above, header, NUMBERS_TO_TABLE)
+    is_near = is_row_place(table.frame, above, header, NUMBERS_TO_TABLE)
     if not is_near or not all(is_accepted):
         message = "The header of the table is not as expected"
         raise SchemaError(message)

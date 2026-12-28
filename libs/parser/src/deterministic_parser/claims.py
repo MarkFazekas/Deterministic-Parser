@@ -29,7 +29,7 @@ class LaidOutDocument:
         """Puts one page in reading order."""
         if index not in self._pages:
             page = self.extracted.pages[index]
-            self._pages[index] = PageLayout(page.number, page.characters)
+            self._pages[index] = PageLayout(page.number, page.height, page.characters)
         return self._pages[index]
 
     def select_page(self, index: int) -> Text:

@@ -1,5 +1,6 @@
 """Tests of what Invoice / Stripe leaves out, because it is not certain what it is."""
 
+from itertools import repeat
 from typing import TYPE_CHECKING
 
 import pytest
@@ -11,6 +12,7 @@ from stripe import (
     PLAIN,
     RECEIPT,
     list_leftovers,
+    read_fields,
     read_incomplete,
     vary,
     with_extra_total,
@@ -227,6 +229,19 @@ def test_items(numbers: tuple[str, ...]) -> None:
 )
 def test_details_below_the_totals(receipt: MadeReceipt, leftovers: list[str]) -> None:
     assert list_leftovers(receipt) == leftovers
+
+
+def test_note_after_a_page_with_room_is_a_leftover() -> None:
+    assert "Paid" in list_leftovers(vary(notes=("\fPaid",)))
+
+
+def test_note_after_a_full_page_is_read() -> None:
+    lesson, clay = PLAIN.items
+    # So many items fill the page.
+    items = (lesson, *repeat(clay, 7))
+    full = vary(items=items, notes=("\fPaid",))
+
+    assert read_fields(full)["notes"] == "Paid"
 
 
 @pytest.mark.parametrize("missing", [0, 1])

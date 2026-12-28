@@ -14,7 +14,7 @@ schemas/
         schema.py           output model and `read`
 ```
 
-`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that several schemas share goes into a module beside them, not into a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code and the number of its decimals, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the amounts of an invoice add up, and [`spacing.py`](spacing.py) measures the distances between lines. A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
+`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code goes into a shared module only when a second schema needs exactly the same, and the results of no other schema may change. It stands beside the document types, not in a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code and the number of its decimals, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the amounts of an invoice add up, [`spacing.py`](spacing.py) measures the distances between lines, and [`text_flow.py`](text_flow.py) tells whether a text [goes on at the next page](#texts-over-several-pages). A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
 
 Import from `deterministic_parser.schema` and Pydantic only. Never import pdfplumber.
 
@@ -25,7 +25,7 @@ def check(first_page: Text) -> bool:
     return first_page.find_words("Acme Ltd") is not None
 ```
 
-It answers whether the file might be of this layout. It sees the first page that has text. Be generous: a wrong yes costs one parse, a wrong no loses the document. If the layout exists in several languages, do not rely on one wording. `check.py` runs for every file of the document type, so keep it fast and do not import `schema.py` or Pydantic in it.
+It answers whether the file might be of this layout. It sees the first page that has text. Be generous: a wrong yes costs one parse, a wrong no loses the document. If the layout exists in several languages, do not rely on one wording. Be specific too: the schema must not read a test PDF of another schema completely, and the tests check that. `check.py` runs for every file of the document type, so keep it fast and do not import `schema.py` or Pydantic in it.
 
 `document_type.py` has the same check for the whole type, as `DOCUMENT_TYPE = DocumentType(model=Invoice, check=check)`. A file may belong to several types.
 
@@ -66,6 +66,7 @@ First find a `Text`, then claim it. Finding claims nothing.
 | The columns of a table                              | `Columns`, see below                                       |
 | A pattern                                           | `text.search(r"\d+")`                                      |
 | Where it is, how large it is, and what it contains  | `left`, `top`, `right`, `bottom`, `page`, `size`, `text`   |
+| How high its page is                                | `page_height`                                              |
 
 `size` is the largest size in the text. It is the size that the font states, so text that looks the same has the same size, bold or not. Only if the letters are much smaller or larger than that, it is estimated from their widths. The parser measures lines, gaps and columns in the same size.
 
@@ -83,7 +84,14 @@ A user can type tabs or many spaces into a text such as terms or an address. On 
 
 Wordings must match exactly, except for gaps, line breaks and ligatures. Upper and lower case differ, and a colon counts: list `Due date`, `DUE DATE` and `Due date:` if a layout may have all of them.
 
-Where an unknown wording would change the meaning, accept it only if the document is in a language that the schema does not know. `document.is_foreign(texts)` tells this for the whole document, so ask once and use the answer everywhere. Give it all texts that may be a label, from the title to the last block: one text anywhere that starts with a known label, such as "VAT ID: 17", means that the language is known, and an unknown wording beside it means something else. In another case, a wording counts only if no word follows it: "BILL TO: 17" starts with the label "Bill to", but "BILL TO Sample Ltd" does not, just as "Tax document" is something else than "TAX". So list a wording in upper case too if the layout may print it, or give `is_foreign` the label alone, such as `found.wording` of `split_label`. Leave out only a part that has the same labels in every language, such as a payment page that is always in English. Never decide it for one block, because all labels of a block can have another meaning while the rest is as usual. Words that other languages have too, such as "Description" and "Total", are no evidence; they are in [`label.py`](../label.py). So a schema with few labels needs more evidence, because an English page on which only such words are known counts as foreign too. In an unknown language, the place or the sums must still say what a text is.
+Decide for each label how strict to be with a wording that you do not know:
+
+- If only one thing can stand at the place, the wording does not matter. Take any with `label_by_place`.
+- If another wording there would mean something else, such as "Booking date" for "Value date" or a row of the totals, ask for a known one with `label`.
+
+Do not fit a schema to texts more than necessary. Look first at the place, the form of the value and the structure, and list only the wordings that you need. No Hungarian text enters the repository, also not as a wording or the name of a month to recognise; a Hungarian document is read by the other signals, or stays incomplete.
+
+A strict label can still allow other languages. Where an unknown wording would change the meaning, accept it only if the document is in a language that the schema does not know. `document.is_foreign(texts)` tells this for the whole document, so ask once and use the answer everywhere. Give it all texts that may be a label, from the title to the last block: one text anywhere that starts with a known label, such as "VAT ID: 17", means that the language is known, and an unknown wording beside it means something else. In another case, a wording counts only if no word follows it: "BILL TO: 17" starts with the label "Bill to", but "BILL TO Sample Ltd" does not, just as "Tax document" is something else than "TAX". So list a wording in upper case too if the layout may print it, or give `is_foreign` the label alone, such as `found.wording` of `split_label`. Leave out only a part that has the same labels in every language, such as a payment page that is always in English. Never decide it for one block, because all labels of a block can have another meaning while the rest is as usual. Words that other languages have too, such as "Description" and "Total", are no evidence; they are in [`label.py`](../label.py). So a schema with few labels needs more evidence, because an English page on which only such words are known counts as foreign too. In an unknown language, the place or the sums must still say what a text is.
 
 Take a value that stands behind its label on the same line with `document.split_label`. It finds the value, but claims nothing, so the printed label still has to be claimed:
 
@@ -148,11 +156,45 @@ for lines in items:
 
 The tiny schema of [River Bank](../../../tests/tiny_schemas/bank_statement/river_bank/v0001/schema.py) does this with a footer on each page.
 
+## Texts over several pages
+
+A text goes on at the next page only if its own page is full. Otherwise a stray text or an unknown label at the top of a page is joined to the address, the description or the terms of the page before. The place of the later text says nothing about this, so ask `TextFlow` wherever lines of several pages come into one field:
+
+```python
+# The space above and below the content of each page, in points.
+MARGINS = (42.5, 25)
+
+flow = TextFlow.between(document.pages, MARGINS, headers=repeated_headers, footers=page_numbers)
+if flow.goes_on(last_line, first_line, distance=1.35 * size):
+    ...
+terms = flow.take_connected(terms, distance=1.35 * size)
+```
+
+- `goes_on` can be asked for any two texts. The answer is yes only if the second one stands at the top of the next page and had no space below the first one. A text above the content, in the margin of the page, is refused. The distance is the usual one from the top of a line to the top of the next, in points.
+- `take_connected` takes the lines of one column until a page break at which the text does not go on. It does not look at the distances of lines on the same page.
+- `can_start(above, block, distance)` is for a text that **starts** on the next page and has no known label, such as a legal notice. A stray text looks the same there. The layout keeps such a block together, so give all its lines: the block needs its whole height. The distance is the one from the line above it. A short notice after a page with room is refused, and so is a label with an unknown wording.
+- The margins are those of the layout. Measure them at full pages in several documents: from the edge of the paper to the lowest line that is ever printed, without the footer. If the stated margin is too large, a stray text can be joined; if it is too small, a normal document becomes incomplete. The height of the paper comes from the page, so other sizes, turned pages and crop boxes need nothing.
+- Give it the lines that are printed at the top or the end of a page if they reach into the content: the last line of a repeated table header as `headers`, a page number or a footer as `footers`. The lines of a browser stand in the margins. If the places of a layout are measured from its footer, state the edges yourself with `TextFlow({number: Body(top, bottom)})`, as [Digistore24](invoice/digistore24/v0001/furniture.py) does.
+- A page may end one line early, because a browser leaves no line of a text alone. So a stray text after a page with room for up to about two and a half lines is still joined. It is more where a larger distance is allowed: about seven lines for the first note of Digistore24 below the totals, 74 points. A warning would not help, because it would also appear at every correct text.
+- A new row, or a part with a known label of its own, needs no such question, because nothing is joined.
+- A page that somebody has printed smaller in the corner of a larger paper never looks full, so a text that goes on there stays a leftover. A page whose empty end is cropped away looks full, because the parser knows only the visible part.
+
+[`test_page_breaks.py`](../../../tests/test_page_breaks.py) finds many places that you forget. It takes each case in which a text goes on at the next page, moves the two parts some lines away from each other, and fails if they are still joined. It covers what `data.read` and `variable_text` join, and it cannot see:
+
+- a text that starts on the next page, so test each such text yourself;
+- a field that goes on at the next page in no case. Give each schema a case with such a text; one without any has to be listed in the test;
+- margins that are too large, as long as the opened page still has more room.
+
 ## Rules
 
 - Never guess. If neither the place nor the wording says for certain what a text is, do not claim it. A leftover is a good answer, and wrong data is not.
 - Never claim "everything else" as variable text. It would hide what the schema does not understand.
 - Start a row only if it has all the parts that the layout always prints. A lone number in the column of the amounts is no item.
+- Look at every document that you have before you write. Designs that differ in structure are two versions, each with a schema of its own; other wordings are not.
+- Read a number, a code or a date only in the form that the layout prints, with `convert`: an invoice number, for example, has a digit and no space, and is never a date. A date such as 03/04/2026 has the one order of its layout.
+- Where a layout prints the same fact twice, such as a title and the labels of the totals, or the header and a table of payments, compare them. A contradiction is at least a warning: real documents have amounts that do not add up. If it leaves open what a text means, that text stays a leftover.
+- If the documents do not prove what a label means, for example because its amount is always zero, give it a field of its own name.
+- Names, addresses and legal texts of the issuer change. Return them as data or variable text, and compare with a fixed text only what identifies the layout.
 - `pick` only puts parts of the same page together; parts of another page are an error. `read` takes texts of several pages.
 - Rely on relative places, such as below the header or left of the amount. Exact coordinates and font names differ between producers.
 - A browser can add a header and a footer to each page, and prints a document at any scale. Leave out its lines before you read a list or a text that may continue on the next page, with [`browser.py`](browser.py), as [Wise Web](invoice/wise_web/v0001/schema.py) does. It returns them as variable text only if their place in the margin of the page is certain, and leaves them as leftovers otherwise. Their size does not tell them apart, because a scaled text can have the same. A number that the layout itself prints on each page, such as "Page 1 / 2", looks the same as that of a browser. So a schema of such a layout first claims its own lines and gives `find_browser_lines` the pages without them, as [Wise Classic](invoice/wise_classic/v0001/pages.py) does with its banner.

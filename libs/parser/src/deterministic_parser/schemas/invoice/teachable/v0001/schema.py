@@ -17,9 +17,13 @@ from deterministic_parser.schemas.invoice.teachable.v0001.labels import LABELS
 from deterministic_parser.schemas.invoice.teachable.v0001.purchase import read_table
 from deterministic_parser.schemas.invoice.teachable.v0001.table import find_rows, find_start, find_total
 from deterministic_parser.schemas.invoice.teachable.v0001.top import read_parts, split_top
+from deterministic_parser.schemas.text_flow import TextFlow
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Document
+
+# The space above and below the content of each page, in points. The lines of a browser stand in it.
+MARGINS = (36, 36)
 
 
 class TeachableData(Invoice):
@@ -64,7 +68,7 @@ def read(document: Document) -> None:
     browser_lines = find_browser_lines(document.pages)
     pages = map(browser_lines.leave_out, document.pages)
     lines = [line for page in pages for line in page.lines]
-    total = find_total(lines)
+    total = find_total(lines, TextFlow.between(document.pages, MARGINS))
     frame = total.frame
     browser_lines.claim(document, left=frame.left, right=frame.right)
     start = find_start(lines, total)

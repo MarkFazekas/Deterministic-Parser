@@ -1,5 +1,6 @@
 """Puts the lines of all pages together, and finds the three parts of the document."""
 
+from dataclasses import replace
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import SchemaError
@@ -11,11 +12,15 @@ from deterministic_parser.schemas.invoice.shift_network.v0001.frame import (
     Heading,
     find_heading,
 )
+from deterministic_parser.schemas.text_flow import TextFlow
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Document, Text
+
+# The space above and below the content of each page, in points. The lines of a browser stand in it.
+MARGINS = (42, 36)
 
 
 class Parts(NamedTuple):
@@ -37,7 +42,9 @@ def split_document(document: Document) -> Parts:
     if heading is None:
         message = "The first page does not start with the title and the table"
         raise SchemaError(message)
-    left, right = map(heading.frame.place, (CLOSING_START, END))
+    frame = replace(heading.frame, flow=TextFlow.between(pages, MARGINS))
+    heading = heading._replace(frame=frame)
+    left, right = map(frame.place, (CLOSING_START, END))
     browser_lines.claim(document, left=left, right=right)
     return _split(heading, [line for page in pages for line in page.lines])
 

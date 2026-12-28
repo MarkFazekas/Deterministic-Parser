@@ -13,7 +13,7 @@ CHAIR, CUSHION = PLAIN.items
 CHAIR_NUMBERS = ("$40.00", "2", "$80.00")
 # The lines of a description that ends at the end of the first page, and of one that fills the second page.
 FULL_PAGE = ("Part\n" * 29).strip()
-WHOLE_PAGE = ("More\n" * 47).strip()
+WHOLE_PAGE = ("More\n" * 51).strip()
 
 
 def read_descriptions(invoice: ClassicInvoice) -> list[str | None]:
@@ -123,7 +123,7 @@ def test_item_that_is_taller_than_a_page(parts: tuple[str, ...]) -> None:
     ids=["short page", "no rest"],
 )
 def test_item_that_is_broken_without_a_reason(description: str, expected: list[str]) -> None:
-    changed = change_chair(*CHAIR_NUMBERS, description=description)
+    changed = replace(change_chair(*CHAIR_NUMBERS, description=description), room=40)
 
     assert list_leftovers(changed) == expected
 

@@ -64,7 +64,7 @@ def read(document: Document) -> None:
     if header is None:
         message = "The header of the table is missing"
         raise SchemaError(message)
-    frame = make_frame(header)
+    frame = make_frame(header, document.pages)
     parts = read_pages(document, frame, header)
     totals = find_totals(frame, parts.closing)
     is_foreign = document.is_foreign(list_possible_labels(frame, header, parts))

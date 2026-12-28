@@ -15,10 +15,6 @@ Distance = tuple[float, float]
 WRAPPED = (1.32, 0.14)
 # A text that somebody typed may have a few empty lines.
 MOST_LINES = 5
-# A page is only continued on the next one if its text comes this near to the end of the paper, and the text there
-# starts near its top.
-FULL_PAGE = 67
-PAGE_TOP = 8
 
 
 def is_at(distance: float, wanted: Distance) -> bool:
@@ -51,10 +47,11 @@ def take_run(
 
     A text can go on at the top of the next page, but only if its page is full.
     """
+    usual, _ = distance
     run = list(lines[:1])
     for before, after in pairwise(lines):
         is_near = is_multiple(frame.measure(before, after), distance, most_lines)
-        if not is_near and not _is_continued(frame, before, after):
+        if not is_near and not frame.goes_on(before, after, usual):
             break
         run.append(after)
     return run
@@ -65,18 +62,3 @@ def is_multiple(distance: float, line: Distance, most_lines: int) -> bool:
     usual, tolerance = line
     distances = [count * usual for count in range(1, most_lines + 1)]
     return any(is_at(distance, (each, tolerance)) for each in distances)
-
-
-def is_at_the_top(frame: Frame, line: Text) -> bool:
-    """Tells whether a line is at the top of its page."""
-    return line.top <= PAGE_TOP * frame.unit
-
-
-def is_at_a_break(frame: Frame, before: Text, after: Text) -> bool:
-    """Tells whether a line is on the page after that of another one, which is at the end of its page."""
-    is_full = before.bottom >= FULL_PAGE * frame.unit
-    return is_full and after.page == before.page + 1
-
-
-def _is_continued(frame: Frame, before: Text, after: Text) -> bool:
-    return is_at_the_top(frame, after) and is_at_a_break(frame, before, after)

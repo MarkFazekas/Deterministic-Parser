@@ -1,8 +1,10 @@
 """Knows the places of the layout, which are measured from the number of the page and in units of the usual font size."""
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, NamedTuple
+
+from deterministic_parser.schemas.text_flow import TextFlow
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -40,6 +42,8 @@ class Frame:
 
     left: float
     unit: float
+    # Nothing goes on at the next page until the places of all page numbers are known.
+    flow: TextFlow = field(default_factory=lambda: TextFlow({}))
 
     def place(self, distance: float) -> float:
         """Returns the place that lies this far from the left edge."""
@@ -80,11 +84,12 @@ class Frame:
         return (text.right - text.left) / self.unit
 
     def follows(self, before: Text, after: Text, *distances: float) -> bool:
-        """Tells whether a line stands one of these distances below another one, or at the top of the next page."""
+        """Tells whether a text can go on here: one of these distances below a line, or on the page after a full one."""
+        if not is_row_place(self, before, after, *distances):
+            return False
         if after.page == before.page:
-            return is_near(self.measure(before, after), distances)
-        is_next = after.page == before.page + 1
-        return is_next and is_near(after.top / self.unit, PAGE_TOPS)
+            return True
+        return self.flow.goes_on(before, after, max(distances) * self.unit)
 
     def is_wrapped(self, before: Text, after: Text, width: float) -> bool:
         """Tells whether a line can be the rest of the one above it, which had no space for the next word.
@@ -108,6 +113,14 @@ class Heading(NamedTuple):
 def is_near(distance: float, distances: Sequence[float]) -> bool:
     """Tells whether a distance is one of those of the layout."""
     return any(abs(distance - usual) <= SAME_DISTANCE for usual in distances)
+
+
+def is_row_place(frame: Frame, before: Text, after: Text, *distances: float) -> bool:
+    """Tells whether a row can stand here. Its cells say what it is, so it may start a page after one with room."""
+    if after.page == before.page:
+        return is_near(frame.measure(before, after), distances)
+    is_next = after.page == before.page + 1
+    return is_next and is_near(after.top / frame.unit, PAGE_TOPS)
 
 
 def find_heading(page: Text) -> Heading | None:

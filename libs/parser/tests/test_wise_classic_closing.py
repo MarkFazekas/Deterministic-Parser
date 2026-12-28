@@ -95,6 +95,13 @@ def test_more_text_at_the_end_is_a_leftover(extra: tuple[ExtraText, ...]) -> Non
 
 
 def test_text_on_the_page_after_short_terms() -> None:
-    terms = ("TERMS", "Pay soon.", None, "Stray")
+    terms = ("TERMS", *LONG_TERMS, None, "Stray")
+    changed = replace(PLAIN, terms=terms, bank=(), room=40)
 
-    assert list_leftovers(replace(PLAIN, terms=terms, bank=())) == ["Stray"]
+    assert list_leftovers(changed) == ["Stray"]
+
+
+def test_bank_details_that_had_space_before() -> None:
+    changed = replace(PLAIN, terms=("TERMS", *LONG_TERMS, None), room=100)
+
+    assert list_leftovers(changed) == [BANK_LABEL, *BANK_TEXT.split("\n")]

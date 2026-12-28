@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Text
+    from deterministic_parser.schemas.text_flow import TextFlow
 
 TOTAL_LINE = re.compile(r"Total \((?P<code>[A-Z]{3})\)")
 # From the amount of the total to its label.
@@ -46,10 +47,10 @@ class Row:
     label: list[Text] = field(default_factory=list)
 
 
-def find_total(lines: Sequence[Text]) -> Total:
+def find_total(lines: Sequence[Text], flow: TextFlow) -> Total:
     """Finds the total. Its amount and its label give the edges of the content."""
     pairs = enumerate(pairwise(lines))
-    candidates = [_understand_total(index, *pair) for index, pair in pairs]
+    candidates = [_understand_total(index, pair, flow) for index, pair in pairs]
     found = list(filter(None, candidates))
     if len(found) != 1:
         message = "The receipt does not have exactly one total"
@@ -82,15 +83,16 @@ def find_rows(frame: Frame, lines: Sequence[Text]) -> list[Row]:
     return rows
 
 
-def _understand_total(index: int, amount: Text, label: Text) -> Total | None:
+def _understand_total(index: int, lines: tuple[Text, Text], flow: TextFlow) -> Total | None:
+    amount, label = lines
     match = TOTAL_LINE.fullmatch(label.text)
     money = parse_money(amount.text)
     if match is None or money is None:
         return None
     currency = match["code"]
-    frame = Frame(label.left, amount.right, label.size)
+    frame = Frame(label.left, amount.right, label.size, flow)
     distance = measure_distance(amount, label)
-    is_beside = is_between(distance, TOTAL_DISTANCE) and amount.left > frame.second
+    is_beside = is_between(distance, TOTAL_DISTANCE) and _is_in_second_column(frame, amount)
     is_understood = currency in CODES and can_stand_for(money.symbol, currency)
     if not is_beside or not is_understood:
         return None
@@ -108,8 +110,12 @@ def _is_in_table(before: Text, line: Text, total: Total) -> bool:
 def _find_amount(frame: Frame, line: Text) -> Text | None:
     """Finds the amount, which ends at the right edge."""
     amount = line.cells[-1]
-    is_beside = amount.left > frame.second and frame.is_usual(amount)
+    is_beside = _is_in_second_column(frame, amount) and frame.is_usual(amount)
     return amount if is_beside and frame.is_same(amount.right, frame.right) else None
+
+
+def _is_in_second_column(frame: Frame, amount: Text) -> bool:
+    return amount.is_single and amount.left > frame.second
 
 
 def _is_new_row(before: Text | None, line: Text) -> bool:

@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, field
 
-from made_pdfs import PAGE_HEIGHT, draw_text, make_pdf
+from made_pdfs import PAGE_HEIGHT, draw_text, make_pdf, move_down
 from pdfminer.fontmetrics import FONT_METRICS
 
 Texts = tuple[str, ...]
@@ -16,11 +16,18 @@ RIGHTS = (457, 542)
 TOTAL_LABEL = 383
 LINE = 11.5
 HEADING = 17
+# The lowest baseline of a page, from its end.
+LAST_BASELINE = 28
+# The part of the space above a page that a browser does not scale.
+PAPER_MARGIN = 25.5
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class MadeInvoice:
-    """What an invoice shows; a new page starts at each `None`."""
+    """What an invoice shows; a new page starts at each `None`.
+
+    The first page stands so low that it is full where the second one starts.
+    """
 
     title: str = "Invoice"
     labels: Texts = ("INVOICE NUMBER", "DATE OF ISSUE", "DUE DATE", "BILLED TO", "FROM", "PURCHASE ORDER")
@@ -48,6 +55,10 @@ class MadeInvoice:
     unit_cost_right: float = 371
     # The size of the print, as in the dialog of a browser.
     scale: float = 1
+    # The space that is left at the end of the first page, in points.
+    room: float = 0
+    # The first baseline of the later pages. The space above it is scaled only in part.
+    next_top: float = 50
     # Text that a browser adds to every page, with `{number}` and `{count}` for the page number. It is never scaled.
     added: tuple[ExtraText, ...] = ()
 
@@ -56,9 +67,17 @@ class MadeInvoice:
 class _Pages:
     """The drawings of the pages so far."""
 
+    # The last baseline of a full page before it is scaled.
+    end: float
+    # The first baseline of a later page before it is scaled.
+    start: float
     drawings: list[bytes] = field(default_factory=lambda: [b""])
 
-    def add(self) -> None:
+    def add(self, last_baseline: float) -> None:
+        """Starts a page. The last line above it is at the end of its page, if that is the first one."""
+        if len(self.drawings) == 1:
+            distance = self.end - last_baseline
+            self.drawings[0] = move_down(self.drawings[0], distance)
         self.drawings.append(b"")
 
     def write(self, left: float, baseline: float, text: str, size: float = 10) -> None:
@@ -72,7 +91,10 @@ class _Pages:
 
 def make_invoice(invoice: MadeInvoice) -> bytes:
     """Draws an invoice."""
-    pages = _Pages()
+    paper_end = PAGE_HEIGHT - LAST_BASELINE - invoice.room
+    # A smaller print has the same margin of the paper.
+    margin = PAPER_MARGIN / invoice.scale - PAPER_MARGIN
+    pages = _Pages(paper_end / invoice.scale, invoice.next_top + margin)
     for extra in invoice.extra:
         pages.write(*extra)
     baseline = _write_top(pages, invoice)
@@ -120,9 +142,9 @@ def _write_items(pages: _Pages, invoice: MadeInvoice, baseline: float) -> float:
     baseline += 28
     for item in invoice.items:
         if item is None:
-            pages.add()
-            _write_row(pages, 50, invoice.header, invoice.unit_cost_right)
-            baseline = 78
+            pages.add(baseline - 13.5)
+            _write_row(pages, pages.start, invoice.header, invoice.unit_cost_right)
+            baseline = pages.start + HEADING + 11
         else:
             # A line that continues the item above it is nearer.
             baseline -= 3 if len(item) == 1 else 0
@@ -157,6 +179,9 @@ def _write_block(pages: _Pages, baseline: float, lines: Lines) -> float:
     """Writes a label and the text below it."""
     if not lines:
         return baseline
+    if lines[0] is None:
+        pages.add(baseline - 30 - LINE)
+        return _write_block(pages, pages.start, lines[1:])
     label, *text = lines
     left = LEFTS[0]
     _write_lines(pages, left, baseline, (label,))
@@ -167,8 +192,8 @@ def _write_lines(pages: _Pages, left: float, baseline: float, lines: Lines) -> f
     """Writes lines and returns the place of the next one."""
     for line in lines:
         if line is None:
-            pages.add()
-            baseline = 50
+            pages.add(baseline - LINE)
+            baseline = pages.start
         else:
             pages.write(left, baseline, line)
             baseline += LINE

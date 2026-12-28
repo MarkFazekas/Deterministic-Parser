@@ -90,6 +90,12 @@ def test_page_may_start_with_any_part_of_the_totals(part: str) -> None:
     assert "vat_notes" in {text.name for text in answer.variable_texts}
 
 
+def test_notes_after_a_page_with_room_are_leftovers() -> None:
+    changed = vary(page_breaks=("notes",), notes=("* Paid",), room=80)
+
+    assert list_leftovers(changed) == ["* Paid"]
+
+
 def test_item_broken_over_pages_is_incomplete() -> None:
     assert "Discount (KITE)" in list_leftovers(vary(rows=(KITE, PAGE_BREAK, DISCOUNT)))
 
