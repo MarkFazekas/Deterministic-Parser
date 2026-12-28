@@ -2,7 +2,7 @@
 
 Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all operations.
 
-Issues are public. Describe a problem with a real invoice in general terms or with a sanitised recreation; never attach the file or quote personal data from it.
+Describe a problem with a real invoice in general terms or with a sanitised recreation; never attach the file or quote personal data from it.
 
 ## Conventions
 

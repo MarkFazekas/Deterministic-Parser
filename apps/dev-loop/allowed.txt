@@ -1,4 +1,4 @@
-# Texts that may be public although they occur in an original: generic labels, names of issuing companies whose design
+# Texts that may be in the repository although they occur in an original: generic labels, names of issuing companies whose design
 # we copy, the fixed text of a design, and ordinary words. One text per line; case and punctuation do not matter.
 # Texts of one template belong into `allowed.txt` in the folder of its version instead.
 # Never add a name, an address, a number or a description that belongs to a person or a customer.

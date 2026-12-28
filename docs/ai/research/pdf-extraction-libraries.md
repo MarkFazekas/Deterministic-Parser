@@ -73,7 +73,7 @@ pdf-oxide has published 87 PyPI releases since November 2025. It is worth anothe
 
 ### PyMuPDF licence
 
-PyMuPDF is offered under AGPL or a commercial licence from Artifex ([docs][mupdf-about]). A public repo does not settle the matter by itself:
+PyMuPDF is offered under AGPL or a commercial licence from Artifex ([docs][mupdf-about]). What to know:
 
 - Distributing a work based on it generally means licensing the whole work under AGPL-compatible terms ([sections 5 and 6][agpl]).
 - Section 13 requires a **modified** version to offer its source to users who interact with it over a network ([text][agpl]). A hosted parser built on PyMuPDF could be treated as one, so a later closed service would be at risk.
