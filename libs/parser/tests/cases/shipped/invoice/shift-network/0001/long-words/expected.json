@@ -1,0 +1,59 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "shift-network",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "Number0001Number0002Number0003Number00\n04Number0005Number0006Number0007Number\n0008Number0009Number0010Number0011Numb\ner0012",
+    "issue_date": "2027-09-22",
+    "due_date": "2027-09-23",
+    "seller": "Seller0001Seller0002Seller0003Seller0004Seller0005Seller0006Seller0007Seller0008Seller0009Seller0010Seller0011Seller\n0012Seller0013Seller0014Seller0015Seller0016Seller0017Seller0018Seller0019Seller0020Seller0021Seller0022Seller0023\nSeller0024Seller0025Seller0026Seller0027Seller0028Seller0029Seller0030\nStreet0001Street0002Street0003Street0004Street0005Street0006Street0007Street0008Street0009Street0010Street00\n11Street0012Street0013Street0014Street0015Street0016Street0017Street0018Street0019Street0020Street0021Street\n0022Street0023Street0024Street0025Street0026Street0027Street0028Street0029Street0030\nSample City",
+    "buyer": "Client0001Client0002Client0003Client0004Client0005Client0006Client0007Client0008Client0009Client0010Client0011Clie\nnt0012Client0013Client0014Client0015Client0016Client0017Client0018Client0019Client0020Client0021Client0022Client00\n23Client0024Client0025Client0026Client0027Client0028Client0029Client0030\nAvenue0001Avenue0002Avenue0003Avenue0004Avenue0005Avenue0006Avenue0007Avenue0008Avenue0009Avenue0\n010Avenue0011Avenue0012Avenue0013Avenue0014Avenue0015Avenue0016Avenue0017Avenue0018Avenue0019Aven\nue0020Avenue0021Avenue0022Avenue0023Avenue0024Avenue0025Avenue0026Avenue0027Avenue0028Avenue0029A\nvenue0030\nTest Springs",
+    "items": [
+      {
+        "quantity": "999999999.999999",
+        "description": "Code0001Code0002Code0003C\node0004Code0005Code0006Cod\ne0007Code0008Code0009Code0\n010Code0011Code0012Code001\n3Code0014Code0015Code0016\nCode0017Code0018Code0019C\node0020 -\n$999,999,999,999.999999 -\nCourse0001Course0002Course0\n003Course0004Course0005Cour\nse0006Course0007Course0008C\nourse0009Course0010Course00\n11Course0012Course0013Cours\ne0014Course0015Course0016Co\nurse0017Course0018Course001\n9Course0020Course0021Course\n0022Course0023Course0024Cou\nrse0025Course0026Course0027\nCourse0028Course0029Course0\n030Course0031Course0032Cour\nse0033Course0034Course0035C\nourse0036Course0037Course00\n38Course0039Course0040",
+        "unit_price": "999999999999.999999",
+        "total": "999999999999998999000.00"
+      },
+      {
+        "quantity": "999999999.999999",
+        "description": "SPRING -\n-$999,999,999,999.999999",
+        "unit_price": "-999999999999.999999",
+        "total": "-999999999999998999000.00"
+      }
+    ],
+    "total": "0.00",
+    "payments": [
+      {
+        "payment_date": "2027-09-22",
+        "description": "Method0001Method0002Method0003Method0004Method000\n5Method0006Method0007Method0008Method0009Method00\n10Method0011Method0012Method0013Method0014Method0\n015Method0016Method0017Method0018Method0019Method\n0020Method0021Method0022Method0023Method0024Metho\nd0025Method0026Method0027Method0028Method0029Meth\nod0030",
+        "amount": "-876543210987.65"
+      }
+    ],
+    "total_payments": "-876543210987.65",
+    "payments_due": [
+      {
+        "due_date": "2027-09-23",
+        "status": "Current",
+        "amount": "876543210987.65"
+      }
+    ],
+    "outstanding_balance": "876543210987.65",
+    "balance_due": "876543210987.65",
+    "access_url": "https://access0001access0002access0003access0004access0005access0006access0007access0008access0\n009access0010access0011access0012access0013access0014access0015access0016access0017access0018\naccess0019access0020.example.com",
+    "offers_url": "https://offers0001offers0002offers0003offers0004offers0005offers0006offers0007offers0008offers0009offers001\n0offers0011offers0012offers0013offers0014offers0015offers0016offers0017offers0018offers0019offers0020.exa\nmple.com",
+    "contact_email": "help@mail0001mail0002mail0003mail0004mail0005mail0006mail0007mail0008mail0009mail0010mail0011mail\n0012mail0013mail0014mail0015mail0016mail0017mail0018mail0019mail0020mail0021mail0022mail0023mail00\n24mail0025mail0026mail0027mail0028mail0029mail0030.example.com",
+    "contact_phone": "55500015550002555000355500045550005555000655500075550008555000955500105550011555001255500\n135550014555001555500165550017555001855500195550020",
+    "currency_symbol": "$"
+  },
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"$\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 1
+    }
+  ]
+}
