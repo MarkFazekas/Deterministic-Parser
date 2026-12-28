@@ -93,6 +93,7 @@ Purchased Date
 Qty Unit price (excl. tax) Amount (excl. tax)
 Qty Unit Price Tax Amount
 Questions about this payment? Contact
+RAM, GB
 Receipt Number
 Reference Number
 Reverse Charge
@@ -141,7 +142,6 @@ VAT Number
 VAT Rate
 Visa
 XML electronic
-
 # The fixed texts of invoice/elopage, partly German
 # cspell:disable -- German has no dictionary here
 Payment provider and licensed reseller of
@@ -191,7 +191,6 @@ Pos Description Qty Net unit price Vat Gross unit price Total gross
 Pos Bezeichnung Anz. Stückpreis Netto USt. Stückpreis Brutto Bruttopreis
 Total Vat Subtotal Net VAT
 Gesamt USt. Nettosumme USt.
-
 # The same texts where one follows the other on the page or in a list of fields
 Invoice Invoice No INV Invoice Date
 Invoice No Customer ID Customer email
@@ -215,7 +214,6 @@ Ltd Tax
 Value EUR
 Montag Mai
 # cspell:enable
-
 file b6772a727634de321461203567c6ceb73c9bea249ac7452e3ec30e127e6a31ab Tinos of the footer of invoice/elopage, SIL Open Font License
 yellow
 file 88666354e5aa7df02f43011a01b5e31c1c64df3a9bab166afeed6b6801448e7d Inter 3.19 Medium, SIL Open Font License
@@ -223,7 +221,6 @@ file addfdbb7a67ec650612b690f3f9c2bdf6b2b6620fee3e97c6a97c2a20a5ceffe Inter 3.19
 file 7504b70298f752f85fc47ac46a9240f9ec693cc7b68ecd04e3cb825af21d82a4 Inter 3.19 SemiBold, SIL Open Font License
 file 3d5d1d924d867eb138f7ab9276b9177fc9c0715008e92ccfe60720c393b69991 Arimo 1.33 Bold with kerning, SIL Open Font License
 file c8d7059ed77d794ae71624eb6162b047f0292b5d20ca4575c71abe332405c160 Arimo 1.33 Regular with kerning, SIL Open Font License
-
 # The fixed texts of invoice/digistore24, also in the order in which they are printed
 Digistore24
 Digistore24 Invoice
@@ -251,7 +248,6 @@ Amount USD Discount USD
 USD Tax USD Total USD
 file 98abbe9bc17790cdb18f62a87ac9da2632457c2d3a404e072d1639ef78d52676 DejaVu Sans 2.37, Bitstream Vera licence
 file 282dae8aae4a67c5cb8e75996672ec2c5248a384de850c5cdbe9c29bccb4f076 DejaVu Sans Bold 2.37, Bitstream Vera licence
-
 # The licence of that font
 Gnome Foundation
 Foundation
