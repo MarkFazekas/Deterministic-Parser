@@ -132,7 +132,9 @@ def _read_row(cells: Cells) -> RowAmounts:
 def _read_rate(cells: Cells) -> RateAmounts:
     printed_rate = cells.get(RATE)
     rate = _expect(parse_rate(printed_rate.text)) if printed_rate else ZERO
-    return RateAmounts(rate, net=_read_amount(cells[NET]), vat=_read_amount(cells[VAT]))
+    net_sum = _read_amount(cells[NET])
+    vat_sum = _read_amount(cells[VAT])
+    return RateAmounts(rate, net_sum, vat_sum)
 
 
 def _read_amount(cell: Block) -> Decimal:
