@@ -25,7 +25,7 @@ def check(first_page: Text) -> bool:
     return first_page.find_words("Acme Ltd") is not None
 ```
 
-It answers whether the file might be of this layout. It sees the first page that has text. Be generous: a wrong yes costs one parse, a wrong no loses the document. If the layout exists in several languages, do not rely on one wording. `check.py` runs for every file of the document type, so keep it fast and do not import `schema.py` or Pydantic in it.
+It answers whether the file might be of this layout. It sees the first page that has text. Be generous: a wrong yes costs one parse, a wrong no loses the document. If the layout exists in several languages, do not rely on one wording. Be specific too: the schema must not read a test PDF of another schema completely, and the tests check that. `check.py` runs for every file of the document type, so keep it fast and do not import `schema.py` or Pydantic in it.
 
 `document_type.py` has the same check for the whole type, as `DOCUMENT_TYPE = DocumentType(model=Invoice, check=check)`. A file may belong to several types.
 
@@ -154,7 +154,7 @@ The tiny schema of [River Bank](../../../tests/tiny_schemas/bank_statement/river
 - Never claim "everything else" as variable text. It would hide what the schema does not understand.
 - Start a row only if it has all the parts that the layout always prints. A lone number in the column of the amounts is no item.
 - Look at every document that you have before you write. Designs that differ in structure are two versions, each with a schema of its own; other wordings are not.
-- Read a number, a code or a date only in the form that the layout prints, with `convert`: an invoice number, for example, has a digit and no space. A date such as 03/04/2026 has the one order of its layout.
+- Read a number, a code or a date only in the form that the layout prints, with `convert`: an invoice number, for example, has a digit and no space, and is never a date. A date such as 03/04/2026 has the one order of its layout.
 - Where a layout prints the same fact twice, such as a title and the labels of the totals, or the header and a table of payments, compare them. A contradiction is at least a warning: real documents have amounts that do not add up. If it leaves open what a text means, that text stays a leftover.
 - If the documents do not prove what a label means, for example because its amount is always zero, give it a field of its own name.
 - Names, addresses and legal texts of the issuer change. Return them as data or variable text, and compare with a fixed text only what identifies the layout.

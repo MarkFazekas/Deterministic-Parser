@@ -12,7 +12,7 @@ You coordinate; builders follow [builder.md](builder.md). Keep `batch.md` in the
 
 ## Steps
 
-1. **Parse.** `npm run -s dev-loop -- parse <folder>` runs the parser's CLI over the folder and sorts the files by status; repeat it until nothing is left. It prints the counts, and names the file `statuses.md` that lists what is not complete. For one file by hand, `uv run deterministic-parser parse <file>` prints the result, and its [exit code](../../../README.md#run-the-parser) is the status. Run the command again after step 2: then `statuses.md` also counts by layout.
+1. **Parse.** `npm run -s dev-loop -- parse <folder>` runs the parser's CLI over the folder and sorts the files by status; repeat it until nothing is left. It prints the counts by status, schema and reason, and names the file `statuses.md` that lists what is not complete. The [README](../../../README.md#run-the-parser) tells how to parse one file by hand. Run the command again after step 2: then `statuses.md` also counts by layout.
 
    | Status                                | What it means for the loop                                                                                     |
    | ------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -22,7 +22,7 @@ You coordinate; builders follow [builder.md](builder.md). Keep `batch.md` in the
    | `ambiguous`                           | Two schemas overlap; make the wrong one stricter                                                               |
    | `no readable text`, `unreadable file` | Set aside                                                                                                      |
 
-   An `incomplete` file whose layout has no schema yet, usually with leftovers all over the page, only passed the generous check of another schema. Treat it as `unknown layout`.
+   An `incomplete` file whose layout has no schema yet, usually with leftovers all over the page, only passed the generous check of another schema. Treat it as `unknown layout`. Of the unreadable files, set aside only those with the reason `empty`, `not_a_pdf`, `encrypted` or `damaged`. Every other reason is a limit, a file that cannot be opened or a fault of the parser: parse the file alone with a higher limit, or open an issue.
 
    Done when the command prints the counts and `batch.md` has them.
 
@@ -32,7 +32,7 @@ You coordinate; builders follow [builder.md](builder.md). Keep `batch.md` in the
 
 4. **Switch on the push check.** Run `git config core.hooksPath .githooks` before the first build. It applies to every worktree of this clone, and a push then fails when the [privacy check](#privacy-review) does. Done when `git config core.hooksPath` prints `.githooks`.
 
-5. **Build.** Give each layout to one sub-agent with the path of its file in `layouts/` and the path of `builder.md`. At most 2 or 3 build at the same time, each in its own worktree, one pull request for each layout. Another sub-agent reviews each pull request with fresh eyes, also by the [privacy review](#privacy-review), and the builder corrects it. The template and the schema of a layout are two pull requests: once the template is on `main`, the schema is built by [parser-builder.md](parser-builder.md) and reviewed by [parser-reviewer.md](parser-reviewer.md). The loop ends with reviewed pull requests; merge only if the user who runs it asks for that. Every new template changes the same lines of the registration, so merge one after the other and update the next branch in between. Done when each layout has a reviewed pull request with green CI, or a reason why not.
+5. **Build.** Give each layout to one sub-agent with the path of its file in `layouts/` and the path of `builder.md`. At most 2 or 3 build at the same time, each in its own worktree, one pull request for each layout. Another sub-agent reviews each pull request with fresh eyes, also by the [privacy review](#privacy-review), and the builder corrects it. The template and the schema of a layout are two pull requests, and the schema needs the template on `main`. A layout whose template is there goes directly to [parser-builder.md](parser-builder.md), and its review follows [parser-reviewer.md](parser-reviewer.md). Without permission to merge, the batch ends with the templates: note "schema open" in `batch.md`, and the next run continues there. The loop ends with reviewed pull requests; merge only if the user who runs it asks for that. Every new template changes the same lines of the registration, so merge one after the other and update the next branch in between. Done when each layout has a reviewed pull request with green CI, for its schema or for a template with "schema open", or a reason why not.
 
 6. **Report.** Write to the owner, in the owner's language, on one page: finished, already covered, not finished or set aside with the reason, time and questions for each layout, and the [questions](#questions).
 

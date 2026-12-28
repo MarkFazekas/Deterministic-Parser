@@ -12,11 +12,14 @@ export function layoutOf({ files }: Pick<ParsedOriginal, 'files'>, layouts: Layo
   return files.map((file) => layouts.get(file)).find((layout) => layout !== undefined) ?? noLayout;
 }
 
-/** How many originals have each status, by schema. Shows nothing of an original. */
+/** How many originals have each status, by schema and reason. Shows nothing of an original. */
 export function countStatuses(parsed: readonly ParsedOriginal[]): string {
-  const groups = Map.groupBy(parsed, ({ answer }) => `${answer.status} | ${nameSchema(answer)}`);
+  const groups = Map.groupBy(
+    parsed,
+    ({ answer }) => `${answer.status} | ${nameSchema(answer)} | ${nameReason(answer)}`,
+  );
   return table(
-    ['Status', 'Schema', 'Originals'],
+    ['Status', 'Schema', 'Reason', 'Originals'],
     sortBySize(groups).map(([key, members]) => [key, members.length]),
   );
 }
@@ -42,12 +45,13 @@ export function describeStatuses(parsed: readonly ParsedOriginal[], layouts: Lay
     '## Not complete',
     '',
     table(
-      ['Original', 'Layout', 'Status', 'Schema', 'Leftovers', 'Files'],
+      ['Original', 'Layout', 'Status', 'Schema', 'Reason', 'Leftovers', 'Files'],
       unfinished.map((original) => [
         original.id,
         layoutOf(original, layouts),
         original.answer.status,
         nameSchema(original.answer),
+        nameReason(original.answer),
         original.answer.leftovers?.length ?? 0,
         original.files.join(', ').replaceAll('|', '/'),
       ]),
@@ -58,6 +62,13 @@ export function describeStatuses(parsed: readonly ParsedOriginal[], layouts: Lay
 
 function nameSchema({ schema_version: schema }: ParserAnswer): string {
   return schema === null ? '' : `${schema.document_type}/${schema.name}/${schema.version}`;
+}
+
+/** Only the class of an error, such as `KeyError`, because its message can hold a text of the document. */
+function nameReason({ reason, failure }: ParserAnswer): string {
+  const problem =
+    typeof failure === 'string' ? (/^\w+(?=:)/.exec(failure)?.[0] ?? 'does not fit the output model') : '';
+  return reason ?? problem;
 }
 
 function sortBySize(groups: ReadonlyMap<string, readonly ParsedOriginal[]>): [string, readonly ParsedOriginal[]][] {
