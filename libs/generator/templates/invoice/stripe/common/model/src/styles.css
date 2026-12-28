@@ -117,9 +117,13 @@ h2 {
 
 .parties {
   display: grid;
-  grid-template-columns: 40% 30% 30%;
+  grid-template-columns: 40% 1fr;
   align-items: start;
   margin-top: 15pt;
+}
+
+.with-delivery {
+  grid-template-columns: 40% 30% 30%;
 }
 
 .parties > div {

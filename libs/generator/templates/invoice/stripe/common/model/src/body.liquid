@@ -16,7 +16,7 @@
     <p class="logo-name">{{ sellerName }}</p>
     {%- endif %}
   </header>
-  <div class="parties">
+  <div class="parties{% if shipTo != blank %} with-delivery{% endif %}">
     <div>
       {%- if sellerName != blank %}
       <p class="name">{{ sellerName }}{% if sellerHandle != blank %} <span class="handle">{{ sellerHandle }}</span>{% endif %}</p>

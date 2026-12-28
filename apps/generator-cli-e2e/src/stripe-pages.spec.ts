@@ -44,3 +44,16 @@ for (const version of ['0001', '0002']) {
     expect(await renderItems(version, 100, testInfo.outputPath('100'))).toEqual(expectedBlocks(100));
   });
 }
+
+test('a long email address of the buyer stays on one line without a delivery address', async ({}, testInfo) => {
+  const clientEmail = 'accounts.payable.department@northfield.example.com';
+  const document = { ...base, template: 'invoice/stripe/0002', clientEmail };
+  const [alone = ''] = await renderPages(document, testInfo.outputPath('alone'));
+  const [beside = ''] = await renderPages(
+    { ...document, shipTo: 'Northfield Warehouse' },
+    testInfo.outputPath('beside'),
+  );
+
+  expect(alone).toContain(clientEmail);
+  expect(beside).not.toContain(clientEmail);
+});
