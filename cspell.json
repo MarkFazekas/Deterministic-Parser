@@ -4,7 +4,14 @@
   "files": ["**"],
   "enableGlobDot": true,
   "useGitignore": true,
-  "ignorePaths": [".git", "/LICENSE", "package-lock.json", "uv.lock", "whitelist.txt"],
+  "ignorePaths": [
+    ".git",
+    "/LICENSE",
+    "package-lock.json",
+    "uv.lock",
+    "whitelist.txt",
+    "libs/parser/tests/cases/**/expected.json"
+  ],
   "words": [
     "acro",
     "annot",
@@ -46,6 +53,7 @@
     "filterwarnings",
     "findresource",
     "flate",
+    "fontmetrics",
     "fontsize",
     "forloop",
     "fpdf",
@@ -121,6 +129,7 @@
     "roboto",
     "rowspan",
     "rsrcmgr",
+    "scaleb",
     "segoe",
     "selawik",
     "setrlimit",
