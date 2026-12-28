@@ -1,0 +1,88 @@
+{
+  "name": "parser-ui",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/parser-ui/src",
+  "projectType": "application",
+  "prefix": "parser",
+  "tags": ["type:parser-app"],
+  "implicitDependencies": ["parser-api"],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/parser-ui",
+        "browser": "apps/parser-ui/src/main.ts",
+        "index": "apps/parser-ui/src/index.html",
+        "tsConfig": "apps/parser-ui/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [{ "glob": "**/*", "input": "apps/parser-ui/public" }],
+        "styles": ["apps/parser-ui/src/styles.scss"]
+      },
+      "configurations": {
+        "production": {
+          "outputHashing": "all",
+          "budgets": [
+            { "type": "initial", "maximumWarning": "300kB", "maximumError": "400kB" },
+            { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+          ]
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular/build:dev-server",
+      "continuous": true,
+      "options": { "buildTarget": "parser-ui:build:development" }
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "cache": true,
+      "inputs": ["default", "^default"],
+      "options": {
+        "buildTarget": "parser-ui:build:development",
+        "tsConfig": "apps/parser-ui/tsconfig.spec.json",
+        "watch": false,
+        "coverage": true,
+        "coverageInclude": ["apps/parser-ui/src/**/*.ts"],
+        "coverageThresholds": { "statements": 95, "branches": 95, "functions": 95, "lines": 95 }
+      }
+    },
+    "describe-api": {
+      "executor": "nx:run-commands",
+      "options": {
+        "parallel": false,
+        "commands": [
+          "mkdir -p dist/{projectRoot}-api",
+          "uv run --locked deterministic-parser-api openapi > dist/{projectRoot}-api/openapi.json"
+        ]
+      }
+    },
+    "api-types": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["describe-api"],
+      "options": {
+        "command": "openapi-typescript dist/{projectRoot}-api/openapi.json -o {projectRoot}/src/app/parser-server/service-api.d.ts"
+      }
+    },
+    "check-api-types": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["describe-api"],
+      "options": {
+        "command": "openapi-typescript dist/{projectRoot}-api/openapi.json -o {projectRoot}/src/app/parser-server/service-api.d.ts --check"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["check-api-types"],
+      "options": {
+        "commands": ["ngc -p {projectRoot}/tsconfig.app.json", "ngc -p {projectRoot}/tsconfig.spec.json"]
+      }
+    }
+  }
+}

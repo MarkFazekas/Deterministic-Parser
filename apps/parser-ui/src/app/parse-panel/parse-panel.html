@@ -1,0 +1,22 @@
+<section class="panel" aria-labelledby="pdf-heading" [class.dragging]="isDragging()">
+  <h2 id="pdf-heading" class="heading">Your PDF</h2>
+  <button matButton="filled" type="button" aria-describedby="pdf-hint" (click)="picker.click()">Choose a PDF</button>
+  <input #picker hidden type="file" accept=".pdf,application/pdf" aria-label="PDF to parse" (change)="choose(picker)" />
+  <p id="pdf-hint" class="hint">
+    Or drop it anywhere on this page. @if (server.address(); as address) { It is sent to {{ address }} at once. } @else
+    { It is sent to your server at once, so enter the address of the server first. }
+  </p>
+  <div class="report" role="status" [class.problem]="report()?.isProblem">
+    @if (report(); as shown) { @if (shown.fileName) {
+    <p class="file">{{ shown.fileName }}</p>
+    }
+    <p class="title">{{ shown.title }}</p>
+    <p class="explanation">{{ shown.explanation }}</p>
+    @for (schema of shown.schemas; track $index) {
+    <p class="schema">Schema: <strong>{{ schema }}</strong></p>
+    } }
+  </div>
+  @if (report(); as shown) { @if (shown.json !== undefined) {
+  <button class="download" matButton="outlined" type="button" (click)="download(shown)">Download the JSON</button>
+  } }
+</section>

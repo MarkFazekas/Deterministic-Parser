@@ -7,6 +7,7 @@ on:
     paths:
       - apps/site/**
       - apps/generator-ui/**
+      - apps/parser-ui/**
       - libs/generator/**
       - package.json
       - package-lock.json
@@ -35,10 +36,14 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      # For the tests of the parser page, which run the parser service.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
       - run: npm ci
       - uses: ./.github/actions/install-chromium
       # Builds the site too, so that what is published is exactly what was tested.
-      - run: npx nx e2e generator-ui-e2e
+      - run: npx nx run-many -t e2e --projects=generator-ui-e2e,parser-ui-e2e
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist/apps/site

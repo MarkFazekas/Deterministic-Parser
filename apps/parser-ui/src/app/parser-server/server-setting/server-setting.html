@@ -1,0 +1,28 @@
+<section class="panel" aria-labelledby="server-heading">
+  <h2 id="server-heading" class="heading">Your server</h2>
+  <form class="form" (submit)="connect($event, field.value)">
+    <label class="label" for="server-address">Address of your parser server</label>
+    <input
+      #field
+      id="server-address"
+      class="field"
+      type="text"
+      inputmode="url"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      placeholder="http://localhost:4281"
+      aria-describedby="server-status server-hint"
+      [value]="server.address()"
+    />
+    <button matButton="outlined" type="submit">Connect</button>
+    @if (server.address()) {
+    <button matButton type="button" (click)="remove(field)">Remove</button>
+    }
+  </form>
+  <p id="server-status" class="note" role="status" [class.problem]="isProblem()">{{ message() }}</p>
+  <p id="server-hint" class="hint">
+    Start the parser service of this project on your computer and enter its address. Your browser may ask you to allow
+    access to your own computer or network, and Safari may refuse it. The browser keeps the address and nothing else.
+  </p>
+</section>

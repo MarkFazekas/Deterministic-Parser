@@ -1,0 +1,16 @@
+.page {
+  box-sizing: border-box;
+  max-width: 45rem;
+  padding: 2rem 1rem;
+  margin: 0 auto;
+}
+
+.heading {
+  margin: 0 0 0.5rem;
+  font: var(--mat-sys-headline-large);
+}
+
+.introduction {
+  margin: 0 0 2rem;
+  color: var(--mat-sys-on-surface-variant);
+}
