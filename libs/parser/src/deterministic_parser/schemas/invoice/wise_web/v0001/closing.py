@@ -62,11 +62,15 @@ def read_closing(document: Document, closing: Closing, total: Total, *, is_forei
     if start is None:
         return
     if document.label_by_place(below.lines[start], BANK_DETAILS):
-        text = _take_text(below.list_details(start))
-        left = closing.table.header.left
-        parts = [_drop_right_cells(line, closing) for line in text]
-        details = [line for part in parts for line in take_lines(part, left)]
-        document.data.read("bank_details", *drop_crowded(details))
+        details = _take_details(closing, below.list_details(start))
+        document.data.read("bank_details", *details)
+
+
+def _take_details(closing: Closing, lines: Sequence[Text]) -> list[Text]:
+    table = closing.table
+    parts = [_drop_right_cells(line, closing) for line in _take_text(lines)]
+    details = [line for part in parts for line in take_lines(part, table.header.left)]
+    return drop_crowded(table.take_connected(details))
 
 
 def _find_below(closing: Closing, total_line: Text, lines: Sequence[Text]) -> Below:
@@ -121,7 +125,8 @@ def _read_terms(
     # Where the label of the bank details does not follow, only what is near belongs to the terms for certain.
     above = (labels + terms)[-1]
     terms += rest if is_complete else _take_near_lines(rest, above)
-    document.data.read("terms", *drop_crowded(terms))
+    _, *connected = closing.table.take_connected(labels + terms)
+    document.data.read("terms", *drop_crowded(connected))
 
 
 def _is_label_distance(distance: float) -> bool:
@@ -129,7 +134,7 @@ def _is_label_distance(distance: float) -> bool:
 
 
 def _take_near_lines(lines: Sequence[Text], above: Text) -> list[Text]:
-    """Takes the lines until the first large gap. The first line on a new page has no gap."""
+    """Takes the lines until the first large gap. The first line on a new page is not left out here."""
     near: list[Text] = []
     for line in lines:
         distance = measure_distance(above, line)

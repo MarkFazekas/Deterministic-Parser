@@ -10,6 +10,7 @@ from wise_web import PLAIN, list_leftovers, read_complete, read_fields, read_inc
 
 CHAIR = ("Garden chair", "40", "2", "80")
 CUSHION = ("Cushion", "12.5", "1", "12.5")
+LONG_TERMS = ("TERMS", *("Pay soon.",) * 20)
 
 
 def test_plain_invoice_has_no_warning() -> None:
@@ -99,6 +100,22 @@ def test_item_over_two_pages() -> None:
         {"description": "Garden chair\nwith a red\ncushion", "unit_cost": "40", "quantity": "2", "amount": "80"},
         {"description": "Cushion", "unit_cost": "12.5", "quantity": "1", "amount": "12.5"},
     ]
+
+
+@pytest.mark.parametrize(
+    ("changed", "leftover"),
+    [
+        (replace(PLAIN, items=(CHAIR, None, ("in red",), CUSHION)), "in red"),
+        (replace(PLAIN, buyer=("Sample Buyer Inc.", None, "Copy")), "Copy"),
+        (replace(PLAIN, terms=(*LONG_TERMS, None, "Pay in full.")), "Pay in full."),
+        (replace(PLAIN, terms=(*LONG_TERMS, None, "Pay in full."), bank=()), "Pay in full."),
+        (replace(PLAIN, bank=("BANK ACCOUNT DETAILS", "Example Bank", None, "Paid")), "Paid"),
+    ],
+    ids=["description", "buyer", "terms", "last terms", "bank details"],
+)
+def test_text_on_the_page_after_one_with_room(changed: MadeInvoice, leftover: str) -> None:
+    assert list_leftovers(replace(changed, room=40)) == [leftover]
+    assert read_complete(replace(changed, room=11))
 
 
 def test_item_without_a_description() -> None:
