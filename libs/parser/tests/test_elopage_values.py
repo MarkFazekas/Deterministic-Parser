@@ -92,9 +92,9 @@ def test_unclear_date_is_a_leftover(printed: str) -> None:
         "time updated February 05, 2031 25:31",
         "time updated February 05, 2031",
         "created February 05, 2031 10:31",
-        # spell-checker:disable-next-line
+        # spell-checker:disable-next-line -- the layout is also printed in German
         "time updated Montag, 05. Februar 2031, 10:31 Uhr",
-        # spell-checker:disable-next-line
+        # spell-checker:disable-next-line -- the layout is also printed in German
         "time updated Montag, 35. Februar 2031, 10:31 Uhr",
     ],
 )
