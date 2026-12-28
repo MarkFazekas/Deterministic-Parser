@@ -5,7 +5,7 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Label, SchemaError
-from deterministic_parser.schemas.currencies import CODES
+from deterministic_parser.schemas.currencies import CODES, THREE_DECIMALS
 from deterministic_parser.schemas.money import parse_money
 from deterministic_parser.schemas.transaction_statement.card_payment.v0001.dates import parse_date
 from deterministic_parser.schemas.transaction_statement.card_payment.v0001.frame import (
@@ -14,6 +14,7 @@ from deterministic_parser.schemas.transaction_statement.card_payment.v0001.frame
     DESCRIPTION_END,
     LINE_DISTANCE,
     MARGIN,
+    claim_label,
     is_near,
     is_wrapped,
 )
@@ -45,8 +46,13 @@ HEADER_DISTANCE = 3.1
 ROW_DISTANCE = 3.2
 # A line that starts like this has a label, also if nobody knows it.
 SOME_LABEL = r"^[^:]{1,40}:(?=\s|$)"
-# The digits of a card, of which some may be masked.
-CARD_DIGITS = "[0-9*\u2022xX][0-9*\u2022xX. -]{6,}"
+# The first six and the last four digits of a card with stars between them, or all of its 12 to 19 digits.
+CARD_DIGITS = r"[0-9]{6}\*{2,9}[0-9]{4}|[0-9]{12,19}"
+# The digits may stand in groups.
+GROUP_GAP = r"(?<=[0-9*])[ -](?=[0-9*])"
+# The decimals and the currency code at the end of an amount.
+USUAL_END = r"[.][0-9]{2}\s[A-Z]{3}$"
+THREE_DECIMALS_END = r"[.][0-9]{3}\s[A-Z]{3}$"
 
 
 class Table(NamedTuple):
@@ -85,21 +91,22 @@ def read_title(document: Document, frame: Frame, header: Text, above: Text) -> b
     if above.page != header.page or not is_near(above, header, HEADER_DISTANCE):
         return False
     is_heading = frame.is_large(above) and frame.is_in(above, MARGIN)
-    return is_heading and document.label_by_place(above, HEADING)
+    return is_heading and claim_label(document, above, HEADING)
 
 
 def read_transaction(document: Document, frame: Frame, table: Table, account_currency: str) -> None:
     """Reads the header and the row, which may continue on the next page below a repeated header."""
     lines = _drop_repeated_headers(document, table)
     day, description, amount = table.header.cells
-    if document.label_by_place(day, VALUE_DATE):
+    # Another wording, such as one for the day of the booking or for a payment that was received, would change the
+    # meaning of the date or the amount. So only the known ones are accepted.
+    if document.label(day, VALUE_DATE):
         days = frame.take(lines, DATE, DESCRIPTION)
         document.data.read("value_date", *days, convert=parse_date)
-    # Another wording, such as one for a payment that was received, would change the meaning of the amount.
     if document.label(amount, MONEY_OUT):
         amounts = frame.take(lines, DESCRIPTION_END)
         _read_amount(document, amounts, account_currency)
-    if document.label_by_place(description, DESCRIPTION_LABEL):
+    if claim_label(document, description, DESCRIPTION_LABEL):
         texts = frame.take(lines, DESCRIPTION, DESCRIPTION_END)
         _read_description(document, frame, table.header, texts)
 
@@ -140,9 +147,13 @@ def _read_amount(document: Document, lines: Sequence[Text], account_currency: st
 
 
 def _parse_amount(lines: Sequence[Text]) -> Money | None:
-    """Understands an amount with a currency code. The layout never prints a symbol instead."""
-    money = parse_money("\n".join(line.text for line in lines))
-    return money if money and money.symbol in CODES else None
+    """Understands an amount before a currency code, with as many decimals as the layout prints: two or three."""
+    text = "\n".join(line.text for line in lines)
+    money = parse_money(text)
+    if money is None or money.symbol not in CODES:
+        return None
+    end = THREE_DECIMALS_END if money.symbol in THREE_DECIMALS else USUAL_END
+    return money if re.search(end, text) else None
 
 
 def _read_description(document: Document, frame: Frame, header: Text, lines: Sequence[Text]) -> None:
@@ -194,7 +205,14 @@ def _group(frame: Frame, lines: Sequence[Text]) -> list[Detail]:
 
 
 def _continues(before: Text, line: Text, end: float) -> bool:
-    return line.search(SOME_LABEL) is None and is_wrapped(before, line, end)
+    if line.search(SOME_LABEL) or _has_label(line):
+        return False
+    return is_wrapped(before, line, end)
+
+
+def _has_label(text: Text) -> bool:
+    found = map(text.find_words, DETAILS.values())
+    return any(found)
 
 
 def _find_label(line: Text) -> Detail | None:
@@ -203,10 +221,14 @@ def _find_label(line: Text) -> Detail | None:
         label = line.find_words(known)
         if label and label.left == line.left:
             rest = line.within(left=label.right)
+            # A second label means that nobody can tell where the text of the first one ends.
+            if _has_label(rest):
+                return None
             return Detail(name, label, [rest])
     return None
 
 
 def _parse_card(text: str) -> str | None:
     """Returns the number as it is printed, if it can be one."""
-    return text if re.fullmatch(CARD_DIGITS, text) else None
+    digits = re.sub(GROUP_GAP, "", text)
+    return text if re.fullmatch(CARD_DIGITS, digits) else None

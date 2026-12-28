@@ -43,6 +43,9 @@ SYMBOLS: Mapping[str, str] = MappingProxyType(
 )
 # spell-checker:enable
 
+# Those that are divided into 1000 parts.
+THREE_DECIMALS = frozenset(("BHD", "IQD", "JOD", "KWD", "LYD", "OMR", "TND"))
+
 
 def find_currency(printed: str) -> str | None:
     """Returns the ISO 4217 code, or nothing if the printed symbol or code does not say for certain which one it is."""

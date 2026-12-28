@@ -9,7 +9,7 @@ from deterministic_parser.schemas.spacing import drop_crowded
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
 
-    from deterministic_parser.schema import Text
+    from deterministic_parser.schema import Document, Label, Text
 
 # All lengths are in units of the usual font size.
 TOLERANCE = 0.12
@@ -50,10 +50,10 @@ class Frame:
         return self.is_same(text.left, self.place(column))
 
     def take(self, lines: Iterable[Text], column: float, end: float = 0) -> list[Text]:
-        """Takes what lies in a column. Lines that run into each other are left out."""
+        """Takes the lines of a column. Those with two texts and those that run into each other are left out."""
         left, right = self.place(column), self.place(end)
-        parts = [line.take_column(left=left, right=right) for line in lines]
-        return drop_crowded(list(filter(None, parts)))
+        found = [line.take_column_lines(left=left, right=right) for line in lines]
+        return drop_crowded([part for parts in found for part in parts])
 
     def split(self, line: Text, edge: float) -> tuple[Text, Text]:
         """Cuts a line at the left edge of a column. Either part may be empty."""
@@ -71,6 +71,13 @@ class Frame:
     def is_small(self, line: Text) -> bool:
         """Tells whether a text is smaller than usual."""
         return line.size < SMALLEST_USUAL * self.unit
+
+
+def claim_label(document: Document, text: Text, label: Label) -> bool:
+    """Claims a label by its place. An unknown wording with digits is more than a label, so it stays a leftover."""
+    if text.search("[0-9]"):
+        return document.label(text, label)
+    return document.label_by_place(text, label)
 
 
 def is_near(before: Text, after: Text, distance: float = LINE_DISTANCE) -> bool:

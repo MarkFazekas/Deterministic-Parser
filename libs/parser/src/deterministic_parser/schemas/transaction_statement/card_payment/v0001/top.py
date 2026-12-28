@@ -6,12 +6,14 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Label
 from deterministic_parser.schemas.iban import is_valid_iban
+from deterministic_parser.schemas.spacing import drop_crowded
 from deterministic_parser.schemas.transaction_statement.card_payment.v0001.dates import DATE_AT_THE_END, parse_date
 from deterministic_parser.schemas.transaction_statement.card_payment.v0001.frame import (
     ACCOUNT_LABEL,
     ACCOUNT_VALUE,
     MARGIN,
     WORD_GAP,
+    claim_label,
     is_near,
     is_wrapped,
     take_run,
@@ -55,13 +57,13 @@ def read_heading(document: Document, heading: Heading) -> None:
     title, currency, subtitle = heading
     before = title.within(right=currency.left)
     after = title.within(left=currency.right)
-    if document.label_by_place(before or after, TITLE):
+    if claim_label(document, before or after, TITLE):
         document.data.read("currency", currency)
     day = subtitle.search(DATE_AT_THE_END)
     if day is None:
         return
     label = subtitle.within(right=day.left)
-    if document.label_by_place(label, ISSUE_DATE):
+    if claim_label(document, label, ISSUE_DATE):
         document.data.read("issue_date", day, convert=parse_date)
 
 
@@ -95,7 +97,9 @@ def _read_parties(document: Document, frame: Frame, heading: Heading, left: Sequ
 
 def _read_account(document: Document, frame: Frame, lines: Sequence[Text]) -> None:
     """Reads the numbers of the account, which have their labels beside them."""
-    column = frame.take(lines, ACCOUNT_LABEL)
+    left = frame.place(ACCOUNT_LABEL)
+    parts = [line.take_column(left=left, right=frame.right) for line in lines]
+    column = drop_crowded(list(filter(None, parts)))
     waiting = dict(ACCOUNT_LABELS)
     for row in _find_rows(frame, column):
         name = _find_name(row.label)
@@ -137,7 +141,7 @@ def _find_rows(frame: Frame, lines: Sequence[Text]) -> list[Row]:
         elif not label and before and _continues(frame, before, text):
             rows[-1].lines.append(text)
         else:
-            text = label.pick(())
+            text = line.pick(())
         before = text or None
     return rows
 
@@ -149,11 +153,16 @@ def _is_row(frame: Frame, label: Text, text: Text) -> bool:
     if not text:
         return True
     is_apart = text.left - label.right >= WORD_GAP * frame.unit
-    return is_apart and frame.is_in(text, ACCOUNT_VALUE)
+    return is_apart and _is_value(frame, text)
 
 
 def _continues(frame: Frame, before: Text, text: Text) -> bool:
-    return frame.is_in(text, ACCOUNT_VALUE) and is_wrapped(before, text, frame.right)
+    return _is_value(frame, text) and is_wrapped(before, text, frame.right)
+
+
+def _is_value(frame: Frame, text: Text) -> bool:
+    """Tells whether a text is a single one at its place; two texts side by side are no value."""
+    return len(text.cells) == 1 and frame.is_in(text, ACCOUNT_VALUE)
 
 
 def _read_holder(document: Document, frame: Frame, lines: Sequence[Text]) -> None:

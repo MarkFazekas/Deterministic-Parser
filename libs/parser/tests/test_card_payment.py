@@ -79,7 +79,9 @@ def test_what_is_missing_is_empty(changed: MadeStatement, missing: set[str]) -> 
     [
         (vary(generated="Generated on March 9, 2031"), "issue_date", "2031-03-09"),
         (vary(title="Statement EUR"), "currency", "EUR"),
-        (vary(amount="1,234,567.5 EUR"), "money_out", "1234567.5"),
+        (vary(amount="1,234,567.50 EUR"), "money_out", "1234567.50"),
+        (vary(amount="1,234.00 JPY"), "money_out", "1234.00"),
+        (vary(amount="1,234.567 KWD"), "money_out", "1234.567"),
         (vary(amount="-42.10 EUR"), "money_out", "-42.10"),
         (
             vary(bank=("Brightwater Test and", "Its Partners")),
@@ -136,7 +138,7 @@ def test_amount_in_another_currency_than_the_statement() -> None:
         (vary(title="EUR Summary"), "Summary"),
         (vary(generated="Printed on Mar 9, 2031"), "Printed on"),
         (vary(heading="Payment"), "Payment"),
-        (vary(header=("Day", "Description", "Money out")), "Day"),
+        (vary(header=("Value date", "Details", "Money out")), "Details"),
     ],
 )
 def test_unknown_label_at_a_certain_place_is_a_warning(changed: MadeStatement, wording: str) -> None:
@@ -152,6 +154,11 @@ def test_unknown_label_at_a_certain_place_is_a_warning(changed: MadeStatement, w
         (vary(title="EUR Transaction"), ["EUR Transaction"]),
         (vary(heading="Description"), ["Description"]),
         (vary(header=("Value date", "Description", "Money in")), ["Money in", "42.10 EUR"]),
+        (vary(header=("Booking date", "Description", "Money out")), ["Booking date", "Mar 5, 2031"]),
+        (vary(title="EUR Statement 2"), ["EUR Statement 2"]),
+        (vary(heading="Transaction 1"), ["Transaction 1"]),
+        (vary(generated="Period Feb 1, 2031 - Mar 9, 2031"), ["Period Feb 1, 2031 - Mar 9, 2031"]),
+        (vary(details=("To: SHOP Card: 400000******0010",)), ["To: SHOP Card: 400000******0010"]),
         (vary(account=(IBAN, ("Sort code", ("112233",)))), ["Sort code", "112233"]),
         (vary(account=(IBAN, IBAN)), ["IBAN", "QQ94TEST00000000000042"]),
         (vary(account=(IBAN, ("BIC", ("TEST0000", "closed")))), ["closed"]),
@@ -190,11 +197,6 @@ def test_unclear_date_is_a_leftover(printed: str) -> None:
     assert list_leftovers(vary(day=printed)) == [printed]
     generated = vary(generated=f"Generated on {printed}")
     assert printed in " ".join(list_leftovers(generated))
-
-
-@pytest.mark.parametrize("printed", ["42,10 EUR", "1.234,50 EUR", "$ 42.10", "42.10", "42.10 XYZ", "EUR"])
-def test_unclear_amount_is_a_leftover(printed: str) -> None:
-    assert list_leftovers(vary(amount=printed)) == [printed]
 
 
 @pytest.mark.parametrize(

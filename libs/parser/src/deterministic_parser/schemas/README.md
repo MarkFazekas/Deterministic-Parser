@@ -58,6 +58,7 @@ First find a `Text`, then claim it. Finding claims nothing.
 | Lines, or parts that lie clearly apart             | `text.lines`, `text.cells`                               |
 | What is between some edges                         | `text.within(top=label.bottom, right=other.left)`        |
 | The part of a page or line that is one column      | `text.take_column(left=buyer.left, right=seller.left)`   |
+| The lines of a text that is one column             | `text.take_column_lines(left=..., right=...)`            |
 | Whole words, or any known wording of a label       | `text.find_words("Total")`, `text.find_words(TOTAL)`     |
 | The columns of a table                             | `Columns`, see below                                     |
 | A pattern                                          | `text.search(r"\d+")`                                    |
@@ -66,6 +67,8 @@ First find a `Text`, then claim it. Finding claims nothing.
 `find_words` and `search` return the first place in reading order, or `None`. Narrow the region down first, because the same words may also be in a description.
 
 Use `take_column` and not `within` to separate columns. `within` cuts a text that is too long for its column in the middle of a word, and `take_column` leaves it out, so that it becomes a leftover.
+
+Read a value with `take_column_lines`, unless its lines may have wide gaps. `take_column` joins two texts that stand side by side in the column, such as a name and a stamp beside it, to one value; `take_column_lines` leaves such a line out.
 
 Wordings must match exactly, except for gaps, line breaks and ligatures. Upper and lower case differ, and a colon counts: list `Due date`, `DUE DATE` and `Due date:` if a layout may have all of them.
 

@@ -1,0 +1,81 @@
+"""Tests of the amounts, the card numbers and texts that stand side by side in Transaction statement / Card Payment."""
+
+from typing import TYPE_CHECKING
+
+import pytest
+from card_payment import list_leftovers, read_fields, read_incomplete, vary
+
+if TYPE_CHECKING:
+    from made_statements import ExtraText, MadeStatement
+
+UNCLEAR_AMOUNTS = (
+    "42,10 EUR",
+    "1.234,50 EUR",
+    "$ 42.10",
+    "42.10",
+    "42.10 XYZ",
+    "EUR",
+    "EUR 42.10",
+    "42 EUR",
+    "42.1 EUR",
+    "1.234 EUR",
+    "42.10555 EUR",
+    "1,234 JPY",
+    "1,234 KWD",
+    "42.10 KWD",
+)
+
+
+def with_card(printed: str) -> MadeStatement:
+    return vary(details=(f"Card: {printed}",))
+
+
+@pytest.mark.parametrize("printed", UNCLEAR_AMOUNTS)
+def test_unclear_amount_is_a_leftover(printed: str) -> None:
+    assert list_leftovers(vary(amount=printed)) == [printed]
+
+
+@pytest.mark.parametrize(
+    "printed",
+    [
+        "400000******0010",
+        "400000*****0010",
+        "4000 00** **** 0010",
+        "4000000000000010",
+        "4000-0000-0000-0010",
+        "400000000010",
+    ],
+)
+def test_card_number_as_printed(printed: str) -> None:
+    assert read_fields(with_card(printed))["card_number"] == printed
+
+
+@pytest.mark.parametrize(
+    "printed",
+    ["400000******0010 12 31", "555 0199 555", "****0010", "XXXX-XXXX-XXXX-0010", "4000 0000 0000 0010 12 31"],
+)
+def test_other_text_at_the_card_is_a_leftover(printed: str) -> None:
+    assert list_leftovers(with_card(printed)) == [printed]
+
+
+@pytest.mark.parametrize(
+    ("extra", "name"),
+    [
+        ((300, 274.8, "5.00 USD", 8.25), "description"),
+        ((330, 282.2, "Fee 5.00", 4.5), "paid_to"),
+        ((330, 287.4, "Fee 5.00", 4.5), "card_number"),
+        ((330, 292.7, "Refunded", 4.5), "authorization_code"),
+        ((110, 274.8, "x", 8.25), "value_date"),
+        ((470, 274.8, "ca.", 8.25), "money_out"),
+        ((500, 158.6, "closed", 8.25), "bic"),
+        ((200, 153, "Closed", 12.38), "account_holder"),
+        ((200, 176, "Joint account", 8.25), "account_holder_address"),
+        ((200, 98.2, "Branch", 12.38), "bank_name"),
+    ],
+)
+def test_two_texts_on_one_line_are_never_joined(extra: ExtraText, name: str) -> None:
+    answer = read_incomplete(vary(extra=(extra,)))
+
+    assert name not in answer.data
+    texts = [leftover.text for leftover in answer.leftovers]
+    assert extra[2] in " ".join(texts)

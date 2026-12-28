@@ -130,6 +130,15 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
                 kept.append(cell)
         return self.pick(kept)
 
+    def take_column_lines(self, *, left: float = -inf, right: float = inf) -> tuple[Text, ...]:
+        """Returns the lines of a column that have a single cell in it.
+
+        Two cells on one line are two texts, and nobody can tell which of them belongs to the column. So the line is
+        left out, instead of joining them to one value.
+        """
+        lines = self.take_column(left=left, right=right).lines
+        return tuple(line for line in lines if len(line.cells) == 1)
+
     def pick(self, parts: Iterable[Text]) -> Text:
         """Puts some parts of this text together again."""
         wanted = {index for part in parts for index in part.indexes}
