@@ -27,6 +27,7 @@
       "@generator/core": ["./libs/generator/core/src/index.ts"],
       "@generator/core/check-document": ["./libs/generator/core/src/lib/check-document.ts"],
       "@generator/core/fill-template": ["./libs/generator/core/src/lib/fill-template.ts"],
+      "@generator/core/unpublished-templates": ["./libs/generator/core/src/lib/unpublished-templates.ts"],
       "@generator/form": ["./libs/generator/form/src/index.ts"],
       "@generator/form/testing": ["./libs/generator/form/src/testing.ts"],
       "@generator/invoice-wise-classic-0001-banner/wise-logo.svg": [
@@ -48,6 +49,9 @@
       "@generator/shared/roboto": ["./libs/generator/shared/src/lib/roboto.ts"],
       "@generator/transaction-statement-card-payment-0001-model": [
         "./libs/generator/templates/transaction-statement/card-payment/0001/model/src/index.ts"
+      ],
+      "@generator/transaction-statement-card-payment-0001-page": [
+        "./libs/generator/templates/transaction-statement/card-payment/0001/page/src/index.ts"
       ]
     }
   }

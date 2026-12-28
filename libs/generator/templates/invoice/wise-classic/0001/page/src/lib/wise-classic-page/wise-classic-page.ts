@@ -6,11 +6,12 @@ import { MatFormField, MatHint, MatInput, MatLabel } from '@angular/material/inp
 import {
   CurrencyField,
   describeDate,
-  findPath,
+  focusFirstError,
   hasWrongNumber,
   InputField,
   isItemUsed,
   ItemsEditor,
+  listErrors,
   listUsedRows,
   LogoField,
   OpenPoints,
@@ -137,14 +138,12 @@ export class WiseClassicPage implements TemplatePage {
 
   /** Lists the wrong values, also an unfinished date, which the data does not show. */
   listErrors(): readonly FieldPath[] {
-    return this.form()
-      .errorSummary()
-      .map(({ fieldTree }) => findPath(fieldTree));
+    return listErrors(this.form);
   }
 
   /** Leads to the first wrong value. */
   focusFirstError(): void {
-    this.form().errorSummary()[0]?.fieldTree().focusBoundControl();
+    focusFirstError(this.form);
   }
 
   /** Writes the input document of the invoice as filled in. */

@@ -27,7 +27,12 @@ const exampleTemplate: Template = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class ExamplePage implements TemplatePage {
-  readonly listErrors = (): readonly FieldPath[] => [];
+  readonly errors = signal<readonly FieldPath[]>([]);
+  /** A template can require a field that a new form leaves empty. */
+  readonly listErrors = (): readonly FieldPath[] => [
+    ...(this.text() === 'incomplete' ? [['amount']] : []),
+    ...this.errors(),
+  ];
   readonly focusFirstError = vi.fn<() => void>();
   readonly text = signal('');
   readonly toDocument = (): unknown => ({ template: 'invoice/example/0001', text: this.text() });
@@ -209,6 +214,15 @@ describe('unsaved changes', () => {
     expect(page(app).text()).toBe('loaded');
     expect(leave()).toBe(true);
     await expect(TestBed.inject(Router).navigateByUrl('/')).resolves.toBe(true);
+  });
+
+  it('do not come from a required field that has been empty from the start', async () => {
+    const app = await openApp([example]);
+    await load(app, { template: 'invoice/example/0001', text: 'incomplete' });
+    expect(leave()).toBe(true);
+
+    page(app).errors.set([['issueDate']]);
+    expect(leave()).toBe(false);
   });
 
   it('are kept or given up as the user answers, also when a file is loaded', async () => {

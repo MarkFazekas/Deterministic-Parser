@@ -11,7 +11,7 @@ export interface FieldProblem {
 export interface TemplatePage {
   /**
    * The fields whose values need correction, in the order of the form. The input document counts only when there are
-   * none. An empty field is not among them.
+   * none. An empty field is among them only if the template requires it.
    */
   listErrors(): readonly FieldPath[];
   /** Moves the focus to the first value that needs correction. */

@@ -5,7 +5,7 @@ import { MatButton } from '@angular/material/button';
 
 import { readLogo } from './read-logo';
 
-/** Chooses, replaces and removes the logo. A file that cannot be used leaves the current logo alone. */
+/** Chooses, replaces and removes the logo or another image. A file that cannot be used leaves the current one alone. */
 @Component({
   selector: 'gen-logo-field',
   imports: [MatButton],
@@ -17,9 +17,12 @@ export class LogoField {
   private readonly announcer = inject(LiveAnnouncer);
 
   readonly field = input.required<FieldTree<string>>();
-  /** Where the logo prints. */
+  /** What the image is, as in the middle of a sentence. */
+  readonly name = input('logo');
+  /** Where the image prints. */
   readonly hint = input('');
 
+  protected readonly label = computed(() => `${this.name().charAt(0).toUpperCase()}${this.name().slice(1)}`);
   protected readonly logo = computed(() => this.field()().value());
   protected readonly problem = signal<string | undefined>(undefined);
 
@@ -36,7 +39,7 @@ export class LogoField {
       return;
     }
     this.field()().value.set(logo);
-    await this.announcer.announce('Logo chosen');
+    await this.announcer.announce(`${this.label()} chosen`);
   }
 
   protected async remove(chooseButton: MatButton): Promise<void> {
@@ -44,6 +47,6 @@ export class LogoField {
     this.problem.set(undefined);
     // The button that had the focus disappears.
     chooseButton.focus();
-    await this.announcer.announce('Logo removed');
+    await this.announcer.announce(`${this.label()} removed`);
   }
 }

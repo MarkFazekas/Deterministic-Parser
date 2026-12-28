@@ -76,6 +76,10 @@ describe('input', () => {
   });
 });
 
+it.each([null, [], 'text', { currency: 'USD' }])('rejects the document %j without an exception', (document) => {
+  expect(cardPayment0001.inputSchema.safeParse(document).success).toBe(false);
+});
+
 describe('IBAN', () => {
   it.each([
     'GB21TEST00000012345678',

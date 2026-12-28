@@ -16,9 +16,10 @@ const formatError =
 /** An image as a data URL, so that one file holds the whole document. */
 export const logoSchema = z
   .string({ error: formatError })
-  .regex(logoPrefix, { error: formatError, abort: true })
+  // Not with `abort`, which would also skip the checks of the whole document.
+  .regex(logoPrefix, { error: formatError })
   .superRefine((dataUrl, context) => {
-    const message = findLogoProblem(dataUrl);
+    const message = logoPrefix.test(dataUrl) ? findLogoProblem(dataUrl) : undefined;
     if (message === undefined) {
       return;
     }

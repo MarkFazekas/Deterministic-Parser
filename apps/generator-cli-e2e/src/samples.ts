@@ -22,3 +22,22 @@ export function findSamples(): SamplePair[] {
     };
   });
 }
+
+/** The samples that also have a PDF with the installed original font: what a reader meets on one and on several pages. */
+const originalFontSamples = new Set([
+  'invoice/wise-classic/0001/samples/standard',
+  'invoice/wise-web/0001/samples/standard',
+  'invoice/wise-web/0001/samples/several-pages',
+]);
+
+/** A sample pair with a second PDF, in which Arial takes the place of Arimo. */
+export interface OriginalFontSample extends SamplePair {
+  readonly originalPdf: string;
+}
+
+/** Finds the samples with a second PDF, which only a machine with the original font can make. */
+export function findOriginalFontSamples(): OriginalFontSample[] {
+  return findSamples()
+    .filter(({ name }) => originalFontSamples.has(name))
+    .map((sample) => ({ ...sample, originalPdf: path.join(path.dirname(sample.pdf), 'output-arial.pdf') }));
+}

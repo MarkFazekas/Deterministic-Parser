@@ -45,10 +45,10 @@ export async function chooseCurrency(page: Page, code: string): Promise<void> {
   await currencyField(page).press('Tab');
 }
 
-/** Chooses the image of a data URL as a file. */
-export async function chooseLogo(page: Page, dataUrl: string): Promise<void> {
+/** Chooses the image of a data URL as the file of the logo, or of another image by its name in the form. */
+export async function chooseLogo(page: Page, dataUrl: string, name = 'Logo'): Promise<void> {
   const [mimeType = '', data = ''] = dataUrl.replace('data:', '').split(';base64,', 2);
   // The page takes the type from the file itself.
-  await page.getByLabel('Logo file').setInputFiles({ name: 'logo', mimeType, buffer: Buffer.from(data, 'base64') });
-  await page.getByRole('img', { name: 'Chosen logo' }).waitFor();
+  await page.getByLabel(`${name} file`).setInputFiles({ name: 'logo', mimeType, buffer: Buffer.from(data, 'base64') });
+  await page.getByRole('group', { name, exact: true }).getByRole('img').waitFor();
 }
