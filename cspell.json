@@ -13,7 +13,6 @@
     "libs/parser/tests/cases/**/expected.json"
   ],
   "words": [
-    "PDFium",
     "acro",
     "addopts",
     "annot",
@@ -117,6 +116,7 @@
     "pdfexceptions",
     "pdffont",
     "pdfinterp",
+    "PDFium",
     "pdfmake",
     "pdfminer",
     "pdfpage",
