@@ -45,3 +45,5 @@ function groupThousands(digits: string): string {
   // eslint-disable-next-line sonarjs/super-linear-regex -- the input schema limits the number of digits
   return [integer.replaceAll(/\B(?=(?:\d{3})+$)/g, ','), ...decimals].join('.');
 }
+
+// Trial.
