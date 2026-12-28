@@ -11,7 +11,12 @@ test('shows the templates and the disclaimer', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose a template');
   const templates = page.getByRole('navigation', { name: 'Templates' });
   await expect(templates.getByRole('heading', { level: 2 })).toHaveText(['Invoice']);
-  await expect(templates.getByRole('link')).toHaveText(['Wise Web / 0001', 'Wise Classic / 0001', 'Stripe / 0001']);
+  await expect(templates.getByRole('link')).toHaveText([
+    'Wise Web / 0001',
+    'Wise Classic / 0001',
+    'Stripe / 0001',
+    'Teachable / 0001',
+  ]);
   await expect(page.locator('footer')).toHaveText('Not certified invoicing software.');
 });
 

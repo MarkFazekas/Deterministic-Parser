@@ -1,0 +1,12 @@
+{
+  "template": "invoice/teachable/0001",
+  "currency": "KWD",
+  "ownerName": "Brightwater Widgets LLC",
+  "supplierAddress": "14 Example Street, Third Floor\nSample City, EX 00014 XX",
+  "billingAddress": "Northfield Test Industries Inc.\n200 Sample Avenue\nTest Springs, 00200 XX",
+  "orderNumber": "20418",
+  "productId": "20907",
+  "price": "18.255",
+  "discount": "3",
+  "reverseCharge": true
+}

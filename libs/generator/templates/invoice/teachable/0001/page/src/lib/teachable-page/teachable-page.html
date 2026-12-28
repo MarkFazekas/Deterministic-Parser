@@ -1,0 +1,142 @@
+<h1 class="title">Teachable receipt</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="school-heading">
+    <h2 id="school-heading" class="heading">School</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="receipts" [label]="labels.schoolName" [field]="form.schoolName" />
+        <gen-input-field hint="The company or person behind it" [label]="labels.ownerName" [field]="form.ownerName" />
+      </div>
+      <gen-logo-field hint="Prints above the title, instead of the school name." [field]="form.logo" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="buyer-heading">
+    <h2 id="buyer-heading" class="heading">Buyer</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="receipts" [label]="labels.customerName" [field]="form.customerName" />
+        <gen-input-field kind="email" [label]="labels.customerEmail" [field]="form.customerEmail" />
+        <gen-input-field [label]="labels.customerTaxId" [field]="form.customerTaxId" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="With the company, if there is one"
+          kind="lines"
+          [label]="labels.billingAddress"
+          [field]="form.billingAddress"
+        />
+        <gen-input-field kind="lines" [label]="labels.deliveryAddress" [field]="form.deliveryAddress" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="purchase-heading">
+    <h2 id="purchase-heading" class="heading">Purchase</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="receipts" [label]="labels.orderNumber" [field]="form.orderNumber" />
+        <gen-input-field
+          kind="date"
+          [label]="labels.purchaseDate"
+          [field]="form.purchaseDate"
+          [hint]="describeDate(form.purchaseDate().value(), dates().purchaseDate)"
+        />
+        <gen-input-field
+          kind="date"
+          [label]="labels.issueDate"
+          [field]="form.issueDate"
+          [hint]="describeDate(form.issueDate().value(), dates().issueDate)"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field hint="Such as “Visa- *0000”" [label]="labels.paymentMethod" [field]="form.paymentMethod" />
+        <gen-input-field [label]="labels.cardholder" [field]="form.cardholder" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="course-heading">
+    <h2 id="course-heading" class="heading">Course</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Also prints in the title"
+          important="receipts"
+          [label]="labels.productName"
+          [field]="form.productName"
+        />
+        <gen-input-field [label]="labels.productId" [field]="form.productId" />
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+        <gen-input-field
+          important="receipts"
+          kind="number"
+          [label]="labels.price"
+          [field]="form.price"
+          [unit]="form.currency().value()"
+        />
+        <gen-input-field
+          kind="number"
+          [label]="labels.discount"
+          [field]="form.discount"
+          [unit]="form.currency().value()"
+        />
+        <gen-input-field hint="Prints beside the discount" [label]="labels.discountCode" [field]="form.discountCode" />
+        <gen-input-field
+          hint="Applies after the discount"
+          kind="number"
+          unit="%"
+          [label]="labels.taxRate"
+          [field]="form.taxRate"
+        />
+        <div>
+          <mat-checkbox aria-describedby="reverse-charge-hint" [formField]="form.reverseCharge">
+            {{ labels.reverseCharge }}
+          </mat-checkbox>
+          <p id="reverse-charge-hint" class="check-hint">The buyer pays the tax. Leave the tax rate empty.</p>
+        </div>
+      </div>
+      <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="supplier-heading">
+    <h2 id="supplier-heading" class="heading">Supplier</h2>
+    <div class="fields">
+      <gen-input-field
+        hint="Prints below the name Teachable"
+        kind="lines"
+        [label]="labels.supplierAddress"
+        [field]="form.supplierAddress"
+      />
+      <gen-input-field [label]="labels.supplierTaxId" [field]="form.supplierTaxId" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="settings-heading">
+    <h2 id="settings-heading" class="heading">Settings</h2>
+    <div class="fields">
+      <mat-form-field>
+        <mat-label>{{ labels['settings.numberLabel'] }}</mat-label>
+        <select matNativeControl [formField]="form.settings.numberLabel">
+          @for (choice of numberLabels; track choice) {
+          <option [value]="choice">{{ choice }}</option>
+          }
+        </select>
+        <mat-hint>Prints before the number</mat-hint>
+      </mat-form-field>
+      <div>
+        <mat-checkbox aria-describedby="school-name-hint" [formField]="form.settings.schoolNameOnTop">
+          {{ labels['settings.schoolNameOnTop'] }}
+        </mat-checkbox>
+        <p id="school-name-hint" class="check-hint">A logo prints there in either case.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="receipts" [form]="form" [missing]="missing()" />
+  </section>
+</form>

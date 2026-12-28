@@ -4,7 +4,7 @@ Turns born-digital (not scanned) PDF files into structured data with a library o
 
 A separate generator fills HTML + CSS templates to make PDF documents, both for real use and as test data for the parser. Invoices come first; other document types follow.
 
-The generator is under construction. Its command line turns a JSON file into a PDF with four templates: the invoices Wise Web, Wise Classic and Stripe, and Card Payment, a bank's confirmation of one payment. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the forms of the invoices and shows the amounts while you type; the form of Card Payment is only in a [UI that you run yourself](#run-the-ui). In both, the print dialog of the browser makes the PDF, or one click with a [render server](#one-click-pdf-in-the-ui). A document can be saved as a JSON file, which the command line accepts too, and loaded again.
+The generator is under construction. Its command line turns a JSON file into a PDF with five templates: the invoices Wise Web, Wise Classic and Stripe, the receipt of Teachable, and Card Payment, a bank's confirmation of one payment. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the forms of the invoices and the receipt and shows the amounts while you type; the form of Card Payment is only in a [UI that you run yourself](#run-the-ui). In both, the print dialog of the browser makes the PDF, or one click with a [render server](#one-click-pdf-in-the-ui). A document can be saved as a JSON file, which the command line accepts too, and loaded again.
 
 ## Set up
 
@@ -215,6 +215,30 @@ A PDF from `render` uses the bundled free font even where the original, such as 
 ```
 
 A negative `unitCost` is a credit. An invoice has either a `taxRate`, which adds the lines of the tax to the totals, or `reverseCharge`, which prints 0% beside each item with a note. The settings are `rounding`, as in Wise Classic, `payOnline` and `footerReference`; the last two switch off a line that some originals do not have.
+
+### Teachable
+
+`invoice/teachable/0001` copies the receipt that Teachable shows the buyer of an online course, as of July 2025, on A4. The school is any company; Teachable is the supplier, whose address and tax number are fields too. A receipt has one course.
+
+```json
+{
+  "template": "invoice/teachable/0001",
+  "currency": "USD",
+  "schoolName": "Brightwater Art School",
+  "ownerName": "Brightwater Widgets LLC",
+  "customerName": "Casey Example",
+  "orderNumber": "20417",
+  "purchaseDate": "2027-03-09",
+  "paymentMethod": "Visa- *0000",
+  "productName": "Watercolour Basics",
+  "price": "64",
+  "discountCode": "WELCOME",
+  "discount": "12.80",
+  "reverseCharge": true
+}
+```
+
+A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The settings are `numberLabel`, "Order Number" by default or "Invoice Number", and `schoolNameOnTop`.
 
 ### For scripts and AI
 

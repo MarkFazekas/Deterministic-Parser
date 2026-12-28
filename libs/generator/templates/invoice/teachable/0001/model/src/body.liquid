@@ -1,0 +1,115 @@
+<header>
+  {%- if logo != blank %}
+  <img class="logo" src="{{ logo }}" alt="Logo">
+  {%- elsif topName != blank %}
+  <p class="school">{{ topName }}</p>
+  {%- endif %}
+  {%- if productName != blank %}
+  <h1>Thanks for purchasing {{ productName }}</h1>
+  {%- endif %}
+</header>
+{%- if hasCustomer %}
+<section class="columns">
+  <div>
+    {%- if customerName != blank or customerEmail != blank %}
+    <h2>Contact Information</h2>
+    {%- if customerName != blank %}
+    <p>{{ customerName }}</p>
+    {%- endif %}
+    {%- if customerEmail != blank %}
+    <p><span class="link">{{ customerEmail }}</span></p>
+    {%- endif %}
+    {%- endif %}
+  </div>
+  <div>
+    {%- if billingAddress != blank or customerTaxId != blank %}
+    <h2>Billing Info</h2>
+    {%- if billingAddress != blank %}
+    <p>{{ billingAddress }}</p>
+    {%- endif %}
+    {%- if customerTaxId != blank %}
+    <p class="soft">Tax ID: {{ customerTaxId }}</p>
+    {%- endif %}
+    {%- endif %}
+    {%- if deliveryAddress != blank %}
+    <div class="delivery">
+      <h2>Delivery Address</h2>
+      <p>{{ deliveryAddress }}</p>
+    </div>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
+{%- if hasOrder %}
+<section class="whole columns">
+  <div>
+    {%- if orderNumber != blank %}
+    <h2>{{ numberLabel }}: {{ orderNumber }}</h2>
+    {%- endif %}
+    {%- if purchaseDate != blank %}
+    <p>Purchased Date: {{ purchaseDate }}</p>
+    {%- endif %}
+    {%- if issueDate != blank %}
+    <p>Issued Date: {{ issueDate }}</p>
+    {%- endif %}
+  </div>
+  <div>
+    {%- if paymentMethod != blank or cardholder != blank %}
+    <h2>Payment Method</h2>
+    {%- if paymentMethod != blank %}
+    <p>{{ paymentMethod }}</p>
+    {%- endif %}
+    {%- if cardholder != blank %}
+    <p>{{ cardholder }}</p>
+    {%- endif %}
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
+<section class="whole amounts">
+  <dl>
+    <div class="product"><dt>{{ product }}</dt><dd>{{ price }}</dd></div>
+    {%- for line in totals %}
+    <div><dt>{{ line.name }}</dt><dd>{{ line.value }}</dd></div>
+    {%- endfor %}
+    <div class="total"><dt>Total ({{ currency }})</dt><dd>{{ total }}</dd></div>
+  </dl>
+</section>
+<section class="whole">
+  {%- if reverseCharge %}
+  <p class="soft reverse-charge">This invoice is subject to the reverse charge rule in the country of receipt.</p>
+  {%- endif %}
+  <div class="{% if reverseCharge %}narrow{% else %}columns{% endif %}">
+    <div>
+      {%- if schoolName != blank or ownerName != blank %}
+      <h2>Provider</h2>
+      {%- if schoolName != blank %}
+      <p><span class="link">{{ schoolName }}</span></p>
+      {%- endif %}
+      {%- if ownerName != blank %}
+      <p>{{ ownerName }}</p>
+      {%- endif %}
+      {%- endif %}
+    </div>
+    <div>
+      <h2>Supplier</h2>
+      <p><span class="link">Teachable</span></p>
+      {%- if supplierAddress != blank %}
+      <p>{{ supplierAddress }}</p>
+      {%- endif %}
+      {%- if supplierTaxId != blank %}
+      <p class="soft">Tax ID: {{ supplierTaxId }}</p>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{%- if schoolName != blank or ownerName != blank %}
+<footer class="soft">
+  {%- if schoolName != blank %}
+  <p>Questions about this payment? Contact <span class="link">{{ schoolName }}</span></p>
+  {%- endif %}
+  {%- if ownerName != blank %}
+  <p>© {{ ownerName }}</p>
+  {%- endif %}
+</footer>
+{%- endif %}
