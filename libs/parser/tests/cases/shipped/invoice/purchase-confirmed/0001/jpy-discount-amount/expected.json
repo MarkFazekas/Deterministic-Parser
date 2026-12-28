@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "purchase-confirmed",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "receipt",
+    "invoice_number": "2027-JP-007",
+    "issue_date": "2027-08-19",
+    "currency": "JPY",
+    "total": "7200",
+    "amount_paid": "7200",
+    "seller": "Maple Lane Translations",
+    "seller_address": "8 Sample Road\nExample Town",
+    "buyer": "Example Trading\nCo.",
+    "payment_method": "Bank transfer",
+    "product": "Translation course",
+    "price": "8400",
+    "subtotal": "8400",
+    "coupon_code": "MAPLE",
+    "coupon_amount": "1200",
+    "coupon_duration": "forever",
+    "discount": "-1200",
+    "tax_rate": "0.0",
+    "tax": "0"
+  }
+}

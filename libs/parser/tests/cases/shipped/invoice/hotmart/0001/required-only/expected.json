@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "hotmart",
+    "version": "0001"
+  },
+  "data": {
+    "currency_symbol": "€",
+    "currency": "EUR",
+    "subtotal": "0.00",
+    "tax_rate": "0.00",
+    "tax": "0.00",
+    "installment_fee": "0.00",
+    "total": "0.00"
+  }
+}

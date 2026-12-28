@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "exotic-india",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "A-88231",
+    "issue_date": "2027-11-24",
+    "currency_symbol": "¥",
+    "total": "15000",
+    "customer_name": "Northfield",
+    "items": [
+      {
+        "name": "TST100: Garden Lantern",
+        "details": "Painted steel",
+        "quantity": "1",
+        "amount": "8400"
+      },
+      {
+        "name": "TST200: Clay Teapot",
+        "quantity": "3",
+        "amount": "7050"
+      }
+    ],
+    "adjustment": "-450",
+    "exporter_address": "Example Pottery Ltd\n7 Sample Lane\nEXAMPLELAND",
+    "billing_address": "Alex Sample\n3 Test Road\nTest Harbour"
+  },
+  "variable_texts": [
+    {
+      "name": "message",
+      "text": "We've got your order! Your world is about to look a whole lot better."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"¥\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 1
+    }
+  ]
+}
