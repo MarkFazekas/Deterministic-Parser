@@ -1,0 +1,102 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "stripe",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "invoice_number": "BW1N41QZ-0417",
+    "issue_date": "2027-03-09",
+    "due_date": "2027-03-24",
+    "currency": "USD",
+    "currency_symbol": "$",
+    "total": "294.03",
+    "amount_due": "294.03",
+    "subtotal": "283.62",
+    "custom_fields": [
+      {
+        "name": "Purchase order",
+        "text": "PO-88231"
+      },
+      {
+        "name": "Project",
+        "text": "Harbour lights"
+      }
+    ],
+    "seller_name": "Brightwater Widgets LLC",
+    "seller": "Brightwater Widgets LLC\n14 Example Street\nSample City 00014\nExample Country\n+1 555-0100\nbilling@brightwater.example.com",
+    "seller_handle": "@brightwater",
+    "seller_tax_ids": "EX EIN 00-0000014\nEX GST EX000000014",
+    "buyer": "Northfield Test Industries Inc.\n200 Sample Avenue\nTest Springs 00200\nTest Country\n+1 555-0199\naccounts@northfield.example.com\nTL VAT TL000000200",
+    "ship_to": "Northfield Warehouse\n7 Dockside Lane\nTest Springs 00207\nTest Country",
+    "memo": "Welcome back.\nPlease quote the invoice number in every message.",
+    "items": [
+      {
+        "description": "Light service, monthly",
+        "quantity": "3",
+        "amount": "259.20",
+        "unit_price": "86.40",
+        "period": "Mar 9–Apr 9, 2027",
+        "period_start": "2027-03-09",
+        "period_end": "2027-04-09"
+      },
+      {
+        "description": "Measured cable",
+        "quantity": "3",
+        "amount": "31.67",
+        "unit_price": "10.555"
+      },
+      {
+        "description": "Unused time on light service",
+        "quantity": "1",
+        "amount": "-7.25",
+        "period": "Mar 9–Mar 12, 2027",
+        "period_start": "2027-03-09",
+        "period_end": "2027-03-12"
+      }
+    ],
+    "discounts": [
+      {
+        "name": "WELCOME12",
+        "amount_off": "12.00",
+        "amount": "-12.00"
+      }
+    ],
+    "total_excluding_tax": "271.62",
+    "taxes": [
+      {
+        "name": "Example VAT",
+        "rate": "8.25",
+        "base": "271.62",
+        "amount": "22.41"
+      }
+    ],
+    "notes": "Brightwater Widgets LLC is a fictional company.\nPayment is due within 15 days.",
+    "bank_account_holder": "Brightwater Widgets LLC",
+    "bank_name": "Example Bank (fictional)",
+    "bank_routing_number": "000000000",
+    "bank_account_number": "000000000000",
+    "bank_swift_code": "TEST0000",
+    "bank_reference": "BW1N41QZ-0417"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 2\nPage 2 of 2"
+    },
+    {
+      "name": "bank_transfer_note",
+      "text": "Bank transfers can take up to two business days. To pay via\nbank transfer, transfer funds using the following bank\ninformation."
+    },
+    {
+      "name": "headline",
+      "text": "$294.03 USD due March 24, 2027"
+    },
+    {
+      "name": "page_footer",
+      "text": "BW1N41QZ-0417 · $294.03 USD due March 24, 2027"
+    }
+  ]
+}

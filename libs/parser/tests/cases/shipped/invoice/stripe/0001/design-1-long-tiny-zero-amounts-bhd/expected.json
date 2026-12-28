@@ -1,0 +1,70 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "stripe",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "invoice_number": "BH-0060",
+    "issue_date": "2027-03-14",
+    "currency": "BHD",
+    "currency_symbol": "BHD",
+    "total": "691358024691351041.975",
+    "amount_due": "691358024691351041.975",
+    "subtotal": "691358024691351041.975",
+    "brand": "Pearl Example Metals",
+    "seller_name": "Pearl Example Metals",
+    "seller": "Pearl Example Metals",
+    "buyer": "Tidewater Sample Refinery",
+    "items": [
+      {
+        "description": "Long numbers",
+        "quantity": "77777777.777777",
+        "amount": "691358024691351041.975",
+        "unit_price": "8888888888.888888"
+      },
+      {
+        "description": "Smallest numbers",
+        "quantity": "0.000001",
+        "amount": "0.000",
+        "unit_price": "0.000001"
+      },
+      {
+        "amount": "0.000",
+        "quantity": "0",
+        "unit_price": "0.000"
+      },
+      {
+        "description": "Credit for the smallest numbers",
+        "quantity": "1",
+        "amount": "0.000"
+      }
+    ],
+    "total_excluding_tax": "691358024691351041.975",
+    "taxes": [
+      {
+        "name": "Tax",
+        "rate": "0",
+        "base": "691358024691351041.975",
+        "amount": "0.000"
+      }
+    ],
+    "notes": "Payment is due within 14 days."
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 1"
+    },
+    {
+      "name": "headline",
+      "text": "BHD 691,358,024,691,351,041.975 due"
+    },
+    {
+      "name": "page_footer",
+      "text": "BH-0060 · BHD 691,358,024,691,351,041.975 due"
+    }
+  ]
+}
