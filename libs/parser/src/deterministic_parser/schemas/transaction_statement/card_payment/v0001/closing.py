@@ -6,13 +6,13 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import SchemaError
 from deterministic_parser.schemas.spacing import drop_crowded
-from deterministic_parser.schemas.transaction_statement.card_payment.v0001.frame import MARGIN, is_near
+from deterministic_parser.schemas.text_flow import Body, TextFlow
+from deterministic_parser.schemas.transaction_statement.card_payment.v0001.frame import MARGIN, Frame, is_near
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
 
     from deterministic_parser.schema import Document, Text
-    from deterministic_parser.schemas.transaction_statement.card_payment.v0001.frame import Frame
 
 # In units of the usual font size.
 # From the left edge of the contacts to that of the legal text.
@@ -23,6 +23,10 @@ SMALLEST_SPACE = 1.2
 LARGEST_SPACE = 2.2
 # or at the top of a page after that of the table.
 TOP = 8
+# Text on a page after the first one starts here, unless a header is repeated. The table ends above the last line of the
+# page by more than this.
+BODY_TOP = 6
+BODY_SPACE = 1
 # A line of the usual size that is nearer to the last line than this could be the start of the copyright line.
 COPYRIGHT_SPACE = 1.6
 PARAGRAPH_DISTANCE = 2.5
@@ -60,6 +64,21 @@ def _split_page(frame: Frame, page: Text, page_count: int) -> Page:
     raise SchemaError(message)
 
 
+def add_flow(frame: Frame, pages: Sequence[Page], header: Text) -> Frame:
+    """Adds to the frame where the text can go on: below the header that a page repeats, and above its last line."""
+    bodies = {}
+    usual_top = BODY_TOP * frame.unit
+    space = BODY_SPACE * frame.unit
+    for page in pages:
+        # A header that is not repeated stands below other text, such as a long address.
+        later = page.lines if page.last.page > header.page else ()
+        repeated = [line.bottom for line in later if line.text == header.text]
+        top = max((usual_top, *repeated))
+        bottom = page.last.top - space
+        bodies[page.last.page] = Body(top, bottom)
+    return Frame(frame.right, frame.unit, TextFlow(bodies))
+
+
 def read_last_lines(document: Document, frame: Frame, pages: Sequence[Page]) -> None:
     """Reads the copyright line, once if it is the same on every page, and the numbers of the pages."""
     wordings: list[str] = []
@@ -90,7 +109,8 @@ def read_closing(
         found = [line for line in lines if line.page == number]
         if found and not _is_at_the_place(frame, page, found, is_later=number > table_page):
             return
-    if lines:
+    are_connected = [is_near(frame, *pair, PARAGRAPH_DISTANCE) for pair in pairwise(lines)]
+    if lines and all(are_connected):
         _read_columns(document, frame, lines)
 
 
@@ -100,7 +120,7 @@ def _is_at_the_place(frame: Frame, page: Page, lines: Sequence[Text], *, is_late
     Otherwise other text is among them, and nobody can tell which one. `is_later` means a page after that of the table.
     """
     pairs = pairwise(lines)
-    if not all(is_near(*pair, PARAGRAPH_DISTANCE) for pair in pairs):
+    if not all(is_near(frame, *pair, PARAGRAPH_DISTANCE) for pair in pairs):
         return False
     first, last = lines[0], lines[-1]
     space = page.last.bottom - last.bottom

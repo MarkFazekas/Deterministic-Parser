@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from made_pdfs import draw_text, make_pdf
+from made_pdfs import draw_text, make_pdf, move_down
 from pdfminer.fontmetrics import FONT_METRICS
 
 Lines = tuple[str, ...]
@@ -20,6 +20,8 @@ LARGE = 12.38
 SMALL = 6.19
 TINY = 4.5
 PAGE_BREAK = "\f"
+# The lowest baseline above the last line of a page.
+END = 786
 
 LEGAL_TEXT = ("Brightwater Test is an invented bank.", "It keeps no money.", "", "Its rules are made up.")
 
@@ -54,13 +56,16 @@ class MadeStatement:
     extra: tuple[ExtraText, ...] = ()
     # Text at any place of the last page.
     late_extra: tuple[ExtraText, ...] = ()
+    # The space that is left at the end of the first page where a text goes on at the second one, in points.
+    room: float = 0
 
 
 class _Pages:
     """The drawings of the pages so far, and the place of the next line."""
 
-    def __init__(self) -> None:
+    def __init__(self, end: float = END) -> None:
         self.drawings = [b""]
+        self._end = end
         self.baseline: float = 0
 
     def write(self, left: float, baseline: float, text: str, size: float = USUAL) -> None:
@@ -73,11 +78,18 @@ class _Pages:
         """Writes lines from the current place on."""
         for line in lines:
             if line == PAGE_BREAK:
-                self.drawings.append(b"")
-                self.baseline = 60
+                self._start_page(self.baseline - distance)
             else:
                 self.write(left, self.baseline, line, size)
                 self.baseline += distance
+
+    def _start_page(self, last_baseline: float) -> None:
+        """Starts a page. The last line above it is at the end of its page, if that is the first one."""
+        if len(self.drawings) == 1:
+            distance = self._end - last_baseline
+            self.drawings[0] = move_down(self.drawings[0], distance)
+        self.drawings.append(b"")
+        self.baseline = 60
 
 
 def measure(text: str, size: float) -> float:
@@ -89,7 +101,7 @@ def measure(text: str, size: float) -> float:
 
 def make_statement(statement: MadeStatement, page: bytes = b"") -> bytes:
     """Draws a statement; `page` adds entries to each page."""
-    pages = _Pages()
+    pages = _Pages(END - statement.room)
     for extra in statement.extra:
         pages.write(*extra)
     _write_top(pages, statement)

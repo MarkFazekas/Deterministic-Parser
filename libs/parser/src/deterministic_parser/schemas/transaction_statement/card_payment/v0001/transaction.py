@@ -18,6 +18,7 @@ from deterministic_parser.schemas.transaction_statement.card_payment.v0001.frame
     claim_label,
     is_near,
     is_wrapped,
+    take_run,
 )
 
 if TYPE_CHECKING:
@@ -89,7 +90,8 @@ def is_in_table(frame: Frame, line: Text) -> bool:
 
 def read_title(document: Document, frame: Frame, header: Text, above: Text) -> bool:
     """Reads the heading above the table, and tells whether it is there."""
-    if above.page != header.page or not is_near(above, header, HEADER_DISTANCE):
+    is_same_page = above.page == header.page
+    if not is_same_page or not is_near(frame, above, header, HEADER_DISTANCE):
         return False
     is_heading = frame.is_large(above) and frame.is_in(above, MARGIN)
     return is_heading and claim_label(document, above, HEADING)
@@ -103,13 +105,17 @@ def read_transaction(document: Document, frame: Frame, table: Table, account_cur
     # meaning of the date or the amount. So only the known ones are accepted.
     if document.label(day, VALUE_DATE):
         days = frame.take(lines, DATE, DESCRIPTION)
-        document.data.read("value_date", *days, convert=parse_date)
+        document.data.read("value_date", *_connect(frame, days), convert=parse_date)
     if document.label(amount, MONEY_OUT):
         amounts = frame.take_amounts(lines, DESCRIPTION_END)
-        _read_amount(document, amounts, account_currency)
+        _read_amount(document, _connect(frame, amounts), account_currency)
     if claim_label(document, description, DESCRIPTION_LABEL):
         texts = frame.take(lines, DESCRIPTION, DESCRIPTION_END)
         _read_description(document, frame, table.header, texts)
+
+
+def _connect(frame: Frame, lines: Sequence[Text]) -> list[Text]:
+    return frame.flow.take_connected(lines, LINE_DISTANCE * frame.unit)
 
 
 def _is_header(frame: Frame, cells: Sequence[Text]) -> bool:
@@ -159,20 +165,30 @@ def _parse_amount(lines: Sequence[Text]) -> Money | None:
 
 def _read_description(document: Document, frame: Frame, header: Text, lines: Sequence[Text]) -> None:
     """Reads the description, whose lines have the usual size, and the small lines below it."""
-    above, distance = header, ROW_DISTANCE
+    if not _is_below_header(document, frame, header, lines):
+        return
     description: list[Text] = []
     details: list[Text] = []
-    for line in lines:
+    for line in take_run(frame, lines):
         # Nothing of the usual size follows the small lines.
         is_small = frame.is_small(line)
         is_expected = is_small or (frame.is_usual(line) and not details)
-        if not is_expected or not is_near(above, line, distance):
+        if not is_expected:
             break
         block = details if is_small else description
         block.append(line)
-        above, distance = line, LINE_DISTANCE
     document.data.read("description", *description)
     _read_details(document, _group(document, frame, details))
+
+
+def _is_below_header(document: Document, frame: Frame, header: Text, lines: Sequence[Text]) -> bool:
+    """Tells whether the row starts where it must. If it does not fit below the header, all of it moves to a new page."""
+    if not lines:
+        return False
+    number = lines[0].page
+    same_page = [line for line in lines if line.page == number]
+    row = document.pages[number - 1].pick(same_page)
+    return is_near(frame, header, row, ROW_DISTANCE)
 
 
 def _read_details(document: Document, details: Sequence[Detail]) -> None:
@@ -196,7 +212,7 @@ def _group(document: Document, frame: Frame, lines: Sequence[Text]) -> list[Deta
         detail = _find_label(document, line)
         if detail:
             details.append(detail)
-        elif before and _continues(before, line, end):
+        elif before and _continues(frame, before, line, end):
             details[-1].lines.append(line)
         else:
             before = None
@@ -205,10 +221,10 @@ def _group(document: Document, frame: Frame, lines: Sequence[Text]) -> list[Deta
     return details
 
 
-def _continues(before: Text, line: Text, end: float) -> bool:
+def _continues(frame: Frame, before: Text, line: Text, end: float) -> bool:
     if line.search(SOME_LABEL) or _has_label(line):
         return False
-    return is_wrapped(before, line, end)
+    return is_wrapped(frame, before, line, end)
 
 
 def _has_label(text: Text) -> bool:

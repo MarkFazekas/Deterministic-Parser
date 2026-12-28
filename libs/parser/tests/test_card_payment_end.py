@@ -21,7 +21,9 @@ TEXTS: Mapping[str, str] = MappingProxyType(
         "legal_notice": LEGAL,
     }
 )
-BROKEN = ("One.", "Two.", PAGE_BREAK, "Three.", PAGE_BREAK, "Four.")
+FULL_PAGE = ("Three.",) * 117
+LONG_LEGAL = "\n".join(("One.", "Two.", *FULL_PAGE, "Four."))
+BROKEN = ("One.", "Two.", PAGE_BREAK, *FULL_PAGE, PAGE_BREAK, "Four.")
 WIDE = "+00 555 0199 and all other numbers x"
 WIDER = f"{WIDE} and more"
 BOTH = ("contacts", "legal_notice")
@@ -41,9 +43,15 @@ def test_contacts_beside_the_legal_text(*, has_qr: bool, missing: tuple[str, ...
 def test_legal_text_over_several_pages(contacts: tuple[tuple[str, float], ...]) -> None:
     texts = read_texts(vary(legal_text=BROKEN, contacts=contacts))
 
-    assert texts["legal_notice"] == "One.\nTwo.\nThree.\nFour."
+    assert texts["legal_notice"] == LONG_LEGAL
     assert texts["page_numbers"] == "Page 1 of 3\nPage 2 of 3\nPage 3 of 3"
     assert texts["copyright"] == TEXTS["copyright"]
+
+
+def test_legal_text_does_not_go_on_after_room() -> None:
+    changed = vary(legal_text=("One.", PAGE_BREAK, "Two.", PAGE_BREAK, "Three."), contacts=())
+
+    assert list_leftovers(changed) == ["One.", "Two.", "Three."]
 
 
 def test_page_number_with_another_wording() -> None:

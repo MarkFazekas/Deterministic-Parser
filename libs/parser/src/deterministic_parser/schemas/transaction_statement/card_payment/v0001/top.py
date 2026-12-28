@@ -157,7 +157,7 @@ def _is_row(frame: Frame, label: Text, text: Text) -> bool:
 
 
 def _continues(frame: Frame, before: Text, text: Text) -> bool:
-    return _is_value(frame, text) and is_wrapped(before, text, frame.right)
+    return _is_value(frame, text) and is_wrapped(frame, before, text, frame.right)
 
 
 def _is_value(frame: Frame, text: Text) -> bool:
@@ -173,15 +173,15 @@ def _read_holder(document: Document, frame: Frame, lines: Sequence[Text]) -> Non
     usual = list(takewhile(frame.is_usual, below))
     if name and usual:
         above, first = name[-1], usual[0]
-        if not is_near(above, first, ADDRESS_DISTANCE):
+        if not is_near(frame, above, first, ADDRESS_DISTANCE):
             return
-    address = take_run(usual)
+    address = take_run(frame, usual)
     document.data.read("account_holder_address", *address)
 
 
 def _take_name(frame: Frame, lines: Sequence[Text]) -> list[Text]:
     large = takewhile(frame.is_large, lines)
-    return take_run(list(large))
+    return take_run(frame, list(large))
 
 
 def _is_over_title(line: Text, heading: Heading) -> bool:
