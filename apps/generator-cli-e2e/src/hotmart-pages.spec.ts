@@ -5,7 +5,7 @@ import { joinPages, makeItems, renderPages } from './page-breaks.ts';
 const template = { template: 'invoice/hotmart/0001', currency: 'EUR' };
 
 const blocks =
-  /^# Item Quantity Unit Price Total$|^\d+ Item (\d+) starts 2 € 10\.00 € 20\.00\nsecond line\nthird line\nItem \1 ends$|^Subtotal .*\nVAT Total .*\nInstallment fee .*\nAmount is paid in full .*$/gm;
+  /^# Item Quantity Unit Price Total$|^\d+ Item (\d+) starts\nsecond line\nthird line\nItem \1 ends\n2 € 10\.00 € 20\.00$|^Subtotal .*\nVAT Total .*\nInstallment fee .*\nAmount is paid in full .*$/gm;
 
 function expectedBlocks(count: number): string[] {
   return [...Array.from({ length: count }, (_, index) => String(index + 1)), 'Subtotal'];
