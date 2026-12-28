@@ -72,7 +72,7 @@ test('checks the address again after a reload, until the user removes it', async
   expect(requests.filter((url) => url.startsWith(renderServer.address))).toStrictEqual([]);
 });
 
-test('says that a stopped server cannot be reached, and finds it again', async ({ page, renderServer }) => {
+test('says that a stopped server cannot be reached, and finds it again', async ({ baseURL, page, renderServer }) => {
   await renderServer.stop();
   await connect(page, renderServer.address);
   await expect(page.getByRole('status')).toHaveText(/cannot be reached.+Printing still works\.$/);
@@ -80,9 +80,21 @@ test('says that a stopped server cannot be reached, and finds it again', async (
   expect(violations).toStrictEqual([]);
 
   await page.getByRole('link', { name: 'Wise Web / 0001' }).click();
-  await expect(page.getByRole('button', { name: 'Check the server again' })).toBeVisible();
+  const checkButton = page.getByRole('button', { name: 'Check the server again' });
+  await expect(checkButton).toBeVisible();
   await expect(page.getByRole('button', downloadButton)).toBeHidden();
   await expect(page.getByRole('button', printButton)).toBeVisible();
+
+  // Stands in for a server that the user has started again.
+  await page.route(`${renderServer.address}/`, (route) =>
+    route.fulfill({
+      headers: { 'Access-Control-Allow-Origin': new URL(String(baseURL)).origin },
+      json: { service: 'generator-render-server' },
+    }),
+  );
+  await checkButton.click();
+  await expect(page.getByRole('button', downloadButton)).toBeVisible();
+  await expect(checkButton).toBeHidden();
 });
 
 test('keeps the form when the server disappears', async ({ page, renderServer }) => {

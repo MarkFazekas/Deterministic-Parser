@@ -1,0 +1,44 @@
+{
+  "name": "parser",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/parser/src",
+  "projectType": "library",
+  "tags": ["type:python"],
+  "targets": {
+    "lint": {
+      "executor": "nx:run-commands",
+      "inputs": ["default", "^default", "python"],
+      "options": {
+        "commands": [
+          "uv run --locked ruff check {projectRoot}",
+          "uv run --locked ruff format --check {projectRoot}",
+          "uv run --locked flake8 {projectRoot}"
+        ],
+        "forwardAllArgs": false
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "inputs": ["default", "^default", "python"],
+      "options": {
+        "command": "uv run --locked mypy {projectRoot}/src {projectRoot}/tests"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^default", "python", "{workspaceRoot}/tools/src/*python-coverage.ts"],
+      "outputs": ["{workspaceRoot}/dist/coverage/{projectRoot}.json"],
+      "options": {
+        "env": {
+          "COVERAGE_FILE": "libs/parser/.coverage"
+        },
+        "parallel": false,
+        "commands": [
+          "uv run --locked pytest {projectRoot}/tests --cov={projectRoot}/src --cov-report=term --cov-report=json:dist/coverage/{projectRoot}.json",
+          "node tools/src/check-python-coverage.ts dist/coverage/{projectRoot}.json"
+        ]
+      }
+    }
+  }
+}

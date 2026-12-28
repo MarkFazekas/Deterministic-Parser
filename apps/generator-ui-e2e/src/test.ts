@@ -29,10 +29,9 @@ export const test = base.extend<{ cleanPage: undefined; ownUrls: string[]; rende
     const [output] = (await once(server.stdout, 'data')) as [Buffer];
     const address = /http:\S+/.exec(output.toString())?.[0] ?? '';
     const stop = async (): Promise<void> => {
-      if (server.exitCode !== null) {
+      if (server.exitCode !== null || server.signalCode !== null) {
         return;
       }
-
       server.kill('SIGTERM');
       await once(server, 'exit');
     };
