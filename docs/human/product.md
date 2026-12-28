@@ -141,7 +141,7 @@ Order of work: the generator first, then the parser once the generator produces 
 - The loop takes a whole pile of documents at once and makes them work. The owner does not answer questions for each document; general questions can be discussed.
 - A layout is finished when the parser reads every original of it completely. What still fails is listed with the reason.
 - Frequent layouts come first. Layouts with a single document are built too, at the end.
-- A document of a new type is set aside, and the owner decides once for each type. A PayPal transaction page behaves like an invoice, not like a transaction statement.
+- A document of a new type is set aside. A PayPal transaction page behaves like an invoice, not like a transaction statement.
 - Merging is not part of the loop. The user who runs it says so if they want it.
 - The product code never calls an AI and contains none.
 - Any human can do the same work by hand.
