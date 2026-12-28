@@ -1,10 +1,16 @@
 import type { BrowserContext, Page } from '@playwright/test';
 
-/** Blocks every request and WebSocket to another origin, and returns the list that collects their addresses. */
-export async function blockForeignRequests(context: BrowserContext, ownUrl = ''): Promise<readonly string[]> {
+/**
+ * Blocks every request and WebSocket to another origin than the given ones, and returns the list that collects their
+ * addresses. An address added to the given list later counts too.
+ */
+export async function blockForeignRequests(
+  context: BrowserContext,
+  ownUrls: readonly string[],
+): Promise<readonly string[]> {
   const blocked: string[] = [];
   const isForeign = ({ protocol, host }: URL): boolean =>
-    /^(?:http|ws)s?:$/.test(protocol) && host !== new URL(ownUrl).host;
+    /^(?:http|ws)s?:$/.test(protocol) && ownUrls.every((url) => new URL(url).host !== host);
   await context.route(isForeign, (route) => {
     blocked.push(route.request().url());
     return route.abort();

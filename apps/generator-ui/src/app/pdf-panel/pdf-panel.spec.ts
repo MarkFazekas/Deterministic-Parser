@@ -4,6 +4,8 @@ import type { FieldPath, Template, TemplatePage } from '@generator/shared';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as z from 'zod';
 
+import type { PdfOutcome, ServerStatus } from '../render-server/render-server';
+import { RenderServer } from '../render-server/render-server';
 import { PdfPanel } from './pdf-panel';
 
 const template: Template<{ readonly text: string }> = {
@@ -19,7 +21,19 @@ const template: Template<{ readonly text: string }> = {
 const openDialog = vi.fn<(printed: Window) => void>();
 const loadFont = vi.fn<() => Promise<void>>();
 
+const status = signal<ServerStatus>('none');
+const makePdf = vi.fn<(text: string) => Promise<PdfOutcome>>();
+const check = vi.fn<() => Promise<void>>();
+
 beforeEach(() => {
+  status.set('none');
+  makePdf.mockReset();
+  check.mockReset().mockResolvedValue();
+  TestBed.configureTestingModule({
+    providers: [
+      { provide: RenderServer, useValue: { status, address: signal('http://localhost:4280'), makePdf, check } },
+    ],
+  });
   vi.spyOn(HTMLIFrameElement.prototype, 'contentWindow', 'get').mockImplementation(function (this: HTMLIFrameElement) {
     const printed = this.contentDocument!.defaultView!;
     // The test environment knows neither `srcdoc` nor fonts.
@@ -171,7 +185,7 @@ describe('without a document', () => {
     const page = await openPanel();
     page.errors.set(count);
     TestBed.tick();
-    expect(button().textContent).toBe(label);
+    expect(button().textContent.trim()).toBe(label);
 
     button().click();
 
@@ -186,5 +200,102 @@ describe('without a document', () => {
 
     expect(document.querySelector('[role="alert"]')?.textContent).toBe('Must be short');
     expect(countFrames()).toBe(0);
+  });
+});
+
+function labels(): (string | undefined)[] {
+  return Array.from(document.querySelectorAll('button'), ({ textContent }) => textContent.trim());
+}
+
+function problem(): string | undefined {
+  return document.querySelector('[role="alert"]')?.textContent;
+}
+
+describe('with a render server', () => {
+  const downloads: string[] = [];
+
+  beforeEach(() => {
+    downloads.length = 0;
+    URL.createObjectURL = vi.fn<() => string>(() => 'blob:pdf');
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+      downloads.push(`${this.href} ${this.download}`);
+    });
+    status.set('available');
+  });
+
+  it('offers one click only while it answers, and looks for it when the form opens', async () => {
+    await openPanel();
+    expect(labels()).toStrictEqual(['Download the PDF', 'Print or save as PDF']);
+    expect(check).toHaveBeenCalledOnce();
+
+    status.set('checking');
+    TestBed.tick();
+    expect(labels()).toStrictEqual(['Print or save as PDF']);
+
+    status.set('unreachable');
+    TestBed.tick();
+    expect(labels()).toStrictEqual(['Print or save as PDF', 'Check the server again']);
+    expect(document.body.textContent).toContain('http://localhost:4280 cannot be reached. Printing still works.');
+  });
+
+  it('sends the document once and downloads its PDF under a name made of its title', async () => {
+    await openPanel();
+    const made = Promise.withResolvers<PdfOutcome>();
+    makePdf.mockReturnValue(made.promise);
+    button().click();
+    button().click();
+    TestBed.tick();
+    expect(document.querySelector('[role="status"]')?.textContent).toBe('Making the PDF…');
+
+    made.resolve({ ok: true, pdf: new Blob() });
+    await vi.waitFor(() => {
+      expect(downloads).toStrictEqual(['blob:pdf Example- hello.pdf']);
+    });
+    expect(makePdf.mock.calls).toStrictEqual([['{"text":"hello"}']]);
+    TestBed.tick();
+    expect(document.querySelector('[role="status"]')?.textContent).toContain('“Example- hello.pdf”');
+  });
+
+  it('says why there is no PDF', async () => {
+    await openPanel();
+    makePdf.mockResolvedValue({ ok: false, reason: 'The render server did not answer.' });
+    button().click();
+
+    await vi.waitFor(() => {
+      TestBed.tick();
+      expect(problem()).toBe('No PDF was made. The render server did not answer. Your form is unchanged.');
+    });
+    expect(downloads).toStrictEqual([]);
+  });
+
+  it('leads to the first wrong value and sends nothing', async () => {
+    const page = await openPanel();
+    page.errors.set(2);
+    TestBed.tick();
+    expect(labels()).toStrictEqual(['Correct 2 values to download', 'Correct 2 values to print']);
+    button().click();
+
+    expect(page.focusFirstError).toHaveBeenCalledOnce();
+    expect(makePdf).not.toHaveBeenCalled();
+  });
+
+  it('does not send what the template refuses', async () => {
+    await openPanel('much too long');
+    button().click();
+    TestBed.tick();
+
+    expect(problem()).toBe('Must be short');
+    expect(makePdf).not.toHaveBeenCalled();
+  });
+
+  it('does not send what the server would refuse as too long', async () => {
+    const page = await openPanel();
+    vi.spyOn(page, 'toDocument').mockReturnValue({ text: 'hello', toJSON: () => 'x'.repeat(10_000_000) });
+    vi.spyOn(template.inputSchema, 'safeParse').mockReturnValue({ success: true, data: { text: 'hello' } });
+    button().click();
+    TestBed.tick();
+
+    expect(problem()).toBe('The document is too long.');
+    expect(makePdf).not.toHaveBeenCalled();
   });
 });

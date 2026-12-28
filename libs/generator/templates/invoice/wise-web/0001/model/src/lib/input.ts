@@ -140,7 +140,8 @@ export const invoiceInputSchema = fieldsSchema
       'calculated, so they are not fields. Money, quantities and percentages are strings, so that they stay exact. ' +
       'Also checked, but not expressed in this JSON Schema: no text contains control characters other than tabs and line ' +
       'breaks, or broken Unicode (half of a surrogate pair), and the fields logo, discount and shipping have rules in ' +
-      'their descriptions. Not reported: of a key that is written twice in one object, only the last value counts.',
+      'their descriptions. Those of discount and shipping are checked only once all other fields are valid. Not ' +
+      'reported: of a key that is written twice in one object, only the last value counts.',
   });
 
 /** A validated input document, with a default for each setting, text, number and list that was left out. */

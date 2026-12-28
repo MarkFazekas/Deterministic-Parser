@@ -44,6 +44,10 @@ _Avoid_: Option, flag
 An input file and the PDF the generator made from it, both with fictional data.
 _Avoid_: Fixture, golden file
 
+**Render server**:
+The program that the CLI starts on a user's machine to make PDFs for the web page. It stores nothing.
+_Avoid_: Backend, PDF service
+
 ### Parser
 
 **Parser**:
