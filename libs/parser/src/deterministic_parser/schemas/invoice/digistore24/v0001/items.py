@@ -3,8 +3,8 @@
 from functools import partial
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.currencies import count_usual_decimals
 from deterministic_parser.schemas.invoice.digistore24.v0001.amounts import (
-    count_usual_decimals,
     parse_money,
     parse_number,
     parse_price,

@@ -1,0 +1,96 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "elopage",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice",
+    "shop": "brightwater-shop",
+    "seller": "Brightwater Courses Ltd\n14 Example Street\nSample City, 12345, Exampleland\nbilling@brightwater.example.com",
+    "seller_vat_ids": [
+      {
+        "vat_id": "XX000000000"
+      },
+      {
+        "vat_id": "YY-000.000.000"
+      },
+      {
+        "vat_id": "WW000000000"
+      }
+    ],
+    "buyer": "Northfield Test Industries Inc.\nAlex Sample\nalex@northfield.example.com\n200 Sample Avenue\nTest Springs, 54321, Testland",
+    "buyer_vat_id": "ZZ00000000",
+    "invoice_number": "100-20000-2-0000417",
+    "issue_date": "2026-12-27",
+    "customer_id": "1000001",
+    "customer_email": "alex@northfield.example.com",
+    "items": [
+      {
+        "position": 1,
+        "description": "Woodworking basics (complete course)",
+        "quantity": "1",
+        "net_unit_price": "240.50",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "240.50",
+        "gross_amount": "240.50",
+        "details": "Online course, performance period: 27. December 2026",
+        "adjustments": [
+          {
+            "description": "Discount (SPRING10)",
+            "quantity": "1",
+            "net_unit_price": "-40.10",
+            "vat_rate": "0.00",
+            "vat_mark": "*",
+            "gross_unit_price": "-40.10",
+            "gross_amount": "-40.10"
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "description": "Printed workbook",
+        "quantity": "3",
+        "net_unit_price": "12.345",
+        "vat_rate": "0.00",
+        "vat_mark": "*",
+        "gross_unit_price": "12.35",
+        "gross_amount": "37.04"
+      }
+    ],
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "total": "237.44",
+    "net_total": "237.44",
+    "vat_total": "0.00",
+    "vat_rates": [
+      {
+        "rate": "0.00",
+        "net": "237.44",
+        "vat": "0.00"
+      }
+    ],
+    "payment_received_on": "2026-12-28",
+    "transaction_id": "1000000001",
+    "payment_method": "PayPal",
+    "payment_status": "Paid",
+    "payment_updated_on": "2026-12-28",
+    "payment_updated_at": "09:05:00"
+  },
+  "variable_texts": [
+    {
+      "name": "payment_notice",
+      "text": "We ask you to pay this invoice at the latest by the date of payment deadline above.\nYou have several options to pay. Click here to pay or click the link in the email to get redirected to the payment page."
+    },
+    {
+      "name": "page_numbers",
+      "text": "Page 1 / 2\nPage 2 / 2"
+    },
+    {
+      "name": "vat_notes",
+      "text": "* Recipient of the service is liable for VAT according to reverse charge mechanism.\n** Recipient of the service is liable for VAT according to reverse charge mechanism. Valid VAT ID was applied, due to reverse charge mechanism the VAT\nwas set to 0,00, and the VAT amount of Testland (20.0%) of 47,49 € has been deducted."
+    }
+  ]
+}
