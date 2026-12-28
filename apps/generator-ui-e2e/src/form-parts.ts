@@ -25,7 +25,7 @@ export function total(page: Page, label: string): Locator {
 /** Fills in one item. */
 export async function fillItem(row: Locator, description: string, unitCost: string, quantity: string): Promise<void> {
   await row.getByLabel('Description').fill(description);
-  await row.getByLabel('Unit cost').fill(unitCost);
+  await row.getByLabel(/^Unit (?:cost|price)$/).fill(unitCost);
   await row.getByLabel('Quantity').fill(quantity);
 }
 

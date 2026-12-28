@@ -256,7 +256,7 @@ test('stays on the page and in the history when the Back button is refused', asy
 test('loads a file from the start page with the keyboard', async ({ page }) => {
   await page.goto('./');
   const chooser = page.waitForEvent('filechooser');
-  // The button comes after the last template.
+  // The button follows the last template.
   await page.getByRole('navigation', { name: 'Templates' }).getByRole('link').last().focus();
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
