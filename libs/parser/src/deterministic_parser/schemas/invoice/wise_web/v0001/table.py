@@ -47,14 +47,6 @@ class Table:
         self.size = header.size
         self.unit_cost = header.cells[1]
 
-    def take_left_side(self, line: Text) -> Text:
-        """Returns what is not right of the unit costs, such as the terms."""
-        return line.take_column(right=self.unit_cost.right)
-
-    def take_right_side(self, line: Text) -> Text:
-        """Returns what is right of the unit costs, such as the totals."""
-        return line.take_column(left=self.unit_cost.right)
-
     def is_at_the_start(self, text: Text) -> bool:
         """Tells whether a text starts where the table starts."""
         return is_same_place(text.left, self.header.left, self.size)
@@ -97,7 +89,7 @@ def find_table(pages: Sequence[Text]) -> Table:
     return Table(headers[0])
 
 
-def read_header(document: Document, table: Table) -> list[Text]:
+def read_header(document: Document, table: Table, pages: Sequence[Text]) -> list[Text]:
     """Reads the header on all pages, and returns the lines of the table and of what follows it."""
     header = table.header
     labels = zip(header.cells, COLUMNS, strict=True)
@@ -105,9 +97,9 @@ def read_header(document: Document, table: Table) -> list[Text]:
     if not all(is_accepted):
         message = "The header of the table has a label at the place of another one"
         raise SchemaError(message)
-    first_page = document.pages[header.page - 1]
+    first_page = pages[header.page - 1]
     regions = [first_page.within(top=header.bottom)]
-    later_pages = document.pages[header.page :]
+    later_pages = pages[header.page :]
     regions += [_read_repeated_header(document, header, page) for page in later_pages]
     lines = [line for region in regions for line in region.lines]
     return list(filter(table.has_content, lines))
