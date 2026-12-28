@@ -4,7 +4,7 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from wise_web import PLAIN, list_leftovers, read_fields
+from wise_web import PLAIN, list_leftovers, read_fields, read_incomplete
 
 if TYPE_CHECKING:
     from made_invoices import MadeInvoice
@@ -43,7 +43,7 @@ def add_stamp(invoice: MadeInvoice, left: float, baseline: float) -> MadeInvoice
         (330, 254, [STAMP, "40"]),
         (250, 343, [TERMS_TEXT, STAMP]),
         (150, 528, [BANK_NAME, STAMP]),
-        (460, 326, ["SUBTOTAL", STAMP, "$ 92.50"]),
+        (460, 326, [TERMS_LABEL, "SUBTOTAL", STAMP, "$ 92.50"]),
         (300, 45, [STAMP]),
     ],
     ids=[
@@ -120,6 +120,24 @@ def test_word_that_touches_an_amount_is_a_leftover() -> None:
 @pytest.mark.parametrize("left", [179, 303], ids=["issue date", "due date"])
 def test_line_below_a_date_is_a_leftover(left: float) -> None:
     assert list_leftovers(add_stamp(PLAIN, left, 120.5)) == [STAMP]
+
+
+WRAPPED = "in red and blue"
+
+
+@pytest.mark.parametrize("left", [365.4, 451.4, 536.4], ids=["unit cost", "quantity", "amount"])
+@pytest.mark.parametrize("baseline", [240, 264.5, 289, 296], ids=["above", "wrapped line", "right below", "below"])
+def test_lone_number_is_no_item(left: float, baseline: float) -> None:
+    chair, cushion = PLAIN.items
+    number = (left, baseline, "7", 10)
+    changed = replace(PLAIN, items=(chair, (WRAPPED,), cushion), extra=(number,))
+
+    partial = read_incomplete(changed)
+
+    assert [leftover.text for leftover in partial.leftovers] == ["7"]
+    fields = partial.model_dump(mode="json")["data"]
+    descriptions = [item["description"] for item in fields["items"]]
+    assert descriptions == [f"Garden chair\n{WRAPPED}", "Cushion"]
 
 
 NARROW_GAPS = ("Late   payment  costs 2 percent:", "- in the first month", "   - and in any later one")

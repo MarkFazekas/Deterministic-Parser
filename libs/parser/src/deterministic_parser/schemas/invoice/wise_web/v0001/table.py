@@ -127,8 +127,9 @@ def read_items(document: Document, table: Table, lines: Iterable[Text], labels: 
     above: Text | None = None
     for line in lines:
         cells = columns.split(line)
-        numbers = {name: cells[name] for name in NUMBERS if cells[name]}
-        if numbers:
+        numbers = {name: cells[name] for name in NUMBERS}
+        # An item always has all three, also if they are zero. A lone number is a text that nobody can place.
+        if all(numbers.values()):
             items.append(ItemLines([], numbers))
         elif not _is_wrapped(above, line):
             # It may be an item without numbers, and then what follows belongs to it.
@@ -136,7 +137,7 @@ def read_items(document: Document, table: Table, lines: Iterable[Text], labels: 
             continue
         above = line
         # A number is aligned to the right, so a long one reaches further to the left than its header.
-        starts = [table.unit_cost, *numbers.values()]
+        starts = [table.unit_cost, *filter(None, numbers.values())]
         text = line.take_column(right=min(number.left for number in starts))
         description = take_lines(_leave_out_foreign(text, labels), start)
         items[-1].description.extend(description)

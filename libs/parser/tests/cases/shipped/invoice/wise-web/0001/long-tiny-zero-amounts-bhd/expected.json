@@ -1,5 +1,5 @@
 {
-  "comment": "The numbers of the first item, and the subtotal with its label, are less than one font size apart, so each looks like one text and nobody can tell where a value ends. Without the subtotal, the row of the tax rate stays among the items, where it leaves an empty one, and the amounts do not add up.",
+  "comment": "The numbers of the first item, and the subtotal with its label, are less than one font size apart, so each looks like one text and nobody can tell where a value ends. Without the subtotal, the totals start only at the tax, so the row of the tax rate above it is a leftover too, and the amounts do not add up.",
   "status": "incomplete",
   "schema_version": {
     "document_type": "invoice",
@@ -38,8 +38,7 @@
         "unit_cost": "0.004",
         "quantity": "765432109",
         "amount": "3061728.436"
-      },
-      {}
+      }
     ],
     "tax": "345679012346334518.284",
     "shipping": "0",
