@@ -236,10 +236,17 @@ it.each([
   runGit(workspace, 'switch', '-q', '-c', 'next');
 
   expect(await run(runPrivacy)).toStrictEqual(failure);
-  expect(await run(runPrivacy, '--layout', 'none')).toStrictEqual([
-    true,
-    expect.stringContaining('invoice/new-web/0001: nothing, because it was noted') as string,
-  ]);
+});
+
+it('takes a schema without originals when somebody says so, but tells which amounts it did not compare', async () => {
+  const { run, change } = await prepareLayout();
+  change(`${cases}/other/0001/plain/expected.json`, '{ "total": "47.35" }');
+
+  const [isGood, output] = await run(runPrivacy, '--layout', 'invoice/other/0001=none');
+
+  expect(isGood).toBe(true);
+  expect(output).toContain('invoice/other/0001: nothing, because it was noted that it has no originals');
+  expect(output).toMatch(/NOT compared: .*:\n {2}libs\/parser\/tests\/cases\/shipped\/invoice\/other\/0001\//);
 });
 
 it('compares a schema with the layouts of all templates of the same name', async () => {

@@ -25,7 +25,7 @@ export function learnSchemas(files: readonly string[], readText: (file: string) 
     if (!file.startsWith(testFolder) || file.startsWith(`${testFolder}tiny_schemas/`)) {
       return [];
     }
-    const path = ` ${file.split(/[^a-z\d]+/).join(' ')} `;
+    const path = ` ${file.replaceAll(/[^a-z\d]+/g, ' ')} `;
     const named = names.filter((name) => path.includes(` ${wordsOf(name)} `));
     return named.length > 0 ? named : names.filter((name) => wordsOf(name) === importers.get(file));
   };
