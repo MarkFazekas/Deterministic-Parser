@@ -19,6 +19,8 @@ if TYPE_CHECKING:
     from deterministic_parser.labelled import Labelled
     from deterministic_parser.text import Text
 
+    Place = int | Text | None
+
 # No float, because it cannot hold most decimal amounts exactly.
 Storable = str | int | Decimal | date | time
 
@@ -190,9 +192,21 @@ class Document:  # noqa: WPS214 -- it has everything that a schema can do with a
         filled = self._laid_out.extracted.form_fields
         return next((field for field in filled if field.name == name), None)
 
-    def warn(self, code: str, message: str, page: int | None = None) -> None:
-        """Adds a warning for the user, such as amounts that do not add up; it does not prevent a success."""
-        warning = ParseWarning(code=code, message=message, page=page)
+    def warn(self, code: str, message: str, place: Place = None) -> None:
+        """Adds a warning for the user, such as amounts that do not add up; it does not prevent a success.
+
+        The place is the number of a page, or a printed text, which the warning then repeats.
+        """
+        if place is None or isinstance(place, int):
+            warning = ParseWarning(code=code, message=message, page=place)
+        else:
+            warning = ParseWarning(
+                code=code,
+                message=message,
+                page=place.page,
+                text=place.text,
+                box=place.box,
+            )
         self._progress.warnings.append(warning)
 
     def _check_label(self, label: Label) -> None:
