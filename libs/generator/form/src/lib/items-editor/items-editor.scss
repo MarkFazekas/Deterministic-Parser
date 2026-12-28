@@ -128,7 +128,7 @@
 
     &.with-product-number {
       grid-template-areas: 'handle product-number description unit-cost quantity amount remove';
-      grid-template-columns: 3rem 7rem minmax(0, 1fr) 7rem 6rem 8rem 3rem;
+      grid-template-columns: 3rem 8.5rem minmax(0, 1fr) 7.5rem 6rem 7rem 3rem;
     }
   }
 
