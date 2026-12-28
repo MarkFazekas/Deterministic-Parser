@@ -43,16 +43,29 @@ SECOND_ROW = (
 ENTRIES = FIRST_ROW + SECOND_ROW
 TOP_LABELS = (TITLE, *(entry.label for entry in ENTRIES))
 
-
 # The labels of a row on the page, from left to right.
 Labels = dict[Entry, "Text"]
 
 
-def read_top(document: Document, table: Table, pages: Sequence[Text]) -> Text:
-    """Reads the title and the grid, and returns the last row of labels. The place of each label says what it is."""
+class Top(NamedTuple):
+    """The labels above the table: the title, if there is one, and two rows."""
+
+    title: Text | None
+    first: Text
+    second: Text
+
+    @property
+    def labels(self) -> list[Text]:
+        """The single labels."""
+        title = self.title.cells if self.title else ()
+        return [*title, *self.first.cells, *self.second.cells]
+
+
+def read_top(document: Document, table: Table, pages: Sequence[Text]) -> Top:
+    """Reads the title and the grid, and returns their labels. The place of each label says what it is."""
     first_page = pages[0]
     first, second = _find_labels(first_page, table)
-    _read_title(document, first_page.within(bottom=first.top), first)
+    title = _read_title(document, first_page.within(bottom=first.top), first)
     between = first_page.within(top=first.bottom, bottom=second.top)
     first_labels = dict(zip(FIRST_ROW, first.cells, strict=True))
     _read_row(document, table, first_labels, [between])
@@ -63,7 +76,7 @@ def read_top(document: Document, table: Table, pages: Sequence[Text]) -> Text:
     regions[0] = regions[0].within(top=second.bottom)
     second_labels = dict(zip(SECOND_ROW, second.cells, strict=True))
     _read_row(document, table, second_labels, regions)
-    return second
+    return Top(title, first, second)
 
 
 def _find_labels(first_page: Text, table: Table) -> tuple[Text, Text]:
@@ -76,11 +89,13 @@ def _find_labels(first_page: Text, table: Table) -> tuple[Text, Text]:
     return rows
 
 
-def _read_title(document: Document, above: Text, labels: Text) -> None:
+def _read_title(document: Document, above: Text, labels: Text) -> Text | None:
     edge, size = labels.left, labels.size
     aligned = [cell for cell in above.cells if is_same_place(cell.left, edge, size)]
-    if aligned:
-        document.label_by_place(aligned[-1], TITLE)
+    if not aligned:
+        return None
+    document.label_by_place(aligned[-1], TITLE)
+    return aligned[-1]
 
 
 def _read_row(document: Document, table: Table, labels: Labels, regions: Iterable[Text]) -> None:

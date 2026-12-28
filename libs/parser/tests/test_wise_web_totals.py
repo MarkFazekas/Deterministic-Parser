@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 from checks import only
-from wise_web import PLAIN, list_leftovers, read_complete, read_fields, read_incomplete
+from wise_web import FOREIGN, PLAIN, list_leftovers, read_complete, read_fields, read_incomplete
 
 if TYPE_CHECKING:
     from made_invoices import MadeInvoice
@@ -22,16 +22,7 @@ SUBTOTAL = ROWS[0]
 NO_RATE = ("(TAX RATE)", "0 %")
 NO_TAX = ("TAX", "$ 0")
 NO_SHIPPING = ("SHIPPING", "$ 0")
-FOREIGN_ROWS = MappingProxyType(
-    {
-        "NET AMOUNT": "$ 92.50",
-        "REBATE": "$ -10",
-        "VAT RATE": "10 %",
-        "VAT": "$ 8.25",
-        "DELIVERY": "$ 5",
-    }
-)
-FOREIGN = tuple(FOREIGN_ROWS.items())
+FOREIGN_ROWS = MappingProxyType(dict(FOREIGN.rows))
 CHEAPER = ("INVOICE TOTAL", "US$ 90.75")
 
 
@@ -162,15 +153,39 @@ def test_unknown_label_beside_known_ones(rows: Rows, leftovers: list[str], total
 
 
 def test_unknown_rows_above_a_known_total() -> None:
-    changed = replace(PLAIN, rows=FOREIGN, bank=())
+    changed = replace(PLAIN, rows=FOREIGN.rows, bank=())
 
     assert len(list_leftovers(changed)) == 10
 
 
 def test_unknown_labels_are_read_by_their_sum() -> None:
-    fields = read_fields(replace(PLAIN, rows=FOREIGN, total=("TO PAY", "US$ 95.75")))
+    assert read_fields(FOREIGN) == read_fields(PLAIN)
 
-    assert fields == read_fields(PLAIN)
+
+def test_shared_word_does_not_tell_the_language() -> None:
+    # Spanish has this word too, and the header has "Description" like a French one.
+    rows = (SUBTOTAL, *FOREIGN.rows[1:])
+
+    assert read_fields(replace(FOREIGN, rows=rows)) == read_fields(PLAIN)
+
+
+@pytest.mark.parametrize(
+    "known",
+    [
+        replace(FOREIGN, title=PLAIN.title),
+        replace(FOREIGN, labels=("INVOICE NUMBER", *FOREIGN.labels[1:])),
+        replace(FOREIGN, labels=(*FOREIGN.labels[:5], "PURCHASE ORDER")),
+        replace(FOREIGN, header=(*FOREIGN.header[:3], "Amount")),
+        replace(FOREIGN, total=("INVOICE TOTAL", "US$ 95.75")),
+        replace(FOREIGN, terms=PLAIN.terms),
+        replace(FOREIGN, bank=PLAIN.bank),
+    ],
+    ids=["title", "first row", "second row", "table", "total", "terms", "bank details"],
+)
+def test_one_known_label_tells_the_language(known: MadeInvoice) -> None:
+    leftovers = list_leftovers(known)
+
+    assert {text for row in FOREIGN.rows for text in row} <= set(leftovers)
 
 
 @pytest.mark.parametrize(
@@ -185,7 +200,7 @@ def test_unknown_labels_are_read_by_their_sum() -> None:
 )
 def test_unknown_labels_without_a_certain_sum(changes: dict[str, str], total: str) -> None:
     rows = tuple((FOREIGN_ROWS | changes).items())
-    leftovers = list_leftovers(replace(PLAIN, rows=rows, total=("TO PAY", total)))
+    leftovers = list_leftovers(replace(FOREIGN, rows=rows, total=("TO PAY", total)))
 
     assert set(changes) <= set(leftovers)
     assert set(changes.values()) <= set(leftovers)

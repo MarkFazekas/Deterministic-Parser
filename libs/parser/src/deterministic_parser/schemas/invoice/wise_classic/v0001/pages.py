@@ -76,7 +76,7 @@ def _read_banner(document: Document, frame: Frame, page: Text) -> Text:
         return page
     last = banners[-1]
     document.fixed_text(last, BANNER)
-    return page.pick(line for line in page.lines if line is not last)
+    return page.pick(line for line in page.lines if line != last)
 
 
 def _read_repeated_header(document: Document, header: Header, page: Text) -> Text | None:

@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.wise_classic.v0001.blocks import WRAPPED, is_at
-from deterministic_parser.schemas.invoice.wise_classic.v0001.frame import CUT, LARGE, SAME_EDGE, Frame
+from deterministic_parser.schemas.invoice.wise_classic.v0001.frame import LARGE, SAME_EDGE, Frame
 from deterministic_parser.schemas.invoice.wise_classic.v0001.words import COLUMN_GAP, split_at_gaps
 
 if TYPE_CHECKING:
@@ -82,12 +82,13 @@ def _split_header(line: Text) -> list[Text]:
 def _find_title(page: Text, label: Text) -> Text | None:
     """Finds the large text left of the header, which starts a little lower."""
     size = label.size
-    edge = label.left - CUT * size
-    beside = page.within(right=edge, top=label.top)
+    end = label.left - COLUMN_GAP * size
+    below = page.within(top=label.top)
+    beside, _ = below.cut_before(label.left)
     for line in beside.lines:
         is_near = is_at((line.top - label.top) / size, TITLE_DISTANCE)
-        is_apart = label.left - line.right >= COLUMN_GAP * size
-        if is_near and is_apart and line.size >= LARGE * size:
+        is_large = line.size >= LARGE * size
+        if is_near and is_large and line.right <= end:
             return line
     return None
 

@@ -5,6 +5,22 @@ from deterministic_parser import SHIPPED_LIBRARY, Complete, Incomplete
 from made_invoices import MadeInvoice, make_invoice
 
 PLAIN = MadeInvoice()
+# The same in another language: nobody knows a single label but those that both languages have.
+FOREIGN = MadeInvoice(
+    title="Bill",
+    labels=("REFERENCE", "ISSUED", "PAY BEFORE", "CUSTOMER", "SUPPLIER", "ORDER"),
+    header=("Description", "Price", "Count", "Sum"),
+    rows=(
+        ("NET AMOUNT", "$ 92.50"),
+        ("REBATE", "$ -10"),
+        ("VAT RATE", "10 %"),
+        ("VAT", "$ 8.25"),
+        ("DELIVERY", "$ 5"),
+    ),
+    total=("TO PAY", "US$ 95.75"),
+    terms=("NOTES", *PLAIN.terms[1:]),
+    bank=("PAY INTO", *PLAIN.bank[1:]),
+)
 
 
 def read_complete(invoice: MadeInvoice) -> Complete:

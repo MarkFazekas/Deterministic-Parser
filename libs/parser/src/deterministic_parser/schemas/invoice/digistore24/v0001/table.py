@@ -49,8 +49,7 @@ class Table:
 
     def split(self, line: Text) -> Row | None:
         """Splits a line into its columns, or returns nothing if a text is at no place of the table."""
-        has_size = [self.frame.has_size(cell, 1) for cell in line.cells]
-        if not all(has_size):
+        if not self.frame.has_size(line, 1):
             return None
         numbers = self._find_numbers(line)
         used = tuple(numbers.values())
@@ -87,9 +86,9 @@ class Table:
         """Tells whether a part of a line is empty or a single text that starts here and ends before the end."""
         if not text:
             return True
-        is_usual = self.frame.has_size(text, 1)
-        is_aligned = is_usual and self.frame.is_same(text.left, start)
-        return is_aligned and text.right <= end and len(text.cells) == 1
+        if not self.frame.is_single(text) or text.right > end:
+            return False
+        return self.frame.is_same(text.left, start)
 
 
 def find_header(frame: Frame, lines: Sequence[Text]) -> int:
