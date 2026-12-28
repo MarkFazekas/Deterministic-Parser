@@ -50,6 +50,7 @@ test('leads to a value that another one needs', async ({ page }) => {
   await page.getByRole('button', { name: 'Correct 1 value to print' }).click();
 
   await expect(page.getByLabel('VAT rate there')).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.getByLabel('VAT rate there')).toHaveAccessibleDescription(/^Is required with the country/);
 });
 
