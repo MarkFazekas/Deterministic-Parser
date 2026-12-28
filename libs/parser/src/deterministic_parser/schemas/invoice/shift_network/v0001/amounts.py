@@ -4,7 +4,7 @@ import re
 from decimal import Decimal
 from typing import NamedTuple
 
-from deterministic_parser.schemas.currencies import CODES, count_usual_decimals, find_currency
+from deterministic_parser.schemas.currencies import CODES, count_usual_decimals, find_currency, list_possible_decimals
 from deterministic_parser.schemas.money import SIGN
 from deterministic_parser.schemas.sums import count_decimals
 
@@ -35,10 +35,10 @@ class Money(NamedTuple):
 
     @property
     def is_rounded(self) -> bool:
-        """Tells whether it has the decimals of its currency, so that `$1.234` is not taken for an amount."""
+        """Tells whether it has decimals that its currency can have, so that `$1.234` is not taken for an amount."""
         currency = find_currency(self.symbol)
         if currency:
-            return self.decimals == count_usual_decimals(currency)
+            return self.decimals in list_possible_decimals(currency)
         has_none = self.decimals == 0 and self.symbol not in USUAL_SIGNS
         return has_none or self.decimals == count_usual_decimals(None)
 

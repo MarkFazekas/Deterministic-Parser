@@ -1,11 +1,19 @@
 """Tests of the currency signs that all schemas share, with made-up invoices of the layouts that print them."""
 
+from typing import TYPE_CHECKING
+
 import made_course_invoices
 import pytest
 from exotic_india import read_fields as read_order
 from exotic_india import vary as vary_order
-from hotmart import list_warnings, read_fields, with_symbol
+from hotmart import list_leftovers, list_warnings, read_fields, with_symbol
 from pdfminer.fontmetrics import FONT_METRICS
+from shift_network import list_leftovers as list_order_leftovers
+from shift_network import read_fields as read_shift_order
+from shift_network import vary as vary_shift_order
+
+if TYPE_CHECKING:
+    from made_orders import MadeOrder
 
 # The font of the tests has no other signs of currencies than those of the dollar, the pound, the yen and the euro.
 STAND_IN = "\N{CURRENCY SIGN}"
@@ -29,6 +37,7 @@ def draw_sign(monkeypatch: pytest.MonkeyPatch, sign: str) -> str:
         ("SG$", "64.90", "SGD"),
         ("EC$", "64.90", "XCD"),
         ("E\N{POUND SIGN}", "64.90", "EGP"),
+        ("L\N{POUND SIGN}", "64.90", "LBP"),
         ("Ft", "64.90", "HUF"),
         ("CFPF", "1,064", "XPF"),
     ],
@@ -46,6 +55,8 @@ def test_sign_of_a_single_currency(symbol: str, amount: str, currency: str) -> N
     [
         ("", "\N{NAIRA SIGN}", "64.90", "NGN"),
         ("", "\N{TUGRIK SIGN}", "64.90", "MNT"),
+        ("", "\N{TUGRIK SIGN}", "1,064", "MNT"),
+        ("", "\N{KIP SIGN}", "1,064", "LAK"),
         ("", "\N{GUARANI SIGN}", "1,064", "PYG"),
         ("", "\N{CEDI SIGN}", "64.90", "GHS"),
         ("GH", "\N{CEDI SIGN}", "64.90", "GHS"),
@@ -98,6 +109,63 @@ def test_sign_before_the_amounts_of_another_layout(symbol: str, currency: str) -
     fields = read_order(vary_order(items=items, totals=(("Order Total", printed),)))
 
     assert (fields["currency"], fields["currency_symbol"]) == (currency, symbol)
+
+
+@pytest.mark.parametrize("amount", ["12,700", "12,700.00"])
+@pytest.mark.parametrize(
+    ("symbol", "currency"),
+    [("Ft", "HUF"), ("HUF", "HUF"), ("IDR", "IDR"), ("SEK", "SEK")],
+)
+def test_currency_that_is_often_printed_whole(symbol: str, currency: str, amount: str) -> None:
+    fields = read_fields(with_symbol(symbol, amount))
+
+    assert fields["currency"] == currency
+    assert fields["total"] == amount.replace(",", "")
+
+
+@pytest.mark.parametrize(
+    "printed",
+    ["Ft 12,700.0", "Ft 12.700", "IQD 12,700.00", "EUR 12,700", "S$ 12,700", "CFPF 12,700.00", "KWD 12,700"],
+)
+def test_other_numbers_of_decimals_are_not_clear(printed: str) -> None:
+    symbol, amount = printed.split(" ")
+
+    assert printed in list_leftovers(with_symbol(symbol, amount))
+
+
+@pytest.mark.parametrize("amount", ["12700", "12.700"])
+def test_dinars_of_iraq_have_three_decimals_or_none(amount: str) -> None:
+    printed = amount if "." in amount else "12,700"
+
+    assert read_fields(with_symbol("IQD", printed))["total"] == amount
+
+
+def make_shift_order(price: str, other: str) -> MadeOrder:
+    """Makes an order for one thing; the amounts below its total are printed in another way."""
+    return vary_shift_order(
+        items=(("1", ("Clay",), price, price),),
+        total=("Total Purchases", price),
+        payments=(("5/6/2031", ("Cash",), other),),
+        total_payments=("Total Payments & Adjustments", other),
+        dues=(("6/7/2031", ("Current",), other),),
+        balances=(("Outstanding Balance", other), ("Balance Due Now", other)),
+    )
+
+
+@pytest.mark.parametrize(
+    ("price", "same", "other"),
+    [
+        ("HUF 4,000", "HUF 0", "HUF 0.00"),
+        ("HUF 4,000.00", "HUF 0.00", "HUF 0"),
+        ("L\N{POUND SIGN}4,000", "L\N{POUND SIGN}0", "L\N{POUND SIGN}0.00"),
+    ],
+)
+def test_all_amounts_have_the_decimals_of_the_total(price: str, same: str, other: str) -> None:
+    fields = read_shift_order(make_shift_order(price, same))
+
+    assert fields["currency_symbol"] == price.partition("4")[0].strip()
+    assert "currency" in fields
+    assert other in list_order_leftovers(make_shift_order(price, other))
 
 
 # spell-checker:enable

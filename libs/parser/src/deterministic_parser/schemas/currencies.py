@@ -43,6 +43,7 @@ SYMBOLS: Mapping[str, str] = MappingProxyType(
         "₫": "VND",
         "₴": "UAH",
         "₺": "TRY",
+        "₭": "LAK",
         "₦": "NGN",
         "₮": "MNT",
         "₲": "PYG",
@@ -53,6 +54,7 @@ SYMBOLS: Mapping[str, str] = MappingProxyType(
         "₽": "RUB",
         "₾": "GEL",
         "E£": "EGP",
+        "L£": "LBP",
         "Kč": "CZK",
         "zł": "PLN",
         "Ft": "HUF",
@@ -68,6 +70,14 @@ THREE_DECIMALS = frozenset(("BHD", "IQD", "JOD", "KWD", "LYD", "OMR", "TND"))
 WHOLE_CODES = "BIF CLP DJF GNF ISK JPY KMF KRW PYG RWF UGX VND VUV XAF XOF XPF"
 WHOLE_CURRENCIES = frozenset(WHOLE_CODES.split())
 USUAL_DECIMALS = 2
+# Those that have a smaller unit in ISO 4217, but are often printed without it: the currency fractions of CLDR 49.1
+# (`supplemental/currencyData`) give them no digits, or no digits for cash.
+# spell-checker:disable -- currency codes are no words
+OFTEN_WHOLE_CODES = (
+    "AFN ALL AMD COP CRC CZK GYD HUF IDR IQD IRR KPW LAK LBP MGA MMK MNT MUR NOK PKR RSD SEK SOS SYP TWD TZS UZS YER"
+)
+# spell-checker:enable
+OFTEN_WHOLE_CURRENCIES = frozenset(OFTEN_WHOLE_CODES.split())
 # spell-checker:disable -- currency codes are no words
 DOLLAR_CODES = "ARS AUD BBD BMD BND BSD BZD CAD CLP COP CUP DOP FJD GYD HKD JMD KYD LRD MXN NAD NZD SBD SGD SRD TTD TWD USD UYU XCD"
 POUND_CODES = "EGP FKP GBP GIP LBP SDG SHP SSP SYP"
@@ -97,6 +107,12 @@ def count_usual_decimals(currency: str | None) -> int:
     if currency in WHOLE_CURRENCIES:
         return 0
     return USUAL_DECIMALS + 1 if currency in THREE_DECIMALS else USUAL_DECIMALS
+
+
+def list_possible_decimals(currency: str) -> tuple[int, ...]:
+    """Lists the numbers of decimals that the total in a currency can have. The other amounts have as many as it."""
+    usual = count_usual_decimals(currency)
+    return (0, usual) if currency in OFTEN_WHOLE_CURRENCIES else (usual,)
 
 
 def derive_currency(document: Document, symbol: str, page: int) -> None:

@@ -12,6 +12,7 @@ cdll
 cff
 charset
 chdir
+cldr
 cmap
 cmapdb
 conftest
