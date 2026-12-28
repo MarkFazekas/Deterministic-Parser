@@ -114,6 +114,7 @@ The tiny schema of [River Bank](../../../tests/tiny_schemas/bank_statement/river
 - Rely on relative places, such as below the header or left of the amount. Exact coordinates and font names differ between producers.
 - Claiming a character twice, a field that the model does not have, and any error make the schema fail. What it had read until then is in the result.
 - Characters without a Unicode value, text that the parser could not read, and text in annotations or patterns cannot be claimed and are always leftovers. Invisible text is not offered at all.
+- A letter that is drawn again at almost the same place, for a bold look or a shadow, is offered once, and a warning gives the number of such letters. If it is not certain whether a letter repeats another one, it cannot be claimed and is a leftover.
 
 ## Known limits
 
@@ -121,9 +122,14 @@ Documents with one of these are never read completely, whatever the schema does:
 
 - Text in a font with its own code table (an embedded CMap), as some Asian documents have.
 - A form field that shows its value in another format than the stored one, such as `1,234.50` for `1234.5`.
-- Text that states a longer replacement for itself (`/ActualText`) than it draws.
+- A shadow that is more than a tenth of the font size away from its text, letters set so tightly that they lie on top of each other, and bold text made by drawing it twice in a font that states no widths.
 
-The opposite can go unnoticed: if text states a replacement that is shorter than what it draws, the check for lost text counts too few characters. It can then miss a loss on that page.
+These are offered although nobody sees them, because it is not certain enough:
+
+- Text in a layer whose settings contradict each other or depend on the viewer, such as on the zoom.
+- Text in a font that draws its letters with commands (Type 3), if it lies outside the area to which the drawing is limited.
+
+In a font that states no widths, all letters of a word seem to be at the same place, so the right edge of a text is too far left.
 
 ## A test case
 

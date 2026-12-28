@@ -103,7 +103,9 @@ class _DocumentReader:
             characters=drawn.readable,
             undecodable=drawn.undecodable,
             outside_content=(*drawn.pattern_texts, *self._read_annotations(annotations)),
+            doubtful=drawn.doubtful,
             invisible_count=drawn.invisible_count,
+            repeated_count=drawn.repeated_count,
             images=drawn.images,
             links=tuple(links),
         )
