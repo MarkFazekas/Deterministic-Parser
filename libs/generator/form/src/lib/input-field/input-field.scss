@@ -22,6 +22,11 @@
   color: var(--mat-sys-on-surface-variant);
 }
 
+.hint,
+.warning {
+  display: block;
+}
+
 .warning {
   color: var(--mat-sys-on-surface);
 }

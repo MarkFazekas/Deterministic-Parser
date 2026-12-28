@@ -46,6 +46,28 @@ it('names the empty important fields', async () => {
   expect(section?.textContent.trim()).toBe('Every important field is filled in.');
 });
 
+describe('a due date before the date of issue', () => {
+  it('gets a warning that blocks nothing', async () => {
+    await page.type(page.field('Date of issue'), '2026-11-02');
+    await page.type(page.field('Due date'), '2026-11-02');
+    expect(page.element.textContent).not.toContain('Before the date of issue');
+
+    await page.type(page.field('Due date'), '2026-11-01');
+    expect(page.element.textContent).toContain('Before the date of issue');
+    expect(page.element.textContent).toContain('Prints as 01/11/2026 (1 November 2026)');
+    expect(page.instance.listErrors()).toStrictEqual([]);
+  });
+
+  it('gets none while one of the dates is missing', async () => {
+    await page.type(page.field('Due date'), '');
+    expect(page.element.textContent).not.toContain('Before the date of issue');
+
+    await page.type(page.field('Due date'), '2020-01-01');
+    await page.type(page.field('Date of issue'), '');
+    expect(page.element.textContent).not.toContain('Before the date of issue');
+  });
+});
+
 describe('for the shell', () => {
   it('writes the document as filled in', async () => {
     await page.type(page.field('Invoice number'), 'INV-1');

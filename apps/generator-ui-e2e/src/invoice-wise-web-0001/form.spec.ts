@@ -204,6 +204,32 @@ test('shows an error at its field, and a discount above the subtotal although ot
   await expect(page.getByLabel('Discount')).toBeFocused();
 });
 
+test.describe('in a browser of another language', () => {
+  test.use({ locale: 'hu-HU' });
+
+  test('names the month in English while a date is typed, also to screen readers', async ({ page }) => {
+    const dueDate = page.getByLabel('Due date');
+    await dueDate.fill('2027-02-11');
+    await expect(dueDate).toHaveAccessibleDescription('Prints as 11/02/2027 (11 February 2027)');
+
+    // One part of the date changes, and the focus stays.
+    await dueDate.press('ArrowUp');
+    await expect(dueDate).not.toHaveValue('2027-02-11');
+    await expect(dueDate).toBeFocused();
+    await expect(dueDate).not.toHaveAccessibleDescription(/11 February 2027/);
+    await expect(dueDate).toHaveAccessibleDescription(/^Prints as .+ \(\d+ (?:February|March) \d+\)$/);
+  });
+});
+
+test('warns about a due date before the date of issue, and still prints', async ({ page }) => {
+  await page.getByLabel('Due date').fill('2026-02-11');
+
+  await expect(page.getByLabel('Due date')).toHaveAccessibleDescription(
+    /^Before the date of issue\. .+ Prints as 11\/02\/2026 \(11 February 2026\)$/,
+  );
+  await expect(page.getByRole('button', { name: 'Print or save as PDF' })).toBeVisible();
+});
+
 test('says when a date does not exist', async ({ page }) => {
   await page.getByLabel('Due date').click();
   await page.getByLabel('Due date').press('Backspace');
@@ -236,6 +262,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
   }) => {
     await page.emulateMedia({ colorScheme });
     await fillThreeItems(page);
+    await page.getByLabel('Due date').fill('2026-02-11');
     await page.getByLabel('Billed to').focus();
     await page.getByLabel('Shipping').fill('-1');
     await page.getByLabel('Shipping').blur();

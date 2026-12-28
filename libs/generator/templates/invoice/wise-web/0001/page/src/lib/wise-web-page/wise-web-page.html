@@ -10,13 +10,14 @@
         kind="date"
         [label]="labels.issueDate"
         [field]="form.issueDate"
-        [hint]="dates().issueDate && `Prints as ${dates().issueDate}`"
+        [hint]="describeDate(form.issueDate().value(), dates().issueDate)"
       />
       <gen-input-field
         kind="date"
         [label]="labels.dueDate"
         [field]="form.dueDate"
-        [hint]="dates().dueDate && `Prints as ${dates().dueDate}`"
+        [hint]="describeDate(form.dueDate().value(), dates().dueDate)"
+        [warning]="isDueTooEarly() ? 'Before the date of issue. You can continue, but check both dates.' : ''"
       />
       <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
       <gen-logo-field hint="Prints at the top right." [field]="form.logo" />

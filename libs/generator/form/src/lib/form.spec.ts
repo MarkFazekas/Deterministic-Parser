@@ -26,7 +26,7 @@ const itemLabels = { description: 'Description', unitCost: 'Unit cost', quantity
   template: `
     <gen-input-field label="Name" [field]="form.name" important="orders" />
     <gen-input-field label="Phone" kind="tel" [field]="form.phone" />
-    <gen-input-field label="Rate" kind="number" unit="%" hint="In percent" [field]="form.rate" />
+    <gen-input-field label="Rate" kind="number" unit="%" hint="In percent" [warning]="warning()" [field]="form.rate" />
     <gen-currency-field label="Currency" [codes]="codes" [field]="form.currency" />
     <gen-logo-field hint="Prints on the right." [field]="form.logo" />
     <gen-items-editor [items]="form.items" [labels]="itemLabels" [printed]="printed()" />
@@ -45,6 +45,7 @@ class TestForm {
     items: [createItem()],
   });
 
+  readonly warning = signal('');
   readonly problems = signal<readonly FieldProblem[]>([]);
 
   readonly form = form(
@@ -109,6 +110,15 @@ describe('a field', () => {
 
     expect(page.element.textContent).toContain('Empty. You can continue, but most orders need it.');
   });
+});
+
+it('keeps the hint of a field beside a warning', async () => {
+  page.instance.warning.set('Unusually high.');
+  await page.settle();
+
+  expect(page.element.querySelector('gen-input-field:has(.warning)')?.textContent).toMatch(
+    /Unusually high\.\s+In percent/,
+  );
 });
 
 describe('totals', () => {
