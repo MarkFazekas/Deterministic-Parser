@@ -157,5 +157,4 @@ def _is_clean(frame: Frame, part: Text, left: float, right: float) -> bool:
 
 
 def _is_single(frame: Frame, part: Text, left: float) -> bool:
-    has_one_cell = len(part.cells) == 1
-    return has_one_cell and frame.is_same(part.left, left)
+    return part.is_single and frame.is_same(part.left, left)

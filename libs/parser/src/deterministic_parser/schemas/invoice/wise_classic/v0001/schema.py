@@ -14,7 +14,7 @@ from deterministic_parser.schemas.invoice.document_type import Invoice
 from deterministic_parser.schemas.invoice.wise_classic.v0001.closing import BANK_DETAILS, TERMS, read_closing
 from deterministic_parser.schemas.invoice.wise_classic.v0001.header import find_header, make_frame
 from deterministic_parser.schemas.invoice.wise_classic.v0001.items import COLUMNS, read_columns, read_items
-from deterministic_parser.schemas.invoice.wise_classic.v0001.language import is_foreign
+from deterministic_parser.schemas.invoice.wise_classic.v0001.language import list_possible_labels
 from deterministic_parser.schemas.invoice.wise_classic.v0001.pages import read_pages
 from deterministic_parser.schemas.invoice.wise_classic.v0001.rows import find_totals
 from deterministic_parser.schemas.invoice.wise_classic.v0001.table import Table
@@ -67,13 +67,13 @@ def read(document: Document) -> None:
     frame = make_frame(header)
     parts = read_pages(document, frame, header)
     totals = find_totals(frame, parts.closing)
-    has_unknown_labels = is_foreign(frame, header, parts, LABELS)
-    read_top(document, frame, header, parts, is_foreign=has_unknown_labels)
+    is_foreign = document.is_foreign(list_possible_labels(frame, header, parts))
+    read_top(document, frame, header, parts, is_foreign=is_foreign)
     items = []
     if read_columns(document, header):
         found = Table(frame, header).find_items(parts.table)
         items = read_items(document, found, totals.style)
-    read_totals(document, totals, items, is_foreign=has_unknown_labels)
+    read_totals(document, totals, items, is_foreign=is_foreign)
     if len(totals.rows) > 1:
         read_closing(document, frame, parts.closing, totals.rows[1].label)
 

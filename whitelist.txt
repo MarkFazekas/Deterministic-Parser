@@ -40,11 +40,13 @@ emc
 encodingdb
 encodings
 endheaders
+eq
 evenodd
 fastapi
 fdopen
 fi
 fillvalue
+finditer
 fium
 fontmap
 fontmetrics

@@ -7,13 +7,13 @@ from deterministic_parser import SHIPPED_LIBRARY, Complete, Incomplete
 from made_classic_invoices import ClassicInvoice, make_classic_invoice
 
 PLAIN = ClassicInvoice()
-# The same in another language: nobody knows a single label.
+# The same in another language: nobody knows a single label but one that both languages have.
 FOREIGN = ClassicInvoice(
     title="Bill",
     buyer=("CUSTOMER", *PLAIN.buyer[1:]),
     number=("REFERENCE", "A-17"),
     day=("ISSUED", "12/27/2026"),
-    header=(("", "", "", ""), ("ARTICLE", "PRICE", "COUNT", "SUM")),
+    header=(("", "", "", ""), ("DESCRIPTION", "PRICE", "COUNT", "SUM")),
     rows=(
         ("NET", "$92.50"),
         ("REBATE", "-$10.00"),

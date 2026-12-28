@@ -17,9 +17,7 @@ from deterministic_parser.schemas.invoice.wise_web.v0001.table import COLUMNS, f
 from deterministic_parser.schemas.invoice.wise_web.v0001.top import TOP_LABELS, read_top
 from deterministic_parser.schemas.invoice.wise_web.v0001.totals import (
     TOTAL_LABELS,
-    find_rows,
     find_total,
-    has_unknown_labels,
     read_totals,
     split_lines,
 )
@@ -65,14 +63,14 @@ def read(document: Document) -> None:
     pages = list(map(browser_lines.leave_out, document.pages))
     table = find_table(pages)
     browser_lines.claim(document, left=table.start, right=table.end)
-    labels = read_top(document, table, pages)
-    lines = read_header(document, table, pages)
-    item_lines, closing = split_lines(table, lines)
-    items = read_items(document, table, item_lines, labels)
+    top = read_top(document, table, pages)
+    item_lines, closing = split_lines(table, read_header(document, table, pages))
+    items = read_items(document, table, item_lines, top.second)
     total = find_total(closing)
-    rows = find_rows(closing, total)
-    read_totals(document, rows, total, items)
-    read_closing(document, closing, total, is_foreign=has_unknown_labels(rows, total))
+    printed = (*top.labels, *table.header.cells, *closing.cells)
+    is_foreign = document.is_foreign(printed)
+    read_totals(document, closing, total, items, is_foreign=is_foreign)
+    read_closing(document, closing, total, is_foreign=is_foreign)
 
 
 LABELS = (*TOP_LABELS, *COLUMNS, *TOTAL_LABELS, TERMS, BANK_DETAILS)
