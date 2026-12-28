@@ -59,7 +59,8 @@ def digest(contours: Iterable[Contour]) -> str | None:
         return None
     text = "\n".join(described)
     # As a number, because the letters in a hexadecimal one can look like a word.
-    return str(int.from_bytes(sha256(text.encode()).digest()[:DIGEST_LENGTH]))
+    whole = sha256(text.encode()).digest()
+    return str(int.from_bytes(whole[:DIGEST_LENGTH]))
 
 
 def find_drawn_letters(outline: str | None) -> str:
