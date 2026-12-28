@@ -5,14 +5,13 @@ import type { Locator, Page } from '@playwright/test';
 
 import { leaveDialog, loadFile, saveFile } from '../document-files';
 import { chooseCurrency, currencyField } from '../form-parts';
-import { localUi } from '../local-ui';
 import { listSamples } from '../samples';
 import { expect, test } from '../test';
 
 // What only this page has. The tests of Wise Web cover the fields and the shell, which all pages share.
 
 // Without animations, which would leave colours and positions half way.
-test.use({ baseURL: localUi, timezoneId: 'Pacific/Auckland', contextOptions: { reducedMotion: 'reduce' } });
+test.use({ timezoneId: 'Pacific/Auckland', contextOptions: { reducedMotion: 'reduce' } });
 
 test.beforeEach(async ({ page }) => {
   // Still the day before in UTC.

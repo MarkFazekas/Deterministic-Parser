@@ -18,7 +18,7 @@ Order of work: the generator first, then the parser once the generator produces 
 - A TypeScript core, usable from a CLI and from a UI, by a human or by an AI.
 - The users are abroad. The UI is in English.
 - A user fills a template in the UI, an AI through the CLI or another interface.
-- New templates are added to the repository in the dev loop, by a developer or an AI session. The UI offers the templates that exist, with their settings; it has no template upload.
+- New templates are added to the repository in the dev loop, by a developer or an AI session. The UI offers the templates that exist, with their settings; it has no template upload. Every template is offered on the published site.
 - Output is PDF only at first.
 
 ### First milestone

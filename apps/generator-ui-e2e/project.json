@@ -12,7 +12,7 @@
     },
     "e2e": {
       "executor": "nx:run-commands",
-      "dependsOn": ["generator-cli:build", "generator-ui:build-local", "site:build"],
+      "dependsOn": ["generator-cli:build", "site:build"],
       "options": { "command": "playwright test -c {projectRoot}/playwright.config.mts" }
     }
   }

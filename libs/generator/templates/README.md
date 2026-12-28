@@ -44,7 +44,6 @@ The page is an Angular component with its own fields, built with [signal forms](
 3. Add [sample pairs](../../../README.md#sample-pairs) in `samples` next to `model`: only required fields, every field with a logo, long unbroken words, each setting, currencies with 0, 2 and 3 decimals, and one named `several-pages`, which is also printed without backgrounds.
 4. Test calculation, formats and validation in the model, and the order of the filled document in the core. Test the page breaks in [`generator-cli-e2e`](../../../apps/generator-cli-e2e/src/wise-classic-pages.spec.ts). Valid HTML, hostile text in every field and the descriptions of the fields are tested for all templates in [`every-template.spec.ts`](../../../apps/generator-cli-e2e/src/every-template.spec.ts), with the sample that has the most fields.
 5. For the UI, copy a `page` in the same way and add it to [`template-pages.ts`](../../../apps/generator-ui/src/app/template-pages.ts). Test it with `OpenForm` of `@generator/form/testing`, and in the browser, in a folder of [`generator-ui-e2e`](../../../apps/generator-ui-e2e/src/invoice-wise-classic-0001). Test there only what the page has of its own, and every sample; the tests of Wise Web cover the shared parts and the shell.
-6. A page that must not be published goes into `localPages` of `template-pages.ts` instead, and its name into [`unpublished-templates.ts`](../core/src/lib/unpublished-templates.ts). Its browser tests set `baseURL` to `localUi`, as those of Card Payment do.
 
 ## Copy an original
 

@@ -27,7 +27,6 @@
       "@generator/core": ["./libs/generator/core/src/index.ts"],
       "@generator/core/check-document": ["./libs/generator/core/src/lib/check-document.ts"],
       "@generator/core/fill-template": ["./libs/generator/core/src/lib/fill-template.ts"],
-      "@generator/core/unpublished-templates": ["./libs/generator/core/src/lib/unpublished-templates.ts"],
       "@generator/form": ["./libs/generator/form/src/index.ts"],
       "@generator/form/testing": ["./libs/generator/form/src/testing.ts"],
       "@generator/invoice-digistore24-0001-model": [
