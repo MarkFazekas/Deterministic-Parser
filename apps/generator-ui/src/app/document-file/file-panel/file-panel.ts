@@ -3,12 +3,12 @@ import { MatButton } from '@angular/material/button';
 import { checkDocument, maxFileLength } from '@generator/core/check-document';
 import type { TemplatePage } from '@generator/shared';
 
+import { downloadFile } from '../../download-file';
 import { nameField } from '../../field-name';
 import type { TemplateForm } from '../../offered-template';
 import { toFileName } from '../../pdf-panel/file-name';
 import { describeProblems } from '../describe-problems';
 import { writeDocument } from '../document-text';
-import { downloadText } from '../download-text';
 import { LoadButton } from '../load-button/load-button';
 import { type Refusal, RefusalMessage } from '../refusal/refusal';
 
@@ -69,7 +69,7 @@ export class FilePanel {
     if (text.length > maxFileLength) {
       return { refusal: { message: 'Not saved. The document is too long to be loaded again.', details: [] } };
     }
-    downloadText(text, fileName);
+    downloadFile(new Blob([text], { type: 'application/json' }), fileName);
     this.saved.emit(text);
     return { fileName };
   }
