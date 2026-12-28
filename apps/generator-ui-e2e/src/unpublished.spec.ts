@@ -4,6 +4,7 @@ import path from 'node:path';
 import { unpublishedTemplates } from '@generator/core/unpublished-templates';
 
 import { loadFile } from './document-files';
+import { expectPublishedTemplates } from './offered-templates';
 import { listSamples } from './samples';
 import { expect, test } from './test';
 
@@ -25,6 +26,15 @@ function findPhrases(source: string): string[] {
   const candidates = source.match(/[a-z][a-z ,]{13,}[a-z]/gi) ?? [];
   return [...new Set(candidates)].filter((phrase) => phrase.includes(' '));
 }
+
+// By name, because the other tests only follow the list. A public page must not make payment confirmations.
+test('Card Payment is not published', async ({ page }) => {
+  expect(unpublishedTemplates).toContain('transaction-statement/card-payment/0001');
+
+  await page.goto('./');
+  await expectPublishedTemplates(page);
+  await expect(page.getByRole('link', { name: 'Card Payment' })).toHaveCount(0);
+});
 
 for (const template of unpublishedTemplates) {
   test(`the published files have no text of ${template}`, async ({ page }) => {
@@ -48,12 +58,7 @@ for (const template of unpublishedTemplates) {
   test(`the published site does not offer ${template}, and says so when a file needs it`, async ({ page }) => {
     await page.goto(`./#/${template}`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose a template');
-    await expect(page.getByRole('navigation', { name: 'Templates' }).getByRole('link')).toHaveText([
-      'Wise Web / 0001',
-      'Wise Classic / 0001',
-      'Stripe / 0001',
-      'Elopage / 0001',
-    ]);
+    await expectPublishedTemplates(page);
 
     await loadFile(page, listSamples(template)[0] ?? '');
 
