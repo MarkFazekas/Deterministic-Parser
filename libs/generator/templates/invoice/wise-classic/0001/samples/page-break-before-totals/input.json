@@ -1,0 +1,85 @@
+{
+  "template": "invoice/wise-classic/0001",
+  "currency": "EUR",
+  "sellerName": "Ribbon and Gift Example Shop",
+  "sellerAddress": "9 Placeholder Walk\nSample Hill",
+  "clientName": "Corner Gift Shop Sample",
+  "clientAddress": "31 Trial Street\nTest Springs",
+  "invoiceNumber": "INV-2027-0065",
+  "issueDate": "2027-01-25",
+  "items": [
+    {
+      "description": "Paper bags, small",
+      "unitCost": "3.15",
+      "quantity": "2"
+    },
+    {
+      "description": "Paper bags, large",
+      "unitCost": "10.50",
+      "quantity": "7"
+    },
+    {
+      "description": "Gift boxes, square",
+      "unitCost": "6.85",
+      "quantity": "3"
+    },
+    {
+      "description": "Gift boxes, long",
+      "unitCost": "13.20",
+      "quantity": "8"
+    },
+    {
+      "description": "Ribbon, red",
+      "unitCost": "9.55",
+      "quantity": "4"
+    },
+    {
+      "description": "Ribbon, green",
+      "unitCost": "5.90",
+      "quantity": "9"
+    },
+    {
+      "description": "Tissue paper, white",
+      "unitCost": "12.25",
+      "quantity": "5"
+    },
+    {
+      "description": "Tissue paper, blue",
+      "unitCost": "8.60",
+      "quantity": "10"
+    },
+    {
+      "description": "Labels, round",
+      "unitCost": "4.95",
+      "quantity": "6"
+    },
+    {
+      "description": "Labels, oval",
+      "unitCost": "11.30",
+      "quantity": "2"
+    },
+    {
+      "description": "String, natural",
+      "unitCost": "7.65",
+      "quantity": "7"
+    },
+    {
+      "description": "String, waxed",
+      "unitCost": "3.00",
+      "quantity": "3"
+    },
+    {
+      "description": "Envelopes, small",
+      "unitCost": "10.35",
+      "quantity": "8"
+    },
+    {
+      "description": "Envelopes, large",
+      "unitCost": "6.70",
+      "quantity": "4"
+    }
+  ],
+  "discount": "8.25",
+  "taxRate": "19",
+  "terms": "Payment is due within 21 days.\nGoods can be returned within 14 days."
+}

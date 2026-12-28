@@ -1,0 +1,32 @@
+{
+  "template": "invoice/stripe/0001",
+  "currency": "BHD",
+  "invoiceNumber": "BH-0060",
+  "issueDate": "2027-03-14",
+  "sellerName": "Pearl Example Metals",
+  "clientName": "Tidewater Sample Refinery",
+  "items": [
+    {
+      "description": "Long numbers",
+      "unitCost": "8888888888.888888",
+      "quantity": "77777777.777777"
+    },
+    {
+      "description": "Smallest numbers",
+      "unitCost": "0.000001",
+      "quantity": "0.000001"
+    },
+    {
+      "description": "",
+      "unitCost": "0",
+      "quantity": "0"
+    },
+    {
+      "description": "Credit for the smallest numbers",
+      "unitCost": "-0.000001",
+      "quantity": "1"
+    }
+  ],
+  "taxRate": "0",
+  "footer": "Payment is due within 14 days."
+}

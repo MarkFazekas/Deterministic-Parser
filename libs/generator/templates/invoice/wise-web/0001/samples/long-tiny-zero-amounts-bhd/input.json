@@ -1,0 +1,38 @@
+{
+  "template": "invoice/wise-web/0001",
+  "currency": "BHD",
+  "invoiceNumber": "BH-0058",
+  "issueDate": "2027-01-21",
+  "dueDate": "2027-02-04",
+  "companyDetails": "Pearl Example Metals",
+  "billTo": "Tidewater Sample Refinery",
+  "items": [
+    {
+      "description": "Longest numbers",
+      "unitCost": "888888888888.888888",
+      "quantity": "777777777.777777"
+    },
+    {
+      "description": "Smallest numbers",
+      "unitCost": "0.000001",
+      "quantity": "0.000001"
+    },
+    {
+      "description": "",
+      "unitCost": "0",
+      "quantity": "0"
+    },
+    {
+      "description": "Long unit cost, small quantity",
+      "unitCost": "654321098765.4321",
+      "quantity": "0.002"
+    },
+    {
+      "description": "Small unit cost, long quantity",
+      "unitCost": "0.004",
+      "quantity": "765432109"
+    }
+  ],
+  "taxRate": "0.05",
+  "bankDetails": "Example Bank (fictional), account 000000000058"
+}
