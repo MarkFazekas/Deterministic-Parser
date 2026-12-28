@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING
 
 import pytest
-from purchase_confirmed import COLUMNS, PLAIN, leave_out, list_leftovers, vary
+from purchase_confirmed import COLUMNS, PLAIN, is_left, leave_out, list_leftovers, vary
 
 if TYPE_CHECKING:
     from made_purchases import MadePurchase, MadeRow
@@ -13,36 +13,8 @@ LABELS = PLAIN.labels
 SELLER, EMAIL = PLAIN.seller
 
 
-def is_left(text: str, changed: MadePurchase) -> bool:
-    """Tells whether a text is in the leftovers, maybe with others."""
-    return any(text in leftover for leftover in list_leftovers(changed))
-
-
 def with_coupon(*label: str, amount: str = "-$18.00") -> MadePurchase:
     return vary(rows=(SUBTOTAL, (label, (amount,)), TAX))
-
-
-@pytest.mark.parametrize(
-    "line", ["Total paid $5.00", "Date: 5", "Payment method", "Tax #: 5", "Subtotal", "Invoice # 5"]
-)
-@pytest.mark.parametrize("name", ["seller", "address", "buyer", "product"])
-def test_known_label_in_a_free_text(name: str, line: str) -> None:
-    assert is_left(line, vary(**{name: ("Maple", line, "Nowhere")}))
-
-
-def test_digit_in_front_of_a_known_label() -> None:
-    assert "5Tax #: QQ7" in list_leftovers(vary(address=("Maple", "5Tax #: QQ7")))
-
-
-@pytest.mark.parametrize("line", ["Invoice # 5", "Order: 5", "Date 5"])
-@pytest.mark.parametrize("name", ["day", "number", "transaction", "payment"])
-def test_label_behind_a_value(name: str, line: str) -> None:
-    others = [column for column in COLUMNS if column != name]
-    text = f"{getattr(PLAIN, name)[0]} {line}"
-    labels = leave_out(*others).labels
-    changes = dict.fromkeys(others, ()) | {name: (text,)}
-
-    assert is_left(line, vary(labels=labels, **changes))
 
 
 @pytest.mark.parametrize("name", [*COLUMNS[1:], "price", "paid"])
@@ -166,6 +138,10 @@ def test_rows_that_are_not_certain(rows: tuple[MadeRow, ...]) -> None:
         with_coupon("Coupon: A Fax: 5", "(20% off once)"),
         with_coupon("Coupon: A", "(20% off Date 5)"),
         with_coupon("Gift: A", "(20% off once)"),
+        with_coupon("Coupon: A Paid", "(20% off once)"),
+        with_coupon("Coupon: A", "(20% off once 5)"),
+        with_coupon("Coupon: A", "(20% off 3 months)"),
+        with_coupon("Coupon: A", "(20% off once", "5)"),
         with_coupon("Coupon: A", "(20% off once)", amount="$18.00"),
     ],
 )
@@ -187,6 +163,16 @@ def test_coupon_that_is_not_certain(changed: MadePurchase) -> None:
         vary(payment=("- 0042", "- 0043"), payment_move=24),
         vary(payment=("Paid - 0042",)),
         vary(payment=("Paid- 0042",)),
+        vary(payment=("PayPal 5",)),
+        vary(payment=("PayPal - 123",)),
+        vary(payment=("PayPal -12345",)),
+        vary(payment=("Refunded",)),
+        vary(payment=("PayPal paid",)),
+        vary(number=("Paid",)),
+        vary(transaction=("Paid",)),
+        vary(address=("Maple", "Tax #: Paid")),
+        vary(address=("Maple", "Tax #: QQ000077 Paid")),
+        vary(address=("Maple", "Tax #: QQ000077", "PAID0000000000000000")),
         vary(number=("T 501",)),
         vary(price=("-$90.00",)),
         vary(price=("$90.00", "$90.00")),

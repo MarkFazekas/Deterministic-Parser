@@ -56,6 +56,9 @@ class MadePurchase:
     distances: tuple[float, float] = (13.5, 12)
     product: Lines = ("Pottery lessons with", "a test wheel")
     price: Lines = ("$90.00",)
+    # Rows with more products, and the space above each of them.
+    other_products: tuple[MadeRow, ...] = ()
+    product_space: float = 0
     # Space that a high picture of the product adds above and below it.
     picture_space: float = 0
     rows: tuple[MadeRow, ...] = (
@@ -202,7 +205,13 @@ def _write_product(pages: _Pages, purchase: MadePurchase, top: float) -> float:
     price_top = top + (height - price_height) / 2
     pages.write_lines(PRODUCT, product_top, lines, USUAL, 18)
     pages.write_amount(price_top, purchase.price, USUAL, 18)
-    return top + height + 42.75
+    end = top + height
+    for name, price in purchase.other_products:
+        end += purchase.product_space
+        pages.write_lines(PRODUCT, end + 6, name, USUAL, 18)
+        pages.write_amount(end + 6, price, USUAL, 18)
+        end += 30
+    return end + 42.75
 
 
 def _write_totals(pages: _Pages, purchase: MadePurchase, top: float) -> None:

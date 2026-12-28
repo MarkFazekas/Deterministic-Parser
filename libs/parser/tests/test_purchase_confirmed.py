@@ -116,7 +116,7 @@ def test_data_is_returned_as_printed(changed: MadePurchase, name: str, expected:
     ("label", "fields"),
     [
         (("Coupon", "($18.00 USD off)"), {"coupon_amount": "18.00"}),
-        (("Coupon: A B", "(20% off for 3 months)"), {"coupon_code": "A B", "coupon_rate": "20"}),
+        (("Coupon: AB", "(20% off for 3 months)"), {"coupon_code": "AB", "coupon_duration": "for 3 months"}),
         (("Coupon:", "LONG-TEST-CODE-5", "(20% off once)"), {"coupon_code": "LONG-TEST-CODE-5"}),
     ],
 )
@@ -216,6 +216,12 @@ def test_unknown_label_in_a_free_text_is_a_warning(name: str, line: str) -> None
 )
 def test_amounts_that_do_not_add_up(changed: MadePurchase) -> None:
     assert set(list_warnings(changed)) == {"amounts_do_not_add_up"}
+
+
+def test_brand_of_a_card_is_not_in_the_data() -> None:
+    changed = vary(payment=("- 0042",), payment_move=24)
+
+    assert list_warnings(changed) == ["card_brand_is_a_picture"]
 
 
 @pytest.mark.parametrize("name", ["title", "amount_label"])

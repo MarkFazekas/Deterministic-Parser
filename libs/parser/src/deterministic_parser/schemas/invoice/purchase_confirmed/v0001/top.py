@@ -1,6 +1,5 @@
 """Reads what is above the details: the seller beside its address, the title and the paid amount."""
 
-from itertools import pairwise
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.invoice.purchase_confirmed.v0001.amounts import join_amount, parse_paid
@@ -9,11 +8,11 @@ from deterministic_parser.schemas.invoice.purchase_confirmed.v0001.labels import
     AMOUNT_PAID,
     TAX_NUMBER,
     TITLE,
-    has_any_label,
-    has_label,
+    has_label_inside,
+    is_number,
     warn_about_labels,
 )
-from deterministic_parser.schemas.invoice.purchase_confirmed.v0001.wrapping import is_wrapped
+from deterministic_parser.schemas.invoice.purchase_confirmed.v0001.wrapping import is_one_word
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Document, Text
@@ -47,7 +46,7 @@ def read_header(document: Document, parts: Parts) -> None:
     is_aligned = frame.start_at(seller, start)
     if not is_aligned or not _fits(parts, seller, address):
         return
-    if not any(map(has_label, seller)):
+    if not any(map(has_label_inside, seller)):
         document.data.read("seller", *seller)
         warn_about_labels(document, *seller)
     _read_address(document, frame, address)
@@ -102,7 +101,7 @@ def _read_address(document: Document, frame: Frame, lines: Lines) -> None:
     starts = [index for index, split in enumerate(splits) if split]
     start = starts[0] if starts else len(lines)
     address = lines[:start]
-    if not any(map(has_label, address)):
+    if not any(map(has_label_inside, address)):
         document.data.read("seller_address", *address)
         warn_about_labels(document, *address)
     split = splits[start] if starts else None
@@ -111,12 +110,10 @@ def _read_address(document: Document, frame: Frame, lines: Lines) -> None:
 
 
 def _read_tax_number(document: Document, frame: Frame, label: Text, lines: Lines, beside: Text) -> None:
-    """Reads the tax number, which goes on in the next lines only if it has no space in its own."""
+    """Reads the tax number, which goes on in the next lines only if there was no space for it."""
     others = lines[1:]
     width = frame.width * (1 - ADDRESS_START)
     printed = [beside, *others] if beside else others
-    pairs = pairwise(lines)
-    are_wrapped = all(is_wrapped(frame, *pair, width) for pair in pairs)
-    if printed and are_wrapped and not any(map(has_any_label, printed)):
+    if is_number(printed) and is_one_word(frame, lines, width, label):
         document.label(label, TAX_NUMBER)
         document.data.read("seller_tax_number", *printed)

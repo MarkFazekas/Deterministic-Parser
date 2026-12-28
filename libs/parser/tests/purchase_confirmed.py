@@ -42,3 +42,8 @@ def list_warnings(purchase: MadePurchase) -> list[str]:
 def list_leftovers(purchase: MadePurchase) -> list[str]:
     answer = parse_as(Incomplete, make_purchase(purchase), SHIPPED_LIBRARY)
     return [leftover.text for leftover in answer.leftovers]
+
+
+def is_left(text: str, changed: MadePurchase) -> bool:
+    """Tells whether a text is in the leftovers, maybe with others."""
+    return any(text in leftover for leftover in list_leftovers(changed))

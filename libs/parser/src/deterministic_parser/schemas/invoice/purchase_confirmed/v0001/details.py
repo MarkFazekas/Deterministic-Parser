@@ -14,7 +14,12 @@ from deterministic_parser.schemas.invoice.purchase_confirmed.v0001.columns impor
     split_columns,
 )
 from deterministic_parser.schemas.invoice.purchase_confirmed.v0001.frame import TOLERANCE
-from deterministic_parser.schemas.invoice.purchase_confirmed.v0001.wrapping import is_broken, is_wrapped
+from deterministic_parser.schemas.invoice.purchase_confirmed.v0001.wrapping import (
+    is_broken,
+    is_one_word,
+    is_wrapped,
+    join_lines,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -27,8 +32,11 @@ if TYPE_CHECKING:
 
 DATE_FORM = re.compile("(?P<month>[A-Z][a-z]{2}) (?P<day>[0-9]{1,2}), (?P<year>[0-9]{4})")
 CARD_NUMBER = "(?<=^- )[0-9]{4}$"
-# With another text in front of it, nobody knows whether that belongs to the card.
-UNCLEAR_CARD = r"-\s?[0-9]{4}$"
+# A number is no part of a payment method: it may belong to a card, or be a text that stands beside the method.
+SEPARATE_NUMBER = re.compile(r"(?:^|\s|-)[0-9]+(?=\s|$)")
+WORD = re.compile(r"\w+")
+# What happened to the payment, and not how it was made.
+STATES = frozenset(("paid", "unpaid", "refunded", "pending", "failed", "declined", "cancelled", "canceled"))
 # All lengths are in points at the usual scale.
 # From the last line of the paid amount to the labels.
 AMOUNT_TO_LABELS = (60.8, 62.3)
@@ -84,7 +92,7 @@ def _read_column(document: Document, frame: Frame, column: Column, label: Label)
 
 
 def _read_buyer(document: Document, column: Column) -> None:
-    if any(map(labels.has_label, column.lines)):
+    if any(map(labels.has_label_inside, column.lines)):
         return
     document.label(column.label, labels.BUYER)
     document.data.read("buyer", *column.lines)
@@ -92,12 +100,9 @@ def _read_buyer(document: Document, column: Column) -> None:
 
 
 def _is_number(frame: Frame, lines: Lines) -> bool:
-    """Tells whether the lines are one word, which is broken only where the column ends."""
-    has_space = any(" " in line.text for line in lines)
-    if has_space or any(map(labels.has_any_label, lines)):
-        return False
+    """Tells whether the lines are a number, which is broken only where the column ends."""
     column_width = frame.width / len(labels.DETAILS)
-    return _is_one_text(frame, lines, column_width - COLUMN_SPACE)
+    return labels.is_number(lines) and is_one_word(frame, lines, column_width - COLUMN_SPACE)
 
 
 def _is_one_text(frame: Frame, lines: Lines, width: float) -> bool:
@@ -121,6 +126,8 @@ def _read_payment(document: Document, frame: Frame, column: Column) -> None:
         document.label(label, labels.PAYMENT)
         document.fixed_text(first.leave_out(digits), "-")
         document.data.read("card_last_digits", digits)
+        message = "The brand of the card is a picture, so it is not in the data."
+        document.warn("card_brand_is_a_picture", message, first.page)
     elif _is_method(frame, column, move):
         document.label(label, labels.PAYMENT)
         document.data.read("payment_method", *lines)
@@ -131,7 +138,9 @@ def _is_method(frame: Frame, column: Column, move: float) -> bool:
     distance = min(abs(move - usual) for usual in METHOD_MOVES)
     if distance > SMALL_TOLERANCE or any(map(labels.has_any_label, lines)):
         return False
-    if any(line.search(UNCLEAR_CARD) for line in lines):
+    text = join_lines(lines).casefold()
+    has_state = not STATES.isdisjoint(WORD.findall(text))
+    if has_state or SEPARATE_NUMBER.search(text):
         return False
     is_aligned = frame.start_at(lines, lines[0].left)
     width = (frame.right - label.left) / frame.unit
