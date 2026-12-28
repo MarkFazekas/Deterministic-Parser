@@ -131,8 +131,8 @@ def test_text_printed_twice_hides_no_loss(make_library: MakeLibrary, distance: f
 
 def test_text_printed_twice_is_no_loss(make_library: MakeLibrary) -> None:
     # PDFium takes the second one for other text, because it does not start with the same letter.
-    heading = draw_text(50, 300, "Balloon")
-    pdf = make_pdf(heading + draw_text(56.67, 300, "alloon"))
+    heading = draw_text(50, 300, "Bother")
+    pdf = make_pdf(heading + draw_text(56.67, 300, "other"))
 
     parse_as(Complete, pdf, make_library({"first": READ_ALL}))
 

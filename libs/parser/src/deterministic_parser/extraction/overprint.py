@@ -19,7 +19,8 @@ class Placed(NamedTuple):
 
     def is_level_with(self, other: Placed) -> bool:
         """Tells whether an earlier letter in the order of the text and the place has the same text and `across`."""
-        return self.text == other.text and self.across - other.across <= SAME_PLACE
+        distance = self.across - other.across
+        return self.text == other.text and distance <= SAME_PLACE
 
 
 def find_distinct(letters: Iterable[Placed]) -> list[Placed]:
