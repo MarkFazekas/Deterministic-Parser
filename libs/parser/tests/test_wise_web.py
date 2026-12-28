@@ -40,6 +40,29 @@ def test_data_always_has_every_field() -> None:
 
 
 @pytest.mark.parametrize(
+    ("printed", "expected"),
+    [
+        ("03/04/2031", "2031-04-03"),
+        ("2031-04-03", "2031-04-03"),
+        ("03 Apr 2031", "2031-04-03"),
+        ("3 Sept 2031", "2031-09-03"),
+        ("", None),
+    ],
+)
+def test_date_formats(printed: str, expected: str | None) -> None:
+    changed = replace(PLAIN, top_texts=("A-17", printed, ""))
+
+    assert read_fields(changed)["issue_date"] == expected
+
+
+@pytest.mark.parametrize("printed", ["31/02/2031", "12.04.2031", "03 Abc 2031", "04/2031", "03/04/31"])
+def test_unclear_date_is_a_leftover(printed: str) -> None:
+    changed = replace(PLAIN, top_texts=("A-17", printed, "11/01/2027"))
+
+    assert list_leftovers(changed) == [printed]
+
+
+@pytest.mark.parametrize(
     "extra",
     [
         (20, 20, "27/12/2026, 10:15", 8),
