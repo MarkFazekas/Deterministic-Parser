@@ -217,15 +217,11 @@ def _has_label(text: Text) -> bool:
 
 def _find_label(line: Text) -> Detail | None:
     """Finds the label with which a line starts."""
-    for name, known in DETAILS.items():
-        label = line.find_words(known)
-        if label and label.left == line.left:
-            rest = line.within(left=label.right)
-            # A second label means that nobody can tell where the text of the first one ends.
-            if _has_label(rest):
-                return None
-            return Detail(name, label, [rest])
-    return None
+    found = line.split_label(*DETAILS.values())
+    if found is None or found.rest is None:
+        return None
+    place = tuple(DETAILS.values()).index(found.label)
+    return Detail(tuple(DETAILS)[place], found.wording, [found.rest])
 
 
 def _parse_card(text: str) -> str | None:

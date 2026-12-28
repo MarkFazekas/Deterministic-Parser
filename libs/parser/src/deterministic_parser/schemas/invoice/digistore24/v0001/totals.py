@@ -187,7 +187,7 @@ def _find_row(frame: Frame, line: Text) -> Row | None:
         return None
     label = line.within(right=amount.left)
     money = parse_money(amount.text)
-    if money is None or len(label.cells) != 1:
+    if money is None or not label.is_single:
         return None
     return Row([label], amount, money)
 
