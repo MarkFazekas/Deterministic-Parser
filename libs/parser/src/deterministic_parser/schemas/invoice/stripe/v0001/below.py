@@ -57,9 +57,9 @@ class Below:
         found = find_items(self._table, rows)
         amounts = read_items(self._document, found, totals.currency, number)
         read_totals(self._document, totals, kind, amounts)
-        bottoms = [page.number.top for page in self._pages]
         printed = [parse_mark(mark.text) for mark in self._marks]
-        closing.read(bottoms, top, has_mark=number in printed)
+        numbers = [page.number for page in self._pages]
+        closing.read(numbers, top, has_mark=number in printed)
         return totals
 
     def _check_place(self) -> None:

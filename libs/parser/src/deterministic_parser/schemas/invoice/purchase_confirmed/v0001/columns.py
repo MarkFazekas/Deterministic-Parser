@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.purchase_confirmed.v0001.frame import SMALL_SIZE
 from deterministic_parser.schemas.invoice.purchase_confirmed.v0001.labels import DETAILS, PAYMENT
+from deterministic_parser.schemas.text_flow import TextFlow
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Text
@@ -18,9 +19,9 @@ SMALL_MOVE = 1.5
 CLOSE_START = 13.5
 CLOSE_LINE = 12
 WIDE_LINE = 18
-# The first line of a page, and how far from its end is the last place at which it has space for one more.
+# The first line of a page, and the space below the last one.
 PAGE_TOP = 47.98
-PAGE_SPACE = 84.9
+LOWER_MARGIN = 53.4
 
 
 class Form(NamedTuple):
@@ -105,9 +106,8 @@ def _goes_on(frame: Frame, before: Text, after: Text, form: Form) -> bool:
     """Tells whether a line follows another one, at the top of the next page only if this one is full."""
     if before.page == after.page:
         return frame.follows(before, after, form.line)
-    below = (before.page_height - before.top) / frame.unit
-    has_space = below - form.line >= PAGE_SPACE
-    if has_space or after.page != before.page + 1:
-        return False
-    top = PAGE_TOP + form.extra
-    return frame.is_near(after.top, top * frame.unit)
+    top = (PAGE_TOP + form.extra) * frame.unit
+    bottom = LOWER_MARGIN * frame.unit
+    flow = TextFlow.between((before, after), (top, bottom))
+    is_first = frame.is_near(after.top, top)
+    return is_first and flow.goes_on(before, after, form.line * frame.unit)
