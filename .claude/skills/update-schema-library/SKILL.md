@@ -49,7 +49,7 @@ Take the first that answers:
 - judges each line that it prints under "Newly allowed": a generic label, a fixed text of the design or an issuing company may stay, everything else goes;
 - opens each file under "Look at each picture", because text in a picture is not checked, nor a plain logo in another size;
 - compares every amount and every date of each sample with the originals of the layout, because most amounts under 1,000 and all dates pass the check;
-- reads the samples and tests for what else the check leaves out: other numbers with fewer than five digits, names of ordinary words in small letters, descriptions of up to three words, and the owner's name, which is public already.
+- reads the samples and tests for what else the check leaves out: other numbers with fewer than five digits, names of ordinary words in small letters, a common English word alone in small letters, descriptions of up to three words, and the owner's name, which is public already.
 
 ## Set aside
 
