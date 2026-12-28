@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 from made_pdfs import HELLO, make_hanging_pdf, make_pdf
-from running import Service, announce, read_answer, run_service
+from running import COMMAND, Service, announce, read_answer, run_service
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator, Mapping
@@ -164,6 +164,14 @@ def test_stopping_ends_every_file(stop_signal: Signals) -> None:
         reading.result().assert_refused(503)
         waiting.result().assert_refused(503)
     assert "Traceback" not in "".join(service.log)  # noqa: WPS441 -- the log is complete only at the end
+
+
+@on_linux
+def test_service_outlives_its_terminal_when_told_to() -> None:
+    with run_service(command=("nohup", COMMAND)) as service:
+        service.process.send_signal(SIGHUP)
+
+        assert service.parse(HELLO_PDF).outcome == READ
 
 
 def find_workers(service: Service) -> list[int]:
