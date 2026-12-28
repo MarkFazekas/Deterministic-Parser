@@ -8,8 +8,6 @@ export default defineConfig({
   testDir: 'src',
   outputDir: '../../dist/test-results/generator-cli-e2e',
   fullyParallel: true,
-  // Half of the processor cores is the default, but a runner has nothing else to do.
-  ...(isCi && { workers: '100%' }),
   ...(skippedTests !== '' && { grepInvert: new RegExp(skippedTests) }),
   // The test of the sample pairs draws the committed PDFs here, so no image is stored in the repository.
   snapshotPathTemplate: '{testDir}/../../../dist/test-results/generator-cli-e2e-expected/{arg}{ext}',

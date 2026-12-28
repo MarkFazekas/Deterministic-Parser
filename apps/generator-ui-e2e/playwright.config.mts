@@ -15,7 +15,7 @@ export default defineConfig({
   testDir: 'src',
   outputDir: '../../dist/test-results/generator-ui-e2e',
   fullyParallel: true,
-  // Half of the processor cores is the default, but a runner has nothing else to do.
+  // Half of the processor cores is the default. These tests mostly wait, so a runner can do more of them at once.
   ...(isCi && { workers: '100%' }),
   ...(skippedTests !== '' && { grepInvert: new RegExp(skippedTests) }),
   forbidOnly: isCi,
