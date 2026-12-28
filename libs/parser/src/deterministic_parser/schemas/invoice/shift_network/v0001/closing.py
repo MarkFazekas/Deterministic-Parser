@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.shift_network.v0001.dates import is_like_date
 from deterministic_parser.schemas.invoice.shift_network.v0001.frame import CLOSING as CLOSING_SIZE
-from deterministic_parser.schemas.invoice.shift_network.v0001.frame import CLOSING_START
+from deterministic_parser.schemas.invoice.shift_network.v0001.frame import CLOSING_LINE, CLOSING_START
 from deterministic_parser.schemas.invoice.shift_network.v0001.labels import CLOSING
 
 if TYPE_CHECKING:
@@ -17,7 +17,6 @@ if TYPE_CHECKING:
 # In units of the usual font size, from the top of one line to the top of the next.
 TABLE_TO_CLOSING = 4.851
 PARAGRAPH = 2.333
-CLOSING_LINE = 1.25
 # At the top of a page, the space above a paragraph may be kept or not.
 PAGE_TOP_TOLERANCE = 1
 # A line that is shorter than this has space for the next word.

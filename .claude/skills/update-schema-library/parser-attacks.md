@@ -39,6 +39,8 @@ Write a module that makes PDFs of the layout, as [`made_orders.py`](../../../lib
 
 ## Pages
 
+The guide says how a schema tells such a text from a stray one, and what the general test of page breaks cannot see: [texts over several pages](../../../libs/parser/src/deterministic_parser/schemas/README.md#texts-over-several-pages).
+
 - A page break at every place: raise the number of items one by one, until each kind of row, such as a discount or the total, was the first of a page.
 - An item that is broken over two pages, a line without numbers at the top of a page, a repeated header, page numbers that do not match.
 - A text at the top of a page, or in its margin, although the page before was not full: an unknown label that continues the address.

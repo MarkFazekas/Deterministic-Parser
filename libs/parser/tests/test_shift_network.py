@@ -156,11 +156,28 @@ def test_every_line_can_start_a_page(broken: int) -> None:
 
 
 def test_item_that_continues_below_a_repeated_header() -> None:
-    broken = ("2", (FULL_LINE, f"{PAGE_BREAK}for two people"), "$40.00", "$80.00")
+    # They fill the first page.
+    lines = (FULL_LINE,) * 47
+    broken = ("2", (*lines, f"{PAGE_BREAK}for two people"), "$40.00", "$80.00")
     answer = read_complete(vary(items=(broken, DISCOUNT)))
     row = answer.data.model_dump()["items"][0]
 
-    assert row["description"] == f"{FULL_LINE}\nfor two people"
+    assert row["description"] == "\n".join((*lines, "for two people"))
+
+
+def test_item_does_not_continue_after_a_page_with_room() -> None:
+    broken = ("2", (FULL_LINE, f"{PAGE_BREAK}for two people"), "$40.00", "$80.00")
+
+    assert list_leftovers(vary(items=(broken, DISCOUNT))) == ["for two people"]
+
+
+def test_address_does_not_continue_after_room() -> None:
+    long_line = f"{OFFERS[1]}/ww"
+    rest = "w" * 9
+
+    assert read_complete(vary(closing=((43.66, long_line), (11.25, rest))))
+    broken = ((43.66, long_line), (0, f"{PAGE_BREAK}{rest}"))
+    assert rest in list_leftovers(vary(closing=broken))
 
 
 def test_two_payments_due() -> None:

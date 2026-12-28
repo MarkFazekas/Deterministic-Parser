@@ -1,8 +1,11 @@
 """Tests that Invoice / Teachable leaves out what is not certain, instead of returning a wrong value."""
 
+import re
+from dataclasses import replace
+
 import pytest
-from made_receipts import NARROW, PAGE_BREAK, USUAL, ExtraText, MadeReceipt, Row
-from teachable import PLAIN, list_leftovers, vary
+from made_receipts import LEFT, NARROW, PAGE_BREAK, SECOND, USUAL, ExtraText, Lines, MadeReceipt, Row, measure
+from teachable import PLAIN, list_leftovers, read_complete, vary
 
 PRODUCT, DISCOUNT, SUBTOTAL, TAX = PLAIN.rows
 NUMBER, PURCHASED, ISSUED = PLAIN.order
@@ -191,6 +194,43 @@ def test_text_with_another_label_is_a_leftover(changed: MadeReceipt) -> None:
 )
 def test_text_does_not_go_on_after_a_page_with_room(changed: MadeReceipt) -> None:
     assert list_leftovers(changed)
+
+
+@pytest.mark.parametrize("notice", [("Paid",), ("VAT ID: 17",), NOTICE])
+def test_notice_after_a_page_with_room_is_a_leftover(notice: Lines) -> None:
+    changed = vary(notice=(PAGE_BREAK, *notice))
+
+    assert notice[0] in list_leftovers(changed)
+
+
+def test_notice_after_a_full_page_is_read() -> None:
+    supplier = ("Supplier", "Teachable", "1 Platform", "Street")
+    # The address moves the total to the end of the page.
+    address = ("Billing Info", *("7 Fictional Road",) * 28)
+    changed = vary(addresses=address, supplier=supplier, supplier_edge=NARROW)
+    printed = replace(changed, notice=(PAGE_BREAK, *NOTICE))
+
+    texts = [text.text for text in read_complete(printed).variable_texts]
+    assert "\n".join(NOTICE) in texts
+
+
+@pytest.mark.parametrize(
+    ("left", "baseline", "word"),
+    [
+        (LEFT, 226.4, "Sam"),
+        (SECOND, 238.4, "7"),
+        (SECOND, 226.4, "Fictional Mill"),
+    ],
+    ids=["contact", "address", "second gap"],
+)
+def test_small_print_in_a_gap_is_a_leftover(left: float, baseline: float, word: str) -> None:
+    start = left + measure(word, USUAL) + 0.3
+    small: ExtraText = (start, baseline, "5", 4)
+
+    leftovers = " ".join(list_leftovers(vary(extra=(small,))))
+
+    # The word stands beside it.
+    assert re.search(rf"{word}\s?5", leftovers)
 
 
 def test_text_below_the_narrow_supplier_is_a_leftover() -> None:

@@ -9,6 +9,7 @@ from deterministic_parser.schemas.invoice.wise_web.v0001.lines import take_lines
 from deterministic_parser.schemas.money import parse_number
 from deterministic_parser.schemas.spacing import drop_crowded, measure_distance
 from deterministic_parser.schemas.sums import ItemAmounts
+from deterministic_parser.schemas.text_flow import TextFlow
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
@@ -28,8 +29,14 @@ SIZE_TOLERANCE = 0.15
 # From one line of a description to the next, in units of the font size. The next item is at least 1.35 away.
 WRAPPED_DISTANCE = 1.05
 DISTANCE_TOLERANCE = 0.1
+# Between two lines of any other text.
+LINE_DISTANCE = 1.2
 # In points.
 SAME_POINT = 1
+# The space at the edges of each page, whatever the size of the print is. The lines of a browser stand in it.
+PAPER_MARGIN = 25
+# The other space above the content, in units of the font size.
+TOP_SPACE = 1.7
 
 
 class ItemLines(NamedTuple):
@@ -42,14 +49,18 @@ class ItemLines(NamedTuple):
 class Table:
     """The place of the table, which also tells where the text below it belongs."""
 
-    def __init__(self, header: Text) -> None:
-        """Takes the first header."""
+    def __init__(self, header: Text, pages: Sequence[Text]) -> None:
+        """Takes the first header, and the pages, on which it may be repeated."""
         self.header = header
         self.size = header.size
         self.unit_cost = header.cells[1]
         # The layout has no text further to the left or to the right than this.
         self.start = header.left - SAME_PLACE * header.size
         self.end = header.right + SAME_PLACE * header.size
+        later_pages = pages[header.page :]
+        repeated = [line for page in later_pages for line in _find_repeated(header, page)]
+        top = PAPER_MARGIN + TOP_SPACE * header.size
+        self._flow = TextFlow.between(pages, (top, PAPER_MARGIN), headers=repeated)
 
     def is_at_the_start(self, text: Text) -> bool:
         """Tells whether a text starts where the table starts."""
@@ -58,6 +69,18 @@ class Table:
     def is_at_the_end(self, text: Text) -> bool:
         """Tells whether a text ends where the table ends."""
         return is_same_place(text.right, self.header.right, self.size)
+
+    def goes_on(self, before: Text, after: Text) -> bool:
+        """Tells whether a text can go on at the top of the next page."""
+        return self._flow.goes_on(before, after, LINE_DISTANCE * self.size)
+
+    def can_start(self, above: Text, block: Sequence[Text], distance: float) -> bool:
+        """Tells whether a block can start below a line, or on the next page because it had no space."""
+        return self._flow.can_start(above, block, distance * self.size)
+
+    def take_connected(self, lines: Sequence[Text]) -> list[Text]:
+        """Takes the lines of a text until a page break at which it does not go on."""
+        return self._flow.take_connected(lines, LINE_DISTANCE * self.size)
 
     def take_usual_text(self, region: Text) -> Text:
         """Leaves out text of another size than the header; only the title, labels and the total have one."""
@@ -87,7 +110,7 @@ def find_table(pages: Sequence[Text]) -> Table:
     if not headers:
         message = "The header of the table is missing"
         raise SchemaError(message)
-    return Table(headers[0])
+    return Table(headers[0], pages)
 
 
 def read_header(document: Document, table: Table, pages: Sequence[Text]) -> list[Text]:
@@ -108,12 +131,15 @@ def read_header(document: Document, table: Table, pages: Sequence[Text]) -> list
 
 def _read_repeated_header(document: Document, header: Text, page: Text) -> Text:
     """Returns what is below the header on a later page, or the whole page if the table has ended."""
-    same = [line for line in page.lines if line.text == header.text]
-    repeated = page.pick(same)
+    repeated = page.pick(_find_repeated(header, page))
     if not repeated:
         return page
     document.fixed_text(repeated, header.text)
     return page.within(top=repeated.bottom)
+
+
+def _find_repeated(header: Text, page: Text) -> list[Text]:
+    return [line for line in page.lines if line.text == header.text]
 
 
 def read_items(document: Document, table: Table, lines: Iterable[Text], labels: Text) -> list[ItemAmounts]:
@@ -131,7 +157,7 @@ def read_items(document: Document, table: Table, lines: Iterable[Text], labels: 
         # An item always has all three, also if they are zero. A lone number is a text that nobody can place.
         if all(numbers.values()):
             items.append(ItemLines([], numbers))
-        elif not _is_wrapped(above, line):
+        elif not _is_wrapped(table, above, line):
             # It may be an item without numbers, and then what follows belongs to it.
             above = None
             continue
@@ -144,13 +170,13 @@ def read_items(document: Document, table: Table, lines: Iterable[Text], labels: 
     return [_read_item(document, item) for item in items]
 
 
-def _is_wrapped(above: Text | None, line: Text) -> bool:
+def _is_wrapped(table: Table, above: Text | None, line: Text) -> bool:
     """Tells whether a line follows in the same text, maybe after empty lines. The next item is further away."""
     if above is None:
         return False
     distance = measure_distance(above, line)
     if distance == inf:
-        return True
+        return table.goes_on(above, line)
     line_count = max(1, round(distance / WRAPPED_DISTANCE))
     return isclose(distance, line_count * WRAPPED_DISTANCE, abs_tol=DISTANCE_TOLERANCE)
 

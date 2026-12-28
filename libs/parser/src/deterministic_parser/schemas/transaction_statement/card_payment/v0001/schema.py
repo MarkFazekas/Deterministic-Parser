@@ -12,8 +12,10 @@ from itertools import takewhile
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schema import Schema, SchemaError
+from deterministic_parser.schemas.text_flow import TextFlow
 from deterministic_parser.schemas.transaction_statement.card_payment.v0001.check import find_heading
 from deterministic_parser.schemas.transaction_statement.card_payment.v0001.closing import (
+    add_flow,
     read_closing,
     read_last_lines,
     split_pages,
@@ -66,18 +68,19 @@ def read(document: Document) -> None:
         message = "The title is not on the first page"
         raise SchemaError(message)
     read_heading(document, heading)
-    frame = Frame(heading.title.right, heading.subtitle.size)
+    frame = Frame(heading.title.right, heading.subtitle.size, TextFlow({}))
     pages = split_pages(frame, document.pages)
     read_last_lines(document, frame, pages)
     lines = [line for page in pages for line in page.lines]
     place = find_header(frame, lines)
+    frame = add_flow(frame, pages, lines[place])
     read_top(document, frame, heading, lines[: place + 1])
     below = lines[place + 1 :]
     rows = list(takewhile(partial(is_in_table, frame), below))
     table = Table(lines[place], rows)
     read_transaction(document, frame, table, heading.currency.text)
     end = below[len(rows) :]
-    read_closing(document, frame, pages, table.header.page, end)
+    read_closing(document, frame, pages, table, end)
 
 
 LABELS = (*TOP_LABELS, *TABLE_LABELS)

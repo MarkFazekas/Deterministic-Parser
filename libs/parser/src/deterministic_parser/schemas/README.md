@@ -14,7 +14,7 @@ schemas/
         schema.py           output model and `read`
 ```
 
-`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code goes into a shared module only when a second schema needs exactly the same, and the results of no other schema may change. It stands beside the document types, not in a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code and the number of its decimals, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the amounts of an invoice add up, and [`spacing.py`](spacing.py) measures the distances between lines. A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
+`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code goes into a shared module only when a second schema needs exactly the same, and the results of no other schema may change. It stands beside the document types, not in a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code and the number of its decimals, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the amounts of an invoice add up, [`spacing.py`](spacing.py) measures the distances between lines, and [`text_flow.py`](text_flow.py) tells whether a text [goes on at the next page](#texts-over-several-pages). A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
 
 Import from `deterministic_parser.schema` and Pydantic only. Never import pdfplumber.
 
@@ -66,6 +66,7 @@ First find a `Text`, then claim it. Finding claims nothing.
 | The columns of a table                              | `Columns`, see below                                       |
 | A pattern                                           | `text.search(r"\d+")`                                      |
 | Where it is, how large it is, and what it contains  | `left`, `top`, `right`, `bottom`, `page`, `size`, `text`   |
+| How high its page is                                | `page_height`                                              |
 
 `size` is the largest size in the text. It is the size that the font states, so text that looks the same has the same size, bold or not. Only if the letters are much smaller or larger than that, it is estimated from their widths. The parser measures lines, gaps and columns in the same size.
 
@@ -154,6 +155,35 @@ for lines in items:
 ```
 
 The tiny schema of [River Bank](../../../tests/tiny_schemas/bank_statement/river_bank/v0001/schema.py) does this with a footer on each page.
+
+## Texts over several pages
+
+A text goes on at the next page only if its own page is full. Otherwise a stray text or an unknown label at the top of a page is joined to the address, the description or the terms of the page before. The place of the later text says nothing about this, so ask `TextFlow` wherever lines of several pages come into one field:
+
+```python
+# The space above and below the content of each page, in points.
+MARGINS = (42.5, 25)
+
+flow = TextFlow.between(document.pages, MARGINS, headers=repeated_headers, footers=page_numbers)
+if flow.goes_on(last_line, first_line, distance=1.35 * size):
+    ...
+terms = flow.take_connected(terms, distance=1.35 * size)
+```
+
+- `goes_on` can be asked for any two texts. The answer is yes only if the second one stands at the top of the next page and had no space below the first one. A text above the content, in the margin of the page, is refused. The distance is the usual one from the top of a line to the top of the next, in points.
+- `take_connected` takes the lines of one column until a page break at which the text does not go on. It does not look at the distances of lines on the same page.
+- `can_start(above, block, distance)` is for a text that **starts** on the next page and has no known label, such as a legal notice. A stray text looks the same there. The layout keeps such a block together, so give all its lines: the block needs its whole height. The distance is the one from the line above it. A short notice after a page with room is refused, and so is a label with an unknown wording.
+- The margins are those of the layout. Measure them at full pages in several documents: from the edge of the paper to the lowest line that is ever printed, without the footer. If the stated margin is too large, a stray text can be joined; if it is too small, a normal document becomes incomplete. The height of the paper comes from the page, so other sizes, turned pages and crop boxes need nothing.
+- Give it the lines that are printed at the top or the end of a page if they reach into the content: the last line of a repeated table header as `headers`, a page number or a footer as `footers`. The lines of a browser stand in the margins. If the places of a layout are measured from its footer, state the edges yourself with `TextFlow({number: Body(top, bottom)})`, as [Digistore24](invoice/digistore24/v0001/furniture.py) does.
+- A page may end one line early, because a browser leaves no line of a text alone. So a stray text after a page with room for up to about two and a half lines is still joined. It is more where a larger distance is allowed: about seven lines for the first note of Digistore24 below the totals, 74 points. A warning would not help, because it would also appear at every correct text.
+- A new row, or a part with a known label of its own, needs no such question, because nothing is joined.
+- A page that somebody has printed smaller in the corner of a larger paper never looks full, so a text that goes on there stays a leftover. A page whose empty end is cropped away looks full, because the parser knows only the visible part.
+
+[`test_page_breaks.py`](../../../tests/test_page_breaks.py) finds many places that you forget. It takes each case in which a text goes on at the next page, moves the two parts some lines away from each other, and fails if they are still joined. It covers what `data.read` and `variable_text` join, and it cannot see:
+
+- a text that starts on the next page, so test each such text yourself;
+- a field that goes on at the next page in no case. Give each schema a case with such a text; one without any has to be listed in the test;
+- margins that are too large, as long as the opened page still has more room.
 
 ## Rules
 

@@ -28,7 +28,7 @@ You coordinate; builders follow [builder.md](builder.md). Keep `batch.md` in the
 
 2. **Group.** `npm run -s dev-loop -- inventory <folder>` sorts the documents into layouts; repeat it until nothing is left. Take the layouts that contain unfinished files. A layout with several wordings has several languages or states of the design; it stays one layout, because a schema is not tied to the wording of labels. About one group in six mixes designs, also inside one wording. So look at several documents of each group: the newest, the oldest and one of each producer, paper size and issuer in its file. To split a group, write each design as a layout of its own into `batch.md`, `<id>-a`, `<id>-b` and so on, with the list of its files; to join two groups, write one layout with both lists. The builder gets that list. Done when each unfinished file belongs to one layout or is set aside.
 
-3. **Choose.** Foreign layouts before Hungarian ones, frequent ones first, single documents at the end. Of several designs of one issuer, the newest first. A layout that "looks like" a template is only compared with it. Done when `batch.md` lists the layouts of this batch in order.
+3. **Choose.** Foreign layouts before Hungarian ones, frequent ones first, single documents at the end. Of several designs of one issuer, the newest first. A layout that "looks like" a template is only compared with it, unless its schema is missing. Done when `batch.md` lists the layouts of this batch in order.
 
 4. **Switch on the push check.** Run `git config core.hooksPath .githooks` before the first build. It applies to every worktree of this clone, and a push then fails when the [privacy check](#privacy-review) does. Done when `git config core.hooksPath` prints `.githooks`.
 

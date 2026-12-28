@@ -60,6 +60,11 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
         """The number of the page, counted from 1."""
         return self._layout.page_number
 
+    @property
+    def page_height(self) -> float:
+        """The height of the visible part of the page, also of a turned one; a text without characters has it too."""
+        return self._layout.page_height
+
     @cached_property
     def text(self) -> str:
         """The characters as they are in the PDF, with a space between words and a line break between lines."""

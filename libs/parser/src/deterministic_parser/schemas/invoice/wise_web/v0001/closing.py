@@ -25,6 +25,9 @@ HEADING_TOLERANCE = 0.2
 LONGEST_DISTANCE = 2.6
 LINE_DISTANCE = 1.15
 COUNT_TOLERANCE = 0.13
+# From the line above the bank details to their label, which stays with the first lines below it.
+BLOCK_DISTANCE = 4.5
+KEPT_LINES = 3
 # After more than four empty lines, a line may also be the footer of a browser.
 MOST_LINES = 5
 
@@ -56,17 +59,21 @@ def read_closing(document: Document, closing: Closing, total: Total, *, is_forei
     below_total = total.line_count + 1
     beside = lines[:below_total]
     below = _find_below(closing, beside[-1], lines[below_total:])
-    start = _find_bank_details(below, is_foreign=is_foreign)
+    start = _find_bank_details(closing.table, beside[-1], below, is_foreign=is_foreign)
     is_first = start in below.headings[:1]
     _read_terms(document, closing, beside, below, is_complete=is_first)
     if start is None:
         return
     if document.label_by_place(below.lines[start], BANK_DETAILS):
-        text = _take_text(below.list_details(start))
-        left = closing.table.header.left
-        parts = [_drop_right_cells(line, closing) for line in text]
-        details = [line for part in parts for line in take_lines(part, left)]
-        document.data.read("bank_details", *drop_crowded(details))
+        details = _take_details(closing, below.list_details(start))
+        document.data.read("bank_details", *details)
+
+
+def _take_details(closing: Closing, lines: Sequence[Text]) -> list[Text]:
+    table = closing.table
+    parts = [_drop_right_cells(line, closing) for line in _take_text(lines)]
+    details = [line for part in parts for line in take_lines(part, table.header.left)]
+    return drop_crowded(table.take_connected(details))
 
 
 def _find_below(closing: Closing, total_line: Text, lines: Sequence[Text]) -> Below:
@@ -98,8 +105,11 @@ def _find_labels(table: Table, lines: Sequence[Text]) -> list[int]:
     return places
 
 
-def _find_bank_details(below: Below, *, is_foreign: bool) -> int | None:
-    """Finds the only heading with the known wording, or the only one at all in a document with unknown labels."""
+def _find_bank_details(table: Table, above: Text, below: Below, *, is_foreign: bool) -> int | None:
+    """Finds the only heading with the known wording, or the only one at all in a document with unknown labels.
+
+    An unknown one at the top of a page can also be a stray text, unless the page before was full.
+    """
     lines = [below.lines[index] for index in below.headings]
     is_known = [BANK_DETAILS.is_known(line.text) for line in lines]
     possible = list(compress(below.headings, is_known))
@@ -107,7 +117,16 @@ def _find_bank_details(below: Below, *, is_foreign: bool) -> int | None:
         # With another text beside it, nobody can tell which of them is the label.
         is_single = [line.is_single for line in lines]
         possible = list(compress(below.headings, is_single))
+        printed = (above, *below.lines)
+        possible = [place for place in possible if _can_start(table, printed, place)]
     return possible[0] if len(possible) == 1 else None
+
+
+def _can_start(table: Table, lines: Sequence[Text], place: int) -> bool:
+    """Tells whether the bank details can start at a place, which counts from the second of the lines."""
+    end = place + KEPT_LINES
+    above, *block = lines[place : end + 1]
+    return table.can_start(above, block, BLOCK_DISTANCE)
 
 
 def _read_terms(
@@ -121,7 +140,8 @@ def _read_terms(
     # Where the label of the bank details does not follow, only what is near belongs to the terms for certain.
     above = (labels + terms)[-1]
     terms += rest if is_complete else _take_near_lines(rest, above)
-    document.data.read("terms", *drop_crowded(terms))
+    _, *connected = closing.table.take_connected(labels + terms)
+    document.data.read("terms", *drop_crowded(connected))
 
 
 def _is_label_distance(distance: float) -> bool:
@@ -129,7 +149,7 @@ def _is_label_distance(distance: float) -> bool:
 
 
 def _take_near_lines(lines: Sequence[Text], above: Text) -> list[Text]:
-    """Takes the lines until the first large gap. The first line on a new page has no gap."""
+    """Takes the lines until the first large gap. The first line on a new page is not left out here."""
     near: list[Text] = []
     for line in lines:
         distance = measure_distance(above, line)

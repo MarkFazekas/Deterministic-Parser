@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.wise_classic.v0001.blocks import is_at_a_break
+from deterministic_parser.schemas.invoice.wise_classic.v0001.blocks import WRAPPED
 from deterministic_parser.schemas.invoice.wise_classic.v0001.runs import (
     find_centered,
     group_lines,
@@ -24,9 +24,7 @@ UNIT_COST = "unit_cost"
 QUANTITY = "quantity"
 AMOUNT = "amount"
 NUMBERS = (UNIT_COST, QUANTITY, AMOUNT)
-# In units of the usual font size, from the top of the page: where the first text below a repeated header starts.
-BELOW_HEADER = 12
-# The space that a full line leaves: that between two columns, and less than one more digit.
+# In units of the usual font size. A full line leaves the space between two columns, and less than one more digit.
 FULL_LINE = 1
 
 
@@ -153,9 +151,9 @@ class Table:
         lines = take_near(self._frame, above)
         if not lines:
             return None
+        distance, _ = WRAPPED
         last, first = broken.lines[-1], lines[0]
-        is_at_top = first.top <= BELOW_HEADER * self._frame.unit
-        if not is_at_top or not is_at_a_break(self._frame, last, first):
+        if not self._frame.goes_on(last, first, distance):
             return None
         broken.lines.extend(lines)
         broken.item.description.clear()

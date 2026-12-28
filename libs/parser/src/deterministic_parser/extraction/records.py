@@ -110,6 +110,8 @@ class ExtractedPage:
     """The content of one page."""
 
     number: int
+    # The height of the visible part, as it is seen when the page is turned.
+    height: float
     characters: CharacterTable
     # Visible characters without a valid Unicode value.
     undecodable: tuple[Leftover, ...]

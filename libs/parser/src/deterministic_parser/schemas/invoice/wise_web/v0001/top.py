@@ -108,5 +108,5 @@ def _read_row(document: Document, table: Table, labels: Labels, regions: Iterabl
         if document.label_by_place(label, entry.label):
             left, right = label.left, label.left + width
             lines = [line for region in usual for line in take_lines(region, left, right)]
-            lines = drop_crowded(lines)[: entry.most_lines]
+            lines = drop_crowded(table.take_connected(lines))[: entry.most_lines]
             document.data.read(entry.name, *lines, convert=entry.convert)

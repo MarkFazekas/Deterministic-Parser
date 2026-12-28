@@ -9,7 +9,7 @@ from deterministic_parser.schemas.invoice.digistore24.v0001.amounts import (
     parse_number,
     parse_price,
 )
-from deterministic_parser.schemas.invoice.digistore24.v0001.frame import LINE, ROW_TOP, is_near
+from deterministic_parser.schemas.invoice.digistore24.v0001.frame import LINE, ROW_TOP, is_near, is_row_place
 from deterministic_parser.schemas.invoice.digistore24.v0001.table import (
     NUMBERS,
     TOTAL_PRICE,
@@ -68,16 +68,20 @@ class Rows(NamedTuple):
 
 
 def find_rows(table: Table, lines: Sequence[Text]) -> Rows:
-    """Puts the lines of each row together. A line that is not certain is left out."""
+    """Puts the lines of each row together. A line that is not certain is left out, and nothing continues it."""
     rows = Rows([], [])
     above = table.header
+    is_known = True
     for line in lines:
         row = table.split(line)
-        if row and _is_discount(row) and _follows_space(table.frame, above, line):
-            rows.discount.append(row)
-        elif row and not row.has_label and table.frame.follows(above, line, LINE):
-            _add_next(table, rows, row)
+        place = (above, line)
         above = line
+        if row is None:
+            is_known = False
+        elif _add_first(table.frame, rows, row, place):
+            is_known = True
+        else:
+            is_known = is_known and _add_next(table, rows, row, place)
     return rows
 
 
@@ -96,17 +100,36 @@ def _follows_space(frame: Frame, above: Text, line: Text) -> bool:
     return is_near(line.top / frame.unit, (ROW_TOP + LINE,))
 
 
-def _add_next(table: Table, rows: Rows, row: Row) -> None:
-    """Adds a line without a space above it: it starts an item, or continues what is above it."""
+def _add_first(frame: Frame, rows: Rows, row: Row, lines: tuple[Text, Text]) -> bool:
+    """Adds the first line of an item or of the discount below them, and tells whether it is one.
+
+    `lines` are the one above and the one of the row.
+    """
+    if _is_discount(row) and _follows_space(frame, *lines):
+        rows.discount.append(row)
+        return True
+    is_item = _is_first_line(row) and not row.has_label
+    if rows.discount or not is_item or not is_row_place(frame, *lines, LINE):
+        return False
+    item = Item([], [], {name: [] for name in NUMBERS})
+    item.add(row)
+    rows.items.append(item)
+    return True
+
+
+def _add_next(table: Table, rows: Rows, row: Row, lines: tuple[Text, Text]) -> bool:
+    """Adds a line to the row above it, and tells whether it continues that."""
+    if row.has_label or not table.frame.follows(*lines, LINE):
+        return False
     if rows.discount:
-        if _continues_code(table, rows.discount, row):
-            rows.discount.append(row)
-    elif _is_first_line(row):
-        item = Item([], [], {name: [] for name in NUMBERS})
-        item.add(row)
-        rows.items.append(item)
-    elif rows.items and _continues_item(table, rows.items[-1], row):
-        rows.items[-1].add(row)
+        is_next = _continues_code(table, rows.discount, row)
+        rows.discount.extend([row] if is_next else [])
+        return is_next
+    for item in rows.items[-1:]:
+        if _continues_item(table, item, row):
+            item.add(row)
+            return True
+    return False
 
 
 def _is_first_line(row: Row) -> bool:

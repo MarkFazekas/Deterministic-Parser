@@ -1,5 +1,6 @@
 """Tests of the schema Transaction statement / Card Payment with made-up statements; the samples are in `cases`."""
 
+from dataclasses import replace
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
@@ -249,6 +250,21 @@ def test_header_repeated_on_the_next_page() -> None:
     details = (PLAIN.details[0], PAGE_BREAK, CARD, CODE)
 
     assert read_fields(vary(details=details, late_extra=headers)) == FIELDS
+
+
+def test_address_goes_on_after_a_full_page() -> None:
+    changed = vary(address=("7 Fictional Road", PAGE_BREAK, "Sample City"))
+
+    assert read_fields(changed)["account_holder_address"] == "7 Fictional Road\nSample City"
+    assert "Sample City" in list_leftovers(replace(changed, room=40))
+
+
+def test_row_that_goes_on_after_a_page_with_room() -> None:
+    headers = (DATE_HEADER, DESCRIPTION_HEADER, AMOUNT_HEADER)
+    details = (PLAIN.details[0], PAGE_BREAK, CARD, CODE)
+    changed = vary(details=details, late_extra=headers, room=30)
+
+    assert list_leftovers(changed) == [CARD, CODE]
 
 
 @pytest.mark.parametrize(
