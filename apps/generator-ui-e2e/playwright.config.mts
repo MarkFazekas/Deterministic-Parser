@@ -2,11 +2,9 @@ import { defineConfig, devices } from '@playwright/test';
 
 import { findFreePort } from './free-port.mts';
 
-// In the environment, because every worker reads this file again and needs the same ports.
+// In the environment, because every worker reads this file again and needs the same port.
 const sitePort = (process.env['SITE_PORT'] ??= await findFreePort());
-const localUiPort = (process.env['LOCAL_UI_PORT'] ??= await findFreePort());
 const url = `http://127.0.0.1:${sitePort}/Deterministic-Parser/generator/`;
-const localBuild = '../../dist/apps/generator-ui-local/browser';
 const isCi = process.env['CI'] !== undefined;
 
 export default defineConfig({
@@ -21,12 +19,5 @@ export default defineConfig({
     { name: 'phone', use: devices['Pixel 7'] },
   ],
   // Not by `url`, because WSL can take minutes to refuse a connection to a port that nothing uses yet.
-  webServer: [
-    // Vite wants only one server for a folder, but these two serve different builds.
-    { command: `vite preview --config preview.config.mts --port ${sitePort}`, wait: { stdout: /Local/ } },
-    {
-      command: `vite preview --config preview.config.mts --port ${localUiPort} --base / --outDir ${localBuild} --bypass-lock`,
-      wait: { stdout: /Local/ },
-    },
-  ],
+  webServer: { command: `vite preview --config preview.config.mts --port ${sitePort}`, wait: { stdout: /Local/ } },
 });

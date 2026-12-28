@@ -1,6 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 
-import { expectPublishedTemplates } from './offered-templates';
+import { expectEveryTemplate } from './offered-templates';
 import { expect, test } from './test';
 
 test.beforeEach(async ({ page }) => {
@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
 test('shows the templates and the disclaimer', async ({ page }) => {
   await expect(page).toHaveTitle('Document Generator');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose a template');
-  await expectPublishedTemplates(page);
+  await expectEveryTemplate(page);
   await expect(page.locator('footer')).toHaveText('Not certified invoicing software.');
 });
 

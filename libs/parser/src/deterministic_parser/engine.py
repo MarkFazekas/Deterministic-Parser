@@ -65,7 +65,7 @@ def read_pdf(pdf: bytes, library: SchemaLibrary, limits: Limits) -> ParseResult:
         extracted = extract(pdf, limits.max_pages)
     except ExtractionError as error:
         return UnreadableFile(reason=error.reason)
-    warnings = tuple(_warn_about_invisible(extracted))
+    warnings = (*_warn_about_invisible(extracted), *_warn_about_repeated(extracted))
     if not extracted.has_readable_text:
         return NoReadableText(warnings=warnings)
     attempts = list(_try_candidates(LaidOutDocument(extracted), library))
@@ -80,6 +80,17 @@ def _warn_about_invisible(extracted: ExtractedDocument) -> Iterator[ParseWarning
                 message=f"Page {page.number} has text that cannot be seen; it is not part of the data.",
                 page=page.number,
                 character_count=page.invisible_count,
+            )
+
+
+def _warn_about_repeated(extracted: ExtractedDocument) -> Iterator[ParseWarning]:
+    for page in extracted.pages:
+        if page.repeated_count:
+            yield ParseWarning(
+                code="repeated_text",
+                message=f"Page {page.number} has letters that are printed twice at the same place; each counts once.",
+                page=page.number,
+                character_count=page.repeated_count,
             )
 
 
