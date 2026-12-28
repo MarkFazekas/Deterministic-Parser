@@ -30,6 +30,11 @@ class ItemAmounts(NamedTuple):
             return self.printed
         return self.unit_cost * self.quantity
 
+    def is_product(self, decimals: int) -> bool:
+        """Tells whether all three are printed and the amount is the unit cost times the quantity."""
+        is_complete = None not in {self.unit_cost, self.quantity, self.amount}
+        return is_complete and _is_rounded(self.printed, self.exact, decimals)
+
 
 class Sums:
     """The items and the total of an invoice, with which the other amounts have to agree."""

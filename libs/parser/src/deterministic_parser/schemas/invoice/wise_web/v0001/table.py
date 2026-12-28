@@ -6,9 +6,9 @@ from typing import TYPE_CHECKING, NamedTuple
 from deterministic_parser.schema import Columns, Label, SchemaError
 from deterministic_parser.schemas.invoice.wise_web.v0001.check import SAME_PLACE, SAME_SIZE, is_same_place
 from deterministic_parser.schemas.invoice.wise_web.v0001.lines import take_lines
-from deterministic_parser.schemas.invoice.wise_web.v0001.sums import ItemAmounts
 from deterministic_parser.schemas.money import parse_number
 from deterministic_parser.schemas.spacing import drop_crowded, measure_distance
+from deterministic_parser.schemas.sums import ItemAmounts
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
