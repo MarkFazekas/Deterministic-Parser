@@ -1,0 +1,39 @@
+# Temporary, for the measurements of #120. Removed before the review.
+name: measure
+
+on:
+  push:
+    branches: [ci/120-python-job]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: measure
+  cancel-in-progress: true
+
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        processes: [0, 2, 4, 6, 8]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      NX_SKIP_NX_CACHE: 'true'
+      PYTEST_ADDOPTS: '-n ${{ matrix.processes }} --durations=60 --durations-min=1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/install-packages
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+      - run: uv sync --locked
+      - run: nproc; lscpu | grep -E 'Model name|Thread|Core'
+      - run: npx nx run-many -t lint --projects=parser,parser-api --output-style=stream
+      - run: npx nx run-many -t typecheck --projects=parser,parser-api --output-style=stream
+      - run: npx nx test parser-api --output-style=stream
+      - run: npx nx test parser --output-style=stream
