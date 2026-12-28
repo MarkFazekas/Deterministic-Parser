@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Columns, Label, SchemaError
 from deterministic_parser.schemas.invoice.wise_web.v0001.check import SAME_PLACE, SAME_SIZE, is_same_place
+from deterministic_parser.schemas.invoice.wise_web.v0001.lines import take_lines
 from deterministic_parser.schemas.invoice.wise_web.v0001.sums import ItemAmounts
 from deterministic_parser.schemas.money import parse_number
 from deterministic_parser.schemas.spacing import drop_crowded, measure_distance
@@ -121,6 +122,7 @@ def read_items(document: Document, table: Table, lines: Iterable[Text], labels: 
     The labels above the table tell where a text that is too long can run into the table.
     """
     columns = Columns(table.header, "description", *NUMBERS)
+    start = table.header.left
     items: list[ItemLines] = []
     above: Text | None = None
     for line in lines:
@@ -135,8 +137,9 @@ def read_items(document: Document, table: Table, lines: Iterable[Text], labels: 
         above = line
         # A number is aligned to the right, so a long one reaches further to the left than its header.
         starts = [table.unit_cost, *numbers.values()]
-        text = line.take_column(right=min(start.left for start in starts))
-        items[-1].description.append(_take_description(text, labels))
+        text = line.take_column(right=min(number.left for number in starts))
+        description = take_lines(_leave_out_foreign(text, labels), start)
+        items[-1].description.extend(description)
     return [_read_item(document, item) for item in items]
 
 
@@ -151,7 +154,7 @@ def _is_wrapped(above: Text | None, line: Text) -> bool:
     return isclose(distance, line_count * WRAPPED_DISTANCE, abs_tol=DISTANCE_TOLERANCE)
 
 
-def _take_description(text: Text, labels: Text) -> Text:
+def _leave_out_foreign(text: Text, labels: Text) -> Text:
     """Leaves out what starts exactly where the second or the third column above the table starts."""
     _, *columns = [label.left for label in labels.cells]
     kept = []
@@ -164,8 +167,7 @@ def _take_description(text: Text, labels: Text) -> Text:
 
 def _read_item(document: Document, item: ItemLines) -> ItemAmounts:
     row = document.data.add_row("items")
-    description = list(filter(None, item.description))
-    row.read("description", *drop_crowded(description))
+    row.read("description", *drop_crowded(item.description))
     unit_cost, quantity, amount = map(item.numbers.get, NUMBERS)
     return ItemAmounts(
         row.read("unit_cost", unit_cost, convert=parse_number),

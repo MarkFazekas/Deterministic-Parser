@@ -70,6 +70,8 @@ Use `take_column` and not `within` to separate columns. `within` cuts a text tha
 
 Read a value with `take_column_lines`, unless its lines may have wide gaps. `take_column` joins two texts that stand side by side in the column, such as a name and a stamp beside it, to one value; `take_column_lines` leaves such a line out. It does not check where a line starts, so also compare the edge at which the column is aligned: a lone text elsewhere in the column is not its value. Two texts that are less than one font size apart count as one.
 
+A user can type tabs or many spaces into a text such as terms or an address. On the page, such a wide gap looks the same as the one to a stamp beside the text, because a tab leaves nothing in the file and the parser knows only the places of the letters. So the line stays a leftover, and the document is incomplete instead of maybe wrong. Up to three spaces are narrower than one font size and do no harm. [Wise Web](invoice/wise_web/v0001/lines.py) has this rule for every text, also for the gap at the start of a line.
+
 Wordings must match exactly, except for gaps, line breaks and ligatures. Upper and lower case differ, and a colon counts: list `Due date`, `DUE DATE` and `Due date:` if a layout may have all of them.
 
 Declare all labels in `Schema(labels=...)`; using another one is an error. `label_by_place` accepts any wording except one that is known for another label of the schema, because then the document is not what the schema expects. It returns whether it accepted the label. Read the text of a label only if it did.
@@ -152,6 +154,6 @@ cases/shipped/invoice/acme/0001/two-pages/
   expected.json
 ```
 
-Write `expected.json` from what the page shows, never from the output of the parser. It has the fields of a [result](../../../../../README.md#run-the-parser). Empty fields may be left out, images and links are compared only if you state them, and boxes are never compared. The [tiny cases](../../../tests/cases/tiny) are examples, and their schemas are in [`tiny_schemas`](../../../tests/tiny_schemas).
+Write `expected.json` from what the page shows, never from the output of the parser. It has the fields of a [result](../../../../../README.md#run-the-parser). Empty fields may be left out, images and links are compared only if you state them, and boxes are never compared. If a result is incomplete, say why in a `comment`. The [tiny cases](../../../tests/cases/tiny) are examples, and their schemas are in [`tiny_schemas`](../../../tests/tiny_schemas).
 
 Use made-up documents without personal data. Then run `npx nx test parser`, or one case with `uv run pytest libs/parser/tests -k two-pages`. While you work on a schema, `uv run deterministic-parser parse file.pdf` shows the data so far, the leftovers with their places, and the error.

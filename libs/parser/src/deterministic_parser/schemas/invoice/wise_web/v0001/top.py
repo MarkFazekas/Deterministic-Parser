@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, NamedTuple
 from deterministic_parser.schema import Label, SchemaError
 from deterministic_parser.schemas.invoice.wise_web.v0001.check import find_label_rows, is_same_place
 from deterministic_parser.schemas.invoice.wise_web.v0001.dates import parse_date
+from deterministic_parser.schemas.invoice.wise_web.v0001.lines import take_lines
 from deterministic_parser.schemas.spacing import drop_crowded
 
 if TYPE_CHECKING:
@@ -88,12 +89,7 @@ def _read_row(document: Document, table: Table, labels: Labels, regions: Iterabl
     usual = list(map(table.take_usual_text, regions))
     for entry, label in labels.items():
         if document.label_by_place(label, entry.label):
-            left = label.left
-            lines = drop_crowded(_list_lines(usual, left, left + width))
+            left, right = label.left, label.left + width
+            lines = [line for region in usual for line in take_lines(region, left, right)]
+            lines = drop_crowded(lines)
             document.data.read(entry.name, *lines, convert=entry.convert)
-
-
-def _list_lines(regions: Iterable[Text], left: float, right: float) -> list[Text]:
-    """Lists the lines of one column on all pages."""
-    parts = [region.take_column(left=left, right=right) for region in regions]
-    return [line for part in parts for line in part.lines]

@@ -5,6 +5,7 @@ from math import inf, isclose
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Label
+from deterministic_parser.schemas.invoice.wise_web.v0001.lines import take_lines
 from deterministic_parser.schemas.spacing import drop_crowded, measure_distance
 
 if TYPE_CHECKING:
@@ -62,7 +63,9 @@ def read_closing(document: Document, closing: Closing, total: Total, *, is_forei
         return
     if document.label_by_place(below.lines[start], BANK_DETAILS):
         text = _take_text(below.list_details(start))
-        details = [_drop_right_cells(line, closing) for line in text]
+        left = closing.table.header.left
+        parts = [_drop_right_cells(line, closing) for line in text]
+        details = [line for part in parts for line in take_lines(part, left)]
         document.data.read("bank_details", *drop_crowded(details))
 
 
@@ -97,24 +100,26 @@ def _find_labels(table: Table, lines: Sequence[Text]) -> list[int]:
 
 def _find_bank_details(below: Below, *, is_foreign: bool) -> int | None:
     """Finds the only heading with the known wording, or the only one at all in a document with unknown labels."""
-    wordings = [below.lines[index].text for index in below.headings]
-    is_known = list(map(BANK_DETAILS.is_known, wordings))
+    lines = [below.lines[index] for index in below.headings]
+    is_known = [BANK_DETAILS.is_known(line.text) for line in lines]
     possible = list(compress(below.headings, is_known))
     if is_foreign and not possible:
-        possible = list(below.headings)
+        # With another text beside it, nobody can tell which of them is the label.
+        is_single = [len(line.cells) == 1 for line in lines]
+        possible = list(compress(below.headings, is_single))
     return possible[0] if len(possible) == 1 else None
 
 
 def _read_terms(
     document: Document, closing: Closing, beside: Sequence[Text], below: Below, *, is_complete: bool
 ) -> None:
-    label, *terms = map(closing.take_left_side, beside)
-    if not document.label_by_place(label, TERMS):
+    labels = closing.take_left_lines(beside[:1])
+    if not labels or not document.label_by_place(labels[0], TERMS):
         return
-    terms = list(filter(None, terms))
-    rest = list(filter(None, map(closing.take_left_side, below.terms)))
+    terms = closing.take_left_lines(beside[1:])
+    rest = closing.take_left_lines(below.terms)
     # Where the label of the bank details does not follow, only what is near belongs to the terms for certain.
-    above = terms[-1] if terms else label
+    above = (labels + terms)[-1]
     terms += rest if is_complete else _take_near_lines(rest, above)
     document.data.read("terms", *drop_crowded(terms))
 

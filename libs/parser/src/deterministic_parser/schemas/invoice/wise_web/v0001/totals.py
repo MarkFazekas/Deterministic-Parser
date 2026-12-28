@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Label, SchemaError
 from deterministic_parser.schemas.currencies import find_currency
+from deterministic_parser.schemas.invoice.wise_web.v0001.lines import take_lines
 from deterministic_parser.schemas.invoice.wise_web.v0001.sums import Sums, count_decimals
 from deterministic_parser.schemas.money import (
     Money,
@@ -15,7 +16,7 @@ from deterministic_parser.schemas.money import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping, Sequence
+    from collections.abc import Iterable, Mapping, Sequence
     from decimal import Decimal
 
     from deterministic_parser.schema import Document, Text
@@ -95,9 +96,10 @@ class Closing(NamedTuple):
     # The left edge of the labels of the totals. The terms always end before it.
     edge: float
 
-    def take_left_side(self, line: Text) -> Text:
-        """Returns what is left of the totals, such as the terms."""
-        return line.take_column(right=self.edge)
+    def take_left_lines(self, lines: Iterable[Text]) -> list[Text]:
+        """Takes what is left of the totals, such as the terms, from the lines that have a text of the layout there."""
+        left = self.table.header.left
+        return [taken for line in lines for taken in take_lines(line, left, self.edge)]
 
     def take_right_side(self, line: Text) -> Text:
         """Returns the part of a line that belongs to the totals."""
