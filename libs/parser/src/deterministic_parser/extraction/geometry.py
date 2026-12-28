@@ -1,17 +1,18 @@
 """Turns the coordinates of a PDF into ours, which count from the top left corner of the visible part of the page."""
 
 from dataclasses import dataclass
+from functools import lru_cache
 from math import atan2, cos, degrees, hypot, radians, sin
 from typing import TYPE_CHECKING, NamedTuple
 
 from pdfminer.pdftypes import list_value, num_value
-from pdfminer.utils import apply_matrix_rect
+from pdfminer.utils import apply_matrix_pt, apply_matrix_rect
 
 from deterministic_parser.result import Box
 
 if TYPE_CHECKING:
     from pdfminer.pdfpage import PDFPage
-    from pdfminer.utils import Matrix, Rect
+    from pdfminer.utils import Matrix, Point, Rect
 
     from deterministic_parser.extraction.records import Character
 
@@ -32,16 +33,39 @@ class Area(NamedTuple):
         return self.bottom - self.top
 
     @property
+    def is_empty(self) -> bool:
+        """Tells whether nothing fits in."""
+        return self.left >= self.right or self.top >= self.bottom
+
+    @property
     def box(self) -> Box:
         """The same for a result."""
         return Box.model_validate(self._asdict())
 
-    def contains(self, character: Character) -> bool:
+    def join(self, other: Area) -> Area:
+        """Returns the smallest rectangle around both."""
+        return Area(
+            left=min(self.left, other.left),
+            top=min(self.top, other.top),
+            right=max(self.right, other.right),
+            bottom=max(self.bottom, other.bottom),
+        )
+
+    def widen(self, distance: float) -> Area:
+        """Moves all edges outwards."""
+        return Area(
+            left=self.left - distance,
+            top=self.top - distance,
+            right=self.right + distance,
+            bottom=self.bottom + distance,
+        )
+
+    def contains(self, character: Character | Area) -> bool:
         """Tells whether the whole character is inside."""
         is_inside_across = self.left <= character.left and character.right <= self.right
         return is_inside_across and self.top <= character.top and character.bottom <= self.bottom
 
-    def is_apart(self, character: Character) -> bool:
+    def is_apart(self, character: Character | Area) -> bool:
         """Tells whether the whole character is outside."""
         is_apart_across = character.right < self.left or character.left > self.right
         return is_apart_across or character.bottom < self.top or character.top > self.bottom
@@ -80,6 +104,15 @@ class Frame:
         bottom, top = sorted(corners[1::2])
         return self.place(apply_matrix_rect(self.to_page, (left, bottom, right, top)))
 
+    def place_point(self, point: Point) -> Point:
+        """Moves a point."""
+        across, up = point
+        return across - self.left, self.top - up
+
+    def place_raw_point(self, point: Point) -> Point:
+        """Moves a point that does not come from pdfminer.six."""
+        return self.place_point(apply_matrix_pt(self.to_page, point))
+
 
 class Direction(NamedTuple):
     """The direction in which a text runs."""
@@ -91,17 +124,23 @@ class Direction(NamedTuple):
     @classmethod
     def measure(cls, matrix: Matrix, sign: float) -> Direction:
         """Reads it from the matrix of a character; a negative font size turns it round."""
-        across = matrix[0] * sign
-        up = matrix[1] * sign
-        angle = round(degrees(atan2(up, across)))
-        return cls(angle % FULL_TURN, hypot(across, up))
+        return _measure_direction(matrix[0] * sign, matrix[1] * sign)
 
     def turn(self, across: float, down: float) -> tuple[float, float]:
         """Returns the start and the baseline of a character in the page that is turned until its text is horizontal."""
+        if not self.angle:
+            return across, down
         angle = radians(self.angle)
         start = across * cos(angle) - down * sin(angle)
         baseline = down * cos(angle) + across * sin(angle)
         return start, baseline
+
+
+# Nearly all characters of a document have one of a few directions.
+@lru_cache
+def _measure_direction(across: float, up: float) -> Direction:
+    angle = round(degrees(atan2(up, across)))
+    return Direction(angle % FULL_TURN, hypot(across, up))
 
 
 def find_frame(page: PDFPage) -> Frame:

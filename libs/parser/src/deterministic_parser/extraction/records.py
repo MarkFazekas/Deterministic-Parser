@@ -7,7 +7,6 @@ from operator import attrgetter
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.extraction.geometry import Area
-from deterministic_parser.extraction.overprint import Placed
 from deterministic_parser.result import FormField
 
 if TYPE_CHECKING:
@@ -34,11 +33,6 @@ class Character(NamedTuple):
     baseline: float
     start: float
     end: float
-
-    @property
-    def placed(self) -> Placed:
-        """Tells what it is and where it starts."""
-        return Placed(self.text, self.start, self.baseline)
 
     @property
     def area(self) -> Area:
@@ -117,14 +111,18 @@ class ExtractedPage:
     undecodable: tuple[Leftover, ...]
     # Visible text in annotations and tiling patterns, which pdfplumber does not return.
     outside_content: tuple[Leftover, ...]
+    # Letters of which it is not certain whether they only repeat another one.
+    doubtful: tuple[Leftover, ...]
     invisible_count: int
+    # Letters that only repeat another one.
+    repeated_count: int
     images: tuple[Image, ...]
     links: tuple[Link, ...]
 
     @property
     def unclaimable(self) -> tuple[Leftover, ...]:
         """The visible text that is not offered to the schemas, so that it always stays a leftover."""
-        return self.undecodable + self.outside_content
+        return self.undecodable + self.outside_content + self.doubtful
 
 
 @dataclass(frozen=True, slots=True)

@@ -12,6 +12,7 @@ Amount Due
 Amount Due USD Pay with ACH or wire transfer Bank transfers, also known as ACH payments, can take up to five business days. To pay via ACH, transfer funds using
 Amount Due USD Tax
 Amount Paid
+ascent
 austria
 Balance Due
 Bank Account
@@ -42,6 +43,7 @@ Date Of Issue
 Date Paid
 Delivery Address
 Delivery Date
+descriptor
 Discount Subtotal Tax Total USD
 Document Type
 Due Date
