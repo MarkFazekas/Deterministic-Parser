@@ -1,0 +1,169 @@
+{
+  "template": "invoice/stripe/0001",
+  "currency": "USD",
+  "accentColor": "#1d4ed8",
+  "invoiceNumber": "LONG7PLN-0088",
+  "issueDate": "2027-03-08",
+  "dueDate": "2027-03-28",
+  "sellerName": "Brightwater Widgets LLC",
+  "sellerAddress": "14 Example Street\nSample City",
+  "clientName": "Northfield Test Industries Inc.",
+  "clientAddress": "200 Sample Avenue\nTest Springs",
+  "items": [
+    {
+      "description": "Workshop day 1\nRoom 101, with materials for 4 people",
+      "unitCost": "143.5",
+      "quantity": "2"
+    },
+    {
+      "description": "Workshop day 2\nRoom 102, with materials for 5 people",
+      "unitCost": "146",
+      "quantity": "3"
+    },
+    {
+      "description": "Workshop day 3\nRoom 103, with materials for 6 people",
+      "unitCost": "149.5",
+      "quantity": "4"
+    },
+    {
+      "description": "Workshop day 4\nRoom 104, with materials for 7 people",
+      "unitCost": "152",
+      "quantity": "1"
+    },
+    {
+      "description": "Workshop day 5\nRoom 105, with materials for 3 people",
+      "unitCost": "155.5",
+      "quantity": "2"
+    },
+    {
+      "description": "Workshop day 6\nRoom 106, with materials for 4 people",
+      "unitCost": "158",
+      "quantity": "3"
+    },
+    {
+      "description": "Workshop day 7\nRoom 107, with materials for 5 people",
+      "unitCost": "161.5",
+      "quantity": "4"
+    },
+    {
+      "description": "Workshop day 8\nRoom 108, with materials for 6 people",
+      "unitCost": "164",
+      "quantity": "1"
+    },
+    {
+      "description": "Workshop day 9\nRoom 109, with materials for 7 people",
+      "unitCost": "167.5",
+      "quantity": "2"
+    },
+    {
+      "description": "Workshop day 10\nRoom 110, with materials for 3 people",
+      "unitCost": "170",
+      "quantity": "3"
+    },
+    {
+      "description": "Workshop day 11\nRoom 111, with materials for 4 people",
+      "unitCost": "173.5",
+      "quantity": "4"
+    },
+    {
+      "description": "Workshop day 12\nRoom 112, with materials for 5 people",
+      "unitCost": "176",
+      "quantity": "1"
+    },
+    {
+      "description": "Workshop day 13\nRoom 113, with materials for 6 people",
+      "unitCost": "179.5",
+      "quantity": "2"
+    },
+    {
+      "description": "Workshop day 14\nRoom 114, with materials for 7 people",
+      "unitCost": "182",
+      "quantity": "3"
+    },
+    {
+      "description": "Workshop day 15\nRoom 115, with materials for 3 people",
+      "unitCost": "185.5",
+      "quantity": "4"
+    },
+    {
+      "description": "Workshop day 16\nRoom 116, with materials for 4 people",
+      "unitCost": "188",
+      "quantity": "1"
+    },
+    {
+      "description": "Workshop day 17\nRoom 117, with materials for 5 people",
+      "unitCost": "191.5",
+      "quantity": "2"
+    },
+    {
+      "description": "Workshop day 18\nRoom 118, with materials for 6 people",
+      "unitCost": "194",
+      "quantity": "3"
+    },
+    {
+      "description": "Workshop day 19\nRoom 119, with materials for 7 people",
+      "unitCost": "197.5",
+      "quantity": "4"
+    },
+    {
+      "description": "Workshop day 20\nRoom 120, with materials for 3 people",
+      "unitCost": "200",
+      "quantity": "1"
+    },
+    {
+      "description": "Workshop day 21\nRoom 121, with materials for 4 people",
+      "unitCost": "203.5",
+      "quantity": "2"
+    },
+    {
+      "description": "Workshop day 22\nRoom 122, with materials for 5 people",
+      "unitCost": "206",
+      "quantity": "3"
+    },
+    {
+      "description": "Workshop day 23\nRoom 123, with materials for 6 people",
+      "unitCost": "209.5",
+      "quantity": "4"
+    },
+    {
+      "description": "Workshop day 24\nRoom 124, with materials for 7 people",
+      "unitCost": "212",
+      "quantity": "1"
+    },
+    {
+      "description": "Workshop day 25\nRoom 125, with materials for 3 people",
+      "unitCost": "215.5",
+      "quantity": "2"
+    },
+    {
+      "description": "Workshop day 26\nRoom 126, with materials for 4 people",
+      "unitCost": "218",
+      "quantity": "3"
+    },
+    {
+      "description": "Workshop day 27\nRoom 127, with materials for 5 people",
+      "unitCost": "221.5",
+      "quantity": "4"
+    },
+    {
+      "description": "Workshop day 28\nRoom 128, with materials for 6 people",
+      "unitCost": "224",
+      "quantity": "1"
+    },
+    {
+      "description": "Workshop day 29\nRoom 129, with materials for 7 people",
+      "unitCost": "227.5",
+      "quantity": "2"
+    },
+    {
+      "description": "Workshop day 30\nRoom 130, with materials for 3 people",
+      "unitCost": "230",
+      "quantity": "3"
+    }
+  ],
+  "taxRate": "20",
+  "footer": "1. This is a fictional term of the sample, so that the text below the totals fills several lines.\n2. This is a fictional term of the sample, so that the text below the totals fills several lines.\n3. This is a fictional term of the sample, so that the text below the totals fills several lines.\n4. This is a fictional term of the sample, so that the text below the totals fills several lines.\n5. This is a fictional term of the sample, so that the text below the totals fills several lines.\n6. This is a fictional term of the sample, so that the text below the totals fills several lines.\n7. This is a fictional term of the sample, so that the text below the totals fills several lines.\n8. This is a fictional term of the sample, so that the text below the totals fills several lines.\n9. This is a fictional term of the sample, so that the text below the totals fills several lines.\n10. This is a fictional term of the sample, so that the text below the totals fills several lines.\n11. This is a fictional term of the sample, so that the text below the totals fills several lines.\n12. This is a fictional term of the sample, so that the text below the totals fills several lines.",
+  "accountHolder": "Brightwater Widgets LLC",
+  "bankName": "Example Bank (fictional)",
+  "accountNumber": "000000000000"
+}

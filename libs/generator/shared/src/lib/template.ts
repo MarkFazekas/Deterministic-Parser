@@ -10,7 +10,7 @@ export interface FontFace {
    * choice to the browser finds its installed regular style by this full name, and the bold one with ` Bold` added.
    */
   readonly standsInFor?: string;
-  readonly weight: 400 | 700;
+  readonly weight: 400 | 500 | 600 | 700;
   /** The WOFF2 file in Base64. */
   readonly woff2: string;
 }
