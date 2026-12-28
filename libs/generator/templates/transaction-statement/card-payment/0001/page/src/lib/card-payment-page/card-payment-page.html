@@ -1,0 +1,109 @@
+<h1 class="title">Card Payment statement</h1>
+<p class="introduction">
+  Fill in the bank and one payment. Only the bank name, the amount and the two dates are required; what you leave empty
+  is not printed.
+</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="statement-heading">
+    <h2 id="statement-heading" class="heading">Statement</h2>
+    <div class="fields">
+      <gen-input-field hint="Prints at the top if there is no logo" [label]="labels.bankName" [field]="form.bankName" />
+      <gen-logo-field hint="Prints at the top left." [field]="form.logo" />
+      <gen-input-field
+        kind="date"
+        [label]="labels.generatedDate"
+        [field]="form.generatedDate"
+        [hint]="describeDate(form.generatedDate().value(), printed().generatedDate)"
+      />
+      <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="account-heading">
+    <h2 id="account-heading" class="heading">Account</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="statements" [label]="labels.accountHolder" [field]="form.accountHolder" />
+        <gen-input-field kind="lines" [label]="labels.address" [field]="form.address" />
+        <gen-input-field hint="Prints as the last line of the address" [label]="labels.county" [field]="form.county" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="With or without spaces"
+          [label]="labels.iban"
+          [field]="form.iban"
+          [important]="isAccountMissing() ? 'statements' : ''"
+        />
+        <gen-input-field [label]="labels.bic" [field]="form.bic" />
+        <gen-input-field [label]="labels.accountNumber" [field]="form.accountNumber" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="payment-heading">
+    <h2 id="payment-heading" class="heading">Payment</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          kind="date"
+          [label]="labels.valueDate"
+          [field]="form.valueDate"
+          [hint]="describeDate(form.valueDate().value(), printed().valueDate)"
+          [warning]="isPaidLater() ? 'After the statement date. You can continue, but check both dates.' : ''"
+        />
+        <gen-input-field
+          kind="number"
+          [label]="labels.amount"
+          [field]="form.amount"
+          [hint]="printed().amount && `Prints as ${printed().amount}`"
+          [unit]="form.currency().value()"
+        />
+        <gen-input-field important="statements" [label]="labels.merchant" [field]="form.merchant" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="The merchant as the card network names it, such as “EXAMPLE BOOKS, Example Town, GBR”"
+          [label]="labels.paidTo"
+          [field]="form.paidTo"
+        />
+        <gen-input-field
+          hint="Only the first six and the last four digits, such as 400000******0002"
+          [label]="labels.cardNumber"
+          [field]="form.cardNumber"
+        />
+        <gen-input-field [label]="labels.authorizationCode" [field]="form.authorizationCode" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="footer-heading">
+    <h2 id="footer-heading" class="heading">Footer</h2>
+    <div class="column">
+      <div class="contacts" role="group" aria-labelledby="contacts-heading">
+        <h3 id="contacts-heading" class="subheading">{{ labels.contacts }}</h3>
+        <gen-contacts-editor [contacts]="form.contacts" />
+      </div>
+      <div class="fields">
+        <gen-input-field
+          hint="Put square brackets around the words that print as a link, such as “See our terms [here].”"
+          kind="lines"
+          [label]="labels.legalText"
+          [field]="form.legalText"
+        />
+        <div class="column">
+          <gen-logo-field hint="Prints beside the contacts." name="QR image" [field]="form.qrImage" />
+          <gen-input-field
+            hint="Without it, the bank name is printed"
+            [label]="labels.copyrightHolder"
+            [field]="form.copyrightHolder"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you make the PDF</h2>
+    <gen-open-points documents="statements" [form]="form" [missing]="missing()" [required]="required()" />
+  </section>
+</form>

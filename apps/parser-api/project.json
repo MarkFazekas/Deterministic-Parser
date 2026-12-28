@@ -22,7 +22,23 @@
       "executor": "nx:run-commands",
       "inputs": ["default", "^default", "python"],
       "options": {
-        "command": "uv run --locked mypy {projectRoot}/src"
+        "command": "uv run --locked mypy {projectRoot}/src {projectRoot}/tests"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^default", "python", "{workspaceRoot}/tools/src/*python-coverage.ts"],
+      "outputs": ["{workspaceRoot}/dist/coverage/{projectRoot}.json"],
+      "options": {
+        "env": {
+          "COVERAGE_FILE": "apps/parser-api/.coverage"
+        },
+        "parallel": false,
+        "commands": [
+          "uv run --locked pytest {projectRoot}/tests --cov={projectRoot}/src --cov-report=term --cov-report=json:dist/coverage/{projectRoot}.json",
+          "node tools/src/check-python-coverage.ts dist/coverage/{projectRoot}.json"
+        ]
       }
     }
   }

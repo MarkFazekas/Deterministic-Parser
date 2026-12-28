@@ -19,6 +19,11 @@
       "executor": "nx:run-commands",
       "dependsOn": ["generator-cli:build"],
       "options": { "command": "node {projectRoot}/src/make-samples.ts" }
+    },
+    "original-samples": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["generator-cli:build"],
+      "options": { "command": "node {projectRoot}/src/make-original-samples.ts" }
     }
   }
 }
