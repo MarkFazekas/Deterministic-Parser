@@ -4,17 +4,13 @@ import re
 from decimal import Decimal
 from typing import NamedTuple
 
-from deterministic_parser.schemas.currencies import CODES, THREE_DECIMALS
+from deterministic_parser.schemas.currencies import CODES, count_usual_decimals
 from deterministic_parser.schemas.sums import count_decimals
 
 # Thousands are always separated.
 NUMBER = "-?(?:0|[1-9][0-9]{0,2}(?:,[0-9]{3})*)(?:[.][0-9]+)?"
 MONEY = re.compile(f"(?P<currency>[A-Z]{{3}}) (?P<number>{NUMBER})")
 PERCENTAGE = re.compile(rf"(?P<number>{NUMBER})\s?%")
-# spell-checker:disable-next-line -- currency codes are no words
-NO_DECIMALS_CODES = "BIF CLP DJF GNF ISK JPY KMF KRW PYG RWF UGX VND VUV XAF XOF XPF"
-NO_DECIMALS = frozenset(NO_DECIMALS_CODES.split())
-USUAL_DECIMALS = 2
 
 
 class Money(NamedTuple):
@@ -52,13 +48,6 @@ def parse_money(text: str) -> Money | None:
         return None
     is_rounded_amount = count_decimals(money.amount) == count_usual_decimals(money.currency)
     return money if is_rounded_amount else None
-
-
-def count_usual_decimals(currency: str) -> int:
-    """Counts the decimals to which amounts in a currency are rounded."""
-    if currency in NO_DECIMALS:
-        return 0
-    return USUAL_DECIMALS + 1 if currency in THREE_DECIMALS else USUAL_DECIMALS
 
 
 def _to_decimal(number: str) -> Decimal:

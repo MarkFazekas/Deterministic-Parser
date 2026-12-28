@@ -1,0 +1,52 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "hotmart",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "INV-2026-0418",
+    "transaction_number": "TX-880418",
+    "statement_descriptor": "BRIGHTWATER\nCOURSES",
+    "purchase_date": "2026-12-27",
+    "issue_date": "2026-12-28",
+    "currency_symbol": "€",
+    "currency": "EUR",
+    "seller": "Brightwater Courses Ltd\n14 Example Street, 00000 Sample City\nSampleland",
+    "seller_vat_number": "EX0000000XX",
+    "buyer": "Northfield Test Industries Inc.\n200 Sample Avenue\nExampleland",
+    "buyer_email": "ap@northfield.example.com",
+    "buyer_vat_number": "EX 00000000",
+    "items": [
+      {
+        "number": 1,
+        "description": "Watercolour course\nOnline lessons",
+        "quantity": "1",
+        "unit_price": "1249.90",
+        "total": "1249.90"
+      },
+      {
+        "number": 2,
+        "description": "Workbook, printed on demand",
+        "quantity": "3",
+        "unit_price": "10.555",
+        "total": "31.67"
+      },
+      {
+        "number": 3,
+        "description": "Lesson with a teacher",
+        "quantity": "1.25",
+        "unit_price": "62.50",
+        "total": "78.13"
+      }
+    ],
+    "subtotal": "1359.70",
+    "tax_rate": "8.25",
+    "tax": "112.18",
+    "installment_fee": "12.35",
+    "total": "1484.23",
+    "tax_note": "The tax is that of the country of the buyer.",
+    "help_center": "help.brightwater.example.com"
+  }
+}

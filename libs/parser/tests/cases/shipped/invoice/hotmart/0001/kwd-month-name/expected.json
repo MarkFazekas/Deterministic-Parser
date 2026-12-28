@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "hotmart",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "INV-2026-0420",
+    "transaction_number": "TX-880420",
+    "purchase_date": "2026-12-05",
+    "currency_symbol": "KWD",
+    "currency": "KWD",
+    "seller": "Brightwater Courses Ltd",
+    "buyer": "Northfield Test Industries Inc.",
+    "buyer_vat_number": "EX 00000000",
+    "items": [
+      {
+        "number": 1,
+        "description": "Pottery course",
+        "quantity": "2",
+        "unit_price": "48.1255",
+        "total": "96.251"
+      }
+    ],
+    "subtotal": "96.251",
+    "tax_rate": "5.125",
+    "tax": "4.933",
+    "installment_fee": "1.125",
+    "total": "102.309",
+    "help_center": "help.brightwater.example.com"
+  }
+}

@@ -81,6 +81,7 @@ graphicstate
 gstate
 hashable
 helvetica
+hotmart
 hscale
 hypot
 iban
