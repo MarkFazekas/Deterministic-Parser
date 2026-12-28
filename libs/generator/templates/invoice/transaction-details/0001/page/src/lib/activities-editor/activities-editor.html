@@ -1,0 +1,48 @@
+<ul class="activities">
+  @for (activity of activities(); track activity) {
+  <li>
+    <div class="activity" role="group" [attr.aria-label]="`Step ${$index + 1}`">
+      <gen-input-field
+        class="third"
+        kind="date"
+        [label]="labels['activities[].date']"
+        [field]="activity.date"
+        [hint]="describeDate(activity.date().value(), printedDates()[$index] ?? '')"
+      />
+      <gen-input-field
+        class="third"
+        hint="Such as “Authorization to” and the seller"
+        [label]="labels['activities[].type']"
+        [field]="activity.type"
+      />
+      <gen-input-field class="third" [label]="labels['activities[].details']" [field]="activity.details" />
+      <gen-input-field
+        class="half"
+        kind="number"
+        [label]="labels['activities[].grossAmount']"
+        [field]="activity.grossAmount"
+        [unit]="currency()"
+      />
+      <gen-input-field
+        class="half"
+        kind="number"
+        [label]="labels['activities[].feeAmount']"
+        [field]="activity.feeAmount"
+        [unit]="currency()"
+      />
+      <button
+        matIconButton
+        class="remove"
+        type="button"
+        [attr.aria-label]="`Remove step ${$index + 1}`"
+        (click)="remove($index, endButton)"
+      >
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5" />
+        </svg>
+      </button>
+    </div>
+  </li>
+  }
+</ul>
+<button #endButton="matButton" matButton="tonal" type="button" (click)="add()">Add step</button>

@@ -69,6 +69,12 @@
         "./libs/generator/templates/invoice/teachable/0001/model/src/index.ts"
       ],
       "@generator/invoice-teachable-0001-page": ["./libs/generator/templates/invoice/teachable/0001/page/src/index.ts"],
+      "@generator/invoice-transaction-details-0001-model": [
+        "./libs/generator/templates/invoice/transaction-details/0001/model/src/index.ts"
+      ],
+      "@generator/invoice-transaction-details-0001-page": [
+        "./libs/generator/templates/invoice/transaction-details/0001/page/src/index.ts"
+      ],
       "@generator/invoice-wise-classic-0001-banner/wise-logo.svg": [
         "./libs/generator/templates/invoice/wise-classic/0001/model/src/banner/wise-logo.svg",
         "./libs/generator/templates/invoice/wise-classic/0001/model/src/banner/no-logo.svg"

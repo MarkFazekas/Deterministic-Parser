@@ -1,0 +1,39 @@
+# The fixed texts of invoice/transaction-details, also in the order in which they are printed
+PDF Transaction details Payment sent to the
+PDF Transaction details Recurring Sent Date
+PDF Invoice Invoice from
+Transaction Details
+Date at PM PDT
+Type Checkout
+Date at PM PST Transaction type Checkout Transaction ID
+at AM PDT Transaction type Checkout
+PDT Transaction type Goods and Services Invoice ID
+Gross amount USD Transaction status Completed Invoice ID
+Gross amount EUR Transaction status Completed Invoice ID
+Gross amount USD Invoice ID
+Amount USD Invoice ID
+Transaction status Completed Gross amount USD
+Transaction status Completed Billing Agreement ID B
+Transaction status Completed Note to
+Confirmed Tracking Information Add
+Transaction Activity Date Type Details Gross amount Fee amount Net amount
+EUR EUR EUR Order details Item ID Item name Quantity Price Subtotal Item
+USD USD Purchase Total USD Amount details Item Subtotal
+EUR EUR Purchase Total EUR Amount details Item Subtotal
+Amount details Item Subtotal Purchase Total USD Sales Tax USD Shipping Amount USD Handling Amount USD Insurance Amount USD Gross Amount USD
+Amount details Item Subtotal Purchase Total EUR Sales Tax EUR Shipping Amount EUR Handling Amount EUR Insurance Amount EUR Gross Amount EUR
+Insurance Amount USD Discount USD Gross Amount USD
+Insurance Amount EUR Discount EUR Gross Amount EUR
+Purchase Total USD Gross Amount USD
+Amount details Item Subtotal Gross Amount USD
+Transaction Fee USD Net Amount USD Customer details Contact information The receiver of this payment is
+Transaction Fee EUR Net Amount EUR Customer details Contact information
+Net Amount USD View
+Card and the Processor Response Details
+com The receiver of this payment is Non-US - Verified Need help
+The receiver of this payment is Non-US - Unverified Need help
+The receiver of this payment is Verified Need help
+
+# Its font
+file d4a33ab5da51d8a1ef61d008cb8cd91f4d0d2bc3e8fc0e2f176a70014fd30d42 Measured Grotesque Bold, made from Figtree 2.002, SIL Open Font License
+file 464b7d83e097a0835dc465a7a2dd6026b83f4e5d0d4dc595ab7c311728f5e4d9 Measured Grotesque Regular, made from Figtree 2.002, SIL Open Font License
