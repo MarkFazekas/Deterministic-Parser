@@ -147,7 +147,7 @@ describe('a filled Wise Classic invoice', () => {
   });
 
   it('hides an installed Arial behind the bundled font but keeps the name of Roboto, which is free', () => {
-    const outcome = fillDocument(minimal, { bundledFontsOnly: true });
+    const outcome = fillDocument(minimal, { fontSource: 'bundled' });
     const html = outcome.ok ? outcome.html : '';
 
     expect(Array.from(html.matchAll(/@font-face { font-family: "(\w+)"/g), ([, family]) => family)).toStrictEqual([

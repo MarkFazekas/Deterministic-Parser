@@ -40,6 +40,7 @@
     "nfkc",
     "ngsrc",
     "noqa",
+    "nosniff",
     "noto",
     "nums",
     "nvmrc",

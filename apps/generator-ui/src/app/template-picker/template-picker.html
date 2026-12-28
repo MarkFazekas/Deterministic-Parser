@@ -1,5 +1,8 @@
 <h1 class="heading">Choose a template</h1>
-<p class="introduction">Fill in a template and get a proper PDF document. Your data never leaves your computer.</p>
+<p class="introduction">
+  Fill in a template and get a proper PDF document. Your data stays in your browser, unless you use a render server.
+</p>
+<gen-server-setting class="server" />
 @if (templates().length > 0) {
 <mat-nav-list aria-label="Templates" class="templates">
   @for (group of groups(); track group.documentType) {

@@ -1,0 +1,29 @@
+<section class="panel" aria-labelledby="server-heading">
+  <h2 id="server-heading" class="heading">PDF with one click</h2>
+  <form class="form" (submit)="connect($event, field.value)">
+    <label class="label" for="server-address">Address of a render server (optional)</label>
+    <input
+      #field
+      id="server-address"
+      class="field"
+      type="text"
+      inputmode="url"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      placeholder="http://localhost:4280"
+      aria-describedby="server-status server-hint"
+      [value]="server.address()"
+    />
+    <button matButton="outlined" type="submit">Connect</button>
+    @if (server.address()) {
+    <button matButton type="button" (click)="remove(field)">Remove</button>
+    }
+  </form>
+  <p id="server-status" class="note" role="status" [class.problem]="isProblem()">{{ message() }}</p>
+  <p id="server-hint" class="hint">
+    Start the server of this project on your computer and enter its address to download a PDF without the print dialog.
+    Your document is then sent to this server. Your browser may ask you to allow access to your own computer or network,
+    and Safari may refuse it.
+  </p>
+</section>

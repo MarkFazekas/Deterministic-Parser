@@ -115,7 +115,7 @@ describe('with a template', () => {
     await vi.waitFor(() => {
       expect(document.activeElement?.textContent).toBe('Example form');
     });
-    expect(app.querySelector(':scope gen-pdf-panel button')?.textContent).toBe('Print or save as PDF');
+    expect(app.querySelector(':scope gen-pdf-panel button')?.textContent.trim()).toBe('Print or save as PDF');
     expect(TestBed.inject(Title).getTitle()).toBe('Invoice / Example / 0001 - Document Generator');
   });
 

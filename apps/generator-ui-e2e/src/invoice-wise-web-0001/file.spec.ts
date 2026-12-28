@@ -85,7 +85,7 @@ test.describe('in an open form', () => {
   ]
 }
 `);
-    const note = page.getByRole('status');
+    const note = page.getByRole('region', { name: 'Continue later' }).getByRole('status');
     await expect(note).toHaveText('Saved as “Invoice 2026-12- 7.json” in the downloads of your browser.');
     await invoiceNumber(page).fill('8');
     await expect(note).toBeEmpty();
