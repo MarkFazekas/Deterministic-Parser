@@ -1,0 +1,121 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "wise-classic",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "INV-2027-0066",
+    "issue_date": "2027-01-26",
+    "currency": null,
+    "total": "824.82",
+    "currency_symbol": "£",
+    "seller_name": "Ribbon and Gift Example Shop",
+    "seller_contact": "www.ribbon-gift.example.com",
+    "buyer": "Corner Gift Shop Sample\n555-0165",
+    "items": [
+      {
+        "description": "Paper bags, small",
+        "unit_cost": "3.15",
+        "quantity": "2",
+        "amount": "6.30"
+      },
+      {
+        "description": "Paper bags, large",
+        "unit_cost": "10.50",
+        "quantity": "7",
+        "amount": "73.50"
+      },
+      {
+        "description": "Gift boxes, square",
+        "unit_cost": "6.85",
+        "quantity": "3",
+        "amount": "20.55"
+      },
+      {
+        "description": "Gift boxes, long",
+        "unit_cost": "13.20",
+        "quantity": "8",
+        "amount": "105.60"
+      },
+      {
+        "description": "Ribbon, red",
+        "unit_cost": "9.55",
+        "quantity": "4",
+        "amount": "38.20"
+      },
+      {
+        "description": "Ribbon, green",
+        "unit_cost": "5.90",
+        "quantity": "9",
+        "amount": "53.10"
+      },
+      {
+        "description": "Tissue paper, white",
+        "unit_cost": "12.25",
+        "quantity": "5",
+        "amount": "61.25"
+      },
+      {
+        "description": "Tissue paper, blue",
+        "unit_cost": "8.60",
+        "quantity": "10",
+        "amount": "86.00"
+      },
+      {
+        "description": "Labels, round",
+        "unit_cost": "4.95",
+        "quantity": "6",
+        "amount": "29.70"
+      },
+      {
+        "description": "Labels, oval",
+        "unit_cost": "11.30",
+        "quantity": "2",
+        "amount": "22.60"
+      },
+      {
+        "description": "String, natural",
+        "unit_cost": "7.65",
+        "quantity": "7",
+        "amount": "53.55"
+      },
+      {
+        "description": "String, waxed",
+        "unit_cost": "3.00",
+        "quantity": "3",
+        "amount": "9.00"
+      },
+      {
+        "description": "Envelopes, small",
+        "unit_cost": "10.35",
+        "quantity": "8",
+        "amount": "82.80"
+      },
+      {
+        "description": "Envelopes, large",
+        "unit_cost": "6.70",
+        "quantity": "4",
+        "amount": "26.80"
+      },
+      {
+        "description": "Delivery to the shop",
+        "unit_cost": "18.40",
+        "quantity": "1",
+        "amount": "18.40"
+      }
+    ],
+    "subtotal": "687.35",
+    "tax_rate": "20",
+    "tax": "137.47",
+    "bank_details": "Account number: 000000000066\nABA rtn: 000000000"
+  },
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"£\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 2
+    }
+  ]
+}
