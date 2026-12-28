@@ -4,7 +4,7 @@ Turns born-digital (not scanned) PDF files into structured data with a library o
 
 A separate generator fills HTML + CSS templates to make PDF documents, both for real use and as test data for the parser. Invoices come first; other document types follow.
 
-The generator is under construction. Its command line turns a JSON file into a PDF with one of the [templates](libs/generator/templates), which `list` names. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has a form for each of them and shows the amounts while you type; the form of Card Payment is only in a [UI that you run yourself](#run-the-ui). In both, the print dialog of the browser makes the PDF, or one click with a [render server](#one-click-pdf-in-the-ui). A document can be saved as a JSON file, which the command line accepts too, and loaded again.
+The generator is under construction. Its command line turns a JSON file into a PDF with one of the [templates](libs/generator/templates), which `list` names. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has a form for each of them and shows the amounts while you type. In both, the print dialog of the browser makes the PDF, or one click with a [render server](#one-click-pdf-in-the-ui). A document can be saved as a JSON file, which the command line accepts too, and loaded again.
 
 ## Set up
 
@@ -38,7 +38,7 @@ The command prints the result as JSON. The schema library has one schema, for th
 | 6         | `no_readable_text` | The PDF has no text, so OCR may help                                                                      |
 | 7         | `unreadable_file`  | Empty, damaged, encrypted, not a PDF, or over a limit; `reason` is for programs and `message` for reading |
 
-Every result has the fields `status`, `schema_version`, `data`, `variable_texts`, `warnings`, `images` and `links`; those that do not apply are `null` or empty. Decimals are strings and dates are `YYYY-MM-DD`. Text that cannot be seen, such as white text on white, is not data and causes a warning. A PDF that is encrypted but opens without a password is read.
+Every result has the fields `status`, `schema_version`, `data`, `variable_texts`, `warnings`, `images` and `links`; those that do not apply are `null` or empty. Decimals are strings and dates are `YYYY-MM-DD`. Text that cannot be seen, such as white text on white, is not data and causes a warning. A letter that is printed twice at the same place for a bold look counts once, also with a warning. A PDF that is encrypted but opens without a password is read.
 
 From Python, `parse_pdf` takes the bytes of a PDF and returns the same result as a value:
 
@@ -248,6 +248,10 @@ A negative `unitCost` is a credit. An invoice has either a `taxRate`, which adds
 
 A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The settings are `numberLabel`, "Order Number" by default or "Invoice Number", and `schoolNameOnTop`.
 
+### Exotic India
+
+`invoice/exotic-india/0001` copies the invoice that the web shop Exotic India shows for an order, on A4. The seller is a field like the client. The first line of a `description` prints in bold and the others small below it. Amounts print as in the shop: whole ones without decimals, and euros with a comma. `discount` is what a coupon takes off. There is no tax, and there are no settings. [Standard](libs/generator/templates/invoice/exotic-india/0001/samples/standard/input.json) is an example.
+
 ### Hotmart
 
 `invoice/hotmart/0001` copies the invoice of the sales platform Hotmart, on A4. The seller is a field like the client, so any company can use it. The invoice says "Amount is paid in full". `taxNote` prints a note such as "Reverse charge" below the totals, with an asterisk at the tax. `rounding` is that of Wise Classic, and `dateFormat` is `DD/MM/YYYY` by default. [Standard](libs/generator/templates/invoice/hotmart/0001/samples/standard/input.json) is an example.
@@ -296,9 +300,7 @@ The server uses the original fonts that are installed on its machine. It makes u
 npm start
 ```
 
-This serves the UI at <http://localhost:4200> and reloads it on every change. It has every template, also Card Payment, whose form the published page leaves out so that a public page makes no payment confirmations. The published page refuses a saved statement with this reason. A local UI also works with the [render server](#one-click-pdf-in-the-ui).
-
-[`unpublished-templates.ts`](libs/generator/core/src/lib/unpublished-templates.ts) lists the templates that are not published, and a browser test searches the built site for their texts. `npx nx run generator-ui:build:local` builds the UI with all of them into `dist/apps/generator-ui-local`; do not publish that folder.
+This serves the UI at <http://localhost:4200> and reloads it on every change. It is the same UI as the published one and also works with the [render server](#one-click-pdf-in-the-ui).
 
 ## Publish
 
@@ -431,4 +433,4 @@ The rules are in `tools/src/projects.ts`, `eslint.config.mjs` and `stylelint.con
 
 ## Licence
 
-Proprietary, all rights reserved; see [LICENSE](LICENSE). The code is public to read, but no permission to reuse it is given.
+Proprietary, all rights reserved; see [LICENSE](LICENSE). No permission to reuse the code is given.

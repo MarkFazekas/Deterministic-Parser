@@ -118,6 +118,56 @@ def test_text_swallowed_by_an_image_is_a_leftover(make_library: MakeLibrary) -> 
     assert (lost.text, lost.page) == ("\N{REPLACEMENT CHARACTER}" * 7, 2)
 
 
+def replace_text(drawing: bytes, replacement: bytes) -> bytes:
+    """States another text instead of what is drawn, as tagged PDFs do for ligatures and hyphens."""
+    return b" /Span << /ActualText %b >> BDC %b EMC " % (replacement, drawing)
+
+
+HEADING = draw_text(50, 300, "Heading of a page")
+LOST_TEXT = INLINE_IMAGE + draw_lines("Total 99")
+
+
+@pytest.mark.parametrize(
+    "drawing",
+    [
+        replace_text(HEADING, b"(x)") + LOST_TEXT,
+        replace_text(HEADING + LOST_TEXT, b"(x)"),
+        HEADING + INLINE_IMAGE + replace_text(draw_lines("Total 99"), b"()"),
+        HEADING + b"/X0 Do " + LOST_TEXT,
+        b"/Span /P0 BDC %b EMC %b" % (HEADING, LOST_TEXT),
+    ],
+    ids=["before the loss", "around the loss", "lost too", "in a drawing", "in the resources"],
+)
+def test_short_replacement_hides_no_loss(make_library: MakeLibrary, drawing: bytes) -> None:
+    form = make_stream(replace_text(draw_text(50, 500, "Drawing"), b"(-)"), FORM)
+    resources = DRAWING + b" /Properties << /P0 << /ActualText (x) >> >>"
+    pdf = make_pdf(drawing, resources=resources, extra={1000: form})
+
+    answer = parse_as(Incomplete, pdf, make_library({"first": READ_ALL}))
+
+    assert only(answer.leftovers).text == "\N{REPLACEMENT CHARACTER}" * 7
+
+
+@pytest.mark.parametrize(
+    ("printed", "replacement"),
+    [
+        ("-", b"<FEFF00AD>"),
+        ("fi", b"(fi)"),
+        ("T", b"(Total)"),
+        ("Total 99", b"()"),
+        ("a", b"<FEFF00660066>"),
+    ],
+    ids=["hyphen", "ligature", "longer", "empty", "other"],
+)
+def test_replaced_text_is_read_as_it_is_drawn(make_library: MakeLibrary, printed: str, replacement: bytes) -> None:
+    span = replace_text(draw_text(50, 300, printed), replacement)
+    pdf = make_pdf(HELLO + span)
+
+    answer = parse_as(Complete, pdf, make_library({"first": READ_ALL}))
+
+    assert read_text(answer) == f"Hello\n{printed}"
+
+
 @pytest.mark.parametrize("distance", [0.2, 1], ids=["bold", "shadow"])
 def test_text_printed_twice_hides_no_loss(make_library: MakeLibrary, distance: float) -> None:
     heading = draw_text(50, 300, "Heading")
@@ -159,3 +209,14 @@ def test_operator_with_spacing_starts_a_new_line(make_library: MakeLibrary) -> N
     answer = parse_as(Complete, make_pdf(drawing), make_library({"first": READ_ALL}))
 
     assert read_text(answer) == "One\nTwo\nThree"
+
+
+def test_soft_hyphens_hide_no_loss(make_library: MakeLibrary) -> None:
+    font = b"/Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /ToUnicode 1000 0 R >> >>"
+    hyphens = make_stream(CMAP % b"1 beginbfchar <2D> <00AD> endbfchar")
+    words = draw_text(50, 300, "a-b-c-d-e-f-g-h")
+    pdf = make_pdf(words + LOST_TEXT, resources=font, extra={1000: hyphens})
+
+    answer = parse_as(Incomplete, pdf, make_library({"first": READ_ALL}))
+
+    assert only(answer.leftovers).text == "\N{REPLACEMENT CHARACTER}" * 7

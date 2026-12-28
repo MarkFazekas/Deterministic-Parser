@@ -1,0 +1,127 @@
+{
+  "template": "invoice/exotic-india/0001",
+  "currency": "USD",
+  "clientName": "Alex Sample",
+  "invoiceNumber": "INV-88",
+  "issueDate": "2027-05-14",
+  "items": [
+    {
+      "description": "TST101: Clay Tile\nGlazed in blue",
+      "unitCost": "41.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST102: Clay Tile\nGlazed in blue",
+      "unitCost": "42.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST103: Clay Tile\nGlazed in blue",
+      "unitCost": "43.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST104: Clay Tile\nGlazed in blue",
+      "unitCost": "44.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST105: Clay Tile\nGlazed in blue",
+      "unitCost": "45.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST106: Clay Tile\nGlazed in blue",
+      "unitCost": "46.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST107: Clay Tile\nGlazed in blue",
+      "unitCost": "47.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST108: Clay Tile\nGlazed in blue",
+      "unitCost": "48.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST109: Clay Tile\nGlazed in blue",
+      "unitCost": "49.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST110: Clay Tile\nGlazed in blue",
+      "unitCost": "50.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST111: Clay Tile\nGlazed in blue",
+      "unitCost": "51.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST112: Clay Tile\nGlazed in blue",
+      "unitCost": "52.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST113: Clay Tile\nGlazed in blue",
+      "unitCost": "53.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST114: Clay Tile\nGlazed in blue",
+      "unitCost": "54.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST115: Clay Tile\nGlazed in blue",
+      "unitCost": "55.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST116: Clay Tile\nGlazed in blue",
+      "unitCost": "56.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST117: Clay Tile\nGlazed in blue",
+      "unitCost": "57.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST118: Clay Tile\nGlazed in blue",
+      "unitCost": "58.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST119: Clay Tile\nGlazed in blue",
+      "unitCost": "59.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST120: Clay Tile\nGlazed in blue",
+      "unitCost": "60.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST121: Clay Tile\nGlazed in blue",
+      "unitCost": "61.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST122: Clay Tile\nGlazed in blue",
+      "unitCost": "62.35",
+      "quantity": "1"
+    },
+    {
+      "description": "TST123: Clay Tile\nGlazed in blue",
+      "unitCost": "63.35",
+      "quantity": "1"
+    }
+  ],
+  "discount": "12.35",
+  "sellerAddress": "Example Tiles GmbH\nSample Street 1\nTest Springs",
+  "billingAddress": "Alex Sample\n9 Test Row\nTest Springs"
+}

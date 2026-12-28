@@ -3,6 +3,7 @@
 from dataclasses import replace
 
 import pytest
+from checks import only
 from deterministic_parser import SHIPPED_LIBRARY, UnknownLayout, parse_pdf
 from made_invoices import MadeInvoice, make_invoice
 from wise_web import PLAIN, list_leftovers, read_complete, read_fields, read_incomplete
@@ -13,6 +14,15 @@ CUSHION = ("Cushion", "12.5", "1", "12.5")
 
 def test_plain_invoice_has_no_warning() -> None:
     assert not read_complete(PLAIN).warnings
+
+
+def test_value_printed_twice_is_read_once() -> None:
+    copy = 54.3, 109, "A-17", 10
+    answer = read_complete(replace(PLAIN, extra=(copy,)))
+
+    assert answer.data.model_dump()["invoice_number"] == "A-17"
+    warning = only(answer.warnings)
+    assert (warning.code, warning.character_count) == ("repeated_text", 4)
 
 
 def test_data_always_has_every_field() -> None:

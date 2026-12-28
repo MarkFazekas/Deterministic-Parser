@@ -1,0 +1,21 @@
+{
+  "template": "invoice/exotic-india/0001",
+  "currency": "KWD",
+  "clientName": "Alex Sample",
+  "invoiceNumber": "2027/0088",
+  "issueDate": "2027-07-30",
+  "items": [
+    {
+      "description": "TST200: Clay Teapot\nGlazed in blue",
+      "unitCost": "9.875",
+      "quantity": "2"
+    },
+    {
+      "description": "TST300: Watercolour Basics",
+      "unitCost": "4.3335",
+      "quantity": "1.5"
+    }
+  ],
+  "sellerAddress": "Harbour Crafts Test Company\n5 Test Quay\nTest Harbour",
+  "billingAddress": "Alex Sample\nTest Harbour"
+}
