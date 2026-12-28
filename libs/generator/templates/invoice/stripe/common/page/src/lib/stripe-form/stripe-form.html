@@ -5,19 +5,19 @@
     <h2 id="invoice-heading" class="heading">Invoice</h2>
     <div class="fields">
       <div class="column">
-        <gen-input-field important="invoices" [label]="labels.invoiceNumber" [field]="form().invoiceNumber" />
+        <gen-input-field [important]="documents()" [label]="labels.invoiceNumber" [field]="form().invoiceNumber" />
         <gen-input-field
           kind="date"
           [label]="labels.issueDate"
           [field]="form().issueDate"
-          [hint]="describeDate(form().issueDate().value(), dates().issueDate)"
+          [hint]="isReceipt() ? 'Not printed on a receipt' : describeDate(form().issueDate().value(), dates().issueDate)"
         />
         <gen-input-field
           kind="date"
           [important]="isReceipt() ? '' : 'invoices'"
           [label]="labels.dueDate"
           [field]="form().dueDate"
-          [hint]="describeDate(form().dueDate().value(), dates().dueDate)"
+          [hint]="isReceipt() ? 'Not printed on a receipt' : describeDate(form().dueDate().value(), dates().dueDate)"
         />
       </div>
       <div class="column">
@@ -60,7 +60,7 @@
           [important]="isReceipt() ? 'receipts' : ''"
           [label]="labels.paidDate"
           [field]="form().paidDate"
-          [hint]="describeDate(form().paidDate().value(), dates().paidDate)"
+          [hint]="isReceipt() ? describeDate(form().paidDate().value(), dates().paidDate) : 'Not printed on an invoice'"
         />
       </div>
       <div class="column">
@@ -81,7 +81,7 @@
       <div class="column">
         <gen-input-field
           hint="Your company, or you"
-          important="invoices"
+          [important]="documents()"
           [label]="labels.sellerName"
           [field]="form().sellerName"
         />
@@ -111,7 +111,7 @@
     <h2 id="client-heading" class="heading">Bill to</h2>
     <div class="fields">
       <div class="column">
-        <gen-input-field important="invoices" [label]="labels.clientName" [field]="form().clientName" />
+        <gen-input-field [important]="documents()" [label]="labels.clientName" [field]="form().clientName" />
         <gen-input-field kind="lines" [label]="labels.clientAddress" [field]="form().clientAddress" />
       </div>
       <div class="column">
@@ -234,13 +234,18 @@
           <mat-checkbox aria-describedby="pay-online-hint" [formField]="form().settings.payOnline">
             {{ labels['settings.payOnline'] }}
           </mat-checkbox>
-          <p id="pay-online-hint" class="check-hint">Below the amount due. It opens no address.</p>
+          <p id="pay-online-hint" class="check-hint">
+            {{ isReceipt() ? 'Not printed on a receipt' : 'Below the amount due. It opens no address.' }}
+          </p>
         </div>
         <div>
           <mat-checkbox aria-describedby="reference-hint" [formField]="form().settings.footerReference">
             {{ labels['settings.footerReference'] }}
           </mat-checkbox>
-          <p id="reference-hint" class="check-hint">At the bottom left, with the invoice number</p>
+          <p id="reference-hint" class="check-hint">
+            {{ isReceipt() ? 'At the bottom left: the amount paid, with the receipt number' : 'At the bottom left, with
+            the invoice number' }}
+          </p>
         </div>
         <mat-checkbox [formField]="form().settings.pricesExcludeTax">
           {{ labels['settings.pricesExcludeTax'] }}
@@ -251,6 +256,6 @@
 
   <section class="section" aria-labelledby="open-points-heading">
     <h2 id="open-points-heading" class="heading">Before you send it</h2>
-    <gen-open-points documents="invoices" [form]="form()" [missing]="missing()" />
+    <gen-open-points [documents]="documents()" [form]="form()" [missing]="missing()" />
   </section>
 </form>

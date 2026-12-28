@@ -79,6 +79,8 @@ export class StripeForm {
   protected readonly dates = computed(() => this.editor().review().dates);
   protected readonly describeDate = describeDate;
   protected readonly isReceipt = computed(() => this.editor().invoice().settings.kind === 'receipt');
+  /** What the form makes, for the warnings about empty fields. */
+  protected readonly documents = computed(() => (this.isReceipt() ? 'receipts' : 'invoices'));
 
   protected readonly totals = computed(() => {
     const { totals, amountDue } = this.amounts();
