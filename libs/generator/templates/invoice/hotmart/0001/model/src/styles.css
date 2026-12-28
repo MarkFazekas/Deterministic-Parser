@@ -1,0 +1,232 @@
+/* All lengths are in pt, measured in the original. */
+
+@page {
+  size: a4;
+  margin: 0; /* The space around the text is the repeated padding of `main`. */
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font:
+    12pt/17pt Arial,
+    Arimo,
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+/* The rules for page breaks (`break-*`, `box-decoration-break`) are explained under "Pages" in the README of the
+   templates. */
+
+main {
+  padding: 37.6pt 19.3pt 37.6pt 20pt;
+  box-decoration-break: clone;
+}
+
+p,
+dt,
+dd,
+td {
+  white-space: pre-wrap;
+}
+
+.bold,
+h1,
+h2,
+th,
+.totals dt {
+  font-weight: 700;
+}
+
+header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.seller {
+  width: 220pt;
+}
+
+/* It starts above the padding, and at the edge of the paper. */
+.logo {
+  width: 200pt;
+  height: 87.7pt;
+  margin: -23.4pt 0 -1.9pt -20pt;
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left top;
+}
+
+/* As high as in the original, also with fewer lines. */
+.numbers {
+  width: 326pt;
+  min-height: 160pt;
+  padding: 0 4pt 10pt 12pt;
+  background: #ececec;
+}
+
+h1 {
+  padding-top: 6.3pt;
+  margin-bottom: 5.2pt;
+  font-size: 24pt;
+  line-height: 28pt;
+}
+
+.numbers dl {
+  display: grid;
+  grid-template-columns: 202pt 1fr;
+  row-gap: 5pt;
+  align-items: baseline;
+}
+
+.numbers dt {
+  font-size: 10pt;
+  line-height: 12pt; /* Lower than that of the value, so that it does not make the row higher. */
+}
+
+/* The items start at the same place while the client has few lines. */
+.client {
+  display: flex;
+  min-height: 110pt;
+  padding-bottom: 14pt;
+  margin-top: 18pt;
+}
+
+h2 {
+  flex: none;
+  width: 48.3pt;
+  font-size: 12pt;
+}
+
+table,
+.end {
+  width: 528.6pt;
+  margin-left: 5pt;
+}
+
+table,
+.totals {
+  font-size: 11pt;
+  line-height: 15.8pt;
+}
+
+table {
+  text-align: center;
+  border-spacing: 0;
+}
+
+/* Rows and totals move to the next page as a whole; only a row taller than a page is split. */
+tr,
+.end,
+.note {
+  break-inside: avoid;
+}
+
+th,
+td {
+  vertical-align: top;
+  background: #ececec;
+}
+
+th {
+  color: #fff;
+  background: #ff2000;
+}
+
+td {
+  padding: 2pt 4pt;
+}
+
+/* As wide as its longest number; the name of the item gets the rest of the width. */
+th:first-child,
+td:first-child {
+  width: 8.6pt;
+  padding-right: 1.2pt;
+  padding-left: 1.2pt;
+  white-space: nowrap;
+}
+
+th:nth-child(3) {
+  width: 70pt;
+}
+
+th:nth-child(n + 4) {
+  width: 100pt;
+}
+
+/* White lines between the cells. They are shadows, because the thinnest border of a browser is 0.75pt. */
+td {
+  box-shadow: inset 0 0.28pt #fff;
+}
+
+td:nth-child(n + 2) {
+  box-shadow: inset 0.28pt 0.28pt #fff;
+}
+
+th:nth-child(n + 2),
+.totals dd {
+  box-shadow: inset 0.28pt 0 #fff;
+}
+
+td:last-child {
+  text-align: right;
+}
+
+.end {
+  padding-top: 17.3pt;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: 1fr 100pt;
+}
+
+.totals > * {
+  padding: 2.05pt 4pt;
+  text-align: right;
+}
+
+.totals dt {
+  color: #1a5666;
+}
+
+.totals > :nth-child(4n + 1),
+.totals > :nth-child(4n + 2) {
+  background: #ececec;
+}
+
+hr {
+  height: 4pt;
+  margin-top: 16pt;
+  background: #ff2000;
+  border: 0;
+}
+
+.note {
+  padding-left: 15pt;
+  margin-top: 5pt;
+  font-size: 8.5pt;
+}
+
+.end + .note {
+  margin-top: 3.2pt;
+}
+
+.website {
+  font-size: 8pt;
+  color: #1a5666;
+}

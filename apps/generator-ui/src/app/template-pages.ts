@@ -36,5 +36,9 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-elopage-0001-page');
     return library.elopageForm;
   },
+  'invoice/hotmart/0001': async () => {
+    const library = await import('@generator/invoice-hotmart-0001-page');
+    return library.hotmartForm;
+  },
   ...localPages,
 };

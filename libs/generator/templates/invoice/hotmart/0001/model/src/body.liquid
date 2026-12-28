@@ -1,0 +1,92 @@
+<main>
+  <header>
+    <div class="seller">
+      <div class="logo">
+        {%- if logo != blank %}
+        <img src="{{ logo }}" alt="Logo">
+        {%- endif %}
+      </div>
+      {%- if sellerName != blank %}
+      <p class="bold">{{ sellerName }}</p>
+      {%- endif %}
+      {%- if sellerAddress != blank %}
+      <p>{{ sellerAddress }}</p>
+      {%- endif %}
+      {%- if sellerVatNumber != blank %}
+      <p>VAT# {{ sellerVatNumber }}</p>
+      {%- endif %}
+    </div>
+    <div class="numbers">
+      <h1>Invoice</h1>
+      <dl>
+        <dt>Invoice #</dt><dd>{{ invoiceNumber }}</dd>
+        {%- if transactionNumber != blank %}
+        <dt>Transaction #</dt><dd>{{ transactionNumber }}</dd>
+        {%- endif %}
+        {%- if statementDescriptor != blank %}
+        <dt>Statement Descriptor</dt><dd>{{ statementDescriptor }}</dd>
+        {%- endif %}
+        {%- if purchaseDate != blank %}
+        <dt>Purchase date</dt><dd>{{ purchaseDate }}</dd>
+        {%- endif %}
+        {%- if issueDate != blank %}
+        <dt>Issue Date</dt><dd>{{ issueDate }}</dd>
+        {%- endif %}
+      </dl>
+    </div>
+  </header>
+  <div class="client">
+    <h2>Bill To</h2>
+    <div>
+      {%- if clientName != blank %}
+      <p>{{ clientName }}</p>
+      {%- endif %}
+      {%- if clientAddress != blank %}
+      <p>{{ clientAddress }}</p>
+      {%- endif %}
+      {%- if clientEmail != blank %}
+      <p>E-Mail: {{ clientEmail }}</p>
+      {%- endif %}
+      {%- if clientVatNumber != blank %}
+      <p>VAT {{ clientVatNumber }}</p>
+      {%- endif %}
+    </div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Item</th>
+        <th scope="col">Quantity</th>
+        <th scope="col">Unit Price</th>
+        <th scope="col">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for item in items %}
+      <tr>
+        <td>{{ forloop.index }}</td>
+        <td>{{ item.description }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.unitCost }}</td>
+        <td>{{ item.amount }}</td>
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  <div class="end">
+    <dl class="totals">
+      <dt>Subtotal</dt><dd>{{ subtotal }}</dd>
+      <dt>VAT Total  ({{ taxRate }}){% if taxNote != blank %} *{% endif %}</dt><dd>{{ tax }}</dd>
+      <dt>Installment fee</dt><dd>{{ installmentFee }}</dd>
+      <dt>Amount is paid in full</dt><dd>{{ total }}</dd>
+    </dl>
+    <hr>
+  </div>
+  {%- if taxNote != blank %}
+  <p class="note">* {{ taxNote }}</p>
+  {%- endif %}
+  {%- if helpWebsite != blank %}
+  <p class="note">If you have any questions, access our Help Center <span class="website">{{ helpWebsite }}</span></p>
+  {%- endif %}
+</main>

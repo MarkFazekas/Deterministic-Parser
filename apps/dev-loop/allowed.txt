@@ -192,3 +192,16 @@ yellow
 file 88666354e5aa7df02f43011a01b5e31c1c64df3a9bab166afeed6b6801448e7d Inter 3.19 Medium, SIL Open Font License
 file addfdbb7a67ec650612b690f3f9c2bdf6b2b6620fee3e97c6a97c2a20a5ceffe Inter 3.19 Regular, SIL Open Font License
 file 7504b70298f752f85fc47ac46a9240f9ec693cc7b68ecd04e3cb825af21d82a4 Inter 3.19 SemiBold, SIL Open Font License
+
+# The fixed texts of invoice/hotmart, also in the order in which they are printed
+Hotmart
+Hotmart Invoice
+Installment
+Statement Descriptor
+VAT Total
+Help Center
+Purchase date Issue Date Bill To
+Item Quantity Unit Price Total
+Subtotal VAT Total Installment fee Amount is paid in full
+Reverse charge If you have any questions, access our Help Center help
+EUR INR
