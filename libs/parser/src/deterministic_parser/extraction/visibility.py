@@ -4,12 +4,13 @@ Only what is certain counts, because text that is called invisible is not data. 
 drawing commands say, and that the place of the character has one single colour in a picture of the page.
 """
 
-from contextlib import suppress
+from contextlib import closing, suppress
 from dataclasses import dataclass, field
+from functools import cached_property
 from math import sqrt
 from typing import TYPE_CHECKING
 
-import pypdfium2
+import pypdfium2  # type: ignore[import-untyped]  # it has no type information
 
 from deterministic_parser.extraction.interpreter import INVISIBLE_MODE
 
@@ -99,13 +100,17 @@ class PictureMaker:
 
     def draw(self, page_index: int) -> Picture | None:
         """Returns a picture of a page, or nothing if PDFium cannot draw it."""
-        with suppress(pypdfium2.PdfiumError), pypdfium2.PdfDocument(self._pdf) as document:
-            page = document[page_index]
+        with suppress(pypdfium2.PdfiumError), closing(self._document[page_index]) as page:
             width, height = page.get_size()
             scale = min(PICTURE_SCALE, sqrt(MAX_PICTURE_PIXELS / (width * height)))
             image = page.render(scale=scale, may_draw_forms=False, draw_annots=False).to_pil().convert("RGB")
             return Picture(image.width, image.height, scale, image.tobytes())
         return None
+
+    @cached_property
+    def _document(self) -> pypdfium2.PdfDocument:
+        # It stays open, because opening a large file for each page takes too long. The process reads only one file.
+        return pypdfium2.PdfDocument(self._pdf)
 
 
 def find_invisible(drawing: PageDrawing, pictures: PictureMaker) -> set[int]:

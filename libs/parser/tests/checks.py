@@ -26,6 +26,12 @@ def assert_unreadable(
     assert answer.reason == reason
 
 
+def only[Part](parts: tuple[Part, ...]) -> Part:
+    """Expects exactly one part."""
+    assert len(parts) == 1, parts
+    return parts[0]
+
+
 def parse_as[Expected: ParseResult](expected: type[Expected], pdf: bytes, library: SchemaLibrary) -> Expected:
     """Parses a file and expects a status."""
     answer = parse_pdf(pdf, library)

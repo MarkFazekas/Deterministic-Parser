@@ -29,7 +29,7 @@ class RiverBankStatement(BankStatement):
 
 def read(document: Document) -> None:
     """Reads all pages into one list."""
-    first, *_ = document.pages
+    first = document.pages[0]
     document.fixed_text(first, "River Bank")
     document.fixed_text(first, "Account statement")
     document.data.read("account", first.search(r"\d{4}-\d{4}"))

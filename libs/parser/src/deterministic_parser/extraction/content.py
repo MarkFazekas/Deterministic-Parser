@@ -115,7 +115,9 @@ def _walk(container: LTContainer[Any]) -> Iterator[LTComponent]:
 
 def _is_blank(text: str) -> bool:
     """Tells whether a text is whitespace; Python also calls some control characters whitespace."""
-    return bool(text) and not text.strip() and all(category(sign) != "Cc" or sign in WHITESPACE for sign in text)
+    if text.strip() or not text:
+        return False
+    return not any(category(sign) == "Cc" and sign not in WHITESPACE for sign in text)
 
 
 def _is_valid(text: str) -> bool:

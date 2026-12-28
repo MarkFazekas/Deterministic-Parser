@@ -55,7 +55,7 @@ class _KnownNames(encodingdb.EncodingDB):
     @classmethod
     def get_encoding(cls, name: str, diff: Iterable[object] | None = None) -> dict[int, str]:
         """Leaves out such characters, where pdfminer.six keeps the unrelated letter that the font has replaced."""
-        changes = [*(diff or ())]
+        changes = list(diff or ())
         encoding = dict(super().get_encoding(name, changes))
         code = 0
         for change in changes:
@@ -76,7 +76,7 @@ def _is_known(glyph_name: str | bytes) -> bool:
     return True
 
 
-pdffont.EncodingDB = _KnownNames  # type: ignore[misc]
+pdffont.EncodingDB = _KnownNames  # type: ignore[attr-defined]  # pdffont imports it by this name
 
 
 @contextmanager

@@ -16,9 +16,9 @@ DRAWING = b"/XObject << /X0 1000 0 R >>"
 FORM = b"/Type /XObject /Subtype /Form /BBox [0 0 595 842]"
 
 
-def write(left: float, baseline: float, text: str, size: float = 10) -> bytes:
+def draw_text(left: float, baseline: float, text: str, size: float = 10) -> bytes:
     """Draws a text; the baseline counts from the top of the page. A bullet works too."""
-    encoded = text.replace("\N{BULLET}", "\\267").replace("(", r"\(").replace(")", r"\)").encode("ascii")
+    encoded = text.replace("\N{BULLET}", r"\267").replace("(", r"\(").replace(")", r"\)").encode("ascii")
     return b"BT /F1 %g Tf %g %g Td (%b) Tj ET " % (size, left, PAGE_HEIGHT - baseline, encoded)
 
 

@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "bank-statement",
+    "name": "river-bank",
+    "version": "0001"
+  },
+  "data": {
+    "account": "1234-5678",
+    "bookings": [
+      {
+        "day": "2026-01-02",
+        "text": "Rent",
+        "amount": "-900.00"
+      },
+      {
+        "day": "2026-01-05",
+        "text": "Salary",
+        "amount": "2500.00"
+      }
+    ]
+  }
+}

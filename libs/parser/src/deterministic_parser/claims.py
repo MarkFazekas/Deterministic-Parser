@@ -62,10 +62,10 @@ class Progress:
 
     def count_leftovers(self) -> int:
         """Counts the characters that are not accounted for."""
-        count = sum(claimed.count(0) for claimed in self._is_claimed)
-        for page in self._document.extracted.pages:
-            count += sum(len("".join(leftover.text.split())) for leftover in page.unclaimable)
-        return count
+        unclaimed = sum(claimed.count(0) for claimed in self._is_claimed)
+        unclaimable = [leftover.text for page in self._document.extracted.pages for leftover in page.unclaimable]
+        # A character without a value, such as "(cid:3)", counts with the length of its description.
+        return unclaimed + len("".join("".join(unclaimable).split()))
 
     def list_leftovers(self) -> tuple[Leftover, ...]:
         """Lists the characters that are not accounted for; neighbours are together."""

@@ -99,7 +99,7 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
         Ligatures and other compatible forms equal their letters, and gaps and line breaks do not matter.
         """
         wordings = (wording,) if isinstance(wording, str) else wording.wordings
-        places = [place for one in wordings if (place := self._words.find(one))]
+        places = [place for one in wordings if (place := self._words.locate(one))]
         # Of two wordings at the same place, such as "Total" and "Total due", the longer one counts.
         first = min(places, key=lambda place: (place.start, -place.stop), default=None)
         return self._take(first) if first else None
