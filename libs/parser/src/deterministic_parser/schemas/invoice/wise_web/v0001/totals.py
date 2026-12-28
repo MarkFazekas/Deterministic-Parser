@@ -102,6 +102,11 @@ class Closing(NamedTuple):
         left = self.table.header.left
         return [taken for line in lines for taken in take_lines(line, left, self.edge)]
 
+    @property
+    def cells(self) -> list[Text]:
+        """All texts, among which are the labels."""
+        return [cell for line in self.lines for cell in line.cells]
+
     def take_right_side(self, line: Text) -> Text:
         """Returns the part of a line that belongs to the totals."""
         return line.take_column(left=self.edge)
@@ -144,11 +149,14 @@ def find_total(closing: Closing) -> Total:
     raise SchemaError(NO_TOTAL)
 
 
-def read_totals(document: Document, rows: Sequence[Row], total: Total, items: Sequence[ItemAmounts]) -> None:
+def read_totals(
+    document: Document, closing: Closing, total: Total, items: Sequence[ItemAmounts], *, is_foreign: bool
+) -> None:
     """Reads the rows and the total, and warns if the amounts do not add up."""
+    rows = _find_rows(closing, total)
     sums = Sums(items, total.money.amount, _find_decimals(rows, total))
     amounts: dict[str, Decimal] = {}
-    names = _find_names(rows, total, sums)
+    names = _find_names(rows, sums, is_foreign=is_foreign)
     for row, name in zip(rows, names, strict=True):
         if name is None or name in amounts:
             continue
@@ -163,7 +171,7 @@ def read_totals(document: Document, rows: Sequence[Row], total: Total, items: Se
         document.warn("amounts_do_not_add_up", mistake)
 
 
-def find_rows(closing: Closing, total: Total) -> list[Row]:
+def _find_rows(closing: Closing, total: Total) -> list[Row]:
     """Finds the rows above the total whose amounts are understood."""
     sides = map(closing.take_right_side, closing.lines[: total.line_count])
     rows = (_understand(side.cells, total.money.symbol) for side in sides)
@@ -175,6 +183,8 @@ def _understand(cells: Sequence[Text], symbol: str) -> Row | None:
     if len(cells) != ROW_PARTS:
         return None
     label, amount = cells
+    if not label.is_single or not amount.is_single:
+        return None
     percentage = parse_percentage(amount.text)
     if percentage is not None:
         return Row(label, amount, percentage, is_percentage=True)
@@ -205,33 +215,24 @@ def _read_number(document: Document, name: str, amount: Text, number: Decimal) -
     document.data.read(name, amount, convert=lambda _: number)
 
 
-def _find_names(rows: Sequence[Row], total: Total, sums: Sums) -> Names:
+def _find_names(rows: Sequence[Row], sums: Sums, *, is_foreign: bool) -> Names:
     """Tells for each row which field it is, or nothing if that is not certain.
 
-    An unknown label among known ones is something else than the fields. If all labels are unknown, the document is in
-    another language. Then a row is certain if the amounts add up only when it is this one field, and do not add up when
-    the row has another meaning. So a row with zero stays unknown.
+    An unknown label is something else than the fields, unless the document is in another language. Then a row is
+    certain if the amounts add up only when it is this one field, and do not add up when the row has another meaning. So
+    a row with zero stays unknown.
     """
     choices = [row.choices for row in rows]
     known = tuple(map(_find_common, choices))
     # More unknown rows than fields cannot be resolved, and would take long.
     is_solvable = known.count(None) <= len(ORDER)
-    if not is_solvable or not has_unknown_labels(rows, total):
+    if not is_solvable or not is_foreign:
         return known
     possible = product(*choices)
     fitting = [names for names in possible if _is_possible(rows, names, sums)]
     if not fitting:
         return known
     return tuple(map(_find_common, zip(*fitting, strict=True)))
-
-
-def has_unknown_labels(rows: Sequence[Row], total: Total) -> bool:
-    """Tells whether not a single label of the totals is known, as in a document in another language."""
-    printed = [row.label for row in rows]
-    printed.append(total.label)
-    pairs = product(TOTAL_LABELS, printed)
-    known = [text for label, text in pairs if label.resembles(text.text)]
-    return not known
 
 
 def _find_common(names: Names) -> str | None:
@@ -257,4 +258,4 @@ def _find_decimals(rows: Sequence[Row], total: Total) -> int:
 
 
 def _is_alone(side: Text, table: Table) -> bool:
-    return len(side.cells) == 1 and table.is_at_the_end(side)
+    return side.is_single and table.is_at_the_end(side)

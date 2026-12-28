@@ -162,7 +162,7 @@ def _continues(frame: Frame, before: Text, text: Text) -> bool:
 
 def _is_value(frame: Frame, text: Text) -> bool:
     """Tells whether a text is a single one at its place; two texts side by side are no value."""
-    return len(text.cells) == 1 and frame.is_in(text, ACCOUNT_VALUE)
+    return text.is_single and frame.is_in(text, ACCOUNT_VALUE)
 
 
 def _read_holder(document: Document, frame: Frame, lines: Sequence[Text]) -> None:

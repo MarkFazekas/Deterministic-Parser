@@ -53,28 +53,56 @@ SCHEMA = Schema(model=AcmeInvoice, read=read, labels=(DUE_DATE,))
 
 First find a `Text`, then claim it. Finding claims nothing.
 
-| To find                                            | Use                                                      |
-| -------------------------------------------------- | -------------------------------------------------------- |
-| Lines, or parts that lie clearly apart             | `text.lines`, `text.cells`                               |
-| What is between some edges                         | `text.within(top=label.bottom, right=other.left)`        |
-| The part of a page or line that is one column      | `text.take_column(left=buyer.left, right=seller.left)`   |
-| The lines of a text that is one column             | `text.take_column_lines(left=..., right=...)`            |
-| Whole words, or any known wording of a label       | `text.find_words("Total")`, `text.find_words(TOTAL)`     |
-| The columns of a table                             | `Columns`, see below                                     |
-| A pattern                                          | `text.search(r"\d+")`                                    |
-| Where it is, how large it is, and what it contains | `left`, `top`, `right`, `bottom`, `page`, `size`, `text` |
+| To find                                             | Use                                                        |
+| --------------------------------------------------- | ---------------------------------------------------------- |
+| Lines, or parts that lie clearly apart              | `text.lines`, `text.cells`                                 |
+| What is between some edges                          | `text.within(top=label.bottom, right=other.left)`          |
+| The part of a page or line that is one column       | `text.take_column(left=buyer.left, right=seller.left)`     |
+| The lines of a text that is one column              | `text.take_column_lines(left=..., right=...)`              |
+| Whether it is one text, or two that stand together  | `text.is_single`                                           |
+| The two sides of an edge where columns nearly touch | `text.cut_before(left_edge)`, `text.cut_after(right_edge)` |
+| Whole words, or any known wording of a label        | `text.find_words("Total")`, `text.find_words(TOTAL)`       |
+| A label and the value behind it on the same line    | `document.split_label(line, VAT_ID)`                       |
+| The columns of a table                              | `Columns`, see below                                       |
+| A pattern                                           | `text.search(r"\d+")`                                      |
+| Where it is, how large it is, and what it contains  | `left`, `top`, `right`, `bottom`, `page`, `size`, `text`   |
 
-`size` is the size that the font states, so text that looks the same has the same size, bold or not. Only if the letters are much smaller or larger than that, it is estimated from their widths. The parser measures lines, gaps and columns in the same size.
+`size` is the largest size in the text. It is the size that the font states, so text that looks the same has the same size, bold or not. Only if the letters are much smaller or larger than that, it is estimated from their widths. The parser measures lines, gaps and columns in the same size.
+
+`is_single` tells whether nothing shows that a text is more than one: it is on one line, has no gap wider than one font size, and all its letters have the same size and stand at the same height. Small print between two words, such as a tiny "5" in "Pay once", does not change `size`, and the words with it look like one text. Only `is_single` notices it. `take_column_lines` and `Columns` leave out what is not single. Check `is_single` yourself where you read a value in another way, such as from `cells`, `within` or `search`.
+
+Two texts are equal if they are the same characters of the document, so `line in lines` and `line != header` work. The same words at another place are not equal; compare `text.text` for that.
 
 `find_words` and `search` return the first place in reading order, or `None`. Narrow the region down first, because the same words may also be in a description.
 
 Use `take_column` and not `within` to separate columns. `within` cuts a text that is too long for its column in the middle of a word, and `take_column` leaves it out, so that it becomes a leftover.
 
-Read a value with `take_column_lines`, unless its lines may have wide gaps. `take_column` joins two texts that stand side by side in the column, such as a name and a stamp beside it, to one value; `take_column_lines` leaves such a line out. It does not check where a line starts, so also compare the edge at which the column is aligned: a lone text elsewhere in the column is not its value. Two texts that are less than one font size apart count as one.
+Read a value with `take_column_lines`, unless its lines may have wide gaps. `take_column` joins two texts that stand side by side in the column, such as a name and a stamp beside it, to one value; `take_column_lines` leaves such a line out. It does not check where a line starts, so also compare the edge at which the column is aligned: a lone text elsewhere in the column is not its value. Two texts of the same size that are less than one font size apart count as one.
 
-A user can type tabs or many spaces into a text such as terms or an address. On the page, such a wide gap looks the same as the one to a stamp beside the text, because a tab leaves nothing in the file and the parser knows only the places of the letters. So the line stays a leftover, and the document is incomplete instead of maybe wrong. Up to three spaces are narrower than one font size and do no harm. [Wise Web](invoice/wise_web/v0001/lines.py) has this rule for every text, also for the gap at the start of a line.
+A user can type tabs or many spaces into a text such as terms or an address. On the page, such a wide gap looks the same as the one to a stamp beside the text, because a tab leaves nothing in the file and the parser knows only the places of the letters. So the line stays a leftover, and the document is incomplete instead of maybe wrong. Up to three spaces are narrower than one font size and do no harm. [Wise Web](invoice/wise_web/v0001/lines.py) has this rule for every text, also for the gap at the start of a line. `CELL_GAP` is this limit, for a schema that measures a gap itself.
 
 Wordings must match exactly, except for gaps, line breaks and ligatures. Upper and lower case differ, and a colon counts: list `Due date`, `DUE DATE` and `Due date:` if a layout may have all of them.
+
+Where an unknown wording would change the meaning, accept it only if the document is in a language that the schema does not know. `document.is_foreign(texts)` tells this for the whole document, so ask once and use the answer everywhere. Give it all texts that may be a label, from the title to the last block: one text anywhere that starts with a known label, such as "VAT ID: 17", means that the language is known, and an unknown wording beside it means something else. In another case, a wording counts only if no word follows it: "BILL TO: 17" starts with the label "Bill to", but "BILL TO Sample Ltd" does not, just as "Tax document" is something else than "TAX". So list a wording in upper case too if the layout may print it, or give `is_foreign` the label alone, such as `found.wording` of `split_label`. Leave out only a part that has the same labels in every language, such as a payment page that is always in English. Never decide it for one block, because all labels of a block can have another meaning while the rest is as usual. Words that other languages have too, such as "Description" and "Total", are no evidence; they are in [`label.py`](../label.py). So a schema with few labels needs more evidence, because an English page on which only such words are known counts as foreign too. In an unknown language, the place or the sums must still say what a text is.
+
+Take a value that stands behind its label on the same line with `document.split_label`. It finds the value, but claims nothing, so the printed label still has to be claimed:
+
+```python
+for line in page.lines:
+    found = document.split_label(line, VAT_ID, PHONE)
+    if found and document.label(found.wording, found.label):
+        document.data.read(FIELDS[found.label], found.rest)
+```
+
+The answer is `None` if the line starts with none of the given labels, or with a longer one of the schema. The `rest` is `None` if it is not certain that it is one value; then `read` stores nothing, and the text becomes a leftover:
+
+- Any declared label follows, in upper or lower case, such as "17 PHONE: 23". A colon in the wording counts: with the label "Card:", "Gift card 5" stays a value. A label without a colon, such as "Total", refuses each value that has this word.
+- A colon starts the rest, or a space follows one, as in "17 Fax: 23": that may be a label that nobody knows. A colon behind a digit or in "c/o:" is no such sign, nor is one without a space behind it, such as those of "10:30" and "https:". So "17 Fax:23", "17 Fax 23" and "17 Phone 2: 23" are read as values. A title such as "Volume one: the start" is refused; if a layout has such values, separate the label with `find_words` and look for the other labels yourself.
+- There is a wide gap, also right behind the label, because an empty field with a stamp beside it looks the same. If the values have a column of their own, take them with `take_column_lines`.
+
+A longer label that nobody has declared cannot be recognised: if only "Order" is known, "Order number 17" gives the value "number 17". So list the longer wordings that the layout may have, or check the form of the value with `convert`.
+
+`read` itself does not look for labels, because words such as "Product" and "Total" are normal in a description or in terms. Where such a text can run into a label, look for it with `text.find_words(PHONE, any_case=True)`.
 
 Declare all labels in `Schema(labels=...)`; using another one is an error. `label_by_place` accepts any wording except one that is known for another label of the schema, because then the document is not what the schema expects. It returns whether it accepted the label. Read the text of a label only if it did.
 
@@ -96,7 +124,7 @@ Declare all labels in `Schema(labels=...)`; using another one is an error. `labe
 
 ## Tables
 
-`Columns` finds the columns by the line with their headers. A cell belongs to the column whose header has the same left edge or the same right edge, so amounts that are aligned to the right need nothing special. A cell that reaches below two headers is in no column and stays a leftover, because two values that nearly touch look like one cell. So does a cell that has no edge in common with its header. Read such a layout with `within`: cut each line at the edge at which its column is aligned, and refuse it if the gap there is not wider than that between two words, as [Wise Classic](invoice/wise_classic/v0001/words.py) does.
+`Columns` finds the columns by the line with their headers. A cell belongs to the column whose header has the same left edge or the same right edge, so amounts that are aligned to the right need nothing special. A cell that reaches below two headers is in no column and stays a leftover, because two values that nearly touch look like one cell. So does a cell that has no edge in common with its header. Read such a layout with `cut_before` and `cut_after`, as [Wise Classic](invoice/wise_classic/v0001/table.py) does. They cut each line at the edge at which its column is aligned: before the left edge of a column, or after the right edge of one whose numbers end there. The gap at the cut has to be at least 0.4 of the font size, which is wider than that between two words. If it is narrower, a text crosses the edge, and the line is in neither part. A part can still hold two texts or one at another place, so check `is_single` and the aligned edge of each part before you read it.
 
 An item may take several lines and continue on the next page, below a repeated header. Collect its lines first, and then read them together:
 
@@ -125,11 +153,11 @@ The tiny schema of [River Bank](../../../tests/tiny_schemas/bank_statement/river
 - Never guess. If neither the place nor the wording says for certain what a text is, do not claim it. A leftover is a good answer, and wrong data is not.
 - Never claim "everything else" as variable text. It would hide what the schema does not understand.
 - Start a row only if it has all the parts that the layout always prints. A lone number in the column of the amounts is no item.
-- `pick` only puts parts of the same page together. Parts of another page give wrong letters, without an error.
+- `pick` only puts parts of the same page together; parts of another page are an error. `read` takes texts of several pages.
 - Rely on relative places, such as below the header or left of the amount. Exact coordinates and font names differ between producers.
-- A browser can add a header and a footer to each page, and prints a document at any scale. Leave out its lines before you read a list or a text that may continue on the next page, with [`browser.py`](browser.py), as [Wise Web](invoice/wise_web/v0001/schema.py) does. It returns them as variable text only if their place in the margin of the page is certain, and leaves them as leftovers otherwise. Their size does not tell them apart, because a scaled text can have the same.
+- A browser can add a header and a footer to each page, and prints a document at any scale. Leave out its lines before you read a list or a text that may continue on the next page, with [`browser.py`](browser.py), as [Wise Web](invoice/wise_web/v0001/schema.py) does. It returns them as variable text only if their place in the margin of the page is certain, and leaves them as leftovers otherwise. Their size does not tell them apart, because a scaled text can have the same. A number that the layout itself prints on each page, such as "Page 1 / 2", looks the same as that of a browser. So a schema of such a layout first claims its own lines and gives `find_browser_lines` the pages without them, as [Wise Classic](invoice/wise_classic/v0001/pages.py) does with its banner.
 - Claiming a character twice, a field that the model does not have, and any error make the schema fail. What it had read until then is in the result.
-- Texts that are printed over each other on one line are not offered to a schema and are always leftovers, because their letters are mixed. Letters that are only set tightly, such as the "r." of a web address, are offered. Two texts whose lines lie between each other are offered. If a block of the layout can run into another one, compare the distances of its lines, as [Wise Web](invoice/wise_web/v0001/closing.py) does with [`spacing.py`](spacing.py).
+- Texts that are printed over each other on one line are not offered to a schema and are always leftovers, because their letters are mixed. Neither is a letter that does not fit between its neighbours and is not drawn in one go with them, such as a digit over the gap between a label and its value. If it does fit there, or is drawn right after the one or right before the other, nothing tells it from the text. Letters that are only set tightly, such as the "r." of a web address, are offered. Two texts whose lines lie between each other are offered. If a block of the layout can run into another one, compare the distances of its lines, as [Wise Web](invoice/wise_web/v0001/closing.py) does with [`spacing.py`](spacing.py).
 - Characters without a valid Unicode value, unless they can be [identified](#letters-that-the-pdf-does-not-name), text that the parser could not read, and text in annotations or patterns cannot be claimed and are always leftovers. Invisible text is not offered at all.
 - A letter that is drawn again at almost the same place, for a bold look or a shadow, is offered once, and a warning gives the number of such letters. If it is not certain whether a letter repeats another one, it cannot be claimed and is a leftover.
 

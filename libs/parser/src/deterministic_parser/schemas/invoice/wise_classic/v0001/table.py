@@ -10,7 +10,7 @@ from deterministic_parser.schemas.invoice.wise_classic.v0001.runs import (
     list_gaps,
     take_near,
 )
-from deterministic_parser.schemas.invoice.wise_classic.v0001.words import is_single, split_at_gaps
+from deterministic_parser.schemas.invoice.wise_classic.v0001.words import split_at_gaps
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping, Sequence
@@ -93,9 +93,9 @@ class Table:
         which a column is aligned, and only if the gap there is wider than that between two words.
         """
         unit_cost_right, quantity_right, _ = self._rights
-        _, row = self._frame.cut_before(line, self._left)
-        row, amount = self._frame.cut_after(row, quantity_right)
-        row, quantity = self._frame.cut_after(row, unit_cost_right)
+        _, row = line.cut_before(self._left)
+        row, amount = row.cut_after(quantity_right)
+        row, quantity = row.cut_after(unit_cost_right)
         description = split_at_gaps(row)
         unit_cost = []
         if description and self._frame.is_same(description[-1].right, unit_cost_right):
@@ -105,8 +105,9 @@ class Table:
     def _find_numbers(self, cells: Iterable[Text], column: int) -> list[Run]:
         """Finds the numbers of a column. One only goes on in the next line if its line has no more space."""
         right = self._rights[column]
-        aligned = [cell for cell in cells if self._frame.is_same(cell.right, right)]
-        runs = group_lines(self._frame, list(filter(is_single, aligned)))
+        single = [cell for cell in cells if cell.is_single]
+        aligned = [cell for cell in single if self._frame.is_same(cell.right, right)]
+        runs = group_lines(self._frame, aligned)
         # Up to here a full line reaches to the left.
         end = self._starts[column] + FULL_LINE * self._frame.unit
         return [run for run in runs if run.has_full_lines(end)]

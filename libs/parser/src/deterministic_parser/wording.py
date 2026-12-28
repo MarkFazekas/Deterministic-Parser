@@ -3,10 +3,10 @@
 import re
 from itertools import pairwise
 from typing import TYPE_CHECKING
-from unicodedata import normalize
+from unicodedata import combining, normalize
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Sequence
+    from collections.abc import Callable, Iterable, Sequence
 
     # Tells something about two neighbours.
     IsBetween = Callable[[int, int], bool]
@@ -25,19 +25,63 @@ def simplify(wording: str) -> str:
     return "".join(filter(str.isalnum, squash(wording).casefold()))
 
 
+class WordingSet:
+    """Some wordings, each of which is simplified only once, so that many texts can be compared with them."""
+
+    def __init__(self, wordings: Iterable[str]) -> None:
+        """Takes the wordings."""
+        self._exact = set(map(_join_letters, wordings))
+        self._lowered = {wording.casefold() for wording in self._exact}
+        self._longest = max(map(len, self._lowered), default=0)
+
+    def starts(self, text: str) -> bool:
+        """Tells whether a text starts with one of the wordings, as whole words.
+
+        In upper or lower case it only counts if no other word follows directly. So "DUE DATE: 17" starts with "Due
+        date", but "Tax document" is another wording than "TAX".
+        """
+        plain = _drop_accents(text)
+        start = ""
+        for word in re.finditer(r"[^\W_]+", plain):
+            start += word.group()
+            if len(start) > self._longest:
+                return False
+            following = plain[word.end() :].lstrip()
+            is_whole = not following[:1].isalpha()
+            if start in self._exact:
+                return True
+            if is_whole and start.casefold() in self._lowered:
+                return True
+        return False
+
+
+def _join_letters(wording: str) -> str:
+    return "".join(re.findall(r"[^\W_]+", _drop_accents(wording)))
+
+
+def _drop_accents(wording: str) -> str:
+    letters = [letter for letter in normalize("NFKD", wording) if not combining(letter)]
+    return "".join(letters)
+
+
+def _squash_case(wording: str) -> str:
+    return squash(wording).casefold()
+
+
 class WordSearch:
     """Finds whole words, no matter where gaps and line breaks are."""
 
-    def __init__(self, characters: Sequence[str], has_gap: IsBetween) -> None:
+    def __init__(self, characters: Sequence[str], has_gap: IsBetween, *, any_case: bool = False) -> None:
         """Takes the characters, and what tells whether there is a gap between two of them."""
-        parts = [squash(character) for character in characters]
+        self._simplify = _squash_case if any_case else squash
+        parts = [self._simplify(character) for character in characters]
         self._text = "".join(parts)
         self._owners = _list_owners(parts)
         self._has_gap = has_gap
 
     def locate(self, wording: str) -> range | None:
         """Returns the positions of the first match that neither starts nor ends inside a word."""
-        words = squash(wording)
+        words = self._simplify(wording)
         start = self._text.find(words) if words else -1
         while start >= 0:
             end = start + len(words)

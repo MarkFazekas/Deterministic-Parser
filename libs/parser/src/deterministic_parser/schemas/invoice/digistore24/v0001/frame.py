@@ -31,8 +31,6 @@ PAGE_TOPS = (2.42, ROW_TOP)
 # A space.
 WORD_GAP = 0.32
 
-# The first and the last letter.
-ENDS = (r"^\S", r"\S$")
 PAGE_NUMBER = re.compile(r"\D{0,20}\b(?P<number>[0-9]+)\s?/\s?(?P<count>[0-9]+)")
 
 
@@ -52,14 +50,13 @@ class Frame:
         return abs(edge - other) <= SAME_EDGE * self.unit
 
     def has_size(self, text: Text, size: float) -> bool:
-        """Tells whether a text has this font size, also at both of its ends, where another text may touch it."""
-        parts = (text, *map(text.search, ENDS))
-        sizes = [part.size / self.unit for part in parts if part]
-        return all(abs(printed - size) <= SAME_SIZE for printed in sizes)
+        """Tells whether each part of a line has this font size, and no other text touches it."""
+        return all(self.is_single(cell, size) for cell in text.cells)
 
     def is_single(self, line: Text, size: float = USUAL) -> bool:
         """Tells whether a line has only one text, which has this size."""
-        return self.has_size(line, size) and len(line.cells) == 1
+        difference = abs(line.size / self.unit - size)
+        return line.is_single and difference <= SAME_SIZE
 
     def reaches_end(self, line: Text) -> bool:
         """Tells whether a line of the usual size ends at the right edge of the content."""
