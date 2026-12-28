@@ -14,6 +14,7 @@ export function makeRecord(
     metadata: {},
     fonts: [],
     attachments: [],
+    links: [],
     images: [],
     texts: texts.map((text, index) => ({ page: 1, x: 50, y: 50 + index * 12, size: index === 0 ? 24 : 10, text })),
     ...changes,

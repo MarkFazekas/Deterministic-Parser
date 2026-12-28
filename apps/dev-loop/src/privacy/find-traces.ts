@@ -1,6 +1,9 @@
+import { cleanText } from './clean-text.ts';
+import { findCodes } from './find-codes.ts';
+
 /**
  * Traces are the parts of a text by which a private document could be recognised, in a form that does not depend on
- * punctuation, case or grouping.
+ * punctuation, case, accents, markup or grouping.
  */
 export interface Traces {
   /** Long numbers and codes: amounts, account, tax and invoice numbers. */
@@ -9,9 +12,15 @@ export interface Traces {
   readonly addresses: ReadonlySet<string>;
   /** Four words in a row, such as a part of a sentence. */
   readonly phrases: ReadonlySet<string>;
-  /** Words that start with a capital letter, alone and with the next one. */
+  /** Words that start with a capital letter, alone and written together with the next one. */
   readonly names: ReadonlySet<string>;
-  /** Words in small letters, which show that the same word with a capital is not a name. */
+  /** Two such words in a row. */
+  readonly pairs: ReadonlySet<string>;
+  /** Every word of some length, in any case. */
+  readonly mentions: ReadonlySet<string>;
+  /** Two words of any case that stand close to each other, in both orders, such as the values of two fields. */
+  readonly nearby: ReadonlySet<string>;
+  /** Words in small letters outside of addresses, which show that the same word with a capital is not a name. */
   readonly words: ReadonlySet<string>;
 }
 
@@ -19,92 +28,118 @@ const phraseLength = 4;
 /** In letters. Shorter ones come from drawings and hashes. */
 const shortestPhrase = 12;
 const shortestName = 4;
-/** Fewer digits than this, without the zeros at both ends, are too common to say anything. */
-const minimumDigits = 5;
+/** In letters. Shorter pairs are units, countries and the like. */
+const shortestPair = 5;
+/** In letters, for two names written together, as in an address. */
+const shortestJoinedNames = 7;
+/** How many words apart the values of two fields can stand. */
+const nearbyDistance = 6;
 
-/** Finds the traces of texts. Words are joined to phrases within one text only. */
+/** Finds the traces of texts that follow each other, such as the lines of a file. */
 export function findTraces(texts: Iterable<string>): Traces {
   const traces = {
     codes: new Set<string>(),
     addresses: new Set<string>(),
     phrases: new Set<string>(),
     names: new Set<string>(),
+    pairs: new Set<string>(),
+    mentions: new Set<string>(),
+    nearby: new Set<string>(),
     words: new Set<string>(),
   };
+  let last: readonly string[] = [];
   for (const text of texts) {
-    const tokens = text.split(/[\s"'<>()[\]{},;]+/);
-    addCodes(text.split(/\s+/), traces.codes);
-    addAddresses(tokens, traces.addresses);
-    const words = text.match(/\p{L}+/gu) ?? [];
-    addWords(words, traces);
-    addNames(words, traces.names);
+    const cleaned = cleanText(text);
+    findCodes(cleaned, traces.codes);
+    addAddresses(cleaned, traces.addresses);
+    addOrdinaryWords(cleaned, traces.words);
+    const words = splitWords(cleaned);
+    addNames(words, traces);
+    // Phrases and close words can go on in the next text.
+    const lowered = words.map((word) => word.toLowerCase());
+    addPhrases([...last.slice(1 - phraseLength), ...lowered], traces.phrases);
+    addNearby([...last, ...lowered], last.length, traces);
+    last = [...last, ...lowered].slice(-nearbyDistance);
   }
   return traces;
 }
 
-/** Adds each number, and numbers in a row as one, because account numbers are often printed in groups. */
-function addCodes(tokens: readonly string[], codes: Set<string>): void {
-  let group = '';
-  for (const token of tokens) {
-    const code = token.replaceAll(/[^\p{L}\d]/gu, '').toLowerCase();
-    if (!/\d/.test(code) || isDate(token)) {
-      group = '';
+/** Splits also where a capital starts a new word inside of one, as in `alexSample`. */
+function splitWords(text: string): string[] {
+  return text.match(/\p{Lu}?\p{Ll}+|\p{Lu}+(?!\p{Ll})/gu) ?? [];
+}
+
+function addAddresses(text: string, addresses: Set<string>): void {
+  for (const token of text.toLowerCase().split(/[^\w.@+-]+/)) {
+    const address = token.replaceAll(/^[.+-]+|[.+-]$/g, '').replace(/^www\./, '');
+    const [host = ''] = address.split('@').slice(-1);
+    if (!/^[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}$/.test(host)) {
       continue;
     }
-    group += code;
-    if (isTelling(code)) {
-      codes.add(code);
-    }
-    if (isTelling(group)) {
-      codes.add(group);
-    }
+
+    addresses.add(address);
+    addresses.add(host);
   }
 }
 
-function isTelling(code: string): boolean {
-  const [digits = ''] = /[1-9](?:\d*[1-9])?/.exec(code.replaceAll(/\D/g, '')) ?? [];
-  return digits.length >= minimumDigits && !/^(?:19|20)\d{4}(?:\d\d)?$/.test(code);
-}
-
-function isDate(token: string): boolean {
-  return /^\D?\d{1,4}([./-])\d{1,2}\1\d{1,4}(?:\D|T.*)?$/.test(token);
-}
-
-function addAddresses(tokens: readonly string[], addresses: Set<string>): void {
-  for (const token of tokens) {
-    const address = token
-      .toLowerCase()
-      .replace(/^mailto:|^https?:\/\//, '')
-      .replace(/^www\./, '');
-    const [, host] = /^([\w.+@-]+\.[a-z]{2,})(?:[/:?#].*)?\.?$/.exec(address) ?? [];
-    if (host !== undefined && (host.includes('@') || address.length < token.length)) {
-      addresses.add(host);
-    }
-  }
-}
-
-function addWords(all: readonly string[], { words, phrases }: Record<'phrases' | 'words', Set<string>>): void {
-  for (const [index, word] of all.entries()) {
+function addOrdinaryWords(text: string, words: Set<string>): void {
+  const tokens = text.split(/\s+/).filter((token) => !/[@/\\]|\w\.\w/.test(token));
+  const all = tokens.flatMap((token) => token.match(/\p{L}+/gu) ?? []);
+  for (const word of all) {
     if (word === word.toLowerCase()) {
       words.add(word);
     }
-    const phrase = all.slice(index, index + phraseLength);
+  }
+}
+
+function addNames(words: readonly string[], traces: Record<'names' | 'pairs', Set<string>>): void {
+  let previous = '';
+  for (const word of words) {
+    const name = /^\p{Lu}/u.test(word) && word.length > 1 ? word.toLowerCase() : '';
+    if (name.length >= shortestName) {
+      traces.names.add(name);
+    }
+    if (name !== '' && previous !== '') {
+      addPair(previous, name, traces);
+    }
+    previous = name;
+  }
+}
+
+function addPair(first: string, second: string, { names, pairs }: Record<'names' | 'pairs', Set<string>>): void {
+  const length = first.length + second.length;
+  if (length >= shortestPair) {
+    pairs.add(`${first} ${second}`);
+  }
+  if (length >= shortestJoinedNames) {
+    names.add(first + second);
+  }
+}
+
+function addPhrases(words: readonly string[], phrases: Set<string>): void {
+  for (const index of words.keys()) {
+    const phrase = words.slice(index, index + phraseLength);
     if (phrase.length === phraseLength && phrase.join('').length >= shortestPhrase) {
-      phrases.add(phrase.join(' ').toLowerCase());
+      phrases.add(phrase.join(' '));
     }
   }
 }
 
-function addNames(all: readonly string[], names: Set<string>): void {
-  let previous = '';
-  for (const word of all) {
-    const name = /^\p{Lu}(?:\p{Ll}+|\p{Lu}+)$/u.test(word) ? word.toLowerCase() : '';
-    if (name.length >= shortestName) {
-      names.add(name);
+/** Adds the words from `start` on, each with those shortly before it. */
+function addNearby(
+  words: readonly string[],
+  start: number,
+  { mentions, nearby }: Record<'mentions' | 'nearby', Set<string>>,
+): void {
+  for (const [offset, word] of words.slice(start).entries()) {
+    if (word.length >= shortestName) {
+      mentions.add(word);
     }
-    if (name !== '' && previous !== '') {
-      names.add(`${previous} ${name}`);
+    const index = start + offset;
+    const others = words.slice(Math.max(0, index - nearbyDistance), index);
+    for (const other of others) {
+      nearby.add(`${other} ${word}`);
+      nearby.add(`${word} ${other}`);
     }
-    previous = name;
   }
 }

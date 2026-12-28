@@ -1,10 +1,11 @@
 # Texts that may be public although they occur in an original: generic labels, names of issuing companies whose design
-# we copy, and the fixed text of a design. One text per line; case and punctuation do not matter.
+# we copy, the fixed text of a design, and ordinary words. One text per line; case and punctuation do not matter.
 # Never add a name, an address, a number or a description that belongs to a person or a customer.
 # A font or image file is allowed by a line "file <SHA-256> <reason>".
 
 Account Name
 Account Number
+adobe
 Amount Due
 Amount Paid
 Balance Due
@@ -30,16 +31,24 @@ Date Paid
 Delivery Date
 Discount
 Due Date
+electronic
+electronic invoice
+file name of the
+french
 Grand Total
 Gray
 Helvetica
+identity
+Inc Invoice
 Invoice Amount
 Invoice Date
 Invoice No
 Invoice Number
 Invoice Total
 Issue Date
+issuer
 Item Description
+languages
 Net Amount
 Order Date
 Order Number
@@ -50,11 +59,14 @@ Payment Date
 Payment Details
 Payment Method
 Payment Terms
+PayPal Transaction
 Phone Number
+photo
 Postal Code
 Purchase Order
 Receipt Number
 Reference Number
+remembers
 Reverse Charge
 Sales Tax
 Ship To
@@ -67,6 +79,7 @@ Tax Amount
 Tax Invoice
 Tax Rate
 Thank You
+that remembers
 Total Amount
 Total Due
 Total EUR
@@ -74,9 +87,12 @@ Total Excluding Tax
 Total Price
 Transaction Date
 Transaction ID
+transformation
+trust
 Unit Cost
 Unit Price
 VAT Amount
 VAT ID
 VAT Number
 VAT Rate
+XML electronic

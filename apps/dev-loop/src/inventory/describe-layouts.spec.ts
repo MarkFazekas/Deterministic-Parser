@@ -44,3 +44,31 @@ it('describes one layout by its files and common texts', () => {
   expect(describeLayout(inventory.layouts[1]!)).toContain('No template looks like it.');
   expect(describeLayout(inventory.layouts[1]!)).toContain('- no date, 1 p.');
 });
+
+/** A document whose texts start at the same places as those of the others. */
+function place(name: string, texts: readonly string[]): ReturnType<typeof makeRecord> {
+  return makeRecord(name, [], {
+    texts: texts.map((text, index) => ({ page: 1, x: 40 + index * 90, y: 50, size: 10 + index, text })),
+  });
+}
+
+it('describes each wording of a layout by itself, the most frequent first', () => {
+  const [english, french] = [
+    ['Invoice', 'Date paid', 'Tax point'],
+    ['Facture', 'Prix', 'Date'],
+  ] as [string[], string[]];
+  const offers = ['a', 'b'].map((name) => makeRecord(name, ['Offer', 'Price', 'Until'], { paper: [100, 100] }));
+  const { layouts } = takeInventory(
+    [
+      ...['fr1', 'fr2'].map((name) => place(name, french)),
+      ...['en1', 'en2', 'en3'].map((name) => place(name, english)),
+      ...offers,
+    ],
+    [],
+  );
+
+  expect(layouts[0]?.wordings.map(({ length }) => length)).toStrictEqual([3, 2]);
+  expect(describeLayout(layouts[0]!)).toMatch(
+    /## Wording 1\n[^]*: en1\n[^]*## Wording 2\n[^]*: fr1\n[^]*- 2\/2 Facture/,
+  );
+});

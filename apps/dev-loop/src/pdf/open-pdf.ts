@@ -37,6 +37,8 @@ export interface PdfContent {
   readonly fonts: readonly EmbeddedFont[];
   /** Title, author, producer and the like, from both places where a PDF keeps them. */
   readonly metadata: Readonly<Record<string, string>>;
+  /** Addresses that a click on the read pages opens. */
+  readonly links: readonly string[];
   /** Names of attached files, such as the XML of an electronic invoice. */
   readonly attachments: readonly string[];
 }
@@ -46,10 +48,13 @@ export async function readPdf(bytes: Uint8Array, lastPage = Infinity): Promise<P
   return withPdf(bytes, async (pdf) => {
     const pages: PageContent[] = [];
     const fonts = new Map<string, EmbeddedFont>();
+    const links: string[] = [];
     for (let number = 1; number <= Math.min(pdf.numPages, lastPage); number += 1) {
-      pages.push(await readPage(await pdf.getPage(number), fonts));
+      const page = await pdf.getPage(number);
+      links.push(...(await readLinks(page)));
+      pages.push(await readPage(page, fonts));
     }
-    return { pageCount: pdf.numPages, pages, fonts: fonts.values().toArray(), ...(await readExtras(pdf)) };
+    return { pageCount: pdf.numPages, pages, fonts: fonts.values().toArray(), links, ...(await readExtras(pdf)) };
   });
 }
 
@@ -71,6 +76,8 @@ export async function drawPages(bytes: Uint8Array, scale: number): Promise<Drawn
 /** An image of a page. */
 export interface DrawnPage extends Pixels {
   readonly png: Uint8Array;
+  /** The same page with its lines, fills and pictures, but without text. */
+  readonly shapes: Pixels;
 }
 
 async function withPdf<Outcome>(
@@ -116,6 +123,12 @@ async function readPage(page: PDFPageProxy, fonts: Map<string, EmbeddedFont>): P
   return drawn;
 }
 
+async function readLinks(page: PDFPageProxy): Promise<string[]> {
+  const annotations = (await page.getAnnotations()) as { url?: string; unsafeUrl?: string }[];
+  // An address that a browser would not open is only in the second one.
+  return annotations.flatMap(({ url, unsafeUrl }) => url ?? unsafeUrl ?? []);
+}
+
 /** Fonts and images arrive after the instructions that use them. */
 async function waitForObjects(page: PDFPageProxy, { fnArray, argsArray }: Instructions): Promise<void> {
   const ids = argsArray.filter((_, index) => fnArray[index] === OPS.dependency).flat() as string[];
@@ -157,8 +170,15 @@ interface CanvasFactory {
 async function drawPage(pdf: PDFDocumentProxy, page: PDFPageProxy, scale: number): Promise<DrawnPage> {
   const viewport = page.getViewport({ scale: (scale * 96) / 72 });
   const [width, height] = [Math.ceil(viewport.width), Math.ceil(viewport.height)];
-  const { canvas } = (pdf.canvasFactory as CanvasFactory).create(width, height);
-  await page.render({ canvas: canvas as unknown as HTMLCanvasElement, viewport }).promise;
-  const { data } = canvas.getContext('2d').getImageData(0, 0, width, height);
-  return { width, height, data, png: canvas.toBuffer('image/png') };
+  const draw = async (codes: ReadonlySet<number>): Promise<Canvas> => {
+    const { canvas } = (pdf.canvasFactory as CanvasFactory).create(width, height);
+    const operationsFilter = (index: number, { fnArray }: Instructions): boolean => !codes.has(fnArray[index] ?? 0);
+    await page.render({ canvas: canvas as unknown as HTMLCanvasElement, viewport, operationsFilter }).promise;
+    return canvas;
+  };
+  const readPixels = (canvas: Canvas): Pixels => canvas.getContext('2d').getImageData(0, 0, width, height);
+  const whole = await draw(new Set());
+  const shapes = await draw(new Set([OPS.showText]));
+  const { data } = readPixels(whole);
+  return { width, height, data, png: whole.toBuffer('image/png'), shapes: readPixels(shapes) };
 }

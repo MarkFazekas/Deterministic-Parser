@@ -1,6 +1,8 @@
 import path from 'node:path';
 
-import { type Command, runCompare, runInventory, runMeasure, runPrivacy, runScaffold } from './commands.ts';
+import type { Command } from './command.ts';
+import { runCompare, runInventory, runMeasure, runScaffold } from './commands.ts';
+import { runPrivacy } from './privacy/run-privacy.ts';
 import { findPrivateFolder } from './private-folder.ts';
 
 const usage = `Usage: npm run -s dev-loop -- <command>

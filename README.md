@@ -196,15 +196,15 @@ A comment that switches a rule off must state its reason after `--`, for example
 
 The dev loop extends the library from a folder of real documents. Its steps are in the [skill](.claude/skills/update-schema-library/SKILL.md), which a person can follow too. These commands help:
 
-| `npm run -s dev-loop -- ...` | What it does                                                                                    |
-| ---------------------------- | ----------------------------------------------------------------------------------------------- |
-| `inventory <folder>`         | Sorts documents into layouts; stops after about a minute, and the next run continues            |
-| `measure <pdf>`              | Prints texts, fonts, colours, lines and images with their places, and draws the pages           |
-| `compare <original> <ours>`  | Compares texts, places, sizes, colours, line breaks and look; fails beyond the limits           |
-| `scaffold <template>`        | Writes and registers an empty template version                                                  |
-| `privacy [file...]`          | Fails if the commits that are not on `origin/main`, or the files, contain a part of an original |
+| `npm run -s dev-loop -- ...` | What it does                                                                                                   |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `inventory <folder>`         | Sorts documents into layouts; stops after about a minute, and the next run continues                           |
+| `measure <pdf>`              | Prints texts, fonts, colours, lines and images with their places, and draws the pages                          |
+| `compare <original> <ours>`  | Compares texts, places, sizes, colours, boldness, lines, fills and pictures; fails beyond the limits           |
+| `scaffold <template>`        | Writes and registers an empty template version                                                                 |
+| `privacy [file...]`          | Fails if the commits that are not on `origin/main`, the branch name or the files contain a part of an original |
 
-Everything that shows a part of an original goes to the ignored folder `private/dev-loop` of the main clone, also from a worktree. The privacy check knows the originals of every folder whose inventory was taken. `git config core.hooksPath .githooks` runs it before every push.
+Everything that shows a part of an original goes to the ignored folder `private/dev-loop` of the main clone, also from a worktree. The privacy check knows the originals of every folder whose inventory was taken, and fails when one of them is missing, new or changed since then. It lists the newly allowed texts and the pictures, which a person has to judge. `git config core.hooksPath .githooks` runs it before every push.
 
 ## Sample pairs
 

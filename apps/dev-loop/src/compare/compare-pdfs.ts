@@ -1,3 +1,4 @@
+import type { Box } from '../pdf/matrix.ts';
 import type { PdfContent } from '../pdf/open-pdf.ts';
 import type { PageContent } from '../pdf/page-content.ts';
 import { joinGlyphs, type TextLine } from '../pdf/text-lines.ts';
@@ -17,7 +18,8 @@ export const limits = {
 
 /** One difference beyond the limits. */
 export interface Difference {
-  readonly kind: 'colour' | 'line break' | 'page count' | 'paper' | 'position' | 'size' | 'text' | 'width';
+  readonly kind:
+    'colour' | 'line break' | 'look' | 'page count' | 'paper' | 'position' | 'size' | 'text' | 'weight' | 'width';
   /** Counted from 1; missing when it concerns the whole document. */
   readonly page?: number;
   readonly message: string;
@@ -39,7 +41,7 @@ export function comparePdfs(original: PdfContent, ours: PdfContent): Difference[
 }
 
 function comparePages(original: PageContent, ours: PageContent): Difference[] {
-  const { pairs, missing, extra } = pairLines(joinGlyphs(original.glyphs), joinGlyphs(ours.glyphs));
+  const { pairs, missing, extra } = pairTexts(original, ours);
   return [
     ...comparePaper(original, ours),
     ...describeUnpaired(missing, extra),
@@ -57,15 +59,17 @@ function describePaper({ width, height }: PageContent): string {
   return `${round(width)} x ${round(height)}`;
 }
 
-interface PairedLines {
+/** The texts of two pages. */
+export interface PairedLines {
   readonly pairs: readonly (readonly [TextLine, TextLine])[];
   readonly missing: readonly TextLine[];
   readonly extra: readonly TextLine[];
 }
 
-/** Pairs equal texts, each with the nearest one that is still free. */
-function pairLines(lines: readonly TextLine[], ourLines: readonly TextLine[]): PairedLines {
-  const free = new Set(ourLines);
+/** Pairs the equal texts of two pages, each with the nearest one that is still free. */
+export function pairTexts(original: PageContent, ours: PageContent): PairedLines {
+  const lines = joinGlyphs(original.glyphs);
+  const free = new Set(joinGlyphs(ours.glyphs));
   const missing: TextLine[] = [];
   const pairs: [TextLine, TextLine][] = [];
   for (const line of lines) {
@@ -82,21 +86,42 @@ function pairLines(lines: readonly TextLine[], ourLines: readonly TextLine[]): P
   return { pairs, missing, extra: [...free] };
 }
 
-/** The same characters in other pieces are a line break; everything else is a wrong text. */
+/** The same characters in the same order, but in other pieces, are a line break; everything else is a wrong text. */
 function describeUnpaired(missing: readonly TextLine[], extra: readonly TextLine[]): Difference[] {
-  const kind = countCharacters(missing) === countCharacters(extra) ? 'line break' : 'text';
+  if (joinInReadingOrder(missing) === joinInReadingOrder(extra)) {
+    return [
+      ...missing.map((line): Difference => ({
+        kind: 'line break',
+        message: `only in the original: ${describePlace(line)}`,
+      })),
+      ...extra.map((line): Difference => ({ kind: 'line break', message: `only in ours: ${describePlace(line)}` })),
+    ];
+  }
+  const free = new Set(extra);
+  const changed = missing.map((line): Difference => {
+    const ours = [...free].find((other) => distance(line, other) <= limits.position || isSameEnd(line, other));
+    if (ours === undefined) {
+      return { kind: 'text', message: `only in the original: ${describePlace(line)}` };
+    }
+    free.delete(ours);
+    return { kind: 'text', message: `${describePlace(line)} became "${ours.text}"` };
+  });
   return [
-    ...missing.map((line): Difference => ({ kind, message: `only in the original: ${describePlace(line)}` })),
-    ...extra.map((line): Difference => ({ kind, message: `only in ours: ${describePlace(line)}` })),
+    ...changed,
+    ...Array.from(free, (line): Difference => ({ kind: 'text', message: `only in ours: ${describePlace(line)}` })),
   ];
 }
 
-/** How often each character occurs, in a form that can be compared. The order of painting does not matter. */
-function countCharacters(lines: readonly TextLine[]): string {
-  const counts = Object.groupBy(lines.map(({ text }) => text.replaceAll(/\s/g, '')).join(''), (character) => character);
-  return Object.entries(counts)
-    .map(([character, all = []]) => character + String(all.length))
-    .toSorted((left, right) => left.localeCompare(right))
+/** Whether two texts end at the same place, as amounts in a column do. */
+function isSameEnd(line: TextLine, ours: TextLine): boolean {
+  return distance({ ...line, x: line.x + line.width }, { ...ours, x: ours.x + ours.width }) <= limits.position;
+}
+
+/** The characters from top to bottom and from left to right, whatever the order of painting. */
+function joinInReadingOrder(lines: readonly TextLine[]): string {
+  return lines
+    .toSorted((left, right) => (Math.abs(left.y - right.y) < 1 ? left.x - right.x : left.y - right.y))
+    .map(({ text }) => text.replaceAll(/\s/g, ''))
     .join('');
 }
 
@@ -132,7 +157,13 @@ function isSameColor(left: string, right: string): boolean {
   return channels.every((offset) => offset <= limits.color);
 }
 
-function describePlace({ x, y, text }: TextLine): string {
+/** The box of the letters of a text, with those below the baseline. */
+export function boxOfText({ x, y, width, size }: TextLine): Box {
+  return { x, y: y - size * 0.75, width, height: size };
+}
+
+/** A text with its place, for a message. */
+export function describePlace({ x, y, text }: TextLine): string {
   return `"${text}" at ${round(x)}, ${round(y)}`;
 }
 

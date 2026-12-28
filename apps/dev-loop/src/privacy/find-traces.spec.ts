@@ -1,38 +1,40 @@
+// cspell:ignore alexsample -- an invented name in an address
+
 import { expect, it } from 'vitest';
 
 import { findTraces, type Traces } from './find-traces.ts';
 
-function find(kind: keyof Traces, text: string): string[] {
-  return [...findTraces([text])[kind]];
+function find(kind: keyof Traces, ...texts: string[]): string[] {
+  return [...findTraces(texts)[kind]];
 }
 
 it.each([
-  ['Total 12,345.67 EUR', ['1234567']],
-  ['INV-90817/4', ['inv908174']],
-  ['IBAN 1234 5678', ['12345678']],
-  ['10,000.00 or 1234', []],
-  ['2026-12-27, 27/12/2026, 20261227', []],
-])('finds the codes in "%s"', (text, codes) => {
-  expect(find('codes', text)).toStrictEqual(codes);
-});
-
-it.each([
-  ['Write to Billing@Shop.example.com.', ['billing@shop.example.com']],
-  ['see https://www.shop.example.com/a?b', ['shop.example.com']],
-  ['input.ts and e.g. this', []],
+  ['Write to Billing@Shop.example.com.', ['billing@shop.example.com', 'shop.example.com']],
+  ['href="https://www.shop.example.com/a?b"', ['shop.example.com']],
+  ['mailto:billing%40shop.example.com', ['billing@shop.example.com', 'shop.example.com']],
+  ['version 1.2 and e.g', []],
 ])('finds the addresses in "%s"', (text, addresses) => {
   expect(find('addresses', text)).toStrictEqual(addresses);
 });
 
-it('finds each four words in a row that are long enough', () => {
-  expect(find('phrases', 'Monthly fee: for garden work')).toStrictEqual([
-    'monthly fee for garden',
-    'fee for garden work',
-  ]);
+it('finds each four words in a row that are long enough, also across lines', () => {
+  const phrases = ['monthly fee for garden', 'fee for garden work'];
+
+  expect(find('phrases', 'Monthly fee: for garden work')).toStrictEqual(phrases);
+  expect(find('phrases', 'Monthly fee', 'for garden', 'work')).toStrictEqual(phrases);
   expect(find('phrases', 'a b c d e')).toStrictEqual([]);
 });
 
-it('finds words with a capital, alone and in pairs, and apart from them the ordinary words', () => {
-  expect(find('names', 'paid by Alex Sample Ltd')).toStrictEqual(['alex', 'sample', 'alex sample', 'sample ltd']);
-  expect(find('words', 'paid by Alex')).toStrictEqual(['paid', 'by']);
+it('finds words with a capital, alone, in pairs and written together', () => {
+  expect(find('names', 'paid by Alex Sample')).toStrictEqual(['alex', 'sample', 'alexsample']);
+  expect(find('pairs', 'paid by Alex Li, UK EU')).toStrictEqual(['alex li']);
+});
+
+it('finds words in any case, and those close to each other in both orders', () => {
+  expect(find('mentions', 'getAlex by-line SAMPLE')).toStrictEqual(['alex', 'line', 'sample']);
+  expect(find('nearby', 'alex', 'li')).toStrictEqual(['alex li', 'li alex']);
+});
+
+it('takes no word of an address as an ordinary one', () => {
+  expect(find('words', 'paid by Alex, alex@shop.example.com, files/alex')).toStrictEqual(['paid', 'by']);
 });

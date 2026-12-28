@@ -20,12 +20,13 @@ export interface ReadProgress {
 }
 
 /** A document as the state file keeps it. */
-interface SavedRecord extends DocumentRecord {
+export interface SavedRecord extends DocumentRecord {
   /** Size and time of the file, which show that it was replaced. */
   readonly stamp: string;
 }
 
-interface FoundFile {
+/** A file of a folder, with its size and time. */
+export interface FoundFile {
   readonly file: string;
   readonly stamp: string;
 }
@@ -66,26 +67,34 @@ export async function readFolder(folder: string, stateFile: string, limits = def
   };
 }
 
-/** Reads the state file. A last line that an interrupted run cut off is dropped, and its document read again. */
+/**
+ * Reads the state file, with the documents that were replaced or deleted since. A last line that an interrupted run cut
+ * off is dropped, like the records of another version; their documents are read again.
+ */
 export function readRecords(stateFile: string): SavedRecord[] {
   const lines = existsSync(stateFile) ? readFileSync(stateFile, 'utf8').split('\n') : [];
-  return lines.flatMap((line) => {
+  const records = lines.flatMap((line) => {
     try {
       return [JSON.parse(line) as SavedRecord];
     } catch {
       return [];
     }
   });
+  return records.filter(({ stamp }) => stamp.startsWith(`${recordVersion}-`));
 }
 
-function listFiles(folder: string): FoundFile[] {
+/** Changes when a record gets another content, so that every document is read again. */
+const recordVersion = 'v2';
+
+/** Lists every file of a folder and its subfolders by name. */
+export function listFiles(folder: string): FoundFile[] {
   return readdirSync(folder, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
     .map((entry) => {
       const absolute = path.join(entry.parentPath, entry.name);
       const { size, mtimeMs } = statSync(absolute);
       const file = path.relative(folder, absolute).replaceAll('\\', '/');
-      return { file, stamp: `${String(size)}-${String(mtimeMs)}` };
+      return { file, stamp: `${recordVersion}-${String(size)}-${String(mtimeMs)}` };
     })
     .toSorted((left, right) => left.file.localeCompare(right.file));
 }
@@ -126,6 +135,7 @@ function tooSlow(file: string): DocumentRecord {
     metadata: {},
     fonts: [],
     attachments: [],
+    links: [],
     images: [],
     texts: [],
   };

@@ -44,11 +44,27 @@ it.each([
   expect(await compare(ours)).toStrictEqual([`1 ${difference}`]);
 });
 
-it('tells a wrong text from another line break', async () => {
-  expect(await compare(write([10, 80, 'Sum'], [10, 60, 'Garden bench']))).toStrictEqual([
-    '1 text: only in the original: "Total" at 10, 20',
-    '1 text: only in ours: "Sum" at 10, 20',
-  ]);
+it.each([
+  ['a wrong word', page.replace('Total', 'Sum'), '"Total" at 10, 20 became "Sum"'],
+  [
+    'swapped digits',
+    page.replace('Garden bench', '4321'),
+    '"1234" at 10, 40 became "4321"',
+    page.replace('Garden bench', '1234'),
+  ],
+  [
+    'another number in a column',
+    write([20, 50, '56.00']),
+    '"1,256.00" at 5, 50 became "56.00"',
+    write([5, 50, '1,256.00']),
+  ],
+  ['a missing text', write([10, 80, 'Total']), 'only in the original: "Garden bench" at 10, 40'],
+  ['an extra text', `${page} ${write([90, 20, 'More'])}`, 'only in ours: "More" at 90, 80'],
+])('names %s', async (_, ours, message, original = page) => {
+  expect(await compare(ours, undefined, original)).toStrictEqual([`1 text: ${message}`]);
+});
+
+it('tells another line break', async () => {
   expect(await compare(write([10, 80, 'Total'], [10, 60, 'Garden'], [10, 48, 'bench']))).toStrictEqual([
     '1 line break: only in the original: "Garden bench" at 10, 40',
     '1 line break: only in ours: "Garden" at 10, 40',

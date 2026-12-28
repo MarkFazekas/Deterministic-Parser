@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { expect, it } from 'vitest';
@@ -33,12 +33,31 @@ it('reads every version of the new files, every message and the public texts', (
   commit('remove the mistake', 'new é.txt', 'harmless');
 
   expect(readTexts(repository)).toStrictEqual([
+    'name: work',
     'message: remove the mistake',
     'new é.txt: harmless',
     'message: add a mistake',
     'new é.txt: secret',
   ]);
   expect(readPush(repository, 'main').publicTexts).toStrictEqual(['old.pdf', 'public.txt', 'one', 'two']);
+});
+
+it('takes only committed lines of the allow list, and tells the new ones', () => {
+  const { repository, commit } = makeRepository();
+  const file = 'apps/dev-loop/allowed.txt';
+  mkdirSync(path.join(repository, 'apps/dev-loop'), { recursive: true });
+
+  expect(readPush(repository, 'main').allowList).toStrictEqual({ lines: [], added: [] });
+
+  commit('allow', file, '# Comment\n\nInvoice Number\n');
+  runGit(repository, 'branch', '-f', 'main', 'HEAD');
+  commit('allow more', file, '# Comment\n\nInvoice Number\nAmount Due\n');
+  writeFileSync(path.join(repository, file), 'not committed');
+
+  expect(readPush(repository, 'main').allowList).toStrictEqual({
+    lines: ['Invoice Number', 'Amount Due'],
+    added: ['Amount Due'],
+  });
 });
 
 it('reads what a merge changed', () => {

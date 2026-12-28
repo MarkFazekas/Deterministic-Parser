@@ -1,8 +1,7 @@
-import { createCanvas, type Image, loadImage } from '@napi-rs/canvas';
-
-import { type DocumentRecord, readRecord } from '../inventory/document-record.ts';
-import { fingerprintImage, hashBytes, type ImageFingerprint, isSameImage } from '../pdf/fingerprint.ts';
+import type { DocumentRecord } from '../inventory/document-record.ts';
+import { hashBytes, isSameImage } from '../pdf/fingerprint.ts';
 import { findTraces, type Traces } from './find-traces.ts';
+import { type PushedPart, readPart, textsOf } from './read-part.ts';
 
 /** One file or message that is about to become public. */
 export interface PushedFile {
@@ -25,26 +24,21 @@ export interface Leak {
   readonly found: string;
 }
 
-type Check = (pushed: PushedPart) => Leak[];
-
-/** The parts of a pushed file that can be compared with the originals. */
-interface PushedPart {
-  readonly file: string;
-  readonly isReadable: boolean;
-  readonly texts: readonly string[];
-  readonly images: readonly ImageFingerprint[];
-  readonly fonts: readonly string[];
+/** The outcome of the check. */
+export interface PrivacyReport {
+  readonly leaks: readonly Leak[];
+  /** Files with a picture, in which only a person can read a text. */
+  readonly pictures: readonly string[];
 }
 
-const imageFile = /\.(?:png|jpe?g|webp|gif|bmp)$/i;
-const imageInText = /data:image\/(?:png|jpeg);base64,([\w+/=]+)/g;
+type Check = (pushed: PushedPart) => Leak[];
 
 /** Finds everything in the pushed files that comes from an original. */
 export async function checkPrivacy(
   pushed: readonly PushedFile[],
   originals: readonly DocumentRecord[],
   allowed: Allowed,
-): Promise<Leak[]> {
+): Promise<PrivacyReport> {
   const hashes = new Set(originals.map(({ hash }) => hash));
   const checks = [
     makeTextCheck(findTraces(originals.flatMap((original) => textsOf(original))), findTraces(allowed.texts)),
@@ -52,32 +46,40 @@ export async function checkPrivacy(
     makeFontCheck(originals),
   ];
   const leaks: Leak[] = [];
+  const pictures = new Set<string>();
   for (const { file, bytes } of pushed) {
     const hash = hashBytes(bytes);
+    const part = await readPart(file, bytes);
+    if (part.hasPicture) {
+      pictures.add(file);
+    }
     if (hashes.has(hash)) {
       leaks.push({ file, kind: 'copy', found: 'the whole file is an original' });
     } else if (!allowed.files.has(hash)) {
-      const part = await readPart(file, bytes);
       leaks.push(...findUnchecked(file, hash, part), ...checks.flatMap((check) => check(part)));
     }
   }
-  return leaks;
-}
-
-function textsOf({ file, texts, metadata, attachments }: DocumentRecord): string[] {
-  return [...file.split('/'), ...texts.map(({ text }) => text), ...Object.values(metadata), ...attachments];
+  return { leaks, pictures: [...pictures] };
 }
 
 function makeTextCheck(originals: Traces, allowed: Traces): Check {
-  const kinds = ['codes', 'addresses', 'phrases', 'names'] as const;
-  const isGeneric = (word: string): boolean => originals.words.has(word) || allowed.words.has(word);
+  const isRare = (word: string): boolean =>
+    !originals.words.has(word) && !allowed.words.has(word) && !allowed.mentions.has(word);
+  const pairs = originals.pairs.difference(allowed.pairs);
   return ({ file, texts }) => {
     const traces = findTraces(texts);
-    return kinds.flatMap((kind) =>
-      [...traces[kind].intersection(originals[kind]).difference(allowed[kind])]
-        .filter((found) => kind !== 'names' || !isGeneric(found))
-        .map((found) => ({ file, kind: kind.slice(0, -1), found })),
-    );
+    const found = {
+      code: traces.codes.intersection(originals.codes).difference(allowed.codes),
+      address: traces.addresses.intersection(originals.addresses).difference(allowed.addresses),
+      phrase: traces.phrases.intersection(originals.phrases).difference(allowed.phrases),
+      name: [
+        ...[...traces.mentions.intersection(originals.names)].filter((name) => isRare(name)),
+        ...[...traces.nearby.intersection(pairs)].filter(
+          (pair) => traces.pairs.has(pair) || pair.split(' ').some((word) => isRare(word)),
+        ),
+      ],
+    };
+    return Object.entries(found).flatMap(([kind, all]) => Array.from(all, (trace) => ({ file, kind, found: trace })));
   };
 }
 
@@ -102,45 +104,4 @@ function findUnchecked(file: string, hash: string, { isReadable }: PushedPart): 
   return isReadable
     ? []
     : [{ file, kind: 'cannot be checked', found: `look at its origin and licence, then allow ${hash}` }];
-}
-
-async function readPart(file: string, bytes: Uint8Array): Promise<PushedPart> {
-  if (/\.pdf$/i.test(file)) {
-    const record = await readRecord(file, bytes);
-    return {
-      file,
-      isReadable: record.pageCount > 0,
-      texts: textsOf(record),
-      images: record.images,
-      fonts: record.fonts.map((font) => font.file),
-    };
-  }
-  const text = Buffer.from(bytes).toString('utf8');
-  const embedded = Array.from(text.matchAll(imageInText), ([, base64 = '']) => Buffer.from(base64, 'base64'));
-  const isImage = imageFile.test(file);
-  const read = await Promise.all((isImage ? [Buffer.from(bytes)] : embedded).map((picture) => readImage(picture)));
-  const images = read.filter((image) => image !== undefined);
-  return {
-    file,
-    isReadable: isImage ? images.length > 0 : !bytes.includes(0),
-    texts: [file, ...text.replaceAll(imageInText, '').split(/\n|\\n/)],
-    images,
-    fonts: [],
-  };
-}
-
-/** Returns nothing for a broken image; tests embed such images on purpose. */
-async function readImage(bytes: Buffer): Promise<ImageFingerprint | undefined> {
-  try {
-    const image = await loadImage(bytes);
-    return fingerprintDrawing(image);
-  } catch {
-    return undefined;
-  }
-}
-
-function fingerprintDrawing(image: Image): ImageFingerprint {
-  const context = createCanvas(image.width, image.height).getContext('2d');
-  context.drawImage(image, 0, 0);
-  return fingerprintImage(context.getImageData(0, 0, image.width, image.height));
 }

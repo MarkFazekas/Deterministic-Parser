@@ -12,6 +12,7 @@ it('lists everything on a page in short lines', async () => {
   const lines = describePdf({
     ...pdf,
     attachments: ['data.xml'],
+    links: ['https://a.example.com/'],
     fonts: [...pdf.fonts, { name: '', file: 'hash' }],
   }).split('\n');
 
@@ -20,6 +21,7 @@ it('lists everything on a page in short lines', async () => {
     'PDFFormatVersion: 1.7',
     'Producer: Test program',
     'attached file: data.xml',
+    'link: https://a.example.com/',
     'font: Helvetica, not embedded',
     'font: without name',
     '',

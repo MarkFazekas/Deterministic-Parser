@@ -4,11 +4,12 @@ import type { PageContent } from '../pdf/page-content.ts';
 import { joinGlyphs } from '../pdf/text-lines.ts';
 
 /** The measurements of a PDF as compact text: one line for each text, fill, line and image, in the order of painting. */
-export function describePdf({ pageCount, pages, fonts, metadata, attachments }: PdfContent): string {
+export function describePdf({ pageCount, pages, fonts, metadata, attachments, links }: PdfContent): string {
   return [
     `${String(pageCount)} page(s), all lengths in points from the top left corner`,
     ...Object.entries(metadata).map(([name, text]) => `${name}: ${text}`),
     ...attachments.map((name) => `attached file: ${name}`),
+    ...links.map((address) => `link: ${address}`),
     ...describeFonts(fonts),
     ...pages.flatMap((page, index) => describePage(page, index + 1)),
     '',

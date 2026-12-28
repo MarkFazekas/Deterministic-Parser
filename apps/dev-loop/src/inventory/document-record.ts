@@ -25,18 +25,20 @@ export interface DocumentRecord {
   readonly metadata: Readonly<Record<string, string>>;
   readonly fonts: readonly EmbeddedFont[];
   readonly attachments: readonly string[];
+  readonly links: readonly string[];
   readonly images: readonly ImageFingerprint[];
   readonly texts: readonly RecordedText[];
 }
 
 /** Fewer characters than this per page are the stamp of a scanner, not a document. */
 const minimumCharacters = 40;
-const maximumPages = 100;
+/** Later pages are not read. */
+export const maximumPages = 100;
 
 /** Reads a document. Never fails: a file that cannot be read is set aside with the reason. */
 export async function readRecord(file: string, bytes: Uint8Array): Promise<DocumentRecord> {
   const empty = { file, hash: hashBytes(bytes), pageCount: 0, paper: [], metadata: {} } as const;
-  const lists = { fonts: [], attachments: [], images: [], texts: [] };
+  const lists = { fonts: [], attachments: [], links: [], images: [], texts: [] };
   if (!isPdf(bytes)) {
     return { ...empty, ...lists, setAside: 'not a PDF', texts: readPlainText(file, bytes) };
   }
@@ -73,6 +75,7 @@ function describe(pdf: PdfContent): Omit<DocumentRecord, 'file' | 'hash'> {
     metadata: pdf.metadata,
     fonts: pdf.fonts,
     attachments: pdf.attachments,
+    links: pdf.links,
     images: pdf.pages.flatMap(({ images }) => images.flatMap(({ fingerprint }) => fingerprint ?? [])),
     texts,
   };

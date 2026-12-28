@@ -162,12 +162,39 @@ it('reads the XMP properties and the names of attached files', async () => {
   expect(await readPdf(pdf)).toMatchObject({ metadata: { 'pdf:keywords': 'Garden' }, attachments: ['data.xml'] });
 });
 
+function makeLink(address: string): string {
+  return `<< /Type /Annot /Subtype /Link /Rect [0 0 9 9] /A << /S /URI /URI (${address}) >> >>`;
+}
+
+it('reads the targets of links, also those that no browser opens', async () => {
+  const plain = '<< /Type /Annot /Subtype /Link /Rect [0 0 9 9] >>';
+  const pdf = makePdf({
+    pages: [''],
+    pageEntries: `/Annots [${makeLink('https://a.example.com/')} ${makeLink('x:secret')} ${plain}]`,
+  });
+
+  const { links } = await readPdf(pdf);
+
+  expect(links).toStrictEqual(['https://a.example.com/', 'x:secret']);
+});
+
 it('draws a page', async () => {
   const [page] = await drawPages(makePdf({ pages: ['1 0 0 rg 0 0 200 100 re f'], paper: [75, 75] }), 1);
 
   expect(page).toMatchObject({ width: 100, height: 100 });
   expect(page?.data.slice(0, 4)).toStrictEqual(Uint8ClampedArray.of(255, 0, 0, 255));
   expect(Buffer.from(page?.png ?? []).toString('latin1', 1, 4)).toBe('PNG');
+});
+
+it('draws the lines, fills and pictures of a page without its texts', async () => {
+  const fill = '1 0 0 rg 0 0 9 9 re f';
+  const [withText, withoutText] = [
+    await drawPages(makePdf({ pages: [`${fill} ${write([10, 50, 'Text'])}`] }), 1),
+    await drawPages(makePdf({ pages: [fill] }), 1),
+  ];
+
+  expect(withText[0]?.shapes.data).toStrictEqual(withoutText[0]?.data);
+  expect(withText[0]?.data).not.toStrictEqual(withoutText[0]?.data);
 });
 
 it('says why a damaged file cannot be read', async () => {

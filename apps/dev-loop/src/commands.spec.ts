@@ -3,9 +3,9 @@ import path from 'node:path';
 
 import { expect, it } from 'vitest';
 
-import { type Command, runCompare, runInventory, runMeasure, runPrivacy, runScaffold } from './commands.ts';
-import { runGit } from './run-git.ts';
-import { commitAll, initRepository, makeFolder } from './testing/make-folder.ts';
+import type { Command } from './command.ts';
+import { runCompare, runInventory, runMeasure, runScaffold } from './commands.ts';
+import { makeFolder } from './testing/make-folder.ts';
 import { makePdf, write } from './testing/make-pdf.ts';
 
 const repository = path.join(import.meta.dirname, '../../..');
@@ -59,22 +59,17 @@ it('measures a PDF and draws its pages', async () => {
   expect(existsSync(path.join(folder, 'page-1.png'))).toBe(true);
 });
 
-it.each([
-  { name: 'the same', pages: [page], isGood: true, output: /^page 1, look: 0\.00% differs\nPASS/ },
-  { name: 'another look', pages: [`${page} 0 0 50 50 re f`], isGood: false, output: /^page 1, look: \d.*\nFAIL/ },
-  { name: 'an extra page', pages: [page, page], isGood: false, output: /^page count: 1 became 2\n/ },
-  {
-    name: 'another text',
-    pages: [page.replace('Alex', 'Another')],
-    isGood: false,
-    output: /^page 1, text: only in the original: "Alex Sample"/,
-  },
-])('compares a PDF with $name', async ({ pages, isGood, output }) => {
+it('compares two PDFs and draws their differences', async () => {
   const { workspace, original, run } = prepare();
   const ours = path.join(workspace, 'ours.pdf');
-  writeFileSync(ours, makePdf({ pages }));
+  writeFileSync(ours, makePdf({ pages: [page.replace('Alex', 'Another'), page] }));
 
-  expect(await run(runCompare, original, ours)).toStrictEqual([isGood, expect.stringMatching(output)]);
+  expect(await run(runCompare, original, original)).toStrictEqual([true, expect.stringMatching(/^PASS\. /)]);
+  expect(await run(runCompare, original, ours)).toStrictEqual([
+    false,
+    expect.stringMatching(/^page count: 1 became 2\npage 1, text: "Alex Sample".*\nFAIL/),
+  ]);
+  expect(existsSync(path.join(workspace, 'private/dev-loop/compared/one/difference-1.png'))).toBe(true);
 });
 
 it('says how a command is used', async () => {
@@ -92,29 +87,4 @@ it('writes a new template version', async () => {
   const [, output] = await run(runScaffold, 'invoice/acme/0001');
 
   expect(output).toContain('invoice/acme/0001/model/project.json');
-});
-
-it('checks the new commits and other files against the originals', async () => {
-  const { workspace, original, run } = prepare();
-  const text = path.join(workspace, 'body.md');
-  mkdirSync(path.join(workspace, 'apps/dev-loop'), { recursive: true });
-  writeFileSync(path.join(workspace, 'apps/dev-loop/allowed.txt'), `Alex Sample\nfile ${'0'.repeat(64)} test\n`);
-  writeFileSync(path.join(workspace, '.gitignore'), 'private\ndocuments\n');
-  initRepository(workspace);
-  commitAll(workspace, 'start');
-  runGit(workspace, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
-  writeFileSync(text, 'For Alex Sample: the blue garden bench');
-
-  await expect(run(runPrivacy)).rejects.toThrow('No originals');
-
-  await run(runInventory, path.dirname(original));
-
-  expect(await run(runPrivacy)).toStrictEqual([
-    true,
-    'PASS. Compared 0 files and messages with 1 originals, 0 of which have no readable text.',
-  ]);
-  expect(await run(runPrivacy, text)).toStrictEqual([
-    false,
-    expect.stringContaining('body.md: phrase: the blue garden bench'),
-  ]);
 });
