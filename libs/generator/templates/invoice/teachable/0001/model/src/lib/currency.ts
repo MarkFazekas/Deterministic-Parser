@@ -10,7 +10,7 @@ export const currencyCodes = Object.keys(currencyDecimals) as readonly CurrencyC
 
 /**
  * The signs before an amount. That of USD is the original's; the others are the usual ones. A currency that is not here
- * has its code there, such as `CHF 35`.
+ * has its code there, such as `CHF 64`.
  */
 const signs: Partial<Record<CurrencyCode, string>> = {
   AUD: 'A$',
@@ -24,7 +24,7 @@ const signs: Partial<Record<CurrencyCode, string>> = {
   USD: '$',
 };
 
-/** Prints an amount as the original does: a whole one without decimals, such as `$45`, and others as `-$22.50`. */
+/** Prints an amount as the original does: a whole one without decimals, such as `$64`, and others as `-$12.80`. */
 export function formatMoney(amount: Big, code: CurrencyCode): string {
   const decimals = countDecimals(amount.toFixed()) === 0 ? 0 : currencyDecimals[code];
   const minus = amount.lt(0) ? '-' : '';

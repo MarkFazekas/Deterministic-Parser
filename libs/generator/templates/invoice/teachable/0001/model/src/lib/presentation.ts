@@ -79,7 +79,7 @@ export function presentAmounts(input: ReceiptInput): PrintedAmounts {
   };
 }
 
-/** Prints a percentage with at least one decimal, such as `27.0`. */
+/** Prints a percentage with at least one decimal, such as `20.0`. */
 function formatRate(rate: string): string {
   return formatFixed(new Big(rate), Math.max(1, countDecimals(rate)));
 }

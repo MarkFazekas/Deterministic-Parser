@@ -18,7 +18,7 @@ export const fieldsSchema = z.strictObject({
     description:
       'ISO 4217 code of the currency of every amount, such as "USD". Printed beside the label of the total, as in ' +
       '"Total (USD)". It also decides the sign and the number of decimals of the printed amounts; whole amounts have ' +
-      'no decimals, such as "$45".',
+      'no decimals, such as "$64".',
   }),
   settings: settingsSchema.prefault({}).meta({
     description: 'How the receipt is printed. Each setting that is left out keeps its default.',
