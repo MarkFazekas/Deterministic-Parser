@@ -47,18 +47,15 @@ function compareValues(file: PushedFile, values: Values, originals: Values, allo
   };
 }
 
-/** The texts of a file that its public version does not have. */
-async function readNewTexts({ file, bytes, before }: PushedFile): Promise<string[]> {
+/** The texts of a file that none of its versions before has. */
+async function readNewTexts({ file, bytes, before = [] }: PushedFile): Promise<string[]> {
   const { texts, isReadable } = await readPart(file, bytes);
   // The bytes of a font are no text.
   if (!isReadable && !/\.pdf$/i.test(file)) {
     return [];
   }
-  if (before === undefined) {
-    return [...texts];
-  }
-  const { texts: known } = await readPart(file, before);
-  const knownTexts = new Set(known);
+  const known = await Promise.all(before.map(async (version) => readPart(file, version)));
+  const knownTexts = new Set(known.flatMap((part) => part.texts));
   return texts.filter((text) => !knownTexts.has(text));
 }
 

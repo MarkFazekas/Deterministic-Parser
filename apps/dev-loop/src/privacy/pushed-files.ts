@@ -26,40 +26,62 @@ const binaryFile = /\.(?:pdf|woff2|png|jpe?g)$/i;
 
 /** Reads the new commits of a branch, with their messages, and the files that are public already. */
 export function readPush(repository: string, base: string): Push {
-  const commits = runGit(repository, 'rev-list', 'HEAD', `^${base}`).toString('utf8').split('\n').filter(Boolean);
+  const commits = listWords(repository, 'rev-list', 'HEAD', `^${base}`);
   const start = runGit(repository, 'merge-base', base, 'HEAD').toString('utf8').trim();
   const branch = runGit(repository, 'rev-parse', '--abbrev-ref', 'HEAD');
-  const publicFiles = listBlobs(repository, start);
-  const files = commits.flatMap((commit) => readCommit(repository, commit, new Set(publicFiles.values())));
+  const publicBlobs = new Set(listWords(repository, 'rev-list', '--objects', '--no-object-names', base));
+  const files = commits.flatMap((commit) => readCommit(repository, commit, publicBlobs));
   return {
-    files: [
-      { file: 'name of the branch', bytes: branch },
-      ...files.map(({ file, bytes }) =>
-        publicFiles.has(file) ? { file, bytes, before: readFile(repository, start, file) } : { file, bytes },
-      ),
-    ],
+    files: [{ file: 'name of the branch', bytes: branch }, ...files],
     templates: listTemplates(
       files.map(({ file }) => file),
       listFiles(repository, 'HEAD'),
     ),
-    publicTexts: readPublicTexts(repository, start),
+    publicTexts: [...readPublicTexts(repository, start), ...readOlderTexts(repository, base, start)],
     allowLists: readAllowLists(repository, start),
   };
 }
 
 /**
- * The message and the new or changed files of a commit, without those that are public already. A merge is compared with
- * the branch before it.
+ * The message and the new or changed files of a commit, without those whose content is or was public. In a merge these
+ * are the files that differ from every parent, such as one with a conflict that somebody resolved.
  */
 function readCommit(repository: string, commit: string, publicBlobs: ReadonlySet<string>): PushedFile[] {
-  const options = ['-r', '-z', '--root', '--no-commit-id', '--name-only', '--no-renames', '--diff-filter=AMT'];
-  const changes = runGit(repository, 'diff-tree', ...options, '--diff-merges=first-parent', commit);
+  const options = ['-r', '-z', '-c', '--root', '--no-commit-id', '--name-only', '--no-renames'];
+  const changes = splitEntries(runGit(repository, 'diff-tree', ...options, commit));
   const blobs = listBlobs(repository, commit);
-  const files = splitEntries(changes).filter((file) => !publicBlobs.has(String(blobs.get(file))));
+  const files = changes.filter((file) => blobs.has(file) && !publicBlobs.has(String(blobs.get(file))));
+  const parents = listWords(repository, 'rev-parse', `${commit}^@`).map((parent) => ({
+    parent,
+    blobs: listBlobs(repository, parent),
+  }));
   return [
     { file: `message of ${commit.slice(0, 8)}`, bytes: runGit(repository, 'log', '-1', '--format=%B', commit) },
-    ...files.map((file) => ({ file, bytes: readFile(repository, commit, file) })),
+    ...files.map((file) => ({
+      file,
+      bytes: readFile(repository, commit, file),
+      before: parents.filter((known) => known.blobs.has(file)).map(({ parent }) => readFile(repository, parent, file)),
+    })),
   ];
+}
+
+/**
+ * The names and lines of older public states that the branch contains, because it started from one or merged one, as
+ * far as they changed since.
+ */
+function readOlderTexts(repository: string, base: string, start: string): string[] {
+  const edges = listWords(repository, 'rev-list', '--boundary', 'HEAD', `^${base}`)
+    .filter((line) => line.startsWith('-'))
+    .map((line) => line.slice(1));
+  const known = new Set(listBlobs(repository, start).values());
+  return edges.flatMap((commit) => {
+    const changed = [...listBlobs(repository, commit)].filter(([, blob]) => !known.has(blob));
+    return readTexts(
+      repository,
+      commit,
+      changed.map(([file]) => file),
+    );
+  });
 }
 
 /** Reads the committed lists, because a line that is only on this machine would hide something unseen. */
@@ -83,18 +105,34 @@ function listFiles(repository: string, commit: string): string[] {
 }
 
 function readPublicTexts(repository: string, commit: string): string[] {
-  const files = listFiles(repository, commit);
+  return readTexts(repository, commit, listFiles(repository, commit));
+}
+
+function readTexts(repository: string, commit: string, files: readonly string[]): string[] {
   const texts = files
     .filter((file) => !binaryFile.test(file))
     .map((file) => readFile(repository, commit, file).toString('utf8'));
   return [...files, ...texts.flatMap((text) => text.split('\n'))];
 }
 
-/** The files of a commit with the mode and the identifier of their content. */
+/** The files of a commit with the identifier of their content. */
 function listBlobs(repository: string, commit: string): Map<string, string> {
   const entries = splitEntries(runGit(repository, 'ls-tree', '-r', '-z', commit));
   // Such as `100644 blob 1a2b3c`, a tab, and the path.
-  return new Map(entries.map((entry) => [entry.slice(entry.indexOf('\t') + 1), entry.slice(0, entry.indexOf('\t'))]));
+  return new Map(
+    entries.map((entry) => {
+      const tab = entry.indexOf('\t');
+      return [entry.slice(tab + 1), entry.slice(entry.lastIndexOf(' ', tab) + 1, tab)];
+    }),
+  );
+}
+
+/** The output of a Git command that prints one word on each line. */
+function listWords(repository: string, ...args: readonly string[]): string[] {
+  return runGit(repository, ...args)
+    .toString('utf8')
+    .split('\n')
+    .filter((line) => line !== '');
 }
 
 function readFile(repository: string, commit: string, file: string): Buffer {

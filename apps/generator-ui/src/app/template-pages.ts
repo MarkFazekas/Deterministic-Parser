@@ -52,5 +52,9 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-teachable-0001-page');
     return library.teachableForm;
   },
+  'invoice/hotmart/0001': async () => {
+    const library = await import('@generator/invoice-hotmart-0001-page');
+    return library.hotmartForm;
+  },
   ...localPages,
 };
