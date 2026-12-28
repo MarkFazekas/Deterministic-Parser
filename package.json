@@ -19,6 +19,7 @@
     "build": "nx run-many -t build",
     "e2e": "nx run-many -t e2e",
     "samples": "nx run generator-cli-e2e:samples --output-style=stream",
+    "samples:original": "nx run generator-cli-e2e:original-samples --output-style=stream",
     "knip": "knip",
     "spell": "cspell --no-progress --show-suggestions .",
     "suppressions": "git ls-files -z --cached --others --exclude-standard | xargs -0 node tools/src/check-suppressions.ts",

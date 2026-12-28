@@ -218,6 +218,16 @@ A comment that switches a rule off must state its reason after `--`, for example
 
 To add a sample, write `samples/<name>/input.json` in the folder of the template version, next to `model`, and run the command. It becomes a test by itself. Use fictional data only.
 
+Three samples have a second PDF, `output-arial.pdf`, with the original Arial instead of Arimo, because the parser has to read both. This makes them again:
+
+```sh
+npm run samples:original
+```
+
+Run it on Windows, in a Windows terminal and in a clone on a Windows drive with its own [setup](#set-up). It does not work in WSL, which has no Arial. The nvm of the setup needs WSL, Git Bash or Cygwin on Windows, so install the Node version of `.nvmrc` directly from [nodejs.org](https://nodejs.org/en/download) there.
+
+Run it after `npm run samples` has changed the `output.pdf` of one of them. It replaces a file only if the new one really embeds Arial and has the same text, pages and paper size as `output.pdf`. CI reads these files and never makes them. [Microsoft's terms allow this](docs/ai/research/arial-embedding.md), but no font file may be committed. The list is in `apps/generator-cli-e2e/src/samples.ts`; add a sample only if the parser learns something new from it.
+
 ## Layout
 
 | Folder                     | Content                                                                                |
