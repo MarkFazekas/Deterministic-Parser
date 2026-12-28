@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 
-import type { Locator, Page, Request } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 
 /** The field for the address of the server. */
 export function addressField(page: Page): Locator {
@@ -45,17 +45,18 @@ export async function holdRequests(
   page: Page,
   address: string,
   method: 'GET' | 'POST',
-): Promise<{ readonly arrived: Promise<Request>; readonly release: () => void }> {
+): Promise<{ readonly arrived: Promise<undefined>; readonly release: () => void }> {
+  const arrival = Promise.withResolvers<undefined>();
   const gate = Promise.withResolvers<undefined>();
-  const isHeld = (request: Request): boolean => request.method() === method && request.url().startsWith(`${address}/`);
   await page.route(`${address}/**`, async (route) => {
-    if (isHeld(route.request())) {
+    if (route.request().method() === method) {
+      arrival.resolve(undefined);
       await gate.promise;
     }
     await route.fallback();
   });
   return {
-    arrived: page.waitForRequest(isHeld),
+    arrived: arrival.promise,
     release: () => {
       gate.resolve(undefined);
     },

@@ -201,21 +201,28 @@ describe('a PDF', () => {
       answer: {
         status: 'complete',
         schema_version: { document_type: 'invoice', name: 'wise-web', version: '0001' },
-        warnings: [],
+        warnings: [{ code: 'hidden_text' }],
       },
-      expected: ['Success', 'Schema: invoice / wise-web, version 0001'],
+      expected: ['Success, 1 warning', 'Schema: invoice / wise-web, version 0001'],
     },
     {
       answer: {
         status: 'ambiguous',
         schema_version: null,
-        warnings: [],
-        matches: ['one', 'two'].map((name) => ({
-          schema_version: { document_type: 'terms', name, version: '0002' },
-          warnings: [],
-        })),
+        warnings: [{ code: 'hidden_text' }],
+        matches: [
+          { schema_version: { document_type: 'terms', name: 'one', version: '0002' }, warnings: [] },
+          {
+            schema_version: { document_type: 'terms', name: 'two', version: '0002' },
+            warnings: [{ code: 'unknown_label' }],
+          },
+        ],
       },
-      expected: ['Ambiguous', 'Schema: terms / one, version 0002', 'Schema: terms / two, version 0002'],
+      expected: [
+        'Ambiguous',
+        'Schema: terms / one, version 0002, 1 warning',
+        'Schema: terms / two, version 0002, 2 warnings',
+      ],
     },
     {
       answer: { status: 'unreadable_file', reason: 'damaged', message: 'The PDF is damaged.', warnings: [] },

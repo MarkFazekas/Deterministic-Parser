@@ -92,5 +92,8 @@ function nameSchema({ document_type: type, name, version }: SchemaVersion): stri
 }
 
 function addWarningCount(text: string, count: number): string {
-  return count === 0 ? text : `${text}, ${String(count)} ${count === 1 ? 'warning' : 'warnings'}`;
+  if (count === 0) {
+    return text;
+  }
+  return count === 1 ? `${text}, 1 warning` : `${text}, ${String(count)} warnings`;
 }
