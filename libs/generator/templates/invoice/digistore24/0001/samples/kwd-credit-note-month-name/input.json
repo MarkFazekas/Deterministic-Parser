@@ -1,0 +1,26 @@
+{
+  "template": "invoice/digistore24/0001",
+  "currency": "KWD",
+  "settings": {
+    "invoiceKind": "credit-note",
+    "dateFormat": "DD MMM YYYY"
+  },
+  "sellerName": "Brightwater Courses Ltd",
+  "sellerAddress": "14 Example Street\nSample City",
+  "clientName": "Northfield Test Industries Inc.",
+  "invoiceNumber": "CN-2027-0022",
+  "originalInvoiceNumber": "INV-2027-0419",
+  "issueDate": "2027-04-03",
+  "items": [
+    {
+      "productNumber": "100236",
+      "description": "Drawing course",
+      "unitCost": "71.2345",
+      "quantity": "2"
+    }
+  ],
+  "discountCode": "FREE-GIFT",
+  "taxCountry": "Sampleland",
+  "taxRate": "5",
+  "paymentNote": "The amount goes back to your example account."
+}

@@ -6,3 +6,4 @@ There is no common invoice model in the generator. Each template owns its input 
 
 - The shared UI is only the shell: template picker, JSON save and load, PDF button. Other code becomes common only where the repetition is real.
 - The input schema, calculation and HTML do not depend on Angular, because the CLI uses them too. The HTML contains no JavaScript; it receives finished values.
+- The rule is about templates. Versions of one template may share code in a `common` folder of that template, which no other template can import.

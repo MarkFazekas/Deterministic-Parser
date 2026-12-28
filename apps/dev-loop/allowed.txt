@@ -8,6 +8,8 @@ Account Number
 adobe
 AI Invoice
 Amount Due
+Amount Due USD Pay with ACH or wire transfer Bank transfers, also known as ACH payments, can take up to five business days. To pay via ACH, transfer funds using
+Amount Due USD Tax
 Amount Paid
 austria
 Balance Due
@@ -21,10 +23,13 @@ Bill To
 Billed To
 Billing Address
 Billing Details
+Billing Info
 Billing Period
 Card Number
 Chromium Skia PDF m
 Company Name
+Contact Information
+Course ID Subtotal Tax Total
 Credit Card
 Credit Note
 Customer Name
@@ -34,7 +39,9 @@ Date Due
 Date Issued
 Date Of Issue
 Date Paid
+Delivery Address
 Delivery Date
+Discount Subtotal Tax Total USD
 Document Type
 Due Date
 electronic invoice
@@ -52,17 +59,22 @@ Invoice No
 Invoice Number
 Invoice Number Bill To
 Invoice Number Date Of Issue March Date Due March
+Invoice Number Purchased Date
 Invoice PDF
 Invoice Total
 Issue Date
+Issued Date
 Item Description
 llc
 March Description Qty Unit
 Net Amount
 Order Date
 Order Number
+Order Number or Invoice Number
+Order Number Purchased Date Issued Date Payment Method
 Order Summary
 Output PDF Page Of Invoice Invoice Number
+Output PDF Thanks for purchasing
 Page Of
 Paid On
 Pay with a bank transfer Bank transfers can
@@ -74,13 +86,19 @@ PayPal Transaction
 PDF Invoice Invoice Number
 Phone Number
 Postal Code
+Purchase Date Issue Date
 Purchase Order
+Purchased Date
+Qty Unit price (excl. tax) Amount (excl. tax)
 Qty Unit Price Tax Amount
+Questions about this payment? Contact
 Receipt Number
 Reference Number
 Reverse Charge
 Routing Number Account Number SWIFT Code
 Sales Tax
+School
+School Invoice
 Ship To
 Shipping Address
 Shipping Method
@@ -88,19 +106,26 @@ Skia PDF
 Sold By
 Sold To
 Sub Total
+Subtotal Tax Total USD This invoice is subject
 Subtotal Total Amount Due Tax to be paid on reverse charge basis
 Subtotal Total Excluding Tax Tax On Total Amount Due USD
+Supplier
 Tax Amount
 Tax Invoice
 Tax Rate
+Tax Total USD Provider
+Teachable
 Thank You
 that remembers
 The following bank information Bank Name
+This invoice is subject to the reverse charge rule in the country of receipt. Provider
 Total Amount
 Total Due
 Total EUR
 Total Excluding Tax
 Total Price
+Total USD
+Total USD This invoice is subject to
 Transaction Date
 Transaction ID
 Unit Cost
@@ -112,6 +137,7 @@ VAT Amount
 VAT ID
 VAT Number
 VAT Rate
+Visa
 XML electronic
 
 # The fixed texts of invoice/elopage, partly German
@@ -193,3 +219,39 @@ yellow
 file 88666354e5aa7df02f43011a01b5e31c1c64df3a9bab166afeed6b6801448e7d Inter 3.19 Medium, SIL Open Font License
 file addfdbb7a67ec650612b690f3f9c2bdf6b2b6620fee3e97c6a97c2a20a5ceffe Inter 3.19 Regular, SIL Open Font License
 file 7504b70298f752f85fc47ac46a9240f9ec693cc7b68ecd04e3cb825af21d82a4 Inter 3.19 SemiBold, SIL Open Font License
+file 3d5d1d924d867eb138f7ab9276b9177fc9c0715008e92ccfe60720c393b69991 Arimo 1.33 Bold with kerning, SIL Open Font License
+file c8d7059ed77d794ae71624eb6162b047f0292b5d20ca4575c71abe332405c160 Arimo 1.33 Regular with kerning, SIL Open Font License
+
+# The fixed texts of invoice/digistore24, also in the order in which they are printed
+Digistore24
+Digistore24 Invoice
+Tax Invoice Invoice no
+Credit note due to cancellation Credit note no
+Original invoice no
+Product Unit price Quantity Total price
+Discount code
+Net sum
+Total sum
+Credit note amount (net)
+Payout amount
+Date of service performance
+You have agreed to the following payment conditions
+Tax Invoice Invoice no INV
+USD USD Discount code
+USD Net sum USD VAT
+USD Total sum USD Date of service performance
+EUR EUR Discount code
+EUR Net sum EUR VAT
+EUR Total sum EUR Date of service performance
+EUR Credit note amount (net) EUR VAT
+EUR Payout amount EUR Date of service performance
+Amount USD Discount USD
+USD Tax USD Total USD
+file 98abbe9bc17790cdb18f62a87ac9da2632457c2d3a404e072d1639ef78d52676 DejaVu Sans 2.37, Bitstream Vera licence
+file 282dae8aae4a67c5cb8e75996672ec2c5248a384de850c5cdbe9c29bccb4f076 DejaVu Sans Bold 2.37, Bitstream Vera licence
+
+# The licence of that font
+Gnome Foundation
+Foundation
+Foundation, and Bitstream Inc
+Foundation Inc

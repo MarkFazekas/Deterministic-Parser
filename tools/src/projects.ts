@@ -4,11 +4,12 @@ import path from 'node:path';
 /** The types a project can have, each with the types it may import. */
 const allowedImports = {
   shared: ['shared'],
-  model: ['shared'],
+  // Only what the versions of its own template share; see `boundaryConstraints`.
+  model: ['shared', 'model'],
   core: ['shared', 'model'],
   renderer: [],
   form: ['shared'],
-  page: ['shared', 'model', 'form'],
+  page: ['shared', 'model', 'form', 'page'],
   cli: ['shared', 'core', 'renderer'],
   app: ['shared', 'core', 'page'],
   site: [],
@@ -28,7 +29,7 @@ export interface Project {
   /** Folder of the project, relative to the workspace, with forward slashes. */
   readonly root: string;
   readonly type: ProjectType;
-  /** The `template:` tag, on template models and pages only. */
+  /** The `template:` tag, on template models and pages only. Without a version, its versions share the project. */
   readonly template?: string;
 }
 
@@ -42,7 +43,7 @@ export interface BoundaryConstraint {
 const projectTypes = Object.keys(allowedImports) as ProjectType[];
 const frameworkFree: ReadonlySet<ProjectType> = new Set(['shared', 'model', 'core', 'renderer', 'cli']);
 const templateParts: ReadonlySet<ProjectType> = new Set(['model', 'page']);
-const templateTag = /^template:[a-z\d-]+\/[a-z\d-]+\/\d{4}$/;
+const templateTag = /^template:[a-z\d-]+\/[a-z\d-]+(?:\/\d{4})?$/;
 
 /** Reads every project of the workspace and fails on missing or wrong tags, which would switch rules off silently. */
 export function readProjects(workspaceRoot: string): Project[] {
@@ -71,7 +72,7 @@ export function parseProject(root: string, tags: readonly string[]): Project {
   return template === undefined ? { root, type } : { root, type, template };
 }
 
-/** Who may import whom: by type, and inside one template version only. */
+/** Who may import whom: by type, and inside one template version with what the versions of its template share. */
 export function boundaryConstraints(projects: readonly Project[]): BoundaryConstraint[] {
   const templates = new Set(projects.flatMap(({ template }) => template ?? []));
   return [
@@ -82,7 +83,7 @@ export function boundaryConstraints(projects: readonly Project[]): BoundaryConst
     })),
     ...Array.from(templates, (template) => ({
       sourceTag: template,
-      onlyDependOnLibsWithTags: [template, 'type:shared', 'type:form'],
+      onlyDependOnLibsWithTags: [...new Set([template, template.replace(/\/\d{4}$/, '')]), 'type:shared', 'type:form'],
     })),
   ];
 }
