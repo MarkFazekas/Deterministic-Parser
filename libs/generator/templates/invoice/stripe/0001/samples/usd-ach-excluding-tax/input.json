@@ -1,0 +1,32 @@
+{
+  "template": "invoice/stripe/0001",
+  "currency": "USD",
+  "settings": {
+    "pricesExcludeTax": true,
+    "bankInstructions": "ach"
+  },
+  "accentColor": "#7a3e9d",
+  "invoiceNumber": "BN4W47TZ-0062",
+  "issueDate": "2027-03-11",
+  "dueDate": "2027-03-26",
+  "sellerName": "Brightwater Widgets LLC",
+  "sellerAddress": "14 Example Street\nSample City",
+  "clientName": "Northfield Test Industries Inc.",
+  "items": [
+    {
+      "description": "Garden bench",
+      "unitCost": "186.30",
+      "quantity": "2"
+    },
+    {
+      "description": "Delivery",
+      "unitCost": "31.75",
+      "quantity": "1"
+    }
+  ],
+  "taxRate": "7.5",
+  "bankName": "Example Bank (fictional)",
+  "routingNumber": "000000000",
+  "accountNumber": "000000000000",
+  "swiftCode": "TEST0000"
+}

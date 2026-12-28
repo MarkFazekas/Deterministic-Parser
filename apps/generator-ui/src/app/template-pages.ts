@@ -30,7 +30,11 @@ export const templatePages: TemplatePages = {
   },
   'invoice/stripe/0001': async () => {
     const library = await import('@generator/invoice-stripe-0001-page');
-    return library.stripeForm;
+    return library.stripe0001Form;
+  },
+  'invoice/stripe/0002': async () => {
+    const library = await import('@generator/invoice-stripe-0002-page');
+    return library.stripe0002Form;
   },
   'invoice/elopage/0001': async () => {
     const library = await import('@generator/invoice-elopage-0001-page');
