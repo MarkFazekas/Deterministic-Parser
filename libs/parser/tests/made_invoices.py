@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, field
 
-from made_pdfs import draw_text, make_pdf
+from made_pdfs import PAGE_HEIGHT, draw_text, make_pdf
 from pdfminer.fontmetrics import FONT_METRICS
 
 Texts = tuple[str, ...]
@@ -12,7 +12,7 @@ Lines = tuple[str | None, ...]
 ExtraText = tuple[float, float, str, float]
 
 LEFTS = (54, 179, 303)
-RIGHTS = (371, 457, 542)
+RIGHTS = (457, 542)
 TOTAL_LABEL = 383
 LINE = 11.5
 HEADING = 17
@@ -41,9 +41,15 @@ class MadeInvoice:
     total: tuple[str, str] = ("INVOICE TOTAL", "US$ 95.75")
     # The first line is the label.
     terms: Lines = ("TERMS", "Payment is due within 15 days.")
-    bank: Texts = ("BANK ACCOUNT DETAILS", "Example Bank", "Account number: 000")
+    bank: Lines = ("BANK ACCOUNT DETAILS", "Example Bank", "Account number: 000")
     # Text at any place of the first page.
     extra: tuple[ExtraText, ...] = ()
+    # The right edge of the column, which depends on the width of the page.
+    unit_cost_right: float = 371
+    # The size of the print, as in the dialog of a browser.
+    scale: float = 1
+    # Text that a browser adds to every page, with `{number}` and `{count}` for the page number. It is never scaled.
+    added: tuple[ExtraText, ...] = ()
 
 
 @dataclass(slots=True)
@@ -72,7 +78,28 @@ def make_invoice(invoice: MadeInvoice) -> bytes:
     baseline = _write_top(pages, invoice)
     baseline = _write_items(pages, invoice, baseline + 40)
     _write_closing(pages, invoice, baseline + 45)
-    return make_pdf(*pages.drawings)
+    return make_pdf(*_print_pages(pages.drawings, invoice))
+
+
+def _print_pages(drawings: list[bytes], invoice: MadeInvoice) -> list[bytes]:
+    """Scales the pages towards their top left corner and adds what a browser adds."""
+    scale = invoice.scale
+    top = PAGE_HEIGHT * (1 - scale)
+    start = b"q %g 0 0 %g 0 %g cm " % (scale, scale, top)
+    count = len(drawings)
+    printed = []
+    for number, drawing in enumerate(drawings, start=1):
+        added = _draw_added(invoice, number, count)
+        printed.append(b"".join((start, drawing, b"Q ", added)))
+    return printed
+
+
+def _draw_added(invoice: MadeInvoice, number: int, count: int) -> bytes:
+    drawn = []
+    for left, baseline, text, size in invoice.added:
+        numbered = text.format(number=number, count=count)
+        drawn.append(draw_text(left, baseline, numbered, size))
+    return b"".join(drawn)
 
 
 def _write_top(pages: _Pages, invoice: MadeInvoice) -> float:
@@ -89,25 +116,25 @@ def _write_top(pages: _Pages, invoice: MadeInvoice) -> float:
 
 
 def _write_items(pages: _Pages, invoice: MadeInvoice, baseline: float) -> float:
-    _write_row(pages, baseline, invoice.header)
+    _write_row(pages, baseline, invoice.header, invoice.unit_cost_right)
     baseline += 28
     for item in invoice.items:
         if item is None:
             pages.add()
-            _write_row(pages, 50, invoice.header)
+            _write_row(pages, 50, invoice.header, invoice.unit_cost_right)
             baseline = 78
         else:
             # A line that continues the item above it is nearer.
             baseline -= 3 if len(item) == 1 else 0
-            _write_row(pages, baseline, item)
+            _write_row(pages, baseline, item, invoice.unit_cost_right)
             baseline += 13.5
     return baseline
 
 
-def _write_row(pages: _Pages, baseline: float, texts: Texts) -> None:
+def _write_row(pages: _Pages, baseline: float, texts: Texts, unit_cost_right: float) -> None:
     description, *numbers = texts
     pages.write(LEFTS[0], baseline, description)
-    for right, number in zip(RIGHTS, numbers, strict=False):
+    for right, number in zip((unit_cost_right, *RIGHTS), numbers, strict=False):
         pages.write_up_to(right, baseline, number)
 
 

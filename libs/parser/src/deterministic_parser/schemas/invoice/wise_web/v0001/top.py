@@ -3,12 +3,12 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Label, SchemaError
-from deterministic_parser.schemas.invoice.wise_web.v0001.amounts import parse_date
 from deterministic_parser.schemas.invoice.wise_web.v0001.check import find_label_rows, is_same_place
-from deterministic_parser.schemas.invoice.wise_web.v0001.spacing import drop_crowded
+from deterministic_parser.schemas.invoice.wise_web.v0001.dates import parse_date
+from deterministic_parser.schemas.spacing import drop_crowded
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable
+    from collections.abc import Callable, Iterable, Sequence
     from datetime import date
 
     from deterministic_parser.schema import Document, Text
@@ -45,9 +45,9 @@ TOP_LABELS = (TITLE, *(entry.label for entry in ENTRIES))
 Labels = dict[Entry, "Text"]
 
 
-def read_top(document: Document, table: Table) -> Text:
+def read_top(document: Document, table: Table, pages: Sequence[Text]) -> Text:
     """Reads the title and the grid, and returns the last row of labels. The place of each label says what it is."""
-    first_page = document.pages[0]
+    first_page = pages[0]
     first, second = _find_labels(first_page, table)
     _read_title(document, first_page.within(bottom=first.top), first)
     between = first_page.within(top=first.bottom, bottom=second.top)
@@ -55,7 +55,7 @@ def read_top(document: Document, table: Table) -> Text:
     _read_row(document, table, first_labels, [between])
     # Long texts may push the table to a later page.
     header = table.header
-    *regions, last = document.pages[: header.page]
+    *regions, last = pages[: header.page]
     regions.append(last.within(bottom=header.top))
     regions[0] = regions[0].within(top=second.bottom)
     second_labels = dict(zip(SECOND_ROW, second.cells, strict=True))

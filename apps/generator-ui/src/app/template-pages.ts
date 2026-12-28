@@ -29,6 +29,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-elopage-0001-page');
     return library.elopageForm;
   },
+  'invoice/exotic-india/0001': async () => {
+    const library = await import('@generator/invoice-exotic-india-0001-page');
+    return library.exoticIndiaForm;
+  },
   'invoice/digistore24/0001': async () => {
     const library = await import('@generator/invoice-digistore24-0001-page');
     return library.digistore24Form;
@@ -44,6 +48,10 @@ export const templatePages: TemplatePages = {
   'invoice/shift-network/0001': async () => {
     const library = await import('@generator/invoice-shift-network-0001-page');
     return library.shiftNetworkForm;
+  },
+  'invoice/purchase-confirmed/0001': async () => {
+    const library = await import('@generator/invoice-purchase-confirmed-0001-page');
+    return library.purchaseConfirmedForm;
   },
   'transaction-statement/card-payment/0001': async () => {
     const library = await import('@generator/transaction-statement-card-payment-0001-page');

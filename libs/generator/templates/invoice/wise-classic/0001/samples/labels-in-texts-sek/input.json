@@ -1,0 +1,44 @@
+{
+  "template": "invoice/wise-classic/0001",
+  "currency": "SEK",
+  "sellerName": "Invoice Paper Works",
+  "sellerAddress": "BILLED TO desk\nUnit 6, Mill Yard\n27 Placeholder Lane\nExample Bridge\nSample Region 00000\nExample Country",
+  "sellerPhone": "Phone: 555-0142",
+  "sellerEmail": "orders@invoicepaper.example.com",
+  "sellerWebsite": "www.paper-works.example.com",
+  "clientName": "Invoice",
+  "clientAddress": "Total Amount Stationers\nINVOICE NUMBER 12, floor 2\n5 Description Road\nBack entrance\nTest Harbour 00000\nTest Country",
+  "clientPhone": "DATE OF ISSUE: 555-0143",
+  "invoiceNumber": "SUBTOTAL 2027-0037",
+  "issueDate": "2027-01-18",
+  "items": [
+    {
+      "description": "Subtotal",
+      "unitCost": "14.35",
+      "quantity": "12"
+    },
+    {
+      "description": "INVOICE TOTAL SEK 250.00, on forms",
+      "unitCost": "0.85",
+      "quantity": "40"
+    },
+    {
+      "description": "Rubber stamp TAX\nUNIT COST 23.60 QTY 2",
+      "unitCost": "23.60",
+      "quantity": "2"
+    },
+    {
+      "description": "Form pads with a carbon copy",
+      "unitCost": "6.05",
+      "quantity": "18"
+    }
+  ],
+  "discount": "15.50",
+  "taxRate": "25",
+  "terms": "Subtotal and tax are in kronor.\nSUBTOTAL SEK 60.00\nis our smallest order.\nINVOICE TOTAL\nSEK 30.00 is added when late.\nBANK ACCOUNT DETAILS\nPay only to the account below.",
+  "accountHolder": "Account number: see next line",
+  "accountNumber": "000000000037",
+  "abaRoutingNumber": "000000000",
+  "wireRoutingNumber": "000000000",
+  "otherBankDetails": "TERMS: the payer bears all costs.\nAccount holder: Invoice Paper Works\nWire rtn: on request"
+}

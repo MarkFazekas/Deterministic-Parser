@@ -26,7 +26,7 @@ The parser needs [uv](https://docs.astral.sh/uv/getting-started/installation/), 
 uv run deterministic-parser parse invoice.pdf
 ```
 
-The command prints the result as JSON. The schema library has one schema, for the invoices of the Wise web generator; the [guide for schema authors](libs/parser/src/deterministic_parser/schemas/README.md) tells how to add a schema. The exit code tells the status:
+The command prints the result as JSON. The schema library has two schemas: for the invoices of the Wise web generator and for the statements of the Card Payment layout; the [guide for schema authors](libs/parser/src/deterministic_parser/schemas/README.md) tells how to add a schema. The exit code tells the status:
 
 | Exit code | `status`           | Meaning                                                                                                   |
 | --------- | ------------------ | --------------------------------------------------------------------------------------------------------- |
@@ -214,7 +214,7 @@ A PDF from `render` uses the bundled free font even where the original, such as 
 }
 ```
 
-A negative `unitCost` is a credit. An invoice has either a `taxRate`, which adds the lines of the tax to the totals, or `reverseCharge`, which prints 0% beside each item with a note. The settings are `rounding`, as in Wise Classic; `payOnline` and `footerReference`, which switch off a line that some originals do not have; `pricesExcludeTax`, which prints "(excl. tax)" above the prices; `reverseChargeNote`, which moves the note about the tax into the `totals`; and `bankInstructions`, `ach` for a bank in the USA.
+A negative `unitCost` is a credit. With the setting `kind` as `receipt`, the document confirms a payment with `receiptNumber`, `paidDate`, `paymentMethod` and `closingNote`. An invoice has either a `taxRate`, which adds the lines of the tax to the totals, or `reverseCharge`, which prints 0% beside each item with a note. The settings are `rounding`, as in Wise Classic; `payOnline` and `footerReference`, which switch off a line that some originals do not have; `pricesExcludeTax`, which prints "(excl. tax)" above the prices; `reverseChargeNote`, which moves the note about the tax into the `totals`; and `bankInstructions`, `ach` for a bank in the USA.
 
 ### elopage
 
@@ -248,6 +248,10 @@ A negative `unitCost` is a credit. An invoice has either a `taxRate`, which adds
 
 A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The settings are `numberLabel`, "Order Number" by default or "Invoice Number", and `schoolNameOnTop`.
 
+### Exotic India
+
+`invoice/exotic-india/0001` copies the invoice that the web shop Exotic India shows for an order, on A4. The seller is a field like the client. The first line of a `description` prints in bold and the others small below it. Amounts print as in the shop: whole ones without decimals, and euros with a comma. `discount` is what a coupon takes off. There is no tax, and there are no settings. [Standard](libs/generator/templates/invoice/exotic-india/0001/samples/standard/input.json) is an example.
+
 ### Hotmart
 
 `invoice/hotmart/0001` copies the invoice of the sales platform Hotmart, on A4. The seller is a field like the client, so any company can use it. The invoice says "Amount is paid in full". `taxNote` prints a note such as "Reverse charge" below the totals, with an asterisk at the tax. `rounding` is that of Wise Classic, and `dateFormat` is `DD/MM/YYYY` by default. [Standard](libs/generator/templates/invoice/hotmart/0001/samples/standard/input.json) is an example.
@@ -255,6 +259,10 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 ### Shift Network
 
 `invoice/shift-network/0001` copies the invoice that The Shift Network sends by e-mail for its online courses, on A4. The seller is a field like the client. A discount is an item with a negative `unitCost`, and a sales tax is an item of its own, as in the original. `payments` lists what has been paid; the balance is calculated. The only setting is `rounding`, as in Wise Classic. [Standard](libs/generator/templates/invoice/shift-network/0001/samples/standard/input.json) is an example.
+
+### Purchase Confirmed
+
+`invoice/purchase-confirmed/0001` copies the receipt "Your purchase is confirmed" that the buyer of an online course gets by email, on A4. The originals do not name the software behind it. The seller is a field, so any company can use it. A receipt has one `productName` with a `price`. The discount of a coupon is an amount (`discount`) or a percentage (`discountRate`), and a `taxRate` adds a line for the tax. It has no settings. [Standard](libs/generator/templates/invoice/purchase-confirmed/0001/samples/standard/input.json) is an example.
 
 ### For scripts and AI
 
@@ -312,7 +320,9 @@ Before a push, check only the project that you changed. The [push hook](#dev-loo
 npx nx run-many -t lint typecheck test -p generator-core
 ```
 
-In a pull request, CI runs the projects and end-to-end tests that the change can affect, by the project graph and the `inputs` in each `project.json`; `node tools/src/print-ci-scope.ts origin/main` prints them for your commits. A file that no project knows makes everything run, and so does a push to `main`.
+In a pull request, CI runs the projects and end-to-end tests that the change can affect, by the project graph and the `inputs` in each `project.json`; `node tools/src/print-ci-scope.ts origin/main` prints them for your commits. A file that no project knows makes everything run, and so does a push to `main`. The exceptions are the files that no test reads, such as Markdown, `cspell.json` and the `allowed.txt` of a template: only the job `repository` checks them. The list is `repositoryFiles` in [`ci-scope.ts`](tools/src/ci-scope.ts).
+
+When a change belongs to some templates only, CI leaves out the end-to-end tests of the others. It knows the tests of a template by their names, so keep to them: `invoice-wise-web-0001/` for the folder of its browser tests, `wise-web-pages.spec.ts` for its CLI tests, and its full name, such as `invoice/wise-web/0001/`, in the title of a test that runs for every template.
 
 These commands check the whole workspace and load the machine heavily:
 
@@ -333,7 +343,7 @@ These commands check the whole workspace and load the machine heavily:
 
 The tests of the renderer, the CLI and the UI need the Chromium of the [setup](#set-up). In the browser tests, import `test` from `apps/generator-ui-e2e/src/test.ts`: it fails any test whose page contacts another origin, leaves something in the browser or reports an error. A test that asks for the fixture `renderServer` gets a running one, which its page may contact and whose address it may store. The parser page has a guard of its own in `apps/parser-ui-e2e/src/test.ts`, with the fixtures `service`, the real one, and `preparedService`, whose prepared answers show the statuses that the schemas cannot bring about yet.
 
-`npx nx test parser` checks one project. The Python lint configuration is in `pyproject.toml` and `.flake8`; it is taken over from [ApplicantFilterSystemO](https://github.com/MarkFazekas/ApplicantFilterSystemO/tree/main/manager_backend). `uv run ruff format .` formats the Python code. flake8 checks the spelling of names too: add a new correct word to `whitelist.txt`.
+`npx nx test parser` checks one project. pytest runs two tests at a time in each Python project, and as many as there are cores in CI, where the tests are also divided between the parts of the job `python`; `python-coverage` then checks the coverage of all parts together. To choose another number, set `PYTEST_ADDOPTS=--numprocesses=4`, or 0 for a debugger. A test must therefore not depend on another one, on a fixed port or on the machine being idle. The Python lint configuration is in `pyproject.toml` and `.flake8`; it is taken over from [ApplicantFilterSystemO](https://github.com/MarkFazekas/ApplicantFilterSystemO/tree/main/manager_backend). `uv run ruff format .` formats the Python code. flake8 checks the spelling of names too: add a new correct word to `whitelist.txt`.
 
 Lint only through Nx: `npm run lint`, or `npx nx lint generator-core` for one project. Plain `eslint` can silently skip the boundary rule.
 
@@ -355,7 +365,7 @@ Everything that shows a part of an original goes to the ignored folder `private/
 
 ## Sample pairs
 
-`npm run samples` makes the PDF of every sample pair again. It leaves a PDF alone when only its date would change. Run it after a change that alters a PDF, look at the new files and commit them. It prints what changed in each sample: text, page count, paper size, fonts, and which pages look different. The end-to-end test compares text, page count, paper size and embedded fonts with the committed PDF. It also draws both and compares every pixel. For a page that differs it saves the expected image, the actual one and their difference in `dist/test-results`; CI keeps them as the artifact `sample-differences`.
+`npm run samples` makes the PDF of every sample pair again. It leaves a PDF alone when only its date would change. Run it after a change that alters a PDF, look at the new files and commit them. It prints what changed in each sample: text, page count, paper size, fonts, and which pages look different. The end-to-end test compares text, page count, paper size and embedded fonts with the committed PDF. It also draws both and compares every pixel. For a page that differs it saves the expected image, the actual one and their difference in `dist/test-results`; CI keeps them as artifacts whose names start with `sample-differences`.
 
 To add a sample, write `samples/<name>/input.json` in the folder of the template version, next to `model`, and run the command. It becomes a test by itself. Use fictional data only.
 
@@ -368,6 +378,14 @@ npm run samples:original
 Run it on Windows, in a Windows terminal and in a clone on a Windows drive with its own [setup](#set-up). It does not work in WSL, which has no Arial. The nvm of the setup needs WSL, Git Bash or Cygwin on Windows, so install the Node version of `.nvmrc` directly from [nodejs.org](https://nodejs.org/en/download) there.
 
 Run it after `npm run samples` has changed the `output.pdf` of one of them. It replaces a file only if the new one really embeds Arial and has the same text, pages and paper size as `output.pdf`. CI reads these files and never makes them. [Microsoft's terms allow this](docs/ai/research/arial-embedding.md), but no font file may be committed. The list is in `apps/generator-cli-e2e/src/samples.ts`; add a sample only if the parser learns something new from it.
+
+Two samples of Wise Web also have PDFs printed as a browser prints the document of the UI, with several settings of the print dialog. Their [README](libs/generator/templates/invoice/wise-web/0001/samples/README.md) tells what differs from the PDF of the command line. This makes them again:
+
+```sh
+npm run samples:browser
+```
+
+Run it after a change of the template, on Linux or WSL without Arial or a substitute such as Liberation Sans, which the browser would take instead of Arimo. A file stays as it is when only its date would change. CI only reads these files and checks that they have the text of `output.pdf` and only free fonts.
 
 ## Layout
 

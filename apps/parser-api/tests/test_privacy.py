@@ -9,7 +9,7 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 import pytest
-from made_pdfs import HELLO, make_hanging_pdf, make_pdf
+from made_pdfs import HELLO, fill_up, make_hanging_pdf, make_pdf
 from running import Service, announce, run_service
 
 if TYPE_CHECKING:
@@ -47,7 +47,7 @@ def closed_service(env: Mapping[str, str]) -> Iterator[Service]:
 @pytest.mark.parametrize(
     ("pdf", "query", "outcome"),
     [
-        (PRIVATE_PDF.ljust(9 * MEGABYTE), "", "unknown_layout"),
+        (fill_up(PRIVATE_PDF, 9 * MEGABYTE), "", "unknown_layout"),
         (b"%%PDF-%b" % MARK, "", "damaged"),
         (HANGING_PDF, "?max_seconds=1", "timeout"),
         (PRIVATE_PDF.ljust(11 * MEGABYTE), "", "too_large"),

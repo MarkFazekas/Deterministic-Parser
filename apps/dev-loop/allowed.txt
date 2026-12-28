@@ -29,6 +29,7 @@ Billing Info
 Billing Period
 Card Number
 Chromium Skia PDF m
+Company Ltd
 Company Name
 Contact Information
 Course ID Subtotal Tax Total
@@ -65,12 +66,14 @@ Invoice Number Date Of Issue March Date Due March
 Invoice Number Purchased Date
 Invoice PDF
 Invoice Total
+Invoice Total US$ jsPDF
 Issue Date
 Issued Date
 Item Description
 llc
 March Description Qty Unit
 Net Amount
+open ai
 Order Date
 Order Number
 Order Number or Invoice Number
@@ -89,6 +92,7 @@ PayPal Transaction
 PDF Invoice Invoice Number
 Phone Number
 Postal Code
+premium
 Purchase Date Issue Date
 Purchase Order
 Purchased Date

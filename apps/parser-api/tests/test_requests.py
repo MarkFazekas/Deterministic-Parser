@@ -3,7 +3,7 @@
 from itertools import repeat
 
 import pytest
-from made_pdfs import HELLO, make_pdf
+from made_pdfs import HELLO, fill_up, make_pdf
 from running import Answer, Service, announce, read_answer, run_service
 
 MEGABYTE = 1024 * 1024
@@ -38,7 +38,7 @@ def test_refusal_reaches_a_client_that_sends_it_all(service: Service) -> None:
 
 
 def test_largest_file_is_accepted(service: Service) -> None:
-    assert service.parse(HELLO_PDF.ljust(10 * MEGABYTE)).outcome == "unknown_layout"
+    assert service.parse(fill_up(HELLO_PDF, 10 * MEGABYTE)).outcome == "unknown_layout"
 
 
 def test_request_can_ask_for_less(service: Service) -> None:
@@ -71,7 +71,7 @@ def test_wrong_limit_is_refused_without_repeating_it(service: Service, query: st
 def test_higher_maximum_is_only_for_requests_that_ask() -> None:
     options = "--max-megabytes 12 --max-pages 251 --max-seconds 90 --max-memory-megabytes 2000"
     query = "?max_megabytes=12&max_pages=251&max_seconds=90&max_memory_megabytes=2000"
-    large_pdf = LONG_PDF.ljust(11 * MEGABYTE)
+    large_pdf = fill_up(LONG_PDF, 11 * MEGABYTE)
 
     with run_service(*options.split()) as service:
         assert service.parse(large_pdf, query).outcome == "unknown_layout"

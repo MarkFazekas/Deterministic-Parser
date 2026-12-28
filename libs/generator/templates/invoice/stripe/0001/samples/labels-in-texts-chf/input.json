@@ -1,0 +1,55 @@
+{
+  "template": "invoice/stripe/0001",
+  "currency": "CHF",
+  "accentColor": "#9f1239",
+  "invoiceNumber": "PW-0038",
+  "issueDate": "2027-03-12",
+  "dueDate": "2027-03-26",
+  "customFields": [
+    {
+      "name": "Date due",
+      "value": "see the contract"
+    },
+    {
+      "name": "Amount due",
+      "value": "CHF 72.30"
+    }
+  ],
+  "sellerName": "Bill to Example Services Ltd",
+  "sellerAddress": "Unit 6, Mill Yard\n27 Placeholder Lane\nExample Bridge\nSample Region 00000\nExample Country",
+  "sellerPhone": "+1 555-0142",
+  "sellerEmail": "orders@billto.example.com",
+  "clientName": "Ship to Sample Storage",
+  "clientAddress": "5 Description Road\nBack entrance\nTest Harbour 00000\nTest Country",
+  "shipTo": "Sample Storage, Bill to desk\nGate 4",
+  "memo": "CHF 72.30 due March 30, 2027\nPay online\nDescription Qty Unit price Amount",
+  "items": [
+    {
+      "description": "Subtotal",
+      "unitCost": "14.35",
+      "quantity": "12"
+    },
+    {
+      "description": "Total excluding tax CHF 250.00, printed on forms with a carbon copy, in pads of 100 sheets, Qty\nQty 40, Unit price CHF 0.85, Amount CHF 34.00",
+      "unitCost": "0.85",
+      "quantity": "40"
+    },
+    {
+      "description": "Discount (CHF 5.00 off)",
+      "unitCost": "-5",
+      "quantity": "1"
+    },
+    {
+      "description": "Page 1 of 1",
+      "unitCost": "6.05",
+      "quantity": "18"
+    }
+  ],
+  "discountName": "Total",
+  "discount": "15.50",
+  "taxName": "Subtotal",
+  "taxRate": "8.1",
+  "footer": "Amount due CHF 72.30\nTotal CHF 72.30 is the smallest order that we accept.\nPay CHF 72.30 with a bank transfer\nBank name: see below.",
+  "bankName": "Account number Example Bank",
+  "accountNumber": "000000000038"
+}

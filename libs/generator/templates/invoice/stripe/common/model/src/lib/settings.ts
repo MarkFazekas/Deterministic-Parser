@@ -7,6 +7,9 @@ import * as z from 'zod';
  */
 const roundingSchema = z.enum(['per-line', 'at-end'], { error: 'Must be "per-line" or "at-end"' });
 
+/** What the document is for. */
+const kindSchema = z.enum(['invoice', 'receipt'], { error: 'Must be "invoice" or "receipt"' });
+
 /** How the payment to the bank account is explained. */
 const bankInstructionsSchema = z.enum(['bank-transfer', 'ach'], { error: 'Must be "bank-transfer" or "ach"' });
 
@@ -18,6 +21,11 @@ const switchSchema = z.boolean({ error: 'Must be true or false, without quotes' 
 /** The settings of every version of the template; one that is left out starts as in most originals. */
 export const settingsSchema = z.strictObject(
   {
+    kind: kindSchema.default('invoice').meta({
+      description:
+        '"invoice" asks for a payment: it prints the issue date, the due date and "Pay online". "receipt" confirms one: ' +
+        'it prints the fields receiptNumber, paidDate, paymentMethod and closingNote instead.',
+    }),
     rounding: roundingSchema.default('per-line').meta({
       description:
         'How amounts are rounded, always half away from zero. "per-line" rounds each line and the tax, then adds the ' +
@@ -49,6 +57,9 @@ export const settingsSchema = z.strictObject(
   },
   { error: 'Must be settings in curly brackets, such as { "payOnline": false }' },
 );
+
+/** What the document is for. */
+export type Kind = z.output<typeof kindSchema>;
 
 /** How amounts are rounded. */
 export type Rounding = z.output<typeof roundingSchema>;

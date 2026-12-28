@@ -21,7 +21,7 @@ describe('decideScope', () => {
     expect(decideScope([], ['parser'])).toStrictEqual({
       typescript: [],
       python: [],
-      skip: ['typescript', 'python', 'cli-e2e', 'ui-e2e', 'parser-ui-e2e'],
+      skip: ['typescript', 'python', 'python-coverage', 'cli-e2e', 'ui-e2e', 'parser-ui-e2e'],
     });
   });
 
@@ -31,7 +31,7 @@ describe('decideScope', () => {
     expect(decideScope(affected, ['parser'])).toStrictEqual({
       typescript: ['generator-core', 'generator-cli-e2e', 'generator-ui-e2e'],
       python: [],
-      skip: ['python', 'parser-ui-e2e'],
+      skip: ['python', 'python-coverage', 'parser-ui-e2e'],
     });
   });
 
@@ -44,20 +44,23 @@ describe('decideScope', () => {
   });
 });
 
-/** Stands in for git and Nx: `a` is changed, `known.lock` is an input of `parser`, and there are three projects. */
+const register = 'libs/generator/core/src/lib/templates.ts';
+const templateFile = 'libs/generator/templates/invoice/shop/0001/model/src/index.ts';
+const otherTemplateFile = 'libs/generator/templates/invoice/other/0001/model/src/index.ts';
+
+/** Stands in for git and Nx. `a` is affected, `known.lock` is an input of `parser`, and `core` of the CLI tests. */
 function answer(...changedFiles: string[]): Run {
-  return (program, options) => {
-    if (program === 'git') {
-      return changedFiles.map((file) => `${file}\0`).join('');
-    }
-    if (options.includes('--files')) {
-      return options.includes('known.lock') ? '["parser"]' : '[]';
-    }
-    if (options.includes('--projects')) {
-      return '["parser"]';
-    }
-    return options.includes('--affected') ? '["a"]' : '["a","b","parser"]';
-  };
+  const outputs: [string, string][] = [
+    ['--name-only', changedFiles.map((file) => `${file}\0`).join('')],
+    ['--unified=0', '--- a/list.ts\n+++ b/list.ts\n@@ -1 +1 @@\n-  shop0001,\n+  shop0002,\n'],
+    ['ls-files', [templateFile, otherTemplateFile].join('\0')],
+    ['--projects', '["parser"]'],
+    ['known.lock', '["parser"]'],
+    ['libs/core/index.ts', '["generator-cli-e2e"]'],
+    ['--files', '[]'],
+    ['--affected', '["a"]'],
+  ];
+  return (_, options) => outputs.find(([option]) => options.includes(option))?.[1] ?? '["a","b","parser"]';
 }
 
 describe('readScope', () => {
@@ -70,9 +73,22 @@ describe('readScope', () => {
   it.each([
     ['a file is unknown', 'base'],
     ['there is nothing to compare with', ''],
-  ])('takes every project when %s', (_, base) => {
-    const { typescript, python } = readScope(base, ['libs/a'], answer('libs/a/index.ts', 'new.config.ts'));
+  ])('takes every project and test when %s', (_, base) => {
+    const scope = readScope(base, ['libs/a'], answer('libs/a/index.ts', 'new.config.ts'));
 
-    expect({ typescript, python }).toStrictEqual({ typescript: ['a', 'b'], python: ['parser'] });
+    expect(scope).toMatchObject({ typescript: ['a', 'b'], python: ['parser'], skippedTests: '' });
+  });
+
+  it('leaves out the tests of the other templates when only one changed, also in the register', () => {
+    const { skippedTests } = readScope('base', ['libs'], answer(templateFile, register, 'README.md'));
+
+    expect('samples.spec.ts invoice/other/0001/samples/standard').toMatch(new RegExp(skippedTests));
+    expect('samples.spec.ts invoice/shop/0001/samples/standard').not.toMatch(new RegExp(skippedTests));
+  });
+
+  it('leaves out no test when the tests depend on another changed file', () => {
+    const { skippedTests } = readScope('base', ['libs'], answer(templateFile, 'libs/core/index.ts'));
+
+    expect(skippedTests).toBe('');
   });
 });

@@ -1,7 +1,7 @@
-<div class="page">
+<div class="page{% if closingNote != blank %} with-closing-note{% endif %}">
   <header class="header">
     <div>
-      <h1>Invoice</h1>
+      <h1>{{ heading }}</h1>
       {%- if details.size > 0 %}
       <dl class="entries details">
         {%- for detail in details %}
@@ -101,7 +101,7 @@
       {%- for line in totals %}
       <div><dt>{{ line.name }}</dt><dd>{{ line.value }}</dd></div>
       {%- endfor %}
-      <div class="amount-due"><dt>Amount due</dt><dd>{{ amountDue }}</dd></div>
+      <div class="amount-due"><dt>{{ totalLabel }}</dt><dd>{{ amountDue }}</dd></div>
     </dl>
   </main>
   {%- if footer != blank %}
@@ -109,6 +109,29 @@
   {%- endif %}
   {%- if hasTaxColumn %}
   <p class="note">[1] {{ reverseChargeText }}</p>
+  {%- endif %}
+  {%- if hasPaymentHistory %}
+  <section class="payments">
+    <h2>Payment history</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Payment method</th>
+          <th scope="col">Date</th>
+          <th scope="col">Amount paid</th>
+          <th scope="col">Receipt number</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ paymentMethod }}</td>
+          <td>{{ paidDate }}</td>
+          <td>{{ amountDue }}</td>
+          <td>{{ receiptNumber }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
   {%- endif %}
   {%- if bankAccount.size > 0 %}
   <section class="bank">
@@ -126,9 +149,14 @@
     </dl>
   </section>
   {%- endif %}
+  {%- if closingNote != blank %}
+  <p class="closing-note">{{ closingNote }}</p>
+  {%- endif %}
 </div>
 <svg class="bar" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="1" fill="{{ accentColor }}"/></svg>
+{%- if closingNote == blank %}
 <div class="line"></div>
+{%- endif %}
 {%- if reference != blank %}
 <p class="reference">{{ reference }}</p>
 {%- endif %}

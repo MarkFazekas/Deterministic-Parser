@@ -1,0 +1,115 @@
+<h1 class="title">Purchase confirmed receipt</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">Seller</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="The school or shop"
+          important="receipts"
+          [label]="labels.sellerName"
+          [field]="form.sellerName"
+        />
+        <gen-input-field kind="email" [label]="labels.sellerEmail" [field]="form.sellerEmail" />
+        <gen-logo-field hint="Prints at the top left." [field]="form.logo" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="With the company behind it"
+          kind="lines"
+          [label]="labels.sellerAddress"
+          [field]="form.sellerAddress"
+        />
+        <gen-input-field [label]="labels.sellerTaxNumber" [field]="form.sellerTaxNumber" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="buyer-heading">
+    <h2 id="buyer-heading" class="heading">Buyer</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="receipts" [label]="labels.customerName" [field]="form.customerName" />
+        <gen-input-field kind="email" [label]="labels.customerEmail" [field]="form.customerEmail" />
+      </div>
+      <gen-input-field
+        hint="With the company and its tax number, if there is one"
+        kind="lines"
+        [label]="labels.customerAddress"
+        [field]="form.customerAddress"
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="purchase-heading">
+    <h2 id="purchase-heading" class="heading">Purchase</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="receipts" [label]="labels.invoiceNumber" [field]="form.invoiceNumber" />
+        <gen-input-field
+          important="receipts"
+          kind="date"
+          [label]="labels.purchaseDate"
+          [field]="form.purchaseDate"
+          [hint]="describeDate(form.purchaseDate().value(), purchaseDate())"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field [label]="labels.transactionNumber" [field]="form.transactionNumber" />
+        <gen-input-field hint="Such as “PayPal”" [label]="labels.paymentMethod" [field]="form.paymentMethod" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="product-heading">
+    <h2 id="product-heading" class="heading">Product</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="receipts" [label]="labels.productName" [field]="form.productName" />
+        <gen-logo-field hint="Prints before the name." name="product picture" [field]="form.productImage" />
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+        <gen-input-field
+          important="receipts"
+          kind="number"
+          [label]="labels.price"
+          [field]="form.price"
+          [unit]="form.currency().value()"
+        />
+        <gen-input-field
+          hint="Leave it empty for a discount in percent"
+          kind="number"
+          [label]="labels.discount"
+          [field]="form.discount"
+          [unit]="form.currency().value()"
+        />
+        <gen-input-field
+          hint="Instead of an amount"
+          kind="number"
+          unit="%"
+          [label]="labels.discountRate"
+          [field]="form.discountRate"
+        />
+        <gen-input-field hint="Prints beside the discount" [label]="labels.couponCode" [field]="form.couponCode" />
+        <gen-input-field
+          hint="Such as “once” or “forever”, after the discount"
+          [label]="labels.couponDuration"
+          [field]="form.couponDuration"
+        />
+        <gen-input-field
+          hint="Applies after the discount. Without it there is no line for the tax."
+          kind="number"
+          unit="%"
+          [label]="labels.taxRate"
+          [field]="form.taxRate"
+        />
+      </div>
+      <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="receipts" [form]="form" [missing]="missing()" />
+  </section>
+</form>

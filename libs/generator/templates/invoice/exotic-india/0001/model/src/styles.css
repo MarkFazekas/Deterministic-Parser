@@ -1,0 +1,179 @@
+/* Measured in the original, a web page with whole pixels of 0.75pt, so most lengths are multiples of that. */
+
+@page {
+  size: a4;
+  margin: 28.5pt 0;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font:
+    9.75pt/15pt 'Open Sans',
+    sans-serif;
+  font-variant-ligatures: none;
+  color: #363636;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+main {
+  width: 405pt;
+  margin-left: 95.6pt;
+}
+
+p {
+  white-space: pre-wrap;
+}
+
+header {
+  color: #181818;
+  text-align: center;
+}
+
+.logo {
+  height: 30.75pt;
+  margin-top: 37.5pt;
+}
+
+.logo img {
+  display: block;
+  width: 150pt;
+  height: 100%;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+h1 {
+  margin: 36.75pt 0 24pt;
+  font:
+    700 18pt/24pt 'Invoice Title',
+    serif;
+  color: #494747;
+}
+
+.greeting {
+  min-height: 15pt;
+  margin-bottom: 10.5pt;
+}
+
+.number {
+  margin-top: 37.5pt;
+  font-size: 10.5pt;
+  font-weight: 600;
+  line-height: 14.25pt;
+  color: #363636;
+  letter-spacing: 0.75pt;
+}
+
+.date {
+  min-height: 13.5pt;
+  line-height: 13.5pt;
+  color: #4c4c4c;
+}
+
+/* A heading stays with the text below it. */
+h2 {
+  font-size: 9.75pt;
+  break-after: avoid;
+}
+
+main > h2 {
+  padding-bottom: 9.75pt;
+  margin-top: 38.25pt;
+  font-weight: 600;
+  line-height: 13.5pt;
+  color: #4c4c4c;
+  letter-spacing: 0.75pt;
+  border-bottom: 0.75pt solid #eee;
+}
+
+table {
+  width: 100%;
+  border-spacing: 0;
+}
+
+/* Rows, totals and addresses move to the next page as a whole; only what is taller than a page is split. */
+tr,
+.totals,
+.addresses {
+  break-inside: avoid;
+}
+
+td {
+  padding: 15pt 0 22.5pt;
+  font-size: 10.5pt;
+  vertical-align: top;
+  border-bottom: 0.75pt solid #eee;
+}
+
+/* As wide as the lines of the original are; a very long amount takes its space from the name. */
+td:first-child {
+  width: 285.75pt;
+}
+
+td:last-child {
+  padding-left: 10pt;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.name,
+dt {
+  font-weight: 700;
+}
+
+.details {
+  margin-top: 3.75pt;
+  font-size: 9pt;
+  line-height: 12pt;
+  color: #4c4c4c;
+}
+
+.totals {
+  padding: 15pt 0 33.75pt;
+  font-size: 10.5pt;
+}
+
+.totals div {
+  display: flex;
+  gap: 10pt;
+  justify-content: space-between;
+}
+
+.totals div + div {
+  margin-top: 7.5pt;
+}
+
+dt {
+  flex: none;
+}
+
+dd {
+  text-align: right;
+}
+
+.addresses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20pt;
+  padding: 18pt 0 18.75pt;
+  border: 0.75pt solid #eee;
+  border-width: 0.75pt 0;
+}
+
+.addresses div:last-child {
+  text-align: right;
+}
+
+.addresses h2 {
+  margin-bottom: 7.5pt;
+  color: #232323;
+  letter-spacing: 0.05em;
+}

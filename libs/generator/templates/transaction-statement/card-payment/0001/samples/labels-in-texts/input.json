@@ -1,0 +1,26 @@
+{
+  "template": "transaction-statement/card-payment/0001",
+  "currency": "CHF",
+  "bankName": "CHF Statement Example Bank",
+  "generatedDate": "2027-01-18",
+  "accountHolder": "Transaction Description Sample",
+  "address": "IBAN Hall, entrance B, behind the Account Number Building, near BIC Square\nValue date Street 5, Dec 5, 2026\nBIC 00000\nAccount Number 12\nExample Town",
+  "county": "Money out 72.30 CHF",
+  "iban": "GB21TEST00000012345678",
+  "bic": "TESTGB21",
+  "valueDate": "2027-01-15",
+  "merchant": "Card: Money out 48.20 CHF, Authorization code: none, To: Example Kiosk 7",
+  "amount": "48.2",
+  "paidTo": "Card: EXAMPLE KIOSK, Value date Jan 14, 2027, Authorization code: 000000",
+  "authorizationCode": "To: K7",
+  "contacts": [
+    {
+      "title": "Transaction"
+    },
+    {
+      "title": "Generated on request",
+      "detail": "Page 1 of 1"
+    }
+  ],
+  "legalText": "Page 2 of 3 of the terms is at [help.example.com].\n© 2025 Example Bank. Value date, description and money out are explained there.\nMoney out 72.30 CHF"
+}

@@ -1,5 +1,7 @@
 import path from 'node:path';
 
+import { findTemplates, selectTests } from './template-tests.ts';
+
 /** What a pull request makes the CI check. */
 export interface CiScope {
   /** Projects of the job `typescript`. */
@@ -8,6 +10,8 @@ export interface CiScope {
   readonly python: readonly string[];
   /** Jobs that nothing in the change can affect. Every other job must succeed. */
   readonly skip: readonly string[];
+  /** A pattern for the end-to-end tests of the generator that nothing in the change can affect; empty for none. */
+  readonly skippedTests: string;
 }
 
 /** The end-to-end jobs, each with the project whose tests it runs. */
@@ -16,6 +20,9 @@ const endToEndJobs = {
   'ui-e2e': 'generator-ui-e2e',
   'parser-ui-e2e': 'parser-ui-e2e',
 } as const;
+
+/** The projects whose tests can be selected by template. */
+const generatorTests: ReadonlySet<string> = new Set(['generator-cli-e2e', 'generator-ui-e2e']);
 
 /** Files that no Nx project reads. The job `repository` checks them in every pull request. */
 const repositoryFiles = [
@@ -37,7 +44,10 @@ export function findUnownedFiles(files: readonly string[], projectRoots: readonl
 }
 
 /** Assigns the affected projects to the jobs and names the jobs that have nothing to do. */
-export function decideScope(affected: readonly string[], pythonProjects: readonly string[]): CiScope {
+export function decideScope(
+  affected: readonly string[],
+  pythonProjects: readonly string[],
+): Omit<CiScope, 'skippedTests'> {
   const python = affected.filter((project) => pythonProjects.includes(project));
   // The jobs of the browser tests build the site. Here it would build both apps for a change of one.
   const typescript = affected.filter((project) => !python.includes(project) && project !== 'site');
@@ -47,7 +57,7 @@ export function decideScope(affected: readonly string[], pythonProjects: readonl
     python,
     skip: [
       ...(typescript.length === 0 ? ['typescript'] : []),
-      ...(python.length === 0 ? ['python'] : []),
+      ...(python.length === 0 ? ['python', 'python-coverage'] : []),
       ...idleJobs.map(([job]) => job),
     ],
   };
@@ -58,15 +68,37 @@ export type Run = (program: string, options: readonly string[]) => string;
 
 /** Asks Nx what the change since a commit affects. Without a commit, everything counts as changed. */
 export function readScope(base: string, projectRoots: readonly string[], run: Run): CiScope {
-  const showProjects = (...options: string[]): string[] =>
-    JSON.parse(run('npx', ['nx', 'show', 'projects', '--json', ...options])) as string[];
-  const isUnknown = (file: string): boolean => showProjects('--affected', '--files', file).length === 0;
-
   // Without renames, so that the old place of a moved file counts too.
   const diff = base === '' ? '' : run('git', ['diff', '--name-only', '--no-renames', '-z', base, 'HEAD']);
-  const unownedFiles = findUnownedFiles(diff.split('\0').filter(Boolean), projectRoots);
+  const changedFiles = diff.split('\0').filter(Boolean);
+  const unownedFiles = findUnownedFiles(changedFiles, projectRoots);
   // Nobody can say what a file affects that neither Nx nor this script knows.
-  const isEverything = base === '' || unownedFiles.some((file) => isUnknown(file));
-  const affected = isEverything ? showProjects() : showProjects('--affected', '--base', base, '--head', 'HEAD');
-  return decideScope(affected, showProjects('--projects', 'tag:type:python'));
+  const isEverything = base === '' || unownedFiles.some((file) => showAffected(run, [file]).length === 0);
+  const affected = isEverything ? showProjects(run) : showProjects(run, '--affected', '--base', base, '--head', 'HEAD');
+  return {
+    ...decideScope(affected, showProjects(run, '--projects', 'tag:type:python')),
+    skippedTests: isEverything ? '' : findSkippedTests(base, changedFiles, run),
+  };
+}
+
+function findSkippedTests(base: string, changedFiles: readonly string[], run: Run): string {
+  const files = run('git', ['ls-files', '-z']).split('\0');
+  const { sharedFiles, skippedTests } = selectTests(findTemplates([...files, ...changedFiles]), changedFiles, (file) =>
+    readChangedLines(run('git', ['diff', '--unified=0', '--no-renames', base, 'HEAD', '--', file])),
+  );
+  return showAffected(run, sharedFiles).some((project) => generatorTests.has(project)) ? '' : skippedTests;
+}
+
+function showProjects(run: Run, ...options: string[]): string[] {
+  return JSON.parse(run('npx', ['nx', 'show', 'projects', '--json', ...options])) as string[];
+}
+
+function showAffected(run: Run, files: readonly string[]): string[] {
+  return files.length === 0 ? [] : showProjects(run, '--affected', '--files', files.join(','));
+}
+
+/** The added and removed lines of a diff, without its header. */
+function readChangedLines(diff: string): string[] {
+  const lines = diff.slice(diff.indexOf('\n@@')).split('\n');
+  return lines.filter((line) => /^[+-]/.test(line)).map((line) => line.slice(1));
 }

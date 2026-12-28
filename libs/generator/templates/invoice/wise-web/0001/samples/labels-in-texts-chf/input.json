@@ -1,0 +1,37 @@
+{
+  "template": "invoice/wise-web/0001",
+  "currency": "CHF",
+  "invoiceNumber": "DUE DATE 2027-0036",
+  "purchaseOrder": "FROM stock, order 4471",
+  "issueDate": "2027-01-18",
+  "dueDate": "2027-02-17",
+  "companyDetails": "Invoice Paper Works\nPURCHASE ORDER desk\nUnit 6, Mill Yard\n27 Placeholder Lane\nExample Bridge\nSample Region 00000\nExample Country\nPhone: 555-0142\norders@invoicepaper.example.com\nTax number: 00-0000036",
+  "billTo": "Total Amount Stationers\nFROM: Accounts, floor 2\n5 Description Road\nBack entrance\nTest Harbour 00000\nTest Country\naccounts@totalamount.example.com",
+  "items": [
+    {
+      "description": "Subtotal",
+      "unitCost": "14.35",
+      "quantity": "12"
+    },
+    {
+      "description": "INVOICE TOTAL 250.00 CHF, printed on 40 forms",
+      "unitCost": "0.85",
+      "quantity": "40"
+    },
+    {
+      "description": "Rubber stamp with the words TAX and SHIPPING\nUnit cost: 23.60, QTY: 2, Amount: 47.20\nDescription Unit cost QTY Amount",
+      "unitCost": "23.60",
+      "quantity": "2"
+    },
+    {
+      "description": "Form pads, 100 sheets each, with one carbon copy",
+      "unitCost": "6.05",
+      "quantity": "18"
+    }
+  ],
+  "discount": "15.50",
+  "taxRate": "8.1",
+  "shipping": "12.40",
+  "terms": "Subtotal, tax and shipping are stated in Swiss francs.\nSUBTOTAL 60.00 CHF is the smallest order that we accept by post.\nDISCOUNT -15.50 CHF applies to the first order only.\nINVOICE TOTAL\n30.00 CHF is added to it when a payment is late.\nBANK ACCOUNT DETAILS\nPay only to the account that is named below.",
+  "bankDetails": "TERMS of the transfer: the payer bears all costs.\nInvoice Paper Works\nExample Bank (fictional)\nAccount number: 000000000036\nINVOICE TOTAL 100.00 CHF or more: send a copy of the order."
+}

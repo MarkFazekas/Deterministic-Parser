@@ -6,13 +6,13 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Label, SchemaError
 from deterministic_parser.schemas.currencies import find_currency
-from deterministic_parser.schemas.invoice.wise_web.v0001.amounts import (
+from deterministic_parser.schemas.invoice.wise_web.v0001.sums import Sums, count_decimals
+from deterministic_parser.schemas.money import (
     Money,
     parse_money,
     parse_number,
     parse_percentage,
 )
-from deterministic_parser.schemas.invoice.wise_web.v0001.sums import Sums, count_decimals
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -43,6 +43,10 @@ USUAL_DECIMALS = 2
 
 # A label and an amount.
 ROW_PARTS = 2
+# In units of the font size: 56 mm for text of 10 points.
+TOTALS_WIDTH = 15.9
+EDGE_TOLERANCE = 0.5
+NO_TOTAL = "The total is missing"
 
 # The field that each row is, or nothing where that is not known.
 Names = tuple[str | None, ...]
@@ -83,26 +87,58 @@ class Total(NamedTuple):
         return find_currency(self.money.symbol)
 
 
-def is_above_totals(table: Table, line: Text) -> bool:
-    """Tells whether a line belongs to the items: in the totals, an amount with a currency stands beside a label."""
-    cells = table.take_right_side(line).cells
+class Closing(NamedTuple):
+    """The lines below the items, with the terms on the left and the totals on the right."""
+
+    table: Table
+    lines: Sequence[Text]
+    # The left edge of the labels of the totals. The terms always end before it.
+    edge: float
+
+    def take_left_side(self, line: Text) -> Text:
+        """Returns what is left of the totals, such as the terms."""
+        return line.take_column(right=self.edge)
+
+    def take_right_side(self, line: Text) -> Text:
+        """Returns the part of a line that belongs to the totals."""
+        return line.take_column(left=self.edge)
+
+
+def split_lines(table: Table, lines: Sequence[Text]) -> tuple[Sequence[Text], Closing]:
+    """Separates the lines of the items from those below them, which start with the first row of the totals."""
+    for index, line in enumerate(lines):
+        label = _find_first_label(table, line)
+        if label:
+            closing = Closing(table, lines[index:], label.left)
+            return lines[:index], closing
+    raise SchemaError(NO_TOTAL)
+
+
+def _find_first_label(table: Table, line: Text) -> Text | None:
+    """Finds the label in the first row of the totals: beside it stands an amount with a currency.
+
+    The totals are as wide as this however narrow or wide the page is, or wider if an amount needs it. The columns of
+    the table change with the page, so a label can start left or right of the end of the unit costs.
+    """
+    usual_edge = table.header.right - (TOTALS_WIDTH + EDGE_TOLERANCE) * table.size
+    cells = line.take_column(left=min(usual_edge, table.unit_cost.right)).cells
     if len(cells) != ROW_PARTS:
-        return True
+        return None
     label, amount = cells
     is_item = parse_number(label.text) is not None
-    return is_item or parse_money(amount.text) is None
+    return None if is_item or parse_money(amount.text) is None else label
 
 
-def find_total(lines: Sequence[Text], table: Table) -> Total:
+def find_total(closing: Closing) -> Total:
     """Finds the total: an amount alone on its line, below a label that is also alone. Both end where the table ends."""
-    sides = enumerate(map(table.take_right_side, lines))
+    table = closing.table
+    sides = enumerate(map(closing.take_right_side, closing.lines))
     filled = [(index, side) for index, side in sides if side]
     for (_, label), (index, amount) in pairwise(filled):
         money = parse_money(amount.text)
         if money and _is_alone(label, table) and _is_alone(amount, table):
             return Total(index, label, amount, money)
-    message = "The total is missing"
-    raise SchemaError(message)
+    raise SchemaError(NO_TOTAL)
 
 
 def read_totals(document: Document, rows: Sequence[Row], total: Total, items: Sequence[ItemAmounts]) -> None:
@@ -124,9 +160,9 @@ def read_totals(document: Document, rows: Sequence[Row], total: Total, items: Se
         document.warn("amounts_do_not_add_up", mistake)
 
 
-def find_rows(lines: Sequence[Text], total: Total, table: Table) -> list[Row]:
+def find_rows(closing: Closing, total: Total) -> list[Row]:
     """Finds the rows above the total whose amounts are understood."""
-    sides = map(table.take_right_side, lines[: total.line_count])
+    sides = map(closing.take_right_side, closing.lines[: total.line_count])
     rows = (_understand(side.cells, total.currency) for side in sides)
     return list(filter(None, rows))
 

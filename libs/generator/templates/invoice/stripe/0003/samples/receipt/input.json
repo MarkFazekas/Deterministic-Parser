@@ -1,0 +1,26 @@
+{
+  "template": "invoice/stripe/0003",
+  "currency": "USD",
+  "settings": {
+    "kind": "receipt"
+  },
+  "accentColor": "#0e7490",
+  "invoiceNumber": "RC4N63LP-0009",
+  "receiptNumber": "0000-0014",
+  "paidDate": "2027-03-12",
+  "paymentMethod": "Visa - 0000",
+  "closingNote": "The plan goes on until you end it.\nEnd it in your account.",
+  "sellerName": "Brightwater Widgets LLC",
+  "sellerAddress": "14 Example Street\nSample City",
+  "sellerEmail": "billing@brightwater.example.com",
+  "clientName": "Northfield Test Industries Inc.",
+  "clientEmail": "accounts@northfield.example.com",
+  "items": [
+    {
+      "description": "Light service, monthly\nMar 12–Apr 12, 2027",
+      "unitCost": "32.45",
+      "quantity": "2"
+    }
+  ],
+  "reverseCharge": true
+}
