@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { type InvoiceDraft, reviewInvoice, reviewLogo, wiseWeb0001 } from '../index';
+import { type InvoiceDraft, reviewInvoice, wiseWeb0001 } from '../index';
 
 const draft: InvoiceDraft = {
   template: 'invoice/wise-web/0001',
@@ -61,15 +61,5 @@ describe('reviewInvoice', () => {
     expect(problemsOf({ items: [{ unitCost: '1,000', quantity: '1' }] })).toStrictEqual([
       expect.stringMatching(/^items\.0\.unitCost: Must be a number/),
     ]);
-  });
-});
-
-describe('reviewLogo', () => {
-  it('says only of a wrong image what is wrong', () => {
-    // The smallest PNG file: one transparent pixel.
-    const pixel = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
-
-    expect(reviewLogo(`data:image/png;base64,${pixel}`)).toBeUndefined();
-    expect(reviewLogo('data:image/svg+xml;base64,PHN2Zy8+')).toContain('Must be a PNG or JPEG image');
   });
 });

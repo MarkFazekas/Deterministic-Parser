@@ -27,12 +27,17 @@
       "@generator/core": ["./libs/generator/core/src/index.ts"],
       "@generator/core/check-document": ["./libs/generator/core/src/lib/check-document.ts"],
       "@generator/core/fill-template": ["./libs/generator/core/src/lib/fill-template.ts"],
+      "@generator/form": ["./libs/generator/form/src/index.ts"],
+      "@generator/form/testing": ["./libs/generator/form/src/testing.ts"],
       "@generator/invoice-wise-classic-0001-banner/wise-logo.svg": [
         "./libs/generator/templates/invoice/wise-classic/0001/model/src/banner/wise-logo.svg",
         "./libs/generator/templates/invoice/wise-classic/0001/model/src/banner/no-logo.svg"
       ],
       "@generator/invoice-wise-classic-0001-model": [
         "./libs/generator/templates/invoice/wise-classic/0001/model/src/index.ts"
+      ],
+      "@generator/invoice-wise-classic-0001-page": [
+        "./libs/generator/templates/invoice/wise-classic/0001/page/src/index.ts"
       ],
       "@generator/invoice-wise-web-0001-model": ["./libs/generator/templates/invoice/wise-web/0001/model/src/index.ts"],
       "@generator/invoice-wise-web-0001-page": ["./libs/generator/templates/invoice/wise-web/0001/page/src/index.ts"],

@@ -1,0 +1,140 @@
+<h1 class="title">Wise Classic invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="invoice-heading">
+    <h2 id="invoice-heading" class="heading">Invoice</h2>
+    <div class="fields">
+      <gen-input-field [label]="labels.invoiceNumber" [field]="form.invoiceNumber" [important]="true" />
+      <gen-input-field
+        kind="date"
+        [label]="labels.issueDate"
+        [field]="form.issueDate"
+        [hint]="printedDate() && `Prints as ${printedDate()}`"
+      />
+      <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+      <gen-logo-field hint="Prints at the top right." [field]="form.logo" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">From</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Your company, or you"
+          [label]="labels.sellerName"
+          [field]="form.sellerName"
+          [important]="true"
+        />
+        <gen-input-field kind="lines" [label]="labels.sellerAddress" [field]="form.sellerAddress" />
+      </div>
+      <div class="column">
+        <gen-input-field kind="tel" [label]="labels.sellerPhone" [field]="form.sellerPhone" />
+        <gen-input-field kind="email" [label]="labels.sellerEmail" [field]="form.sellerEmail" />
+        <gen-input-field kind="url" [label]="labels.sellerWebsite" [field]="form.sellerWebsite" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="client-heading">
+    <h2 id="client-heading" class="heading">Billed to</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field [label]="labels.clientName" [field]="form.clientName" [important]="true" />
+        <gen-input-field kind="lines" [label]="labels.clientAddress" [field]="form.clientAddress" />
+      </div>
+      <gen-input-field kind="tel" [label]="labels.clientPhone" [field]="form.clientPhone" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <gen-items-editor [items]="form.items" [labels]="itemLabels" [printed]="amounts().items" />
+  </section>
+
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">Totals</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          kind="number"
+          [label]="labels.discount"
+          [field]="form.discount"
+          [unit]="form.currency().value()"
+        />
+        <gen-input-field
+          hint="Applies after the discount"
+          kind="number"
+          unit="%"
+          [label]="labels.taxRate"
+          [field]="form.taxRate"
+        />
+      </div>
+      <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="payment-heading">
+    <h2 id="payment-heading" class="heading">Payment</h2>
+    <div class="fields">
+      <gen-input-field kind="lines" [label]="labels.terms" [field]="form.terms" />
+      <div class="column">
+        <gen-input-field [label]="labels.accountHolder" [field]="form.accountHolder" />
+        <gen-input-field [label]="labels.accountNumber" [field]="form.accountNumber" [important]="isBankMissing()" />
+        <gen-input-field
+          hint="Only for a bank in the USA"
+          [label]="labels.abaRoutingNumber"
+          [field]="form.abaRoutingNumber"
+        />
+        <gen-input-field
+          hint="Only for a bank in the USA"
+          [label]="labels.wireRoutingNumber"
+          [field]="form.wireRoutingNumber"
+        />
+        <gen-input-field
+          hint="Such as the bank, IBAN and BIC"
+          kind="lines"
+          [label]="labels.otherBankDetails"
+          [field]="form.otherBankDetails"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="settings-heading">
+    <h2 id="settings-heading" class="heading">Settings</h2>
+    <div class="fields">
+      <mat-form-field>
+        <mat-label>{{ labels['settings.rounding'] }}</mat-label>
+        <select matNativeControl [formField]="form.settings.rounding">
+          @for (choice of roundingChoices; track choice[0]) {
+          <option [value]="choice[0]">{{ choice[1].label }}</option>
+          }
+        </select>
+        <mat-hint>{{ roundingHint() }}</mat-hint>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ labels['settings.dateFormat'] }}</mat-label>
+        <select matNativeControl [formField]="form.settings.dateFormat">
+          @for (choice of dateFormatChoices; track choice[0]) {
+          <option [value]="choice[0]">{{ choice[1] }}</option>
+          }
+        </select>
+        @if (printedDate()) {
+        <mat-hint>Prints as {{ printedDate() }}</mat-hint>
+        }
+      </mat-form-field>
+      <div class="banner">
+        <mat-checkbox aria-describedby="banner-hint" [formField]="form.settings.banner">
+          {{ labels['settings.banner'] }}
+        </mat-checkbox>
+        <p id="banner-hint" class="banner-hint">“Send money abroad with Wise.”, at the bottom of every page</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points [form]="form" [missing]="missing()" />
+  </section>
+</form>

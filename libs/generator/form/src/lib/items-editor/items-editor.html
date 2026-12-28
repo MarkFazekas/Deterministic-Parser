@@ -1,0 +1,95 @@
+<ol class="items" cdkDropList cdkDropListLockAxis="y" (cdkDropListDropped)="drop($event)">
+  @for (item of items(); track item) {
+  <!-- In the place of the removed item, just before the row that gets the focus. -->
+  @if (removed(); as last) { @if (last.index === $index) {
+  <ng-container [ngTemplateOutlet]="undo" [ngTemplateOutletContext]="{ last }" />
+  } }
+  <li class="item" cdkDrag [cdkDragData]="moveButton" [cdkDragDisabled]="$count === 1">
+    <div class="row" role="group" [attr.aria-label]="`Item ${$index + 1}`">
+      <button
+        #moveButton="matButton"
+        matIconButton
+        cdkDragHandle
+        class="handle"
+        type="button"
+        [attr.aria-label]="`Move item ${$index + 1}`"
+        [disabled]="$count === 1"
+        [matMenuTriggerFor]="moveMenu"
+        [matMenuTriggerData]="{ index: $index, moveButton }"
+      >
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" />
+        </svg>
+      </button>
+      <gen-input-field
+        class="description"
+        kind="lines"
+        [label]="labels().description"
+        [field]="item.description"
+        [compact]="true"
+      />
+      <gen-input-field
+        class="unit-cost"
+        kind="number"
+        [label]="labels().unitCost"
+        [field]="item.unitCost"
+        (keydown.enter)="goToNext($index)"
+      />
+      <gen-input-field
+        class="quantity"
+        kind="number"
+        [label]="labels().quantity"
+        [field]="item.quantity"
+        (keydown.enter)="goToNext($index)"
+      />
+      <p class="amount">
+        <span class="amount-label">Amount</span>
+        <span class="amount-value">{{ rowAmounts()[$index] || '–' }}</span>
+      </p>
+      <button
+        matIconButton
+        class="remove"
+        type="button"
+        [attr.aria-label]="`Remove item ${$index + 1}`"
+        (click)="remove($index)"
+      >
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5" />
+        </svg>
+      </button>
+    </div>
+  </li>
+  } @if (removed(); as last) { @if (last.index >= items().length) {
+  <ng-container [ngTemplateOutlet]="undo" [ngTemplateOutletContext]="{ last }" />
+  } }
+</ol>
+
+<ng-template #undo let-last="last">
+  <li class="removed">
+    <span>Item {{ last.index + 1 }} removed</span>
+    <button matButton type="button" [attr.aria-label]="`Undo removing item ${last.index + 1}`" (click)="restore(last)">
+      Undo
+    </button>
+  </li>
+</ng-template>
+
+<div class="footer">
+  <button matButton="tonal" type="button" (click)="add()">Add item</button>
+  <p class="tip">Press Enter in a cost or quantity to go to the next item.</p>
+</div>
+
+<mat-menu #moveMenu="matMenu">
+  <ng-template matMenuContent let-moveButton="moveButton" let-index="index">
+    <button mat-menu-item type="button" [disabled]="index === 0" (click)="move(index, index - 1, moveButton)">
+      Move up
+    </button>
+    <button
+      mat-menu-item
+      type="button"
+      [disabled]="index === items().length - 1"
+      (click)="move(index, index + 1, moveButton)"
+    >
+      Move down
+    </button>
+  </ng-template>
+</mat-menu>

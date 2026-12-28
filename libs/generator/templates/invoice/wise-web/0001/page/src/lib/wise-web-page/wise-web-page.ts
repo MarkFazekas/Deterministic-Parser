@@ -2,18 +2,24 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { form, FormField, FormRoot, validateTree } from '@angular/forms/signals';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { MatFormField, MatHint, MatInput, MatLabel } from '@angular/material/input';
-import { type DateFormat, reviewInvoice, type Rounding } from '@generator/invoice-wise-web-0001-model';
+import {
+  CurrencyField,
+  findPath,
+  hasWrongNumber,
+  InputField,
+  isItemUsed,
+  ItemsEditor,
+  listUsedRows,
+  LogoField,
+  OpenPoints,
+  placeProblems,
+  Totals,
+} from '@generator/form';
+import { currencyCodes, type DateFormat, reviewInvoice, type Rounding } from '@generator/invoice-wise-web-0001-model';
 import type { FieldPath, TemplatePage } from '@generator/shared';
 
-import { CurrencyField } from '../currency-field/currency-field';
-import { createInvoice, fromDocument, isItemUsed, type SavedInvoice, toDocument } from '../invoice-data';
-import { InvoiceField } from '../invoice-field/invoice-field';
-import { InvoiceTotals } from '../invoice-totals/invoice-totals';
-import { ItemsEditor } from '../items-editor/items-editor';
+import { createInvoice, fromDocument, type SavedInvoice, toDocument } from '../invoice-data';
 import { labels } from '../labels';
-import { LogoField } from '../logo-field/logo-field';
-import { OpenPoints } from '../open-points/open-points';
-import { findField, findPath } from './find-field';
 
 const roundingChoices: Readonly<Record<Rounding, { readonly label: string; readonly hint: string }>> = {
   'match-wise': {
@@ -33,6 +39,9 @@ const dateFormatChoices: Readonly<Record<DateFormat, string>> = {
   'DD MMM YYYY': 'DD MMM YYYY, clear in every country',
 };
 
+/** The texts that nearly every invoice needs. */
+const importantTexts = ['invoiceNumber', 'companyDetails', 'billTo', 'bankDetails'] as const;
+
 /** The form of Invoice / Wise Web / 0001, with the amounts that the invoice will print. */
 @Component({
   selector: 'gen-wise-web-page',
@@ -40,8 +49,7 @@ const dateFormatChoices: Readonly<Record<DateFormat, string>> = {
     CurrencyField,
     FormField,
     FormRoot,
-    InvoiceField,
-    InvoiceTotals,
+    InputField,
     ItemsEditor,
     LogoField,
     MatFormField,
@@ -49,6 +57,7 @@ const dateFormatChoices: Readonly<Record<DateFormat, string>> = {
     MatInput,
     MatLabel,
     OpenPoints,
+    Totals,
   ],
   templateUrl: './wise-web-page.html',
   styleUrl: './wise-web-page.scss',
@@ -63,20 +72,11 @@ export class WiseWebPage implements TemplatePage {
   /** Without the logo, which has been checked when it was chosen and takes too long for every key press. */
   private readonly review = computed(() => reviewInvoice(toDocument({ ...this.invoice(), logo: '' })));
 
-  /** Row numbers of the items that are part of the document, in its order. */
-  private readonly usedRows = computed(() =>
-    this.invoice().items.flatMap((item, index) => (isItemUsed(item) ? index : [])),
-  );
-
   protected readonly form = form(
     this.invoice,
     (path) => {
       validateTree(path, ({ fieldTree }) =>
-        this.review().problems.map(({ path: problemPath, message }) => ({
-          kind: 'invoice',
-          message,
-          fieldTree: findField(fieldTree, problemPath, this.usedRows()),
-        })),
+        placeProblems(fieldTree, this.review().problems, listUsedRows(this.invoice().items)),
       );
     },
     { name: 'invoice' },
@@ -85,27 +85,40 @@ export class WiseWebPage implements TemplatePage {
   protected readonly amounts = computed(() => this.review().amounts);
   protected readonly dates = computed(() => this.review().dates);
 
-  private readonly wrongRows = computed(() =>
-    this.invoice().items.map((_, index) => {
-      const item = this.form.items[index];
-      return item !== undefined && (item.unitCost().invalid() || item.quantity().invalid());
-    }),
-  );
-
-  /** Empty for an unused item and for one with a wrong number, whose amount nobody knows. */
-  protected readonly itemAmounts = computed(() => {
-    const printed = this.amounts().items;
-    const usedRows = this.usedRows();
-    return this.wrongRows().map((isWrong, index) => (isWrong ? '' : (printed[usedRows.indexOf(index)]?.amount ?? '')));
+  protected readonly totals = computed(() => {
+    const { subtotal, discount, taxRate, tax, shipping, total } = this.amounts();
+    return [
+      { label: 'Subtotal', value: subtotal },
+      ...(discount === '' ? [] : [{ label: 'Discount', value: discount }]),
+      { label: `Tax (${taxRate})`, value: tax },
+      { label: 'Shipping', value: shipping },
+      { label: 'Invoice total', value: total },
+    ];
   });
 
-  protected readonly hasWrongNumber = computed(
+  /** Whether a number is wrong, so that the totals will still change. */
+  protected readonly arePreliminary = computed(
     () =>
-      this.wrongRows().includes(true) ||
+      hasWrongNumber(this.form.items) ||
       [this.form.discount, this.form.taxRate, this.form.shipping].some((field) => field().invalid()),
   );
 
+  protected readonly missing = computed(() => {
+    const invoice = this.invoice();
+    const texts = importantTexts
+      .filter((key) => invoice[key].trim() === '')
+      .map((key) => ({ label: labels[key], field: this.form[key] }));
+    const hasItems = invoice.items.some((item) => isItemUsed(item));
+    return hasItems ? texts : [...texts, { label: labels.items, field: this.form.items }];
+  });
+
   protected readonly labels = labels;
+  protected readonly itemLabels = {
+    description: labels['items[].description'],
+    unitCost: labels['items[].unitCost'],
+    quantity: labels['items[].quantity'],
+  };
+  protected readonly currencyCodes = currencyCodes;
   protected readonly roundingChoices = Object.entries(roundingChoices);
   protected readonly roundingHint = computed(() => roundingChoices[this.invoice().settings.rounding].hint);
   protected readonly dateFormatChoices = Object.entries(dateFormatChoices);

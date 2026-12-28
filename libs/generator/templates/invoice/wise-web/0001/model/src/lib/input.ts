@@ -1,4 +1,4 @@
-import { formatTemplateId, type TemplateId } from '@generator/shared';
+import { type FieldProblem, formatTemplateId, type TemplateId } from '@generator/shared';
 import { countDecimals, dateSchema, decimalSchema, logoSchema, textSchema } from '@generator/shared/model';
 import Big from 'big.js';
 import * as z from 'zod';
@@ -146,15 +146,8 @@ export const invoiceInputSchema = fieldsSchema
 /** A validated input document, with a default for each setting, text, number and list that was left out. */
 export type InvoiceInput = z.output<typeof invoiceInputSchema>;
 
-/** One reason why an input document is not valid. */
-export interface InvoiceProblem {
-  /** The keys and list positions that lead to the field. */
-  readonly path: readonly PropertyKey[];
-  readonly message: string;
-}
-
 /** Finds the amounts with more decimals than the currency has. */
-export function findPrecisionProblems(input: InvoiceInput): InvoiceProblem[] {
+export function findPrecisionProblems(input: InvoiceInput): FieldProblem[] {
   const { decimals } = getCurrency(input.currency);
   const message = `Must not have more than ${String(decimals)} decimals, like every amount in ${input.currency}`;
   return (['discount', 'shipping'] as const)
@@ -163,7 +156,7 @@ export function findPrecisionProblems(input: InvoiceInput): InvoiceProblem[] {
 }
 
 /** Compares the discount with the subtotal as it is printed. */
-export function findDiscountProblems(input: InvoiceInput): InvoiceProblem[] {
+export function findDiscountProblems(input: InvoiceInput): FieldProblem[] {
   const { decimals } = getCurrency(input.currency);
   const { discount, subtotal } = calculateAmounts(input);
   const printedSubtotal = subtotal.round(decimals, Big.roundHalfUp);
