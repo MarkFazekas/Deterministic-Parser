@@ -35,7 +35,11 @@ class DocumentType:
 
 @dataclass(frozen=True, slots=True)
 class Schema:
-    """A schema version: its output model and the function that reads a document."""
+    """A schema version: its output model, the function that reads a document, and all labels that it uses.
+
+    The labels are declared together, so that a label at the place of another one is noticed.
+    """
 
     model: type[BaseModel]
     read: Callable[[Document], None]
+    labels: tuple[Label, ...] = ()

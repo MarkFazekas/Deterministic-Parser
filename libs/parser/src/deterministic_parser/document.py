@@ -1,7 +1,7 @@
 """What a schema works with while it reads a document."""
 
 from datetime import date, time
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from functools import cached_property
 from typing import TYPE_CHECKING, overload
 
@@ -9,7 +9,7 @@ from deterministic_parser.result import ParseWarning, VariableText
 from deterministic_parser.text import SchemaError
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Sequence
 
     from deterministic_parser.claims import Claimable, LaidOutDocument, Progress
     from deterministic_parser.extraction import FilledField
@@ -36,24 +36,26 @@ class Fields:
         self,
         name: str,
         *parts: Claimable | None,
-        convert: Callable[[str], Converted],
+        convert: Callable[[str], Converted | None],
     ) -> Converted | None: ...
 
     def read(
         self,
         name: str,
         *parts: Claimable | None,
-        convert: Callable[[str], Storable] = str,
+        convert: Callable[[str], Storable | None] = str,
     ) -> Storable | None:
         """Claims characters as data and stores them in a field of the output model.
 
         Several parts, such as those of a text that continues on the next page, are joined with a line break. If no
-        part has a character, the field stays empty. Returns what was stored.
+        part has a character, the field stays empty. If the text cannot be converted, which `convert` tells by nothing
+        or an error such as those of `Decimal` and `date`, the text stays a leftover. Returns what was stored.
         """
         found = [part for part in parts if part]
-        if not found:
+        text = "\n".join(part.text for part in found)
+        answer = _convert(text, convert) if text else None
+        if answer is None:
             return None
-        answer = convert("\n".join(part.text for part in found))
         self._check(name, answer)
         self._progress.claim(found)
         self._stored[name] = answer
@@ -90,8 +92,9 @@ class Document:
     variable text. What it does not claim is reported as a leftover, so it never has to handle the unexpected.
     """
 
-    def __init__(self, laid_out: LaidOutDocument, progress: Progress) -> None:
+    def __init__(self, laid_out: LaidOutDocument, progress: Progress, labels: Sequence[Label]) -> None:
         """Is called by the engine only."""
+        self._labels = labels
         self.data = Fields(progress, progress.fields)
         self._laid_out = laid_out
         self._progress = progress
@@ -107,6 +110,7 @@ class Document:
 
         Only a known wording is accepted. Any other text stays a leftover, and the answer is false.
         """
+        self._check_label(label)
         if not text or not label.is_known(text.text):
             return False
         self._progress.claim([text])
@@ -115,9 +119,12 @@ class Document:
     def label_by_place(self, text: Text | None, label: Label) -> bool:
         """Claims a label whose place, or another certain signal, says what it is.
 
-        Any wording is accepted; one that is not known causes a warning. The answer is false if there is no text.
+        Any wording is accepted, except for one that is known for another label of the schema: then the document is not
+        what the schema expects, so the text stays a leftover. Any other unknown wording causes a warning. The answer
+        tells whether the label was accepted; if not, do not read the text that belongs to it.
         """
-        if not text:
+        self._check_label(label)
+        if not text or self._is_other_label(text.text, label):
             return False
         self._progress.claim([text])
         if not label.is_known(text.text):
@@ -160,3 +167,20 @@ class Document:
         """Adds a warning for the user, such as amounts that do not add up; it does not prevent a success."""
         warning = ParseWarning(code=code, message=message, page=page)
         self._progress.warnings.append(warning)
+
+    def _check_label(self, label: Label) -> None:
+        if label not in self._labels:
+            message = f'The label "{label.role}" is missing in the labels of the schema'
+            raise SchemaError(message)
+
+    def _is_other_label(self, wording: str, label: Label) -> bool:
+        if label.resembles(wording):
+            return False
+        return any(other.resembles(wording) for other in self._labels)
+
+
+def _convert[Converted](text: str, convert: Callable[[str], Converted]) -> Converted | None:
+    try:
+        return convert(text)
+    except ValueError, InvalidOperation:
+        return None

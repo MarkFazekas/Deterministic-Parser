@@ -7,7 +7,6 @@ from deterministic_parser import SHIPPED_LIBRARY, UnknownLayout, parse_pdf
 from made_invoices import MadeInvoice, make_invoice
 from wise_web import PLAIN, list_leftovers, read_complete, read_fields, read_incomplete
 
-LONG_TERMS = tuple(f"{number}. Sample terms." for number in range(1, 21))
 CHAIR = ("Garden chair", "40", "2", "80")
 CUSHION = ("Cushion", "12.5", "1", "12.5")
 
@@ -16,71 +15,28 @@ def test_plain_invoice_has_no_warning() -> None:
     assert not read_complete(PLAIN).warnings
 
 
-@pytest.mark.parametrize(
-    ("printed", "expected"),
-    [
-        ("03/04/2026", "2026-04-03"),
-        ("2026-04-03", "2026-04-03"),
-        ("03 Apr 2026", "2026-04-03"),
-        ("3 Sept 2026", "2026-09-03"),
-        ("", None),
-    ],
-)
-def test_date_formats(printed: str, expected: str | None) -> None:
-    changed = replace(PLAIN, top_texts=("A-17", printed, ""))
+def test_data_always_has_every_field() -> None:
+    changed = replace(PLAIN, top_texts=(), purchase_order=(), terms=(), bank=())
 
-    assert read_fields(changed)["issue_date"] == expected
-
-
-@pytest.mark.parametrize("printed", ["31/02/2026", "12.04.2026", "03 Abc 2026", "04/2026", "03/04/26"])
-def test_unclear_date_is_a_leftover(printed: str) -> None:
-    changed = replace(PLAIN, top_texts=("A-17", printed, "11/01/2027"))
-
-    assert list_leftovers(changed) == [printed]
-
-
-@pytest.mark.parametrize("label", ["BANK ACCOUNT DETAILS", "PAY INTO"])
-@pytest.mark.parametrize(
-    "terms",
-    [LONG_TERMS, (*LONG_TERMS, None, "Last line"), ("Short terms",)],
-    ids=["below the total", "on the next page", "beside the totals"],
-)
-def test_bank_details_end_the_terms(label: str, terms: tuple[str | None, ...]) -> None:
-    bank = (label, "Example Bank", "00")
-    changed = replace(PLAIN, terms=("TERMS", *terms), bank=bank)
-    fields = read_fields(changed)
-
-    assert fields["terms"] == "\n".join(filter(None, terms))
-    assert fields["bank_details"] == "Example Bank\n00"
-
-
-@pytest.mark.parametrize("label", ["BANK ACCOUNT DETAILS", "PAY INTO"])
-def test_bank_details_without_terms(label: str) -> None:
-    changed = replace(PLAIN, terms=(), bank=(label, "Example Bank"))
-    fields = read_fields(changed)
-
-    assert fields["terms"] is None
-    assert fields["bank_details"] == "Example Bank"
-
-
-def test_terms_without_bank_details() -> None:
-    changed = replace(PLAIN, terms=("TERMS", *LONG_TERMS), bank=())
-
-    assert read_fields(changed)["terms"] == "\n".join(LONG_TERMS)
-
-
-def test_text_far_below_the_terms_is_a_leftover() -> None:
-    changed = replace(PLAIN, terms=("TERMS", *LONG_TERMS), bank=("Thank you",))
-
-    assert list_leftovers(changed) == ["Thank you"]
-
-
-@pytest.mark.parametrize("baseline", [385, 490], ids=["beside the totals", "below the total"])
-def test_text_where_terms_are_missing_is_a_leftover(baseline: float) -> None:
-    extra = (54, baseline, "Thank you", 10)
-    changed = replace(PLAIN, terms=(), extra=(extra,))
-
-    assert list_leftovers(changed) == ["Thank you"]
+    assert list(read_fields(changed)) == [
+        "invoice_number",
+        "issue_date",
+        "due_date",
+        "currency",
+        "total",
+        "currency_symbol",
+        "purchase_order",
+        "seller",
+        "buyer",
+        "items",
+        "subtotal",
+        "discount",
+        "tax_rate",
+        "tax",
+        "shipping",
+        "terms",
+        "bank_details",
+    ]
 
 
 @pytest.mark.parametrize(

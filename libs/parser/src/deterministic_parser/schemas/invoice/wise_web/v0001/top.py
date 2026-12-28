@@ -1,41 +1,66 @@
 """Reads what is above the table: the title and a grid of six labels with their texts."""
 
-from itertools import pairwise
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Label, SchemaError
-from deterministic_parser.schemas.invoice.wise_web.v0001.amounts import parse_date, read_if_clear
+from deterministic_parser.schemas.invoice.wise_web.v0001.amounts import parse_date
 from deterministic_parser.schemas.invoice.wise_web.v0001.check import find_label_rows, is_same_place
+from deterministic_parser.schemas.invoice.wise_web.v0001.spacing import drop_crowded
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Iterable
+    from datetime import date
+
     from deterministic_parser.schema import Document, Text
     from deterministic_parser.schemas.invoice.wise_web.v0001.table import Table
 
 # As a part of the usual font size.
 LARGEST_LABEL = 0.95
+
+
+class Entry(NamedTuple):
+    """A label of the grid with the field that stands below it."""
+
+    name: str
+    label: Label
+    convert: Callable[[str], str | date | None] = str
+
+
 TITLE = Label("title", "Invoice")
 FIRST_ROW = (
-    Label("invoice number", "INVOICE NUMBER"),
-    Label("issue date", "DATE OF ISSUE"),
-    Label("due date", "DUE DATE"),
+    Entry("invoice_number", Label("invoice number", "INVOICE NUMBER")),
+    Entry("issue_date", Label("issue date", "DATE OF ISSUE"), parse_date),
+    Entry("due_date", Label("due date", "DUE DATE"), parse_date),
 )
 SECOND_ROW = (
-    Label("buyer", "BILLED TO"),
-    Label("seller", "FROM"),
-    Label("purchase order", "PURCHASE ORDER"),
+    Entry("buyer", Label("buyer", "BILLED TO")),
+    Entry("seller", Label("seller", "FROM")),
+    Entry("purchase_order", Label("purchase order", "PURCHASE ORDER")),
 )
+ENTRIES = FIRST_ROW + SECOND_ROW
+TOP_LABELS = (TITLE, *(entry.label for entry in ENTRIES))
 
 
-def read_top(document: Document, table: Table) -> None:
-    """Reads the title and the grid. The place of each label says what it is."""
+# The labels of a row on the page, from left to right.
+Labels = dict[Entry, "Text"]
+
+
+def read_top(document: Document, table: Table) -> Text:
+    """Reads the title and the grid, and returns the last row of labels. The place of each label says what it is."""
     first_page = document.pages[0]
     first, second = _find_labels(first_page, table)
     _read_title(document, first_page.within(bottom=first.top), first)
-    _read_labels(document, first, FIRST_ROW)
     between = first_page.within(top=first.bottom, bottom=second.top)
-    _read_first_row(document, first, between, table)
-    _read_labels(document, second, SECOND_ROW)
-    _read_second_row(document, second, table)
+    first_labels = dict(zip(FIRST_ROW, first.cells, strict=True))
+    _read_row(document, table, first_labels, [between])
+    # Long texts may push the table to a later page.
+    header = table.header
+    *regions, last = document.pages[: header.page]
+    regions.append(last.within(bottom=header.top))
+    regions[0] = regions[0].within(top=second.bottom)
+    second_labels = dict(zip(SECOND_ROW, second.cells, strict=True))
+    _read_row(document, table, second_labels, regions)
+    return second
 
 
 def _find_labels(first_page: Text, table: Table) -> tuple[Text, Text]:
@@ -55,38 +80,20 @@ def _read_title(document: Document, above: Text, labels: Text) -> None:
         document.label_by_place(aligned[-1], TITLE)
 
 
-def _read_labels(document: Document, row: Text, labels: tuple[Label, ...]) -> None:
-    for text, label in zip(row.cells, labels, strict=True):
-        document.label_by_place(text, label)
-
-
-def _read_first_row(document: Document, labels: Text, below: Text, table: Table) -> None:
-    number, issue_date, due_date = _split_columns(labels, below, table)
-    document.data.read("invoice_number", number)
-    read_if_clear(document.data, "issue_date", issue_date, parse_date)
-    read_if_clear(document.data, "due_date", due_date, parse_date)
-
-
-def _read_second_row(document: Document, labels: Text, table: Table) -> None:
-    """Reads the longer texts, which may push the table to a later page."""
-    header = table.header
-    *regions, last = document.pages[: header.page]
-    regions.append(last.within(bottom=header.top))
-    regions[0] = regions[0].within(top=labels.bottom)
-    parts = (_split_columns(labels, region, table) for region in regions)
-    columns = tuple(zip(*parts, strict=True))
-    buyer, seller, purchase_order = columns
-    document.data.read("buyer", *buyer)
-    document.data.read("seller", *seller)
-    document.data.read("purchase_order", *purchase_order)
-
-
-def _split_columns(labels: Text, below: Text, table: Table) -> list[Text]:
-    """Returns the text below each of the three labels, without text of another size."""
-    lefts = [cell.left for cell in labels.cells]
+def _read_row(document: Document, table: Table, labels: Labels, regions: Iterable[Text]) -> None:
+    """Reads the texts below three labels. Text of another size does not belong to them."""
+    lefts = [label.left for label in labels.values()]
     # All columns are equally wide. What is right of the last one does not belong to the grid.
-    width = lefts[-1] - lefts[-2]
-    lefts.append(lefts[-1] + width)
-    usual = below.pick(filter(table.has_same_size, below.cells))
-    edges = pairwise(lefts)
-    return [usual.within(left=left, right=right) for left, right in edges]
+    width = lefts[1] - lefts[0]
+    usual = list(map(table.take_usual_text, regions))
+    for entry, label in labels.items():
+        if document.label_by_place(label, entry.label):
+            left = label.left
+            lines = drop_crowded(_list_lines(usual, left, left + width))
+            document.data.read(entry.name, *lines, convert=entry.convert)
+
+
+def _list_lines(regions: Iterable[Text], left: float, right: float) -> list[Text]:
+    """Lists the lines of one column on all pages."""
+    parts = [region.take_column(left=left, right=right) for region in regions]
+    return [line for part in parts for line in part.lines]

@@ -3,15 +3,14 @@
 import re
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING, NamedTuple
-
-if TYPE_CHECKING:
-    from collections.abc import Callable
-
-    from deterministic_parser.schema import Fields, Text
+from typing import NamedTuple
 
 NUMBER = "-?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:[.][0-9]+)?"
-SYMBOL = r"F\s?CFA|[^0-9\s%-]+"
+LETTERS = r"[^\W\d_]+"
+# The signs of the currencies, such as those of the dollar, the yen and the euro.
+SIGN = "[$\u00a2-\u00a5\u20a0-\u20cf]"
+# Letters, a sign or both. A dot belongs to them only where no digit follows, because ".50" is an amount.
+SYMBOL = rf"F\s?CFA|(?:{LETTERS})?{SIGN}|{LETTERS}(?:[.](?![0-9]))?"
 MONEY = re.compile(rf"(?P<before>{SYMBOL})?\s?(?P<number>{NUMBER})\s?(?P<after>{SYMBOL})?")
 PERCENTAGE = re.compile(rf"(?P<number>{NUMBER})\s?%")
 # The day always comes first when the parts are separated by slashes.
@@ -76,19 +75,6 @@ def parse_date(text: str) -> date | None:
         return date(year, month_number, int(match["day"]))
     except ValueError:
         return None
-
-
-def read_if_clear[Parsed: (Decimal, date)](
-    fields: Fields,
-    name: str,
-    text: Text | None,
-    parse: Callable[[str], Parsed | None],
-) -> Parsed | None:
-    """Reads a text as data only if it can be understood; otherwise it stays a leftover."""
-    parsed = parse(text.text) if text else None
-    if parsed is not None:
-        fields.read(name, text, convert=lambda _: parsed)
-    return parsed
 
 
 def _to_decimal(number: str) -> Decimal:

@@ -13,12 +13,14 @@ from pydantic import BaseModel
 
 from deterministic_parser.schema import Schema
 from deterministic_parser.schemas.invoice.document_type import Invoice
-from deterministic_parser.schemas.invoice.wise_web.v0001.closing import read_closing
-from deterministic_parser.schemas.invoice.wise_web.v0001.table import find_table, read_header, read_items
-from deterministic_parser.schemas.invoice.wise_web.v0001.top import read_top
+from deterministic_parser.schemas.invoice.wise_web.v0001.closing import BANK_DETAILS, TERMS, read_closing
+from deterministic_parser.schemas.invoice.wise_web.v0001.table import COLUMNS, find_table, read_header, read_items
+from deterministic_parser.schemas.invoice.wise_web.v0001.top import TOP_LABELS, read_top
 from deterministic_parser.schemas.invoice.wise_web.v0001.totals import (
+    TOTAL_LABELS,
     find_rows,
     find_total,
+    has_unknown_labels,
     is_above_totals,
     read_totals,
 )
@@ -61,15 +63,18 @@ class WiseWebData(Invoice):
 def read(document: Document) -> None:
     """Reads the invoice from top to bottom."""
     table = find_table(document.pages)
-    read_top(document, table)
+    labels = read_top(document, table)
     lines = read_header(document, table)
     is_item = partial(is_above_totals, table)
     item_lines = list(takewhile(is_item, lines))
     closing = lines[len(item_lines) :]
-    items = read_items(document, table, item_lines)
+    items = read_items(document, table, item_lines, labels)
     total = find_total(closing, table)
-    read_totals(document, find_rows(closing, total, table), total, items)
-    read_closing(document, table, closing, total.line_count)
+    rows = find_rows(closing, total, table)
+    read_totals(document, rows, total, items)
+    is_foreign = has_unknown_labels(rows, total)
+    read_closing(document, table, closing, total, is_foreign=is_foreign)
 
 
-SCHEMA = Schema(model=WiseWebData, read=read)
+LABELS = (*TOP_LABELS, *COLUMNS, *TOTAL_LABELS, TERMS, BANK_DETAILS)
+SCHEMA = Schema(model=WiseWebData, read=read, labels=LABELS)

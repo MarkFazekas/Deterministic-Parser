@@ -95,6 +95,8 @@ def _write_items(pages: _Pages, invoice: MadeInvoice, baseline: float) -> float:
             _write_row(pages, 50, invoice.header)
             baseline = 78
         else:
+            # A line that continues the item above it is nearer.
+            baseline -= 3 if len(item) == 1 else 0
             _write_row(pages, baseline, item)
             baseline += 13.5
     return baseline

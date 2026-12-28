@@ -4,6 +4,7 @@ atan2
 attrgetter
 bbox
 byref
+casefold
 cdll
 chdir
 cmap
@@ -58,6 +59,7 @@ isalnum
 isascii
 isclose
 isdecimal
+isdisjoint
 isgenerated
 islice
 isprintable

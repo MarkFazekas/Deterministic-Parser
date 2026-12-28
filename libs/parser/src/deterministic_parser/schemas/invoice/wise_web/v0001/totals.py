@@ -35,7 +35,8 @@ ROWS: Mapping[str, Label] = MappingProxyType(
     }
 )
 ORDER = tuple(ROWS)
-MONEY_ROWS = tuple(name for name in ORDER if name != TAX_RATE)
+MONEY_ROWS = ("subtotal", "discount", "tax", "shipping")
+TOTAL_LABELS = (*ROWS.values(), TOTAL)
 # These are rounded to whole numbers.
 WHOLE_CURRENCIES = frozenset(("JPY", "KRW", "VND", "CLP", "ISK", "¥", "₩"))
 USUAL_DECIMALS = 2
@@ -58,10 +59,14 @@ class Row(NamedTuple):
     @property
     def choices(self) -> Names:
         """The fields that it may be. A row with an unknown label may also be something that is not known at all."""
+        # Without a known label, the sign is all that tells a discount from other rows.
+        refused = "shipping" if self.number < 0 else "discount"
         fitting = (TAX_RATE,) if self.is_percentage else MONEY_ROWS
         wording = self.label.text
         known = [name for name in fitting if ROWS[name].is_known(wording)]
-        return tuple(known) or (None, *fitting)
+        if known:
+            return tuple(known)
+        return (None, *(name for name in fitting if name != refused))
 
 
 class Total(NamedTuple):
@@ -104,10 +109,12 @@ def read_totals(document: Document, rows: Sequence[Row], total: Total, items: Se
     """Reads the rows and the total, and warns if the amounts do not add up."""
     sums = Sums(items, total.money.amount, _find_decimals(rows, total))
     amounts: dict[str, Decimal] = {}
-    for row, name in zip(rows, _find_names(rows, sums), strict=True):
-        if name and name not in amounts:
+    names = _find_names(rows, total, sums)
+    for row, name in zip(rows, names, strict=True):
+        if name is None or name in amounts:
+            continue
+        if document.label_by_place(row.label, ROWS[name]):
             amounts[name] = row.number
-            document.label_by_place(row.label, ROWS[name])
             _read_number(document, name, row.amount, row.number)
     _read_total(document, total)
     for mistake in (*sums.find_item_mistakes(), *sums.find_mistakes(amounts)):
@@ -137,7 +144,8 @@ def _understand(cells: Sequence[Text], currency: str | None) -> Row | None:
 
 def _read_total(document: Document, total: Total) -> None:
     number, symbol = total.money
-    document.label_by_place(total.label, TOTAL)
+    if not document.label_by_place(total.label, TOTAL):
+        return
     _read_number(document, "total", total.amount, number)
     document.data.derive("currency_symbol", symbol)
     if total.currency:
@@ -151,22 +159,33 @@ def _read_number(document: Document, name: str, amount: Text, number: Decimal) -
     document.data.read(name, amount, convert=lambda _: number)
 
 
-def _find_names(rows: Sequence[Row], sums: Sums) -> Names:
+def _find_names(rows: Sequence[Row], total: Total, sums: Sums) -> Names:
     """Tells for each row which field it is, or nothing if that is not certain.
 
-    A row with an unknown label is certain if the amounts add up only when it is this one field, and do not add up when
+    An unknown label among known ones is something else than the fields. If all labels are unknown, the document is in
+    another language. Then a row is certain if the amounts add up only when it is this one field, and do not add up when
     the row has another meaning. So a row with zero stays unknown.
     """
     choices = [row.choices for row in rows]
     known = tuple(map(_find_common, choices))
     # More unknown rows than fields cannot be resolved, and would take long.
-    if not 0 < known.count(None) <= len(ORDER):
+    is_solvable = known.count(None) <= len(ORDER)
+    if not is_solvable or not has_unknown_labels(rows, total):
         return known
     possible = product(*choices)
     fitting = [names for names in possible if _is_possible(rows, names, sums)]
     if not fitting:
         return known
     return tuple(map(_find_common, zip(*fitting, strict=True)))
+
+
+def has_unknown_labels(rows: Sequence[Row], total: Total) -> bool:
+    """Tells whether not a single label of the totals is known, as in a document in another language."""
+    printed = [row.label for row in rows]
+    printed.append(total.label)
+    pairs = product(TOTAL_LABELS, printed)
+    known = [text for label, text in pairs if label.resembles(text.text)]
+    return not known
 
 
 def _find_common(names: Names) -> str | None:

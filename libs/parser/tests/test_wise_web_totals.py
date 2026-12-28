@@ -1,6 +1,7 @@
 """Tests of the currency, the sums and the labels of the totals of Invoice / Wise Web, with made-up invoices."""
 
 from dataclasses import replace
+from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 import pytest
@@ -10,10 +11,27 @@ from wise_web import PLAIN, list_leftovers, read_complete, read_fields, read_inc
 if TYPE_CHECKING:
     from made_invoices import MadeInvoice
 
+    Rows = tuple[tuple[str, str], ...]
+
+UNCLEAR_AMOUNTS = ("5 CHF", "$ 5 CHF", "$ five", "$.50", "kr.50", "$~5", "($)5", "$ -5-", "-$ 5")
 ROWS = PLAIN.rows
 ROWS_WITHOUT_SHIPPING = ROWS[:-1]
 BELOW_RATE = ROWS[3:]
 WITH_HIGHER_RATE = (*ROWS[:2], ("(TAX RATE)", "11 %"), *BELOW_RATE)
+SUBTOTAL = ROWS[0]
+NO_RATE = ("(TAX RATE)", "0 %")
+NO_TAX = ("TAX", "$ 0")
+NO_SHIPPING = ("SHIPPING", "$ 0")
+FOREIGN_ROWS = MappingProxyType(
+    {
+        "NET AMOUNT": "$ 92.50",
+        "REBATE": "$ -10",
+        "VAT RATE": "10 %",
+        "VAT": "$ 8.25",
+        "DELIVERY": "$ 5",
+    }
+)
+FOREIGN = tuple(FOREIGN_ROWS.items())
 CHEAPER = ("INVOICE TOTAL", "US$ 90.75")
 
 
@@ -30,7 +48,14 @@ def test_currency(printed: str, currency: str) -> None:
 
 @pytest.mark.parametrize(
     ("printed", "symbol"),
-    [("$ 95.75", "$"), ("kr 95.75", "kr"), ("F CFA 95.75", "F CFA"), ("95.75 ABC", "ABC")],
+    [
+        ("$ 95.75", "$"),
+        ("kr 95.75", "kr"),
+        ("kr. 95.75", "kr."),
+        ("95.75 kr.", "kr."),
+        ("F CFA 95.75", "F CFA"),
+        ("95.75 ABC", "ABC"),
+    ],
 )
 def test_unclear_currency_is_empty(printed: str, symbol: str) -> None:
     changed = replace(PLAIN, total=("INVOICE TOTAL", printed))
@@ -41,7 +66,7 @@ def test_unclear_currency_is_empty(printed: str, symbol: str) -> None:
     assert only(read_complete(changed).warnings).code == "ambiguous_currency"
 
 
-@pytest.mark.parametrize("amount", ["5 CHF", "$ 5 CHF", "$ five"])
+@pytest.mark.parametrize("amount", UNCLEAR_AMOUNTS)
 def test_row_with_an_unclear_amount_is_a_leftover(amount: str) -> None:
     rows = (*ROWS_WITHOUT_SHIPPING, ("SHIPPING", amount))
 
@@ -81,18 +106,50 @@ def test_additional_row_is_a_leftover(amount: str, place: int) -> None:
     assert list_leftovers(changed) == ["DEPOSIT", amount]
 
 
-def test_unknown_label_needs_a_correct_sum() -> None:
-    rows = (*ROWS_WITHOUT_SHIPPING, ("DELIVERY", "$ 5"))
-    changed = replace(PLAIN, rows=rows, total=("INVOICE TOTAL", "US$ 97"))
+@pytest.mark.parametrize(
+    ("rows", "leftovers", "total"),
+    [
+        ((SUBTOTAL, ("PACKING", "$ 7.50"), NO_RATE, NO_TAX, NO_SHIPPING), ["PACKING", "$ 7.50"], "US$ 100"),
+        ((SUBTOTAL, NO_RATE, NO_TAX, ("PAID", "$ -50")), ["PAID", "$ -50"], "US$ 42.50"),
+        ((SUBTOTAL, NO_RATE, NO_TAX, ("LATE FEE", "$ 7.50")), ["LATE FEE", "$ 7.50"], "US$ 100"),
+        ((*ROWS_WITHOUT_SHIPPING, ("DELIVERY", "$ 5")), ["DELIVERY", "$ 5"], "US$ 95.75"),
+    ],
+    ids=["packing", "paid", "late fee", "delivery"],
+)
+def test_unknown_label_beside_known_ones(rows: Rows, leftovers: list[str], total: str) -> None:
+    changed = replace(PLAIN, rows=rows, total=("INVOICE TOTAL", total))
 
-    assert list_leftovers(changed) == ["DELIVERY", "$ 5"]
+    assert list_leftovers(changed) == leftovers
 
 
-def test_unknown_label_of_zero_is_a_leftover() -> None:
-    rows = (*ROWS_WITHOUT_SHIPPING, ("DELIVERY", "$ 0"))
-    changed = replace(PLAIN, rows=rows, total=CHEAPER)
+def test_unknown_rows_above_a_known_total() -> None:
+    changed = replace(PLAIN, rows=FOREIGN, bank=())
 
-    assert list_leftovers(changed) == ["DELIVERY", "$ 0"]
+    assert len(list_leftovers(changed)) == 10
+
+
+def test_unknown_labels_are_read_by_their_sum() -> None:
+    fields = read_fields(replace(PLAIN, rows=FOREIGN, total=("TO PAY", "US$ 95.75")))
+
+    assert fields == read_fields(PLAIN)
+
+
+@pytest.mark.parametrize(
+    ("changes", "total"),
+    [
+        ({"REBATE": "$ 10"}, "US$ 117.75"),
+        ({"DELIVERY": "$ -5"}, "US$ 85.75"),
+        ({"DELIVERY": "$ 0"}, "US$ 90.75"),
+        ({"DELIVERY": "$ 5"}, "US$ 97"),
+    ],
+    ids=["positive discount", "negative shipping", "zero", "wrong sum"],
+)
+def test_unknown_labels_without_a_certain_sum(changes: dict[str, str], total: str) -> None:
+    rows = tuple((FOREIGN_ROWS | changes).items())
+    leftovers = list_leftovers(replace(PLAIN, rows=rows, total=("TO PAY", total)))
+
+    assert set(changes) <= set(leftovers)
+    assert set(changes.values()) <= set(leftovers)
 
 
 def test_more_unknown_labels_than_fields_are_leftovers() -> None:

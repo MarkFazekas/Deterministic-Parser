@@ -1,85 +1,112 @@
 """Reads the terms, which stand beside the totals, and the bank details below them. Both may be missing."""
 
-from itertools import pairwise
+from itertools import compress, pairwise
 from math import inf, isclose
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Label
+from deterministic_parser.schemas.invoice.wise_web.v0001.check import is_same_place
+from deterministic_parser.schemas.invoice.wise_web.v0001.spacing import drop_crowded, measure_distance
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Document, Text
     from deterministic_parser.schemas.invoice.wise_web.v0001.table import Table
+    from deterministic_parser.schemas.invoice.wise_web.v0001.totals import Total
 
 TERMS = Label("terms", "TERMS")
 BANK_DETAILS = Label("bank details", "BANK ACCOUNT DETAILS")
-# From the top of one line to the top of the next, in units of the font size. In a text it is about 1.15, and twice
-# as much around an empty line.
-HEADING_DISTANCE = 1.7
+# In units of the font size, from the top of one line to the top of the next. Lines of a text are about 1.15 apart.
+# After a label the distance is larger, also if the text below it starts with an empty line.
+HEADING_DISTANCES = (1.7, 2.85)
 HEADING_TOLERANCE = 0.2
+# Twice the distance of the lines, which is around an empty line, is shorter than the distance above a label.
 LONGEST_DISTANCE = 2.6
 
 
-def read_closing(document: Document, table: Table, lines: Sequence[Text], total_index: int) -> None:
+class Below(NamedTuple):
+    """The lines below the total, and the places of those that have the distances of a label."""
+
+    lines: Sequence[Text]
+    headings: Sequence[int]
+
+    @property
+    def terms(self) -> Sequence[Text]:
+        """The lines above the first heading, which can only continue the terms."""
+        return self.lines[: min(self.headings, default=None)]
+
+    def list_details(self, start: int) -> Sequence[Text]:
+        """Returns the lines below a heading, until the next one."""
+        later = [heading for heading in self.headings if heading > start]
+        return self.lines[start + 1 : min(later, default=None)]
+
+
+def read_closing(document: Document, table: Table, lines: Sequence[Text], total: Total, *, is_foreign: bool) -> None:
     """Reads the lines from the first row of the totals on.
 
-    The terms may go on below the total, also on the next page. Then only the label of the bank details tells where
-    they end.
+    The terms may go on below the total, also on the next page, until the label of the bank details. If all labels of
+    the totals are unknown, that label may be unknown too.
     """
-    below_total = total_index + 1
-    label, *beside = map(table.take_left_side, lines[:below_total])
-    below = lines[below_total:]
-    if not label:
-        # Without terms, the first line below the total can only be the label of the bank details.
-        _read_bank_details(document, below[_find_known_label(below) or 0 :])
-        return
-    document.label_by_place(label, TERMS)
-    terms = list(filter(None, beside))
-    above = terms[-1] if terms else None
-    start = _find_bank_details(below, above)
+    below_total = total.line_count + 1
+    beside = lines[:below_total]
+    below = _find_below(table, beside[-1], lines[below_total:])
+    start = _find_bank_details(below, is_foreign=is_foreign)
+    is_first = start in below.headings[:1]
+    _read_terms(document, table, beside, below, is_complete=is_first)
     if start is None:
-        # An unknown text at some distance could be anything.
-        terms += _take_near_lines(below, above)
-    else:
-        terms += below[:start]
-        _read_bank_details(document, below[start:])
-    document.data.read("terms", *terms)
+        return
+    if document.label_by_place(below.lines[start], BANK_DETAILS):
+        details = [_drop_right_cells(line, table) for line in below.list_details(start)]
+        document.data.read("bank_details", *drop_crowded(details))
 
 
-def _read_bank_details(document: Document, lines: Sequence[Text]) -> None:
-    if len(lines) > 1:
-        document.label_by_place(lines[0], BANK_DETAILS)
-        document.data.read("bank_details", *lines[1:])
+def _find_below(table: Table, total_line: Text, lines: Sequence[Text]) -> Below:
+    start, end = table.header.left, table.unit_cost.right
+    lines = [line for line in lines if line.left < end]
+    pairs = pairwise((total_line, *lines, None))
+    distances = [measure_distance(*pair) for pair in pairs]
+    headings = []
+    for index, around in enumerate(pairwise(distances)):
+        is_aligned = is_same_place(lines[index].left, start, table.size)
+        if is_aligned and _is_heading(*around):
+            headings.append(index)
+    return Below(lines, headings)
 
 
-def _find_bank_details(lines: Sequence[Text], above: Text | None) -> int | None:
-    """Finds the label by its wording, or else the only line with the distances of a heading."""
-    start = _find_known_label(lines)
-    if start is not None:
-        return start
-    pairs = zip((above, *lines), lines, strict=False)
-    distances = [_measure_distance(*pair) for pair in pairs]
-    # What is before a line, and what is after it.
-    neighbours = enumerate(pairwise(distances))
-    headings = [index for index, around in neighbours if _is_heading(*around)]
-    return headings[0] if len(headings) == 1 else None
+def _find_bank_details(below: Below, *, is_foreign: bool) -> int | None:
+    """Finds the only heading with the known wording, or the only one at all in a document with unknown labels."""
+    wordings = [below.lines[index].text for index in below.headings]
+    is_known = list(map(BANK_DETAILS.is_known, wordings))
+    possible = list(compress(below.headings, is_known))
+    if is_foreign and not possible:
+        possible = list(below.headings)
+    return possible[0] if len(possible) == 1 else None
 
 
-def _find_known_label(lines: Sequence[Text]) -> int | None:
-    is_known = [BANK_DETAILS.is_known(line.text) for line in lines]
-    return is_known.index(True) if any(is_known) else None
+def _read_terms(document: Document, table: Table, beside: Sequence[Text], below: Below, *, is_complete: bool) -> None:
+    label, *terms = map(table.take_left_side, beside)
+    if not document.label_by_place(label, TERMS):
+        return
+    terms = list(filter(None, terms))
+    rest = list(filter(None, map(table.take_left_side, below.terms)))
+    # Where the label of the bank details does not follow, only what is near belongs to the terms for certain.
+    above = terms[-1] if terms else label
+    terms += rest if is_complete else _take_near_lines(rest, above)
+    document.data.read("terms", *drop_crowded(terms))
 
 
 def _is_heading(before: float, after: float) -> bool:
-    return before > LONGEST_DISTANCE and isclose(after, HEADING_DISTANCE, abs_tol=HEADING_TOLERANCE)
+    if before <= LONGEST_DISTANCE:
+        return False
+    return any(isclose(after, distance, abs_tol=HEADING_TOLERANCE) for distance in HEADING_DISTANCES)
 
 
-def _take_near_lines(lines: Sequence[Text], above: Text | None) -> list[Text]:
+def _take_near_lines(lines: Sequence[Text], above: Text) -> list[Text]:
     """Takes the lines until the first large gap. The first line on a new page has no gap."""
     near: list[Text] = []
     for line in lines:
-        distance = _measure_distance(above, line)
+        distance = measure_distance(above, line)
         if LONGEST_DISTANCE < distance < inf:
             break
         near.append(line)
@@ -87,8 +114,7 @@ def _take_near_lines(lines: Sequence[Text], above: Text | None) -> list[Text]:
     return near
 
 
-def _measure_distance(before: Text | None, after: Text) -> float:
-    """Measures from top to top in units of the font size; nothing is near a line on another page."""
-    if before is None or before.page != after.page:
-        return inf
-    return (after.top - before.top) / after.size
+def _drop_right_cells(line: Text, table: Table) -> Text:
+    """Leaves out what starts right of the unit costs, where nothing of the bank details starts."""
+    end = table.unit_cost.right
+    return line.pick(cell for cell in line.cells if cell.left < end)
