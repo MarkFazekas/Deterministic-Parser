@@ -27,8 +27,17 @@
     "test": {
       "executor": "nx:run-commands",
       "cache": true,
-      "inputs": ["default", "^default", "python", "{workspaceRoot}/tools/src/*python-coverage.ts"],
-      "outputs": ["{workspaceRoot}/dist/coverage/{projectRoot}.json"],
+      "inputs": [
+        "default",
+        "^default",
+        "python",
+        "{workspaceRoot}/tools/src/*python-coverage.ts",
+        { "env": "PYTEST_ADDOPTS" }
+      ],
+      "outputs": [
+        "{workspaceRoot}/dist/coverage/{projectRoot}.json",
+        "{workspaceRoot}/dist/coverage/parts/{projectName}"
+      ],
       "options": {
         "env": {
           "COVERAGE_FILE": "libs/parser/.coverage"

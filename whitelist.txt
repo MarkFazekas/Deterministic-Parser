@@ -80,6 +80,7 @@ ipv6
 isalnum
 isascii
 isclose
+isalpha
 isdecimal
 isdisjoint
 isgenerated

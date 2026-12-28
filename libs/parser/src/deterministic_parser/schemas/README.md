@@ -14,7 +14,7 @@ schemas/
         schema.py           output model and `read`
 ```
 
-`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that several schemas share goes into a module beside them, not into a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`iban.py`](iban.py) verifies check digits, and [`spacing.py`](spacing.py) measures the distances between lines. A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
+`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that several schemas share goes into a module beside them, not into a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, and [`spacing.py`](spacing.py) measures the distances between lines. A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
 
 Import from `deterministic_parser.schema` and Pydantic only. Never import pdfplumber.
 
@@ -72,6 +72,8 @@ Use `take_column` and not `within` to separate columns. `within` cuts a text tha
 
 Read a value with `take_column_lines`, unless its lines may have wide gaps. `take_column` joins two texts that stand side by side in the column, such as a name and a stamp beside it, to one value; `take_column_lines` leaves such a line out. It does not check where a line starts, so also compare the edge at which the column is aligned: a lone text elsewhere in the column is not its value. Two texts that are less than one font size apart count as one.
 
+A user can type tabs or many spaces into a text such as terms or an address. On the page, such a wide gap looks the same as the one to a stamp beside the text, because a tab leaves nothing in the file and the parser knows only the places of the letters. So the line stays a leftover, and the document is incomplete instead of maybe wrong. Up to three spaces are narrower than one font size and do no harm. [Wise Web](invoice/wise_web/v0001/lines.py) has this rule for every text, also for the gap at the start of a line.
+
 Wordings must match exactly, except for gaps, line breaks and ligatures. Upper and lower case differ, and a colon counts: list `Due date`, `DUE DATE` and `Due date:` if a layout may have all of them.
 
 Declare all labels in `Schema(labels=...)`; using another one is an error. `label_by_place` accepts any wording except one that is known for another label of the schema, because then the document is not what the schema expects. It returns whether it accepted the label. Read the text of a label only if it did.
@@ -123,7 +125,7 @@ The tiny schema of [River Bank](../../../tests/tiny_schemas/bank_statement/river
 - Never guess. If neither the place nor the wording says for certain what a text is, do not claim it. A leftover is a good answer, and wrong data is not.
 - Never claim "everything else" as variable text. It would hide what the schema does not understand.
 - Rely on relative places, such as below the header or left of the amount. Exact coordinates and font names differ between producers.
-- A browser can add a header and a footer to each page, and prints a document at any scale. Leave out its lines before you read a list or a text that may continue on the next page, as [Wise Web](invoice/wise_web/v0001/browser.py) does. Return them as variable text only if their place in the margin of the page is certain, and leave them as leftovers otherwise. Their size does not tell them apart, because a scaled text can have the same.
+- A browser can add a header and a footer to each page, and prints a document at any scale. Leave out its lines before you read a list or a text that may continue on the next page, with [`browser.py`](browser.py), as [Wise Web](invoice/wise_web/v0001/schema.py) does. It returns them as variable text only if their place in the margin of the page is certain, and leaves them as leftovers otherwise. Their size does not tell them apart, because a scaled text can have the same.
 - Claiming a character twice, a field that the model does not have, and any error make the schema fail. What it had read until then is in the result.
 - Texts that are printed over each other on one line are not offered to a schema and are always leftovers, because their letters are mixed. Letters that are only set tightly, such as the "r." of a web address, are offered. Two texts whose lines lie between each other are offered. If a block of the layout can run into another one, compare the distances of its lines, as [Wise Web](invoice/wise_web/v0001/closing.py) does with [`spacing.py`](spacing.py).
 - Characters without a Unicode value, text that the parser could not read, and text in annotations or patterns cannot be claimed and are always leftovers. Invisible text is not offered at all.
@@ -154,6 +156,6 @@ cases/shipped/invoice/acme/0001/two-pages/
   expected.json
 ```
 
-Write `expected.json` from what the page shows, never from the output of the parser. It has the fields of a [result](../../../../../README.md#run-the-parser). Empty fields may be left out, images and links are compared only if you state them, and boxes are never compared. The [tiny cases](../../../tests/cases/tiny) are examples, and their schemas are in [`tiny_schemas`](../../../tests/tiny_schemas).
+Write `expected.json` from what the page shows, never from the output of the parser. It has the fields of a [result](../../../../../README.md#run-the-parser). Empty fields may be left out, images and links are compared only if you state them, and boxes are never compared. If a result is incomplete, say why in a `comment`. The [tiny cases](../../../tests/cases/tiny) are examples, and their schemas are in [`tiny_schemas`](../../../tests/tiny_schemas).
 
 Use made-up documents without personal data. Then run `npx nx test parser`, or one case with `uv run pytest libs/parser/tests -k two-pages`. While you work on a schema, `uv run deterministic-parser parse file.pdf` shows the data so far, the leftovers with their places, and the error.

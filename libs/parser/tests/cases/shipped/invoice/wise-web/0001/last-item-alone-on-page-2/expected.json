@@ -1,0 +1,260 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "wise-web",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "INV-2027-0064",
+    "issue_date": "2027-01-26",
+    "due_date": "2027-02-09",
+    "total": "2303.46",
+    "currency_symbol": "£",
+    "purchase_order": "PO-5520",
+    "seller": "Ribbon and Gift\nExample Shop",
+    "buyer": "Corner Gift Shop\nSample",
+    "items": [
+      {
+        "description": "Paper bags, small",
+        "unit_cost": "3.15",
+        "quantity": "2",
+        "amount": "6.30"
+      },
+      {
+        "description": "Paper bags, large",
+        "unit_cost": "10.50",
+        "quantity": "7",
+        "amount": "73.50"
+      },
+      {
+        "description": "Gift boxes, square",
+        "unit_cost": "6.85",
+        "quantity": "3",
+        "amount": "20.55"
+      },
+      {
+        "description": "Gift boxes, long",
+        "unit_cost": "13.20",
+        "quantity": "8",
+        "amount": "105.60"
+      },
+      {
+        "description": "Ribbon, red",
+        "unit_cost": "9.55",
+        "quantity": "4",
+        "amount": "38.20"
+      },
+      {
+        "description": "Ribbon, green",
+        "unit_cost": "5.90",
+        "quantity": "9",
+        "amount": "53.10"
+      },
+      {
+        "description": "Tissue paper, white",
+        "unit_cost": "12.25",
+        "quantity": "5",
+        "amount": "61.25"
+      },
+      {
+        "description": "Tissue paper, blue",
+        "unit_cost": "8.60",
+        "quantity": "10",
+        "amount": "86.00"
+      },
+      {
+        "description": "Labels, round",
+        "unit_cost": "4.95",
+        "quantity": "6",
+        "amount": "29.70"
+      },
+      {
+        "description": "Labels, oval",
+        "unit_cost": "11.30",
+        "quantity": "2",
+        "amount": "22.60"
+      },
+      {
+        "description": "String, natural",
+        "unit_cost": "7.65",
+        "quantity": "7",
+        "amount": "53.55"
+      },
+      {
+        "description": "String, waxed",
+        "unit_cost": "3.00",
+        "quantity": "3",
+        "amount": "9.00"
+      },
+      {
+        "description": "Envelopes, small",
+        "unit_cost": "10.35",
+        "quantity": "8",
+        "amount": "82.80"
+      },
+      {
+        "description": "Envelopes, large",
+        "unit_cost": "6.70",
+        "quantity": "4",
+        "amount": "26.80"
+      },
+      {
+        "description": "Postcards, plain",
+        "unit_cost": "13.05",
+        "quantity": "9",
+        "amount": "117.45"
+      },
+      {
+        "description": "Postcards, folded",
+        "unit_cost": "9.45",
+        "quantity": "5",
+        "amount": "47.25"
+      },
+      {
+        "description": "Stickers, gold",
+        "unit_cost": "5.75",
+        "quantity": "10",
+        "amount": "57.50"
+      },
+      {
+        "description": "Stickers, silver",
+        "unit_cost": "12.10",
+        "quantity": "6",
+        "amount": "72.60"
+      },
+      {
+        "description": "Tape, clear",
+        "unit_cost": "8.45",
+        "quantity": "2",
+        "amount": "16.90"
+      },
+      {
+        "description": "Tape, printed",
+        "unit_cost": "4.80",
+        "quantity": "7",
+        "amount": "33.60"
+      },
+      {
+        "description": "Boxes for bottles",
+        "unit_cost": "11.15",
+        "quantity": "3",
+        "amount": "33.45"
+      },
+      {
+        "description": "Boxes for cups",
+        "unit_cost": "7.50",
+        "quantity": "8",
+        "amount": "60.00"
+      },
+      {
+        "description": "Paper wool",
+        "unit_cost": "3.85",
+        "quantity": "4",
+        "amount": "15.40"
+      },
+      {
+        "description": "Shipping tubes",
+        "unit_cost": "10.20",
+        "quantity": "9",
+        "amount": "91.80"
+      },
+      {
+        "description": "Name tags",
+        "unit_cost": "6.55",
+        "quantity": "5",
+        "amount": "32.75"
+      },
+      {
+        "description": "Wooden pegs",
+        "unit_cost": "13.90",
+        "quantity": "10",
+        "amount": "139.00"
+      },
+      {
+        "description": "Wax seals",
+        "unit_cost": "9.25",
+        "quantity": "6",
+        "amount": "55.50"
+      },
+      {
+        "description": "Stamps, floral",
+        "unit_cost": "5.60",
+        "quantity": "2",
+        "amount": "11.20"
+      },
+      {
+        "description": "Ink pads, black",
+        "unit_cost": "12.95",
+        "quantity": "7",
+        "amount": "90.65"
+      },
+      {
+        "description": "Ink pads, brown",
+        "unit_cost": "8.30",
+        "quantity": "3",
+        "amount": "24.90"
+      },
+      {
+        "description": "Pens, black",
+        "unit_cost": "4.65",
+        "quantity": "8",
+        "amount": "37.20"
+      },
+      {
+        "description": "Pens, silver",
+        "unit_cost": "11.00",
+        "quantity": "4",
+        "amount": "44.00"
+      },
+      {
+        "description": "Glue sticks",
+        "unit_cost": "7.35",
+        "quantity": "9",
+        "amount": "66.15"
+      },
+      {
+        "description": "Glue dots",
+        "unit_cost": "3.70",
+        "quantity": "5",
+        "amount": "18.50"
+      },
+      {
+        "description": "Foam sheets",
+        "unit_cost": "10.05",
+        "quantity": "10",
+        "amount": "100.50"
+      },
+      {
+        "description": "Cork sheets",
+        "unit_cost": "6.40",
+        "quantity": "6",
+        "amount": "38.40"
+      },
+      {
+        "description": "Gift tags, star",
+        "unit_cost": "13.75",
+        "quantity": "2",
+        "amount": "27.50"
+      },
+      {
+        "description": "Delivery to the shop",
+        "unit_cost": "18.40",
+        "quantity": "1",
+        "amount": "18.40"
+      }
+    ],
+    "subtotal": "1919.55",
+    "tax_rate": "20",
+    "tax": "383.91",
+    "shipping": "0.00",
+    "bank_details": "Example Bank (fictional)\nAccount number: 000000000064"
+  },
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"£\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 2
+    }
+  ]
+}

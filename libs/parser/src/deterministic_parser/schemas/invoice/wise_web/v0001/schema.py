@@ -10,8 +10,8 @@ from typing import TYPE_CHECKING
 from pydantic import BaseModel
 
 from deterministic_parser.schema import Schema
+from deterministic_parser.schemas.browser import find_browser_lines
 from deterministic_parser.schemas.invoice.document_type import Invoice
-from deterministic_parser.schemas.invoice.wise_web.v0001.browser import find_browser_lines
 from deterministic_parser.schemas.invoice.wise_web.v0001.closing import BANK_DETAILS, TERMS, read_closing
 from deterministic_parser.schemas.invoice.wise_web.v0001.table import COLUMNS, find_table, read_header, read_items
 from deterministic_parser.schemas.invoice.wise_web.v0001.top import TOP_LABELS, read_top
@@ -64,7 +64,7 @@ def read(document: Document) -> None:
     browser_lines = find_browser_lines(document.pages)
     pages = list(map(browser_lines.leave_out, document.pages))
     table = find_table(pages)
-    browser_lines.claim(document, table)
+    browser_lines.claim(document, left=table.start, right=table.end)
     labels = read_top(document, table, pages)
     lines = read_header(document, table, pages)
     item_lines, closing = split_lines(table, lines)

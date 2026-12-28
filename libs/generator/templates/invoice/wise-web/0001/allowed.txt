@@ -1,0 +1,2 @@
+# The label and the symbol of the total, and the library that wrote the PDF
+Invoice Total US$ jsPDF

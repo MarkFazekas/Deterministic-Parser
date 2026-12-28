@@ -5,6 +5,7 @@ from datetime import date
 from decimal import Decimal
 from types import MappingProxyType
 
+import pytest
 from deterministic_parser import Ambiguous, Complete, Incomplete, ParseResult, serialize_result
 from deterministic_parser.result import SchemaMatch, SchemaVersion, VariableText
 from pydantic import BaseModel, TypeAdapter
@@ -48,6 +49,25 @@ def test_ambiguous_result() -> None:
     assert answer["matches"][1]["data"] == BILL_JSON
     assert answer["matches"][1]["variable_texts"] == [NOTICE_JSON]
     assert answer["variable_texts"] == []
+
+
+@pytest.mark.parametrize(
+    "printed", ["0.000000000001", "0.0000000", "-0.00000010", "1000000000000000000000000000000.50"]
+)
+def test_decimals_have_the_printed_digits(printed: str) -> None:
+    bill = Bill(total=Decimal(printed), due=DUE)
+    match = SchemaMatch(schema_version=VERSION, data=bill)
+    rows = [{"total": bill.total}]
+    expected = {"total": printed, "due": "2026-01-02"}
+
+    complete = json.loads(serialize_result(Complete(schema_version=VERSION, data=bill)))
+    partial = Incomplete(schema_version=VERSION, data={"rows": rows, "bill": bill})
+    incomplete = json.loads(serialize_result(partial))
+    ambiguous = json.loads(serialize_result(Ambiguous(matches=(match, match))))
+
+    assert complete["data"] == expected
+    assert incomplete["data"] == {"rows": [{"total": printed}], "bill": expected}
+    assert ambiguous["matches"][0]["data"] == expected
 
 
 def test_json_schema_allows_any_data() -> None:

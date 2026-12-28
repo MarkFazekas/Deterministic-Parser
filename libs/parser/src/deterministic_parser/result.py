@@ -1,10 +1,11 @@
 """The answer of the parser: one envelope for every status."""
 
+from decimal import Decimal
 from enum import StrEnum
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, SerializeAsAny, WithJsonSchema, computed_field
+from pydantic import BaseModel, ConfigDict, Field, PlainSerializer, SerializationInfo, WithJsonSchema, computed_field
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -41,8 +42,24 @@ REASON_MESSAGES: Mapping[UnreadableReason, str] = MappingProxyType(
 
 # The model belongs to the schema, so the description of the format cannot know its fields.
 AnyData = WithJsonSchema({"type": "object", "additionalProperties": True})
-OutputData = Annotated[SerializeAsAny[BaseModel], AnyData]
-PartialData = Annotated[dict[str, object], AnyData]
+
+
+def _write_data(data: object, context: SerializationInfo) -> object:
+    """Writes decimals in JSON with the digits that are printed. Pydantic would write "1E-12" for "0.000000000001"."""
+    if isinstance(data, BaseModel):
+        data = data.model_dump()
+    if isinstance(data, dict):
+        return {name: _write_data(part, context) for name, part in data.items()}
+    if isinstance(data, list | tuple):
+        return [_write_data(part, context) for part in data]
+    if isinstance(data, Decimal) and context.mode_is_json():
+        return f"{data:f}"
+    return data
+
+
+WrittenData = PlainSerializer(_write_data)
+OutputData = Annotated[BaseModel, WrittenData, AnyData]
+PartialData = Annotated[dict[str, object], WrittenData, AnyData]
 
 
 class ResultModel(BaseModel):
@@ -212,5 +229,5 @@ ParseResult = Annotated[
 
 
 def serialize_result(answer: ParseResult) -> str:
-    """Writes a result as the JSON that every adapter returns: decimals are strings and dates are ISO."""
+    """Writes a result as the JSON that every adapter returns: decimals are strings of plain digits and dates are ISO."""
     return answer.model_dump_json(indent=2)
