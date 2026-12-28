@@ -30,8 +30,8 @@ export async function requestParse(address: string, pdf: Blob, signal: AbortSign
 }
 
 function readReason(answer: unknown, { ok, status }: Response): string {
-  const detail = (answer as Partial<components['schemas']['Refusal']> | null | undefined)?.detail;
-  if (detail !== undefined) {
+  const detail: unknown = (answer as Partial<components['schemas']['Refusal']> | null | undefined)?.detail;
+  if (typeof detail === 'string') {
     return `${detail}.`;
   }
   return ok

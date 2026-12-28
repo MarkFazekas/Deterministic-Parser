@@ -1,7 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright';
 
 import { makePdf } from './made-pdf';
-import { choosePdf, connect, downloadJson, dropFiles, outcome, serverStatus } from './page-parts';
+import { addressField, choosePdf, connect, downloadJson, dropFiles, outcome, serverStatus } from './page-parts';
 import { expect, test } from './test';
 
 /** Text that the prepared answers hold as data, and the page must not show. */
@@ -119,6 +119,24 @@ test('says that the server disappeared, and works again when it is back', async 
   await choosePdf(page, 'april.pdf', makePdf('Hello'));
   await expect(outcome(page)).toHaveText(/Unknown layout/);
   await expect(serverStatus(page)).toHaveText('Connected.');
+});
+
+test('shows which control has the focus', async ({ page, preparedService }) => {
+  await connect(page, preparedService.address);
+  await expect(serverStatus(page)).toHaveText('Connected.');
+  await choosePdf(page, 'march.pdf', 'complete');
+  await expect(outcome(page)).toHaveText(/Success/);
+  await addressField(page).focus();
+
+  for (const control of [
+    addressField(page),
+    ...['Connect', 'Remove', 'Choose a PDF', 'Download the JSON'].map((name) => page.getByRole('button', { name })),
+  ]) {
+    await expect(control).toBeFocused();
+    await expect(control).toHaveCSS('outline-style', 'solid');
+    await expect(control).toHaveCSS('outline-width', '3px');
+    await page.keyboard.press('Tab');
+  }
 });
 
 test('fits a narrow phone', async ({ page, preparedService }) => {

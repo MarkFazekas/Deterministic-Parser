@@ -31,6 +31,7 @@ export class ParserServer {
 
   /** Counts the checks and changes, because only the answer to the latest one says how it is now. */
   private latestCheck = 0;
+  private runningCheck = Promise.resolve();
 
   readonly address = this.enteredAddress.asReadonly();
   readonly status = this.lastStatus.asReadonly();
@@ -61,11 +62,15 @@ export class ParserServer {
   }
 
   /** Finds out whether the server answers, if there is an address. */
-  async check(): Promise<void> {
+  check(): Promise<void> {
     const address = this.address();
-    if (address === '') {
-      return;
+    if (address !== '') {
+      this.runningCheck = this.checkAddress(address);
     }
+    return this.runningCheck;
+  }
+
+  private async checkAddress(address: string): Promise<void> {
     this.lastStatus.set('checking');
     this.latestCheck += 1;
     const thisCheck = this.latestCheck;
@@ -85,7 +90,7 @@ export class ParserServer {
     this.running = run;
     // Another program may have taken the place of a server that did not answer, and must not get the PDF.
     if (this.status() !== 'available') {
-      await this.check();
+      await this.checkUntilCertain();
     }
     if (run.signal.aborted) {
       return givenUp;
@@ -104,9 +109,19 @@ export class ParserServer {
     }
   }
 
+  /** Waits for the check that is running, or a new one, and for every check that the user starts meanwhile. */
+  private async checkUntilCertain(): Promise<void> {
+    let latest = this.status() === 'checking' ? this.runningCheck : this.check();
+    await latest;
+    while (latest !== this.runningCheck) {
+      latest = this.runningCheck;
+      await latest;
+    }
+  }
+
   /** Finds out whether the server is gone or only this connection. */
   private async explainFailure(): Promise<ParseOutcome> {
-    await this.check();
+    await this.checkUntilCertain();
     const reason = this.status() === 'available' ? 'The connection to the server broke off. Try again.' : noAnswer;
     return { ok: false, reason };
   }

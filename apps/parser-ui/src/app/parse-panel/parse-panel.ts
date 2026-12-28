@@ -38,6 +38,9 @@ export class ParsePanel {
   protected readonly isDragging = signal(false);
   protected readonly report = signal<Report | undefined>(undefined);
 
+  /** What the page says while a PDF is read, or nothing. */
+  private progress: Report | undefined;
+
   protected choose(picker: HTMLInputElement): void {
     const files = [...(picker.files ?? [])];
     // Otherwise the browser would not report the same file again.
@@ -69,7 +72,8 @@ export class ParsePanel {
 
   private take([file, ...others]: readonly File[]): void {
     if (others.length > 0) {
-      this.report.set(createProblem('Choose one PDF at a time. Nothing was sent.'));
+      // The PDF that is being read goes on, and its answer still needs its place.
+      this.report.set(this.progress ?? createProblem('Choose one PDF at a time. Nothing was sent.'));
     } else if (file) {
       void this.parse(file);
     }
@@ -83,12 +87,15 @@ export class ParsePanel {
       isProblem: false,
       schemas: [],
     };
+    this.progress = progress;
     this.report.set(progress);
     const report = await this.makeReport(file);
     // The user may have chosen another file in the meantime.
-    if (this.report() === progress) {
-      this.report.set({ ...report, fileName: file.name });
+    if (this.progress !== progress) {
+      return;
     }
+    this.progress = undefined;
+    this.report.set({ ...report, fileName: file.name });
   }
 
   private async makeReport(file: File): Promise<Report> {

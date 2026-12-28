@@ -257,7 +257,21 @@ describe('a PDF', () => {
     { reply: () => Response.json({ detail: 'The service is stopping' }, { status: 503 }), reason: 'is stopping.' },
     { reply: () => new Response('Invalid HTTP request received.', { status: 400 }), reason: 'with the error 400.' },
     { reply: () => Response.json({ status: 'from_the_future' }), reason: 'that this page does not understand.' },
-    { reply: () => Response.json(null), reason: 'that this page does not understand.' },
+    ...[
+      null,
+      'complete',
+      { status: ['unknown_layout'] },
+      { status: 'complete' },
+      { status: 'complete', schema_version: { document_type: 'invoice', name: 'made' } },
+      { status: 'incomplete', schema_version: null },
+      { status: 'ambiguous' },
+      { status: 'ambiguous', matches: [null] },
+      { status: 'unreadable_file', reason: 'damaged' },
+    ].map((answer) => ({
+      reply: () => Response.json(answer),
+      reason: 'that this page does not understand.',
+    })),
+    { reply: () => Response.json({ detail: [{ msg: 'Wrong' }] }, { status: 422 }), reason: 'with the error 422.' },
     { reply: () => Promise.reject(new TypeError('Failed to fetch')), reason: 'broke off. Try again.' },
   ])('that is refused says "$reason", and the server stays connected', async ({ reply, reason }) => {
     await openConnected();
@@ -329,14 +343,13 @@ describe('a PDF', () => {
   });
 
   it('waits for a check, and is given up when the address is removed meanwhile', async () => {
-    request.mockReturnValue(Promise.withResolvers<Response>().promise);
-    await openPage();
-    connect('localhost:4281');
     const check = Promise.withResolvers<Response>();
     request.mockReturnValue(check.promise);
+    await openPage();
+    connect('localhost:4281');
     choose(createPdf());
-    await vi.waitFor(() => {
-      expect(request).toHaveBeenCalledTimes(2);
+    await new Promise((resolve) => {
+      setTimeout(resolve, 20);
     });
     removeButton()?.click();
     check.resolve(Response.json(greeting));
@@ -353,6 +366,43 @@ describe('a PDF', () => {
 
     drag('drop', [createPdf('dropped.pdf')]);
     await expectText(report, 'dropped.pdfUnknown layout');
+  });
+
+  it('keeps its report when several files are dropped while it is read', async () => {
+    const slow = Promise.withResolvers<Response>();
+    await openConnected();
+    serve(() => slow.promise);
+    choose(createPdf());
+    await vi.waitFor(() => {
+      expect(countUploads()).toBe(1);
+    });
+    drag('drop', [createPdf('one.pdf'), createPdf('two.pdf')]);
+    expect(report()).toContain('march.pdfReading the PDF');
+
+    slow.resolve(Response.json(unknownLayout));
+    await expectText(report, 'march.pdfUnknown layout');
+    drag('drop', [createPdf('one.pdf'), createPdf('two.pdf')]);
+    expect(report()).toContain('Choose one PDF at a time.');
+  });
+
+  it('waits for the latest check when the user connects again during a check', async () => {
+    const early = Promise.withResolvers<Response>();
+    const latest = Promise.withResolvers<Response>();
+    await openPage();
+    request.mockReturnValueOnce(early.promise);
+    connect('localhost:4281');
+    choose(createPdf());
+    request.mockReturnValueOnce(latest.promise);
+    connect('localhost:4281');
+    early.reject(new TypeError('Failed to fetch'));
+    await new Promise((resolve) => {
+      setTimeout(resolve, 20);
+    });
+    TestBed.tick();
+    expect(report()).toContain('Reading the PDF');
+
+    latest.resolve(Response.json(greeting));
+    await expectText(report, 'Unknown layout');
   });
 
   it('is marked while it is dragged over the page', async () => {

@@ -22,7 +22,8 @@ body {
   background-color: var(--mat-sys-surface);
 }
 
-:focus-visible {
+// With `:root`, because Angular Material removes the outline of its buttons with a rule of the same weight.
+:root :focus-visible {
   outline: 3px solid var(--mat-sys-primary);
   outline-offset: 2px;
 }
