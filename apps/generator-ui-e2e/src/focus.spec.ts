@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 
+import { item } from './form-parts';
 import { expect, test } from './test';
 
 /** A focused control and how its focus shows. */
@@ -70,9 +71,12 @@ for (const colorScheme of ['light', 'dark'] as const) {
     expect(start.map(({ name }) => name)).toStrictEqual(expect.arrayContaining(['Connect', 'Load a file']));
 
     await page.getByRole('link', { name: 'Wise Classic / 0001' }).press('Enter');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wise Classic invoice');
+    // The page moves the focus to its heading, and later to a new item, once each is on the screen. A Tab before that would
+    // go on from the wrong place.
+    await expect(page.getByRole('heading', { level: 1, name: 'Wise Classic invoice' })).toBeFocused();
     // Only one of several items can move.
     await page.getByRole('button', { name: 'Add item' }).press('Enter');
+    await expect(item(page, 2).getByLabel('Description')).toBeFocused();
     const form = await tabThrough(page);
     expect(form.filter((stop) => isUnclear(stop))).toStrictEqual([]);
     expect(form.map(({ name }) => name)).toStrictEqual(
