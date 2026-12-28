@@ -56,7 +56,7 @@ it('compares with the originals of every inventory', async () => {
   ]);
   expect(await run(runPrivacy, writeText('body.md', 'for alex'))).toStrictEqual([
     false,
-    expect.stringContaining('body.md: name: alex') as string,
+    expect.stringMatching(/Reword or invent first; allow only labels[^]*body\.md: name: alex/) as string,
   ]);
 });
 

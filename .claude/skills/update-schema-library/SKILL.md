@@ -28,9 +28,11 @@ You coordinate; builders follow [builder.md](builder.md). Keep `batch.md` in the
 
 3. **Choose.** Foreign layouts before Hungarian ones, frequent ones first, single documents at the end. Of several designs of one issuer, the newest first. A layout that "looks like" a template is only compared with it. Done when `batch.md` lists the layouts of this batch in order.
 
-4. **Build.** Give each layout to one sub-agent with the path of its file in `layouts/` and the path of `builder.md`. At most 2 or 3 build at the same time, each in its own worktree, one pull request for each layout. Another sub-agent reviews each pull request with fresh eyes, also by the [privacy review](#privacy-review), and the builder corrects it. The loop ends with reviewed pull requests; merge only if the user who runs it asks for that. Every new template changes the same lines of the registration, so merge one after the other and update the next branch in between. Done when each layout has a reviewed pull request with green CI, or a reason why not.
+4. **Switch on the push check.** Run `git config core.hooksPath .githooks` before the first build. It applies to every worktree of this clone, and a push then fails when the [privacy check](#privacy-review) does. Done when `git config core.hooksPath` prints `.githooks`.
 
-5. **Report.** Write to the owner, in the owner's language, on one page: finished, already covered, not finished or set aside with the reason, time and questions for each layout, and the [questions](#questions).
+5. **Build.** Give each layout to one sub-agent with the path of its file in `layouts/` and the path of `builder.md`. At most 2 or 3 build at the same time, each in its own worktree, one pull request for each layout. Another sub-agent reviews each pull request with fresh eyes, also by the [privacy review](#privacy-review), and the builder corrects it. The loop ends with reviewed pull requests; merge only if the user who runs it asks for that. Every new template changes the same lines of the registration, so merge one after the other and update the next branch in between. Done when each layout has a reviewed pull request with green CI, or a reason why not.
+
+6. **Report.** Write to the owner, in the owner's language, on one page: finished, already covered, not finished or set aside with the reason, time and questions for each layout, and the [questions](#questions).
 
 ## Decide without asking
 
@@ -46,7 +48,8 @@ Take the first that answers:
 
 - judges each line that it prints under "Newly allowed": a generic label, a fixed text of the design or an issuing company may stay, everything else goes;
 - opens each file under "Look at each picture", because text in a picture is not checked, nor a plain logo in another size;
-- reads the samples and tests for what the check leaves out: numbers with fewer than five digits, dates, names of ordinary words in small letters, descriptions of up to three words, and the owner's name, which is public already.
+- compares every amount and every date of each sample with the originals of the layout, because most amounts under 1,000 and all dates pass the check;
+- reads the samples and tests for what else the check leaves out: other numbers with fewer than five digits, names of ordinary words in small letters, descriptions of up to three words, and the owner's name, which is public already.
 
 ## Set aside
 

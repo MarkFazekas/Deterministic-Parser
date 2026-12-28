@@ -29,7 +29,7 @@ export async function runPrivacy(
   printAll(print, 'Take the inventory again. Not every original was compared', originals.gaps);
   printAll(
     print,
-    'Found in an original',
+    'Found in an original. Reword or invent first; allow only labels, fixed design text or the issuer',
     leaks.map(({ file, kind, found }) => `${file}: ${kind}: ${found}`),
   );
   const isGood = leaks.length === 0 && originals.gaps.length === 0;

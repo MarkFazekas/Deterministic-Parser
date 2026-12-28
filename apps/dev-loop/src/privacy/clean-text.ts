@@ -1,6 +1,17 @@
-/** Takes back how a text is written in HTML, JSON, TypeScript or a URL, and drops accents and checksums. */
+/** Only known tags are dropped, because an address can stand in the same brackets, as in `<alex@example.com>`. */
+const tags: ReadonlySet<string> = new Set(
+  (
+    'a b body br col colgroup dd div dl dt em footer h1 h2 h3 h4 h5 h6 head header hr html img li main meta ol p ' +
+    'section span strong style svg table tbody td tfoot th thead title tr ul'
+  ).split(' '),
+);
+
+/** Takes back how a text is written in HTML, JSON, TypeScript or a URL, and drops tags, accents and checksums. */
 export function cleanText(text: string): string {
   return text
+    .replaceAll(/<\/?([a-z][a-z\d]*)(?=[\s/>])/gi, (written, name: string) =>
+      tags.has(name.toLowerCase()) ? ' ' : written,
+    )
     .replaceAll(/\bsha\d+-[\w+/=]{27,}/g, ' ')
     .replaceAll(/\\u(?:\{([\da-f]{1,5})\}|([\da-f]{4}))/gi, (_, long: string | undefined, code: string) =>
       toCharacter(long ?? code, 16),

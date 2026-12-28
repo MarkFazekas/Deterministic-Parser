@@ -38,3 +38,9 @@ it('finds words in any case, and those close to each other in both orders', () =
 it('takes no word of an address as an ordinary one', () => {
   expect(find('words', 'paid by Alex, alex@shop.example.com, files/alex')).toStrictEqual(['paid', 'by']);
 });
+
+it('ignores the names of months among themselves, but not in a name', () => {
+  expect(find('names', 'Date April')).toStrictEqual([]);
+  expect(find('pairs', 'Jan Feb, Date Oct, Jan Sample')).toStrictEqual(['jan sample']);
+  expect(find('phrases', 'January February March April')).toStrictEqual([]);
+});

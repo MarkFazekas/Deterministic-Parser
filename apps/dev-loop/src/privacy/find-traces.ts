@@ -32,6 +32,13 @@ const shortestName = 4;
 const shortestPair = 5;
 /** In letters, for two names written together, as in an address. */
 const shortestJoinedNames = 7;
+/** They say nothing among themselves, but `Jan` and `April` can also be the first word of a name. */
+const calendarWords: ReadonlySet<string> = new Set(
+  (
+    'date jan feb mar apr may jun jul aug sep sept oct nov dec ' +
+    'january february march april june july august september october november december'
+  ).split(' '),
+);
 /** How many words apart the values of two fields can stand. */
 const nearbyDistance = 6;
 
@@ -96,7 +103,7 @@ function addNames(words: readonly string[], traces: Record<'names' | 'pairs', Se
   let previous = '';
   for (const word of words) {
     const name = /^\p{Lu}/u.test(word) && word.length > 1 ? word.toLowerCase() : '';
-    if (name.length >= shortestName) {
+    if (name.length >= shortestName && !calendarWords.has(name)) {
       traces.names.add(name);
     }
     if (name !== '' && previous !== '') {
@@ -107,6 +114,9 @@ function addNames(words: readonly string[], traces: Record<'names' | 'pairs', Se
 }
 
 function addPair(first: string, second: string, { names, pairs }: Record<'names' | 'pairs', Set<string>>): void {
+  if (isCalendar([first, second])) {
+    return;
+  }
   const length = first.length + second.length;
   if (length >= shortestPair) {
     pairs.add(`${first} ${second}`);
@@ -116,10 +126,14 @@ function addPair(first: string, second: string, { names, pairs }: Record<'names'
   }
 }
 
+function isCalendar(words: readonly string[]): boolean {
+  return words.every((word) => calendarWords.has(word));
+}
+
 function addPhrases(words: readonly string[], phrases: Set<string>): void {
   for (const index of words.keys()) {
     const phrase = words.slice(index, index + phraseLength);
-    if (phrase.length === phraseLength && phrase.join('').length >= shortestPhrase) {
+    if (phrase.length === phraseLength && phrase.join('').length >= shortestPhrase && !isCalendar(phrase)) {
       phrases.add(phrase.join(' '));
     }
   }
