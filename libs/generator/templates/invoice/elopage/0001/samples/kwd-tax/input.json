@@ -1,0 +1,17 @@
+{
+  "template": "invoice/elopage/0001",
+  "currency": "KWD",
+  "sellerName": "Brightwater Courses Ltd",
+  "customerName": "Northfield Test Industries Inc.",
+  "invoiceNumber": "INV-2026-0418",
+  "issueDate": "2026-12-27",
+  "items": [
+    {
+      "description": "Juggling lesson",
+      "unitCost": "1250.375",
+      "quantity": "2",
+      "discount": "0.125"
+    }
+  ],
+  "taxRate": "8.125"
+}

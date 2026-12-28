@@ -1,0 +1,53 @@
+{
+  "template": "invoice/elopage/0001",
+  "currency": "EUR",
+  "settings": {
+    "language": "en",
+    "dateFormat": "DD.MM.YYYY",
+    "footer": true
+  },
+  "kind": "cancellation",
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAMAAACahl6sAAAAYFBMVEX///////7//v7//v3//f3//fz//fv++/n66930zqzsrHPqpmnonFnonFjljkHhfCPgfCPgfCLgfCHgeyHgex/geiDgeh/geh7geBzfdRffcxPecxTecxPechLecRDecA5Zw65VAAADPElEQVR42u3dWU6bQRBF4RMIkwUxxLHjDMD+d5lsAP4earht1d3B0fdQLy01pwsZFVIhFVIhFVIhFVIhFVIhFVIhFVIhFVIhFSIScjxcRsjxfD5eQsjhz9PudX8BIc/vD3fn04/lQw6/vt2xe9svH/L89sDV/cmdhACQ65sAEgJAbq6/+JMQAHJFAAkBIPDVn4QIEAJIiACJICEEJICEEJAAEmJA/EmIAfEnIQjEnYQgEHcSokC8SYgC8SYhDMSZhDAQZxLiQHxJiAPxJSEQxJWEQBBXEiJBPEmIBPEkIRTEkYRQEEcSYkH8SIgF8SMhGMSNhGAQNxKiQbxIiAbxIiEcxImEcBAnEuJBfEiIB/EhIQHEhYQEEBcSMkA8SMgA8SAhBcSBhBQQBxJyQOxJyAGxJyEJxJyEJBBzErJArEnIArEmIQ3EmIQ0EGMS8kBsScgDsSUhEcSUhEQQUxIyQSxJyASxJCEVxJCEVBBDEnJB7EjIBbEjIRnEjIRkEDMSskGsSMgGsSIhHcSIhHQQIxLyQWxIyAexIUEAxIQEARATEhRALEhQALEgQQLEgAQJEAMSNEDmSdAAmSdBBGSaBBGQaRJUQGZJUAGZJUEGZJIEGZBJEnRA5kjQAZkjQQhkigQhkCkSlEBmSFACmSFBCmSCBCmQCRK0QMZJ0AIZJ0EMZJgEMZBhEtRARklQAxklQQ5kkAQ5kEES9EDGSNADGSNBEGSIBEGQIRIUQUZIUAQZIUESZIAESZABEjRB+knQBOknQRSkmwRRkG4SVEF6SVAF6SVBFqSTBFmQThJ0QfpI0AXpI0EYpIsEYZAuEpRBekhQBukhQRqkgwRpkA4StEHaSdAGaSdBHKSZBHGQZhLUQVpJUAdpJUEepJEEeZBGEvRB2kjQB2kjYQGQJhIWAGkiYQWQFhJWAGkhYQmQBhKWAGkgYQ2QbRLWANkmYRGQTRIWAdkkYRWQLRJWAdkiYRmQDRI+A7mV6vic5KOQ7/9Bbm+utXbH7n3fGXL4/YDg7vfnQ1/Iz5cnvT0+PXaHnE5/Fff64Re9n9yRF8WZvo2XXIVUSIVUSIVUSIVUSIVUSIVUSIVUSIVUiOv+AS3Wq0pZt6eUAAAAAElFTkSuQmCC",
+  "sellerName": "Brightwater Courses Ltd",
+  "sellerAddress": "14 Example Street\nSample City, 12345, Exampleland",
+  "sellerEmail": "billing@brightwater.example.com",
+  "sellerTaxNumber": "0000000000",
+  "sellerVatIds": "XX000000000",
+  "resellerOf": "brightwater-shop",
+  "resellerLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAMAAAC8EZcfAAAAYFBMVEX/2mr712r61mr41Wv102v00mvy0Wvx0Gvw0GvtzmvlyWzhx2xedHZdc3Zcc3ZTbXc2Wnk1Wnk0WnktVXoqVHoqU3opU3opUnooUnonUnonUXolUHokUHoeTHseS3sdS3t1zHSRAAAA60lEQVR42u3cWw7BUBiF0SqlVRqVqkNd5j9Lzx790hOR9Y1gTWDvIv14BSAgICAgICAgICAgICAgIGBO4PhFWYBTvNs1A3A89uEOw2Vu4Dgd2220tukew+zAfrusVrGqYvfMAazqTay67LIAV5t1rHoBCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICPgGbKs6WJNlX3xoinIRq8yw0E7Xodt30Xb9NM4NTJf7M950TrMD02mI97HP1wcgICAgICAgICAgICAgIOA/A18xxLJetZsnUQAAAABJRU5ErkJggg==",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerContact": "Alex Sample",
+  "customerEmail": "alex@northfield.example.com",
+  "customerAddress": "200 Sample Avenue\nTest Springs, 54321, Testland",
+  "customerVatId": "ZZ00000000",
+  "customerId": "1000001",
+  "invoiceNumber": "100-20000-2-0000431",
+  "issueDate": "2027-01-08",
+  "cancelledInvoiceNumber": "100-20000-2-0000417",
+  "cancelledInvoiceDate": "2026-12-27",
+  "items": [
+    {
+      "description": "Woodworking basics (complete course)",
+      "unitCost": "1240.5",
+      "quantity": "2",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "40.1",
+      "discountCode": "SPRING10"
+    }
+  ],
+  "taxRate": "0",
+  "reverseChargeCountry": "Testland",
+  "reverseChargeRate": "20.5",
+  "reverseChargeAmount": "500.4",
+  "reverseChargeNote": "The customer pays the tax.",
+  "paymentDate": "2027-01-09",
+  "paymentTransactionId": "1000000002",
+  "paymentMethod": "Credit card",
+  "cardLastDigits": "0002",
+  "paymentRecipient": "Brightwater Courses Ltd",
+  "paymentIban": "XX00 0000 0000 0000",
+  "paymentBic": "XXXXXXXX",
+  "paymentUpdatedDate": "2027-01-09",
+  "paymentUpdatedTime": "23:59"
+}
