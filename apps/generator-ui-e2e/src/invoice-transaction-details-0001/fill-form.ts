@@ -20,7 +20,7 @@ interface SampleActivity {
 
 /** Every text, date and amount outside the lists, with its label in the form. */
 const labels = {
-  providerName: 'Payment provider',
+  providerName: 'Provider name',
   title: 'Title',
   transactionDate: 'Date of payment',
   transactionTime: 'Time of payment',
@@ -66,7 +66,7 @@ export async function fillForm(page: Page, transaction: SampleTransaction): Prom
     showZeroRows = true,
   } = transaction.settings ?? {};
   await page.getByLabel('Text above the title').selectOption(pageName);
-  await page.getByLabel('Purchase total among the amounts').selectOption(purchaseTotal);
+  await page.getByLabel('Second purchase total').selectOption(purchaseTotal);
   await page.getByLabel('Print tax, shipping, handling and insurance of 0').setChecked(showZeroRows);
   await fillItemsWithNumbers(page, transaction.items);
   await fillActivities(page, transaction.activities);
@@ -89,7 +89,7 @@ async function fillActivities(page: Page, activities: readonly SampleActivity[] 
     await row.getByLabel('Date of the step').fill(date);
     await row.getByLabel('Type of the step').fill(type);
     await row.getByLabel('Details of the step').fill(details);
-    await row.getByLabel('Gross amount of the step').fill(grossAmount);
+    await row.getByLabel('Amount of the step').fill(grossAmount);
     await row.getByLabel('Fee of the step').fill(feeAmount);
   }
 }

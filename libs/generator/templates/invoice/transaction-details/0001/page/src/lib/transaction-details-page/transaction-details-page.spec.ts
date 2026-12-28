@@ -26,7 +26,7 @@ describe('amounts', () => {
   });
 
   it('have the fee under the name of the provider', async () => {
-    await page.type(page.field('Payment provider'), 'Example Pay');
+    await page.type(page.field('Provider name'), 'Example Pay');
     await page.type(page.field('Amount without items'), '80');
     await page.type(page.field('Transaction fee'), '1,2');
 

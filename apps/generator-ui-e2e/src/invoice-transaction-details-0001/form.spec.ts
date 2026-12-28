@@ -67,7 +67,7 @@ for (const width of [320, 800, 1280]) {
     await chooseCurrency(page, 'KWD');
     await item(page, 1).getByLabel('Item ID').fill('W'.repeat(30));
     await fillItem(item(page, 1), 'W'.repeat(80), '999999999999.999999', '999999999.999999');
-    await page.getByLabel('Payment provider').fill('W'.repeat(80));
+    await page.getByLabel('Provider name').fill('W'.repeat(80));
     await page.getByRole('button', { name: 'Add step' }).click();
     await page.getByLabel('Type of the step').fill('W'.repeat(80));
     await expect(total(page, 'Gross Amount')).toHaveText('-999 999 999 999 998 999 000,000 KWD');
