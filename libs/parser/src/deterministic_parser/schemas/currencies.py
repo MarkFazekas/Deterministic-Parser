@@ -19,7 +19,8 @@ ISO_CODES = (
 )
 CODES = frozenset(ISO_CODES.split())
 
-# Only symbols that a single currency uses. "$", "¥", "£" and "kr" are not here, because several currencies share them.
+# Only symbols that a single currency uses, exactly as they are printed. Those that several currencies share are not
+# here, such as "$", "¥", "£", "kr", "Rs", "C$", "₩", "₱" and "₡", nor those that also mean something else, such as "Rp".
 SYMBOLS: Mapping[str, str] = MappingProxyType(
     {
         "€": "EUR",
@@ -30,6 +31,9 @@ SYMBOLS: Mapping[str, str] = MappingProxyType(
         "NZ$": "NZD",
         "HK$": "HKD",
         "NT$": "TWD",
+        "S$": "SGD",
+        "SG$": "SGD",
+        "EC$": "XCD",
         "R$": "BRL",
         "MX$": "MXN",
         "CN¥": "CNY",
@@ -39,8 +43,20 @@ SYMBOLS: Mapping[str, str] = MappingProxyType(
         "₫": "VND",
         "₴": "UAH",
         "₺": "TRY",
+        "₦": "NGN",
+        "₮": "MNT",
+        "₲": "PYG",
+        "₵": "GHS",
+        "GH₵": "GHS",
+        "₸": "KZT",
+        "₼": "AZN",
+        "₽": "RUB",
+        "₾": "GEL",
+        "E£": "EGP",
         "Kč": "CZK",
         "zł": "PLN",
+        "Ft": "HUF",
+        "CFPF": "XPF",
     }
 )
 # spell-checker:enable

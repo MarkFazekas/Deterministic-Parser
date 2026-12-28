@@ -171,6 +171,7 @@ scaleb
 scn
 scolor
 scs
+setitem
 setrlimit
 settimeout
 sig

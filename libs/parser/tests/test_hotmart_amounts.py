@@ -4,7 +4,7 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from hotmart import PLAIN, list_leftovers, list_warnings, read_fields, read_incomplete, vary
+from hotmart import PLAIN, list_leftovers, list_warnings, make_totals, read_fields, read_incomplete, vary, with_symbol
 from made_course_invoices import AMOUNT_END, TABLE
 from made_statements import measure
 
@@ -18,26 +18,6 @@ SUBTOTAL, TAX, FEE, TOTAL = PLAIN.totals
 def with_item(quantity: str, unit_price: str, total: str) -> CourseInvoice:
     item: MadeItem = ("1", ("Pottery lesson",), quantity, unit_price, total)
     return vary(items=(item,))
-
-
-def make_totals(total: str, zero: str) -> tuple[tuple[str, str], ...]:
-    """Makes the totals of an invoice without tax and fee."""
-    return (
-        ("Subtotal", total),
-        ("VAT Total  (0.00%)", zero),
-        ("Installment fee", zero),
-        ("Amount is paid in full", total),
-    )
-
-
-def with_symbol(symbol: str, amount: str) -> CourseInvoice:
-    """Makes an invoice with one item whose amounts have another symbol."""
-    _, point, decimals = amount.partition(".")
-    zeros = "0" * len(decimals)
-    printed = f"{symbol} {amount}"
-    item: MadeItem = ("1", ("Clay",), "1", printed, printed)
-    totals = make_totals(printed, f"{symbol} 0{point}{zeros}")
-    return vary(items=(item,), totals=totals, small=())
 
 
 def end_at(baseline: float, text: str) -> ExtraText:
