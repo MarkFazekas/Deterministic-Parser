@@ -11,7 +11,7 @@ import pytest
 from checks import only, parse_as
 from deterministic_parser import SHIPPED_LIBRARY, Incomplete
 
-ORIGINAL = Path(__file__).parent / "originals" / "wise-web-too-long.pdf"
+ORIGINAL = Path(__file__).parent / "overlapping" / "wise-web-too-long.pdf"
 FIRST_LINE = "Test item {number:02} with a long description that needs to wrap"
 SECOND_LINE = "onto a second line in the table of the sample"
 TERMS_LINE = "Term line {number:02}: sample text only."

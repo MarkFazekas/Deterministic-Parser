@@ -55,16 +55,21 @@ class Table:
         """Tells whether a text ends where the table ends."""
         return is_same_place(text.right, self.header.right, self.size)
 
+    def is_before_the_start(self, line: Text) -> bool:
+        """Tells whether a line starts in the left margin of the page, where the layout has no text."""
+        return line.left < self.header.left and not self.is_at_the_start(line)
+
+    def is_after_the_end(self, line: Text) -> bool:
+        """Tells whether a line ends in the right margin of the page."""
+        return line.right > self.header.right and not self.is_at_the_end(line)
+
     def take_usual_text(self, region: Text) -> Text:
         """Leaves out text of another size than the header; only the title, labels and the total have one."""
         return region.pick(filter(self._is_usual, region.cells))
 
     def has_content(self, line: Text) -> bool:
         """Tells whether a line belongs to the invoice, and not to what a browser adds at the edges of the page."""
-        header = self.header
-        if line.left < header.left and not self.is_at_the_start(line):
-            return False
-        if line.right > header.right and not self.is_at_the_end(line):
+        if self.is_before_the_start(line) or self.is_after_the_end(line):
             return False
         return all(map(self._has_usual_size, line.cells))
 

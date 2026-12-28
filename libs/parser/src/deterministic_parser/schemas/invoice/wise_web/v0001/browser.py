@@ -7,12 +7,19 @@ from typing import TYPE_CHECKING, NamedTuple
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from deterministic_parser.schema import Text
+    from deterministic_parser.schema import Document, Text
+    from deterministic_parser.schemas.invoice.wise_web.v0001.table import Table
 
 # Such as "1/3", "1 of 3" and "Page 1 of 3".
 PAGE_NUMBER = re.compile("(?:Page )?(?P<number>[0-9]+) ?(?:/|of) ?(?P<count>[0-9]+)")
+# A header starts with the date and the time, in the language of the browser.
+TIME = "[0-9]:[0-9]{2}"
 # In points.
 SAME_POINT = 1
+# The date and the title, or the address and the page number.
+PART_COUNT = 2
+# As a part of the font size.
+SAME_SIZE = 0.01
 
 
 class Edge(NamedTuple):
@@ -34,31 +41,83 @@ class Edge(NamedTuple):
         # On a single page, only a line with several parts can be told from the title and from data.
         if not others and len(first.cells) == 1:
             return False
-        same = [line for line in self.lines if line.text == first.text]
-        is_near = [isclose(line.top, first.top, abs_tol=SAME_POINT) for line in same]
-        return len(same) == len(self.lines) and all(is_near)
+        return _are_same(self.lines)
 
 
-def leave_out_browser_lines(pages: Sequence[Text]) -> Sequence[Text]:
-    """Leaves out the header and the footer of a browser, so that they become leftovers and never data.
+class BrowserLines(NamedTuple):
+    """What a browser has added, where that is known; an edge without such lines is empty."""
+
+    header: Sequence[Text]
+    footer: Sequence[Text]
+
+    def leave_out(self, page: Text) -> Text:
+        """Returns the text of the invoice itself."""
+        added = (*self.header, *self.footer)
+        return page.pick(line for line in page.lines if line not in added)
+
+    def claim(self, document: Document, table: Table) -> None:
+        """Claims what only a browser can have printed: it reaches into the side margins, where the layout has nothing.
+
+        A line that is less clear stays a leftover, such as one that lies at the edge of the text or over other text.
+        """
+        if _is_header(self.header, table):
+            document.variable_text("browser_header", *self.header)
+        if _is_footer(self.footer, table):
+            document.variable_text("browser_footer", *self.footer)
+
+
+def find_browser_lines(pages: Sequence[Text]) -> BrowserLines:
+    """Finds the header and the footer of a browser, which must never become data.
 
     They can be as large as the text of the invoice when that is printed smaller. What is certain is a page number on
     every page, or the same line on every page. On a single page, a page number at one edge vouches for the other one.
     """
     if not all(pages):
-        return pages
+        return BrowserLines((), ())
     header = Edge([page.lines[0] for page in pages])
     footer = Edge([page.lines[-1] for page in pages])
     is_certain = len(pages) > 1 or header.is_numbered or footer.is_numbered
-    added: list[Text] = []
+    found = []
     for edge in (header, footer):
-        if edge.is_numbered or (is_certain and edge.is_repeated):
-            added.extend(edge.lines)
-    return [_leave_out(page, added) for page in pages]
+        is_added = edge.is_numbered or (is_certain and edge.is_repeated)
+        found.append(edge.lines if is_added else ())
+    return BrowserLines(*found)
 
 
-def _leave_out(page: Text, added: Sequence[Text]) -> Text:
-    return page.pick(line for line in page.lines if line not in added)
+def _is_header(lines: Sequence[Text], table: Table) -> bool:
+    dates = [line.cells[0] for line in lines]
+    if not all(date.search(TIME) for date in dates):
+        return False
+    return _are_same(lines) and _are_in_margin(lines, table)
+
+
+def _is_footer(lines: Sequence[Text], table: Table) -> bool:
+    addresses = [line.cells[0] for line in lines]
+    # An address has no space, so no other text can be hidden in it.
+    if any(" " in address.text for address in addresses):
+        return False
+    is_at_the_end = all(map(table.is_after_the_end, lines))
+    return is_at_the_end and _are_same(addresses) and _are_in_margin(lines, table)
+
+
+def _are_in_margin(lines: Sequence[Text], table: Table) -> bool:
+    """Tells whether the lines start in the left margin and have two parts, so that no text of the invoice is there."""
+    has_parts = all(map(_has_two_parts, lines))
+    return has_parts and all(map(table.is_before_the_start, lines))
+
+
+def _has_two_parts(line: Text) -> bool:
+    sizes = [cell.size for cell in line.cells]
+    return len(sizes) == PART_COUNT and isclose(*sizes, rel_tol=SAME_SIZE)
+
+
+def _are_same(lines: Sequence[Text]) -> bool:
+    if not lines:
+        return True
+    first = lines[0]
+    same = [line for line in lines if line.text == first.text]
+    is_near = [isclose(line.top, first.top, abs_tol=SAME_POINT) for line in same]
+    return len(same) == len(lines) and all(is_near)
 
 
 def _has_page_number(line: Text, number: int, count: int) -> bool:

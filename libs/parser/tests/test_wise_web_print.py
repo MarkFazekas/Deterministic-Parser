@@ -14,6 +14,12 @@ PRINTED_AT = (54, 20, "27/12/2026, 10:15", 10)
 PRINTED_FROM = (54, 830, ADDRESS, 10)
 HEADER = (PRINTED_AT, (240, 20, "Invoice A-17", 10))
 FOOTER = (PRINTED_FROM, (520, 830, "{number}/{count}", 10))
+# Where a browser really prints them: from margin to margin, where the invoice has no text.
+PRINTED_ON = (24, 20, "27/12/2026, 10:15", 8)
+TITLE = (240, 20, "Invoice A-17", 8)
+PRINTED_IN = (24, 830, ADDRESS, 8)
+NUMBER = (560, 830, "{number}/{count}", 8)
+IN_MARGIN = (PRINTED_ON, TITLE, PRINTED_IN, NUMBER)
 TWO_PAGES = (
     MadeInvoice(buyer=("Sample Buyer Inc.", None, "1 Example Street")),
     MadeInvoice(items=(CHAIR, None, CUSHION)),
@@ -62,6 +68,36 @@ def test_lines_of_a_browser_are_leftovers(invoice: MadeInvoice, scale: float) ->
     # Partial data leaves out the empty fields.
     filled = complete.data.model_dump(mode="json", exclude_none=True)
     assert partial.model_dump(mode="json")["data"] == filled
+
+
+@pytest.mark.parametrize("scale", [0.8, 1])
+@on_any_page
+def test_lines_in_the_margin_are_variable_text(invoice: MadeInvoice, scale: float) -> None:
+    printed = read_complete(replace(invoice, added=IN_MARGIN, scale=scale))
+
+    pages = ["1/1"] if invoice is PLAIN else ["1/2", "2/2"]
+    header = ["27/12/2026, 10:15 Invoice A-17" for _ in pages]
+    footer = [f"{ADDRESS} {page}" for page in pages]
+    texts = {part.name: part.text.split("\n") for part in printed.variable_texts}
+    assert texts == {"browser_header": header, "browser_footer": footer}
+    assert printed.data == read_complete(invoice).data
+
+
+@pytest.mark.parametrize(
+    ("unclear", "expected"),
+    [
+        (((24, 20, "Draft of today", 8), TITLE, PRINTED_IN, NUMBER), ["Draft of today", "Invoice A-17"]),
+        ((*IN_MARGIN, (450, 20, "Draft", 8)), ["27/12/2026, 10:15", "Invoice A-17", "Draft"]),
+        ((PRINTED_ON, (240, 20, "Draft", 10), PRINTED_IN, NUMBER), ["27/12/2026, 10:15", "Draft"]),
+        ((PRINTED_ON, TITLE, (24, 830, "Pay soon", 8), NUMBER), ["Pay soon", "1/1"]),
+        ((PRINTED_ON, TITLE, PRINTED_IN, (300, 830, "1/1", 8)), [ADDRESS, "1/1"]),
+    ],
+    ids=["no time", "third part", "other size", "no address", "number in the text"],
+)
+def test_unclear_line_in_the_margin_is_a_leftover(unclear: tuple[ExtraText, ...], expected: list[str]) -> None:
+    changed = replace(PLAIN, added=unclear)
+
+    assert list_leftovers(changed) == expected
 
 
 @pytest.mark.parametrize("footer", PAGE_NUMBERS)
