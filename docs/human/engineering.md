@@ -27,7 +27,7 @@ The owner's rules for how the project is built, condensed from the kickoff brief
 
 ## Tooling
 
-- Python is managed with uv, on any version from 3.11 to 3.14.
+- Python is managed with uv, on version 3.14.
 - TypeScript is managed with Nx. The UI uses Angular 22 and Angular Material.
 - TypeScript tests use Vitest, Playwright and axe.
 - Python lint: the complete ruff and flake8 configuration plus mypy from [ApplicantFilterSystemO](https://github.com/MarkFazekas/ApplicantFilterSystemO/tree/main/manager_backend), adapted to this project. Ruff does not cover every flake8 plugin, so both stay.
