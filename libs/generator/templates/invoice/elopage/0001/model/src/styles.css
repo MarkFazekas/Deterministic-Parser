@@ -1,0 +1,475 @@
+/* cspell:ignore Seite -- the German word for a page */
+
+/* All lengths are in pt, measured from the original, whose own unit is 0.6 pt. The rules for page breaks (`break-*`,
+   `box-decoration-break`) are explained under "Pages" in the README of the templates. */
+
+@page {
+  size: a4;
+
+  /* Whole pixels. With fractions, pages can drift. The right margin is narrower than it looks, because a long e-mail
+     address in the payment details needs the space: Chromium shrinks every page if anything is wider. */
+  margin: 28.5pt 15.75pt 28.5pt 61.5pt;
+}
+
+/* With the footer, the bottom margin only holds the page number, which its margin box lifts below the text of the
+   footer. That is a line longer in German. */
+@page footer-en {
+  margin-bottom: 6pt;
+
+  @bottom-right {
+    height: 12pt;
+    padding-right: 18.1pt;
+    margin-top: -84.95pt;
+    font:
+      12pt/12pt 'Times New Roman',
+      Tinos,
+      serif;
+    font-kerning: none;
+    vertical-align: top;
+    color: #000;
+    white-space: nowrap;
+    content: 'Page ' counter(page) ' / ' counter(pages);
+  }
+}
+
+@page footer-de {
+  margin-bottom: 6pt;
+
+  @bottom-right {
+    height: 12pt;
+    padding-right: 18.1pt;
+    margin-top: -76.55pt;
+    font:
+      12pt/12pt 'Times New Roman',
+      Tinos,
+      serif;
+    font-kerning: none;
+    vertical-align: top;
+    color: #000;
+    white-space: nowrap;
+    content: 'Seite ' counter(page) ' / ' counter(pages);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font:
+    7.2pt/8.4pt Arial,
+    Arimo,
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #4a4a4a;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+main {
+  width: 499.6pt;
+  margin-left: 0.3pt;
+}
+
+/* The padding, repeated on each page, keeps the space of the footer free. */
+.with-footer {
+  padding-bottom: 130pt;
+  box-decoration-break: clone;
+}
+
+.with-footer.en {
+  page: footer-en;
+}
+
+.with-footer.de {
+  page: footer-de;
+}
+
+p,
+dd,
+td {
+  white-space: pre-wrap;
+}
+
+.strong,
+strong,
+h1,
+h2,
+th {
+  font-weight: 700;
+}
+
+.label {
+  color: rgb(74 74 74 / 70%);
+}
+
+header {
+  display: flex;
+  gap: 12pt;
+  align-items: start;
+  justify-content: space-between;
+  padding-bottom: 9pt;
+  border-bottom: 0.6pt solid #e4e4e4;
+}
+
+.brand {
+  flex: none;
+  width: 168.1pt;
+}
+
+.logo {
+  display: block;
+  width: 90pt; /* Whole pixels, to which Chromium would stretch it anyway. */
+  max-height: 90pt;
+  margin-top: 6pt;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.with-reseller .logo {
+  margin: 0 0 6pt;
+}
+
+.reseller {
+  display: flex;
+  align-items: start;
+  padding-top: 6pt;
+  border-top: 0.6pt solid #e0e0e0; /* Chromium makes it 0.75 pt wide, so it is lighter than the original's #d8d8d8. */
+}
+
+.check {
+  flex: none;
+  width: 14.4pt;
+  height: 14.4pt;
+  margin-top: 3pt;
+  fill: none;
+  stroke: #36a23c;
+  stroke-width: 5.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reseller-name {
+  flex: 1;
+  padding: 0.9pt 3pt 0;
+  font-size: 6pt;
+  line-height: 7.6pt;
+}
+
+.reseller-name .label {
+  font-size: 5.4pt;
+}
+
+.reseller-logo {
+  flex: none;
+  width: 18pt;
+  height: 18pt;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.seller {
+  text-align: right;
+}
+
+.customer {
+  margin-top: 15pt;
+}
+
+h1 {
+  margin: 15pt 0 17.7pt;
+  font-size: 8.4pt;
+  line-height: 10pt;
+  break-after: avoid;
+}
+
+.numbers {
+  display: flex;
+  gap: 12pt;
+  align-items: start;
+  justify-content: space-between;
+  margin-bottom: 18.1pt;
+  break-inside: avoid;
+}
+
+.cancelled {
+  margin-bottom: 8.4pt;
+  font-style: italic;
+}
+
+.date {
+  flex: none;
+  max-width: 50%;
+}
+
+table {
+  table-layout: fixed;
+  border-spacing: 0;
+}
+
+th,
+td {
+  padding: 0 6.3pt 0 0;
+  line-height: 7.2pt;
+  vertical-align: middle;
+  text-align: right;
+}
+
+th {
+  color: #fff;
+  background: #acacac;
+}
+
+/* An item moves to the next page with its period and its discount. */
+tbody,
+tr,
+.totals,
+.notes p {
+  break-inside: avoid;
+}
+
+.items {
+  width: 100%;
+}
+
+.items th {
+  height: 24.6pt;
+  font-size: 6.6pt;
+  border-bottom: 0.6pt solid #e4e4e4;
+}
+
+.items th:nth-child(1) {
+  width: 50.4pt;
+  padding: 0;
+  text-align: center;
+}
+
+.items th:nth-child(2) {
+  width: 199.4pt;
+  padding: 0 0 0 6.1pt;
+  text-align: left;
+}
+
+.items th:last-child {
+  border-right: 0.6pt solid #eaeaea;
+}
+
+.items td {
+  padding-top: 3.17pt;
+  padding-bottom: 2.68pt;
+  font-size: 6pt;
+  border-top: 0.6pt solid #eaeaea;
+}
+
+/* Each item has its line below, not above, so that it is closed at the end of a page too. */
+.items tr:first-child > td {
+  border-top: 0;
+}
+
+.items tr:last-child > td,
+.items .position {
+  border-bottom: 0.6pt solid #eaeaea;
+}
+
+.items td:last-child {
+  border-right: 0.6pt solid #eaeaea;
+}
+
+/* At the top, although its row may be lower than the space that it needs. */
+.items .position {
+  height: 16.8pt;
+  padding: 7.97pt 0 0;
+  vertical-align: top;
+  text-align: center;
+  border-left: 0.6pt solid #eaeaea;
+}
+
+.items .description,
+.items .details {
+  padding-right: 0;
+  padding-left: 6.1pt;
+  text-align: left;
+  border-left: 0.6pt solid #eaeaea;
+}
+
+.items .description {
+  font-weight: 700;
+}
+
+.items .details {
+  padding: 0.75pt 6.1pt 0.3pt 12.1pt;
+  background: #f6f6f6;
+}
+
+.totals {
+  padding-top: 11.5pt;
+}
+
+.total {
+  width: max-content;
+  min-width: 120.1pt;
+  max-width: 100%;
+  padding: 2.2pt 6.2pt 0 0;
+  margin: 0 0 14.45pt auto;
+  text-align: right;
+  border-top: 0.6pt solid #eaeaea;
+}
+
+.total strong + strong {
+  margin-left: 6pt;
+}
+
+.tax {
+  width: 156.1pt;
+  margin-left: auto;
+}
+
+.tax th {
+  height: 13.8pt;
+  padding-right: 6pt;
+  font-size: 6pt;
+}
+
+.tax td {
+  padding-top: 3.17pt;
+  padding-bottom: 2.68pt;
+  font-size: 6pt;
+  border-top: 0.6pt solid #eaeaea;
+  border-bottom: 0.6pt solid #eaeaea;
+}
+
+.tax td:first-child {
+  border-left: 0.6pt solid #eaeaea;
+}
+
+.tax td:last-child {
+  border-right: 0.6pt solid #eaeaea;
+}
+
+.tax-total {
+  display: grid;
+  grid-template-columns: 52.8pt 105.1pt 1fr;
+  align-items: center;
+  width: 210.1pt;
+  margin: 11.4pt 0 0 auto;
+  font-size: 6.6pt;
+  font-weight: 700;
+  line-height: 7.2pt;
+  text-align: right;
+  border-top: 0.6pt solid #eaeaea;
+}
+
+.tax-total p {
+  padding: 2.4pt 5.9pt 0 0;
+}
+
+.notes {
+  margin-top: 20.8pt;
+}
+
+.payment {
+  break-before: page;
+}
+
+.payment-heading {
+  display: flex;
+  gap: 12pt;
+  justify-content: space-between;
+  padding-bottom: 3pt;
+  font-size: 8.4pt;
+  line-height: 9.6pt;
+  border-bottom: 0.6pt solid #e4e4e4;
+}
+
+h2 {
+  font-size: 8.4pt;
+}
+
+.payment-details {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  padding: 1.7pt 0 7.1pt;
+  border-bottom: 0.6pt solid #e4e4e4;
+}
+
+dl {
+  width: 250pt;
+  padding-left: 0.6pt;
+}
+
+dl div {
+  display: grid;
+  grid-template-columns: 124.9pt 1fr;
+  align-items: center;
+  break-inside: avoid;
+}
+
+dl div:has(dd + dd) {
+  align-items: start;
+}
+
+dt,
+dd {
+  padding: 1.8pt 0;
+}
+
+dd {
+  grid-column: 2;
+}
+
+.summary {
+  width: 212.3pt;
+  padding: 11.4pt 0 0;
+}
+
+.summary div {
+  grid-template-columns: 87.2pt 124.3pt;
+  column-gap: 0.8pt;
+}
+
+.summary dt {
+  text-align: right;
+}
+
+/* A long e-mail address leaves its column to the right before it is broken, as in the original. */
+.summary dd {
+  width: max-content;
+  max-width: 142pt;
+  margin-left: auto;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* A fixed box is printed on every page. */
+footer {
+  position: fixed;
+  top: 686.3pt;
+  left: 0.3pt;
+  width: 499.6pt;
+  padding-left: 1.8pt;
+  font:
+    7.2pt/8.4pt 'Times New Roman',
+    Tinos,
+    serif;
+  color: #000;
+  border-top: 0.6pt solid #9a9a9a;
+}
+
+footer::before {
+  display: block;
+  height: 0.6pt;
+  margin: 0 0 6.5pt -1.8pt;
+  content: '';
+  background: #eee;
+}
+
+.link {
+  color: #00e;
+  text-decoration: underline;
+  text-decoration-thickness: 0.6pt;
+  text-decoration-skip-ink: none;
+}

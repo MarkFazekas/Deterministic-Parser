@@ -1,0 +1,37 @@
+{
+  "template": "invoice/elopage/0001",
+  "currency": "EUR",
+  "settings": {
+    "language": "de",
+    "dateFormat": "DD.MM.YYYY",
+    "footer": true
+  },
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAMAAACahl6sAAAAYFBMVEX///////7//v7//v3//f3//fz//fv++/n66930zqzsrHPqpmnonFnonFjljkHhfCPgfCPgfCLgfCHgeyHgex/geiDgeh/geh7geBzfdRffcxPecxTecxPechLecRDecA5Zw65VAAADPElEQVR42u3dWU6bQRBF4RMIkwUxxLHjDMD+d5lsAP4earht1d3B0fdQLy01pwsZFVIhFVIhFVIhFVIhFVIhFVIhFVIhFVIhFSIScjxcRsjxfD5eQsjhz9PudX8BIc/vD3fn04/lQw6/vt2xe9svH/L89sDV/cmdhACQ65sAEgJAbq6/+JMQAHJFAAkBIPDVn4QIEAJIiACJICEEJICEEJAAEmJA/EmIAfEnIQjEnYQgEHcSokC8SYgC8SYhDMSZhDAQZxLiQHxJiAPxJSEQxJWEQBBXEiJBPEmIBPEkIRTEkYRQEEcSYkH8SIgF8SMhGMSNhGAQNxKiQbxIiAbxIiEcxImEcBAnEuJBfEiIB/EhIQHEhYQEEBcSMkA8SMgA8SAhBcSBhBQQBxJyQOxJyAGxJyEJxJyEJBBzErJArEnIArEmIQ3EmIQ0EGMS8kBsScgDsSUhEcSUhEQQUxIyQSxJyASxJCEVxJCEVBBDEnJB7EjIBbEjIRnEjIRkEDMSskGsSMgGsSIhHcSIhHQQIxLyQWxIyAexIUEAxIQEARATEhRALEhQALEgQQLEgAQJEAMSNEDmSdAAmSdBBGSaBBGQaRJUQGZJUAGZJUEGZJIEGZBJEnRA5kjQAZkjQQhkigQhkCkSlEBmSFACmSFBCmSCBCmQCRK0QMZJ0AIZJ0EMZJgEMZBhEtRARklQAxklQQ5kkAQ5kEES9EDGSNADGSNBEGSIBEGQIRIUQUZIUAQZIUESZIAESZABEjRB+knQBOknQRSkmwRRkG4SVEF6SVAF6SVBFqSTBFmQThJ0QfpI0AXpI0EYpIsEYZAuEpRBekhQBukhQRqkgwRpkA4StEHaSdAGaSdBHKSZBHGQZhLUQVpJUAdpJUEepJEEeZBGEvRB2kjQB2kjYQGQJhIWAGkiYQWQFhJWAGkhYQmQBhKWAGkgYQ2QbRLWANkmYRGQTRIWAdkkYRWQLRJWAdkiYRmQDRI+A7mV6vic5KOQ7/9Bbm+utXbH7n3fGXL4/YDg7vfnQ1/Iz5cnvT0+PXaHnE5/Fff64Re9n9yRF8WZvo2XXIVUSIVUSIVUSIVUSIVUSIVUSIVUSIVUiOv+AS3Wq0pZt6eUAAAAAElFTkSuQmCC",
+  "sellerName": "Brightwater Courses Ltd",
+  "sellerAddress": "14 Example Street\nSample City, 12345, Exampleland",
+  "sellerEmail": "billing@brightwater.example.com",
+  "sellerTaxNumber": "0000000000",
+  "sellerVatIds": "XX000000000",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerEmail": "alex@northfield.example.com",
+  "customerId": "1000001",
+  "invoiceNumber": "100-20000-2-0000432",
+  "issueDate": "2027-03-04",
+  "items": [
+    {
+      "description": "Pottery evening",
+      "unitCost": "33.61",
+      "quantity": "2.5",
+      "performanceDate": "2027-03-02",
+      "discount": "5"
+    }
+  ],
+  "taxRate": "19",
+  "paymentDate": "2027-03-05",
+  "paymentMethod": "Bank transfer",
+  "paymentRecipient": "Brightwater Courses Ltd",
+  "paymentIban": "XX00 0000 0000 0000",
+  "paymentBic": "XXXXXXXX",
+  "paymentUpdatedDate": "2027-03-05",
+  "paymentUpdatedTime": "08:15"
+}

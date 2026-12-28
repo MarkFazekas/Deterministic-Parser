@@ -216,6 +216,10 @@ A PDF from `render` uses the bundled free font even where the original, such as 
 
 A negative `unitCost` is a credit. An invoice has either a `taxRate`, which adds the lines of the tax to the totals, or `reverseCharge`, which prints 0% beside each item with a note. The settings are `rounding`, as in Wise Classic, `payOnline` and `footerReference`; the last two switch off a line that some originals do not have.
 
+### elopage
+
+`invoice/elopage/0001` copies the invoice of the sales platform elopage, on A4, with labels in English or German. An item can have a period and a discount, the VAT can be left to the customer (reverse charge), and an invoice can be cancelled. With any field about the payment, a page with the payment details follows. [Standard](libs/generator/templates/invoice/elopage/0001/samples/standard/input.json) is an example.
+
 ### For scripts and AI
 
 `schema <template>` prints the input schema as [JSON Schema](https://json-schema.org/) 2020-12, with the meaning, the format and the default of every field. JSON Schema cannot express every rule. The descriptions name the others, so a file that matches the JSON Schema can still be invalid; `validate` decides.

@@ -1,0 +1,48 @@
+{
+  "template": "invoice/elopage/0001",
+  "currency": "EUR",
+  "settings": {
+    "language": "en",
+    "dateFormat": "D. MMMM YYYY",
+    "footer": true
+  },
+  "kind": "invoice",
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAAAeCAMAAABe4aGeAAAAYFBMVEX////+//7//v7+/v7//fz9/v38/f31+PL99vDx9PbX49D13cfBz9JllkpdkUBbjz5ajz1XjTrigy/hfiXgeyHgeyDgeh9TijTfeBvfdBVBX3wrVHspU3soUnokT3geSnQeliuFAAAA20lEQVR42u2QWQ6CQBAFm0UWV1CQZVjuf0tjCDD94STdcQY0XQeovHoAws4IMD9q+CdSTES/cweGNy1CnYGmCSBt1caGiUGnHxkz1LixYaLTUbPEx5j/HNS2holeR3H+bIduW4MhxE8wIXmGS8PHEB+SO+JxgpA0w63BGNLUGg1nhjuDMaQuyoVilniIwDzDncEcUj4XCtaf7gzkEC/GROQZdgzEEA/iC+J6hANphi0DI6TKV7KKM8OGgRGS31aurBk2DKyQbIE74/sGCZEQCZEQCZEQCZGQvYa8AFzXDBEIIsJ2AAAAAElFTkSuQmCC",
+  "sellerName": "Brightwater Courses Ltd",
+  "sellerAddress": "14 Example Street\nSample City, 12345, Exampleland",
+  "sellerEmail": "billing@brightwater.example.com",
+  "sellerVatIds": "XX000000000\nYY-000.000.000\nWW000000000",
+  "resellerOf": "brightwater-shop",
+  "resellerLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAMAAAC8EZcfAAAAYFBMVEX/2mr712r61mr41Wv102v00mvy0Wvx0Gvw0GvtzmvlyWzhx2xedHZdc3Zcc3ZTbXc2Wnk1Wnk0WnktVXoqVHoqU3opU3opUnooUnonUnonUXolUHokUHoeTHseS3sdS3t1zHSRAAAA60lEQVR42u3cWw7BUBiF0SqlVRqVqkNd5j9Lzx790hOR9Y1gTWDvIv14BSAgICAgICAgICAgICAgIGBO4PhFWYBTvNs1A3A89uEOw2Vu4Dgd2220tukew+zAfrusVrGqYvfMAazqTay67LIAV5t1rHoBCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICPgGbKs6WJNlX3xoinIRq8yw0E7Xodt30Xb9NM4NTJf7M950TrMD02mI97HP1wcgICAgICAgICAgICAgIOA/A18xxLJetZsnUQAAAABJRU5ErkJggg==",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerContact": "Alex Sample",
+  "customerEmail": "alex@northfield.example.com",
+  "customerAddress": "200 Sample Avenue\nTest Springs, 54321, Testland",
+  "customerVatId": "ZZ00000000",
+  "customerId": "1000001",
+  "invoiceNumber": "100-20000-2-0000417",
+  "issueDate": "2026-12-27",
+  "items": [
+    {
+      "description": "Woodworking basics (complete course)",
+      "unitCost": "240.50",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "40.10",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Printed workbook",
+      "unitCost": "12.345",
+      "quantity": "3"
+    }
+  ],
+  "reverseChargeCountry": "Testland",
+  "reverseChargeRate": "20",
+  "paymentDate": "2026-12-28",
+  "paymentTransactionId": "1000000001",
+  "paymentMethod": "PayPal",
+  "paymentUpdatedDate": "2026-12-28",
+  "paymentUpdatedTime": "09:05"
+}

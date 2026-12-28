@@ -1,0 +1,191 @@
+<main lang="{{ language }}" class="{{ language }}{% if footer %} with-footer{% endif %}">
+  <header{% if isReseller %} class="with-reseller"{% endif %}>
+    <div class="brand">
+      {%- if logo != blank %}
+      <img class="logo" src="{{ logo }}" alt="Logo">
+      {%- endif %}
+      {%- if isReseller %}
+      <div class="reseller">
+        <svg class="check" viewBox="0 0 36 36" aria-hidden="true"><circle cx="17.5" cy="17.5" r="14.7" /><path d="m10.6 16.6 5.1 5.2 8.3-8.2" /></svg>
+        <div class="reseller-name">
+          <p class="label">{{ text.resellerOf }}</p>
+          <p>{{ resellerOf }}</p>
+        </div>
+        {%- if resellerLogo != blank %}
+        <img class="reseller-logo" src="{{ resellerLogo }}" alt="{{ resellerOf }}">
+        {%- endif %}
+      </div>
+      {%- endif %}
+    </div>
+    <div class="seller">
+      <p class="strong">{{ sellerName }}</p>
+      <p>{{ sellerAddress }}</p>
+      <p>{{ sellerEmail }}</p>
+      {%- if sellerTaxNumber != blank %}
+      <p><span class="label">{{ text.taxNumber }}:</span> {{ sellerTaxNumber }}</p>
+      {%- endif %}
+      {%- for vatId in sellerVatIds %}
+      {%- if isReseller %}
+      <p>{{ text.vatId }} {{ vatId }}</p>
+      {%- else %}
+      <p><span class="label">{{ text.vatId }}:</span> {{ vatId }}</p>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </header>
+  <div class="customer">
+    <p class="strong">{{ customerName }}</p>
+    <p class="strong">{{ customerContact }}</p>
+    <p class="strong">{{ customerEmail }}</p>
+    <p>{{ customerAddress }}</p>
+    {%- if customerVatId != blank %}
+    <p><span class="label">{{ text.vatId }}:</span> <strong>{{ customerVatId }}</strong></p>
+    {%- endif %}
+  </div>
+  <h1>{{ heading }}</h1>
+  <div class="numbers">
+    <div>
+      <p><span class="label">{{ text.invoiceNumber }}</span> <strong>{{ invoiceNumber }}</strong></p>
+      {%- if cancelledInvoiceNumber != blank %}
+      <p class="label cancelled">{{ text.cancellationOf }} {{ cancelledInvoiceNumber }}{% if cancelledInvoiceDate != blank %} {{ text.cancellationFrom }} {{ cancelledInvoiceDate }}{% endif %}</p>
+      {%- endif %}
+      {%- if customerId != blank %}
+      <p><span class="label">{{ text.customerId }}</span> <strong>{{ customerId }}</strong></p>
+      {%- endif %}
+      {%- if customerEmail != blank %}
+      <p><span class="label">{{ text.customerEmail }}</span> <strong>{{ customerEmail }}</strong></p>
+      {%- endif %}
+    </div>
+    <p class="date"><span class="label">{{ text.invoiceDate }}</span> <strong>{{ issueDate }}</strong></p>
+  </div>
+  <table class="items">
+    <thead>
+      <tr>
+        <th scope="col">{{ text.position }}</th>
+        <th scope="col">{{ text.description }}</th>
+        <th scope="col">{{ text.quantity }}</th>
+        <th scope="col">{{ text.netUnitPrice }}</th>
+        <th scope="col">{{ text.taxRate }}</th>
+        <th scope="col">{{ text.grossUnitPrice }}</th>
+        <th scope="col">{{ text.totalGross }}</th>
+      </tr>
+    </thead>
+    {%- for item in items %}
+    <tbody>
+      <tr>
+        <td class="position" rowspan="{{ item.rowCount }}">{{ forloop.index }}</td>
+        <td class="description">{{ item.description }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.unitCost }}</td>
+        <td>{{ taxRate }}{% if hasReverseCharge %} *{% endif %}</td>
+        <td>{{ item.grossUnitCost }}</td>
+        <td class="strong">{{ item.amount }}</td>
+      </tr>
+      {%- if item.details != blank %}
+      <tr>
+        <td class="details" colspan="6">{{ item.details }}</td>
+      </tr>
+      {%- endif %}
+      {%- for discount in item.discounts %}
+      <tr>
+        <td class="description">{{ discount.description }}</td>
+        <td>{{ discount.quantity }}</td>
+        <td>{{ discount.unitCost }}</td>
+        <td>{{ taxRate }}{% if hasReverseCharge %} *{% endif %}</td>
+        <td>{{ discount.grossUnitCost }}</td>
+        <td class="strong">{{ discount.amount }}</td>
+      </tr>
+      {%- endfor %}
+    </tbody>
+    {%- endfor %}
+  </table>
+  <div class="totals">
+    <p class="total"><strong>{{ text.total }}</strong> <strong>{{ total }}</strong></p>
+    <table class="tax">
+      <thead>
+        <tr>
+          <th scope="col">{{ text.taxRate }}</th>
+          <th scope="col">{{ text.subtotalNet }}</th>
+          <th scope="col">{{ text.tax }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ taxRate }}</td>
+          <td>{{ net }}</td>
+          <td>{{ tax }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="tax-total">
+      <p>{{ text.taxTotal }}</p>
+      <p>{{ net }}</p>
+      <p>{{ tax }}</p>
+    </div>
+  </div>
+  {%- if hasReverseCharge %}
+  <div class="notes label">
+    <p>* {{ reverseChargeNote }}</p>
+    <p>** {{ text.waivedTax.start }} {{ reverseChargeCountry }} ({{ reverseChargeRate }}) {{ text.waivedTax.amount }} {{ waivedTax }} {{ text.waivedTax.end }}</p>
+  </div>
+  {%- endif %}
+  {%- if hasPayment %}
+  <section class="payment">
+    <div class="payment-heading">
+      <h2>{{ text.payment.heading }}</h2>
+      {%- if paymentUpdated != blank %}
+      <p>{{ text.payment.updated }} <strong>{{ paymentUpdated }}</strong></p>
+      {%- endif %}
+    </div>
+    <div class="payment-details">
+      <dl>
+        {%- if paymentDate != blank %}
+        <div><dt>{{ text.payment.received }}</dt><dd><strong>{{ paymentDate }}</strong></dd></div>
+        {%- endif %}
+        {%- if paymentTransactionId != blank %}
+        <div><dt>{{ text.payment.transactionId }}</dt><dd>{{ paymentTransactionId }}</dd></div>
+        {%- endif %}
+        {%- if cardNumber != blank %}
+        <div><dt>{{ text.payment.method }}</dt><dd>{{ paymentMethod }} {{ cardNumber }}</dd></div>
+        {%- elsif paymentMethod != blank %}
+        <div><dt>{{ text.payment.method }}</dt><dd><strong>{{ paymentMethod }}</strong></dd></div>
+        {%- endif %}
+        {%- if paymentRecipient != blank or paymentIban != blank or paymentBic != blank %}
+        <div>
+          <dt>{{ text.payment.bankDetails }}</dt>
+          {%- if paymentRecipient != blank %}
+          <dd><strong>{{ text.payment.recipient }}</strong> {{ paymentRecipient }}</dd>
+          {%- endif %}
+          {%- if paymentIban != blank %}
+          <dd><strong>IBAN</strong> {{ paymentIban }}</dd>
+          {%- endif %}
+          {%- if paymentBic != blank %}
+          <dd><strong>BIC</strong> {{ paymentBic }}</dd>
+          {%- endif %}
+        </div>
+        {%- endif %}
+      </dl>
+      <dl class="summary">
+        {%- if customerId != blank %}
+        <div><dt>{{ text.payment.customerId }}</dt><dd>{{ customerId }}</dd></div>
+        {%- endif %}
+        {%- if customerEmail != blank %}
+        <div><dt>{{ text.payment.customerEmail }}</dt><dd>{{ customerEmail }}</dd></div>
+        {%- endif %}
+        <div><dt>{{ text.payment.invoiceNumber }}</dt><dd>{{ invoiceNumber }}</dd></div>
+        <div><dt>{{ text.payment.invoiceDate }}</dt><dd>{{ issueDate }}</dd></div>
+        <div><dt>{{ text.payment.total }}</dt><dd>{{ totalWithCode }}</dd></div>
+        {%- if paymentDate != blank %}
+        <div><dt>{{ text.payment.status }}</dt><dd>{{ text.payment.paid }}</dd></div>
+        {%- endif %}
+      </dl>
+    </div>
+  </section>
+  {%- endif %}
+  {%- if footer %}
+  <footer>
+    <p>{{ text.footer.request }}</p>
+    <p>{{ text.footer.options }} <span class="link">{{ text.footer.link }}</span> {{ text.footer.end }}</p>
+  </footer>
+  {%- endif %}
+</main>

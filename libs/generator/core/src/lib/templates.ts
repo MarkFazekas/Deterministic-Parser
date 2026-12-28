@@ -1,3 +1,4 @@
+import { elopage0001 } from '@generator/invoice-elopage-0001-model';
 import { stripe0001 } from '@generator/invoice-stripe-0001-model';
 import { wiseClassic0001 } from '@generator/invoice-wise-classic-0001-model';
 import { wiseWeb0001 } from '@generator/invoice-wise-web-0001-model';
@@ -5,4 +6,4 @@ import type { Template } from '@generator/shared';
 import { cardPayment0001 } from '@generator/transaction-statement-card-payment-0001-model';
 
 /** Every template version the generator can fill, of any document type, in the order in which the CLI lists them. */
-export const templates: readonly Template[] = [stripe0001, wiseClassic0001, wiseWeb0001, cardPayment0001];
+export const templates: readonly Template[] = [elopage0001, stripe0001, wiseClassic0001, wiseWeb0001, cardPayment0001];

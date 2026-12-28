@@ -1,0 +1,303 @@
+{
+  "template": "invoice/elopage/0001",
+  "currency": "EUR",
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAAAeCAMAAABe4aGeAAAAYFBMVEX////+//7//v7+/v7//fz9/v38/f31+PL99vDx9PbX49D13cfBz9JllkpdkUBbjz5ajz1XjTrigy/hfiXgeyHgeyDgeh9TijTfeBvfdBVBX3wrVHspU3soUnokT3geSnQeliuFAAAA20lEQVR42u2QWQ6CQBAFm0UWV1CQZVjuf0tjCDD94STdcQY0XQeovHoAws4IMD9q+CdSTES/cweGNy1CnYGmCSBt1caGiUGnHxkz1LixYaLTUbPEx5j/HNS2holeR3H+bIduW4MhxE8wIXmGS8PHEB+SO+JxgpA0w63BGNLUGg1nhjuDMaQuyoVilniIwDzDncEcUj4XCtaf7gzkEC/GROQZdgzEEA/iC+J6hANphi0DI6TKV7KKM8OGgRGS31aurBk2DKyQbIE74/sGCZEQCZEQCZEQCZGQvYa8AFzXDBEIIsJ2AAAAAElFTkSuQmCC",
+  "sellerName": "Brightwater Courses Ltd",
+  "sellerAddress": "14 Example Street\nSample City, 12345, Exampleland",
+  "sellerEmail": "billing@brightwater.example.com",
+  "sellerVatIds": "XX000000000",
+  "resellerOf": "brightwater-shop",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerContact": "Alex Sample",
+  "customerEmail": "alex@northfield.example.com",
+  "customerAddress": "200 Sample Avenue\nTest Springs, 54321, Testland",
+  "customerVatId": "ZZ00000000",
+  "customerId": "1000001",
+  "invoiceNumber": "100-20000-2-0000434",
+  "issueDate": "2026-12-27",
+  "items": [
+    {
+      "description": "Lesson 1: a title that is long enough to need a second line in its column",
+      "unitCost": "21.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 2: a title that is long enough to need a second line in its column",
+      "unitCost": "22.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 3: a title that is long enough to need a second line in its column",
+      "unitCost": "23.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 4: a title that is long enough to need a second line in its column",
+      "unitCost": "24.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 5: a title that is long enough to need a second line in its column",
+      "unitCost": "25.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 6: a title that is long enough to need a second line in its column",
+      "unitCost": "26.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 7: a title that is long enough to need a second line in its column",
+      "unitCost": "27.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 8: a title that is long enough to need a second line in its column",
+      "unitCost": "28.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 9: a title that is long enough to need a second line in its column",
+      "unitCost": "29.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 10: a title that is long enough to need a second line in its column",
+      "unitCost": "30.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 11: a title that is long enough to need a second line in its column",
+      "unitCost": "31.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 12: a title that is long enough to need a second line in its column",
+      "unitCost": "32.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 13: a title that is long enough to need a second line in its column",
+      "unitCost": "33.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 14: a title that is long enough to need a second line in its column",
+      "unitCost": "34.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 15: a title that is long enough to need a second line in its column",
+      "unitCost": "35.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 16: a title that is long enough to need a second line in its column",
+      "unitCost": "36.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 17: a title that is long enough to need a second line in its column",
+      "unitCost": "37.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 18: a title that is long enough to need a second line in its column",
+      "unitCost": "38.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 19: a title that is long enough to need a second line in its column",
+      "unitCost": "39.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 20: a title that is long enough to need a second line in its column",
+      "unitCost": "40.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 21: a title that is long enough to need a second line in its column",
+      "unitCost": "41.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 22: a title that is long enough to need a second line in its column",
+      "unitCost": "42.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 23: a title that is long enough to need a second line in its column",
+      "unitCost": "43.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 24: a title that is long enough to need a second line in its column",
+      "unitCost": "44.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 25: a title that is long enough to need a second line in its column",
+      "unitCost": "45.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 26: a title that is long enough to need a second line in its column",
+      "unitCost": "46.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 27: a title that is long enough to need a second line in its column",
+      "unitCost": "47.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 28: a title that is long enough to need a second line in its column",
+      "unitCost": "48.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 29: a title that is long enough to need a second line in its column",
+      "unitCost": "49.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 30: a title that is long enough to need a second line in its column",
+      "unitCost": "50.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    },
+    {
+      "description": "Lesson 31: a title that is long enough to need a second line in its column",
+      "unitCost": "51.40",
+      "quantity": "1",
+      "productType": "Online course",
+      "performanceDate": "2026-12-27",
+      "discount": "2.15",
+      "discountCode": "SPRING10"
+    }
+  ],
+  "reverseChargeCountry": "Testland",
+  "reverseChargeRate": "20",
+  "paymentDate": "2026-12-28",
+  "paymentMethod": "PayPal"
+}
