@@ -30,7 +30,7 @@ CLEAR_WORDINGS = tuple(wording for label in CLEAR_LABELS for wording in label.wo
 # Those that are no part of a name or an address either, in any case.
 BLOCK_LABELS = (*CLEAR_LABELS, SUBTOTAL, TAX)
 # These are normal words, unless a digit follows.
-WORD_LABEL = r"(?<![^\W\d_])(?:[Dd]ate|DATE|[Cc]oupon|COUPON)\s?:?\s?[0-9]"
+WORD_LABEL = r"(?<![^\W\d_])(?i:date|coupon)\s?:?\s?[0-9]"
 LABELS = (TITLE, AMOUNT_PAID, TAX_NUMBER, *DETAILS, SUBTOTAL, COUPON, TAX, TOTAL)
 # Such as "Phone: 5", but not "10:30", "https://shop.example" and "c/o: Sam".
 UNKNOWN_LABEL = r"(?<![0-9])(?<![cC]/[oO]):(?=\s|$)"
