@@ -58,6 +58,7 @@ Gray
 Helvetica
 HUF Ft
 Inc Invoice
+Interest Total
 Invoice Amount
 Invoice Date
 Invoice No
@@ -260,3 +261,5 @@ Foundation
 Foundation, and Bitstream Inc
 Foundation Inc
 file b5cd64151b5e40c4cebb90110ca495d964229cdd9a3e2b221782092d645e3e9e outlines of Inter, made by libs/parser/scripts/collect_outlines.py from the official releases
+# Labels of the made-up documents of the parser tests, in the order in which they are printed
+Date of issue May Date due

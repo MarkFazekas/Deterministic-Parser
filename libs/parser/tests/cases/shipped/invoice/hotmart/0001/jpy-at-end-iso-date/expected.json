@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "hotmart",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "2026-JP-007",
+    "issue_date": "2027-08-19",
+    "currency_symbol": "¥",
+    "seller": "Maple Lane Translations\n8 Sample Road\nExample Town",
+    "buyer": "Example Trading Co.\n1-2-3 Sample Street\nTokyo 000-0000\nJapan",
+    "items": [
+      {
+        "number": 1,
+        "description": "Translation course",
+        "quantity": "3",
+        "unit_price": "1200.5",
+        "total": "3602"
+      },
+      {
+        "number": 2,
+        "description": "Dictionary",
+        "quantity": "1",
+        "unit_price": "450.5",
+        "total": "451"
+      }
+    ],
+    "subtotal": "4052",
+    "tax_rate": "10.00",
+    "tax": "405",
+    "installment_fee": "80",
+    "total": "4537"
+  },
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"¥\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 1
+    }
+  ]
+}

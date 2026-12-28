@@ -1,0 +1,62 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "stripe",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "invoice_number": "JP-0031",
+    "issue_date": "2027-03-02",
+    "due_date": "2027-03-27",
+    "currency_symbol": "¥",
+    "total": "2026",
+    "amount_due": "2026",
+    "subtotal": "1842",
+    "brand": "Cloud Example Works",
+    "seller_name": "Cloud Example Works",
+    "seller": "Cloud Example Works",
+    "buyer": "Sea Sample Trading",
+    "items": [
+      {
+        "description": "Paper lantern",
+        "quantity": "3",
+        "amount": "1001",
+        "unit_price": "333.5"
+      },
+      {
+        "description": "String light",
+        "quantity": "7",
+        "amount": "842",
+        "unit_price": "120.25"
+      }
+    ],
+    "total_excluding_tax": "1842",
+    "taxes": [
+      {
+        "name": "Tax",
+        "rate": "10",
+        "base": "1842",
+        "amount": "184"
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 1"
+    },
+    {
+      "name": "headline",
+      "text": "¥2,026 due March 27, 2027"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"¥\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 1
+    }
+  ]
+}
