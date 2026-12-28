@@ -63,7 +63,7 @@ def read_top(
 ) -> None:
     """Reads the lines above the table and those beside it."""
     beside = parts.table[0]
-    sides = [frame.cut_before(line, header.left)[0] for line in beside]
+    sides = [line.cut_before(header.left)[0] for line in beside]
     details = frame.take_aligned(sides, frame.left)
     number, day = _find_details(frame, header.title, details)
     buyer = _find_buyer(frame, parts.above)
@@ -124,7 +124,7 @@ def _take_detail(frame: Frame, lines: Sequence[Text]) -> Block:
 
 def _find_buyer(frame: Frame, lines: Sequence[Text]) -> Block | None:
     """Finds the buyer. The label is the only small text above the table, if not a single one has the known wording."""
-    sides = [frame.cut_before(line, frame.middle)[0] for line in lines]
+    sides = [line.cut_before(frame.middle)[0] for line in lines]
     column = frame.take_aligned(sides, frame.left)
     labels = [line for line in column if frame.is_small(line)]
     known = [label for label in labels if BUYER.is_known(label.text)]
@@ -161,7 +161,7 @@ def _read_seller(
 def _take_rows(frame: Frame, lines: Sequence[Text], place: int) -> list[Text]:
     """Takes the text in the first or the second column below the name."""
     left = (frame.left, frame.middle)[place]
-    column = [frame.cut_before(line, frame.middle)[place] for line in lines]
+    column = [line.cut_before(frame.middle)[place] for line in lines]
     usual = list(filter(frame.is_usual, frame.take_aligned(column, left)))
     return take_run(frame, usual, ADDRESS_LINE)
 

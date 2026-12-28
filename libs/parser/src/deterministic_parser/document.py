@@ -5,15 +5,18 @@ from decimal import Decimal, InvalidOperation
 from functools import cached_property
 from typing import TYPE_CHECKING, overload
 
+from deterministic_parser.labelled import split_label
 from deterministic_parser.result import ParseWarning, VariableText
 from deterministic_parser.text import SchemaError
+from deterministic_parser.wording import WordingSet
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Sequence
+    from collections.abc import Callable, Iterable, Sequence
 
     from deterministic_parser.claims import Claimable, LaidOutDocument, Progress
     from deterministic_parser.extraction import FilledField
     from deterministic_parser.label import Label
+    from deterministic_parser.labelled import Labelled
     from deterministic_parser.text import Text
 
 # No float, because it cannot hold most decimal amounts exactly.
@@ -85,7 +88,7 @@ class Fields:
             raise SchemaError(message)
 
 
-class Document:
+class Document:  # noqa: WPS214 -- it has everything that a schema can do with a document
     """A document that one schema reads.
 
     The schema accounts for every visible character by claiming it once: as data, as a label, as fixed text or as
@@ -138,6 +141,30 @@ class Document:
             )
             self._progress.warnings.append(warning)
         return True
+
+    def is_foreign(self, printed: Iterable[Text]) -> bool:
+        """Tells whether the document is in a language that the schema does not know.
+
+        Give it every text of the whole document that may be a label, except for a part whose labels never change with
+        the language. A single one that starts with a known wording, such as "VAT ID: 17", is enough for a known
+        language, and then an unknown wording means something else, such as a late fee. A word that is the same in
+        several languages, such as "Description", tells nothing. Without any text the answer is false.
+        """
+        wordings = {text.text for text in printed if text}
+        telling = WordingSet(wording for label in self._labels for wording in label.telling)
+        return bool(wordings) and not any(map(telling.starts, wordings))
+
+    def split_label(self, line: Text, *labels: Label) -> Labelled | None:
+        """Splits a line such as "VAT ID: 17" into its label and the value, if it starts with one of the labels.
+
+        The label still has to be claimed. The value is missing if it is not certain where it ends: if any label of the
+        schema follows, in upper or lower case, or a word with a colon that may be an unknown one, or if a wide gap or
+        `is_single` tells that there is more than one text. Reading a missing value stores nothing, and its characters
+        stay leftovers.
+        """
+        for label in labels:
+            self._check_label(label)
+        return split_label(line, labels, self._labels)
 
     def fixed_text(self, region: Text, wording: str) -> bool:
         """Claims the first place in a region with a text that is the same in every document of the layout.

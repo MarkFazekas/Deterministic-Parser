@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 from deterministic_parser.schema import Schema, SchemaError
 from deterministic_parser.schemas.invoice.hotmart.v0001.below import find_below, read_below
 from deterministic_parser.schemas.invoice.hotmart.v0001.frame import find_heading
-from deterministic_parser.schemas.invoice.hotmart.v0001.labels import LABELS, find_language
+from deterministic_parser.schemas.invoice.hotmart.v0001.labels import LABELS, Language
 from deterministic_parser.schemas.invoice.hotmart.v0001.model import HotmartData
 from deterministic_parser.schemas.invoice.hotmart.v0001.panel import find_rows, read_panel
 from deterministic_parser.schemas.invoice.hotmart.v0001.parties import find_labels, read_buyer, read_seller
@@ -34,7 +34,7 @@ def read(document: Document) -> None:
     labels = [heading.title, *parts.header.cells, *below.labels]
     labels.extend(row.label for row in rows)
     labels.extend(find_labels(frame, parts.beside, parts.buyer))
-    language = find_language(labels)
+    language = Language(document.is_foreign(labels))
     read_panel(document, heading, rows, language)
     read_seller(document, heading, parts.beside)
     read_buyer(document, frame, parts.buyer, language)

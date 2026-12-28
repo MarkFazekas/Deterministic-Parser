@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import SchemaError
-from deterministic_parser.schemas.invoice.hotmart.v0001.frame import TABLE_SIZE, is_single
+from deterministic_parser.schemas.invoice.hotmart.v0001.frame import TABLE_SIZE
 from deterministic_parser.schemas.invoice.hotmart.v0001.table import (
     AMOUNT_COLUMN,
     ITEM_TO_ITEM,
@@ -54,7 +54,7 @@ def _find_row(frame: Frame, line: Text) -> Row | None:
     amount = line.within(left=edge)
     if not label or not amount or not is_amount(frame, amount):
         return None
-    is_even = is_single(label) and frame.has_size(label, TABLE_SIZE)
+    is_even = label.is_single and frame.has_size(label, TABLE_SIZE)
     # The end of a long number of an item can stand at the same place, but it has no letters.
     has_letters = label.search(r"[^\W\d_]{2}") is not None
     is_label = has_letters and frame.is_at(label.right, LABEL_END)

@@ -1,7 +1,7 @@
 """Knows the places of the layout, which are measured from the title and in points of the unscaled page."""
 
 from dataclasses import dataclass
-from math import inf, isclose
+from math import inf
 from typing import TYPE_CHECKING, NamedTuple
 
 if TYPE_CHECKING:
@@ -25,11 +25,7 @@ SMALL_START = 35
 SELLER_END = 239.5
 CONTENT_END = 576.4
 SAME_EDGE = 0.8
-# How far the middles of two letters of one line can lie apart, as a part of the font size.
-SAME_HEIGHT = 0.05
 SPACE = 0.278
-# The first and the last letter, where a smaller text may touch another one.
-ENDS = (r"^\S", r"\S$")
 # The first text of a page is above this.
 PAGE_TOP = 90
 
@@ -68,7 +64,7 @@ class Frame:
         """Tells whether this is a single text of this size that starts at this place and ends before the other one."""
         is_aligned = self.is_at(text.left, start)
         ends_inside = text.right <= self.place(end)
-        return is_aligned and ends_inside and self.has_size(text, size) and is_single(text)
+        return is_aligned and ends_inside and self.has_size(text, size) and text.is_single
 
     def is_label(self, text: Text) -> bool:
         """Tells whether this is a label beside the seller."""
@@ -113,18 +109,6 @@ class Heading(NamedTuple):
 
     frame: Frame
     title: Text
-
-
-def is_single(text: Text) -> bool:
-    """Tells whether a text is one cell whose letters have the same size and height, as far as it can be seen."""
-    ends = [end.size for end in map(text.search, ENDS) if end]
-    have_same_size = isclose(*ends, rel_tol=SAME_HEIGHT)
-    if len(text.cells) != 1 or not have_same_size:
-        return False
-    middle = (text.top + text.bottom) / 2
-    tolerance = SAME_HEIGHT * text.size
-    even = text.within(top=middle - tolerance, bottom=middle + tolerance)
-    return len(even.indexes) == len(text.indexes)
 
 
 def find_heading(page: Text) -> Heading | None:

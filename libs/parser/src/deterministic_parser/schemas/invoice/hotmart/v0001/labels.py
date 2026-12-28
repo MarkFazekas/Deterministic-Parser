@@ -1,13 +1,10 @@
 """The labels of the layout, and when a text may be one of them."""
 
-from itertools import product
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Label
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
-
     from deterministic_parser.schema import Document, Text
 
 TITLE = Label("title", "Invoice")
@@ -75,16 +72,6 @@ class Language(NamedTuple):
         """Claims a label. An unknown wording means something else, unless the whole document has only unknown ones."""
         accept = document.label_by_place if self.is_foreign else document.label
         return accept(text, label)
-
-
-def find_language(printed: Iterable[Text]) -> Language:
-    """Decides by all labels of the document: a single known one is enough for the known language."""
-    # The "#" is the same in every language.
-    known = [label for label in LABELS if label is not NUMBER_COLUMN]
-    wordings = [text.text for text in printed]
-    pairs = product(known, wordings)
-    is_known = any(label.resembles(wording) for label, wording in pairs)
-    return Language(is_foreign=not is_known)
 
 
 def starts_with(text: Text, label: Label) -> bool:

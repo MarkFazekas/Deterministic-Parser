@@ -27,8 +27,6 @@ TINY = 5.4
 # The makers of the PDFs measure text a little differently.
 TOLERANCE = 1.3
 SAME_SIZE = 0.04
-# The height of a line, in units of the font size. It is larger if a text beside it stands a little higher or lower.
-HIGHEST_LINE = 1.02
 # From the top of one line of a text to the top of the next, in units of the font size.
 NEAREST_LINE = 0.98
 FARTHEST_LINE = 1.4
@@ -144,7 +142,7 @@ class Frame:
         return True
 
     def _is_in(self, part: Text, zone: Zone) -> bool:
-        if not self.has_size(part, zone.size) or not is_single(part):
+        if not self.has_size(part, zone.size) or not part.is_single:
             return False
         start, end = zone.edges
         if start is not None and self.is_at(part.left, start):
@@ -156,12 +154,6 @@ def make_frame(header: Header) -> Frame:
     """Measures the frame at the header of the table."""
     scale = header.description.size / HEADER_SIZE
     return Frame(header.description.left - DESCRIPTION_HEADER * scale, scale)
-
-
-def is_single(line: Text) -> bool:
-    """Tells whether a line is one text: it has no wide gap, and all of it stands on the same baseline."""
-    height = (line.bottom - line.top) / line.size
-    return len(line.cells) == 1 and height <= HIGHEST_LINE
 
 
 def follows(before: Text, after: Text) -> bool:

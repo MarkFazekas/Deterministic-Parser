@@ -49,8 +49,8 @@ class Below(NamedTuple):
 def read_closing(document: Document, closing: Closing, total: Total, *, is_foreign: bool) -> None:
     """Reads the lines from the first row of the totals on.
 
-    The terms may go on below the total, also on the next page, until the label of the bank details. If all labels of
-    the totals are unknown, that label may be unknown too.
+    The terms may go on below the total, also on the next page, until the label of the bank details. That label may
+    only be unknown in a document in another language.
     """
     lines = closing.lines
     below_total = total.line_count + 1
@@ -105,7 +105,7 @@ def _find_bank_details(below: Below, *, is_foreign: bool) -> int | None:
     possible = list(compress(below.headings, is_known))
     if is_foreign and not possible:
         # With another text beside it, nobody can tell which of them is the label.
-        is_single = [len(line.cells) == 1 for line in lines]
+        is_single = [line.is_single for line in lines]
         possible = list(compress(below.headings, is_single))
     return possible[0] if len(possible) == 1 else None
 

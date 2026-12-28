@@ -9,7 +9,6 @@ from deterministic_parser.schemas.invoice.hotmart.v0001.frame import (
     LINK_SIZE,
     SMALL,
     SMALL_START,
-    is_single,
 )
 from deterministic_parser.schemas.invoice.hotmart.v0001.labels import HELP, has_label, starts_with
 
@@ -62,7 +61,7 @@ def read_note(document: Document, note: Sequence[Text], asterisk: Text | None) -
         return
     lines = _cut(note, mark)
     has_other = any(map(has_label, lines))
-    if lines and not has_other and all(map(is_single, note)):
+    if lines and not has_other and all(line.is_single for line in note):
         document.fixed_text(mark, "*")
         document.fixed_text(asterisk, "*")
         document.data.read("tax_note", *lines)
@@ -112,4 +111,4 @@ def _is_address(frame: Frame, lines: Sequence[Text]) -> bool:
 
 def _is_link(frame: Frame, line: Text) -> bool:
     has_size = frame.has_size(line, LINK_SIZE) or frame.has_size(line, SMALL)
-    return has_size and is_single(line)
+    return has_size and line.is_single

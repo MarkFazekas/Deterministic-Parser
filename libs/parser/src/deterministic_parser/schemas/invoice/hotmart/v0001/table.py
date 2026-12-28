@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import SchemaError
-from deterministic_parser.schemas.invoice.hotmart.v0001.frame import TABLE_SIZE, is_single
+from deterministic_parser.schemas.invoice.hotmart.v0001.frame import TABLE_SIZE
 from deterministic_parser.schemas.invoice.hotmart.v0001.labels import COLUMNS, ITEM_COLUMN, NUMBER_COLUMN
 
 if TYPE_CHECKING:
@@ -48,7 +48,7 @@ class Column(NamedTuple):
         starts_inside = part.left > frame.place(self.start + PADDING)
         ends_inside = part.right < frame.place(self.end - PADDING)
         is_inside = starts_inside and ends_inside
-        return is_inside and is_single(part) and frame.has_size(part, TABLE_SIZE)
+        return is_inside and part.is_single and frame.has_size(part, TABLE_SIZE)
 
     def is_centred(self, frame: Frame, part: Text) -> bool:
         """Tells whether the part is empty or stands in the middle of this column."""

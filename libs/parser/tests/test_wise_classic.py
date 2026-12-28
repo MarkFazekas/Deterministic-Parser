@@ -233,7 +233,7 @@ def test_document_in_another_language() -> None:
 
     assert answer.data == read_complete(PLAIN).data
     codes = [warning.code for warning in answer.warnings]
-    assert codes.count("unknown_label") == 15
+    assert codes.count("unknown_label") == 14
 
 
 @pytest.mark.parametrize(
