@@ -55,7 +55,7 @@ def measure_fonts(characters: Iterable[Operand]) -> dict[object, GlyphScale]:
     """Measures the fonts of all characters of a page."""
     codes: defaultdict[PDFFont, dict[str, int]] = defaultdict(dict)
     for character in characters:
-        known = codes[character.font]
+        known = codes[character.drawn_string.font]
         known.setdefault(character.get_text(), character.code)
     return {font: GlyphScale.measure(font, codes[font]) for font in codes}
 

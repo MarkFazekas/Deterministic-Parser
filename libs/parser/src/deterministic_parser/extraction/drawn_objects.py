@@ -63,36 +63,36 @@ class DrawingReader:
             self.drawing.shapes.append(_read_shape(part, position, area))
 
     def _read_character(self, part: Operand) -> DrawnCharacter:
-        scale = self._scales[part.font]
-        direction = Direction.measure(part.matrix, part.direction)
-        across, down = self._frame.place_point(part.matrix[4:])
-        start, baseline = direction.turn(across, down)
+        string = part.drawn_string
+        scale = self._scales[string.font]
+        direction = Direction.measure(part.matrix, string.direction)
+        origin = self._frame.place_point(part.matrix[4:])
+        start, baseline = direction.turn(*origin)
         character = Character(
             part.get_text(),
             *self._frame.place(_find_box(part, scale)),
-            size=part.stated_size * scale.height,
-            em=part.stated_em * direction.stretch * scale.height,
+            size=string.stated_size * scale.height,
+            em=string.stated_em * direction.stretch * scale.height,
             angle=direction.angle,
             baseline=baseline,
             start=start,
             end=start + abs(part.adv) * direction.stretch,
         )
-        origin = across, down
-        if part.rise:
+        if string.rise:
             # The letters of an exponent start above the line.
-            point = apply_matrix_pt(part.matrix, (0, part.rise))
+            point = apply_matrix_pt(part.matrix, (0, string.rise))
             origin = self._frame.place_point(point)
         clip: Clip = part.graphicstate.clip
         return DrawnCharacter(
             character,
-            part.render_mode,
+            string.render_mode,
             _read_colour(part),
-            is_drawing=part.is_drawing,
-            is_unseen=part.is_unseen,
+            is_drawing=string.is_drawing,
+            is_unseen=string.is_unseen,
             is_masked=part.graphicstate.is_masked or clip.is_rough,
             origin=origin,
             clip=self._place_limit(clip.limit),
-            outline=part.outline,
+            outline=string.outline,
             letter=_read_letter(part, character, direction.turn(*origin)),
         )
 
@@ -121,8 +121,9 @@ def _find_box(part: Operand, scale: GlyphScale) -> Rect:
     if scale.height == 1:
         box: Rect = part.bbox
         return box
-    bottom = scale.descent * part.font_size + part.rise
-    top = bottom + scale.height * part.font_size
+    string = part.drawn_string
+    bottom = scale.descent * string.font_size + string.rise
+    top = bottom + scale.height * string.font_size
     return apply_matrix_rect(part.matrix, (0, bottom, part.adv, top))
 
 
@@ -136,6 +137,7 @@ def _is_blank(text: str) -> bool:
 
 def _read_letter(part: Operand, character: Character, place: Point) -> Letter:
     start, baseline = place
+    string = part.drawn_string
     return Letter(
         character.text,
         character.angle,
@@ -144,10 +146,10 @@ def _read_letter(part: Operand, character: Character, place: Point) -> Letter:
         size=min(character.size, character.em),
         width=character.end - character.start,
         font=part.fontname,
-        line=part.line,
-        string=part.string,
-        is_drawing=part.is_drawing,
-        checked_size=max(part.stated_size, character.size),
+        line=string.line,
+        string=string.string,
+        is_drawing=string.is_drawing,
+        checked_size=max(string.stated_size, character.size),
         has_width=part.has_width,
     )
 
@@ -159,7 +161,7 @@ def _read_shape(part: Operand, position: int, area: Area) -> Shape:
 def _read_colour(part: Operand) -> Colour | None:
     state = part.graphicstate
     space, colour = state.ncs, state.ncolor
-    if part.render_mode in STROKE_MODES:
+    if part.drawn_string.render_mode in STROKE_MODES:
         space, colour = state.scs, state.scolor
     return _convert_colour(colour) if space.name in COLOUR_SPACES else None
 
