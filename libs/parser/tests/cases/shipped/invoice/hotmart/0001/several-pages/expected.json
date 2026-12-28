@@ -1,0 +1,311 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "hotmart",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "INV-2026-0431",
+    "transaction_number": "TX-880431",
+    "statement_descriptor": "BRIGHTWATER\nCOURSES",
+    "purchase_date": "2026-12-26",
+    "issue_date": "2026-12-27",
+    "currency_symbol": "€",
+    "currency": "EUR",
+    "seller": "Brightwater Courses Ltd\n14 Example Street, 00000 Sample City\nSampleland",
+    "seller_vat_number": "EX0000000XX",
+    "buyer": "Northfield Test Industries Inc.\n200 Sample Avenue\nExampleland",
+    "buyer_email": "ap@northfield.example.com",
+    "buyer_vat_number": "EX 00000000",
+    "items": [
+      {
+        "number": 1,
+        "description": "Watercolour course\nOnline lessons (position 1)",
+        "quantity": "1",
+        "unit_price": "64.90",
+        "total": "64.90"
+      },
+      {
+        "number": 2,
+        "description": "Pottery course in ten evenings, with a list of\ntools and a certificate at the end\nOnline lessons (position 2)",
+        "quantity": "2",
+        "unit_price": "139.00",
+        "total": "278.00"
+      },
+      {
+        "number": 3,
+        "description": "Workbook, printed on demand (position 3)",
+        "quantity": "24",
+        "unit_price": "10.555",
+        "total": "253.32"
+      },
+      {
+        "number": 4,
+        "description": "Lesson with a teacher (position 4)",
+        "quantity": "1.25",
+        "unit_price": "62.50",
+        "total": "78.13"
+      },
+      {
+        "number": 5,
+        "description": "Café recipes for every season\nE-book (position 5)",
+        "quantity": "3",
+        "unit_price": "18.40",
+        "total": "55.20"
+      },
+      {
+        "number": 6,
+        "description": "Watercolour course\nOnline lessons (position 6)",
+        "quantity": "1",
+        "unit_price": "64.90",
+        "total": "64.90"
+      },
+      {
+        "number": 7,
+        "description": "Pottery course in ten evenings, with a list of\ntools and a certificate at the end\nOnline lessons (position 7)",
+        "quantity": "2",
+        "unit_price": "139.00",
+        "total": "278.00"
+      },
+      {
+        "number": 8,
+        "description": "Workbook, printed on demand (position 8)",
+        "quantity": "24",
+        "unit_price": "10.555",
+        "total": "253.32"
+      },
+      {
+        "number": 9,
+        "description": "Lesson with a teacher (position 9)",
+        "quantity": "1.25",
+        "unit_price": "62.50",
+        "total": "78.13"
+      },
+      {
+        "number": 10,
+        "description": "Café recipes for every season\nE-book (position 10)",
+        "quantity": "3",
+        "unit_price": "18.40",
+        "total": "55.20"
+      },
+      {
+        "number": 11,
+        "description": "Watercolour course\nOnline lessons (position 11)",
+        "quantity": "1",
+        "unit_price": "64.90",
+        "total": "64.90"
+      },
+      {
+        "number": 12,
+        "description": "Pottery course in ten evenings, with a list of\ntools and a certificate at the end\nOnline lessons (position 12)",
+        "quantity": "2",
+        "unit_price": "139.00",
+        "total": "278.00"
+      },
+      {
+        "number": 13,
+        "description": "Workbook, printed on demand (position 13)",
+        "quantity": "24",
+        "unit_price": "10.555",
+        "total": "253.32"
+      },
+      {
+        "number": 14,
+        "description": "Lesson with a teacher (position 14)",
+        "quantity": "1.25",
+        "unit_price": "62.50",
+        "total": "78.13"
+      },
+      {
+        "number": 15,
+        "description": "Café recipes for every season\nE-book (position 15)",
+        "quantity": "3",
+        "unit_price": "18.40",
+        "total": "55.20"
+      },
+      {
+        "number": 16,
+        "description": "Watercolour course\nOnline lessons (position 16)",
+        "quantity": "1",
+        "unit_price": "64.90",
+        "total": "64.90"
+      },
+      {
+        "number": 17,
+        "description": "Pottery course in ten evenings, with a list of\ntools and a certificate at the end\nOnline lessons (position 17)",
+        "quantity": "2",
+        "unit_price": "139.00",
+        "total": "278.00"
+      },
+      {
+        "number": 18,
+        "description": "Workbook, printed on demand (position 18)",
+        "quantity": "24",
+        "unit_price": "10.555",
+        "total": "253.32"
+      },
+      {
+        "number": 19,
+        "description": "Lesson with a teacher (position 19)",
+        "quantity": "1.25",
+        "unit_price": "62.50",
+        "total": "78.13"
+      },
+      {
+        "number": 20,
+        "description": "Café recipes for every season\nE-book (position 20)",
+        "quantity": "3",
+        "unit_price": "18.40",
+        "total": "55.20"
+      },
+      {
+        "number": 21,
+        "description": "Watercolour course\nOnline lessons (position 21)",
+        "quantity": "1",
+        "unit_price": "64.90",
+        "total": "64.90"
+      },
+      {
+        "number": 22,
+        "description": "Pottery course in ten evenings, with a list of\ntools and a certificate at the end\nOnline lessons (position 22)",
+        "quantity": "2",
+        "unit_price": "139.00",
+        "total": "278.00"
+      },
+      {
+        "number": 23,
+        "description": "Workbook, printed on demand (position 23)",
+        "quantity": "24",
+        "unit_price": "10.555",
+        "total": "253.32"
+      },
+      {
+        "number": 24,
+        "description": "Lesson with a teacher (position 24)",
+        "quantity": "1.25",
+        "unit_price": "62.50",
+        "total": "78.13"
+      },
+      {
+        "number": 25,
+        "description": "Café recipes for every season\nE-book (position 25)",
+        "quantity": "3",
+        "unit_price": "18.40",
+        "total": "55.20"
+      },
+      {
+        "number": 26,
+        "description": "Watercolour course\nOnline lessons (position 26)",
+        "quantity": "1",
+        "unit_price": "64.90",
+        "total": "64.90"
+      },
+      {
+        "number": 27,
+        "description": "Pottery course in ten evenings, with a list of\ntools and a certificate at the end\nOnline lessons (position 27)",
+        "quantity": "2",
+        "unit_price": "139.00",
+        "total": "278.00"
+      },
+      {
+        "number": 28,
+        "description": "Workbook, printed on demand (position 28)",
+        "quantity": "24",
+        "unit_price": "10.555",
+        "total": "253.32"
+      },
+      {
+        "number": 29,
+        "description": "Lesson with a teacher (position 29)",
+        "quantity": "1.25",
+        "unit_price": "62.50",
+        "total": "78.13"
+      },
+      {
+        "number": 30,
+        "description": "Café recipes for every season\nE-book (position 30)",
+        "quantity": "3",
+        "unit_price": "18.40",
+        "total": "55.20"
+      },
+      {
+        "number": 31,
+        "description": "Watercolour course\nOnline lessons (position 31)",
+        "quantity": "1",
+        "unit_price": "64.90",
+        "total": "64.90"
+      },
+      {
+        "number": 32,
+        "description": "Pottery course in ten evenings, with a list of\ntools and a certificate at the end\nOnline lessons (position 32)",
+        "quantity": "2",
+        "unit_price": "139.00",
+        "total": "278.00"
+      },
+      {
+        "number": 33,
+        "description": "Workbook, printed on demand (position 33)",
+        "quantity": "24",
+        "unit_price": "10.555",
+        "total": "253.32"
+      },
+      {
+        "number": 34,
+        "description": "Lesson with a teacher (position 34)",
+        "quantity": "1.25",
+        "unit_price": "62.50",
+        "total": "78.13"
+      },
+      {
+        "number": 35,
+        "description": "Café recipes for every season\nE-book (position 35)",
+        "quantity": "3",
+        "unit_price": "18.40",
+        "total": "55.20"
+      },
+      {
+        "number": 36,
+        "description": "Watercolour course\nOnline lessons (position 36)",
+        "quantity": "1",
+        "unit_price": "64.90",
+        "total": "64.90"
+      },
+      {
+        "number": 37,
+        "description": "Pottery course in ten evenings, with a list of\ntools and a certificate at the end\nOnline lessons (position 37)",
+        "quantity": "2",
+        "unit_price": "139.00",
+        "total": "278.00"
+      },
+      {
+        "number": 38,
+        "description": "Workbook, printed on demand (position 38)",
+        "quantity": "24",
+        "unit_price": "10.555",
+        "total": "253.32"
+      },
+      {
+        "number": 39,
+        "description": "Lesson with a teacher (position 39)",
+        "quantity": "1.25",
+        "unit_price": "62.50",
+        "total": "78.13"
+      },
+      {
+        "number": 40,
+        "description": "Café recipes for every season\nE-book (position 40)",
+        "quantity": "3",
+        "unit_price": "18.40",
+        "total": "55.20"
+      }
+    ],
+    "subtotal": "5836.40",
+    "tax_rate": "7.50",
+    "tax": "437.73",
+    "installment_fee": "4.50",
+    "total": "6278.63",
+    "tax_note": "The tax is that of the country of the buyer.",
+    "help_center": "help.brightwater.example.com"
+  }
+}
