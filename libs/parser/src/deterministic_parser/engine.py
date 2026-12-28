@@ -65,7 +65,11 @@ def read_pdf(pdf: bytes, library: SchemaLibrary, limits: Limits) -> ParseResult:
         extracted = extract(pdf, limits.max_pages)
     except ExtractionError as error:
         return UnreadableFile(reason=error.reason)
-    warnings = (*_warn_about_invisible(extracted), *_warn_about_repeated(extracted))
+    warnings = (
+        *_warn_about_invisible(extracted),
+        *_warn_about_repeated(extracted),
+        *_warn_about_identified(extracted),
+    )
     if not extracted.has_readable_text:
         return NoReadableText(warnings=warnings)
     attempts = list(_try_candidates(LaidOutDocument(extracted), library))
@@ -92,6 +96,18 @@ def _warn_about_repeated(extracted: ExtractedDocument) -> Iterator[ParseWarning]
                 page=page.number,
                 character_count=page.repeated_count,
             )
+
+
+def _warn_about_identified(extracted: ExtractedDocument) -> Iterator[ParseWarning]:
+    counts = {page.number: page.identified_count for page in extracted.pages if page.identified_count}
+    if counts:
+        numbers = ", ".join(map(str, counts))
+        yield ParseWarning(
+            code="identified_letters",
+            message=f"The PDF does not say which letters some of its characters are; the font does. Pages: {numbers}.",
+            page=next(iter(counts)) if len(counts) == 1 else None,
+            character_count=sum(counts.values()),
+        )
 
 
 def _try_candidates(laid_out: LaidOutDocument, library: SchemaLibrary) -> Iterator[Attempt]:

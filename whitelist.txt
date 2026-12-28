@@ -9,6 +9,8 @@ bt
 byref
 casefold
 cdll
+cff
+charset
 chdir
 cmap
 cmapdb
@@ -23,6 +25,7 @@ ctm
 ctrl
 curpath
 datastructures
+decompile
 deque
 dest
 dfl
@@ -34,6 +37,7 @@ dup2
 ei
 emc
 encodingdb
+encodings
 endheaders
 evenodd
 fastapi
@@ -41,6 +45,7 @@ fdopen
 fi
 fillvalue
 fium
+fontmap
 fontmetrics
 fontname
 fontsize
@@ -68,6 +73,9 @@ getsockname
 getters
 gettype
 getunicode
+glyf
+glyphlist
+glyphname2unicode
 glyphs
 graphicstate
 gstate
@@ -76,6 +84,8 @@ helvetica
 hscale
 hypot
 iban
+inplace
+instancer
 ipaddress
 ipv6
 isalnum
@@ -108,6 +118,7 @@ num
 objid
 objs
 openapi
+opsz
 ord
 pageid
 pageobj
@@ -164,6 +175,7 @@ sigint
 sigkill
 sigterm
 skipif
+slnt
 sqrt
 starlette
 storable
@@ -171,6 +183,7 @@ subinterp
 subparsers
 sysconf
 syspath
+t2
 takewhile
 textpage
 textstate
@@ -178,6 +191,7 @@ tj
 tmp
 tobytes
 tol
+tt
 tw
 type3
 uid

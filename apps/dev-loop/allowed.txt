@@ -2,7 +2,7 @@
 # we copy, the fixed text of a design, and ordinary words. One text per line; case and punctuation do not matter.
 # Texts of one template belong into `allowed.txt` in the folder of its version instead.
 # Never add a name, an address, a number or a description that belongs to a person or a customer.
-# A font or image file is allowed by a line "file <SHA-256> <reason>".
+# A font or image file, or a generated file, is allowed by a line "file <SHA-256> <reason>".
 
 Account Name
 Account Number
@@ -259,3 +259,4 @@ Gnome Foundation
 Foundation
 Foundation, and Bitstream Inc
 Foundation Inc
+file b5cd64151b5e40c4cebb90110ca495d964229cdd9a3e2b221782092d645e3e9e outlines of Inter, made by libs/parser/scripts/collect_outlines.py from the official releases
