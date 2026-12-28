@@ -1,6 +1,7 @@
 """Reads the rows between the items and the total, and the total itself."""
 
 from itertools import pairwise, product
+from string import ascii_letters
 from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
@@ -165,12 +166,12 @@ def read_totals(document: Document, rows: Sequence[Row], total: Total, items: Se
 def find_rows(closing: Closing, total: Total) -> list[Row]:
     """Finds the rows above the total whose amounts are understood."""
     sides = map(closing.take_right_side, closing.lines[: total.line_count])
-    rows = (_understand(side.cells, total.currency) for side in sides)
+    rows = (_understand(side.cells, total.money.symbol) for side in sides)
     return list(filter(None, rows))
 
 
-def _understand(cells: Sequence[Text], currency: str | None) -> Row | None:
-    """Understands a row, unless its currency is certainly another one than that of the total."""
+def _understand(cells: Sequence[Text], symbol: str) -> Row | None:
+    """Understands a row, unless its symbol does not fit that of the total."""
     if len(cells) != ROW_PARTS:
         return None
     label, amount = cells
@@ -178,9 +179,18 @@ def _understand(cells: Sequence[Text], currency: str | None) -> Row | None:
     if percentage is not None:
         return Row(label, amount, percentage, is_percentage=True)
     money = parse_money(amount.text)
-    if money is None or find_currency(money.symbol) not in {None, currency}:
+    if money is None or not _is_same_symbol(money.symbol, symbol):
         return None
     return Row(label, amount, money.amount, is_percentage=False)
+
+
+def _is_same_symbol(printed: str, symbol: str) -> bool:
+    """Tells whether a row has the symbol of the total, or its short form without the letters, as "$" for "US$".
+
+    With anything else, such as "No$", another text touches the amount, and it would be lost without a word.
+    """
+    is_short_form = printed == symbol.lstrip(ascii_letters) and not printed.isalpha()
+    return printed == symbol or is_short_form
 
 
 def _read_total(document: Document, total: Total) -> None:

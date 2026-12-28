@@ -111,6 +111,17 @@ def test_text_away_from_the_edge_is_a_leftover(changed: MadeInvoice, left: float
     assert list_leftovers(add_stamp(changed, left, baseline)) == [STAMP]
 
 
+def test_word_that_touches_an_amount_is_a_leftover() -> None:
+    changed = add_stamp(PLAIN, 497, 326)
+
+    assert "No$ 92.50" in list_leftovers(changed)
+
+
+@pytest.mark.parametrize("left", [179, 303], ids=["issue date", "due date"])
+def test_line_below_a_date_is_a_leftover(left: float) -> None:
+    assert list_leftovers(add_stamp(PLAIN, left, 120.5)) == [STAMP]
+
+
 NARROW_GAPS = ("Late   payment  costs 2 percent:", "- in the first month", "   - and in any later one")
 
 

@@ -35,12 +35,29 @@ FOREIGN = tuple(FOREIGN_ROWS.items())
 CHEAPER = ("INVOICE TOTAL", "US$ 90.75")
 
 
+def print_like(total: str) -> MadeInvoice:
+    """Prints every amount with the symbol of the total."""
+    rows = []
+    for label, amount in ROWS:
+        number = amount.removeprefix("$ ")
+        printed = amount if number == amount else total.replace("95.75", number)
+        rows.append((label, printed))
+    return replace(PLAIN, rows=tuple(rows), total=("INVOICE TOTAL", total))
+
+
+@pytest.mark.parametrize("total", ["US$ 95.75", "CA$ 95.75", "SG$ 95.75"])
+def test_rows_may_have_the_short_form_of_the_symbol(total: str) -> None:
+    fields = read_fields(replace(PLAIN, total=("INVOICE TOTAL", total)))
+
+    assert fields["subtotal"] == "92.50"
+
+
 @pytest.mark.parametrize(
     ("printed", "currency"),
     [("95.75 CHF", "CHF"), ("CA$ 95.75", "CAD"), ("US$ 95.75", "USD")],
 )
 def test_currency(printed: str, currency: str) -> None:
-    fields = read_fields(replace(PLAIN, total=("INVOICE TOTAL", printed)))
+    fields = read_fields(print_like(printed))
 
     assert fields["currency"] == currency
     assert fields["total"] == "95.75"
@@ -58,7 +75,7 @@ def test_currency(printed: str, currency: str) -> None:
     ],
 )
 def test_unclear_currency_is_empty(printed: str, symbol: str) -> None:
-    changed = replace(PLAIN, total=("INVOICE TOTAL", printed))
+    changed = print_like(printed)
     fields = read_fields(changed)
 
     assert fields["currency"] is None
@@ -168,6 +185,13 @@ def test_more_unknown_labels_than_fields_are_leftovers() -> None:
     changed = replace(PLAIN, rows=(("SOMETHING", "$ 1"),) * 6)
 
     assert len(list_leftovers(changed)) == 12
+
+
+@pytest.mark.parametrize("amount", ["No$ 5", "CA$ 5", "5 USD", "kr 5"])
+def test_amount_with_another_symbol_than_the_total(amount: str) -> None:
+    rows = (*ROWS_WITHOUT_SHIPPING, ("SHIPPING", amount))
+
+    assert list_leftovers(replace(PLAIN, rows=rows)) == ["SHIPPING", amount]
 
 
 def test_missing_required_row() -> None:

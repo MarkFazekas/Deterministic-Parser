@@ -25,13 +25,15 @@ class Entry(NamedTuple):
     name: str
     label: Label
     convert: Callable[[str], str | date | None] = str
+    # A long number or name goes on in the next line, so text below it cannot be told from it.
+    most_lines: int | None = None
 
 
 TITLE = Label("title", "Invoice")
 FIRST_ROW = (
     Entry("invoice_number", Label("invoice number", "INVOICE NUMBER")),
-    Entry("issue_date", Label("issue date", "DATE OF ISSUE"), parse_date),
-    Entry("due_date", Label("due date", "DUE DATE"), parse_date),
+    Entry("issue_date", Label("issue date", "DATE OF ISSUE"), parse_date, most_lines=1),
+    Entry("due_date", Label("due date", "DUE DATE"), parse_date, most_lines=1),
 )
 SECOND_ROW = (
     Entry("buyer", Label("buyer", "BILLED TO")),
@@ -91,5 +93,5 @@ def _read_row(document: Document, table: Table, labels: Labels, regions: Iterabl
         if document.label_by_place(label, entry.label):
             left, right = label.left, label.left + width
             lines = [line for region in usual for line in take_lines(region, left, right)]
-            lines = drop_crowded(lines)
+            lines = drop_crowded(lines)[: entry.most_lines]
             document.data.read(entry.name, *lines, convert=entry.convert)
