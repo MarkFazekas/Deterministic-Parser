@@ -52,3 +52,21 @@ export function decideScope(affected: readonly string[], pythonProjects: readonl
     ],
   };
 }
+
+/** Runs a program and returns what it prints. */
+export type Run = (program: string, options: readonly string[]) => string;
+
+/** Asks Nx what the change since a commit affects. Without a commit, everything counts as changed. */
+export function readScope(base: string, projectRoots: readonly string[], run: Run): CiScope {
+  const showProjects = (...options: string[]): string[] =>
+    JSON.parse(run('npx', ['nx', 'show', 'projects', '--json', ...options])) as string[];
+  const isUnknown = (file: string): boolean => showProjects('--affected', '--files', file).length === 0;
+
+  // Without renames, so that the old place of a moved file counts too.
+  const diff = base === '' ? '' : run('git', ['diff', '--name-only', '--no-renames', '-z', base, 'HEAD']);
+  const unownedFiles = findUnownedFiles(diff.split('\0').filter(Boolean), projectRoots);
+  // Nobody can say what a file affects that neither Nx nor this script knows.
+  const isEverything = base === '' || unownedFiles.some((file) => isUnknown(file));
+  const affected = isEverything ? showProjects() : showProjects('--affected', '--base', base, '--head', 'HEAD');
+  return decideScope(affected, showProjects('--projects', 'tag:type:python'));
+}

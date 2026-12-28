@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { decideScope, findUnownedFiles } from './ci-scope.ts';
+import { decideScope, findUnownedFiles, readScope, type Run } from './ci-scope.ts';
 
 describe('findUnownedFiles', () => {
   it('leaves out the files of projects and those that only the repository checks read', () => {
@@ -41,5 +41,38 @@ describe('decideScope', () => {
       python: ['parser'],
       skip: ['cli-e2e', 'ui-e2e'],
     });
+  });
+});
+
+/** Stands in for git and Nx: `a` is changed, `known.lock` is an input of `parser`, and there are three projects. */
+function answer(...changedFiles: string[]): Run {
+  return (program, options) => {
+    if (program === 'git') {
+      return changedFiles.map((file) => `${file}\0`).join('');
+    }
+    if (options.includes('--files')) {
+      return options.includes('known.lock') ? '["parser"]' : '[]';
+    }
+    if (options.includes('--projects')) {
+      return '["parser"]';
+    }
+    return options.includes('--affected') ? '["a"]' : '["a","b","parser"]';
+  };
+}
+
+describe('readScope', () => {
+  it('takes the affected projects when every changed file is known', () => {
+    const { typescript, python } = readScope('base', ['libs/a'], answer('libs/a/index.ts', 'known.lock'));
+
+    expect({ typescript, python }).toStrictEqual({ typescript: ['a'], python: [] });
+  });
+
+  it.each([
+    ['a file is unknown', 'base'],
+    ['there is nothing to compare with', ''],
+  ])('takes every project when %s', (_, base) => {
+    const { typescript, python } = readScope(base, ['libs/a'], answer('libs/a/index.ts', 'new.config.ts'));
+
+    expect({ typescript, python }).toStrictEqual({ typescript: ['a', 'b'], python: ['parser'] });
   });
 });
