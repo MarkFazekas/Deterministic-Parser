@@ -1,0 +1,125 @@
+<main>
+  <header>
+    <div class="logo">
+      {%- if logo != blank %}
+      <img src="{{ logo }}" alt="Logo">
+      {%- endif %}
+    </div>
+    <div class="summary">
+      <h1>Invoice</h1>
+      <table class="numbers">
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Invoice #</th>
+            <th scope="col">Due Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{ issueDate }}</td>
+            <td>{{ invoiceNumber }}</td>
+            <td>{{ dueDate }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </header>
+  <div class="seller">
+    {%- if sellerName != blank %}
+    <p>{{ sellerName }}</p>
+    {%- endif %}
+    {%- if sellerAddress != blank %}
+    <p class="address">{{ sellerAddress }}</p>
+    {%- endif %}
+  </div>
+  <div class="client">
+    <p>TO:</p>
+    {%- if clientName != blank %}
+    <p class="indented">{{ clientName }}</p>
+    {%- endif %}
+    {%- if clientAddress != blank %}
+    <p class="indented">{{ clientAddress }}</p>
+    {%- endif %}
+  </div>
+  <table class="items">
+    <thead>
+      <tr>
+        <th scope="col">Qty</th>
+        <th scope="col">Description</th>
+        <th scope="col">Unit Price</th>
+        <th scope="col">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for item in items %}
+      <tr>
+        <td><span>{{ item.quantity }}</span></td>
+        <td>{{ item.text }}</td>
+        <td><span>{{ item.unitCost }}</span></td>
+        <td><span>{{ item.amount }}</span></td>
+      </tr>
+      {%- endfor %}
+      <tr class="sum">
+        <td colspan="3">Total Purchases</td>
+        <td><span>{{ purchases }}</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <table class="payments">
+    <thead>
+      <tr>
+        <th scope="colgroup" colspan="3">Payments Made</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for payment in payments %}
+      <tr>
+        <td>{{ payment.date }}</td>
+        <td>{{ payment.method }}</td>
+        <td><span>{{ payment.amount }}</span></td>
+      </tr>
+      {%- endfor %}
+      <tr class="sum">
+        <td colspan="2">Total Payments &amp; Adjustments</td>
+        <td><span>{{ paid }}</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <table class="payments due">
+    <thead>
+      <tr>
+        <th scope="colgroup" colspan="3">Payments Due</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{{ dueDateInTable }}</td>
+        <td>Current</td>
+        <td><span>{{ outstanding }}</span></td>
+      </tr>
+      <tr class="sum">
+        <td colspan="2">Outstanding Balance</td>
+        <td><span>{{ outstanding }}</span></td>
+      </tr>
+      <tr class="sum">
+        <td colspan="2">Balance Due Now</td>
+        <td><span>{{ outstanding }}</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="contact">
+    {%- if accessUrl != blank %}
+    <p>Access to Your Purchase: <span class="address">{{ accessUrl }}</span></p>
+    {%- endif %}
+    {%- if offersUrl != blank %}
+    <p>Explore additional online programs and featured offerings here: <span class="address">{{ offersUrl }}</span></p>
+    {%- endif %}
+    {%- if supportEmail != blank %}
+    <p>Customer Support Email: <span class="address">{{ supportEmail }}</span></p>
+    {%- endif %}
+    {%- if supportPhone != blank %}
+    <p>Customer Support Phone: {{ supportPhone }}</p>
+    {%- endif %}
+  </div>
+</main>

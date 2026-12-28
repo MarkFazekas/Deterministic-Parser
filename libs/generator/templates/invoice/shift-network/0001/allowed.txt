@@ -1,0 +1,23 @@
+# The fixed texts of the original, also in the order in which they are printed
+The Shift Network
+Invoice Date Invoice # Due Date
+Qty Description Unit Price Total
+Sales Tax Total Purchases
+Payments Made
+Approved Total Payments & Adjustments
+Total Payments & Adjustments Current Outstanding Balance Balance Due Now
+Payments Due
+Access to Your Purchase: https
+com access Explore additional online programs and featured offerings here: https
+com courses Customer Support Email
+com Customer Support Phone
+
+# How the payment system of that seller names a payment by card
+Credit Card - Approved (Visa XXXXX Total Payments & Adjustments
+
+# Its font, with the names of other fonts and a term of font files in the reasons for it
+file eb1458c7b059616b54230b51a8aa58c4b2d3e27bab63e54f3131a96330083582 Measured Sans Bold, made from DejaVu Sans Condensed 2.37, Bitstream Vera licence
+file fbf01d0a36c66dfdd82fc9b706f0134e95b16bd9e9dc16cb1b023e05d3d18520 Measured Sans Regular, made from DejaVu Sans Condensed 2.37, Bitstream Vera licence
+Wine
+Open Sans
+ascent

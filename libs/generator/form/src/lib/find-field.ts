@@ -13,7 +13,8 @@ export function placeProblems(
   return problems.map(({ path, message }) => ({
     kind: 'document',
     message,
-    fieldTree: findField(root, path, usedRows),
+    // Every row of another list is part of the document.
+    fieldTree: findField(root, path, path[0] === 'items' ? usedRows : undefined),
   }));
 }
 

@@ -6,6 +6,7 @@ it('lists every template version', () => {
   expect(listTemplates()).toStrictEqual([
     { documentType: 'invoice', name: 'digistore24', version: '0001' },
     { documentType: 'invoice', name: 'elopage', version: '0001' },
+    { documentType: 'invoice', name: 'shift-network', version: '0001' },
     { documentType: 'invoice', name: 'stripe', version: '0001' },
     { documentType: 'invoice', name: 'stripe', version: '0002' },
     { documentType: 'invoice', name: 'stripe', version: '0003' },
