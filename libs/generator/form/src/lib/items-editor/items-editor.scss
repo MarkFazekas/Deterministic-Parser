@@ -38,12 +38,24 @@
   gap: 0.75rem 0.5rem;
   align-items: start;
   padding: 1rem 0;
+
+  &.with-product-number {
+    grid-template-areas:
+      'handle product-number product-number'
+      '. description description'
+      '. unit-cost quantity'
+      '. amount remove';
+  }
 }
 
 .handle {
   grid-area: handle;
   margin-top: 0.25rem;
   cursor: grab;
+}
+
+.product-number {
+  grid-area: product-number;
 }
 
 .description {
@@ -113,6 +125,11 @@
     grid-template-areas: 'handle description unit-cost quantity amount remove';
     grid-template-columns: 3rem minmax(0, 1fr) 9rem 7rem 8rem 3rem;
     padding: 0.75rem 0;
+
+    &.with-product-number {
+      grid-template-areas: 'handle product-number description unit-cost quantity amount remove';
+      grid-template-columns: 3rem 8.5rem minmax(0, 1fr) 7.5rem 6rem 7rem 3rem;
+    }
   }
 
   .amount {

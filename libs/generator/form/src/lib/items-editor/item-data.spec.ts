@@ -9,6 +9,12 @@ describe('the items of the document', () => {
     ]);
   });
 
+  it('have a product number where the form has one', () => {
+    const items = [createItem(true), { ...createItem(true), productNumber: '100234' }];
+
+    expect(toDocumentItems(items)).toStrictEqual([{ productNumber: '100234', quantity: '1' }]);
+  });
+
   it('leave out unused rows and keep those with any value', () => {
     const items = [createItem(), { ...createItem(), quantity: '2' }, { ...createItem(), quantity: '' }];
 
@@ -20,6 +26,14 @@ describe('the rows of a saved document', () => {
   it('are one to type in when it has no items', () => {
     expect(fromDocumentItems()).toStrictEqual([createItem()]);
     expect(fromDocumentItems([])).toStrictEqual([createItem()]);
+  });
+
+  it('have a product number only if the form has one', () => {
+    expect(fromDocumentItems([], true)).toStrictEqual([createItem(true)]);
+    expect(fromDocumentItems([{ description: 'Widget' }], true)).toStrictEqual([
+      { productNumber: '', description: 'Widget', unitCost: '', quantity: '' },
+    ]);
+    expect(fromDocumentItems([{ description: 'Widget' }])[0]).not.toHaveProperty('productNumber');
   });
 
   it('keep an item that looks like an unused row, because it is printed', () => {
