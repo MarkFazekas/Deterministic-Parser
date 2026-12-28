@@ -7,6 +7,7 @@ bdc
 bmc
 bt
 byref
+capsys
 casefold
 cdll
 cff
@@ -155,6 +156,7 @@ pypdf
 pypdfium2
 pytestmark
 readline
+readouterr
 rect
 redoc
 removeparam

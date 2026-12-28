@@ -369,6 +369,7 @@ The dev loop extends the library from a folder of real documents. Its steps are 
 
 | `npm run -s dev-loop -- ...` | What it does                                                                                                   |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `parse <folder> [layout]`    | Runs the parser over documents and counts them by status; run it again to continue, as for `inventory`         |
 | `inventory <folder>`         | Sorts documents into layouts; stops after about a minute, and the next run continues                           |
 | `measure <pdf>`              | Prints texts, fonts, colours, lines and images with their places, and draws the pages                          |
 | `compare <original> <ours>`  | Compares texts, places, sizes, colours, boldness, lines, fills and pictures; fails beyond the limits           |

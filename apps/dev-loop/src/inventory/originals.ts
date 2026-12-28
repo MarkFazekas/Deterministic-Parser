@@ -20,13 +20,19 @@ export interface Originals {
 
 /** Notes the files of a folder before they are read, so that a stopped inventory shows. */
 export function noteFolder(batch: string, folder: string): void {
+  checkFolder(batch, folder);
+  const absolute = path.resolve(folder);
+  const noted: BatchFolder = { folder: absolute, files: listFiles(absolute).map(({ file }) => file) };
+  writeFileSync(path.join(batch, 'folder.json'), JSON.stringify(noted));
+}
+
+/** Fails if the batch belongs to another folder with the same name. */
+export function checkFolder(batch: string, folder: string): void {
   const absolute = path.resolve(folder);
   const known = readBatchFolder(batch)?.folder ?? absolute;
   if (known !== absolute) {
     throw new Error(`Another folder with this name has an inventory already: ${known}. Rename one of them.`);
   }
-  const noted: BatchFolder = { folder: absolute, files: listFiles(absolute).map(({ file }) => file) };
-  writeFileSync(path.join(batch, 'folder.json'), JSON.stringify(noted));
 }
 
 /** Reads the originals of every folder whose inventory was taken, and compares them with the folder of today. */
