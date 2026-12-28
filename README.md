@@ -194,6 +194,28 @@ A PDF from `render` uses the bundled free font even where the original, such as 
 
 `rounding` is `per-line` by default or `at-end`. `dateFormat` is `MM/DD/YYYY` by default, or one of the other two formats above. `banner` prints "Send money abroad with Wise." with the logo of Wise at the bottom of every page.
 
+### Stripe
+
+`invoice/stripe/0001` copies the invoice that Stripe makes for the sellers who use it, as of December 2026, on US Letter. The seller is any company, so its name, logo and colour are fields too.
+
+```json
+{
+  "template": "invoice/stripe/0001",
+  "currency": "EUR",
+  "accentColor": "#0b7a75",
+  "invoiceNumber": "A1B2C3D4-0001",
+  "issueDate": "2027-03-09",
+  "dueDate": "2027-03-24",
+  "sellerName": "Brightwater Widgets LLC",
+  "sellerTaxIds": [{ "name": "EX VAT", "value": "EX000000014" }],
+  "clientName": "Northfield Test Industries Inc.",
+  "items": [{ "description": "Team plan\nMar 9–Apr 9, 2027", "unitCost": "27.30", "quantity": "4" }],
+  "reverseCharge": true
+}
+```
+
+A negative `unitCost` is a credit. An invoice has either a `taxRate`, which adds the lines of the tax to the totals, or `reverseCharge`, which prints 0% beside each item with a note. The settings are `rounding`, as in Wise Classic, `payOnline` and `footerReference`; the last two switch off a line that some originals do not have.
+
 ### For scripts and AI
 
 `schema <template>` prints the input schema as [JSON Schema](https://json-schema.org/) 2020-12, with the meaning, the format and the default of every field. JSON Schema cannot express every rule. The descriptions name the others, so a file that matches the JSON Schema can still be invalid; `validate` decides.

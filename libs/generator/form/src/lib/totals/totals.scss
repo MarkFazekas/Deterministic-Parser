@@ -8,12 +8,12 @@
   gap: 0 1rem;
   justify-content: space-between;
   padding: 0.375rem 0;
+  overflow-wrap: anywhere;
 }
 
 .value {
   margin: 0 0 0 auto;
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
 }
 
 .total {

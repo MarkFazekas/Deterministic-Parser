@@ -27,6 +27,15 @@ function findPhrases(source: string): string[] {
   return [...new Set(candidates)].filter((phrase) => phrase.includes(' '));
 }
 
+// By name, because the other tests only follow the list. A public page must not make payment confirmations.
+test('Card Payment is not published', async ({ page }) => {
+  expect(unpublishedTemplates).toContain('transaction-statement/card-payment/0001');
+
+  await page.goto('./');
+  await expectPublishedTemplates(page);
+  await expect(page.getByRole('link', { name: 'Card Payment' })).toHaveCount(0);
+});
+
 for (const template of unpublishedTemplates) {
   test(`the published files have no text of ${template}`, async ({ page }) => {
     await page.goto('./');
