@@ -122,7 +122,7 @@ h1 {
 .details {
   display: grid;
   grid-template-columns: repeat(5, 90.84pt);
-  padding: 36.75pt 25.5pt 33pt;
+  padding: 36.75pt 25.5pt 0;
 }
 
 .details > div {
@@ -171,7 +171,7 @@ h1 {
   column-gap: 22.8pt;
   align-items: center;
   padding: 21pt 0;
-  margin: 0 25.5pt;
+  margin: 33pt 25.5pt 0;
   border: 0.75pt solid #d3d5d9;
   border-width: 0.75pt 0;
   break-inside: avoid;
