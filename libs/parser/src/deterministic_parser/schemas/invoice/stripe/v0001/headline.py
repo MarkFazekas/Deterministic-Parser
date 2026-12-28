@@ -3,6 +3,7 @@
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.invoice.stripe.v0001.frame import LINE, squash
+from deterministic_parser.schemas.invoice.stripe.v0001.labelled_lines import starts_with_label, warn_about
 from deterministic_parser.schemas.invoice.stripe.v0001.labels import INVOICE
 
 if TYPE_CHECKING:
@@ -40,6 +41,7 @@ def read_link_and_memo(document: Document, top: Top, header: Text, kind: Kind) -
         return
     if _is_memo(frame, lines, header):
         document.data.read("memo", *lines)
+        warn_about(document, filter(starts_with_label, lines))
 
 
 def repeat_headline(kind: Kind, totals: Totals, printed: Mapping[str, str]) -> str:

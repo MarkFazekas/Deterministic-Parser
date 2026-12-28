@@ -103,6 +103,8 @@ class MadeReceipt:
     payments: tuple[Lines, ...] = ()
     notice: Lines = ()
     footer: str = "MT-501 \N{MIDDLE DOT} $90.04 USD due June 6, 2031"
+    # Counted from 0.
+    pages_without_footer: tuple[int, ...] = ()
     page_number: str = "Page {page} of {count}"
     # Text at any place of the first page.
     extra: tuple[ExtraText, ...] = ()
@@ -154,14 +156,15 @@ def make_receipt(receipt: MadeReceipt, page: bytes = b"") -> bytes:
     count = len(pages.drawings)
     for index in range(count):
         number = receipt.page_number.format(page=index + 1, count=count)
-        pages.drawings[index] += _draw_footer(receipt, number)
+        footer = "" if index in receipt.pages_without_footer else receipt.footer
+        pages.drawings[index] += _draw_footer(footer, number)
     return make_pdf(*pages.drawings, page=page)
 
 
-def _draw_footer(receipt: MadeReceipt, number: str) -> bytes:
+def _draw_footer(footer: str, number: str) -> bytes:
     last = _Pages()
     last.top = FOOTER
-    last.write(LEFT, receipt.footer, SMALL)
+    last.write(LEFT, footer, SMALL)
     last.write_up_to(RIGHT, number, SMALL)
     return last.drawings[0]
 

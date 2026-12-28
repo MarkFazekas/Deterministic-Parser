@@ -20,10 +20,14 @@ from stripe import (
 )
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from made_stripe import MadeReceipt
 
 MARK = "[1]"
 LABELS, PAYMENT = PAYMENTS
+UNCLEAR_METHOD = ("Card Fax: 23", "June 1, 2031", "$90.04", "5005-0001")
+UNCLEAR_NUMBER = ("Card", "June 1, 2031", "$90.04", "none")
 TOTALS_FAILURE = "SchemaError: The totals are not as expected"
 HEADER_FAILURE = "SchemaError: The header of the table is not as expected"
 FOOTER = PLAIN.footer
@@ -33,6 +37,21 @@ HEADLINE = PLAIN.headline
 
 def with_details(*details: tuple[str, str]) -> MadeReceipt:
     return vary(BANK, bank=details)
+
+
+def with_only_number(number: str) -> MadeReceipt:
+    return vary(numbers=(("Invoice number", number),), headline="$90.04 USD due", footer="")
+
+
+def with_receipt_number(number: str) -> MadeReceipt:
+    invoice_number, _, day, method = RECEIPT.numbers
+    numbers = (invoice_number, ("Receipt number", number), day, method)
+    return vary(RECEIPT, numbers=numbers, footer="")
+
+
+def with_payment_method(method: str) -> MadeReceipt:
+    others = RECEIPT.numbers[:-1]
+    return vary(RECEIPT, numbers=(*others, ("Payment method", method)))
 
 
 def with_payment(payment: tuple[str, ...]) -> MadeReceipt:
@@ -108,6 +127,10 @@ def test_numbers(receipt: MadeReceipt, leftovers: list[str]) -> None:
         (vary(brand=("Maple      Test",)), ["Maple", "Test"]),
         (vary(seller=("Maple      Paid",), seller_tax_ids=()), ["Maple", "Paid"]),
         (vary(buyer=("Sam      Paid",)), ["Sam", "Paid"]),
+        (vary(seller=("Maple", "Ship to"), seller_tax_ids=()), ["Maple", "Ship to"]),
+        (vary(seller_tax_ids=("DATE DUE:",)), [*PLAIN.seller, "DATE DUE:"]),
+        (vary(buyer=("Sam", "DATE DUE")), ["Sam", "DATE DUE"]),
+        (vary(delivery=("Back door", "Reference")), ["Back door", "Reference"]),
         (vary(delivery_label="Deliver to", buyer=("Sam",)), ["Deliver to", "Sam", "Back door"]),
         (vary(headline="$90.05 USD due June 6, 2031"), ["$90.05 USD due June 6, 2031"]),
         (vary(headline="$90.04 USD paid on June 6, 2031"), ["$90.04 USD paid on June 6, 2031"]),
@@ -126,6 +149,31 @@ def test_numbers(receipt: MadeReceipt, leftovers: list[str]) -> None:
 )
 def test_texts(receipt: MadeReceipt, leftovers: list[str]) -> None:
     assert list_leftovers(receipt) == leftovers
+
+
+@pytest.mark.parametrize(
+    ("receipt", "leftovers"),
+    [
+        (with_only_number("MT-501 VAT 77"), ["MT-501 VAT 77"]),
+        (with_only_number("none"), ["none"]),
+        (with_receipt_number("5005 0001"), ["5005 0001"]),
+        (with_receipt_number("unknown"), ["unknown"]),
+        (with_payment_method("Card - 0000 Fax: 23"), ["Card - 0000 Fax: 23"]),
+        (with_details(("Account holder", "Maple Fax: 23")), ["Maple Fax: 23"]),
+        (with_details(("Bank name", "Pretend Bank Phone: 23")), ["Pretend Bank Phone: 23"]),
+        (with_details(("Routing number", "501 502")), ["501 502"]),
+        (with_details(("Account number", "see")), ["see"]),
+        (with_details(("SWIFT code", "TEST 0501")), ["TEST 0501"]),
+        (with_details(("Reference", "MT-501 5")), ["MT-501 5"]),
+        (with_details(("Reference", "none")), ["none"]),
+        (with_payment(UNCLEAR_METHOD), UNCLEAR_METHOD),
+        (with_payment(UNCLEAR_NUMBER), UNCLEAR_NUMBER),
+    ],
+)
+def test_numbers_and_codes_have_a_form(receipt: MadeReceipt, leftovers: Sequence[str]) -> None:
+    printed = " ".join(list_leftovers(receipt))
+
+    assert all(leftover in printed for leftover in leftovers)
 
 
 def test_small_print_inside_a_text() -> None:
@@ -179,6 +227,13 @@ def test_items(numbers: tuple[str, ...]) -> None:
 )
 def test_details_below_the_totals(receipt: MadeReceipt, leftovers: list[str]) -> None:
     assert list_leftovers(receipt) == leftovers
+
+
+@pytest.mark.parametrize("missing", [0, 1])
+def test_footer_that_is_not_on_every_page(missing: int) -> None:
+    receipt = vary(tax_note=f"\f{PLAIN.tax_note}", pages_without_footer=(missing,))
+
+    assert list_leftovers(receipt) == [FOOTER]
 
 
 @pytest.mark.parametrize(

@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 from deterministic_parser.schema import SchemaError
 from deterministic_parser.schemas.invoice.stripe.v0001.columns import split_columns
 from deterministic_parser.schemas.invoice.stripe.v0001.frame import LINE, USUAL
+from deterministic_parser.schemas.invoice.stripe.v0001.labelled_lines import is_label, looks_labelled, warn_about
 from deterministic_parser.schemas.invoice.stripe.v0001.labels import BILL_TO, SHIP_TO
 from deterministic_parser.schemas.invoice.stripe.v0001.seller import SellerFinder, read_seller
 
@@ -53,7 +54,14 @@ def read_parties(document: Document, top: Top, area: Text, label: Text, brand: s
         read_seller(document, finder, brand)
     for name, column in zip(("buyer", "ship_to"), others, strict=False):
         if _is_below(frame, label, column) and column.is_block(frame):
-            document.data.read(name, *column.lines)
+            _read_party(document, name, column.lines)
+
+
+def _read_party(document: Document, name: str, lines: Sequence[Text]) -> None:
+    """Reads a name and an address, unless a line is nothing but a label, which has to belong to something else."""
+    if not any(map(is_label, lines)):
+        document.data.read(name, *lines)
+        warn_about(document, filter(looks_labelled, lines))
 
 
 def _ends_above(top: Top, label: Text, columns: Sequence[Column]) -> bool:

@@ -1,8 +1,9 @@
 """Reads the payment history of a receipt, a table with four columns."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.stripe.v0001.dates import parse_date
+from deterministic_parser.schemas.invoice.stripe.v0001.forms import read_name, read_number
 from deterministic_parser.schemas.invoice.stripe.v0001.frame import SMALL
 from deterministic_parser.schemas.invoice.stripe.v0001.labels import (
     AMOUNT_PAID,
@@ -26,24 +27,59 @@ HEADER_TO_ROW = 2.29
 ROW_DISTANCE = 3.67
 
 
-def read_payments(document: Document, frame: Frame, lines: Sequence[Text], currency: Currency) -> None:
-    """Reads the heading, the labels of the columns, and the rows that have a cell in each column."""
-    heading, *others = lines
-    if not others or not _is_header(frame, heading, others[0]):
-        return
-    header, *rows = others
-    document.label(heading, PAYMENT_HISTORY)
-    for cell, label in zip(header.cells, COLUMNS, strict=True):
-        document.label(cell, label)
-    above = header
-    distance = HEADER_TO_ROW
-    for line in rows:
-        is_near = frame.follows(above, line, distance)
-        if not is_near or not _is_row(frame, header, line):
-            break
-        above = line
-        distance = ROW_DISTANCE
-        _read_row(document, line, currency)
+class Receipt(NamedTuple):
+    """What the rest of the receipt says about its payment, as it is printed. Its number can be missing."""
+
+    day: str
+    amount: str
+    number: str
+
+    def describes(self, line: Text) -> bool:
+        """Tells whether a row is the payment of this receipt."""
+        _, day, amount, number = (cell.text for cell in line.cells)
+        if self.number and number != self.number:
+            return False
+        return (day, amount) == (self.day, self.amount)
+
+
+class PaymentReader:
+    """Reads the payment history."""
+
+    def __init__(self, document: Document, frame: Frame, currency: Currency) -> None:
+        """Takes the currency of the document."""
+        self._document = document
+        self._frame = frame
+        self._currency = currency
+
+    def read(self, lines: Sequence[Text], receipt: Receipt) -> None:
+        """Reads the heading, the labels of the columns, and the rows that have a cell in each column."""
+        heading, *others = lines
+        if not others or not _is_header(self._frame, heading, others[0]):
+            return
+        header, *rows = others
+        self._document.label(heading, PAYMENT_HISTORY)
+        for cell, label in zip(header.cells, COLUMNS, strict=True):
+            self._document.label(cell, label)
+        payments = self._find_payments(header, rows)
+        for payment in payments:
+            _read_row(self._document, payment, self._currency)
+        if not any(map(receipt.describes, payments)):
+            message = "No row of the payment history has the date, the amount and the number of the receipt."
+            self._document.warn("payment_differs", message, heading.page)
+
+    def _find_payments(self, header: Text, rows: Sequence[Text]) -> list[Text]:
+        """Finds the rows, up to one that is not at its place."""
+        payments: list[Text] = []
+        above = header
+        distance = HEADER_TO_ROW
+        for line in rows:
+            is_near = self._frame.follows(above, line, distance)
+            if not is_near or not _is_row(self._frame, header, line):
+                break
+            payments.append(line)
+            above = line
+            distance = ROW_DISTANCE
+        return payments
 
 
 def _is_header(frame: Frame, heading: Text, header: Text) -> bool:
@@ -73,8 +109,13 @@ def _has_columns(frame: Frame, line: Text) -> bool:
 
 def _read_row(document: Document, line: Text, currency: Currency) -> None:
     method, day, amount, number = line.cells
-    has_amount = currency.parse_amount(amount.text) is not None
-    if not has_amount or parse_date(day.text) is None:
+    parsed = (
+        read_name(method.text),
+        parse_date(day.text),
+        currency.parse_amount(amount.text),
+        read_number(number.text),
+    )
+    if None in parsed:
         return
     row = document.data.add_row("payments")
     row.read("method", method)

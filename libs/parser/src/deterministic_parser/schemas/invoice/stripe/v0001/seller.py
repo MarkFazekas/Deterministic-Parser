@@ -4,6 +4,7 @@ from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.stripe.v0001.frame import LINE, SAME_DISTANCE, squash
+from deterministic_parser.schemas.invoice.stripe.v0001.labelled_lines import is_label, looks_labelled, warn_about
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -24,6 +25,9 @@ TAG = r"(?<=\s)@\S+$"
 # From the top of one line to the top of the next: above and below a handle, and between two blocks.
 TAG_DISTANCES = (1.5, 1.67, 1.83)
 BLOCK_DISTANCES = (1.7, 2.1)
+# Such as "EX VAT 5": a country and the kind of the number in capitals, and a word with a digit. Without an
+# address, a tax number stands where the address would be.
+TAX_ID = r"^[A-Z]{2}(?: [A-Z]+)+ [^ ]*[0-9][^ ]*$"
 # The space on the right of a column.
 SPACE_BETWEEN = 1
 # The name, the address and the tax numbers.
@@ -43,12 +47,14 @@ class Seller(NamedTuple):
 def read_seller(document: Document, finder: SellerFinder, brand: str) -> None:
     """Reads the seller, if every line is at its place."""
     seller = finder.find()
-    if seller is None:
+    if seller is None or any(map(is_label, finder.lines)):
         return
     lines = seller.name_and_address
     document.data.read("seller", *lines)
     document.data.read("seller_handle", *seller.tag)
     document.data.read("seller_tax_ids", *seller.tax_ids)
+    warn_about(document, filter(looks_labelled, lines))
+    warn_about(document, filter(_is_tax_id, lines))
     length = seller.name_length or _find_brand(lines, brand)
     if length:
         name = [line.text for line in lines[:length]]
@@ -67,6 +73,11 @@ class SellerFinder:
         self._frame = frame
         self._column = column
         self._has_name_gap = has_name_gap
+
+    @property
+    def lines(self) -> Lines:
+        """All lines of the column."""
+        return self._column.lines
 
     def find(self) -> Seller | None:
         """Returns the parts, or nothing if a line is not at its place."""
@@ -147,6 +158,10 @@ class SellerFinder:
         narrowest, widest = TAG_GAPS
         gap = (tag.left - name.right) / self._frame.unit
         return (name, (tag,)) if narrowest <= gap <= widest else (line, ())
+
+
+def _is_tax_id(line: Text) -> bool:
+    return not looks_labelled(line) and line.search(TAX_ID) is not None
 
 
 def _join(blocks: Sequence[Lines], tag: Lines, name_length: int | None) -> Seller | None:

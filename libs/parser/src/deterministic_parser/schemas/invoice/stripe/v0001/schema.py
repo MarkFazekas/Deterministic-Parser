@@ -49,7 +49,7 @@ def read(document: Document) -> None:
     printed = _read_top(document, top, pages[0].body, kind)
     header = read_header(document, top, pages[0].body.lines)
     read_link_and_memo(document, top, header.lines[0], kind)
-    totals = Below(document, frame, header, pages).read(kind)
+    totals = Below(document, frame, header, pages).read(kind, printed)
     headline = repeat_headline(kind, totals, printed)
     read_headline(document, top.headline, headline)
     footer = repeat_top(printed.get(kind.footer_number), headline)

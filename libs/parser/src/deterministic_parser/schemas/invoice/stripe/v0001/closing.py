@@ -4,17 +4,22 @@ import re
 from itertools import pairwise
 from typing import TYPE_CHECKING
 
+from deterministic_parser.schemas.invoice.stripe.v0001.amounts import drop_code
 from deterministic_parser.schemas.invoice.stripe.v0001.bank import find_bank, read_bank
 from deterministic_parser.schemas.invoice.stripe.v0001.frame import LINE, MEDIUM, SMALL
+from deterministic_parser.schemas.invoice.stripe.v0001.labelled_lines import starts_with_label, warn_about
 from deterministic_parser.schemas.invoice.stripe.v0001.labels import PAYMENT_HISTORY
-from deterministic_parser.schemas.invoice.stripe.v0001.payments import read_payments
+from deterministic_parser.schemas.invoice.stripe.v0001.payments import PaymentReader, Receipt
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Mapping, Sequence
 
     from deterministic_parser.schema import Document, Text
     from deterministic_parser.schemas.invoice.stripe.v0001.frame import Frame
     from deterministic_parser.schemas.invoice.stripe.v0001.totals import Totals
+
+    # What is printed, by the names of the fields.
+    Printed = Mapping[str, str]
 
 # In units of the usual font size, from the top of one line to the top of the next.
 # From the totals.
@@ -45,6 +50,7 @@ class Closing:
         self._last_total = totals.last_line
         self._lines = lines
         self._currency = totals.currency
+        self._amount = drop_code(totals.last_amount)
         notes = [line for line in lines if TAX_NOTE.fullmatch(line.text)]
         histories = [line for line in lines if PAYMENT_HISTORY.is_known(line.text)]
         self._tax_note = self._find_first(notes, SMALL)
@@ -60,21 +66,25 @@ class Closing:
         number = self._lines[self._tax_note].search(NOTE_NUMBER)
         return int(number.text) if number else None
 
-    def read(self, bottoms: Sequence[float], *, has_mark: bool) -> None:
+    def read(self, bottoms: Sequence[float], top: Printed, *, has_mark: bool) -> None:
         """Reads the parts that are at their places. `bottoms` has the place of the footer on each page.
 
-        The sentence about the tax belongs to a mark in the table; without one it is not certain.
+        `top` has what the first lines of the document say. The sentence about the tax belongs to a mark in the table; without one it is not certain.
         """
         notes = self._lines[: min(self._starts)]
         if self._is_text_block(notes, bottoms):
             self._document.data.read("notes", *notes)
+            warn_about(self._document, filter(starts_with_label, notes))
         if has_mark and self._is_placed(self._tax_note, TO_TAX_NOTE, NOTES_TO_TAX_NOTE):
             self._read_tax_note(self._lines[self._tax_note])
         if self._is_placed(self._bank, TO_BANK, NOTES_TO_BANK):
             read_bank(self._document, self._frame, self._take(self._bank))
         if self._is_placed(self._payments, TO_PAYMENTS, TAX_NOTE_TO_PAYMENTS):
             lines = self._take(self._payments)
-            read_payments(self._document, self._frame, lines, self._currency)
+            day = top.get("payment_date", "")
+            receipt = Receipt(day, self._amount, top.get("receipt_number", ""))
+            reader = PaymentReader(self._document, self._frame, self._currency)
+            reader.read(lines, receipt)
 
     def _find_first(self, lines: Sequence[Text], size: float) -> int:
         """Returns the place of the first line that has this size, or that of the end."""

@@ -7,6 +7,7 @@ from made_stripe import NARROW, MadeReceipt
 from stripe import (
     BANK,
     RECEIPT,
+    list_labelled_lines,
     list_warnings,
     read_fields,
     vary,
@@ -160,3 +161,35 @@ def test_prices_that_include_the_tax() -> None:
     receipt = vary(totals=WITH_TAX, headline="$101.30 USD due June 6, 2031", footer="")
 
     assert not list_warnings(receipt)
+
+
+@pytest.mark.parametrize(
+    ("receipt", "lines"),
+    [
+        (vary(seller=("Maple", "Bill to Oak Road"), seller_tax_ids=()), ["Bill to Oak Road"]),
+        (vary(seller=("Maple", "Phone: 5 55"), seller_tax_ids=()), ["Phone: 5 55"]),
+        (vary(buyer=("Sam", "DATE DUE as agreed")), ["DATE DUE as agreed"]),
+        (vary(buyer=("Sam", "VAT no: QQ 5", "c/o: Kim")), ["VAT no: QQ 5"]),
+        (vary(delivery=("Ship to the back", "Hall 7: left")), ["Ship to the back"]),
+        (vary(seller_tax_ids=("Tax ID: QQ000",)), []),
+        # Without an address, nothing tells the tax number from it.
+        (vary(seller=("Maple",), design=NARROW), ["QQ VAT QQ000"]),
+        (vary(seller=("Maple", "Hut 12"), seller_tax_ids=(), design=NARROW), []),
+    ],
+)
+def test_labelled_line_in_a_name_or_an_address(receipt: MadeReceipt, lines: list[str]) -> None:
+    assert list_labelled_lines(receipt) == lines
+
+
+@pytest.mark.parametrize(
+    ("receipt", "lines"),
+    [
+        (vary(memo=("Opening hours: 9 to 5", "Date due as agreed")), ["Date due as agreed"]),
+        (vary(memo=("AMOUNT DUE: $5.15",)), ["AMOUNT DUE: $5.15"]),
+        (vary(notes=("Phone: 5 55", "Bank name: Oak Bank")), ["Bank name: Oak Bank"]),
+        (with_number(3, "Date due", "ask us"), ["Date due"]),
+        (with_number(3, "Fax", "5 55"), []),
+    ],
+)
+def test_known_label_in_a_text_of_the_seller(receipt: MadeReceipt, lines: list[str]) -> None:
+    assert list_labelled_lines(receipt) == lines

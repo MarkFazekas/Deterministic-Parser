@@ -4,9 +4,9 @@ from itertools import product
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schema import SchemaError
-from deterministic_parser.schemas.invoice.stripe.v0001.dates import parse_date
 from deterministic_parser.schemas.invoice.stripe.v0001.frame import LARGE, squash
-from deterministic_parser.schemas.invoice.stripe.v0001.labels import DATES, KINDS, NUMBERS, TITLE
+from deterministic_parser.schemas.invoice.stripe.v0001.labelled_lines import starts_with_label, warn_about
+from deterministic_parser.schemas.invoice.stripe.v0001.labels import FORMS, KINDS, NUMBERS, TITLE
 from deterministic_parser.schemas.invoice.stripe.v0001.pairs import PairReader, find_start
 
 if TYPE_CHECKING:
@@ -86,18 +86,17 @@ class _NumberReader:
             row = self._document.data.add_row("custom_fields")
             row.read("name", *pair.label)
             row.read("text", *pair.text)
+            warn_about(self._document, filter(starts_with_label, pair.label[:1]))
 
     def _read_number(self, pair: Pair, named: NamedLabel) -> None:
         name, label = named
         place = self._waiting.index(named)
         self._waiting = self._waiting[place + 1 :]
         self._document.label(pair.label[0], label)
-        if name in DATES:
-            self._document.data.read(name, *pair.text, convert=parse_date)
-        else:
-            self._document.data.read(name, *pair.text)
         texts = [line.text for line in pair.text]
-        self.printed[name] = "".join(texts)
+        form = FORMS[name]
+        if self._document.data.read(name, *pair.text, convert=form):
+            self.printed[name] = "".join(texts)
 
     def _is_misplaced(self, pair: Pair) -> bool:
         """Tells whether the line has a label of the layout that is not read yet, so that it is no field of the seller."""

@@ -7,7 +7,18 @@ from typing import TYPE_CHECKING, Any
 import pytest
 from deterministic_parser import SHIPPED_LIBRARY, UnknownLayout, parse_pdf
 from made_stripe import LEFT_ALIGNED, NARROW, PAGE_BREAK, WIDE, Design, MadeReceipt, make_receipt
-from stripe import BANK, PAYMENTS, PLAIN, RECEIPT, list_warnings, read_fields, vary, with_total
+from stripe import (
+    BANK,
+    PAYMENTS,
+    PLAIN,
+    RECEIPT,
+    list_leftovers,
+    list_warnings,
+    read_fields,
+    read_incomplete,
+    vary,
+    with_total,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Collection, Mapping
@@ -110,6 +121,7 @@ RECEIPT_FIELDS: Mapping[str, Any] = MappingProxyType(
         ],
     }
 )
+NO_RECEIPT_NUMBER = vary(RECEIPT, numbers=RECEIPT.numbers[::2], footer="")
 # A receipt has other dates, and "$" alone does not say which currency it is.
 INVOICE_FIELDS = ("issue_date", "due_date", "amount_due", "custom_fields", "currency", "notes")
 BANK_FIELDS: Mapping[str, str] = MappingProxyType(
@@ -156,11 +168,42 @@ def test_receipt() -> None:
     assert list_warnings(RECEIPT) == ["ambiguous_currency"]
 
 
-def test_receipt_with_several_payments() -> None:
-    payments = (*PAYMENTS, ("Cash", "June 2, 2031", "$1.00", "5005-0002"))
-    fields = read_fields(vary(RECEIPT, payments=payments))
+@pytest.mark.parametrize("place", [1, 2])
+def test_receipt_with_several_payments(place: int) -> None:
+    rows = list(PAYMENTS)
+    rows.insert(place, ("Cash", "June 2, 2031", "$1.15", "5005-0002"))
+    receipt = vary(RECEIPT, payments=tuple(rows))
+    methods = [payment["method"] for payment in read_fields(receipt)["payments"]]
 
-    assert [payment["method"] for payment in fields["payments"]] == ["Card - 0000", "Cash"]
+    assert sorted(methods) == ["Card - 0000", "Cash"]
+    assert list_warnings(receipt) == ["ambiguous_currency"]
+
+
+@pytest.mark.parametrize(
+    "payment",
+    [
+        ("Card - 0000", "June 1, 2031", "$90.04", "5005-0002"),
+        ("Card - 0000", "June 2, 2031", "$90.04", "5005-0001"),
+        ("Card - 0000", "June 1, 2031", "$1.15", "5005-0001"),
+    ],
+    ids=["number", "date", "amount"],
+)
+def test_payment_that_contradicts_the_receipt(payment: tuple[str, ...]) -> None:
+    receipt = vary(RECEIPT, payments=(PAYMENTS[0], payment))
+
+    assert list_warnings(receipt) == ["ambiguous_currency", "payment_differs"]
+
+
+def test_lone_text_below_the_payments() -> None:
+    payments = (PAYMENTS[0], ("Paid", "", "", ""))
+    receipt = vary(NO_RECEIPT_NUMBER, payments=payments)
+
+    assert read_incomplete(receipt).failure is None
+    assert list_leftovers(receipt) == ["Paid"]
+
+
+def test_receipt_without_its_number_agrees_with_any() -> None:
+    assert list_warnings(NO_RECEIPT_NUMBER) == ["ambiguous_currency"]
 
 
 @pytest.mark.parametrize("design", [WIDE, NARROW], ids=["wide", "narrow"])

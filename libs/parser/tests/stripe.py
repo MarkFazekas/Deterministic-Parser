@@ -96,3 +96,9 @@ def with_item(description: tuple[str, ...], *numbers: str) -> MadeReceipt:
     _, other = PLAIN.items
     quantity, price, rate, amount = numbers
     return vary(items=((description, quantity, price, rate, amount), other))
+
+
+def list_labelled_lines(receipt: MadeReceipt) -> list[str | None]:
+    """Returns the lines of texts that may be a label with a value."""
+    warnings = read_complete(receipt).warnings
+    return [warning.text for warning in warnings if warning.code == "labelled_line_in_text"]

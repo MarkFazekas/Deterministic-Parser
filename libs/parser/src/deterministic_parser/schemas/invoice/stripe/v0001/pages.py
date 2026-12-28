@@ -45,15 +45,14 @@ def repeat_top(number: str | None, headline: str) -> str:
 
 
 def read_footers(document: Document, frame: Frame, pages: Sequence[Page], expected: str) -> None:
-    """Reads the footer, if it says what is expected. It is returned once, although every page repeats it."""
+    """Reads the footer, if it says what is expected. It is on every page, and is returned once."""
     first, *others = pages
-    if not _has_text(frame, first.footer, expected):
+    if not all(_has_text(frame, page.footer, expected) for page in pages):
         return
     document.variable_text("page_footer", document.pages[0].pick(first.footer))
-    repeated = [page.footer for page in others if _has_text(frame, page.footer, expected)]
-    for footer in repeated:
-        for line in footer:
-            document.fixed_text(line, line.text)
+    repeated = [line for page in others for line in page.footer]
+    for line in repeated:
+        document.fixed_text(line, line.text)
 
 
 def read_notice(document: Document, frame: Frame, page: Page) -> Page:

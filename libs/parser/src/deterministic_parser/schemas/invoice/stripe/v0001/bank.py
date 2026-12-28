@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.invoice.stripe.v0001.amounts import drop_code
 from deterministic_parser.schemas.invoice.stripe.v0001.frame import LINE
-from deterministic_parser.schemas.invoice.stripe.v0001.labels import BANK_DETAILS
+from deterministic_parser.schemas.invoice.stripe.v0001.labels import BANK_DETAILS, FORMS
 from deterministic_parser.schemas.invoice.stripe.v0001.pairs import PairReader, find_start
 
 if TYPE_CHECKING:
@@ -59,7 +59,7 @@ def _read_details(document: Document, pairs: Sequence[Pair]) -> None:
         for name, label in waiting:
             if label.is_known(wording):
                 document.label(pair.label[0], label)
-                document.data.read(name, *pair.text)
+                document.data.read(name, *pair.text, convert=FORMS[name])
                 break
 
 

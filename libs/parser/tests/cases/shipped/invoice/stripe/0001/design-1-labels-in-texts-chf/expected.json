@@ -94,5 +94,55 @@
       "name": "page_footer",
       "text": "PW-0038 · CHF 318.46 due March 26, 2027"
     }
+  ],
+  "warnings": [
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"Date due\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "Date due"
+    },
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"Amount due\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "Amount due"
+    },
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"Bill to Example Services Ltd\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "Bill to Example Services Ltd"
+    },
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"Ship to Sample Storage\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "Ship to Sample Storage"
+    },
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"Description Qty Unit price Amount\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "Description Qty Unit price Amount"
+    },
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"Amount due CHF 72.30\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "Amount due CHF 72.30"
+    },
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"Total CHF 72.30 is the smallest order that we accept.\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "Total CHF 72.30 is the smallest order that we accept."
+    },
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"Bank name: see below.\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 2,
+      "text": "Bank name: see below."
+    }
   ]
 }

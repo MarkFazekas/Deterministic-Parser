@@ -16,7 +16,7 @@ from deterministic_parser.schemas.invoice.stripe.v0001.totals import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Mapping, Sequence
 
     from deterministic_parser.schema import Document, Text
     from deterministic_parser.schemas.invoice.stripe.v0001.frame import Frame
@@ -45,8 +45,8 @@ class Below:
         self._above = lines[:start]
         self._rest = lines[start:]
 
-    def read(self, kind: Kind) -> Totals:
-        """Reads the items, the totals and the rest, and returns the totals."""
+    def read(self, kind: Kind, top: Mapping[str, str]) -> Totals:
+        """Reads the items, the totals and the rest, and returns the totals. `top` has what the first lines say."""
         self._check_place()
         frame = self._table.frame
         totals = find_totals(frame, self._rest, kind)
@@ -59,7 +59,7 @@ class Below:
         read_totals(self._document, totals, kind, amounts)
         bottoms = [page.number.top for page in self._pages]
         printed = [parse_mark(mark.text) for mark in self._marks]
-        closing.read(bottoms, has_mark=number in printed)
+        closing.read(bottoms, top, has_mark=number in printed)
         return totals
 
     def _check_place(self) -> None:

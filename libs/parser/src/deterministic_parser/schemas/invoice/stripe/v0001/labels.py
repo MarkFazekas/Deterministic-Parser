@@ -1,14 +1,20 @@
 """The labels of the layout. Their wording is always needed, because a date in another language is not read anyway."""
 
+from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Label
+from deterministic_parser.schemas.invoice.stripe.v0001.dates import parse_date
+from deterministic_parser.schemas.invoice.stripe.v0001.forms import read_code, read_name, read_number
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Callable, Mapping, Sequence
+    from datetime import date
 
     # The field of the output model, and its label.
     NamedLabel = tuple[str, Label]
+    # What a text is read as; nothing if it has not the right form.
+    Form = str | date | None
 
 TITLE = Label("title", "Invoice", "Receipt")
 INVOICE_NUMBER = ("invoice_number", Label("invoice number", "Invoice number"))
@@ -18,7 +24,23 @@ DUE_DATE = ("due_date", Label("due date", "Date due"))
 PAYMENT_DATE = ("payment_date", Label("payment date", "Date paid"))
 PAYMENT_METHOD = ("payment_method", Label("payment method", "Payment method"))
 NUMBERS = (INVOICE_NUMBER, RECEIPT_NUMBER, ISSUE_DATE, DUE_DATE, PAYMENT_DATE, PAYMENT_METHOD)
-DATES = frozenset(("issue_date", "due_date", "payment_date"))
+# What the text beside a label has to look like.
+FORMS: Mapping[str, Callable[[str], Form]] = MappingProxyType(
+    {
+        "invoice_number": read_number,
+        "receipt_number": read_number,
+        "issue_date": parse_date,
+        "due_date": parse_date,
+        "payment_date": parse_date,
+        "payment_method": read_name,
+        "bank_account_holder": read_name,
+        "bank_name": read_name,
+        "bank_routing_number": read_number,
+        "bank_account_number": read_number,
+        "bank_swift_code": read_code,
+        "bank_reference": read_number,
+    }
+)
 BILL_TO = Label("buyer", "Bill to")
 SHIP_TO = Label("place of delivery", "Ship to")
 
