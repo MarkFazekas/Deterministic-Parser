@@ -26,7 +26,8 @@ The core does the rest: it finds the template by the `template` field of the doc
 
 The page is an Angular component with its own fields, built with [signal forms](https://angular.dev/guide/forms/signals/overview) and Angular Material.
 
-- [`@generator/form`](../form/src/index.ts) has parts that several pages use: the fields of a text, number, date, currency, and logo or other image, the items with unit cost and quantity, the totals, the list of open points, and the way from a problem of the model to its field. Use what fits; nothing is obligatory. A part gets its labels, currencies and hints from the page. Move code there only when a second page needs the same for the same reason. The fields, their order, the choice of important ones, the texts and the layout stay in the page.
+- [`@generator/form`](../form/src/index.ts) has parts that several pages use: the fields of a text, number, date, currency, and logo or other image, the items with unit cost and quantity, the totals, the list of open points, and the way from a problem of the model to its field. Use what fits; nothing is obligatory. A part gets its labels, currencies and hints from the page. Move code there only when a second page needs the same for the same reason. The fields, their order, the choice of important ones and the texts stay in the page.
+- Its styles start with `@use 'page-layout';`, the [layout](../form/src/styles/page-layout.scss) that all pages share: the title, the sections, and fields in one or two columns. Below it stands only what this page has of its own.
 - It keeps the fields as typed and turns them into an input document without the empty ones (`lib/invoice-data.ts`).
 - It does not calculate, format or check anything itself: amounts, printed dates and messages come from the model.
 - Under a date field, `describeDate` of `@generator/form` adds the month in words to the printed date, because the browser chooses the order of day and month in the field.

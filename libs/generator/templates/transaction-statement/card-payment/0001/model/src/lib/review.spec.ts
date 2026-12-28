@@ -36,22 +36,41 @@ describe('the review of a statement', () => {
     });
   });
 
-  it('reports every wrong value at once, and still formats the others', () => {
-    const { problems, printed } = reviewStatement({
-      ...complete,
-      bankName: '',
-      amount: '5.5',
-      iban: 'GB22TEST00000012345678',
-      contacts: [{ title: String.fromCodePoint(1) }],
-    });
+  it.each(['GB22TEST00000012345678', 'GB21'])(
+    'reports every wrong value beside the IBAN %s, and still formats the others',
+    (iban) => {
+      const { problems, printed } = reviewStatement({
+        ...complete,
+        bankName: '',
+        amount: '5.5',
+        iban,
+        contacts: [{ title: String.fromCodePoint(1) }],
+      });
 
-    expect(problems.map(({ path }) => path.join('.'))).toStrictEqual([
-      'bankName',
-      'iban',
-      'contacts.0.title',
-      'amount',
-    ]);
-    expect(printed).toStrictEqual({ generatedDate: 'Dec 27, 2026', valueDate: 'Dec 5, 2026', amount: '' });
+      expect(problems.map(({ path }) => path.join('.'))).toStrictEqual([
+        'bankName',
+        'iban',
+        'contacts.0.title',
+        'amount',
+      ]);
+      expect(printed).toStrictEqual({ generatedDate: 'Dec 27, 2026', valueDate: 'Dec 5, 2026', amount: '' });
+    },
+  );
+
+  it('counts the decimals of the amount although every other field is wrong', () => {
+    const control = String.fromCodePoint(1);
+    const wrong = Object.fromEntries(
+      [...Object.keys(complete), 'logo', 'qrImage', 'iban', 'cardNumber', 'address', 'contacts'].map((field) => [
+        field,
+        field === 'contacts' ? [{ title: control }] : control,
+      ]),
+    );
+    const { problems } = reviewStatement({ ...wrong, currency: 'USD', amount: '5.555' } as StatementDraft);
+
+    expect(problems).toContainEqual({
+      path: ['amount'],
+      message: 'Must not have more than 2 decimals, like every amount in USD',
+    });
   });
 
   it('does not repeat a full card number', () => {
