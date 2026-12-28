@@ -9,13 +9,17 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 from http.client import HTTPConnection
 from pathlib import Path
+from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
 
 COMMAND = str(Path(sys.executable).with_name("deterministic-parser-api"))
-PDF_TYPE = {"Content-Type": "application/pdf"}
+type Headers = Mapping[str, str]
+
+NO_HEADERS: Headers = MappingProxyType({})
+PDF_TYPE: Headers = MappingProxyType({"Content-Type": "application/pdf"})
 
 
 @dataclass(frozen=True)
@@ -31,6 +35,16 @@ class Answer:
         """The body as JSON."""
         document: dict[str, object] = json.loads(self.text)
         return document
+
+    @property
+    def outcome(self) -> object:
+        """The status of the result, or the reason why the PDF cannot be read."""
+        return self.document.get("reason", self.document["status"])
+
+    def assert_refused(self, status: int) -> None:
+        """Expects a refusal, which says why and nothing else."""
+        assert self.status == status
+        assert list(self.document) == ["detail"]
 
 
 @dataclass
@@ -59,37 +73,47 @@ class Service:
             connection.close()
 
     @contextmanager
-    def start_upload(self, headers: Mapping[str, str], content: bytes = b"", query: str = "") -> Iterator[HTTPConnection]:
-        """Sends the headers and the content as they are, whether or not that is a whole request."""
+    def start_upload(self, headers: Headers, start: bytes = b"", query: str = "") -> Iterator[HTTPConnection]:
+        """Sends the headers and the start of the body as they are, whether or not that is a whole request."""
         with self.connect() as connection:
             connection.putrequest("POST", f"/parse{query}")
             for name, text in {**PDF_TYPE, **headers}.items():
                 connection.putheader(name, text)
             connection.endheaders()
-            connection.send(content)
+            connection.send(start)
             yield connection
+
+    def get(self, path: str, headers: Headers = NO_HEADERS) -> Answer:
+        """Asks for something."""
+        return self.request("GET", path, headers=headers)
 
     def request(
         self,
         method: str,
         path: str,
         body: bytes | None = None,
-        headers: Mapping[str, str] | None = None,
+        headers: Headers = NO_HEADERS,
     ) -> Answer:
         """Sends one request and reads the answer."""
         with self.connect() as connection:
-            connection.request(method, path, body, dict(headers or {}))
+            connection.request(method, path, body, dict(headers))
             return read_answer(connection)
 
-    def parse(self, pdf: bytes, query: str = "", headers: Mapping[str, str] | None = None) -> Answer:
+    def parse(self, pdf: bytes, query: str = "", headers: Headers = NO_HEADERS) -> Answer:
         """Sends a PDF."""
-        return self.request("POST", f"/parse{query}", pdf, {**PDF_TYPE, **(headers or {})})
+        return self.request("POST", f"/parse{query}", pdf, {**PDF_TYPE, **headers})
+
+
+def announce(size: int) -> dict[str, str]:
+    """Makes the header that says how large the body will be."""
+    return {"Content-Length": str(size)}
 
 
 def read_answer(connection: HTTPConnection) -> Answer:
     """Reads the answer to a request that was sent."""
     response = connection.getresponse()
-    return Answer(response.status, dict(response.headers), response.read().decode())
+    text = response.read().decode()
+    return Answer(response.status, dict(response.headers), text)
 
 
 @contextmanager

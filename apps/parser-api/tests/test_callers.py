@@ -5,14 +5,14 @@ from pathlib import Path
 
 import pytest
 from made_pdfs import HELLO, make_pdf
-from running import Service, run_service
+from running import Answer, Service, run_service
 
 HELLO_PDF = make_pdf(HELLO)
 PUBLISHED_PAGE = "https://markfazekas.github.io"
 ALLOW_ORIGIN = "access-control-allow-origin"
 
 
-def ask_before_upload(service: Service, origin: str) -> dict[str, str]:
+def ask_before_upload(service: Service, origin: str) -> Answer:
     """Asks what a browser asks before it sends a PDF to a private address of another origin."""
     headers = {
         "Origin": origin,
@@ -20,42 +20,47 @@ def ask_before_upload(service: Service, origin: str) -> dict[str, str]:
         "Access-Control-Request-Headers": "content-type",
         "Access-Control-Request-Private-Network": "true",
     }
-    answer = service.request("OPTIONS", "/parse", headers=headers)
-    return {"status": str(answer.status), **answer.headers}
+    return service.request("OPTIONS", "/parse", headers=headers)
+
+
+def parse_for_page(service: Service, origin: str, query: str = "") -> Answer:
+    return service.parse(HELLO_PDF, query, {"Origin": origin})
 
 
 @pytest.mark.parametrize("origin", [PUBLISHED_PAGE, "http://localhost:4200"])
-def test_known_page_is_answered(service: Service, origin: str) -> None:
+def test_known_page_may_send_a_pdf(service: Service, origin: str) -> None:
     permission = ask_before_upload(service, origin)
-    answer = service.parse(HELLO_PDF, headers={"Origin": origin})
 
-    assert permission["status"] == "200"
-    assert permission[ALLOW_ORIGIN] == origin
-    assert "POST" in permission["access-control-allow-methods"]
-    assert "Content-Type" in permission["access-control-allow-headers"]
-    assert permission["access-control-allow-private-network"] == "true"
-    assert answer.status == 200
+    assert permission.status == 200
+    assert permission.headers[ALLOW_ORIGIN] == origin
+    assert "POST" in permission.headers["access-control-allow-methods"]
+    assert "Content-Type" in permission.headers["access-control-allow-headers"]
+    assert permission.headers["access-control-allow-private-network"] == "true"
+
+
+@pytest.mark.parametrize("origin", [PUBLISHED_PAGE, "http://localhost:4200"])
+def test_known_page_can_read_the_answer(service: Service, origin: str) -> None:
+    answer = parse_for_page(service, origin)
+    refusal = parse_for_page(service, origin, "?max_pages=0")
+
+    assert answer.outcome == "unknown_layout"
     assert answer.headers[ALLOW_ORIGIN] == origin
+    refusal.assert_refused(422)
+    assert refusal.headers[ALLOW_ORIGIN] == origin
 
 
-def test_known_page_can_read_a_refusal(service: Service) -> None:
-    answer = service.parse(HELLO_PDF, "?max_pages=0", {"Origin": PUBLISHED_PAGE})
-
-    assert answer.status == 422
-    assert answer.headers[ALLOW_ORIGIN] == PUBLISHED_PAGE
-
-
-@pytest.mark.parametrize("origin", ["https://example.com", "null", "http://localhost:4201", f"{PUBLISHED_PAGE}.example"])
+@pytest.mark.parametrize(
+    "origin", ["https://example.com", "null", "http://localhost:4201", f"{PUBLISHED_PAGE}.example"]
+)
 def test_other_page_is_refused(service: Service, origin: str) -> None:
-    permission = ask_before_upload(service, origin)
-    answers = [service.parse(HELLO_PDF, headers={"Origin": origin}), service.request("GET", "/", headers={"Origin": origin})]
-
-    assert permission["status"] == "403"
-    assert ALLOW_ORIGIN not in permission
+    answers = (
+        ask_before_upload(service, origin),
+        parse_for_page(service, origin),
+        service.get("/", {"Origin": origin}),
+    )
     for answer in answers:
-        assert answer.status == 403
+        answer.assert_refused(403)
         assert ALLOW_ORIGIN not in answer.headers
-        assert list(answer.document) == ["detail"]
 
 
 def test_added_page_is_answered_beside_the_known_ones() -> None:
@@ -63,19 +68,22 @@ def test_added_page_is_answered_beside_the_known_ones() -> None:
     options = ("--origin", "https://Example.com:443/parser/?a=b", "--origin", "http://[::1]:8080")
     with run_service(*options) as service:
         for origin in ("https://example.com", "http://[::1]:8080", PUBLISHED_PAGE):
-            assert service.parse(HELLO_PDF, headers={"Origin": origin}).headers[ALLOW_ORIGIN] == origin
-        assert service.parse(HELLO_PDF, headers={"Origin": "https://example.org"}).status == 403
+            answer = parse_for_page(service, origin)
+            assert answer.headers[ALLOW_ORIGIN] == origin
+        parse_for_page(service, "https://example.org").assert_refused(403)
 
 
 @pytest.mark.parametrize("host", ["localhost", "LOCALHOST:4281", "127.0.0.1:4281", "[::1]:4281", "192.0.2.7"])
 def test_own_host_is_answered(service: Service, host: str) -> None:
-    assert service.request("GET", "/", headers={"Host": host}).status == 200
+    assert service.get("/", {"Host": host}).status == 200
 
 
-@pytest.mark.parametrize("host", ["example.com", "example.com:4281", "localhost.example.com", "127.0.0.1.example.com", "", "[::1"])
+@pytest.mark.parametrize(
+    "host", ["example.com", "example.com:4281", "localhost.example.com", "127.0.0.1.example.com", "", "[::1"]
+)
 def test_foreign_host_is_refused(service: Service, host: str) -> None:
     for path in ("/", "/openapi.json", "/missing"):
-        assert service.request("GET", path, headers={"Host": host}).status == 403
+        assert service.get(path, {"Host": host}).status == 403
 
 
 def test_listens_on_loopback_unless_told_otherwise(service: Service) -> None:
@@ -94,11 +102,11 @@ def test_other_address_is_possible_with_a_warning() -> None:
 def test_name_given_as_host_is_answered(service: Service) -> None:
     # A short form of 127.0.0.1 that only the system understands, like the name of a machine.
     header = {"Host": "127.1"}
-    assert service.request("GET", "/", headers=header).status == 403
+    assert service.get("/", header).status == 403
 
     with run_service("--host", "127.1") as named:
-        assert named.request("GET", "/", headers=header).status == 200
-        assert named.request("GET", "/", headers={"Host": "example.com"}).status == 403
+        assert named.get("/", header).status == 200
+        assert named.get("/", {"Host": "example.com"}).status == 403
     assert named.log == ["", ""]
 
 

@@ -1,13 +1,10 @@
 """The limits that a request asks for, and the maximum that the service allows."""
 
 from deterministic_parser import DEFAULT_LIMITS, Limits
+from fastapi import HTTPException, status
 from pydantic import BaseModel, ConfigDict, Field
 
 MEGABYTE = 1024 * 1024
-
-
-class LimitExceededError(Exception):
-    """A request asks for more than the maximum."""
 
 
 class RequestedLimits(BaseModel):
@@ -42,10 +39,12 @@ class RequestedLimits(BaseModel):
 
     def fit_into(self, maximum: RequestedLimits) -> Limits:
         """Lowers a default to the maximum, but refuses a higher limit that the request names."""
-        highest = maximum.model_dump()
-        for name in self.model_fields_set:
-            if getattr(self, name) > highest[name]:
-                message = f"{name} must be at most {highest[name]}, the maximum of this service"
-                raise LimitExceededError(message)
-        fitting = {name: min(amount, highest[name]) for name, amount in self.model_dump().items()}
+        fitting = self.model_dump()
+        for name, highest in maximum.model_dump().items():
+            if fitting[name] <= highest:
+                continue
+            if name in self.model_fields_set:
+                message = f"{name} must be at most {highest}, the maximum of this service"
+                raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, message)
+            fitting[name] = highest
         return RequestedLimits(**fitting).to_limits()

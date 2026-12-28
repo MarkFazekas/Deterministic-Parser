@@ -4,56 +4,86 @@ import os
 import re
 import resource
 import sys
+from types import MappingProxyType
+from typing import TYPE_CHECKING
 
 import pytest
 from made_pdfs import HELLO, make_hanging_pdf, make_pdf
-from running import Service, run_service
+from running import Service, announce, run_service
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator, Mapping
 
 pytestmark = pytest.mark.skipif(sys.platform != "linux", reason="it forbids writing with the tools of Linux")
 
-SECRET = "Brightwater"
-SECRET_PDF = make_pdf(HELLO.replace(b"Hello", SECRET.encode()))
-NAME = {"Content-Disposition": f'attachment; filename="{SECRET}.pdf"'}
-# Coverage would write a file.
-QUIET_ENV = {name: text for name, text in os.environ.items() if not name.startswith("COVERAGE")}
+MEGABYTE = 1024 * 1024
+SECRET = "Brightwater"  # noqa: S105 -- no password, but the text to look for
+MARK = SECRET.encode()
+# The drawing is compressed, so the text is there once more as it is.
+PRIVATE_PDF = b"%b%% %b" % (make_pdf(HELLO.replace(b"Hello", MARK)), MARK)
+HANGING_PDF = b"%b%% %b" % (make_hanging_pdf(), MARK)
+HEADERS: Mapping[str, str] = MappingProxyType(
+    {"Content-Disposition": f'attachment; filename="{SECRET}.pdf"', "Origin": "http://localhost:4200"}
+)
+
+
+@pytest.fixture(scope="module")
+def env() -> Mapping[str, str]:
+    """Leaves out the measuring of the coverage, which writes a file."""
+    names = [name for name in os.environ if not name.startswith("COVERAGE")]
+    return {name: os.environ[name] for name in names}
+
+
+@pytest.fixture(scope="module")
+def closed_service(env: Mapping[str, str]) -> Iterator[Service]:
+    """Runs a service that cannot store anything, and expects at the end that it wrote nothing."""
+    with run_service(env=env) as running:
+        forbid_files(running)
+        yield running
+    assert running.log == ["", ""]
+
+
+@pytest.mark.parametrize(
+    ("pdf", "query", "outcome"),
+    [
+        (PRIVATE_PDF.ljust(9 * MEGABYTE), "", "unknown_layout"),
+        (b"%%PDF-%b" % MARK, "", "damaged"),
+        (HANGING_PDF, "?max_seconds=1", "timeout"),
+        (PRIVATE_PDF.ljust(11 * MEGABYTE), "", "too_large"),
+    ],
+    ids=["read", "damaged", "hanging", "too large"],
+)
+def test_pdf_leaves_nothing(closed_service: Service, pdf: bytes, query: str, outcome: str) -> None:
+    assert closed_service.parse(pdf, query, HEADERS).outcome == outcome
+
+
+def test_wrong_request_leaves_nothing(closed_service: Service) -> None:
+    closed_service.parse(PRIVATE_PDF, f"?{SECRET}={SECRET}").assert_refused(422)
+    closed_service.parse(PRIVATE_PDF, headers={"Content-Type": SECRET}).assert_refused(415)
+    closed_service.parse(PRIVATE_PDF, headers={"Origin": SECRET}).assert_refused(403)
+    closed_service.request("POST", f"/{SECRET}.pdf", PRIVATE_PDF).assert_refused(404)
+
+
+def test_broken_upload_leaves_nothing(closed_service: Service) -> None:
+    with closed_service.start_upload({**announce(9999), **HEADERS}, PRIVATE_PDF) as connection:
+        connection.close()
+
+    assert closed_service.get("/").status == 200
+
+
+def test_failure_of_the_service_logs_only_its_place(prepared_command: tuple[str, ...], env: Mapping[str, str]) -> None:
+    with run_service(command=prepared_command, env=env) as service:
+        forbid_files(service)
+        answer = service.parse(PRIVATE_PDF, headers=HEADERS)
+        assert service.parse(b"complete").outcome == "complete"
+    output = "".join(service.log)  # noqa: WPS441 -- the log is complete only when the service has stopped
+
+    answer.assert_refused(500)
+    assert answer.headers["access-control-allow-origin"] == HEADERS["Origin"]
+    assert SECRET not in answer.text + output
+    assert re.search(r"RuntimeError:\n(.*\n)*.*serve_answers\.py.*line \d+", output)
 
 
 def forbid_files(service: Service) -> None:
     """Makes every write to a file fail, also in the processes that the service starts later."""
     resource.prlimit(service.process.pid, resource.RLIMIT_FSIZE, (0, 0))
-
-
-def test_nothing_is_stored_or_logged() -> None:
-    with run_service(env=QUIET_ENV) as service:
-        forbid_files(service)
-
-        assert service.parse(SECRET_PDF.ljust(9 * 1024 * 1024), headers=NAME).document["status"] == "unknown_layout"
-        assert service.parse(SECRET_PDF[:-300], headers=NAME).document["status"] == "unreadable_file"
-        hanging = make_hanging_pdf() + SECRET.encode()
-        assert service.parse(hanging, "?max_seconds=1", NAME).document["reason"] == "timeout"
-        assert service.parse(SECRET_PDF.ljust(11 * 1024 * 1024), headers=NAME).status == 413
-        assert service.parse(SECRET_PDF, f"?{SECRET}={SECRET}").status == 422
-        assert service.parse(SECRET_PDF, headers={"Content-Type": SECRET}).status == 415
-        assert service.request("POST", f"/{SECRET}.pdf", SECRET_PDF).status == 404
-        with service.start_upload({"Content-Length": "9999", **NAME}, SECRET_PDF):
-            pass
-        assert service.request("GET", "/").status == 200
-
-    assert service.log == ["", ""]
-
-
-def test_failure_of_the_service_logs_only_its_place(prepared_command: tuple[str, ...]) -> None:
-    with run_service(command=prepared_command, env=QUIET_ENV) as service:
-        forbid_files(service)
-
-        answer = service.parse(SECRET_PDF, headers={**NAME, "Origin": "http://localhost:4200"})
-
-        assert answer.status == 500
-        assert list(answer.document) == ["detail"]
-        assert answer.headers["access-control-allow-origin"] == "http://localhost:4200"
-        assert service.parse(b"complete").status == 200
-
-    output = "".join(service.log)
-    assert SECRET not in answer.text + output
-    assert "RuntimeError" in output
-    assert re.search(r"serve_answers\.py.*line \d+", output)

@@ -7,9 +7,20 @@ from datetime import date
 from decimal import Decimal
 from types import MappingProxyType
 from typing import TYPE_CHECKING
+from unittest.mock import patch
 
 from deterministic_parser import Ambiguous, Complete, Incomplete, ParseResult
-from deterministic_parser.result import Box, FormField, Image, Leftover, Link, ParseWarning, SchemaMatch, SchemaVersion, VariableText
+from deterministic_parser.result import (
+    Box,
+    FormField,
+    Image,
+    Leftover,
+    Link,
+    ParseWarning,
+    SchemaMatch,
+    SchemaVersion,
+    VariableText,
+)
 from deterministic_parser_api import cli, endpoints, uploads
 from pydantic import BaseModel
 
@@ -29,14 +40,15 @@ class Invoice(BaseModel):
     issued: date
 
 
-DATA = Invoice(total=Decimal("10.50"), issued=date(2026, 12, 27))
+ISSUED = date(2026, 12, 27)
+DATA = Invoice(total=Decimal("10.50"), issued=ISSUED)
 
 ANSWERS: Mapping[bytes, ParseResult] = MappingProxyType(
     {
         b"complete": Complete(
             schema_version=SCHEMA,
             data=DATA,
-            variable_texts=(VariableText(name="legal_notice", text="Grüße\n2nd line"),),
+            variable_texts=(VariableText(name="legal_notice", text="Café\n2nd line"),),
             warnings=(ParseWarning(code="hidden_text", message="Hidden", page=1, character_count=3),),
             images=(Image(page=1, box=BOX),),
             links=(Link(page=1, box=BOX, url=None),),
@@ -62,6 +74,5 @@ def answer(pdf: bytes, library: SchemaLibrary | None = None, limits: Limits | No
 
 
 if __name__ == "__main__":
-    endpoints.parse_pdf = answer  # type: ignore[assignment]  # the answers need no limits
-    uploads.LONGEST_PAUSE_SECONDS = 1
-    cli.main()
+    with patch.object(endpoints, "parse_pdf", answer), patch.object(uploads, "LONGEST_PAUSE_SECONDS", 1):
+        cli.main()

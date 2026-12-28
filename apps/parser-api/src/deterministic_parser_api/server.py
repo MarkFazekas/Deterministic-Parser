@@ -22,7 +22,8 @@ WARNING = (
 def listen(host: str, port: int) -> socket.socket:
     """Reserves the address; from then on, requests wait until the service answers them."""
     # The first address of a name decides between IPv4 and IPv6.
-    family = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)[0][0]
+    addresses = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    family = addresses[0][0]
     return socket.create_server((host, port), family=family)
 
 
@@ -44,7 +45,8 @@ def serve(service: ASGIApp, listener: socket.socket, host: str) -> None:
     )
     address, port, *_ = listener.getsockname()
     with suppress(KeyboardInterrupt):
-        sys.stdout.write(f"The parser service runs at http://{_name_host(host)}:{port} until you press Ctrl+C\n")
+        own_address = f"http://{_name_host(host)}:{port}"
+        sys.stdout.write(f"The parser service runs at {own_address} until you press Ctrl+C\n")
         sys.stdout.flush()
         if not ip_address(address).is_loopback:
             sys.stderr.write(WARNING)

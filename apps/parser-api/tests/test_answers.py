@@ -43,7 +43,7 @@ def test_answer_equals_the_command_line(tmp_path: Path, service: Service, pdf: b
 
 
 @pytest.mark.parametrize("status", ["complete", "incomplete", "ambiguous"])
-def test_answer_of_a_schema_is_written_like_the_command_line_does(prepared_service: Service, status: str) -> None:
+def test_result_of_a_schema_equals_the_command_line(prepared_service: Service, status: str) -> None:
     answer = prepared_service.parse(status.encode())
 
     assert answer.status == 200
@@ -52,7 +52,7 @@ def test_answer_of_a_schema_is_written_like_the_command_line_does(prepared_servi
 
 
 def test_says_that_it_is_running(service: Service) -> None:
-    answer = service.request("GET", "/")
+    answer = service.get("/")
 
     assert answer.status == 200
     assert answer.document == {"service": "deterministic-parser"}

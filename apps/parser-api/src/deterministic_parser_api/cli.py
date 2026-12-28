@@ -15,8 +15,9 @@ from deterministic_parser_api.server import listen, serve
 if TYPE_CHECKING:
     from argparse import Namespace
 
+DEFAULT_PORT = 4281
 DEFAULT_MAXIMUM = RequestedLimits()
-DEFAULT_PORTS = frozenset((("http", 80), ("https", 443)))
+STANDARD_PORTS = frozenset((("http", 80), ("https", 443)))
 HIGHEST_PORT = 65535
 
 
@@ -25,8 +26,7 @@ def main() -> None:
     parser = _create_parser()
     options = parser.parse_args()
     if options.command == "openapi":
-        document = json.dumps(create_service(DEFAULT_MAXIMUM).openapi(), indent=2, ensure_ascii=False)
-        sys.stdout.buffer.write(f"{document}\n".encode())
+        json.dump(create_service(DEFAULT_MAXIMUM).openapi(), sys.stdout, indent=2)
         return
     try:
         maximum = _read_maximum(options)
@@ -36,8 +36,9 @@ def main() -> None:
         listener = listen(options.host, options.port)
     except OSError as error:
         parser.error(f"cannot listen on {options.host}, port {options.port}: {error}")
-    service = CallerCheck(create_service(maximum), options.host, KNOWN_ORIGINS.union(options.origin))
-    serve(service, listener, options.host)
+    service = create_service(maximum)
+    origins = KNOWN_ORIGINS.union(options.origin)
+    serve(CallerCheck(service, options.host, origins), listener, options.host)
 
 
 def _create_parser() -> ArgumentParser:
@@ -49,7 +50,7 @@ def _create_parser() -> ArgumentParser:
     command.add_argument(
         "--port",
         type=_read_port,
-        default=4281,
+        default=DEFAULT_PORT,
         metavar="N",
         help="default: %(default)s; with 0 the system chooses a free one",
     )
@@ -61,10 +62,10 @@ def _create_parser() -> ArgumentParser:
         metavar="ADDRESS",
         help="also answer the web page at this address; can be repeated",
     )
+    description = "the most that a request can ask for; default: %(default)s"
     for name, default in DEFAULT_MAXIMUM.model_dump().items():
-        description = f"the most that a request can ask for; default: {default}"
-        option = name.replace("_", "-")
-        command.add_argument(f"--{option}", type=_read_amount, default=default, metavar="N", help=description)
+        option = "-".join(("-", *name.split("_")))
+        command.add_argument(option, type=_read_amount, default=default, metavar="N", help=description)
     return parser
 
 
@@ -93,12 +94,15 @@ def _read_origin(text: str) -> str:
         raise ArgumentTypeError(message) from None
     if url.scheme not in {"http", "https"}:
         raise ArgumentTypeError(message)
-    origin = f"{url.scheme}://{url.host}"
-    return origin if (url.scheme, url.port) in DEFAULT_PORTS else f"{origin}:{url.port}"
+    # A browser leaves out the usual port.
+    is_usual = (url.scheme, url.port) in STANDARD_PORTS
+    port = "" if is_usual else f":{url.port}"
+    return f"{url.scheme}://{url.host}{port}"
 
 
 def _read_maximum(options: Namespace) -> RequestedLimits:
-    maximum = RequestedLimits(**{name: getattr(options, name) for name in RequestedLimits.model_fields})
+    limits = {name: getattr(options, name) for name in RequestedLimits.model_fields}
+    maximum = RequestedLimits(**limits)
     # Finds what the parser cannot work with now and not at the first request.
     maximum.to_limits()
     return maximum

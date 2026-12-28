@@ -5,6 +5,7 @@ other than a browser sends no origin and needs no permission.
 """
 
 import logging
+import re
 from ipaddress import ip_address
 from traceback import format_tb
 from typing import TYPE_CHECKING
@@ -52,22 +53,22 @@ class CallerCheck:
             _log_without_message(error)
 
     def _is_allowed(self, headers: Headers) -> bool:
-        return self._is_own_host(headers.get("host", "")) and headers.get("origin") in {None, *self._origins}
+        origin = headers.get("origin")
+        is_known = origin is None or origin in self._origins
+        return is_known and self._is_own_host(headers.get("host", ""))
 
     def _is_own_host(self, header: str) -> bool:
         """Recognises a page that points its own name at this machine (DNS rebinding).
 
         The browser still sends that name, while an address in numbers cannot be such a trick.
         """
-        name = header.lower()
-        if not name.endswith("]"):
-            name = name.rpartition(":")[0] or name
+        name = re.sub(r":\d+$", "", header.lower())
         return name in {"localhost", self._own_name} or _is_address(name)
 
 
 def _is_address(name: str) -> bool:
     try:
-        ip_address(name.removeprefix("[").removesuffix("]"))
+        ip_address(name.strip("[]"))
     except ValueError:
         return False
     return True
@@ -75,4 +76,5 @@ def _is_address(name: str) -> bool:
 
 def _log_without_message(error: Exception) -> None:
     # The message may hold a part of the PDF. The places in the code do not.
-    logger.error("The service failed with %s:\n%s", type(error).__name__, "".join(format_tb(error.__traceback__)))
+    places = "".join(format_tb(error.__traceback__))
+    logger.error("The service failed with %s:\n%s", type(error).__name__, places)

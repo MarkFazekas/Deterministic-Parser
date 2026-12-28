@@ -2,19 +2,29 @@
 
 import json
 import subprocess
-from typing import Any
+from types import MappingProxyType
+from typing import TYPE_CHECKING, Any
 
 import pytest
 from running import COMMAND, Service
 
-STATUSES = {
-    "complete": "Complete",
-    "incomplete": "Incomplete",
-    "ambiguous": "Ambiguous",
-    "unknown_layout": "UnknownLayout",
-    "no_readable_text": "NoReadableText",
-    "unreadable_file": "UnreadableFile",
-}
+if TYPE_CHECKING:
+    from collections.abc import Mapping
+
+STATUSES: Mapping[str, str] = MappingProxyType(
+    {
+        "complete": "Complete",
+        "incomplete": "Incomplete",
+        "ambiguous": "Ambiguous",
+        "unknown_layout": "UnknownLayout",
+        "no_readable_text": "NoReadableText",
+        "unreadable_file": "UnreadableFile",
+    }
+)
+
+EXPECTED_DEFAULTS: Mapping[str, int] = MappingProxyType(
+    {"max_megabytes": 10, "max_pages": 250, "max_seconds": 60, "max_memory_megabytes": 1024}
+)
 
 
 def run_command(*arguments: str) -> subprocess.CompletedProcess[str]:
@@ -33,36 +43,47 @@ def description() -> dict[str, Any]:
 
 
 def test_description_tells_the_statuses_apart(description: dict[str, Any]) -> None:
-    answers = description["paths"]["/parse"]["post"]["responses"]
-    result = answers["200"]["content"]["application/json"]["schema"]
-    models = description["components"]["schemas"]
-
+    answer = get_parse(description)["responses"]["200"]
+    schema = answer["content"]["application/json"]["schema"]
     references = {status: f"#/components/schemas/{name}" for status, name in STATUSES.items()}
-    assert result["discriminator"] == {"propertyName": "status", "mapping": references}
-    assert [option["$ref"] for option in result["oneOf"]] == list(references.values())
-    for status, name in STATUSES.items():
-        assert models[name]["properties"]["status"]["const"] == status
-        # The JSON always has every field.
-        assert set(models[name]["required"]) == set(models[name]["properties"])
-    assert models["Complete"]["properties"]["data"]["type"] == "object"
-    assert models["Complete"]["properties"]["data"]["additionalProperties"] is True
+
+    assert schema["discriminator"] == {"propertyName": "status", "mapping": references}
+    assert schema["oneOf"] == [{"$ref": reference} for reference in references.values()]
 
 
-def test_description_covers_the_request_and_the_refusals(description: dict[str, Any]) -> None:
-    parse = description["paths"]["/parse"]["post"]
+@pytest.mark.parametrize("status", STATUSES)
+def test_description_of_a_status(description: dict[str, Any], status: str) -> None:
+    model = description["components"]["schemas"][STATUSES[status]]
+
+    assert model["properties"]["status"]["const"] == status
+    # The JSON always has every field.
+    assert set(model["required"]) == set(model["properties"])
+
+
+def test_description_leaves_the_data_open(description: dict[str, Any]) -> None:
+    fields = description["components"]["schemas"]["Complete"]["properties"]
+
+    assert fields["data"] == {"type": "object", "additionalProperties": True}
+
+
+def test_description_covers_request_and_refusals(description: dict[str, Any]) -> None:
+    parse = get_parse(description)
+    defaults = {}
+    for parameter in parse["parameters"]:
+        defaults[parameter["name"]] = parameter["schema"]["default"]
 
     assert list(parse["requestBody"]["content"]) == ["application/pdf"]
-    assert {parameter["name"]: parameter["schema"]["default"] for parameter in parse["parameters"]} == {
-        "max_megabytes": 10,
-        "max_pages": 250,
-        "max_seconds": 60,
-        "max_memory_megabytes": 1024,
-    }
-    assert set(parse["responses"]) == {"200", "400", "403", "408", "413", "415", "422", "500"}
+    assert defaults == EXPECTED_DEFAULTS
+    assert sorted(parse["responses"]) == "200 400 403 408 413 415 422 500".split()
+
+
+def get_parse(description: dict[str, Any]) -> dict[str, Any]:
+    endpoint: dict[str, Any] = description["paths"]["/parse"]["post"]
+    return endpoint
 
 
 def test_running_service_gives_the_same_description(service: Service, description: dict[str, Any]) -> None:
-    assert service.request("GET", "/openapi.json").document == description
+    assert service.get("/openapi.json").document == description
 
 
 @pytest.mark.parametrize(
