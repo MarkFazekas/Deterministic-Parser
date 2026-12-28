@@ -82,7 +82,8 @@ class Sums:
 
 def count_decimals(number: Decimal) -> int:
     """Counts the digits after the decimal point."""
-    _, _, fraction = str(number).partition(".")
+    # Without the format, a very small number would be written with an exponent.
+    _, _, fraction = f"{number:f}".partition(".")
     return len(fraction)
 
 
