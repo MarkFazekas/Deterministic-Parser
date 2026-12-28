@@ -1,5 +1,6 @@
 #!/bin/sh
 # Blocks a push that contains a part of a private document. Switched on with: git config core.hooksPath .githooks
+remote_url=$2
 head=$(git rev-parse HEAD)
 set --
 while read -r _ commit remote_name _; do
@@ -13,4 +14,8 @@ while read -r _ commit remote_name _; do
   fi
   set -- "$@" "$remote_name"
 done
+# Asks the remote itself, because the local `origin/main` can be old or wrong. This changes no branch.
+git fetch -q --no-tags "$remote_url" refs/heads/main </dev/null || exit 1
+PRIVACY_PUBLIC_COMMIT=$(git rev-parse FETCH_HEAD) || exit 1
+export PRIVACY_PUBLIC_COMMIT
 exec npm run -s dev-loop -- privacy "$@"
