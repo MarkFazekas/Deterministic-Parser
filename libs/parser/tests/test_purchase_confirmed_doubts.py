@@ -185,6 +185,8 @@ def test_coupon_that_is_not_certain(changed: MadePurchase) -> None:
         vary(payment=("Cash",), payment_move=8),
         vary(payment=("0042",), payment_move=24),
         vary(payment=("- 0042", "- 0043"), payment_move=24),
+        vary(payment=("Paid - 0042",)),
+        vary(payment=("Paid- 0042",)),
         vary(number=("T 501",)),
         vary(price=("-$90.00",)),
         vary(price=("$90.00", "$90.00")),

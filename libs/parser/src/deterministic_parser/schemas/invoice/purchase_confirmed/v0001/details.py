@@ -27,6 +27,8 @@ if TYPE_CHECKING:
 
 DATE_FORM = re.compile("(?P<month>[A-Z][a-z]{2}) (?P<day>[0-9]{1,2}), (?P<year>[0-9]{4})")
 CARD_NUMBER = "(?<=^- )[0-9]{4}$"
+# With another text in front of it, nobody knows whether that belongs to the card.
+UNCLEAR_CARD = r"-\s?[0-9]{4}$"
 # All lengths are in points at the usual scale.
 # From the last line of the paid amount to the labels.
 AMOUNT_TO_LABELS = (60.8, 62.3)
@@ -128,6 +130,8 @@ def _is_method(frame: Frame, column: Column, move: float) -> bool:
     label, lines = column
     distance = min(abs(move - usual) for usual in METHOD_MOVES)
     if distance > SMALL_TOLERANCE or any(map(labels.has_any_label, lines)):
+        return False
+    if any(line.search(UNCLEAR_CARD) for line in lines):
         return False
     is_aligned = frame.start_at(lines, lines[0].left)
     width = (frame.right - label.left) / frame.unit
