@@ -1,4 +1,4 @@
-"""Recognises the invoices by the places and the sizes of the title and the first label, in any language."""
+"""Recognises the invoices by the places and the sizes of the title and two labels, in any language."""
 
 from typing import TYPE_CHECKING
 
@@ -9,5 +9,5 @@ if TYPE_CHECKING:
 
 
 def check(first_page: Text) -> bool:
-    """Looks for a title, and for a label of the right size at the right distance below it."""
+    """Looks for a title, and for two labels of the right sizes at the right places below it."""
     return find_heading(first_page) is not None

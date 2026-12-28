@@ -1,7 +1,7 @@
 """Knows the places of the layout, which are measured from the title and in points of the unscaled page."""
 
 from dataclasses import dataclass
-from math import isclose
+from math import inf, isclose
 from typing import TYPE_CHECKING, NamedTuple
 
 if TYPE_CHECKING:
@@ -38,6 +38,8 @@ PAGE_TOP = 90
 Distance = tuple[float, float]
 # From the title to the first label below it, which stands higher if it has no value.
 TITLE_TO_LABEL: Distance = (30, 36)
+# The panel beside the seller is never lower than this, and it can be higher.
+TITLE_TO_BUYER: Distance = (168, inf)
 # Between two lines of the usual size.
 LINE: Distance = (16.2, 18.4)
 
@@ -126,14 +128,17 @@ def is_single(text: Text) -> bool:
 
 
 def find_heading(page: Text) -> Heading | None:
-    """Finds the title of the first page, which is known by the smaller label below it."""
-    cells = page.cells
-    for title in cells:
-        frame = _make_frame(title)
-        below = [cell for cell in cells if frame.is_below(title, cell, TITLE_TO_LABEL)]
-        if any(map(frame.is_label, below)):
-            return Heading(frame, title)
-    return None
+    """Finds the title of the first page: its largest text, below which stand a label and the label of the buyer."""
+    title = max(page.cells, key=lambda cell: cell.size, default=None)
+    if title is None:
+        return None
+    frame = _make_frame(title)
+    labels = filter(frame.is_label, page.cells)
+    has_label = any(frame.is_below(title, label, TITLE_TO_LABEL) for label in labels)
+    usual = [cell for cell in page.cells if frame.has_size(cell, USUAL)]
+    starts = [cell for cell in usual if frame.is_at(cell.left, LEFT)]
+    has_buyer = any(frame.is_below(title, start, TITLE_TO_BUYER) for start in starts)
+    return Heading(frame, title) if has_label and has_buyer else None
 
 
 def _make_frame(title: Text) -> Frame:

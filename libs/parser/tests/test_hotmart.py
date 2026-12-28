@@ -290,16 +290,15 @@ def test_totals_that_are_not_certain(totals: tuple[tuple[str, str], ...]) -> Non
     [
         (vary(header=("#", "Item", "Quantity", "Unit Price", "")), "The header of the table is missing"),
         (vary(header=("#", "Work", "Hours", "Rate", "Sum")), "The header of the table is not as expected"),
-        (vary(buyer_label="", buyer=(), seller=()), "The label of the buyer is missing"),
         (vary(totals=()), "The totals are missing"),
     ],
-    ids=["header", "other header", "buyer", "totals"],
+    ids=["header", "other header", "totals"],
 )
 def test_missing_part(changed: CourseInvoice, failure: str) -> None:
     assert read_incomplete(changed).failure == f"SchemaError: {failure}"
 
 
-@pytest.mark.parametrize("missing", ["title", "numbers"])
+@pytest.mark.parametrize("missing", ["title", "numbers", "buyer_label"])
 def test_other_layout(missing: str) -> None:
     pdf = make_invoice(vary(**{missing: ""}))
 
