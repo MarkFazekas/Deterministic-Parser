@@ -14,8 +14,6 @@ OVERLAP = 0.5
 CLEAR_OVERLAP = 0.25
 # PDFium leaves out a letter that is nearer than this to the same one, in units of the size that the font states.
 LEFT_OUT = 0.07
-# In units of the width of the letter. No letter of an ordinary font is narrower than a fifth of the font size.
-MAX_SIZE = 5
 # For numbers that were rounded in different ways.
 MARGIN = 0.001
 # How far it is from one letter to another, along the line and across it.
@@ -29,6 +27,7 @@ class Letter(NamedTuple):
     angle: int
     start: float
     baseline: float
+    # In the direction in which the letter is smaller, if the text is condensed or stretched.
     size: float
     width: float
     font: str
@@ -37,23 +36,15 @@ class Letter(NamedTuple):
     string: int
     # A Type 3 font draws its letters with commands and may state any size for them.
     is_drawing: bool
-    # The size before it is corrected, which PDFium goes by.
-    stated_size: float
+    # PDFium goes by the size that the font states. This one is never smaller.
+    checked_size: float
     # Without a width all letters of a string seem to be at the same place.
     has_width: bool
-    has_any_width: bool
-
-    @property
-    def em(self) -> float:
-        """The size as far as the width confirms it, because a font may draw its letters smaller than it says."""
-        if self.is_drawing:
-            return max(self.size, self.width)
-        return min(self.size, MAX_SIZE * self.width or self.size)
 
     @property
     def reach(self) -> float:
         """How far another letter can be away that has to be compared with this one."""
-        return max(OTHER_PLACE * self.em, LEFT_OUT * self.stated_size) + MARGIN
+        return max(OTHER_PLACE * self.size, LEFT_OUT * self.checked_size) + MARGIN
 
     def looks_like(self, other: Letter) -> bool:
         """Tells whether both have the same font and size."""
@@ -67,17 +58,17 @@ class Letter(NamedTuple):
 
     def is_level_with(self, other: Letter) -> bool:
         """Tells whether both stand on the same line."""
-        return abs(self.baseline - other.baseline) <= SAME_BASELINE * self.em
+        return abs(self.baseline - other.baseline) <= SAME_BASELINE * self.size
 
     def is_near(self, other: Letter) -> bool:
         """Tells whether it is so close to another letter that one of them may repeat the other one."""
-        limit = OTHER_PLACE * max(self.em, other.em)
+        limit = OTHER_PLACE * max(self.size, other.size)
         distances = map(abs, self.measure_shift(other))
         return max(distances) <= limit and not self.is_beside(other)
 
     def may_be_left_out(self, other: Letter) -> bool:
         """Tells whether PDFium may take it for a repetition of another letter; it does not look at the line."""
-        limit = LEFT_OUT * max(self.stated_size, other.stated_size)
+        limit = LEFT_OUT * max(self.checked_size, other.checked_size)
         distances = map(abs, self.measure_shift(other))
         return max(distances) <= limit
 
@@ -100,7 +91,7 @@ class Letter(NamedTuple):
         """Tells whether it certainly repeats another letter; `is_next` if no letter was drawn between them."""
         if self.line == other.line or not self.can_be_placed_with(other):
             return False
-        limit = SAME_PLACE * self.em
+        limit = SAME_PLACE * self.size
         across, down = map(abs, self.measure_shift(other))
         if is_next and self.width and self.is_level_with(other):
             limit = min(limit, CLEAR_OVERLAP * self.width)

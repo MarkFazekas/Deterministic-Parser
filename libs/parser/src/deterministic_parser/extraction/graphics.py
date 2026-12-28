@@ -163,15 +163,5 @@ def find_scale(matrix: Matrix) -> float:
     return max(hypot(*axis) for axis in axes)
 
 
-def measure_glyphs(font: PDFType3Font) -> float:
-    """Returns how large the letters of a font are at the size 1; unlike other fonts it may have any scale."""
-    height: float = abs(font.get_height())
-    if height:
-        return height
-    # Many fonts state an empty box. Letters are about as high as the widest of them is wide.
-    widest: float = max(font.widths.values(), default=0)
-    return abs(widest * font.hscale) or 1
-
-
 # pdfminer.six has no other way to replace it.
 pdfinterp.PDFType3Font = Type3Font  # type: ignore[attr-defined,assignment]

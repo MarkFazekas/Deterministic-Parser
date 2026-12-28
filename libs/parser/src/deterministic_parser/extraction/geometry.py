@@ -28,6 +28,11 @@ class Area(NamedTuple):
     bottom: float
 
     @property
+    def width(self) -> float:
+        """The distance from the left to the right."""
+        return self.right - self.left
+
+    @property
     def height(self) -> float:
         """The distance from the top to the bottom."""
         return self.bottom - self.top
@@ -58,6 +63,15 @@ class Area(NamedTuple):
             top=self.top - distance,
             right=self.right + distance,
             bottom=self.bottom + distance,
+        )
+
+    def move(self, across: float, down: float) -> Area:
+        """Returns the same rectangle at another place."""
+        return Area(
+            left=self.left + across,
+            top=self.top + down,
+            right=self.right + across,
+            bottom=self.bottom + down,
         )
 
     def contains(self, character: Character | Area) -> bool:

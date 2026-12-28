@@ -22,7 +22,6 @@ from deterministic_parser.extraction.graphics import (
     STROKING_MODES,
     find_scale,
     is_transparent,
-    measure_glyphs,
 )
 
 if TYPE_CHECKING:
@@ -49,6 +48,26 @@ class Unread:
     invisible_codes: int = 0
 
 
+@dataclass(frozen=True, slots=True)
+class DrawnString:
+    """What all characters of a string have in common, so that it is worked out only once."""
+
+    font: PDFFont
+    is_drawing: bool
+    render_mode: int
+    is_unseen: bool
+    outline: float
+    # The font size as the command states it, which may be negative, and how far the string is raised.
+    font_size: float
+    rise: float
+    # The same size on the page, across the line, and in the text along the line.
+    stated_size: float
+    stated_em: float
+    direction: float
+    line: int
+    string: int
+
+
 class _PageDevice(pdfplumber_page.PDFPageAggregatorWithMarkedContent):
     """Collects the objects of a page."""
 
@@ -64,6 +83,7 @@ class _PageDevice(pdfplumber_page.PDFPageAggregatorWithMarkedContent):
         self._line = 0
         self._string = 0
         self._outline: float = 0
+        self._drawn_string: DrawnString | None = None
 
     def note_unread(self, code_count: int, *, is_visible: bool) -> None:
         """Notes codes that will not become characters."""
@@ -82,6 +102,7 @@ class _PageDevice(pdfplumber_page.PDFPageAggregatorWithMarkedContent):
             self._line += 1
         self._string += 1
         self._outline = 0
+        self._drawn_string = None
         if textstate.render in STROKING_MODES:
             self._outline = graphicstate.line_width * find_scale(self.ctm) / 2
         super().render_string(textstate, seq, ncs, graphicstate)
@@ -90,28 +111,17 @@ class _PageDevice(pdfplumber_page.PDFPageAggregatorWithMarkedContent):
         """Adds to the character what a page needs to know about it."""
         advance: float = super().render_char(matrix, font, fontsize, scaling, *args)
         character: Operand = self.cur_item._objs[-1]  # noqa: SLF001 -- this is where the character was added
-        character.render_mode = self._render_mode
-        stretch = hypot(*matrix[2:4])
-        character.font_size = abs(fontsize) * stretch
-        character.direction = copysign(1, fontsize * scaling)
-        character.stated_size = character.font_size
-        character.is_drawing = isinstance(font, PDFType3Font)
-        if isinstance(font, PDFType3Font):
-            character.font_size *= measure_glyphs(font)
-        character.outline = self._outline
-        character.is_unseen = self._is_unseen
-        character.line = self._line
-        character.string = self._string
-        character.rise = args[0]
+        if self._drawn_string is None:
+            self._drawn_string = self._describe_string(matrix, font, fontsize, scaling, args[0])
+        character.drawn_string = self._drawn_string
+        character.code = args[1]
         character.has_width = True
-        character.has_any_width = True
         if advance:
             return advance
         # pdfminer.six takes a width that is not stated for zero.
         widths = font.widths
         is_any_stated = any(widths.values())
         character.has_width = is_any_stated and args[1] in widths
-        character.has_any_width = is_any_stated
         if is_any_stated or not character.get_text().isspace():
             return advance
         # Without this step the words of the string would have no gap between them.
@@ -134,6 +144,24 @@ class _PageDevice(pdfplumber_page.PDFPageAggregatorWithMarkedContent):
         self._unread.pattern_texts = tuple(self.pattern_texts.values())
         self.cur_item.unread = self._unread  # type: ignore[attr-defined]
         super().end_page(page)
+
+    def _describe_string(
+        self, matrix: Matrix, font: PDFFont, fontsize: float, scaling: float, rise: float
+    ) -> DrawnString:
+        return DrawnString(
+            font,
+            is_drawing=isinstance(font, PDFType3Font),
+            render_mode=self._render_mode,
+            is_unseen=self._is_unseen,
+            outline=self._outline,
+            font_size=fontsize,
+            rise=rise,
+            stated_size=abs(fontsize) * hypot(*matrix[2:4]),
+            stated_em=abs(fontsize * scaling),
+            direction=copysign(1, fontsize * scaling),
+            line=self._line,
+            string=self._string,
+        )
 
 
 class _TextCollector(PDFTextDevice):
