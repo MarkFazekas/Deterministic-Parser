@@ -1,4 +1,5 @@
 import { runGit, splitEntries } from '../run-git.ts';
+import { learnSchemas, listSchemasAlone } from '../schema-files.ts';
 import { listTemplates } from '../template-folder.ts';
 import { type AllowList, isAllowList } from './allow-list.ts';
 import type { PushedFile } from './check-privacy.ts';
@@ -15,6 +16,8 @@ export interface Push {
   readonly allowLists: readonly PushedList[];
   /** The template versions that the new commits touch, such as `invoice/acme/0001`. */
   readonly templates: readonly string[];
+  /** The touched schema versions without a template of the same name. */
+  readonly schemas: readonly string[];
 }
 
 /** A list with those of its lines that are not public yet. */
@@ -31,12 +34,19 @@ export function readPush(repository: string, base: string): Push {
   const branch = runGit(repository, 'rev-parse', '--abbrev-ref', 'HEAD');
   const publicBlobs = new Set(listWords(repository, 'rev-list', '--objects', '--no-object-names', base));
   const changes = commits.map((commit) => readCommit(repository, commit, publicBlobs));
+  const paths = changes.flatMap((change) => change.paths);
+  const allFiles = listFiles(repository, 'HEAD');
+  const findSchemas = learnSchemas([...allFiles, ...paths], (file) =>
+    allFiles.includes(file) ? readFile(repository, 'HEAD', file).toString('utf8') : '',
+  );
   return {
-    files: [{ file: 'name of the branch', bytes: branch }, ...changes.flatMap(({ files }) => files)],
-    templates: listTemplates(
-      changes.flatMap(({ paths }) => paths),
-      listFiles(repository, 'HEAD'),
-    ),
+    files: [
+      { file: 'name of the branch', bytes: branch },
+      ...changes.flatMap(({ files }) => files).map((file) => ({ ...file, schemas: findSchemas(file.file) })),
+    ],
+    // The name of a schema finds the template also for test data whose own path has no name.
+    templates: listTemplates([...paths, ...paths.flatMap((file) => findSchemas(file))], allFiles),
+    schemas: listSchemasAlone(paths, allFiles, findSchemas),
     publicTexts: [...readPublicTexts(repository, start), ...readOlderTexts(repository, base, start)],
     allowLists: readAllowLists(repository, start),
   };

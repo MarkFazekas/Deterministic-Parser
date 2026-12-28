@@ -30,10 +30,22 @@ export async function checkValues(
   const found: FoundValues[] = [];
   for (const file of pushed) {
     const values = findValues(await readNewTexts(file));
-    const allowed = findValues(linesFor(file.file, lists));
+    const allowed = findValues(linesFor(file, lists));
     found.push(compareValues(file, values, originals, allowed));
   }
   return { leaks: found.flatMap(({ leaks }) => leaks), doubts: found.flatMap(({ doubts }) => doubts) };
+}
+
+/** The files with an amount or a date that says something, which nobody has compared when there is no layout. */
+export async function listFilesWithValues(pushed: readonly PushedFile[]): Promise<string[]> {
+  const found = new Set<string>();
+  for (const file of pushed) {
+    const { amounts, dates } = findValues(await readNewTexts(file));
+    if (dates.size > 0 || amounts.some((amount) => !saysNothing(amount))) {
+      found.add(file.file);
+    }
+  }
+  return [...found];
 }
 
 function compareValues(file: PushedFile, values: Values, originals: Values, allowed: Values): FoundValues {

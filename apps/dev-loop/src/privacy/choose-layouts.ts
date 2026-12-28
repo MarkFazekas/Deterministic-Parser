@@ -4,8 +4,8 @@ import { noteTemplateLayouts, readTemplateLayouts } from './template-layouts.ts'
 
 /** The originals of one layout, and why they are compared. */
 export interface ChosenLayout {
-  /** Missing for a layout that was named for a branch without a template. */
-  readonly template?: string;
+  /** The template, or the schema without one. Missing for a layout that was named for a branch that touches neither. */
+  readonly owner?: string;
   readonly id: string;
   readonly documents: readonly DocumentRecord[];
 }
@@ -13,9 +13,9 @@ export interface ChosenLayout {
 /** What the amounts and dates of a push are compared with. */
 export interface Choice {
   readonly layouts: readonly ChosenLayout[];
-  /** Templates for which somebody said that no original exists. */
+  /** Templates and schemas for which somebody said that no original exists. */
   readonly withoutOriginals: readonly string[];
-  /** Templates whose layouts nobody has named yet. */
+  /** Templates and schemas whose layouts nobody has named yet. */
   readonly unknown: readonly string[];
 }
 
@@ -27,38 +27,34 @@ export interface Places {
 }
 
 /**
- * Notes the given layouts, each written `<id>`, `none` or `<template>=<id>`, and returns those of the touched templates
- * and of the branch.
+ * Notes the given layouts, each written `<id>`, `none` or `<owner>=<id>`, and returns those of the owners, which are the
+ * touched templates and the touched schemas without one, and of the branch.
  */
-export function chooseLayouts(places: Places, templates: readonly string[], given: readonly string[]): Choice {
+export function chooseLayouts(places: Places, owners: readonly string[], given: readonly string[]): Choice {
   for (const text of given) {
-    noteLayouts(places, templates, text);
+    noteLayouts(places, owners, text);
   }
   const { workspace, devLoopFolder, originals } = places;
   const noted = new Map(Object.entries(readTemplateLayouts(devLoopFolder)));
-  const read = (id: string): Omit<ChosenLayout, 'template'> => ({
+  const read = (id: string): Omit<ChosenLayout, 'owner'> => ({
     id,
     documents: readLayout(devLoopFolder, id, originals),
   });
   return {
     layouts: [
-      ...templates.flatMap((template) => (noted.get(template) ?? []).map((id) => ({ template, ...read(id) }))),
+      ...owners.flatMap((owner) => (noted.get(owner) ?? []).map((id) => ({ owner, ...read(id) }))),
       ...recallLayouts(workspace).map((id) => read(id)),
     ],
-    withoutOriginals: templates.filter((template) => noted.get(template)?.length === 0),
-    unknown: templates.filter((template) => !noted.has(template)),
+    withoutOriginals: owners.filter((owner) => noted.get(owner)?.length === 0),
+    unknown: owners.filter((owner) => !noted.has(owner)),
   };
 }
 
-function noteLayouts(
-  { workspace, devLoopFolder, originals }: Places,
-  templates: readonly string[],
-  text: string,
-): void {
+function noteLayouts({ workspace, devLoopFolder, originals }: Places, owners: readonly string[], text: string): void {
   const [ids = '', named] = text.split('=').toReversed();
-  if (named === undefined && templates.length > 1) {
+  if (named === undefined && owners.length > 1) {
     throw new Error(
-      `This branch touches several templates. Name one: --layout ${templates.join('=<id> --layout ')}=<id>`,
+      `This branch touches several templates or schemas. Name one: --layout ${owners.join('=<id> --layout ')}=<id>`,
     );
   }
   const layouts = splitLayouts(ids);
@@ -66,10 +62,10 @@ function noteLayouts(
   for (const layout of layouts) {
     readLayout(devLoopFolder, layout, originals);
   }
-  const template = named ?? templates[0];
-  if (template === undefined) {
+  const owner = named ?? owners[0];
+  if (owner === undefined) {
     rememberLayouts(workspace, layouts);
   } else {
-    noteTemplateLayouts(devLoopFolder, template, layouts);
+    noteTemplateLayouts(devLoopFolder, owner, layouts);
   }
 }

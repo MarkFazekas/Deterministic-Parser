@@ -5,7 +5,7 @@ import { parseArgs } from 'node:util';
 import type { Context } from '../command.ts';
 import { type Originals, readOriginals } from '../inventory/originals.ts';
 import { checkPrivacy, type Leak, type PushedFile } from './check-privacy.ts';
-import { checkValues } from './check-values.ts';
+import { checkValues, listFilesWithValues } from './check-values.ts';
 import { type Choice, chooseLayouts, type ChosenLayout } from './choose-layouts.ts';
 import { shareFixedTexts } from './compare-texts.ts';
 import { type Push, readPush } from './pushed-files.ts';
@@ -19,8 +19,9 @@ const publicBranch = 'refs/remotes/origin/main';
  * Fails when the new commits, the name of the branch, or a file given besides, contain a part of an original, and also
  * when it cannot know that because an original was not read. An argument such as `refs/heads/x` is a name to check.
  *
- * It also compares amounts and dates, with the originals of the layouts that the touched templates copy. Those are
- * named once with `--layout <id>`, or `--layout none` for a template without originals.
+ * It also compares amounts and dates, with the originals of the layouts that the touched templates and the touched
+ * schemas without a template are for. Those are named once with `--layout <id>`, or `--layout none` when there are no
+ * originals.
  */
 export async function runPrivacy(args: readonly string[], context: Context): Promise<boolean> {
   const devLoopFolder = path.join(context.privateFolder, 'dev-loop');
@@ -35,9 +36,16 @@ export async function runPrivacy(args: readonly string[], context: Context): Pro
   });
   const push = readPush(context.workspace, context.publicCommit ?? publicBranch);
   const places = { workspace: context.workspace, devLoopFolder, originals: originals.records };
-  const choice = chooseLayouts(places, push.templates, values.layout);
+  const choice = chooseLayouts(places, [...push.templates, ...push.schemas], values.layout);
   const files = [...push.files, ...positionals.map((argument) => readArgument(argument))];
-  await printChoice(choice, context);
+  await printChoice(choice, push.schemas, context);
+  if (choice.layouts.length === 0) {
+    printAll(
+      context.print,
+      'NOT compared: the amounts and dates in these files, because there is no layout. Read them yourself',
+      await listFilesWithValues(files),
+    );
+  }
   const isClean = await compareAll({ ...push, files }, originals, choice, context.print);
   const isGood = isClean && originals.gaps.length === 0 && choice.unknown.length === 0;
   context.print(
@@ -47,29 +55,38 @@ export async function runPrivacy(args: readonly string[], context: Context): Pro
 }
 
 /** Prints what the amounts and dates are compared with, because a wrong layout would hide a real amount. */
-async function printChoice({ layouts, withoutOriginals, unknown }: Choice, context: Context): Promise<void> {
+async function printChoice(
+  { layouts, withoutOriginals, unknown }: Choice,
+  schemas: readonly string[],
+  context: Context,
+): Promise<void> {
   const lines = await Promise.all(layouts.map(async (layout) => describeLayout(layout, context.workspace)));
   printAll(context.print, 'Amounts and dates are compared with these layouts. Confirm each', [
     ...lines,
-    ...withoutOriginals.map((template) => `${template}: nothing, because it was noted that it has no originals`),
+    ...withoutOriginals.map((owner) => `${owner}: nothing, because it was noted that it has no originals`),
   ]);
   printAll(
     context.print,
-    'Name the layout once with --layout <template>=<id>, or =none without originals. No amount was compared for',
-    unknown,
+    [
+      'Name the layout of each once, for all branches: npm run -s dev-loop -- privacy --layout <name>=<id>.',
+      'The id is in layouts.md of the batch; write =none only if there are no originals. No amount was compared for',
+    ].join('\n'),
+    unknown.map((owner) =>
+      schemas.includes(owner) ? `${owner}, a schema without a template of the same name` : owner,
+    ),
   );
 }
 
-async function describeLayout({ template, id, documents }: ChosenLayout, workspace: string): Promise<string> {
-  const line = `${template ?? 'this branch'}: ${id}, ${String(documents.length)} files`;
-  if (template === undefined) {
+async function describeLayout({ owner, id, documents }: ChosenLayout, workspace: string): Promise<string> {
+  const line = `${owner ?? 'this branch'}: ${id}, ${String(documents.length)} files`;
+  if (owner === undefined) {
     return line;
   }
-  const share = await shareFixedTexts(workspace, template, documents);
+  const share = await shareFixedTexts(workspace, owner, documents);
   if (share === undefined) {
     return `${line}. Too few samples to tell whether it is the right one`;
   }
-  const found = `${line}, with ${String(Math.round(share * 100))}% of the fixed texts of the template`;
+  const found = `${line}, with ${String(Math.round(share * 100))}% of its fixed texts`;
   return share < smallestShare ? `${found}. WARNING: this looks like the wrong layout` : found;
 }
 
