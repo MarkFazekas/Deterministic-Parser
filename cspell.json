@@ -67,6 +67,7 @@
     "mediabox",
     "msgpackr",
     "mypy",
+    "napi",
     "ncolor",
     "nfkc",
     "ngsrc",
