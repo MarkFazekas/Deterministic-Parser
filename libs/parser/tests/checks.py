@@ -4,10 +4,12 @@ from deterministic_parser import (
     DEFAULT_LIMITS,
     SHIPPED_LIBRARY,
     Limits,
+    ParseResult,
     SchemaLibrary,
     UnreadableFile,
     UnreadableReason,
     parse_pdf,
+    serialize_result,
 )
 
 
@@ -22,3 +24,11 @@ def assert_unreadable(
 
     assert isinstance(answer, UnreadableFile)
     assert answer.reason == reason
+
+
+def parse_as[Expected: ParseResult](expected: type[Expected], pdf: bytes, library: SchemaLibrary) -> Expected:
+    """Parses a file and expects a status."""
+    answer = parse_pdf(pdf, library)
+
+    assert isinstance(answer, expected), serialize_result(answer)
+    return answer
