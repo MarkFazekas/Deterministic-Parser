@@ -4,7 +4,7 @@ Turns born-digital (not scanned) PDF files into structured data with a library o
 
 A separate generator fills HTML + CSS templates to make PDF documents, both for real use and as test data for the parser. Invoices come first; other document types follow.
 
-The generator is under construction. Its command line turns a JSON file into a PDF with three templates: the invoices Wise Web and Wise Classic, and Card Payment, a bank's confirmation of one payment. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has the forms of Wise Web and Wise Classic and shows the amounts while you type; the form of Card Payment is only in a [UI that you run yourself](#run-the-ui). In both, the print dialog of the browser makes the PDF, or one click with a [render server](#one-click-pdf-in-the-ui). A document can be saved as a JSON file, which the command line accepts too, and loaded again.
+The generator is under construction. Its command line turns a JSON file into a PDF with one of the [templates](libs/generator/templates), which `list` names. Its web page, the [Document Generator](https://markfazekas.github.io/Deterministic-Parser/generator/), has a form for each of them and shows the amounts while you type; the form of Card Payment is only in a [UI that you run yourself](#run-the-ui). In both, the print dialog of the browser makes the PDF, or one click with a [render server](#one-click-pdf-in-the-ui). A document can be saved as a JSON file, which the command line accepts too, and loaded again.
 
 ## Set up
 

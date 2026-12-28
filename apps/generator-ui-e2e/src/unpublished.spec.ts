@@ -4,6 +4,7 @@ import path from 'node:path';
 import { unpublishedTemplates } from '@generator/core/unpublished-templates';
 
 import { loadFile } from './document-files';
+import { expectPublishedTemplates } from './offered-templates';
 import { listSamples } from './samples';
 import { expect, test } from './test';
 
@@ -48,10 +49,7 @@ for (const template of unpublishedTemplates) {
   test(`the published site does not offer ${template}, and says so when a file needs it`, async ({ page }) => {
     await page.goto(`./#/${template}`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose a template');
-    await expect(page.getByRole('navigation', { name: 'Templates' }).getByRole('link')).toHaveText([
-      'Wise Web / 0001',
-      'Wise Classic / 0001',
-    ]);
+    await expectPublishedTemplates(page);
 
     await loadFile(page, listSamples(template)[0] ?? '');
 
