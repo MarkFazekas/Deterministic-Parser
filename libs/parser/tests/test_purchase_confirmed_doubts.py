@@ -47,9 +47,9 @@ def test_label_behind_a_value(name: str, line: str) -> None:
 
 @pytest.mark.parametrize("name", [*COLUMNS[1:], "price", "paid"])
 def test_digit_below_a_text(name: str) -> None:
-    lines = getattr(PLAIN, name)
+    lines = (*getattr(PLAIN, name), "5")
 
-    assert "5" in list_leftovers(vary(**{name: (*lines, "5")}))
+    assert "5" in list_leftovers(vary(**{name: lines}))
 
 
 def test_digit_below_the_total() -> None:
