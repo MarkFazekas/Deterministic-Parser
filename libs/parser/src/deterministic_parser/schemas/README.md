@@ -62,7 +62,7 @@ First find a `Text`, then claim it. Finding claims nothing.
 | Whether it is one text, or two that stand together  | `text.is_single`                                           |
 | The two sides of an edge where columns nearly touch | `text.cut_before(left_edge)`, `text.cut_after(right_edge)` |
 | Whole words, or any known wording of a label        | `text.find_words("Total")`, `text.find_words(TOTAL)`       |
-| A label and the value behind it on the same line    | `line.split_label(VAT_ID, PHONE)`                          |
+| A label and the value behind it on the same line    | `document.split_label(line, VAT_ID)`                       |
 | The columns of a table                              | `Columns`, see below                                       |
 | A pattern                                           | `text.search(r"\d+")`                                      |
 | Where it is, how large it is, and what it contains  | `left`, `top`, `right`, `bottom`, `page`, `size`, `text`   |
@@ -83,9 +83,24 @@ A user can type tabs or many spaces into a text such as terms or an address. On 
 
 Wordings must match exactly, except for gaps, line breaks and ligatures. Upper and lower case differ, and a colon counts: list `Due date`, `DUE DATE` and `Due date:` if a layout may have all of them.
 
-Where an unknown wording would change the meaning, accept it only if the document is in a language that the schema does not know. `document.is_foreign(texts)` tells this for the whole document, so ask once and use the answer everywhere. Give it all texts that may be a label, from the title to the last block: one known label anywhere means that the language is known, and an unknown wording beside it means something else. Leave out only a part that has the same labels in every language, such as a payment page that is always in English. Never decide it for one block, because all labels of a block can have another meaning while the rest is as usual. Words that other languages have too, such as "Description" and "Total", are no evidence; they are in [`label.py`](../label.py). In an unknown language, the place or the sums must still say what a text is.
+Where an unknown wording would change the meaning, accept it only if the document is in a language that the schema does not know. `document.is_foreign(texts)` tells this for the whole document, so ask once and use the answer everywhere. Give it all texts that may be a label, from the title to the last block: one text anywhere that starts with a known label, such as "VAT ID: 17", means that the language is known ("TAX DOCUMENT" does not start with the label "Tax", because it is another wording in another case), and an unknown wording beside it means something else. Leave out only a part that has the same labels in every language, such as a payment page that is always in English. Never decide it for one block, because all labels of a block can have another meaning while the rest is as usual. Words that other languages have too, such as "Description" and "Total", are no evidence; they are in [`label.py`](../label.py). So a schema with few labels needs more evidence, because an English page on which only such words are known counts as foreign too. In an unknown language, the place or the sums must still say what a text is.
 
-Take a value that stands behind its label on the same line with `split_label`, and give it all labels that can stand on such lines, not only the one you look for. It returns the label with which the line starts, its printed wording and the rest of the line, which is the value. If another of the labels follows, as in "VAT ID: 17 Phone: 23", the rest is `None`: `read` stores nothing and the text becomes a leftover. `read` itself does not look for labels, because words such as "Product" and "Total" are normal in a description or in terms. Where such a text can run into a label, look for that label yourself.
+Take a value that stands behind its label on the same line with `document.split_label`. It finds the value, but claims nothing, so the printed label still has to be claimed:
+
+```python
+for line in page.lines:
+    found = document.split_label(line, VAT_ID, PHONE)
+    if found and document.label(found.wording, found.label):
+        document.data.read(FIELDS[found.label], found.rest)
+```
+
+The answer is `None` if the line starts with none of the given labels, or with a longer one of the schema. The `rest` is `None` if it is not certain that it is one value; then `read` stores nothing, and the text becomes a leftover:
+
+- Any declared label follows, in upper or lower case, such as "17 PHONE: 23". A colon in the wording counts: with the label "Card:", "Gift card 5" stays a value. A label without a colon, such as "Total", refuses each value that has this word.
+- A colon starts the rest, or a space follows one, as in "17 Fax: 23": that may be a label that nobody knows. A colon behind a digit or in "c/o:" is no such sign, nor is one without a space behind it, such as those of "10:30" and "https:". So "17 Fax:23" and "17 Fax 23" are read as values. A title such as "Volume one: the start" is refused; if a layout has such values, separate the label with `find_words` and look for the other labels yourself.
+- There is a wide gap, also right behind the label, because an empty field with a stamp beside it looks the same. If the values have a column of their own, take them with `take_column_lines`.
+
+`read` itself does not look for labels, because words such as "Product" and "Total" are normal in a description or in terms. Where such a text can run into a label, look for it with `text.find_words(PHONE, any_case=True)`.
 
 Declare all labels in `Schema(labels=...)`; using another one is an error. `label_by_place` accepts any wording except one that is known for another label of the schema, because then the document is not what the schema expects. It returns whether it accepted the label. Read the text of a label only if it did.
 
@@ -107,7 +122,7 @@ Declare all labels in `Schema(labels=...)`; using another one is an error. `labe
 
 ## Tables
 
-`Columns` finds the columns by the line with their headers. A cell belongs to the column whose header has the same left edge or the same right edge, so amounts that are aligned to the right need nothing special. A cell that reaches below two headers is in no column and stays a leftover, because two values that nearly touch look like one cell. So does a cell that has no edge in common with its header. Read such a layout with `cut_before` and `cut_after`, as [Wise Classic](invoice/wise_classic/v0001/table.py) does. They cut each line at the edge at which its column is aligned: before the left edge of a column, or after the right edge of one whose numbers end there. The gap at the cut has to be at least 0.4 of the font size, which is wider than that between two words. If it is narrower, a text crosses the edge, and the line is in neither part.
+`Columns` finds the columns by the line with their headers. A cell belongs to the column whose header has the same left edge or the same right edge, so amounts that are aligned to the right need nothing special. A cell that reaches below two headers is in no column and stays a leftover, because two values that nearly touch look like one cell. So does a cell that has no edge in common with its header. Read such a layout with `cut_before` and `cut_after`, as [Wise Classic](invoice/wise_classic/v0001/table.py) does. They cut each line at the edge at which its column is aligned: before the left edge of a column, or after the right edge of one whose numbers end there. The gap at the cut has to be at least 0.4 of the font size, which is wider than that between two words. If it is narrower, a text crosses the edge, and the line is in neither part. A part can still hold two texts or one at another place, so check `is_single` and the aligned edge of each part before you read it.
 
 An item may take several lines and continue on the next page, below a repeated header. Collect its lines first, and then read them together:
 
