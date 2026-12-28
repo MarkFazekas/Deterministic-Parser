@@ -1,0 +1,63 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "shift-network",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "88105",
+    "issue_date": "2027-04-02",
+    "due_date": "2027-05-04",
+    "seller": "Brightwater Courses Ltd\n14 Example Street\nSample City 10001\nExampleland",
+    "buyer": "Alex Sample\nNorthfield Test Industries Inc.\n200 Sample Avenue\nTest Springs 20002\nSampleland",
+    "items": [
+      {
+        "quantity": "3",
+        "description": "PAINT02_27-group - €1,310.555 - Group lesson, by the hour.\nMaterials are included.",
+        "unit_price": "1310.555",
+        "total": "3931.67"
+      },
+      {
+        "quantity": "2.5",
+        "description": "Brush set without a code",
+        "unit_price": "17.45",
+        "total": "43.63"
+      }
+    ],
+    "total": "3975.30",
+    "payments": [
+      {
+        "payment_date": "2027-04-02",
+        "description": "Bank transfer - Received",
+        "amount": "1500.00"
+      },
+      {
+        "payment_date": "2027-04-05",
+        "description": "Gift card - Approved",
+        "amount": "80.50"
+      },
+      {
+        "payment_date": "2027-04-07",
+        "description": "Bank transfer - Returned",
+        "amount": "-250.00"
+      }
+    ],
+    "total_payments": "1330.50",
+    "payments_due": [
+      {
+        "due_date": "2027-05-04",
+        "status": "Current",
+        "amount": "2644.80"
+      }
+    ],
+    "outstanding_balance": "2644.80",
+    "balance_due": "2644.80",
+    "access_url": "https://brightwater.example.com/access",
+    "offers_url": "https://brightwater.example.com/courses",
+    "contact_email": "help@brightwater.example.com",
+    "contact_phone": "+1-555-0100",
+    "currency_symbol": "€",
+    "currency": "EUR"
+  }
+}

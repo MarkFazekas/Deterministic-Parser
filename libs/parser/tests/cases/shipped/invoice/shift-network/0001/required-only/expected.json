@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "shift-network",
+    "version": "0001"
+  },
+  "data": {
+    "total": "0.00",
+    "total_payments": "0.00",
+    "payments_due": [
+      {
+        "status": "Current",
+        "amount": "0.00"
+      }
+    ],
+    "outstanding_balance": "0.00",
+    "balance_due": "0.00",
+    "currency_symbol": "$"
+  },
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"$\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 1
+    }
+  ]
+}

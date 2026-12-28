@@ -1,0 +1,65 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "shift-network",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "88104",
+    "issue_date": "2027-03-09",
+    "due_date": "2027-03-09",
+    "seller": "Brightwater Courses Ltd\n14 Example Street\nSample City 10001\nExampleland",
+    "buyer": "Alex Sample\nNorthfield Test Industries Inc.\n200 Sample Avenue\nTest Springs 20002\nSampleland",
+    "items": [
+      {
+        "quantity": "1",
+        "description": "PAINT01_27-standard - $235.00 - Five modules about watercolour, with\nrecordings and printed exercises for every week of the course. Ask for\nyour money back within ten days if you do not like it.",
+        "unit_price": "235.00",
+        "total": "235.00"
+      },
+      {
+        "quantity": "1",
+        "description": "SPRING05_27 20% Off - -$47.00",
+        "unit_price": "-47.00",
+        "total": "-47.00"
+      },
+      {
+        "quantity": "1",
+        "description": "Sales Tax - $0.00",
+        "unit_price": "0.00",
+        "total": "0.00"
+      }
+    ],
+    "total": "188.00",
+    "payments": [
+      {
+        "payment_date": "2027-03-09",
+        "description": "Credit Card - Approved (Visa XXXXX-0000)",
+        "amount": "188.00"
+      }
+    ],
+    "total_payments": "188.00",
+    "payments_due": [
+      {
+        "due_date": "2027-03-09",
+        "status": "Current",
+        "amount": "0.00"
+      }
+    ],
+    "outstanding_balance": "0.00",
+    "balance_due": "0.00",
+    "access_url": "https://brightwater.example.com/access",
+    "offers_url": "https://brightwater.example.com/courses",
+    "contact_email": "help@brightwater.example.com",
+    "contact_phone": "+1-555-0100",
+    "currency_symbol": "$"
+  },
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"$\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 1
+    }
+  ]
+}
