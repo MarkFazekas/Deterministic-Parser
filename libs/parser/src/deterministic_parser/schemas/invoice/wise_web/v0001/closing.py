@@ -5,7 +5,6 @@ from math import inf, isclose
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Label
-from deterministic_parser.schemas.invoice.wise_web.v0001.check import is_same_place
 from deterministic_parser.schemas.invoice.wise_web.v0001.spacing import drop_crowded, measure_distance
 
 if TYPE_CHECKING:
@@ -62,16 +61,33 @@ def read_closing(document: Document, table: Table, lines: Sequence[Text], total:
 
 
 def _find_below(table: Table, total_line: Text, lines: Sequence[Text]) -> Below:
-    start, end = table.header.left, table.unit_cost.right
+    """Finds the headings, and leaves out everything from the first line that may be a heading but is not certain.
+
+    That is a line with the distance of a label to what is below it, but too near to what is above it. The lines of
+    the terms never have this distance, so it is a label that the terms have nearly reached.
+    """
+    end = table.unit_cost.right
     lines = [line for line in lines if line.left < end]
-    pairs = pairwise((total_line, *lines, None))
-    distances = [measure_distance(*pair) for pair in pairs]
-    headings = []
-    for index, around in enumerate(pairwise(distances)):
-        is_aligned = is_same_place(lines[index].left, start, table.size)
-        if is_aligned and _is_heading(*around):
-            headings.append(index)
-    return Below(lines, headings)
+    pairs = pairwise((total_line, *lines))
+    is_apart = [measure_distance(*pair) > LONGEST_DISTANCE for pair in pairs]
+    places = _find_labels(table, lines)
+    # The last line of the terms can have the same distance to the label.
+    last_lines = {place - 1 for place in places}
+    doubtful = {place for place in places if not is_apart[place]}
+    limit = min(doubtful - last_lines, default=len(lines))
+    places = [place for place in places if place < limit]
+    headings = [place for place in places if is_apart[place]]
+    return Below(lines[:limit], headings)
+
+
+def _find_labels(table: Table, lines: Sequence[Text]) -> list[int]:
+    """Finds the lines that have the distance of a label to the line below them."""
+    places = []
+    for place, pair in enumerate(pairwise(lines)):
+        is_aligned = table.is_at_the_start(lines[place])
+        if is_aligned and _is_label_distance(measure_distance(*pair)):
+            places.append(place)
+    return places
 
 
 def _find_bank_details(below: Below, *, is_foreign: bool) -> int | None:
@@ -96,10 +112,8 @@ def _read_terms(document: Document, table: Table, beside: Sequence[Text], below:
     document.data.read("terms", *drop_crowded(terms))
 
 
-def _is_heading(before: float, after: float) -> bool:
-    if before <= LONGEST_DISTANCE:
-        return False
-    return any(isclose(after, distance, abs_tol=HEADING_TOLERANCE) for distance in HEADING_DISTANCES)
+def _is_label_distance(distance: float) -> bool:
+    return any(isclose(distance, usual, abs_tol=HEADING_TOLERANCE) for usual in HEADING_DISTANCES)
 
 
 def _take_near_lines(lines: Sequence[Text], above: Text) -> list[Text]:

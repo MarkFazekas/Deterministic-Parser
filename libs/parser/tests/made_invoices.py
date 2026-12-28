@@ -8,6 +8,8 @@ from pdfminer.fontmetrics import FONT_METRICS
 Texts = tuple[str, ...]
 # A new page starts at each `None`.
 Lines = tuple[str | None, ...]
+# The left edge, the baseline, the text and its size.
+ExtraText = tuple[float, float, str, float]
 
 LEFTS = (54, 179, 303)
 RIGHTS = (371, 457, 542)
@@ -40,8 +42,8 @@ class MadeInvoice:
     # The first line is the label.
     terms: Lines = ("TERMS", "Payment is due within 15 days.")
     bank: Texts = ("BANK ACCOUNT DETAILS", "Example Bank", "Account number: 000")
-    # Text at any place of the first page: left edge, baseline, text and size.
-    extra: tuple[tuple[float, float, str, float], ...] = ()
+    # Text at any place of the first page.
+    extra: tuple[ExtraText, ...] = ()
 
 
 @dataclass(slots=True)

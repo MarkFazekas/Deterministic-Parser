@@ -97,7 +97,7 @@ def test_letter_inside_a_wider_one_is_a_leftover(make_library: MakeLibrary) -> N
     "drawing",
     [
         # The distances are in thousandths of the font size, and a positive one moves the next letter back.
-        b"BT /F1 10 Tf 50 700 Td [(T) 120 (o) 0 (V) 80 (A) 129 (.)] TJ ET",
+        b"BT /F1 10 Tf 50 700 Td [(T) 160 (o) 0 (V) 80 (A) 129 (.)] TJ ET",
         b"BT /F1 10 Tf 1 0 0.3 1 50 700 Tm (Slanted) Tj ET",
         b"BT /F1 10 Tf -0.8 Tc 50 700 Td (Tight letters) Tj ET",
         b"BT /F1 10 Tf 50 700 Td (m) Tj /F1 6 Tf 4 Ts (2) Tj ET",

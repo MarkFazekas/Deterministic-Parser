@@ -116,8 +116,11 @@ def read_totals(document: Document, rows: Sequence[Row], total: Total, items: Se
         if document.label_by_place(row.label, ROWS[name]):
             amounts[name] = row.number
             _read_number(document, name, row.amount, row.number)
-    _read_total(document, total)
-    for mistake in (*sums.find_item_mistakes(), *sums.find_mistakes(amounts)):
+    mistakes = list(sums.find_mistakes(amounts))
+    # An unknown label can also be that of another amount, such as a deposit.
+    if not mistakes or TOTAL.is_known(total.label.text):
+        _read_total(document, total)
+    for mistake in (*sums.find_item_mistakes(), *mistakes):
         document.warn("amounts_do_not_add_up", mistake)
 
 

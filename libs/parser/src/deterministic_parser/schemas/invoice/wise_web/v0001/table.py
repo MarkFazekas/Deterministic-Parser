@@ -55,6 +55,10 @@ class Table:
         """Returns what is right of the unit costs, such as the totals."""
         return line.take_column(left=self.unit_cost.right)
 
+    def is_at_the_start(self, text: Text) -> bool:
+        """Tells whether a text starts where the table starts."""
+        return is_same_place(text.left, self.header.left, self.size)
+
     def is_at_the_end(self, text: Text) -> bool:
         """Tells whether a text ends where the table ends."""
         return is_same_place(text.right, self.header.right, self.size)
@@ -65,11 +69,10 @@ class Table:
 
     def has_content(self, line: Text) -> bool:
         """Tells whether a line belongs to the invoice, and not to what a browser adds at the edges of the page."""
-        start, end = self.header.left, self.header.right
-        left = line.left
-        starts_before = left < start and not is_same_place(left, start, self.size)
-        ends_after = line.right > end and not self.is_at_the_end(line)
-        if starts_before or ends_after:
+        header = self.header
+        if line.left < header.left and not self.is_at_the_start(line):
+            return False
+        if line.right > header.right and not self.is_at_the_end(line):
             return False
         return all(map(self._has_usual_size, line.cells))
 

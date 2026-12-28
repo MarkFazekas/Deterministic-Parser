@@ -8,8 +8,8 @@ if TYPE_CHECKING:
 
     from deterministic_parser.extraction import CharacterTable
 
-# In units of the font size. Some pairs of letters are moved over each other by up to about 0.13.
-CLEAR_OVERLAP = 0.15
+# In units of the font size. Some pairs of letters, such as "To", are moved over each other by up to about 0.16.
+CLEAR_OVERLAP = 0.2
 # A letter that is printed again this near to itself only looks bold.
 SAME_PLACE = 0.2
 # Some programs print an accent as a character of its own, over its letter.

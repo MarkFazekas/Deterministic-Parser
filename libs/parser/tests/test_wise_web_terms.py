@@ -7,7 +7,7 @@ import pytest
 from wise_web import PLAIN, list_leftovers, read_fields, read_incomplete
 
 if TYPE_CHECKING:
-    from made_invoices import MadeInvoice
+    from made_invoices import ExtraText, MadeInvoice
 
 LONG_TERMS = tuple(f"{number}. Sample terms." for number in range(1, 21))
 LONG = replace(PLAIN, terms=("TERMS", *LONG_TERMS))
@@ -88,3 +88,26 @@ def test_terms_over_the_bank_details_are_leftovers(start: float) -> None:
     answer = read_incomplete(replace(LONG, bank=(), extra=bank))
 
     assert "Bank line" not in str(answer.data)
+
+
+# The original generator draws the bank details at a fixed place, whatever the terms are.
+FIXED_LABEL = (54, 511, "BANK ACCOUNT DETAILS", 10)
+FIXED_TEXT = (54, 528, "Example Bank", 10)
+NEAR = replace(PLAIN, terms=LONG.terms[:15], bank=())
+FAR = replace(PLAIN, terms=LONG.terms[:14], bank=())
+
+
+@pytest.mark.parametrize("label", [FIXED_LABEL, (54, 511, "PAY INTO", 10)])
+@pytest.mark.parametrize("text", [FIXED_TEXT, (54, 539.5, "Example Bank", 10)])
+def test_terms_that_nearly_reach_the_bank_details(label: ExtraText, text: ExtraText) -> None:
+    # Their last line is 18.5 points above the label.
+    changed = replace(NEAR, extra=(label, text))
+
+    assert list_leftovers(changed) == [label[2], "Example Bank"]
+
+
+def test_terms_that_end_well_above_the_bank_details() -> None:
+    fields = read_fields(replace(FAR, extra=(FIXED_LABEL, FIXED_TEXT)))
+
+    assert fields["terms"] == "\n".join(LONG_TERMS[:13])
+    assert fields["bank_details"] == "Example Bank"

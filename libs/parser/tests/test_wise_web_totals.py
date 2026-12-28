@@ -90,6 +90,18 @@ def test_wrong_amounts_cause_a_warning(changed: MadeInvoice, message: str) -> No
     assert warning.message.startswith(message)
 
 
+def test_unknown_label_of_a_total_that_adds_up() -> None:
+    answer = read_complete(replace(PLAIN, total=("TO PAY", "US$ 95.75")))
+
+    assert only(answer.warnings).text == "TO PAY"
+
+
+def test_unknown_label_of_a_total_that_does_not_add_up() -> None:
+    changed = replace(PLAIN, total=("DEPOSIT DUE", "US$ 50"))
+
+    assert list_leftovers(changed) == ["DEPOSIT DUE", "US$ 50"]
+
+
 def test_wrong_total_is_not_corrected() -> None:
     fields = read_fields(replace(PLAIN, total=("INVOICE TOTAL", "US$ 1,095.77")))
 
