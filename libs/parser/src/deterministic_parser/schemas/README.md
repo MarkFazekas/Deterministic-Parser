@@ -14,7 +14,7 @@ schemas/
         schema.py           output model and `read`
 ```
 
-`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that several schemas share goes into a module beside them, not into a folder; [`currencies.py`](currencies.py) finds the currency of a printed symbol or code. A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
+`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that several schemas share goes into a module beside them, not into a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`iban.py`](iban.py) verifies check digits, and [`spacing.py`](spacing.py) measures the distances between lines. A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
 
 Import from `deterministic_parser.schema` and Pydantic only. Never import pdfplumber.
 

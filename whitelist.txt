@@ -74,6 +74,7 @@ hashable
 helvetica
 hscale
 hypot
+iban
 ipaddress
 ipv6
 isalnum
