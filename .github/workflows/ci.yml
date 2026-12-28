@@ -42,65 +42,85 @@ jobs:
           -c general.ignore-fixup-amend-commits=false
           -c general.ignore-squash-commits=false
 
+  # Decides which jobs and projects the change can affect. On `main` everything runs.
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      typescript: ${{ steps.scope.outputs.typescript }}
+      python: ${{ steps.scope.outputs.python }}
+      skip: ${{ steps.scope.outputs.skip }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # For a pull request, GitHub checks out its merge into the base branch. The first parent is the base.
+          fetch-depth: 2
+      - uses: ./.github/actions/install-packages
+      # Without this edge, a change of the core would skip the tests of the CLI.
+      - name: The project graph links the CLI to the core
+        run: npx nx show projects --affected --files=libs/generator/core/src/index.ts --json | grep '"generator-cli"'
+      - id: scope
+        # Named, because only then a failure of the script is not hidden by `tee`.
+        shell: bash
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
+        run: node tools/src/print-ci-scope.ts $BASE | tee -a "$GITHUB_OUTPUT"
+
   typescript:
+    needs: scope
+    if: ${{ !contains(fromJSON(needs.scope.outputs.skip), 'typescript') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
+      - uses: ./.github/actions/install-packages
       - uses: ./.github/actions/install-chromium
       # The parser page compares its types with the description that the service prints.
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: 0.14.0
-      # Without this edge, Nx serves stale cached results and misses import cycles.
-      - name: The project graph links the CLI to the core
-        run: npx nx show projects --affected --files=libs/generator/core/src/index.ts --json | grep '"generator-cli"'
-      # Not `affected`: the workspace is small, and a full run cannot miss anything.
-      - run: npx nx run-many -t lint typecheck test build --exclude=tag:type:python
+      - env:
+          PROJECTS: ${{ needs.scope.outputs.typescript }}
+        run: npx nx run-many -t lint typecheck test build --projects="$PROJECTS"
       - name: Run the built CLI
+        if: contains(format(',{0},', needs.scope.outputs.typescript), ',generator-cli,')
         run: |
           npm run -s cli -- list
           echo '{ "template": "invoice/wise-web/0001", "currency": "USD" }' > "$RUNNER_TEMP/invoice.json"
           npm run -s cli -- fill "$RUNNER_TEMP/invoice.json" | grep 'font/woff2;base64,d09GMg' > /dev/null
 
   python:
+    needs: scope
+    if: ${{ !contains(fromJSON(needs.scope.outputs.skip), 'python') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
+      - uses: ./.github/actions/install-packages
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: 0.14.0
-      - run: npm ci
       - run: uv sync --locked
-      - run: npx nx run-many -t lint typecheck test --projects=tag:type:python
+      - env:
+          PROJECTS: ${{ needs.scope.outputs.python }}
+        run: npx nx run-many -t lint typecheck test --projects="$PROJECTS"
 
   # Renders every sample pair again with the built CLI.
   cli-e2e:
+    needs: scope
+    if: ${{ !contains(fromJSON(needs.scope.outputs.skip), 'cli-e2e') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
+      - uses: ./.github/actions/install-packages
       - uses: ./.github/actions/install-chromium
       - run: npx nx e2e generator-cli-e2e
       - if: failure()
@@ -112,36 +132,32 @@ jobs:
           retention-days: 7
 
   ui-e2e:
+    needs: scope
+    if: ${{ !contains(fromJSON(needs.scope.outputs.skip), 'ui-e2e') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
+      - uses: ./.github/actions/install-packages
       - uses: ./.github/actions/install-chromium
       - run: npx nx e2e generator-ui-e2e
 
   # The page of the parser with the real service.
   parser-ui-e2e:
+    needs: scope
+    if: ${{ !contains(fromJSON(needs.scope.outputs.skip), 'parser-ui-e2e') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
+      - uses: ./.github/actions/install-packages
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: 0.14.0
-      - run: npm ci
       - uses: ./.github/actions/install-chromium
       - run: npx nx e2e parser-ui-e2e
 
@@ -153,11 +169,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
+      - uses: ./.github/actions/install-packages
       - run: npm run format:check
       - run: npm run lint:styles
       - run: npm run knip
@@ -181,7 +193,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      # The whole history, because a secret removed by a later commit is still public.
+      # The whole history, because a secret removed by a later commit is still in the history.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -195,14 +207,26 @@ jobs:
         with:
           args: git --redact --verbose
 
-  # The only required status check: new jobs are added to `needs`.
+  # The only required status check: new jobs are added to `needs`. A job may be skipped only where `scope` says so.
   ci-ok:
     if: always()
-    needs: [commits, typescript, python, cli-e2e, ui-e2e, parser-ui-e2e, repository, audit, secrets]
+    needs: [commits, scope, typescript, python, cli-e2e, ui-e2e, parser-ui-e2e, repository, audit, secrets]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Every needed job succeeded or was skipped
+      - name: Every needed job succeeded or has nothing to check
         env:
-          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
-        run: test "$FAILED" = false
+          JOBS: ${{ toJSON(needs) }}
+          SKIP: ${{ needs.scope.outputs.skip || '[]' }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          failed=$(jq -r --argjson skip "$SKIP" --arg event "$EVENT" '
+            ($skip + if $event == "pull_request" then [] else ["commits"] end) as $idle
+            | to_entries[]
+            | select(.value.result != "success")
+            | select(.value.result != "skipped" or (.key | IN($idle[]) | not))
+            | "\(.key): \(.value.result)"' <<< "$JOBS")
+          echo "$failed"
+          test -z "$failed"
+
+# cspell:ignore argjson -- an option of jq
