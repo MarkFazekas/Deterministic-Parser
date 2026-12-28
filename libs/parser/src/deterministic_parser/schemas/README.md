@@ -128,8 +128,25 @@ The tiny schema of [River Bank](../../../tests/tiny_schemas/bank_statement/river
 - A browser can add a header and a footer to each page, and prints a document at any scale. Leave out its lines before you read a list or a text that may continue on the next page, with [`browser.py`](browser.py), as [Wise Web](invoice/wise_web/v0001/schema.py) does. It returns them as variable text only if their place in the margin of the page is certain, and leaves them as leftovers otherwise. Their size does not tell them apart, because a scaled text can have the same.
 - Claiming a character twice, a field that the model does not have, and any error make the schema fail. What it had read until then is in the result.
 - Texts that are printed over each other on one line are not offered to a schema and are always leftovers, because their letters are mixed. Letters that are only set tightly, such as the "r." of a web address, are offered. Two texts whose lines lie between each other are offered. If a block of the layout can run into another one, compare the distances of its lines, as [Wise Web](invoice/wise_web/v0001/closing.py) does with [`spacing.py`](spacing.py).
-- Characters without a Unicode value, text that the parser could not read, and text in annotations or patterns cannot be claimed and are always leftovers. Invisible text is not offered at all.
+- Characters without a valid Unicode value, unless they can be [identified](#letters-that-the-pdf-does-not-name), text that the parser could not read, and text in annotations or patterns cannot be claimed and are always leftovers. Invisible text is not offered at all.
 - A letter that is drawn again at almost the same place, for a bold look or a shadow, is offered once, and a warning gives the number of such letters. If it is not certain whether a letter repeats another one, it cannot be claimed and is a leftover.
+
+## Letters that the PDF does not name
+
+Some PDFs draw a letter without a valid Unicode value, for example as U+0000. The parser offers such a letter like any other if it is certain which one it is, and the warning `identified_letters` gives the number of them and their pages. A schema does nothing for it. A valid value is never replaced, even if it looks wrong.
+
+Two things are certain: a standard name of the glyph, such as `hyphen` or `uni002D`, and an outline that is exactly the one of a letter in a known free font, at the same height. If they contradict each other, or if there is neither, the letter stays a leftover. The font's own code table, the number of the glyph and its width prove nothing.
+
+| Letters that look alike                                        | Rule                                                                                                                        |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Hyphen, soft hyphen, non-breaking hyphen, U+2010               | They are one sign and become the plain `-`                                                                                  |
+| Hyphen, minus, en dash, em dash                                | Different signs. The outline decides if it belongs to only one of them in all known fonts, else only a name                 |
+| `I`, `l`, `\|` and `1`; `O` and `0`                            | The same                                                                                                                    |
+| Latin, Greek and Cyrillic twins, Roman numerals such as U+2160 | Fonts draw them alike, so only a name decides                                                                               |
+| Full stop and middle dot, colon and raised colon               | The height is part of the outline, so a dot in the middle of the line is never a full stop                                  |
+| Raised digits and small capitals                               | A letter of its own, such as `²`, is read as that. A form of another letter, such as the glyph `two.sups`, stays a leftover |
+
+The known outlines are in [`known_outlines.json`](../extraction/known_outlines.json), at present those of Inter 3.19 and 4.1 in the weights from 400 to 700. [`collect_outlines.py`](../../../scripts/collect_outlines.py) makes the file and says how to add a font. Outlines are compared only in composite fonts with TrueType letters; names are also read in the encoding of a simple font, but not in a Type 1 font file or for a symbolic TrueType font.
 
 ## Known limits
 

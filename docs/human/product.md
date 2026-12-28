@@ -115,7 +115,7 @@ Order of work: the generator first, then the parser once the generator produces 
 
 ### Complete parse
 
-- A parse is complete when every visible non-whitespace character is accounted for exactly once, as data, a label, fixed text or variable text, and no filled form field is left unhandled. Repeated headers and page numbers count too. A character that cannot be decoded is an error.
+- A parse is complete when every visible non-whitespace character is accounted for exactly once, as data, a label, fixed text or variable text, and no filled form field is left unhandled. Repeated headers and page numbers count too. A character that cannot be decoded is an error. If the PDF gives a character no valid Unicode value, it is read only when a standard glyph name, or an outline exactly equal to that of a known free font, says with certainty which letter it is; a warning reports it.
 - Text that looks fixed is not always fixed. Legal text, for example, may differ between two documents of the same layout. The schema recognises such variable text by its place and surroundings, and returns it.
 - A schema recognises a label by its place and role. Its wording is only one signal, so one schema can read a layout in several languages.
   - Where the place is unambiguous, any wording is accepted. One that the schema does not know is returned in the result with a warning.
