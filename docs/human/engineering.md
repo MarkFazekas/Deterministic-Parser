@@ -53,7 +53,8 @@ The owner's rules for how the project is built, condensed from the kickoff brief
 - Release only when relevant code (UI app, deployed app) changed. Pull requests never release.
 - Check the CI runs again a few minutes after a merge. Waiting for CI must not block other work.
 - Local lint, type checks and tests run in parallel where that brings a real gain.
-- Prefer GitHub CI over local memory and CPU. The full test suite runs in CI.
+- Prefer GitHub CI over local memory and CPU. The full test suite runs in CI. Before a push, only the lint, types and unit tests of the changed project and the privacy check run locally.
+- CI runs only what a pull request can affect, and everything on `main`.
 - The UI is published on GitHub Pages during development and on Cloudflare Pages in the end.
 
 ## Sub-agents

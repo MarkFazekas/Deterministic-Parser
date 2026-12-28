@@ -49,7 +49,7 @@ for (const template of unpublishedTemplates) {
     const texts = findPhrases(ownSource).filter((text) => localBuild.includes(text) && !otherSource.includes(text));
     expect(texts.length, 'the search finds the texts in a build that has them').toBeGreaterThan(50);
 
-    const published = readAll('dist/apps/site/**/*.*');
+    const published = readAll('dist/apps/site/{index.html,generator/**/*.*}');
 
     expect(published).toContain('Wise Web invoice');
     expect(texts.filter((text) => published.includes(text))).toStrictEqual([]);

@@ -13,6 +13,7 @@
     "e2e": {
       "executor": "nx:run-commands",
       "dependsOn": ["generator-cli:build"],
+      "inputs": ["default", "^default", "{workspaceRoot}/libs/generator/templates/**/*"],
       "options": { "command": "playwright test -c {projectRoot}/playwright.config.mts" }
     },
     "samples": {
