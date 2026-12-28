@@ -26,7 +26,7 @@ The parser needs [uv](https://docs.astral.sh/uv/getting-started/installation/), 
 uv run deterministic-parser parse invoice.pdf
 ```
 
-The command prints the result as JSON. The schema library is still empty, so no PDF can be read into data yet. The exit code tells the status:
+The command prints the result as JSON. The schema library is still empty, so no PDF can be read into data yet; the [guide for schema authors](libs/parser/src/deterministic_parser/schemas/README.md) tells how to add a schema. The exit code tells the status:
 
 | Exit code | `status`           | Meaning                                                                                                   |
 | --------- | ------------------ | --------------------------------------------------------------------------------------------------------- |
@@ -38,7 +38,7 @@ The command prints the result as JSON. The schema library is still empty, so no 
 | 6         | `no_readable_text` | The PDF has no text, so OCR may help                                                                      |
 | 7         | `unreadable_file`  | Empty, damaged, encrypted, not a PDF, or over a limit; `reason` is for programs and `message` for reading |
 
-Every result has the fields `status`, `schema_version`, `data`, `variable_texts`, `warnings`, `images` and `links`; those that do not apply are `null` or empty. Decimals are strings and dates are `YYYY-MM-DD`. A PDF that is encrypted but opens without a password is read.
+Every result has the fields `status`, `schema_version`, `data`, `variable_texts`, `warnings`, `images` and `links`; those that do not apply are `null` or empty. Decimals are strings and dates are `YYYY-MM-DD`. Text that cannot be seen, such as white text on white, is not data and causes a warning. A PDF that is encrypted but opens without a password is read.
 
 From Python, `parse_pdf` takes the bytes of a PDF and returns the same result as a value:
 
@@ -317,7 +317,7 @@ Run it after `npm run samples` has changed the `output.pdf` of one of them. It r
 | `libs/generator/renderer`  | Turns an HTML document into a PDF with Chromium                                        |
 | `libs/generator/shared`    | The template contract, and building blocks for template models                         |
 | `libs/generator/templates` | The templates, with a [guide for template authors](libs/generator/templates/README.md) |
-| `libs/parser`              | The parser: the parse operation, the result format and the command line                |
+| `libs/parser`              | The parser: the parse operation, the result format, the schemas and the command line   |
 | `tools`                    | Our own lint rules and the project boundaries                                          |
 
 The picker offers the templates that have a page in `apps/generator-ui/src/app/template-pages.ts`, grouped by document type. The names there are all that the start page downloads; a page and its model come when the user opens it. So the shell must not import `@generator/core`, which holds every template; it checks files with `@generator/core/check-document` and fills the template of the open page with `@generator/core/fill-template`. The shell moves the focus to the `h1` of an opened page, so every page needs one from the start.

@@ -1,90 +1,18 @@
-"""Reads the raw content of a PDF. Only this module knows pdfplumber and the pdfminer.six below it."""
+"""Makes pdfminer.six report what it would otherwise leave out or guess."""
 
 from contextlib import contextmanager
-from dataclasses import dataclass
 from io import BytesIO
 from typing import TYPE_CHECKING
 
-import pdfplumber
-from pdfminer import lzw, settings
+from pdfminer import encodingdb, lzw, pdffont, settings
 from pdfminer import pdftypes as pdf_objects
-from pdfminer.pdfdocument import PDFEncryptionError
 from pdfminer.pdfexceptions import PDFException
-from pdfminer.psparser import literal_name
-from pdfplumber.utils.exceptions import PdfminerException
-
-from deterministic_parser.result import UnreadableReason
+from pdfminer.psparser import PSLiteral, literal_name
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Iterable, Iterator
 
-
-class ExtractionError(Exception):
-    """The PDF cannot be read."""
-
-    def __init__(self, reason: UnreadableReason) -> None:
-        """Keeps the reason for the result."""
-        super().__init__(reason)
-        self.reason = reason
-
-
-@dataclass(frozen=True)
-class Page:
-    """The content of one page."""
-
-    characters: tuple[str, ...]
-
-
-@dataclass(frozen=True)
-class Document:
-    """The content of a PDF."""
-
-    pages: tuple[Page, ...]
-
-    @property
-    def has_text(self) -> bool:
-        """Tells whether any page has a character other than whitespace."""
-        return any(character.strip() for page in self.pages for character in page.characters)
-
-
-def extract(pdf: bytes, max_pages: int) -> Document:
-    """Reads a PDF once, character by character."""
-    try:
-        return _read(pdf, max_pages)
-    except ExtractionError:
-        raise
-    # A broken file makes pdfminer.six raise anything, such as a KeyError.
-    except Exception as error:
-        raise ExtractionError(_explain(error)) from error
-
-
-def _explain(error: Exception) -> UnreadableReason:
-    # pdfplumber wraps the original error.
-    cause = error.args[0] if isinstance(error, PdfminerException) else error
-    if isinstance(cause, MemoryError):
-        return UnreadableReason.TOO_MUCH_MEMORY
-    return UnreadableReason.ENCRYPTED if isinstance(cause, PDFEncryptionError) else UnreadableReason.DAMAGED
-
-
-def _read(pdf: bytes, max_pages: int) -> Document:
-    with pdfplumber.open(BytesIO(pdf)) as document:
-        with _strict():
-            pages = document.pages
-        if not pages:
-            raise ExtractionError(UnreadableReason.DAMAGED)
-        if len(pages) > max_pages:
-            raise ExtractionError(UnreadableReason.TOO_MANY_PAGES)
-        with _strict():
-            _check_pages(pages)
-        return Document(tuple(_read_page(page) for page in pages))
-
-
-def _read_page(page: pdfplumber.page.Page) -> Page:
-    characters = tuple(char["text"] for char in page.chars)
-    # Its objects take far more memory than the characters.
-    page.close()
-    return Page(characters)
-
+    from pdfplumber.page import Page
 
 # pdfminer.six reads as much of a broken file as it can and says nothing about the rest. A schema could then account
 # for every character that is left, so the two ways of losing text are errors here: data that does not decompress, and
@@ -121,8 +49,42 @@ pdf_objects.decompress_corrupted = _refuse_corrupt_data
 pdf_objects.lzwdecode = _decode_lzw  # type: ignore[attr-defined]  # pdftypes calls it by this name
 
 
+class _KnownNames(encodingdb.EncodingDB):
+    """Gives a character no value if the name of its glyph means nothing."""
+
+    @classmethod
+    def get_encoding(
+        cls,
+        name: str,
+        diff: Iterable[object] | None = None,
+    ) -> dict[int, str]:
+        """Leaves out such characters, where pdfminer.six keeps the unrelated letter that the font has replaced."""
+        changes = list(diff or ())
+        encoding = dict(super().get_encoding(name, changes))
+        code = 0
+        for change in changes:
+            if isinstance(change, int):
+                code = change
+            elif isinstance(change, PSLiteral):
+                if not _is_known(change.name):
+                    encoding.pop(code, None)
+                code += 1
+        return encoding
+
+
+def _is_known(glyph_name: str | bytes) -> bool:
+    try:
+        encodingdb.name2unicode(str(glyph_name))
+    except KeyError, ValueError:
+        return False
+    return True
+
+
+pdffont.EncodingDB = _KnownNames  # type: ignore[attr-defined]  # pdffont imports it by this name
+
+
 @contextmanager
-def _strict() -> Iterator[None]:
+def strict() -> Iterator[None]:
     """Makes pdfminer.six raise an error for an object that is not there."""
     settings.STRICT = True
     try:
@@ -131,7 +93,8 @@ def _strict() -> Iterator[None]:
         settings.STRICT = False
 
 
-def _check_pages(pages: list[pdfplumber.page.Page]) -> None:
+def check_pages(pages: list[Page]) -> None:
+    """Raises an error if a part of the pages is missing or corrupt."""
     checked: set[int | None] = set()
     for page in pages:
         for stream in page.page_obj.contents:

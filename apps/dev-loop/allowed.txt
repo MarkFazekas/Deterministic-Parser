@@ -6,8 +6,10 @@
 Account Name
 Account Number
 adobe
+AI Invoice
 Amount Due
 Amount Paid
+austria
 Balance Due
 Bank Account
 Bank Details
@@ -35,6 +37,7 @@ Due Date
 electronic invoice
 file name of the
 french
+glass
 Grand Total
 Gray
 Helvetica
@@ -43,6 +46,8 @@ Invoice Amount
 Invoice Date
 Invoice No
 Invoice Number
+Invoice Number Bill To
+Invoice PDF
 Invoice Total
 Issue Date
 Item Description
@@ -91,3 +96,4 @@ VAT ID
 VAT Number
 VAT Rate
 XML electronic
+yellow
