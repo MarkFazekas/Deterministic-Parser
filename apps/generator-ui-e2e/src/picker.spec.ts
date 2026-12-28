@@ -5,8 +5,10 @@ test('opens a template by keyboard, with a visible focus that moves to the new h
   const link = page.getByRole('link', { name: 'Wise Web / 0001' });
   await expect(link).toBeVisible();
 
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
+  // After the name of the product, and the address and the button of the render server.
+  for (let presses = 0; presses < 4; presses += 1) {
+    await page.keyboard.press('Tab');
+  }
   await expect(link).toBeFocused();
   await expect(link).toHaveCSS('outline-style', 'solid');
   await page.keyboard.press('Enter');
