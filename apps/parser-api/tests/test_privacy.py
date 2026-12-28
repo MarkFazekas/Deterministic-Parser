@@ -4,6 +4,7 @@ import os
 import re
 import resource
 import sys
+from pathlib import Path
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
@@ -69,6 +70,15 @@ def test_broken_upload_leaves_nothing(closed_service: Service) -> None:
         connection.close()
 
     assert closed_service.get("/").status == 200
+
+
+def test_crash_would_not_store_what_the_service_holds(closed_service: Service) -> None:
+    process = Path("/proc", str(closed_service.process.pid))
+    limits = (process / "limits").read_text()
+
+    assert re.search(r"Max core file size +[01] +[01] ", limits)
+    # The system gives the files of a process that it must not dump to root.
+    assert (process / "status").stat().st_uid == 0
 
 
 def test_failure_of_the_service_logs_only_its_place(prepared_command: tuple[str, ...], env: Mapping[str, str]) -> None:

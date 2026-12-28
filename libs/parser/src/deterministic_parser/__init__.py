@@ -17,6 +17,7 @@ from deterministic_parser.result import (
     UnreadableReason,
     serialize_result,
 )
+from deterministic_parser.stopping import ParseStoppedError, ParseStopper
 
 __all__ = [
     "DEFAULT_LIMITS",
@@ -27,6 +28,8 @@ __all__ = [
     "Limits",
     "NoReadableText",
     "ParseResult",
+    "ParseStoppedError",
+    "ParseStopper",
     "SchemaLibrary",
     "UnknownLayout",
     "UnreadableFile",

@@ -1,11 +1,14 @@
 """Runs the service on an address of this machine."""
 
+import asyncio
+import signal
 import socket
 import sys
 from contextlib import suppress
 from ipaddress import ip_address
 from typing import TYPE_CHECKING
 
+from deterministic_parser.core_dumps import forbid_core_dumps
 from uvicorn import Config, Server
 
 if TYPE_CHECKING:
@@ -37,9 +40,11 @@ def serve(service: ASGIApp, listener: socket.socket, host: str) -> None:
         log_level="warning",
         proxy_headers=False,
         server_header=False,
-        # Files that wait would otherwise still be read. One that is being read cannot be stopped from here.
+        # Files that wait would otherwise still be read.
         timeout_graceful_shutdown=0,
     )
+    # Ctrl+\ and a crash would otherwise store the PDFs that the service holds.
+    forbid_core_dumps()
     with suppress(KeyboardInterrupt):
         _AnnouncingServer(config, host).run(sockets=[listener])
 
@@ -50,11 +55,24 @@ class _AnnouncingServer(Server):
     def __init__(self, config: Config, host: str) -> None:
         super().__init__(config)
         self._host = host
+        # The server itself knows only the other signals. Windows does not have this one, and `nohup` switches it off.
+        self._hangup = getattr(signal, "SIGHUP", None)
+        if self._hangup and signal.getsignal(self._hangup) != signal.SIG_DFL:
+            self._hangup = None
 
     async def startup(self, sockets: list[socket.socket] | None = None) -> None:
         await super().startup(sockets)
+        if self._hangup:
+            signal.signal(self._hangup, self.handle_exit)
         for listener in sockets or ():
             _announce(listener, self._host)
+
+    async def shutdown(self, sockets: list[socket.socket] | None = None) -> None:
+        await super().shutdown(sockets)
+        # A signal may end the process right after this, before the cancelled requests have ended their work.
+        await asyncio.gather(*self.server_state.tasks, return_exceptions=True)
+        if self._hangup:
+            signal.signal(self._hangup, signal.SIG_DFL)
 
 
 def _announce(listener: socket.socket, host: str) -> None:

@@ -2,12 +2,11 @@
 
 import os
 from asyncio import CancelledError
-from functools import partial
 from importlib.metadata import version
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Annotated, Any, Literal
 
-from deterministic_parser import ParseResult, UnreadableFile, UnreadableReason, parse_pdf, serialize_result
+from deterministic_parser import ParseResult, UnreadableFile, UnreadableReason, serialize_result
 from fastapi import APIRouter, FastAPI, HTTPException, Query, Request, Response, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -23,9 +22,9 @@ PDF_TYPE = "application/pdf"
 UNACCEPTABLE = status.HTTP_422_UNPROCESSABLE_CONTENT
 REFUSALS: Mapping[int, str] = MappingProxyType(
     {
-        status.HTTP_400_BAD_REQUEST: "The PDF did not arrive completely",
+        status.HTTP_400_BAD_REQUEST: "The request is malformed, or the PDF did not arrive completely",
         status.HTTP_403_FORBIDDEN: "The web page or the name of the host is not allowed",
-        status.HTTP_408_REQUEST_TIMEOUT: "The PDF stopped arriving",
+        status.HTTP_408_REQUEST_TIMEOUT: "The PDF did not arrive in time",
         status.HTTP_415_UNSUPPORTED_MEDIA_TYPE: "The body is not sent as a PDF",
         UNACCEPTABLE: "A limit is wrong or over the maximum of the service",
         status.HTTP_500_INTERNAL_SERVER_ERROR: "The service failed",
@@ -54,11 +53,24 @@ def is_pdf_type(content_type: str) -> bool:
     return name.strip().lower() == PDF_TYPE
 
 
+def describe_early_refusals() -> dict[int | str, dict[str, Any]]:
+    """Describes what a request gets before it reaches any endpoint."""
+    forbidden = status.HTTP_403_FORBIDDEN
+    return {
+        # The server itself answers a request that is not proper HTTP, and it does not write JSON.
+        status.HTTP_400_BAD_REQUEST: {
+            "description": "The request is malformed",
+            "content": {"text/plain": {"schema": {"type": "string"}}},
+        },
+        forbidden: {"model": Refusal, "description": REFUSALS[forbidden]},
+    }
+
+
 def describe_answers() -> dict[int | str, dict[str, Any]]:
     """Describes every answer of the parse endpoint other than a result."""
-    answers: dict[int | str, dict[str, Any]] = {
-        code: {"model": Refusal, "description": reason} for code, reason in REFUSALS.items()
-    }
+    answers = describe_early_refusals()
+    for code, reason in REFUSALS.items():
+        answers.setdefault(code, {}).update(model=Refusal, description=reason)
     too_large = "The PDF is larger than the limit; the reason is `too_large`"
     answers[status.HTTP_413_CONTENT_TOO_LARGE] = {"model": UnreadableFile, "description": too_large}
     return answers
@@ -73,7 +85,7 @@ def describe_upload() -> dict[str, Any]:
     return {"requestBody": {"required": True, "content": {PDF_TYPE: {"schema": binary}}}}
 
 
-@router.get("/", operation_id="getStatus")
+@router.get("/", operation_id="getStatus", responses=describe_early_refusals())
 async def get_status() -> ServiceStatus:
     """Says that the service is running."""
     return ServiceStatus(service="deterministic-parser")
@@ -98,9 +110,8 @@ async def parse(request: Request, requested: Annotated[RequestedLimits, Query()]
     if not is_pdf_type(request.headers.get("content-type", "")):
         raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, f"Only {PDF_TYPE} is accepted")
     queue: ParsingQueue = request.app.state.queue
-    parse_bytes = partial(parse_pdf, limits=limits)
     try:
-        answer = await queue.parse(request, limits.max_bytes, parse_bytes)
+        answer = await queue.parse(request, limits)
     except CancelledError:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "The service is stopping") from None
     return _write_result(answer)

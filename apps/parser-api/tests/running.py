@@ -121,8 +121,10 @@ def run_service(
     *options: str,
     command: tuple[str, ...] = (COMMAND,),
     env: Mapping[str, str] | None = None,
+    stop_signal: signal.Signals = signal.SIGINT,
+    exit_code: int = 0,
 ) -> Iterator[Service]:
-    """Starts a service on a free port and stops it like Ctrl+C does."""
+    """Starts a service on a free port and stops it, unless told otherwise like Ctrl+C does."""
     process = subprocess.Popen(  # noqa: S603 -- the command and its arguments come from the tests
         [*command, "serve", "--port", "0", *options],
         stdout=subprocess.PIPE,
@@ -136,9 +138,9 @@ def run_service(
         try:
             yield service
         finally:
-            process.send_signal(signal.SIGINT)
+            process.send_signal(stop_signal)
             service.log += _wait_for_the_end(process)
-    assert process.returncode == 0, service.log
+    assert process.returncode == exit_code, service.log
 
 
 def _wait_for_the_end(process: subprocess.Popen[str]) -> tuple[str, str]:

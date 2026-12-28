@@ -21,13 +21,11 @@ from deterministic_parser.result import (
     SchemaVersion,
     VariableText,
 )
-from deterministic_parser_api import cli, endpoints, uploads
+from deterministic_parser_api import cli, uploads
 from pydantic import BaseModel
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
-
-    from deterministic_parser import Limits, SchemaLibrary
 
 SCHEMA = SchemaVersion(document_type="invoice", name="made", version="0001")
 BOX = Box(left=1, top=2, right=3.5, bottom=4)
@@ -65,7 +63,7 @@ ANSWERS: Mapping[bytes, ParseResult] = MappingProxyType(
 )
 
 
-def answer(pdf: bytes, library: SchemaLibrary | None = None, limits: Limits | None = None) -> ParseResult:  # noqa: ARG001 -- the parser has them
+def answer(pdf: bytes, **_options: object) -> ParseResult:
     """Gives a prepared answer, or fails like a fault of the parser does: with the content in the message."""
     try:
         return ANSWERS[pdf]
@@ -74,5 +72,5 @@ def answer(pdf: bytes, library: SchemaLibrary | None = None, limits: Limits | No
 
 
 if __name__ == "__main__":
-    with patch.object(endpoints, "parse_pdf", answer), patch.object(uploads, "LONGEST_PAUSE_SECONDS", 1):
+    with patch.multiple(uploads, parse_pdf=answer, LONGEST_PAUSE_SECONDS=1, UPLOAD_SECONDS=2):
         cli.main()

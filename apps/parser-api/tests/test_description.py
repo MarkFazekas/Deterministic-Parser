@@ -6,7 +6,7 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING, Any
 
 import pytest
-from running import COMMAND, Service
+from running import COMMAND, Service, read_answer
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -22,6 +22,7 @@ STATUSES: Mapping[str, str] = MappingProxyType(
     }
 )
 
+ENDPOINTS = (("/", "get"), ("/parse", "post"))
 EXPECTED_ANSWERS = ("200", "400", "403", "408", "413", "415", "422", "500", "503")
 EXPECTED_DEFAULTS: Mapping[str, int] = MappingProxyType(
     {"max_megabytes": 10, "max_pages": 250, "max_seconds": 60, "max_memory_megabytes": 1024}
@@ -81,6 +82,27 @@ def test_description_covers_request_and_refusals(description: dict[str, Any]) ->
 def get_parse(description: dict[str, Any]) -> dict[str, Any]:
     endpoint: dict[str, Any] = description["paths"]["/parse"]["post"]
     return endpoint
+
+
+def test_description_covers_the_status(description: dict[str, Any]) -> None:
+    answers = description["paths"]["/"]["get"]["responses"]
+
+    assert tuple(answers) == ("200", "400", "403")
+
+
+@pytest.mark.parametrize(("path", "method"), ENDPOINTS)
+def test_malformed_request_is_answered_as_described(
+    service: Service, description: dict[str, Any], path: str, method: str
+) -> None:
+    with service.connect() as connection:
+        connection.putrequest(method.upper(), path, skip_host=True)
+        connection.endheaders()
+        answer = read_answer(connection)
+    media_type, _, _ = answer.headers["content-type"].partition(";")
+
+    assert answer.status == 400
+    answers = description["paths"][path][method]["responses"]
+    assert media_type in answers["400"]["content"]
 
 
 def test_running_service_gives_the_same_description(service: Service, description: dict[str, Any]) -> None:

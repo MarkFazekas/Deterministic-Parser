@@ -48,6 +48,8 @@ from deterministic_parser import parse_pdf, serialize_result
 print(serialize_result(parse_pdf(pdf)))
 ```
 
+Another thread can end a parse through the `stopper` parameter; `parse_pdf` then raises `ParseStoppedError`.
+
 Each PDF is read in a process of its own, so that a file that hangs or crashes cannot harm the caller. The limits are 10 MB, 250 pages, 60 seconds and 1 GB of memory. The caller can raise each: with the `limits` parameter of `parse_pdf`, or with the options `--max-megabytes`, `--max-pages`, `--max-seconds` and `--max-memory-megabytes` of the command. Only Linux enforces the limit of the memory.
 
 ### Parse over HTTP
@@ -74,19 +76,20 @@ A request can change the limits with the parameters `max_megabytes`, `max_pages`
 | `--max-seconds <number>`     | The longest time for one PDF                                                                                     |
 | `--max-memory-megabytes <n>` | The most memory for one PDF                                                                                      |
 
-The service reads as many files at once as the machine has processor cores. The others wait, which does not count towards their time limit. It stores and logs nothing of a PDF, neither its content nor its name.
+The service reads as many files at once as the machine has processor cores. The others wait, which does not count towards their time limit. A file whose client leaves is given up, and so is every file when the service stops. It stores and logs nothing of a PDF, neither its content nor its name, also not in a crash report of the system.
 
 A request that is wrong in itself gets another HTTP status and says why in `detail`:
 
-| HTTP status | Meaning                                                                                                                |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------- |
-| 400, 408    | The PDF did not arrive completely, or nothing more of it came for 30 seconds                                           |
-| 403         | The web page is not allowed, or the `Host` is not `localhost`, an address in numbers or the value of `--host`          |
-| 413         | The PDF is larger than the limit; the body is the result `unreadable_file` with the reason `too_large`, not a `detail` |
-| 415         | The body is not sent as `application/pdf`                                                                              |
-| 422         | A limit is wrong or over the maximum                                                                                   |
-| 500         | The service failed; its window shows where                                                                             |
-| 503         | The service is stopping                                                                                                |
+| HTTP status | Meaning                                                                                                                    |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 400         | The request is malformed, which is answered in plain text, or the PDF did not arrive completely                            |
+| 408         | The PDF took longer than a minute, plus a second for each megabyte of the limit, or nothing more of it came for 30 seconds |
+| 403         | The web page is not allowed, or the `Host` is not `localhost`, an address in numbers or the value of `--host`              |
+| 413         | The PDF is larger than the limit; the body is the result `unreadable_file` with the reason `too_large`, not a `detail`     |
+| 415         | The body is not sent as `application/pdf`                                                                                  |
+| 422         | A limit is wrong or over the maximum                                                                                       |
+| 500         | The service failed; its window shows where                                                                                 |
+| 503         | The service is stopping                                                                                                    |
 
 `uv run deterministic-parser-api openapi` prints the OpenAPI description without starting the service. A running one has it at `/openapi.json`.
 

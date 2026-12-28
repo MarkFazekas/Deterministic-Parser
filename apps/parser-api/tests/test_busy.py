@@ -6,8 +6,10 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, suppress
 from functools import partial
 from pathlib import Path
-from signal import SIGKILL
+from select import select
+from signal import SIGHUP, SIGINT, SIGKILL, SIGTERM, Signals
 from time import monotonic, sleep
+from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 import pytest
@@ -15,11 +17,13 @@ from made_pdfs import HELLO, make_hanging_pdf, make_pdf
 from running import Service, announce, read_answer, run_service
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterator
+    from collections.abc import Callable, Iterator, Mapping
 
 MEGABYTE = 1024 * 1024
 HELLO_PDF = make_pdf(HELLO)
 HANGING_PDF = make_hanging_pdf()
+READ = "unknown_layout"
+SINGLE_CORE: Mapping[str, str] = MappingProxyType({**os.environ, "PYTHON_CPU_COUNT": "1"})
 
 on_linux = pytest.mark.skipif(sys.platform != "linux", reason="it looks into the process with the tools of Linux")
 
@@ -27,7 +31,7 @@ on_linux = pytest.mark.skipif(sys.platform != "linux", reason="it looks into the
 @pytest.fixture(scope="module")
 def single() -> Iterator[Service]:
     """Runs the service as if the machine had one processor core."""
-    with run_service(env={**os.environ, "PYTHON_CPU_COUNT": "1"}) as running:
+    with run_service(env=SINGLE_CORE) as running:
         yield running
 
 
@@ -35,7 +39,7 @@ def test_hanging_file_does_not_stop_the_service(service: Service) -> None:
     with ThreadPoolExecutor() as clients:
         hanging = clients.submit(service.parse, HANGING_PDF, "?max_seconds=3")
 
-        assert service.parse(HELLO_PDF).outcome == "unknown_layout"
+        assert service.parse(HELLO_PDF).outcome == READ
         assert not hanging.done()
         assert hanging.result().outcome == "timeout"
 
@@ -48,7 +52,7 @@ def test_crash_does_not_stop_the_service(single: Service) -> None:
         os.kill(worker, SIGKILL)
 
         assert crashing.result().outcome == "crashed"
-    assert single.parse(HELLO_PDF).outcome == "unknown_layout"
+    assert single.parse(HELLO_PDF).outcome == READ
 
 
 def test_waiting_does_not_count_towards_the_time_limit(single: Service) -> None:
@@ -57,7 +61,7 @@ def test_waiting_does_not_count_towards_the_time_limit(single: Service) -> None:
         hanging = clients.submit(single.parse, HANGING_PDF, "?max_seconds=5")
         sleep(1)
 
-        assert single.parse(HELLO_PDF, "?max_seconds=3").outcome == "unknown_layout"
+        assert single.parse(HELLO_PDF, "?max_seconds=3").outcome == READ
         assert monotonic() - started > 5
         assert hanging.result().outcome == "timeout"
 
@@ -98,7 +102,7 @@ def test_slow_upload_does_not_hold_up_others(single: Service) -> None:
     with single.start_upload(announce(100), b"%PDF-"):
         started = monotonic()
 
-        assert single.parse(HELLO_PDF).outcome == "unknown_layout"
+        assert single.parse(HELLO_PDF).outcome == READ
         assert monotonic() - started < 20
 
 
@@ -118,20 +122,47 @@ def test_file_of_a_client_that_left_is_not_read(single: Service) -> None:
                 sleep(0.1)
         started = monotonic()
 
-        assert single.parse(HELLO_PDF).outcome == "unknown_layout"
+        assert single.parse(HELLO_PDF).outcome == READ
         assert monotonic() - started < 20
         assert hanging.result().outcome == "timeout"
 
 
-def test_stopping_refuses_the_files_that_wait() -> None:
+def test_upload_that_trickles_is_given_up(prepared_service: Service) -> None:
+    started = monotonic()
+    with prepared_service.start_upload(announce(1000), b"%PDF-", "?max_megabytes=1") as connection:
+        assert connection.sock is not None
+        while not select([connection.sock], [], [], 0.2)[0]:
+            assert monotonic() - started < 20
+            connection.send(b"x")
+        read_answer(connection).assert_refused(408)
+
+
+@on_linux
+def test_parse_ends_when_its_client_leaves(single: Service) -> None:
+    with single.start_upload(announce(len(HANGING_PDF)), HANGING_PDF):
+        wait_for(lambda: find_workers(single))
+    started = monotonic()
+
+    assert single.parse(HELLO_PDF).outcome == READ
+    assert monotonic() - started < 20
+
+
+@on_linux
+@pytest.mark.parametrize("stop_signal", [SIGINT, SIGTERM, SIGHUP])
+def test_stopping_ends_every_file(stop_signal: Signals) -> None:
+    exit_code = 0 if stop_signal == SIGINT else -stop_signal
     with ThreadPoolExecutor() as clients:
-        with run_service(env={**os.environ, "PYTHON_CPU_COUNT": "1"}) as service:
-            hanging = clients.submit(service.parse, HANGING_PDF, "?max_seconds=7")
-            sleep(1)
+        with run_service(env=SINGLE_CORE, stop_signal=stop_signal, exit_code=exit_code) as service:
+            reading = clients.submit(service.parse, HANGING_PDF)
+            worker = wait_for(lambda: find_workers(service))[0]
             waiting = clients.submit(service.parse, HANGING_PDF)
             sleep(1)
+            started = monotonic()
+        assert monotonic() - started < 10
+        # The system may need a moment to clear away a process that has ended.
+        assert wait_for(lambda: not Path(f"/proc/{worker}").exists())
+        reading.result().assert_refused(503)
         waiting.result().assert_refused(503)
-        hanging.result().assert_refused(503)
     assert "Traceback" not in "".join(service.log)  # noqa: WPS441 -- the log is complete only at the end
 
 
