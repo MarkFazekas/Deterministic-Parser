@@ -5,14 +5,13 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import SchemaError
-from deterministic_parser.schemas.currencies import count_usual_decimals
 from deterministic_parser.schemas.invoice.digistore24.v0001.amounts import (
     NUMBER,
     parse_money,
     parse_percentage,
 )
 from deterministic_parser.schemas.invoice.digistore24.v0001.frame import LINE
-from deterministic_parser.schemas.invoice.digistore24.v0001.labels import KINDS, NET_SUM, TAX, TOTAL, TOTAL_LABELS, Kind
+from deterministic_parser.schemas.invoice.digistore24.v0001.labels import KINDS, NET_SUM, TAX, TOTAL, TOTAL_LABELS
 from deterministic_parser.schemas.sums import Sums
 
 if TYPE_CHECKING:
@@ -22,6 +21,7 @@ if TYPE_CHECKING:
     from deterministic_parser.schema import Document, Label, Text
     from deterministic_parser.schemas.invoice.digistore24.v0001.amounts import Money
     from deterministic_parser.schemas.invoice.digistore24.v0001.frame import Frame
+    from deterministic_parser.schemas.invoice.digistore24.v0001.labels import Kind
     from deterministic_parser.schemas.sums import ItemAmounts
 
 ROWS: Mapping[str, Label] = MappingProxyType({"net_sum": NET_SUM, "total": TOTAL})
@@ -130,7 +130,7 @@ def read_totals(document: Document, rows: TotalRows, items: Sequence[ItemAmounts
     number = parse_percentage(rate.text) if rate else None
     if rate is None or number is None:
         return
-    sums = Sums(items, rows.total.number, count_usual_decimals(rows.currency))
+    sums = Sums(items, rows.total.number, rows.total.money.usual_decimals)
     amounts = {
         "subtotal": rows.net.number - discount,
         "discount": discount,

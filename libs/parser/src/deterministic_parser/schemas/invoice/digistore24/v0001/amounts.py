@@ -19,6 +19,11 @@ class Money(NamedTuple):
     currency: str
     amount: Decimal
 
+    @property
+    def usual_decimals(self) -> int:
+        """The number of decimals to which amounts in this currency are rounded."""
+        return count_usual_decimals(self.currency)
+
 
 def parse_number(text: str) -> Decimal | None:
     """Understands a number such as `1,249.5`."""
@@ -46,7 +51,7 @@ def parse_money(text: str) -> Money | None:
     money = parse_price(text)
     if money is None:
         return None
-    is_rounded_amount = count_decimals(money.amount) == count_usual_decimals(money.currency)
+    is_rounded_amount = count_decimals(money.amount) == money.usual_decimals
     return money if is_rounded_amount else None
 
 
