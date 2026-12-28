@@ -373,6 +373,14 @@ Run it on Windows, in a Windows terminal and in a clone on a Windows drive with 
 
 Run it after `npm run samples` has changed the `output.pdf` of one of them. It replaces a file only if the new one really embeds Arial and has the same text, pages and paper size as `output.pdf`. CI reads these files and never makes them. [Microsoft's terms allow this](docs/ai/research/arial-embedding.md), but no font file may be committed. The list is in `apps/generator-cli-e2e/src/samples.ts`; add a sample only if the parser learns something new from it.
 
+Two samples of Wise Web also have PDFs printed as a browser prints the document of the UI, with several settings of the print dialog. Their [README](libs/generator/templates/invoice/wise-web/0001/samples/README.md) tells what differs from the PDF of the command line. This makes them again:
+
+```sh
+npm run samples:browser
+```
+
+Run it after a change of the template, on Linux or WSL without Arial or a substitute such as Liberation Sans, which the browser would take instead of Arimo. A file stays as it is when only its date would change. CI only reads these files and checks that they have the text of `output.pdf` and only free fonts.
+
 ## Layout
 
 | Folder                     | Content                                                                                |

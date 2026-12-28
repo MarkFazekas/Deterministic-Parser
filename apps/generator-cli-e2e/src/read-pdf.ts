@@ -16,6 +16,11 @@ export async function readPdf(file: string): Promise<PageSummary[]> {
   return mapPages(file, summarize);
 }
 
+/** The content of a PDF file without the time when it was made, to compare two files. */
+export function withoutDates(pdf: Buffer): string {
+  return pdf.toString('latin1').replaceAll(/\/(?:CreationDate|ModDate) \(.*?\)/g, '');
+}
+
 /** Draws each page of a PDF as a PNG image, in which a CSS pixel is one pixel. */
 export async function drawPdf(file: string): Promise<Buffer[]> {
   return mapPages(file, draw);
