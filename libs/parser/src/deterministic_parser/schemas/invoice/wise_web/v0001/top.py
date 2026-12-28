@@ -3,9 +3,9 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Label, SchemaError
-from deterministic_parser.schemas.invoice.wise_web.v0001.amounts import parse_date
 from deterministic_parser.schemas.invoice.wise_web.v0001.check import find_label_rows, is_same_place
-from deterministic_parser.schemas.invoice.wise_web.v0001.spacing import drop_crowded
+from deterministic_parser.schemas.invoice.wise_web.v0001.dates import parse_date
+from deterministic_parser.schemas.spacing import drop_crowded
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Sequence

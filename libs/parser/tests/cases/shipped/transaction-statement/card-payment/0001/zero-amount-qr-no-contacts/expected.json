@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "transaction-statement",
+    "name": "card-payment",
+    "version": "0001"
+  },
+  "data": {
+    "currency": "BHD",
+    "issue_date": "2027-01-22",
+    "bank_name": "Example Bank",
+    "account_holder_address": "9 Placeholder Walk\nSample County",
+    "bic": "TESTGB21",
+    "value_date": "2027-01-21",
+    "paid_to": "EXAMPLE CARD CHECK",
+    "money_out": "0.000",
+    "money_out_currency": "BHD"
+  },
+  "variable_texts": [
+    {
+      "name": "copyright",
+      "text": "© 2027 Example Bank"
+    },
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 1"
+    },
+    {
+      "name": "legal_notice",
+      "text": "Example Bank is an invented company."
+    }
+  ],
+  "images": [
+    {
+      "page": 1
+    }
+  ]
+}

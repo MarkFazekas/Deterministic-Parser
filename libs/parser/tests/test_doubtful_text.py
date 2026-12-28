@@ -117,3 +117,17 @@ def test_text_that_crosses_an_edge_is_in_no_column(make_library: MakeLibrary) ->
 
     assert answer.data == {"text": "Left", "rows": [{"text": "Right"}]}
     assert only(answer.leftovers).text == "A text that is far too long"
+
+
+def test_lines_of_a_column_with_two_texts_are_left_out(make_library: MakeLibrary) -> None:
+    body = """
+        document.data.read("text", *page.take_column_lines(right=300))
+    """
+
+    stamp = draw_text(200, 115, "Stamp")
+    other = draw_text(400, 100, "Other")
+    pdf = make_pdf(draw_lines("Name", "Street", "City") + stamp + other)
+    answer = parse_as(Incomplete, pdf, make_library({"first": body}))
+
+    assert answer.data["text"] == "Name\nCity"
+    assert [leftover.text for leftover in answer.leftovers] == ["Other", "Street", "Stamp"]

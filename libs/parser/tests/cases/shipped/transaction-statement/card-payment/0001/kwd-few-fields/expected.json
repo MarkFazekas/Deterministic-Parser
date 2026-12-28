@@ -1,0 +1,34 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "transaction-statement",
+    "name": "card-payment",
+    "version": "0001"
+  },
+  "data": {
+    "currency": "KWD",
+    "issue_date": "2026-06-30",
+    "bank_name": "Example Bank",
+    "account_holder": "Sam Placeholder",
+    "account_number": "00000087654321",
+    "value_date": "2026-06-01",
+    "description": "Example Garage",
+    "card_number": "400000******0002",
+    "money_out": "999999999999.125",
+    "money_out_currency": "KWD"
+  },
+  "variable_texts": [
+    {
+      "name": "copyright",
+      "text": "© 2026 Example Bank"
+    },
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 1"
+    },
+    {
+      "name": "legal_notice",
+      "text": "Example Bank Ltd is an invented company."
+    }
+  ]
+}
