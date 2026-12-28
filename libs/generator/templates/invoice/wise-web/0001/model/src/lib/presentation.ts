@@ -45,6 +45,7 @@ export function presentInvoice(input: InvoiceInput): Presentation {
       billTo: input.billTo,
       terms: input.terms,
       bankDetails: input.bankDetails,
+      hasSymbol: getCurrency(input.currency).symbol !== undefined,
       ...presentDates(input),
       ...presentAmounts(input),
     },

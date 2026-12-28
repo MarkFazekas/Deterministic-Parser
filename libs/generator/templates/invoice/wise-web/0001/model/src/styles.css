@@ -184,8 +184,8 @@ td span {
   white-space: nowrap;
 }
 
-/* The original prints a space after an amount with a symbol. */
-.money {
+/* The original prints a space after an amount with a symbol, but none after a currency code. */
+.with-symbol .money {
   padding-right: 0.278em;
 }
 

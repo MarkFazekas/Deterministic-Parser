@@ -40,7 +40,7 @@
       <p>{{ terms }}</p>
       {%- endif %}
     </div>
-    <dl class="totals">
+    <dl class="totals{% if hasSymbol %} with-symbol{% endif %}">
       <div><dt>SUBTOTAL</dt><dd class="money">{{ subtotal }}</dd></div>
       {%- if discount != blank %}
       <div><dt>DISCOUNT</dt><dd class="money">{{ discount }}</dd></div>
