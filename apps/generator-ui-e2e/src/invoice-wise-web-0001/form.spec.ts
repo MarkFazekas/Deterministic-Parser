@@ -230,6 +230,19 @@ test('warns about a due date before the date of issue, and still prints', async 
   await expect(page.getByRole('button', { name: 'Print or save as PDF' })).toBeVisible();
 });
 
+test('shows the hint directly below its field, also with a warning', async ({ page }) => {
+  await page.getByLabel('Due date').fill('2026-02-11');
+
+  for (const [label, text] of [
+    ['Date of issue', /^Prints as 27/],
+    ['Due date', /Before the date of issue/],
+  ] as const) {
+    const field = await page.getByLabel(label).boundingBox();
+    const hint = await page.getByText(text).first().boundingBox();
+    expect((hint?.y ?? Infinity) - (field?.y ?? 0) - (field?.height ?? 0)).toBeLessThan(28);
+  }
+});
+
 test('says when a date does not exist', async ({ page }) => {
   await page.getByLabel('Due date').click();
   await page.getByLabel('Due date').press('Backspace');

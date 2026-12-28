@@ -22,8 +22,8 @@
   color: var(--mat-sys-on-surface-variant);
 }
 
-.hint,
-.warning {
+// On its own line. A block alone would leave an empty line above it.
+.warning + .hint {
   display: block;
 }
 
