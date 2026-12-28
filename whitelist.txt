@@ -39,6 +39,7 @@ emc
 encodingdb
 encodings
 endheaders
+eq
 evenodd
 fastapi
 fdopen

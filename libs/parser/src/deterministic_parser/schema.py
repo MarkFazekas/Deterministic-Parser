@@ -6,7 +6,8 @@ from typing import TYPE_CHECKING
 from deterministic_parser.columns import Columns
 from deterministic_parser.document import Document, Fields
 from deterministic_parser.label import Label
-from deterministic_parser.text import SchemaError, Text
+from deterministic_parser.layout import CELL_GAP
+from deterministic_parser.text import Labelled, SchemaError, Text
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -14,11 +15,13 @@ if TYPE_CHECKING:
     from pydantic import BaseModel
 
 __all__ = (  # noqa: WPS410 -- it is the only way to export that ruff, flake8 and mypy all accept
+    "CELL_GAP",
     "Columns",
     "Document",
     "DocumentType",
     "Fields",
     "Label",
+    "Labelled",
     "Schema",
     "SchemaError",
     "Text",

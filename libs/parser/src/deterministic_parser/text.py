@@ -2,8 +2,9 @@
 
 from functools import cached_property
 from math import inf
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.cutting import cut_line
 from deterministic_parser.result import Box
 from deterministic_parser.wording import WordSearch, search_pattern, split_where
 
@@ -16,10 +17,22 @@ if TYPE_CHECKING:
 
 # In units of the font size.
 EDGE_TOLERANCE = 0.1
+# Where a line is cut, beside the edge at which a column is aligned.
+CUT_DISTANCE = 0.2
 
 
 class SchemaError(Exception):
     """A schema did something that is not allowed, or relied on something that the document does not have."""
+
+
+class Labelled(NamedTuple):
+    """A line that starts with a known label."""
+
+    label: Label
+    # The label as it is printed.
+    wording: Text
+    # What stands behind the label; it is empty if nothing does, and missing if it is not certain that it is one value.
+    rest: Text | None
 
 
 class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema has to know
@@ -41,6 +54,16 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
     def __str__(self) -> str:
         """Returns the text."""
         return self.text
+
+    def __eq__(self, other: object) -> bool:
+        """Tells whether two texts are the same characters of the document; the same words elsewhere are not equal."""
+        if not isinstance(other, Text):
+            return NotImplemented
+        return self._place == other._place
+
+    def __hash__(self) -> int:
+        """Fits the comparison."""
+        return hash(self._place)
 
     @property
     def page(self) -> int:
@@ -84,8 +107,21 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
 
     @property
     def size(self) -> float:
-        """The largest font size; it is corrected if the letters are drawn much smaller or larger than the PDF states."""
+        """The largest font size; it is corrected if the letters are drawn much smaller or larger than the PDF states.
+
+        Smaller letters among the others do not change it; `is_single` notices them.
+        """
         return max(self._measure(self._layout.characters.size))
+
+    @property
+    def is_single(self) -> bool:
+        """Tells whether nothing shows that this is more than one text.
+
+        It is on one line without a wide gap, and all its letters have the same size and stand at the same height. Small
+        print in the gap between two words is therefore noticed, and so is a raised letter.
+        """
+        has_one_cell = len(self.cells) == 1
+        return has_one_cell and self._layout.is_even(self.indexes)
 
     @cached_property
     def lines(self) -> tuple[Text, ...]:
@@ -131,17 +167,34 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
         return self.pick(kept)
 
     def take_column_lines(self, *, left: float = -inf, right: float = inf) -> tuple[Text, ...]:
-        """Returns the lines of a column that have a single cell in it.
+        """Returns the lines of a column that have a single text in it, as `is_single` tells.
 
-        Two cells on one line are two texts, and nobody can tell which of them belongs to the column. So the line is
-        left out, instead of joining them to one value.
+        If there are two on one line, nobody can tell which of them belongs to the column. So the line is left out,
+        instead of joining them to one value.
         """
         lines = self.take_column(left=left, right=right).lines
-        return tuple(line for line in lines if len(line.cells) == 1)
+        return tuple(line for line in lines if line.is_single)
+
+    def cut_before(self, edge: float) -> tuple[Text, Text]:
+        """Cuts each line before the left edge of a column, and returns what is left and what is right of the cut.
+
+        It is for columns that come so near to each other that their texts are one cell. The gap at the cut must still
+        be wider than that between two words. Otherwise a text crosses the edge, and its line is in neither part.
+        """
+        return self._cut(edge, -CUT_DISTANCE)
+
+    def cut_after(self, edge: float) -> tuple[Text, Text]:
+        """Cuts each line after the right edge of a column, in the same way as `cut_before`."""
+        return self._cut(edge, CUT_DISTANCE)
 
     def pick(self, parts: Iterable[Text]) -> Text:
-        """Puts some parts of this text together again."""
-        wanted = {index for part in parts for index in part.indexes}
+        """Puts some parts of this text together again; parts of another page are an error."""
+        wanted: set[int] = set()
+        for part in parts:
+            if part and part.page != self.page:
+                message = f'"{part.text}" is on page {part.page} and cannot be picked from page {self.page}'
+                raise SchemaError(message)
+            wanted.update(part.indexes)
         kept = [index for index in self.indexes if index in wanted]
         return Text(self._layout, kept)
 
@@ -157,10 +210,30 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
             return None
         return self._take(min(places, key=_order_places))
 
+    def split_label(self, *labels: Label) -> Labelled | None:
+        """Splits a line such as "VAT ID: 17" into its label and the value, if it starts with one of the labels.
+
+        Give it all labels that can stand on such lines. If another one follows on the same line, as in "VAT ID: 17
+        Phone: 23", nobody can tell where the value ends. Then the value is missing, and so it is if `is_single` tells
+        that it is more than one text. Reading a missing value stores nothing, and its characters stay leftovers.
+        """
+        found = filter(None, map(self._find_label, labels))
+        # The longer one of two that fit, such as "Order number" and "Order".
+        first = max(found, key=_measure_wording, default=None)
+        if first is None or not first.rest:
+            return first
+        has_label = any(map(first.rest.find_words, labels))
+        is_certain = first.rest.is_single and not has_label
+        return first if is_certain else first._replace(rest=None)
+
     def search(self, pattern: str) -> Text | None:
         """Finds the first match of a regular expression in the text, in which ligatures equal their letters."""
         place = search_pattern(pattern, self._parts)
         return self._take(place) if place else None
+
+    @cached_property
+    def _place(self) -> tuple[int, tuple[int, ...]]:
+        return self.page, tuple(self.indexes)
 
     @cached_property
     def _characters(self) -> list[str]:
@@ -174,6 +247,27 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
     @cached_property
     def _words(self) -> WordSearch:
         return WordSearch(self._characters, self._has_gap)
+
+    def _find_label(self, label: Label) -> Labelled | None:
+        """Finds a label at the start."""
+        wording = self.find_words(label)
+        if wording is None:
+            return None
+        length = len(wording.indexes)
+        if wording != self._take(range(length)):
+            return None
+        rest = Text(self._layout, self.indexes[length:])
+        return Labelled(label, wording, rest)
+
+    def _cut(self, edge: float, distance: float) -> tuple[Text, Text]:
+        characters = self._layout.characters
+        before: list[int] = []
+        after: list[int] = []
+        for line in self.lines:
+            left, right = cut_line(characters, line.indexes, edge, distance)
+            before += left
+            after += right
+        return Text(self._layout, before), Text(self._layout, after)
 
     def _has_gap(self, before: int, after: int) -> bool:
         first = self.indexes[before]
@@ -192,6 +286,10 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
 
 def _find_middle(start: float, end: float) -> float:
     return (start + end) / 2
+
+
+def _measure_wording(labelled: Labelled) -> int:
+    return len(labelled.wording.indexes)
 
 
 def _order_places(place: range) -> tuple[int, int]:

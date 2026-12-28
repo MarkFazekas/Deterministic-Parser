@@ -3,13 +3,14 @@
 from datetime import date, time
 from decimal import Decimal, InvalidOperation
 from functools import cached_property
+from itertools import product
 from typing import TYPE_CHECKING, overload
 
 from deterministic_parser.result import ParseWarning, VariableText
 from deterministic_parser.text import SchemaError
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Sequence
+    from collections.abc import Callable, Iterable, Sequence
 
     from deterministic_parser.claims import Claimable, LaidOutDocument, Progress
     from deterministic_parser.extraction import FilledField
@@ -85,7 +86,7 @@ class Fields:
             raise SchemaError(message)
 
 
-class Document:
+class Document:  # noqa: WPS214 -- it has everything that a schema can do with a document
     """A document that one schema reads.
 
     The schema accounts for every visible character by claiming it once: as data, as a label, as fixed text or as
@@ -138,6 +139,19 @@ class Document:
             )
             self._progress.warnings.append(warning)
         return True
+
+    def is_foreign(self, printed: Iterable[Text]) -> bool:
+        """Tells whether the document is in a language that the schema does not know.
+
+        Give it every text of the whole document that may be a label, except for a part whose labels never change with
+        the language. A single known one is enough for a known language, and then an unknown wording means something
+        else, such as a late fee. A word that is the same in several languages, such as "Description", tells nothing.
+        Without any text the answer is false.
+        """
+        wordings = {text.text for text in printed if text}
+        pairs = product(self._labels, wordings)
+        known = [wording for label, wording in pairs if label.tells_language(wording)]
+        return bool(wordings) and not known
 
     def fixed_text(self, region: Text, wording: str) -> bool:
         """Claims the first place in a region with a text that is the same in every document of the layout.
