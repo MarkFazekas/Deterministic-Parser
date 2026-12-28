@@ -1,0 +1,104 @@
+"""Starts the real command and talks to it over HTTP."""
+
+import json
+import re
+import signal
+import subprocess
+import sys
+from contextlib import contextmanager
+from dataclasses import dataclass, field
+from http.client import HTTPConnection
+from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator, Mapping
+
+COMMAND = Path(sys.executable).with_name("deterministic-parser-api")
+PDF_TYPE = {"Content-Type": "application/pdf"}
+
+
+@dataclass(frozen=True)
+class Answer:
+    """What the service answered."""
+
+    status: int
+    headers: Mapping[str, str]
+    text: str
+
+    @property
+    def document(self) -> dict[str, object]:
+        """The body as JSON."""
+        document: dict[str, object] = json.loads(self.text)
+        return document
+
+
+@dataclass
+class Service:
+    """A running service."""
+
+    process: subprocess.Popen[str]
+    greeting: str
+    # What it wrote until it stopped, on both outputs.
+    log: list[str] = field(default_factory=list)
+
+    @property
+    def port(self) -> int:
+        """The port that the system chose."""
+        found = re.search(r"http://\S+:(\d+)", self.greeting)
+        assert found, self.greeting
+        return int(found[1])
+
+    def connect(self) -> HTTPConnection:
+        """Opens a connection."""
+        return HTTPConnection("127.0.0.1", self.port, timeout=60)
+
+    def request(
+        self,
+        method: str,
+        path: str,
+        body: bytes | None = None,
+        headers: Mapping[str, str] | None = None,
+    ) -> Answer:
+        """Sends one request and reads the answer."""
+        connection = self.connect()
+        try:
+            connection.request(method, path, body, dict(headers or {}))
+            return read_answer(connection)
+        finally:
+            connection.close()
+
+    def parse(self, pdf: bytes, query: str = "", headers: Mapping[str, str] | None = None) -> Answer:
+        """Sends a PDF."""
+        return self.request("POST", f"/parse{query}", pdf, {**PDF_TYPE, **(headers or {})})
+
+
+def read_answer(connection: HTTPConnection) -> Answer:
+    """Reads the answer to a request that was sent."""
+    response = connection.getresponse()
+    return Answer(response.status, dict(response.headers), response.read().decode())
+
+
+@contextmanager
+def run_service(
+    *options: str,
+    command: tuple[str | Path, ...] = (COMMAND,),
+    env: Mapping[str, str] | None = None,
+) -> Iterator[Service]:
+    """Starts a service on a free port and stops it like Ctrl+C does."""
+    process = subprocess.Popen(  # noqa: S603 -- the command and its arguments come from the tests
+        [*command, "serve", "--port", "0", *options],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        encoding="utf-8",
+        env=env,
+    )
+    with process:
+        assert process.stdout is not None
+        service = Service(process, process.stdout.readline())
+        try:
+            yield service
+        finally:
+            process.send_signal(signal.SIGINT)
+            service.log += process.communicate(timeout=60)
+    assert process.returncode == 0, service.log
