@@ -27,6 +27,7 @@ const itemLabels = { description: 'Description', unitCost: 'Unit cost', quantity
     <gen-input-field label="Name" [field]="form.name" important="orders" />
     <gen-input-field label="Phone" kind="tel" [field]="form.phone" />
     <gen-input-field label="Rate" kind="number" unit="%" hint="In percent" [warning]="warning()" [field]="form.rate" />
+    <gen-input-field label="Day" kind="date" hint="Prints as 27/12/2026" [field]="form.day" />
     <gen-currency-field label="Currency" [codes]="codes" [field]="form.currency" />
     <gen-logo-field hint="Prints on the right." [field]="form.logo" />
     <gen-items-editor [items]="form.items" [labels]="itemLabels" [printed]="printed()" />
@@ -40,6 +41,7 @@ class TestForm {
     name: '',
     phone: '',
     rate: '',
+    day: '2026-12-27',
     currency: 'USD',
     logo: '',
     items: [createItem()],
@@ -119,6 +121,13 @@ it('keeps the hint of a field beside a warning', async () => {
   expect(page.element.querySelector('gen-input-field:has(.warning)')?.textContent).toMatch(
     /Unusually high\.\s+In percent/,
   );
+});
+
+it('hides the hint of a date that is wrong or unfinished', async () => {
+  expect(page.element.textContent).toContain('Prints as 27/12/2026');
+
+  await report({ path: ['day'], message: 'Wrong' });
+  expect(page.element.textContent).not.toContain('Prints as 27/12/2026');
 });
 
 describe('totals', () => {

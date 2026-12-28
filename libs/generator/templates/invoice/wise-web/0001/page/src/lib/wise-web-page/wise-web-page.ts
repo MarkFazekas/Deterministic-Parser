@@ -87,10 +87,11 @@ export class WiseWebPage implements TemplatePage {
   protected readonly dates = computed(() => this.review().dates);
   protected readonly describeDate = describeDate;
 
-  /** Only two valid dates are printed, and ISO dates sort by day. */
+  /** Only two valid dates are printed, and ISO dates sort by day. A year below 1000 is still being typed. */
   protected readonly isDueTooEarly = computed(() => {
     const { issueDate, dueDate } = this.invoice();
-    return this.dates().issueDate !== '' && this.dates().dueDate !== '' && dueDate < issueDate;
+    const arePrinted = this.dates().issueDate !== '' && this.dates().dueDate !== '';
+    return arePrinted && issueDate >= '1000' && dueDate >= '1000' && dueDate < issueDate;
   });
 
   protected readonly totals = computed(() => {

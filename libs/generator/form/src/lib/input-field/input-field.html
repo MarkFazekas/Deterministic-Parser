@@ -17,7 +17,7 @@
   <span matTextSuffix class="unit">{{ unit() }}</span>
   }
   <mat-error>{{ error() }}</mat-error>
-  @if (notice() || hint()) {
+  @if (!isUnfinishedDate() && (notice() || hint())) {
   <mat-hint>
     @if (notice()) {
     <span class="warning">

@@ -39,6 +39,9 @@ export class InputField {
     return error && (error.message ?? 'Must be an existing date');
   });
 
+  /** While a part of a date is missing, the field keeps the date before, which its hint and warning describe. */
+  protected readonly isUnfinishedDate = computed(() => this.kind() === 'date' && this.field()().invalid());
+
   protected readonly isMissing = computed(() => {
     const { value, touched } = this.field()();
     return this.important() !== '' && touched() && value().trim() === '';

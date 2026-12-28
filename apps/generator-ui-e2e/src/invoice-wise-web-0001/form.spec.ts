@@ -243,6 +243,19 @@ test('shows the hint directly below its field, also with a warning', async ({ pa
   }
 });
 
+test('does not describe the old date while a part of the new one is missing', async ({ page }) => {
+  const dueDate = page.getByLabel('Due date');
+  await dueDate.fill('2026-02-11');
+  await expect(dueDate).toHaveAccessibleDescription(/11 February 2026/);
+
+  await dueDate.press('Backspace');
+  await expect(dueDate).toBeFocused();
+  await expect(dueDate).not.toHaveAccessibleDescription(/February|Before the date/);
+
+  await dueDate.fill('2027-02-11');
+  await expect(dueDate).toHaveAccessibleDescription('Prints as 11/02/2027 (11 February 2027)');
+});
+
 test('says when a date does not exist', async ({ page }) => {
   await page.getByLabel('Due date').click();
   await page.getByLabel('Due date').press('Backspace');

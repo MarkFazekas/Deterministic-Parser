@@ -58,6 +58,17 @@ describe('a due date before the date of issue', () => {
     expect(page.instance.listErrors()).toStrictEqual([]);
   });
 
+  it.each(['0002-12-27', '0020-12-27', '0202-12-27'])(
+    'gets none while its year is typed, as in %s',
+    async (dueDate) => {
+      await page.type(page.field('Date of issue'), '2026-11-02');
+      await page.type(page.field('Due date'), dueDate);
+
+      expect(page.element.textContent).toContain('December');
+      expect(page.element.textContent).not.toContain('Before the date of issue');
+    },
+  );
+
   it('gets none while one of the dates is missing', async () => {
     await page.type(page.field('Due date'), '');
     expect(page.element.textContent).not.toContain('Before the date of issue');
