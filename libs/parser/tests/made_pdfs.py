@@ -1,11 +1,16 @@
 """Makes the small PDFs of the tests, object by object, so that each one shows what it is about."""
 
 from io import BytesIO
+from itertools import count
 from zlib import compress
 
 from pypdf import PdfReader, PdfWriter
 
 HELLO = b"BT /F1 12 Tf 72 700 Td (Hello) Tj ET"
+
+PAGE_HEIGHT = 842
+
+ESCAPES = str.maketrans({"\N{BULLET}": r"\267", "(": r"\(", ")": r"\)"})
 
 ExtraObjects = dict[int, bytes]
 
@@ -14,19 +19,41 @@ DRAWING = b"/XObject << /X0 1000 0 R >>"
 FORM = b"/Type /XObject /Subtype /Form /BBox [0 0 595 842]"
 
 
-def make_pdf(*drawings: bytes, extra: ExtraObjects | None = None, resources: bytes = b"") -> bytes:
-    """Makes a PDF with one page for each drawing; `extra` adds objects from number 1000, for the `resources`."""
+def draw_text(left: float, baseline: float, text: str, size: float = 10) -> bytes:
+    """Draws a text; the baseline counts from the top of the page. A bullet works too."""
+    encoded = text.translate(ESCAPES).encode("ascii")
+    return b"BT /F1 %g Tf %g %g Td (%b) Tj ET " % (size, left, PAGE_HEIGHT - baseline, encoded)
+
+
+def draw_lines(*texts: str, left: float = 50) -> bytes:
+    """Draws texts below each other, 15 points apart; the first baseline is 100 points from the top."""
+    placed = zip(count(100, 15), texts, strict=False)
+    return b"".join(draw_text(left, *line) for line in placed)
+
+
+def make_pdf(
+    *drawings: bytes,
+    extra: ExtraObjects | None = None,
+    resources: bytes = b"",
+    page: bytes = b"",
+    catalog: bytes = b"",
+) -> bytes:
+    """Makes a PDF with one page for each drawing.
+
+    `extra` adds objects from number 1000, to which the entries for the `resources`, each `page` and the `catalog` can
+    refer.
+    """
     page_ids = range(10, 10 + 2 * len(drawings), 2)
     kids = " ".join(f"{page_id} 0 R" for page_id in page_ids)
     bodies = {
-        1: b"<< /Type /Catalog /Pages 2 0 R >>",
+        1: b"<< /Type /Catalog /Pages 2 0 R %b >>" % catalog,
         2: f"<< /Type /Pages /Kids [{kids}] /Count {len(drawings)} >>".encode(),
         3: b"<< /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> %b >>" % resources,
     }
     for page_id, drawing in zip(page_ids, drawings, strict=True):
         bodies[page_id] = (
-            f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources 3 0 R /Contents {page_id + 1} 0 R >>"
-        ).encode()
+            f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources 3 0 R /Contents {page_id + 1} 0 R "
+        ).encode() + b"%b >>" % page
         bodies[page_id + 1] = make_stream(compress(drawing), b"/Filter /FlateDecode")
     return _assemble(bodies | (extra or {}))
 

@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "terms",
+    "name": "plain",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Terms and Conditions",
+    "markdown": "## 1. Delivery\nWe deliver on working days:\n- by post\n- by courier\n## 2. Payment\nPayment is due at once."
+  }
+}
