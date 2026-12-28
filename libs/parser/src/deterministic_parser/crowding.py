@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 # In units of the font size. Some pairs of letters, such as "To", are moved over each other by up to about 0.16.
 CLEAR_OVERLAP = 0.2
-# A letter that is printed again this near to itself only looks bold.
+# Copies that make a letter look bold are gone by now, so two equal letters this near are set very tightly.
 SAME_PLACE = 0.2
 # Some programs print an accent as a character of its own, over its letter.
 ACCENTS = frozenset(("Mn", "Me", "Lm", "Sk"))

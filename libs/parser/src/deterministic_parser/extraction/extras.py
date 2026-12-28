@@ -9,6 +9,7 @@ from pdfminer.psparser import PSLiteral, literal_name
 from pdfminer.utils import decode_text
 
 from deterministic_parser.extraction.interpreter import collect_text
+from deterministic_parser.extraction.layers import is_switched_off
 from deterministic_parser.extraction.records import FilledField
 from deterministic_parser.result import Leftover, Link
 from deterministic_parser.wording import squash
@@ -50,7 +51,9 @@ class Annotation:
         """Tells whether a viewer shows it."""
         flags = int_value(self.entries.get("F", 0))
         is_hidden = flags & HIDDEN_FLAG or flags & NO_VIEW_FLAG
-        return not is_hidden and self.kind != "Popup"
+        if is_hidden or is_switched_off(self.entries.get("OC")):
+            return False
+        return self.kind != "Popup"
 
     def read_link(self) -> Link:
         """Reads where a link leads."""

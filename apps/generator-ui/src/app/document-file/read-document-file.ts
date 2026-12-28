@@ -1,5 +1,4 @@
 import { checkDocument, maxFileLength } from '@generator/core/check-document';
-import { unpublishedTemplates } from '@generator/core/unpublished-templates';
 
 import type { OfferedTemplate } from '../offered-template';
 import { describeProblems } from './describe-problems';
@@ -42,14 +41,8 @@ async function readText(file: File, text: string, templates: readonly OfferedTem
   }
   const template = templates.find(({ path }) => path === name);
   return template === undefined
-    ? refuse(file, `It needs the template “${name.slice(0, maxNameLength)}”, ${explainAbsence(name)}`)
+    ? refuse(file, `It needs the template “${name.slice(0, maxNameLength)}”, which is not available here.`)
     : check(file, document, template);
-}
-
-function explainAbsence(name: string): string {
-  return unpublishedTemplates.some((template) => template === name)
-    ? 'which works only when you run the Document Generator on your own computer.'
-    : 'which is not available here.';
 }
 
 async function check(file: File, document: unknown, { path, loadForm }: OfferedTemplate): Promise<FileReading> {

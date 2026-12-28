@@ -1,0 +1,61 @@
+<main>
+  <header>
+    <div class="logo">
+      {%- if logo != blank %}
+      <img src="{{ logo }}" alt="Logo">
+      {%- endif %}
+    </div>
+    <h1>Invoice</h1>
+    <div class="greeting">
+      {%- if clientName != blank %}
+      <p>Hey {{ clientName }},</p>
+      {%- endif %}
+    </div>
+    <p>We've got your order! Your world is about to look a whole lot better.</p>
+    <p class="number">INVOICE NO. {{ invoiceNumber }}</p>
+    <p class="date">{{ issueDate }}</p>
+  </header>
+  <h2>ITEMS ORDERED</h2>
+  {%- if items.size > 0 %}
+  <table>
+    <tbody>
+      {%- for item in items %}
+      <tr>
+        <td>
+          <p class="name">{{ item.name }}</p>
+          <div class="details">
+            {%- if item.details != blank %}
+            <p>{{ item.details }}</p>
+            {%- endif %}
+            <p>Quantity: {{ item.quantity }}</p>
+          </div>
+        </td>
+        <td>{{ item.amount }}</td>
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  {%- endif %}
+  <dl class="totals">
+    {%- if discount != blank %}
+    <div>
+      <dt>Adjustments (Coupon)</dt>
+      <dd>{{ discount }}</dd>
+    </div>
+    {%- endif %}
+    <div>
+      <dt>Order Total</dt>
+      <dd>{{ total }}</dd>
+    </div>
+  </dl>
+  <div class="addresses">
+    <div>
+      <h2>EXPORTER ADDRESS</h2>
+      <p>{{ sellerAddress }}</p>
+    </div>
+    <div>
+      <h2>BILLING ADDRESS</h2>
+      <p>{{ billingAddress }}</p>
+    </div>
+  </div>
+</main>

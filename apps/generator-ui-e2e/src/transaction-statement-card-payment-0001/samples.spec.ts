@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { loadFile, saveFile } from '../document-files';
-import { localUi } from '../local-ui';
 import { fillWithCore, printForComparison } from '../print-form';
 import { runCli } from '../run-cli';
 import { listSamples } from '../samples';
@@ -12,7 +11,7 @@ import { fillForm, type SampleStatement } from './fill-form';
 const samples = listSamples('transaction-statement/card-payment/0001');
 
 // The trace recorder puts a script into every frame, which the frame for printing refuses with an error.
-test.use({ baseURL: localUi, trace: 'off' });
+test.use({ trace: 'off' });
 
 for (const file of samples) {
   test(`loads, prints and saves ${path.basename(path.dirname(file))} exactly as the core fills it`, async ({
