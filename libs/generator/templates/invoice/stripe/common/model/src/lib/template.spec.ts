@@ -205,6 +205,22 @@ describe('presentation', () => {
     });
   });
 
+  it('moves the note about reverse charge into the totals', () => {
+    const items = [{ unitCost: '40', quantity: '1' }];
+
+    expect(present({ items, reverseCharge: true })).toMatchObject({ values: { hasTaxColumn: true, totals: [{}, {}] } });
+    expect(present({ items, reverseCharge: true, settings: { reverseChargeNote: 'totals' } })).toMatchObject({
+      values: {
+        hasTaxColumn: false,
+        totals: [
+          { name: 'Subtotal' },
+          { name: 'Tax to be paid on reverse charge basis', value: '' },
+          { name: 'Total' },
+        ],
+      },
+    });
+  });
+
   it('explains ACH without a reference', () => {
     const settings = { bankInstructions: 'ach' };
 

@@ -107,6 +107,7 @@ Sold By
 Sold To
 Sub Total
 Subtotal Tax Total USD This invoice is subject
+Subtotal Tax to be paid on reverse charge basis Total Amount Due
 Subtotal Total Amount Due Tax to be paid on reverse charge basis
 Subtotal Total Excluding Tax Tax On Total Amount Due USD
 Supplier

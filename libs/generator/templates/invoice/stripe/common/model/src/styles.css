@@ -117,7 +117,7 @@ h2 {
 
 .parties {
   display: grid;
-  grid-template-columns: 40% 1fr;
+  grid-template-columns: var(--seller-width) 1fr;
   align-items: start;
   margin-top: 15pt;
 }
