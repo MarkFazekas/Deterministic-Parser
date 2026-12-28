@@ -6,7 +6,7 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Label, SchemaError
-from deterministic_parser.schemas.currencies import derive_currency, find_currency
+from deterministic_parser.schemas.currencies import WHOLE_CURRENCIES, derive_currency, find_currency
 from deterministic_parser.schemas.invoice.wise_web.v0001.lines import take_lines
 from deterministic_parser.schemas.money import (
     Money,
@@ -39,8 +39,8 @@ ROWS: Mapping[str, Label] = MappingProxyType(
 ORDER = tuple(ROWS)
 MONEY_ROWS = ("subtotal", "discount", "tax", "shipping")
 TOTAL_LABELS = (*ROWS.values(), TOTAL)
-# These are rounded to whole numbers.
-WHOLE_CURRENCIES = frozenset(("JPY", "KRW", "VND", "CLP", "ISK", "¥", "₩"))
+# Amounts with these signs can be whole numbers too.
+WHOLE_SIGNS = frozenset(("¥", "₩"))
 USUAL_DECIMALS = 2
 
 # A label and an amount.
@@ -251,7 +251,7 @@ def _is_possible(rows: Sequence[Row], names: Names, sums: Sums) -> bool:
 
 def _find_decimals(rows: Sequence[Row], total: Total) -> int:
     """Finds the number of decimals to which the invoice rounds. Zeros at the end may be left out in print."""
-    is_whole = total.currency in WHOLE_CURRENCIES or total.money.symbol in WHOLE_CURRENCIES
+    is_whole = total.currency in WHOLE_CURRENCIES or total.money.symbol in WHOLE_SIGNS
     numbers = [row.number for row in rows if not row.is_percentage]
     printed = map(count_decimals, (total.money.amount, *numbers))
     return max(0 if is_whole else USUAL_DECIMALS, *printed)

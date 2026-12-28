@@ -35,6 +35,7 @@ dumpable
 dup
 dup2
 ei
+elopage
 emc
 encodingdb
 encodings

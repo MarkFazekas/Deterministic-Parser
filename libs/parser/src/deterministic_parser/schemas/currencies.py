@@ -47,11 +47,40 @@ SYMBOLS: Mapping[str, str] = MappingProxyType(
 
 # Those that are divided into 1000 parts.
 THREE_DECIMALS = frozenset(("BHD", "IQD", "JOD", "KWD", "LYD", "OMR", "TND"))
+# Those that have no smaller unit (ISO 4217).
+# spell-checker:disable-next-line -- currency codes are no words
+WHOLE_CODES = "BIF CLP DJF GNF ISK JPY KMF KRW PYG RWF UGX VND VUV XAF XOF XPF"
+WHOLE_CURRENCIES = frozenset(WHOLE_CODES.split())
+USUAL_DECIMALS = 2
+# spell-checker:disable -- currency codes are no words
+DOLLAR_CODES = "ARS AUD BBD BMD BND BSD BZD CAD CLP COP CUP DOP FJD GYD HKD JMD KYD LRD MXN NAD NZD SBD SGD SRD TTD TWD USD UYU XCD"
+POUND_CODES = "EGP FKP GBP GIP LBP SDG SHP SSP SYP"
+# spell-checker:enable
+SHARED_SIGNS: Mapping[str, frozenset[str]] = MappingProxyType(
+    {
+        "$": frozenset(DOLLAR_CODES.split()),
+        "£": frozenset(POUND_CODES.split()),
+        "¥": frozenset(("CNY", "JPY")),
+    }
+)
 
 
 def find_currency(printed: str) -> str | None:
     """Returns the ISO 4217 code, or nothing if the printed symbol or code does not say for certain which one it is."""
     return printed if printed in CODES else SYMBOLS.get(printed)
+
+
+def can_stand_for(printed: str, code: str) -> bool:
+    """Tells whether a printed symbol can mean a currency, also if it can mean others too."""
+    shared = SHARED_SIGNS.get(printed, frozenset())
+    return find_currency(printed) == code or code in shared
+
+
+def count_usual_decimals(currency: str | None) -> int:
+    """Counts the decimals to which amounts in a currency are rounded."""
+    if currency in WHOLE_CURRENCIES:
+        return 0
+    return USUAL_DECIMALS + 1 if currency in THREE_DECIMALS else USUAL_DECIMALS
 
 
 def derive_currency(document: Document, symbol: str, page: int) -> None:

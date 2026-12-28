@@ -1,0 +1,58 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "elopage",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice",
+    "seller": "Brightwater Courses Ltd",
+    "buyer": "Northfield Test Industries Inc.",
+    "issue_date": "2026-12-27",
+    "invoice_number": "INV-2026-0418",
+    "items": [
+      {
+        "position": 1,
+        "description": "Juggling lesson",
+        "quantity": "2",
+        "net_unit_price": "1250.375",
+        "vat_rate": "8.125",
+        "gross_unit_price": "1351.968",
+        "gross_amount": "2703.936",
+        "adjustments": [
+          {
+            "description": "Discount",
+            "quantity": "1",
+            "net_unit_price": "-0.125",
+            "vat_rate": "8.125",
+            "gross_unit_price": "-0.135",
+            "gross_amount": "-0.135"
+          }
+        ]
+      }
+    ],
+    "currency": "KWD",
+    "currency_symbol": "KWD",
+    "total": "2703.801",
+    "net_total": "2500.625",
+    "vat_total": "203.176",
+    "vat_rates": [
+      {
+        "rate": "8.125",
+        "net": "2500.625",
+        "vat": "203.176"
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "payment_notice",
+      "text": "We ask you to pay this invoice at the latest by the date of payment deadline above.\nYou have several options to pay. Click here to pay or click the link in the email to get redirected to the payment page."
+    },
+    {
+      "name": "page_numbers",
+      "text": "Page 1 / 1"
+    }
+  ]
+}

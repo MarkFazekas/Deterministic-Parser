@@ -26,7 +26,15 @@ The parser needs [uv](https://docs.astral.sh/uv/getting-started/installation/), 
 uv run deterministic-parser parse invoice.pdf
 ```
 
-The command prints the result as JSON. The schema library has four schemas: for the invoices of Wise Web, Wise Classic and Digistore24, and for the statements of the Card Payment layout; the [guide for schema authors](libs/parser/src/deterministic_parser/schemas/README.md) tells how to add a schema. The exit code tells the status:
+The command prints the result as JSON. The schema library reads these layouts, and the [guide for schema authors](libs/parser/src/deterministic_parser/schemas/README.md) tells how to add a schema:
+
+- Invoice / Digistore24
+- Invoice / elopage
+- Invoice / Wise Classic
+- Invoice / Wise Web
+- Transaction statement / Card Payment
+
+The exit code tells the status:
 
 | Exit code | `status`           | Meaning                                                                                                   |
 | --------- | ------------------ | --------------------------------------------------------------------------------------------------------- |
