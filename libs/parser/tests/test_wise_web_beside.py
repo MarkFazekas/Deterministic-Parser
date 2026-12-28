@@ -1,6 +1,7 @@
 """Tests of made-up invoices like Invoice / Wise Web with another text beside a value, or alone in its column."""
 
 from dataclasses import replace
+from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 import pytest
@@ -125,12 +126,18 @@ def test_line_below_a_date_is_a_leftover(left: float) -> None:
 WRAPPED = "in red and blue"
 
 
-@pytest.mark.parametrize("left", [365.4, 451.4, 536.4], ids=["unit cost", "quantity", "amount"])
-@pytest.mark.parametrize("baseline", [240, 264.5, 289, 296], ids=["above", "wrapped line", "right below", "below"])
+# Where a number with one digit starts in each column.
+NUMBER_COLUMNS = MappingProxyType({"unit cost": 365.4, "quantity": 451.4, "amount": 536.4})
+NUMBER_LINES = MappingProxyType({"above": 240, "wrapped line": 264.5, "right below": 289, "below": 296})
+
+
+@pytest.mark.parametrize("left", NUMBER_COLUMNS.values(), ids=NUMBER_COLUMNS)
+@pytest.mark.parametrize("baseline", NUMBER_LINES.values(), ids=NUMBER_LINES)
 def test_lone_number_is_no_item(left: float, baseline: float) -> None:
     chair, cushion = PLAIN.items
+    items = (chair, (WRAPPED,), cushion)
     number = (left, baseline, "7", 10)
-    changed = replace(PLAIN, items=(chair, (WRAPPED,), cushion), extra=(number,))
+    changed = replace(PLAIN, items=items, extra=(number,))
 
     partial = read_incomplete(changed)
 

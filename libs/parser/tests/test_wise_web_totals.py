@@ -125,10 +125,11 @@ def test_wrong_total_is_not_corrected() -> None:
     assert fields["total"] == "1095.77"
 
 
-@pytest.mark.parametrize(
-    ("place", "amount"),
-    [(0, "$ 0"), (0, "$ 5"), (5, "$ 0"), (5, "$ 5"), (5, "3 %")],
-)
+FIRST = ((0, "$ 0"), (0, "$ 5"))
+LAST = ((5, "$ 0"), (5, "$ 5"), (5, "3 %"))
+
+
+@pytest.mark.parametrize(("place", "amount"), FIRST + LAST)
 def test_additional_row_is_a_leftover(amount: str, place: int) -> None:
     rows = list(ROWS)
     rows.insert(place, ("DEPOSIT", amount))
@@ -137,7 +138,7 @@ def test_additional_row_is_a_leftover(amount: str, place: int) -> None:
     assert list_leftovers(changed) == ["DEPOSIT", amount]
 
 
-def test_percentage_above_the_first_amount_is_a_leftover() -> None:
+def test_percentage_above_the_totals_is_a_leftover() -> None:
     changed = replace(PLAIN, rows=(("DEPOSIT", "3 %"), *ROWS))
 
     # The totals start with an amount, so the label beside the percentage is above them.
