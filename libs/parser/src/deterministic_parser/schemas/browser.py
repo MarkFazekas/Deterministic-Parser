@@ -11,8 +11,12 @@ if TYPE_CHECKING:
 
 # Such as "1/3", "1 of 3" and "Page 1 of 3".
 PAGE_NUMBER = re.compile("(?:Page )?(?P<number>[0-9]+) ?(?:/|of) ?(?P<count>[0-9]+)")
-# A header starts with the date and the time, in the language of the browser.
-TIME = "[0-9]:[0-9]{2}"
+# A header starts with the date and the time, in the language of the browser, and nothing else. Such as
+# "27/12/2026, 10:15", "12/27/26, 9:15 PM" and "2026. 12. 27. 9:15"; a mark like "PM" or "p. m." has two letters.
+DATE = r"[0-9]{1,4}([./-])\s?[0-9]{1,2}\1\s?[0-9]{1,4}\.?"
+MARK = r"(?:\s?[^\W\d_]\.?\s?[^\W\d_]\.?)?"
+TIME = rf"[0-9]{{1,2}}:[0-9]{{2}}(?::[0-9]{{2}})?{MARK}"
+DATE_AND_TIME = re.compile(rf"{DATE},?{MARK}\s?{TIME}")
 # In points.
 SAME_POINT = 1
 # The date and the title, or the address and the page number.
@@ -86,7 +90,7 @@ def find_browser_lines(pages: Sequence[Text]) -> BrowserLines:
 
 def _is_header(lines: Sequence[Text], left: float) -> bool:
     dates = [line.cells[0] for line in lines]
-    if not all(date.search(TIME) for date in dates):
+    if not all(DATE_AND_TIME.fullmatch(date.text) for date in dates):
         return False
     return _are_same(lines) and _are_in_margin(lines, left)
 

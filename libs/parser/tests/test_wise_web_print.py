@@ -19,6 +19,8 @@ PRINTED_ON = (24, 20, "27/12/2026, 10:15", 8)
 TITLE = (240, 20, "Invoice A-17", 8)
 PRINTED_IN = (24, 830, ADDRESS, 8)
 NUMBER = (560, 830, "{number}/{count}", 8)
+ONLY_A_TIME = "Overdue 10:15 pay 500 USD now"
+TEXT_AND_DATE = "Overdue since 27/12/2026, 10:15"
 IN_MARGIN = (PRINTED_ON, TITLE, PRINTED_IN, NUMBER)
 TWO_PAGES = (
     MadeInvoice(buyer=("Sample Buyer Inc.", None, "1 Example Street")),
@@ -87,17 +89,36 @@ def test_lines_in_the_margin_are_variable_text(invoice: MadeInvoice, scale: floa
     ("unclear", "expected"),
     [
         (((24, 20, "Draft of today", 8), TITLE, PRINTED_IN, NUMBER), ["Draft of today", "Invoice A-17"]),
+        (((24, 20, ONLY_A_TIME, 8), TITLE, PRINTED_IN, NUMBER), [ONLY_A_TIME, "Invoice A-17"]),
+        (((24, 20, TEXT_AND_DATE, 8), TITLE, PRINTED_IN, NUMBER), [TEXT_AND_DATE, "Invoice A-17"]),
         ((*IN_MARGIN, (450, 20, "Draft", 8)), ["27/12/2026, 10:15", "Invoice A-17", "Draft"]),
         ((PRINTED_ON, (240, 20, "Draft", 10), PRINTED_IN, NUMBER), ["27/12/2026, 10:15", "Draft"]),
         ((PRINTED_ON, TITLE, (24, 830, "Pay soon", 8), NUMBER), ["Pay soon", "1/1"]),
         ((PRINTED_ON, TITLE, PRINTED_IN, (300, 830, "1/1", 8)), [ADDRESS, "1/1"]),
     ],
-    ids=["no time", "third part", "other size", "no address", "number in the text"],
+    ids=[
+        "no time",
+        "only a time",
+        "text before the date",
+        "third part",
+        "other size",
+        "no address",
+        "number in the text",
+    ],
 )
 def test_unclear_line_in_the_margin_is_a_leftover(unclear: tuple[ExtraText, ...], expected: list[str]) -> None:
     changed = replace(PLAIN, added=unclear)
 
     assert list_leftovers(changed) == expected
+
+
+@pytest.mark.parametrize("printed", ["12/27/26, 9:15 PM", "2026-12-27, 10:15:30 a. m.", "27. 12. 2026. 10:15"])
+def test_date_in_the_language_of_the_browser(printed: str) -> None:
+    printed_on = (24, 20, printed, 8)
+    changed = replace(PLAIN, added=(printed_on, TITLE, PRINTED_IN, NUMBER))
+
+    header, _ = read_complete(changed).variable_texts
+    assert header.text == f"{printed} Invoice A-17"
 
 
 @pytest.mark.parametrize("footer", PAGE_NUMBERS)
