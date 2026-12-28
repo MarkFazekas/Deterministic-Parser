@@ -38,6 +38,7 @@ Delivery Date
 Document Type
 Due Date
 electronic invoice
+file name of the
 french
 glass
 Grand Total
@@ -112,7 +113,6 @@ VAT Number
 VAT Rate
 XML electronic
 yellow
-file name of the
 file 88666354e5aa7df02f43011a01b5e31c1c64df3a9bab166afeed6b6801448e7d Inter 3.19 Medium, SIL Open Font License
 file addfdbb7a67ec650612b690f3f9c2bdf6b2b6620fee3e97c6a97c2a20a5ceffe Inter 3.19 Regular, SIL Open Font License
 file 7504b70298f752f85fc47ac46a9240f9ec693cc7b68ecd04e3cb825af21d82a4 Inter 3.19 SemiBold, SIL Open Font License
