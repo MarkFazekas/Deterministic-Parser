@@ -36,7 +36,7 @@ FIELDS: Mapping[str, str] = MappingProxyType(
         "bank_name": "Brightwater Test",
         "account_holder": "Sam Placeholder",
         "account_holder_address": "7 Fictional Road\nSample City",
-        "bic": "TESTQQ33",
+        "bic": "TEST0000",
         "value_date": "2031-03-05",
         "description": "Corner Shop",
         "paid_to": "CORNER SHOP, Sample City, GBR",
@@ -112,7 +112,7 @@ def test_data_is_returned_as_printed(changed: MadeStatement, name: str, expected
         ("QQ94TEST00000000000042", []),
         ("QQ94 TEST 0000 0000 0000 42", []),
         ("QQ95TEST00000000000042", ["invalid_iban"]),
-        ("TESTQQ33", ["invalid_iban"]),
+        ("TEST0000", ["invalid_iban"]),
     ],
 )
 def test_check_digits_of_the_iban(printed: str, warnings: list[str]) -> None:
@@ -154,7 +154,7 @@ def test_unknown_label_at_a_certain_place_is_a_warning(changed: MadeStatement, w
         (vary(header=("Value date", "Description", "Money in")), ["Money in", "42.10 EUR"]),
         (vary(account=(IBAN, ("Sort code", ("112233",)))), ["Sort code", "112233"]),
         (vary(account=(IBAN, IBAN)), ["IBAN", "QQ94TEST00000000000042"]),
-        (vary(account=(IBAN, ("BIC", ("TESTQQ33", "closed")))), ["closed"]),
+        (vary(account=(IBAN, ("BIC", ("TEST0000", "closed")))), ["closed"]),
         (vary(details=("Card: Z9Y8X7", "Authorization code: 5")), ["Z9Y8X7"]),
         (vary(details=(CARD, "Fee: 5")), ["Fee: 5"]),
         (vary(details=(CARD, "Not refundable")), ["Not refundable"]),

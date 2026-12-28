@@ -35,7 +35,7 @@ class MadeStatement:
     address: Lines = ("7 Fictional Road", "Sample City")
     account: tuple[Row, ...] = (
         ("IBAN", ("QQ94TEST00000000000042",)),
-        ("BIC", ("TESTQQ33",)),
+        ("BIC", ("TEST0000",)),
         ("Account Number", ("000000042",)),
     )
     heading: str = "Transaction"
