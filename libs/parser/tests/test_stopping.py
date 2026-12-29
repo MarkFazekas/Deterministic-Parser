@@ -7,6 +7,8 @@ import pytest
 from deterministic_parser import Limits, ParseStoppedError, ParseStopper, parse_pdf
 from made_pdfs import HELLO, make_hanging_pdf, make_pdf
 
+pytestmark = pytest.mark.own_process
+
 
 def test_parse_can_be_stopped() -> None:
     stopper = ParseStopper()

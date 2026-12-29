@@ -1,13 +1,26 @@
-"""Makes small schema libraries, so that a test can show its schema next to what it expects."""
+"""What every test uses: small schema libraries, and a parse that does not start a process each time.
 
+A new process takes ten times as long as the reading of a made document, because it loads the parser first. So a test
+that asks the shipped library with the limits by default reads in the process of the tests, with the same engine. Every
+other parse has its own process, as in the product. So has every test with the mark `own_process`: those of the process
+itself, and the one that reads every case.
+"""
+
+import pickle
+from io import BytesIO
 from textwrap import dedent, indent
 from typing import TYPE_CHECKING, Protocol
 
 import pytest
-from deterministic_parser import SchemaLibrary
+from deterministic_parser import DEFAULT_LIMITS, SHIPPED_LIBRARY, Limits, SchemaLibrary, parsing
+from deterministic_parser.engine import read_pdf
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+    from deterministic_parser import ParseResult, ParseStopper
+
+READ_IN_PROCESS = "_read_in_process"
 
 DOCUMENT_TYPE = """
 from deterministic_parser.schema import DocumentType
@@ -36,6 +49,37 @@ def read(document):
 {body}
 SCHEMA = Schema(model=Data, read=read, labels=LABELS)
 """
+
+
+@pytest.fixture(autouse=True)
+def _read_shipped_layouts_here(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> None:
+    if request.node.get_closest_marker("own_process") is not None:
+        return
+    read_in_process = getattr(parsing, READ_IN_PROCESS)
+
+    def read(task: bytes, max_seconds: float, stopper: ParseStopper) -> ParseResult:  # noqa: WPS430 -- it needs the original
+        pdf, library, limits = _unpack(task)
+        if (library, limits) == (SHIPPED_LIBRARY, DEFAULT_LIMITS):
+            return _copy(read_pdf(pdf, library, limits))
+        answer: ParseResult = read_in_process(task, max_seconds, stopper)
+        return answer
+
+    monkeypatch.setattr(parsing, READ_IN_PROCESS, read)
+
+
+def _unpack(task: bytes) -> tuple[bytes, SchemaLibrary, Limits]:
+    """Returns what a new process would receive, except for the search path of this one."""
+    parts = BytesIO(task)
+    pickle.load(parts)  # noqa: S301 -- it comes from this process
+    limits: Limits = pickle.load(parts)  # noqa: S301 -- it comes from this process
+    pdf, library = pickle.load(parts)  # noqa: S301 -- it comes from this process
+    return pdf, library, limits
+
+
+def _copy(answer: ParseResult) -> ParseResult:
+    """Sends a result as if to another process, so that one that cannot be sent fails."""
+    copied: ParseResult = pickle.loads(pickle.dumps(answer))  # noqa: S301 -- it comes from this process
+    return copied
 
 
 class MakeLibrary(Protocol):

@@ -18,6 +18,7 @@ from deterministic_parser import DEFAULT_LIMITS, SHIPPED_LIBRARY, Complete
 from deterministic_parser.document import Document, Fields
 from deterministic_parser.engine import read_pdf
 from deterministic_parser.extraction import ExtractedDocument, extract
+from deterministic_parser.extraction.pdfium import SecondOpinion
 from test_cases import CASES, PDFS, name_case
 
 if TYPE_CHECKING:
@@ -147,8 +148,15 @@ def name_schema(path: Path) -> str:
     return folder
 
 
+def has_page_breaks(path: Path) -> bool:
+    """Counts the pages, which is much faster than reading them."""
+    return SecondOpinion(path.read_bytes()).page_count > 1
+
+
 @pytest.mark.parametrize("path", SHIPPED, ids=name_case)
 def test_text_does_not_go_on_after_a_page_with_room(path: Path, read: Read) -> None:
+    if not has_page_breaks(path):
+        return
     document = extract(path.read_bytes(), DEFAULT_LIMITS.max_pages)
     line_count = LINE_COUNTS[name_schema(path)]
     joined = read(document).joined
@@ -159,10 +167,14 @@ def test_text_does_not_go_on_after_a_page_with_room(path: Path, read: Read) -> N
 
 
 def test_every_schema_is_checked_or_listed(read: Read) -> None:
-    checked = set()
-    for path in SHIPPED:
+    checked: set[str] = set()
+    for path in filter(has_page_breaks, SHIPPED):
+        name = name_schema(path)
+        # One case is enough for a schema.
+        if name in checked:
+            continue
         document = extract(path.read_bytes(), DEFAULT_LIMITS.max_pages)
-        if len(document.pages) > 1 and read(document).joined:
-            checked.add(name_schema(path))
+        if read(document).joined:
+            checked.add(name)
 
     assert set(map(name_schema, SHIPPED)) - checked == UNCHECKED
