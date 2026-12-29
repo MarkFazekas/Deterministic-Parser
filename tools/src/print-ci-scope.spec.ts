@@ -15,7 +15,7 @@ it('prints the outputs of the job', async () => {
     'typescript-parts=["lint typecheck test build"]\n',
     'python=b\n',
     'skip=["cli-e2e","ui-e2e","parser-ui-e2e"]\n',
-    'test-parts=["1/2","2/2"]\n',
+    'test-parts=["1/1"]\n',
     'skipped-tests=\n',
   ]);
 });

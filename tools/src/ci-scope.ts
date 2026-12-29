@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import { findTemplates, selectTests } from './template-tests.ts';
+import { findTemplates, findTestedVersions, selectTests } from './template-tests.ts';
 
 /** What a pull request makes the CI check. */
 export interface CiScope {
@@ -12,7 +12,12 @@ export interface CiScope {
   readonly skip: readonly string[];
   /** A pattern for the end-to-end tests of the generator that nothing in the change can affect; empty for none. */
   readonly skippedTests: string;
+  /** The parts into which the other end-to-end tests of the generator are divided, such as `1/3`. */
+  readonly testParts: readonly string[];
 }
+
+/** Every template version brings about half a minute of tests to each end-to-end job, whose limit is 10 minutes. */
+const versionsPerPart = 7;
 
 /** The end-to-end jobs, each with the project whose tests it runs. */
 const endToEndJobs = {
@@ -47,7 +52,7 @@ export function findUnownedFiles(files: readonly string[], projectRoots: readonl
 export function decideScope(
   affected: readonly string[],
   pythonProjects: readonly string[],
-): Omit<CiScope, 'skippedTests'> {
+): Omit<CiScope, 'skippedTests' | 'testParts'> {
   const python = affected.filter((project) => pythonProjects.includes(project));
   // The jobs of the browser tests build the site. Here it would build both apps for a change of one.
   const typescript = affected.filter((project) => !python.includes(project) && project !== 'site');
@@ -75,14 +80,22 @@ export function readScope(base: string, projectRoots: readonly string[], run: Ru
   // Nobody can say what a file affects that neither Nx nor this script knows.
   const isEverything = base === '' || unownedFiles.some((file) => showAffected(run, [file]).length === 0);
   const affected = isEverything ? showProjects(run) : showProjects(run, '--affected', '--base', base, '--head', 'HEAD');
+  const files = run('git', ['ls-files', '-z']).split('\0');
+  const skippedTests = isEverything ? '' : findSkippedTests(base, files, changedFiles, run);
   return {
     ...decideScope(affected, showProjects(run, '--projects', 'tag:type:python')),
-    skippedTests: isEverything ? '' : findSkippedTests(base, changedFiles, run),
+    skippedTests,
+    testParts: divideTests(findTestedVersions(files, skippedTests).length),
   };
 }
 
-function findSkippedTests(base: string, changedFiles: readonly string[], run: Run): string {
-  const files = run('git', ['ls-files', '-z']).split('\0');
+/** Names the parts for the tests of some template versions, as Playwright expects them. */
+function divideTests(versions: number): string[] {
+  const count = Math.max(1, Math.ceil(versions / versionsPerPart));
+  return Array.from({ length: count }, (_, index) => `${String(index + 1)}/${String(count)}`);
+}
+
+function findSkippedTests(base: string, files: readonly string[], changedFiles: readonly string[], run: Run): string {
   const { sharedFiles, skippedTests } = selectTests(findTemplates([...files, ...changedFiles]), changedFiles, (file) =>
     readChangedLines(run('git', ['diff', '--unified=0', '--no-renames', base, 'HEAD', '--', file])),
   );

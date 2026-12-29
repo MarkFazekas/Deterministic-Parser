@@ -357,6 +357,8 @@ This serves the UI at <http://localhost:4200> and reloads it on every change. It
 
 `npx nx build site` puts the published site together in `dist/apps/site`: a start page, and each app in its own folder, such as `generator/`. All paths are relative, so the same files work under any address. A push to `main` that changes `apps/site`, `apps/generator-ui`, `apps/parser-ui`, `libs/generator`, the dependencies, the notices or the shared build configuration publishes the site to GitHub Pages; a change to unit tests alone does not.
 
+The workflow builds the site once. Its browser tests run on that build in parallel parts, and only when all of them pass is the same build published.
+
 `npm run notices` lists every package, font and data file that the pages, the command line and the parser with its service ship, with its licence, and writes their notices to `dist/notices/notices.html`; development tools are left out. The site offers this page as "Open-source licences", and the Python packages point to it. Hand the file over with anything that is given to a customer. It describes the builds of the packages for the system on which the command runs, on the site Linux, so run it on the system that is delivered and check the decisions again there: on Alpine Linux, pypdfium2 contains libgcc, and its GPL text with the runtime exception must be listed; on Windows, the licence file of Pillow names the GPL as the alternative licence of FreeType. Before the parser itself is delivered, the notices of the Rust crates inside cryptography and pydantic-core and of libffi inside cffi must be added, because the packages do not carry them. The list is generated from the packages' own files. Building the site fails when a licence is missing or not in the list of [`licences.ts`](tools/src/notices/licences.ts); what the files leave open is answered, with the reason, in [`decisions.ts`](tools/src/notices/decisions.ts).
 
 To add an app, change only `apps/site` (copy the build in `project.json`, link it on the start page), [`products.ts`](tools/src/notices/products.ts) and the paths that start [`pages.yml`](.github/workflows/pages.yml).
@@ -370,6 +372,8 @@ npx nx run-many -t lint typecheck test -p generator-core
 ```
 
 In a pull request, CI runs the projects and end-to-end tests that the change can affect, by the project graph and the `inputs` in each `project.json`; `node tools/src/print-ci-scope.ts origin/main` prints them for your commits. A file that no project knows makes everything run, and so does a push to `main`. The exceptions are the files that no test reads, such as Markdown, `cspell.json` and the `allowed.txt` of a template: only the job `repository` checks them. The list is `repositoryFiles` in [`ci-scope.ts`](tools/src/ci-scope.ts).
+
+The end-to-end tests of the generator are divided into parts that run at the same time, one for every seven template versions to test, so the number of parts grows with the library.
 
 When a change belongs to some templates only, CI leaves out the end-to-end tests of the others. It knows the tests of a template by their names, so keep to them: `invoice-wise-web-0001/` for the folder of its browser tests, `wise-web-pages.spec.ts` for its CLI tests, and its full name, such as `invoice/wise-web/0001/`, in the title of a test that runs for every template.
 
