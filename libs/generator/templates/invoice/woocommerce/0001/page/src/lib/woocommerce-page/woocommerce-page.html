@@ -1,0 +1,93 @@
+<h1 class="title">WooCommerce invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="invoice-heading">
+    <h2 id="invoice-heading" class="heading">Invoice</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="invoices" [label]="labels.invoiceNumber" [field]="form.invoiceNumber" />
+        <gen-input-field
+          important="invoices"
+          kind="date"
+          [label]="labels.issueDate"
+          [field]="form.issueDate"
+          [hint]="describeDate(form.issueDate().value(), dates().issueDate)"
+        />
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+      </div>
+      <div class="column">
+        <gen-input-field [label]="labels.orderNumber" [field]="form.orderNumber" />
+        <gen-input-field
+          kind="date"
+          [label]="labels.orderDate"
+          [field]="form.orderDate"
+          [hint]="describeDate(form.orderDate().value(), dates().orderDate)"
+        />
+        <gen-input-field [label]="labels.paymentMethod" [field]="form.paymentMethod" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">Seller</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="invoices" [label]="labels.sellerName" [field]="form.sellerName" />
+        <gen-input-field
+          hint="With the tax number and its label"
+          kind="lines"
+          [label]="labels.sellerAddress"
+          [field]="form.sellerAddress"
+        />
+      </div>
+      <div class="column">
+        <gen-logo-field hint="Prints at the top left." [field]="form.logo" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="buyer-heading">
+    <h2 id="buyer-heading" class="heading">Buyer</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="invoices" [label]="labels.customerName" [field]="form.customerName" />
+        <gen-input-field
+          hint="With the company, without the country"
+          kind="lines"
+          [label]="labels.customerAddress"
+          [field]="form.customerAddress"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field [label]="labels.customerTaxNumber" [field]="form.customerTaxNumber" />
+        <gen-input-field [label]="labels.customerCountry" [field]="form.customerCountry" />
+        <gen-input-field [label]="labels.customerEmail" [field]="form.customerEmail" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <gen-items-list [items]="form.items" [currency]="form.currency().value()" />
+  </section>
+
+  <section class="section" aria-labelledby="footer-heading">
+    <h2 id="footer-heading" class="heading">Footer and totals</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Such as “Bank Details”, in bold"
+          [label]="labels.footerHeading"
+          [field]="form.footerHeading"
+        />
+        <gen-input-field kind="lines" [label]="labels.footerText" [field]="form.footerText" />
+      </div>
+      <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="invoices" [form]="form" [missing]="missing()" />
+  </section>
+</form>

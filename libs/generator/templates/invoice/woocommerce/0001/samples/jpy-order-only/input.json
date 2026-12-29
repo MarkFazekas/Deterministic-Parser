@@ -1,0 +1,17 @@
+{
+  "template": "invoice/woocommerce/0001",
+  "currency": "JPY",
+  "sellerName": "Brightwater Art School",
+  "customerName": "Casey Example",
+  "customerEmail": "casey@example.com",
+  "orderNumber": "20421",
+  "orderDate": "2027-12-24",
+  "items": [
+    {
+      "description": "Colour Mixing",
+      "quantity": "1",
+      "price": "8400"
+    }
+  ],
+  "footerText": "We hope to see you again soon."
+}

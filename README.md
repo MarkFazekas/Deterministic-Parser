@@ -290,6 +290,10 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 
 `invoice/transaction-details/0001` copies the page on which a payment provider shows the buyer one payment, as a browser prints it on A4. The name and the texts of the provider are fields, and so is the seller, so the samples use invented ones. It covers payments that were sent, not refunds. All amounts are written without a sign; those that were paid print with a minus, and with a comma before the decimals. A payment without `items` has an `amount`, and `paidFor` says what it was for. The settings are `pageName`, `purchaseTotal` and `showZeroRows`; `schema` describes them. [Standard](libs/generator/templates/invoice/transaction-details/0001/samples/standard/input.json) is an example.
 
+### WooCommerce
+
+`invoice/woocommerce/0001` copies the PDF invoice that web shops on WooCommerce send, on A4. The seller is a field like the buyer, so any shop can use it. An item has a `price` for the whole row; the `quantity` is only printed. The subtotal and the total are the sum of the prices, because the originals have neither a tax nor a discount. Amounts print as in the original, without a separator between the thousands, and forints without decimals. `footerHeading` and `footerText` stand at the bottom of the page. It has no settings. [Standard](libs/generator/templates/invoice/woocommerce/0001/samples/standard/input.json) is an example.
+
 ### For scripts and AI
 
 `schema <template>` prints the input schema as [JSON Schema](https://json-schema.org/) 2020-12, with the meaning, the format and the default of every field. JSON Schema cannot express every rule. The descriptions name the others, so a file that matches the JSON Schema can still be invalid; `validate` decides.
