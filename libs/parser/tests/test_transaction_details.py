@@ -109,7 +109,7 @@ def test_page_with_every_part() -> None:
 
     assert read_fields(made) == {
         **SHORT_FIELDS,
-        "billing_agreement_id": "B-TESTAGREEMENT001",
+        "billing_agreement_id": "B-TEST0AGREEMENT01",
         "reason": "Billing Agreement",
         "note": "Please ring twice.",
         "activities": [activity],

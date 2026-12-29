@@ -15,7 +15,7 @@ PLAIN = MadeTransaction()
 # A page without the parts that take the most space, so that the others fit.
 SHORT = replace(PLAIN, address=(), tracking=(), items=())
 NOTE: MadeField = ("Note to Maple Test Goods", ("Please ring twice.",))
-AGREEMENT: MadeField = ("Billing Agreement ID", ("B-TESTAGREEMENT001",))
+AGREEMENT: MadeField = ("Billing Agreement ID", ("B-TEST0AGREEMENT01",))
 REASON: MadeField = ("Reason", ("Billing Agreement",))
 AMOUNTS = ("-$55,10 USD", "$0,00 USD", "-$55,10 USD")
 ACTIVITY: MadeActivity = (
@@ -39,7 +39,7 @@ FIELDS: Mapping[str, object] = MappingProxyType(
         "transaction_time": "15:07:08",
         "time_zone": "CET",
         "transaction_type": "Checkout",
-        "transaction_id": "TESTTRANSACTION01",
+        "transaction_id": "TEST0TRANSACTION1",
         "gross_amount": "-55.10",
         "transaction_status": "Completed",
         "billing_address": "Sam Placeholder\n31 Pretend Road\nNowhere",

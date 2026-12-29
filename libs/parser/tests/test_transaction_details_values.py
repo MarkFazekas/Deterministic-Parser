@@ -22,14 +22,14 @@ if TYPE_CHECKING:
 
 DATE, TYPE, TRANSACTION, *BELOW = PLAIN.fields
 STATUS, PRINTED_ID = BELOW
-MOVED = ("Invoice ID", ("TESTTRANSACTION01",))
-OTHER = ("Invoice ID", ("TESTTRANSACTION02",))
+MOVED = ("Invoice ID", ("TEST0TRANSACTION1",))
+OTHER = ("Invoice ID", ("TEST0TRANSACTION2",))
 
 
 def test_transaction_id_with_the_other_label() -> None:
     made = vary(fields=(DATE, TYPE, MOVED, STATUS))
     message = (
-        '"TESTTRANSACTION01" is printed as the invoice ID, but it stands where the transaction ID is missing. It is '
+        '"TEST0TRANSACTION1" is printed as the invoice ID, but it stands where the transaction ID is missing. It is '
         "returned as the transaction ID."
     )
 
@@ -43,12 +43,12 @@ def test_transaction_id_with_the_other_label() -> None:
         # It does not have the form of a transaction ID.
         ((DATE, TYPE, PRINTED_ID, STATUS), "T-501"),
         # It stands behind the status, where the seller's is, but there is no transaction ID.
-        ((DATE, TYPE, STATUS, MOVED), "TESTTRANSACTION01"),
+        ((DATE, TYPE, STATUS, MOVED), "TEST0TRANSACTION1"),
         ((DATE, TYPE, STATUS, PRINTED_ID), "T-501"),
         # Without a status, nothing tells whose it is.
-        ((DATE, TYPE, MOVED), "TESTTRANSACTION01"),
+        ((DATE, TYPE, MOVED), "TEST0TRANSACTION1"),
         # It could be the ID of another transaction.
-        ((DATE, TYPE, TRANSACTION, STATUS, OTHER), "TESTTRANSACTION02"),
+        ((DATE, TYPE, TRANSACTION, STATUS, OTHER), "TEST0TRANSACTION2"),
     ],
 )
 def test_unclear_invoice_id_is_left(fields: tuple[MadeField, ...], unclear: str) -> None:

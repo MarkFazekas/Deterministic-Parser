@@ -58,7 +58,7 @@ class MadeTransaction:
     fields: tuple[MadeField, ...] = (
         ("Date", ("04 October 2031 at 3:07:08 PM CET",)),
         ("Transaction type", ("Checkout",)),
-        ("Transaction ID", ("TESTTRANSACTION01",)),
+        ("Transaction ID", ("TEST0TRANSACTION1",)),
         (STATUS, ("Completed",)),
         ("Invoice ID", ("T-501",)),
     )
