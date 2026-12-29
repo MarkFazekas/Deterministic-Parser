@@ -214,7 +214,7 @@ dd {
 
 /* The space below the dates is repeated here and not in the head, because Chromium repeats only the head of a table that
    is lower than a quarter of the page. */
-main {
+.content {
   padding: 14.1pt 0 0 0.5pt;
   box-decoration-break: clone;
 }

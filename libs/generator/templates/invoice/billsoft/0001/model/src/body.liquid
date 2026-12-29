@@ -1,3 +1,4 @@
+<main>
 {%- for copy in copies %}
 <table class="copy {{ copy.page }}" role="presentation">
   <thead>
@@ -56,7 +57,7 @@
   <tbody>
     <tr>
       <td>
-        <main>
+        <div class="content">
           <table class="items">
             <thead>
               <tr>
@@ -126,7 +127,7 @@
             <p class="settled">Based on proforma <b>{{ proformaNumber }}</b>. <b>This invoice needs no payment!</b></p>
             {%- endif %}
           </div>
-        </main>
+        </div>
       </td>
     </tr>
   </tbody>
@@ -145,6 +146,7 @@
   </tfoot>
 </table>
 {%- endfor %}
+</main>
 <footer>
   <p>{{ documentNumber }}</p>
   <div class="notes">
