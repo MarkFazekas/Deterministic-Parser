@@ -1,12 +1,15 @@
 """The labels of the layout. Each is printed twice: in English, and behind or below that in a second wording.
 
-The English wording says what a label means. The second one is that of the samples, which is English too. In a real
-document it is in another language, and `reader.py` decides what happens to it.
+The English wording says what a label means. The second one is that of the samples, which is English too, or one of the
+`.po` files in this folder. `reader.py` decides what happens to it.
 """
 
 from typing import NamedTuple
 
 from deterministic_parser.schema import Label
+from deterministic_parser.schemas.languages import Languages
+
+LANGUAGES = Languages(__file__)
 
 
 class Pair(NamedTuple):
@@ -17,7 +20,7 @@ class Pair(NamedTuple):
 
 
 def _pair(role: str, first: str, second: str) -> Pair:
-    return Pair(Label(role, first), Label(f"{role}, second wording", second))
+    return Pair(Label(role, first), LANGUAGES.label(f"{role}, second wording", second))
 
 
 TITLE = _pair("title of an invoice", "Invoice", "/ e-Invoice")

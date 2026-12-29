@@ -14,9 +14,11 @@ from billzone import (
     read_fields,
     vary,
 )
+from deterministic_parser.schemas.invoice.billzone.v0001.labels import PAIRS
 from made_billzone import FOREIGN, PAGE_BREAK, STAKE, TABLE, WORDS, MadeInvoice, Words
 
 UNKNOWN = "unknown_second_wordings"
+LABELS_BY_SECOND = {pair.second.wordings[0].removeprefix("/ "): pair.second for pair in PAIRS}
 IN_FOREIGN = vary(words=FOREIGN_WORDS)
 NAMES = tuple(WORDS)
 
@@ -52,6 +54,18 @@ def test_other_language_changes_only_the_title() -> None:
     assert fields.pop("title") == f"Invoice / {FOREIGN['title']}"
     assert plain.pop("title") == "Invoice / e-Invoice"
     assert fields == plain
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_wording_of_a_file_gives_no_warning(name: str) -> None:
+    """Takes the wordings from the `.po` files. The font of the tests does not have the letters of all of them."""
+    _, *others = LABELS_BY_SECOND[WORDS[name][1]].wordings
+    printed = [
+        other.removeprefix("/ ") for other in others if other.encode("cp1252", "ignore").decode("cp1252") == other
+    ]
+
+    assert others
+    assert all(not list_warnings(replace_second(name, second, {})) for second in printed)
 
 
 def test_repeated_wordings_are_returned_once() -> None:
