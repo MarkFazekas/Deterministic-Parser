@@ -3,6 +3,7 @@ import {
   type CurrencyCode,
   defaultSettings,
   type InvoiceDraft,
+  listForeignFields,
   type Settings,
   templateId,
 } from '@generator/invoice-alza-0001-model';
@@ -22,16 +23,8 @@ export type ErasureCodeData = Readonly<typeof emptyErasureCode>;
 /** An offered service as typed. */
 export type OfferData = Readonly<typeof emptyOffer>;
 
-/** The fields that only an invoice has. */
-const emptyBankFields = { bankName: '', iban: '', bic: '', bankAccount: '' };
-
-/** The fields that only a credit note has. */
-const emptyOriginalFields = { originalInvoiceNumber: '', originalInvoiceDate: '' };
-
 /** The fields that a document may leave out, all empty. */
 const emptyFields = {
-  ...emptyBankFields,
-  ...emptyOriginalFields,
   logo: '',
   documentNumber: '',
   sellerName: '',
@@ -47,6 +40,12 @@ const emptyFields = {
   dueDate: '',
   receivedDate: '',
   paymentMethod: '',
+  bankName: '',
+  iban: '',
+  bic: '',
+  bankAccount: '',
+  originalInvoiceNumber: '',
+  originalInvoiceDate: '',
   referenceNumber: '',
   customerName: '',
   customerStreet: '',
@@ -115,12 +114,11 @@ export function createInvoice(today: Date): InvoiceData {
  * hides for this kind of document.
  */
 export function toDocument({ currency, settings, items, erasureCodes, offers, ...texts }: InvoiceData): InvoiceDraft {
-  const hiddenFields = settings.kind === 'credit-note' ? emptyBankFields : emptyOriginalFields;
-  return {
+  const document: InvoiceDraft = {
     template: formatTemplateId(templateId),
     currency,
     settings,
-    ...omitEmpty({ ...texts, ...hiddenFields }),
+    ...omitEmpty(texts),
     items: items.map(({ quantity, unitPrice, vatRate, ...itemTexts }) =>
       omitEmpty({
         ...itemTexts,
@@ -134,6 +132,8 @@ export function toDocument({ currency, settings, items, erasureCodes, offers, ..
       offers: offers.map(({ price, ...offerTexts }) => omitEmpty({ ...offerTexts, price: readTypedNumber(price) })),
     }),
   };
+  const hiddenFields = new Set<string>(listForeignFields(settings.kind));
+  return Object.fromEntries(Object.entries(document).filter(([field]) => !hiddenFields.has(field))) as InvoiceDraft;
 }
 
 /** The shared reader knows no sign, and a comma may stand in a negative number too. */

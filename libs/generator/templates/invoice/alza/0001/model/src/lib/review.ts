@@ -2,8 +2,9 @@ import type { FieldProblem } from '@generator/shared';
 import { readDraft } from '@generator/shared/model';
 import type * as z from 'zod';
 
-import { fieldsSchema, findProblems } from './input';
+import { fieldsSchema } from './fields';
 import { presentAmounts, presentDates, type PrintedAmounts, type PrintedDates } from './presentation';
+import { findProblems } from './problems';
 
 /** An input document that is still being filled in: its texts, numbers and dates may be wrong. */
 export type InvoiceDraft = z.input<typeof fieldsSchema>;

@@ -33,7 +33,8 @@ export const itemSchema = z.strictObject(
       description:
         'Price of one unit including VAT, such as "8640", or "-450" for a discount or in a credit note. The row prints ' +
         'this price times the quantity in the column "Price", and before it the net price of one unit, the net amount ' +
-        'and the VAT, which are calculated from it. Without it the price is 0.',
+        'and the VAT, which are calculated from it. Without it the price is 0. Also checked, but not expressed in this JSON ' +
+        'Schema: the prices of a credit note do not add up to more than 0.',
     }),
     vatRate: decimalSchema(3)
       .default('0')

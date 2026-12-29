@@ -11,7 +11,7 @@ export const settingsSchema = z.strictObject(
         'What the document is for. "invoice" prints the title "Invoice", "Warranty card and receipt" and the bank ' +
         'account. "credit-note" prints the title "Credit note", the invoice that it corrects instead of the bank ' +
         'account, and a line for the signature of the customer. No kind changes the sign of a price: like the ' +
-        'original, a credit note has negative prices. Only its VAT summary prints without the minus.',
+        'original, a credit note has negative prices, and their total cannot be positive. Only its VAT summary prints without the minus.',
     }),
   },
   { error: 'Must be settings in curly brackets, such as { "kind": "credit-note" }' },

@@ -57,7 +57,7 @@ describe('input', () => {
       problem: 'items.0.unitPrice: Must have at most 9 digits before the point and 6 after it',
     },
     { fields: { items: [{ quantity: '0.00' }] }, problem: 'items.0.quantity: Must be more than 0' },
-    { fields: { offersNote: 'Ask us.' }, problem: 'offersNote: Must be left out without offers' },
+    { fields: { offersNote: 'Knock first.' }, problem: 'offersNote: Must be left out without offers' },
     { fields: { documentNumber: 14 }, problem: 'documentNumber: Must be text in quotes' },
     {
       fields: { documentNumber: 'Bird 14' },
@@ -73,18 +73,43 @@ describe('input', () => {
   });
 
   it('refuses the fields of the other kind', () => {
-    const bank = { bankName: 'Example Bank', iban: 'EX14', bic: 'EXAMPLE0', bankAccount: '14' };
-    const original = { originalInvoiceNumber: 'BIRD-27-0398', originalInvoiceDate: '2027-02-19' };
+    const ofInvoice = {
+      receivedDate: '2027-03-17',
+      bankName: 'Example Bank',
+      iban: 'EX14',
+      bic: 'EXAMPLE0',
+      bankAccount: '14',
+      paymentNote: 'Second of three parts.',
+      erasureCodes: [{}],
+      note: 'The hook is in the bag.',
+      legalNote: 'Every plank is different.',
+      offers: [{}],
+      offersNote: 'Ladders stay here.',
+      advertTitle: 'Paint shelf',
+      advertText: 'Blue paint is back.',
+      advertLink: 'birds.example.com',
+    };
+    const ofCredit = { originalInvoiceNumber: 'BIRD-27-0398', originalInvoiceDate: '2027-02-19' };
 
-    expect(problems({ ...bank, ...original })).toStrictEqual([
-      'originalInvoiceNumber: Must be left out: only a credit note can have it',
-      'originalInvoiceDate: Must be left out: only a credit note can have it',
-    ]);
-    expect(problems({ ...bank, ...original, settings: { kind: 'credit-note' } })).toStrictEqual(
-      ['bankName', 'iban', 'bic', 'bankAccount'].map(
-        (field) => `${field}: Must be left out: only an invoice can have it`,
-      ),
+    expect(problems(ofInvoice)).toStrictEqual([]);
+    expect(problems({ ...ofInvoice, ...ofCredit })).toStrictEqual(
+      Object.keys(ofCredit).map((field) => `${field}: Must be left out: only a credit note can have it`),
     );
+    expect(problems({ ...ofCredit, settings: { kind: 'credit-note' } })).toStrictEqual([]);
+    expect(problems({ ...ofInvoice, settings: { kind: 'credit-note' } })).toStrictEqual(
+      Object.keys(ofInvoice).map((field) => `${field}: Must be left out: only an invoice can have it`),
+    );
+  });
+
+  it('refuses a credit note whose prices add up to more than 0, but not a single positive price', () => {
+    const discount = { unitPrice: '60' };
+    const credit = { settings: { kind: 'credit-note' }, items: [{ unitPrice: '-240' }, discount] };
+
+    expect(problems(credit)).toStrictEqual([]);
+    expect(problems({ ...credit, items: [{ unitPrice: '-60' }, discount] })).toStrictEqual([]);
+    expect(problems({ ...credit, items: [{ unitPrice: '-60' }, { ...discount, quantity: '2' }] })).toStrictEqual([
+      'items.1.unitPrice: Must have a minus, because the total of a credit note cannot be positive',
+    ]);
   });
 });
 
@@ -193,8 +218,8 @@ describe('texts', () => {
   });
 
   it('keeps the empty lines within the terms', () => {
-    expect(present({ terms: 'Face it east.\r\n\nAsk us.\n' })).toMatchObject({
-      values: { terms: ['Face it east.', '', 'Ask us.'] },
+    expect(present({ terms: 'Face it east.\r\n\nKnock first.\n' })).toMatchObject({
+      values: { terms: ['Face it east.', '', 'Knock first.'] },
     });
     expect(present({ terms: ' \n' })).toMatchObject({ values: { terms: [] } });
   });

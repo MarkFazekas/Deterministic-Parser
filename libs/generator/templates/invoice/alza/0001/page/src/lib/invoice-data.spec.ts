@@ -32,7 +32,14 @@ it('writes numbers in the format of the input document', () => {
 });
 
 it('leaves out what the form hides for the kind of document', () => {
-  const both = { ...start, issueDate: '', items: [], iban: 'EX14', originalInvoiceNumber: 'BIRD-27-0398' };
+  const both = {
+    ...start,
+    issueDate: '',
+    items: [],
+    iban: 'EX14',
+    offers: [createOffer()],
+    originalInvoiceNumber: 'BIRD-27-0398',
+  };
 
   expect(toDocument(both)).toMatchObject({ iban: 'EX14' });
   expect(toDocument(both)).not.toHaveProperty('originalInvoiceNumber');
@@ -41,6 +48,7 @@ it('leaves out what the form hides for the kind of document', () => {
 
   expect(credit).toMatchObject({ originalInvoiceNumber: 'BIRD-27-0398' });
   expect(credit).not.toHaveProperty('iban');
+  expect(credit).not.toHaveProperty('offers');
 });
 
 it('leaves empty what a saved document leaves out, and keeps an empty item, because it is printed', () => {

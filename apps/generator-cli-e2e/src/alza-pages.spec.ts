@@ -6,12 +6,12 @@ const template = {
   template: 'invoice/alza/0001',
   currency: 'HUF',
   documentNumber: 'BIRD-27-0417',
-  paymentNote: 'Settled at the counter.',
+  paymentNote: 'Second of three parts.',
   securityMark: 'SAMPLE0MARK0014',
 };
 
 const blocks =
-  /^Code Description Qty\. Unit price Excl\. VAT VAT VAT% Price Warr\. \(m\)$|^Item (\d+) starts\nsecond line\nthird line\nItem \1 ends\n2 10,00 20,00 .*$|^Total: \d[^]*?\nSettled at the counter\.$/gm;
+  /^Code Description Qty\. Unit price Excl\. VAT VAT VAT% Price Warr\. \(m\)$|^Item (\d+) starts\nsecond line\nthird line\nItem \1 ends\n2 10,00 20,00 .*$|^Total: \d[^]*?\nSecond of three parts\.$/gm;
 
 // The first page holds fewer than 14 of these items, so every block meets the end of a page.
 for (const firstCount of [1, 8]) {
@@ -39,7 +39,7 @@ test('offers and terms that do not fit below the rest start a new page', async (
   const [first = '', second = '', third = '', ...others] = await renderPages(document, testInfo.outputPath('offers'));
 
   expect(others).toEqual([]);
-  expect(first).toContain('Settled at the counter.');
+  expect(first).toContain('Second of three parts.');
   expect(first).not.toContain('Services that you forgot to buy');
   expect(second.match(/- visit \d+/g)).toHaveLength(24);
   expect(second).not.toContain('Rule');

@@ -15,6 +15,12 @@ async function chooseCredit(): Promise<void> {
   await page.settle();
 }
 
+/** Whether the form has a field with each of these labels. */
+function show(labels: readonly string[]): boolean[] {
+  const shown = new Set([...page.element.querySelectorAll('mat-label')].map(({ textContent }) => textContent.trim()));
+  return labels.map((label) => shown.has(label));
+}
+
 function totals(): string {
   return page.element.querySelector('dl')?.textContent ?? '';
 }
@@ -79,14 +85,33 @@ it('names the empty important fields, and the original invoice only for a credit
   expect(section?.textContent).toContain('Original invoice');
 });
 
-it('shows the bank account for an invoice and the original invoice for a credit note', async () => {
-  expect(page.field('IBAN')).toBeDefined();
-  expect(() => page.field('Original invoice')).toThrow('Nothing is called');
+it('shows only the fields of the chosen kind', async () => {
+  const ofInvoice = [
+    'IBAN',
+    'Goods received on',
+    'Payment note',
+    'Note',
+    'Note below the offers',
+    'Advertisement text',
+  ];
+  expect(show(ofInvoice)).toStrictEqual(ofInvoice.map(() => true));
+  expect(show(['Original invoice'])).toStrictEqual([false]);
 
   await chooseCredit();
 
-  expect(page.field('Original invoice')).toBeDefined();
-  expect(() => page.field('IBAN')).toThrow('Nothing is called');
+  expect(show(ofInvoice)).toStrictEqual(ofInvoice.map(() => false));
+  expect(show(['Original invoice'])).toStrictEqual([true]);
+  expect(page.element.textContent).not.toMatch(/Add (?:offer|erasure code)/);
+});
+
+it('asks for a minus in a credit note', async () => {
+  await page.type(page.field('Price of one unit with VAT'), '735');
+  await chooseCredit();
+  expect(page.instance.listErrors()).toStrictEqual([['items', 0, 'unitPrice']]);
+  expect(page.element.textContent).toContain('Must have a minus');
+
+  await page.type(page.field('Price of one unit with VAT'), '-735');
+  expect(page.instance.listErrors()).toStrictEqual([]);
 });
 
 it('leads the shell to the first error', async () => {
@@ -98,19 +123,24 @@ it('leads the shell to the first error', async () => {
   expect(page.instance.listErrors()).toStrictEqual([['documentNumber']]);
 });
 
-it('fills in every field from a document', async () => {
-  const saved = {
-    template: 'invoice/alza/0001',
-    currency: 'EUR',
-    settings: { kind: 'credit-note' },
+it.each([
+  {
+    settings: { kind: 'invoice' },
     logo: `data:image/png;base64,${pixel}`,
+    items: [{ code: 'BT204', quantity: '2', unitPrice: '735.5' }],
+    erasureCodes: [{ product: 'BT204' }],
+    offers: [{ service: 'yearly cleaning', price: '940' }],
+    advertLogo: `data:image/png;base64,${pixel}`,
+  },
+  {
+    settings: { kind: 'credit-note' },
     originalInvoiceNumber: 'BIRD-27-0398',
     originalInvoiceDate: '2027-02-19',
     items: [{ code: 'BT204', quantity: '2', unitPrice: '-735.5' }],
-    erasureCodes: [{ product: 'BT204' }],
-    offers: [{ service: 'yearly cleaning', price: '940' }],
     stamp: `data:image/png;base64,${pixel}`,
-  };
+  },
+])('fills in every field from a document of the kind $settings.kind', async (fields) => {
+  const saved = { template: 'invoice/alza/0001', currency: 'EUR', ...fields };
   page.instance.loadDocument(saved);
   await page.settle();
 

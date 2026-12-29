@@ -4,7 +4,7 @@ import Big from 'big.js';
 import { drawBarcode } from './barcode';
 import { calculateAmounts } from './calculation';
 import { findRoundingStep, formatAmount, formatDecimal, formatPlainAmount } from './currency';
-import type { InvoiceInput } from './input';
+import type { InvoiceInput } from './fields';
 
 /** Everything calculated, as it is printed. */
 export interface PrintedAmounts {

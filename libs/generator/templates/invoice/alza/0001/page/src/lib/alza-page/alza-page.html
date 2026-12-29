@@ -59,12 +59,14 @@
           [field]="form.dueDate"
           [hint]="describeDate(form.dueDate().value(), dates().dueDate)"
         />
+        @if (!isCredit()) {
         <gen-input-field
           kind="date"
           [label]="labels.receivedDate"
           [field]="form.receivedDate"
           [hint]="describeDate(form.receivedDate().value(), dates().receivedDate)"
         />
+        }
       </div>
     </div>
   </section>
@@ -125,23 +127,28 @@
     <h2 id="totals-heading" class="heading">Totals</h2>
     <div class="fields">
       <div class="column">
+        @if (!isCredit()) {
         <gen-input-field
-          hint="Large, such as “Settled at the counter.”"
+          hint="Large, such as “Second of three parts.”"
           [label]="labels.paymentNote"
           [field]="form.paymentNote"
         />
+        }
         <gen-input-field
           hint="A line for each product, such as “BT204: ring 000014”"
           kind="lines"
           [label]="labels.productIdentifiers"
           [field]="form.productIdentifiers"
         />
+        @if (!isCredit()) {
         <gen-input-field [label]="labels.note" [field]="form.note" />
         <gen-input-field hint="Prints below the note" [label]="labels.legalNote" [field]="form.legalNote" />
+        }
       </div>
       <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
     </div>
   </section>
+  @if (!isCredit()) {
   <section class="section" aria-labelledby="erasure-heading">
     <h2 id="erasure-heading" class="heading">Erasure codes</h2>
     <p>With these codes the customer can have the data on a product erased.</p>
@@ -179,6 +186,7 @@
       </div>
     </div>
   </section>
+  }
   <section class="section" aria-labelledby="end-heading">
     <h2 id="end-heading" class="heading">Terms and bottom of the page</h2>
     <div class="fields">

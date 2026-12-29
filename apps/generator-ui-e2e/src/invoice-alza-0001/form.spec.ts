@@ -46,7 +46,6 @@ for (const colorScheme of ['light', 'dark'] as const) {
     page,
   }) => {
     await page.emulateMedia({ colorScheme });
-    await page.getByLabel('Kind of document').selectOption('credit-note');
     await page.getByRole('button', { name: 'Add offer' }).click();
     await page.getByRole('button', { name: 'Add erasure code' }).click();
     await page.getByLabel('Seller name').focus();
