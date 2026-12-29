@@ -14,7 +14,7 @@ schemas/
         schema.py           output model and `read`
 ```
 
-`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that the versions of one schema share stands beside their folders, as in [Transaction Details](invoice/transaction_details), where each version states its measures as a `Design`. Code goes into a shared module only when a second schema needs exactly the same, and the results of no other schema may change. It stands beside the document types, not in a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code and the number of its decimals, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`named_dates.py`](named_dates.py) reads dates with the name of a month [in any language](#dates-in-any-language), [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the [amounts](#amounts-that-do-not-add-up) of an invoice add up, [`spacing.py`](spacing.py) measures the distances between lines, [`text_flow.py`](text_flow.py) tells whether a text [goes on at the next page](#texts-over-several-pages), and [`free_text.py`](free_text.py) reads [names and addresses](#names-and-addresses). A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
+`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that the versions of one schema share stands beside their folders, as in [Transaction Details](invoice/transaction_details), where each version states its measures as a `Design`. Code goes into a shared module only when a second schema needs exactly the same, and the results of no other schema may change. It stands beside the document types, not in a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code and the number of its decimals, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`named_dates.py`](named_dates.py) reads dates with the name of a month [in any language](#dates-in-any-language), [`languages.py`](languages.py) reads the wordings of labels [in other languages](#wordings-in-other-languages), [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the [amounts](#amounts-that-do-not-add-up) of an invoice add up, [`spacing.py`](spacing.py) measures the distances between lines, [`text_flow.py`](text_flow.py) tells whether a text [goes on at the next page](#texts-over-several-pages), and [`free_text.py`](free_text.py) reads [names and addresses](#names-and-addresses). A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
 
 Import from `deterministic_parser.schema` and Pydantic only. Never import pdfplumber.
 
@@ -160,9 +160,46 @@ It reads all lines or none, and the answer tells which:
 - `Maple Ltd. (Tax number: 5)` causes the warning too. If the originals have such brackets, `Usual(has_brackets=True)` leaves it out, as [Shift Network](invoice/shift_network/v0001/parties.py) does.
 - For a text with other rules for known labels, `warn_about_labels(document, lines)` gives only the warnings. State the reason in the code. In [Wise Web](invoice/wise_web/v0001/top.py), for example, the user often types such a line, so a warning would say little.
 
+## Wordings in other languages
+
+The code has only English wordings. Those of another language stand in a `.po` file in the folder of the version, named after the language, such as `de.po`. Each version has its own files. A schema that has some makes its labels with `Languages`, as [elopage](invoice/elopage/v0001/labels.py) does:
+
+```python
+LANGUAGES = Languages(__file__)
+DUE_DATE = LANGUAGES.label("due date", "Due date", "Due date:", "Payable by")
+```
+
+The context of an entry is the role of the label, and the message is its first English wording. If the language has several wordings, write each on a line of its own, with `\n` between them:
+
+<!-- cspell:ignore fällig -- a German wording as an example -->
+
+```po
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "due date"
+msgid "Due date"
+msgstr ""
+"Fällig am\n"
+"Fällig am:"
+```
+
+To add a language:
+
+1. Copy a file of the version to the name of the new language, or start with the header above. Change `Language`.
+2. Give each label of the schema its wordings as the layout prints them. If the layout prints no such label in this language, or the same one as in English, repeat the English wording; it adds nothing.
+3. Add a case in this language, and run the tests. [`test_languages.py`](../../../tests/test_languages.py) finds every `.po` file, and refuses an entry that is missing, unknown, empty, fuzzy or there twice, and a wording without `\n` before the next one.
+
+- `document.is_foreign` counts these wordings as known, so a document in this language is read as strictly as an English one.
+- Other words of the layout, such as the weekdays, can stand in the file too. Make them with `LANGUAGES.label` in the module that needs them, and leave them out of `Schema(labels=...)`.
+- A regular expression stays in the code. Build it from the wordings, with `re.escape`, as the [dates of elopage](invoice/elopage/v0001/dates.py) do.
+- Loading Babel takes about 0.05 seconds for each document of such a schema, so import `languages.py` only if there is a file. Never use these wordings in `check.py`, because the check of every schema can run for every document.
+
 ## Dates in any language
 
-`parse_named_date` reads a date with the name of a month in every language of the pinned library Babel, so no month of another language has to be in a schema. Use it only for a layout that prints dates in the language of the reader. If a layout is always in English, use `make_date`, because there a month of another language means that the document is not what the schema expects.
+`parse_named_date` reads a date with the name of a month in every language of the pinned library Babel, so no month of another language has to be in a schema or a `.po` file. Use it only for a layout that prints dates in the language of the reader. If a layout is always in English, use `make_date`, because there a month of another language means that the document is not what the schema expects.
 
 ```python
 def parse_date(text: str) -> date | None:
