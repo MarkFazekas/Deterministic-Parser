@@ -29,6 +29,15 @@
   border-top: 1px solid var(--mat-sys-outline-variant);
 }
 
+.licences {
+  margin: 0.5rem 0 0;
+  font: var(--mat-sys-body-medium);
+
+  a {
+    color: inherit;
+  }
+}
+
 .disclaimer {
   margin: 0;
   font: var(--mat-sys-body-medium);

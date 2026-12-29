@@ -20,6 +20,7 @@
     "e2e": "nx run-many -t e2e",
     "api-types": "nx run parser-ui:api-types",
     "samples": "nx run generator-cli-e2e:samples --output-style=stream",
+    "notices": "nx run site:notices --output-style=stream",
     "dev-loop": "node apps/dev-loop/src/main.ts",
     "samples:original": "nx run generator-cli-e2e:original-samples --output-style=stream",
     "samples:browser": "nx run generator-cli-e2e:browser-samples --output-style=stream",

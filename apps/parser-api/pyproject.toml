@@ -11,6 +11,9 @@ dependencies = [
     "uvicorn==0.58.0",
 ]
 
+[project.urls]
+"Third-party notices" = "https://markfazekas.github.io/Deterministic-Parser/notices.html"
+
 [project.scripts]
 deterministic-parser-api = "deterministic_parser_api.cli:main"
 

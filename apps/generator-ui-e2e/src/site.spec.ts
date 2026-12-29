@@ -35,3 +35,14 @@ test('an old link opens the generator in a tab that already shows the start page
   await expect(page).toHaveURL(/\/generator\/#\/invoice\/wise-web\/0001$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wise Web invoice');
 });
+
+test('the page leads to the licences of what it is made of', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Open-source licences' }).click();
+
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Open-source licences');
+  await expect(page.getByRole('heading', { level: 2, name: 'Document Generator: web page' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 3, name: /^@angular\/core / }).first()).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations).toStrictEqual([]);
+});

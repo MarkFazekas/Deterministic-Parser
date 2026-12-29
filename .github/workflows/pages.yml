@@ -9,6 +9,10 @@ on:
       - apps/generator-ui/**
       - apps/parser-ui/**
       - libs/generator/**
+      # What the page with the notices lists.
+      - tools/src/notices/**
+      - uv.lock
+      - libs/parser/src/deterministic_parser/extraction/known_outlines.json
       - package.json
       - package-lock.json
       - .nvmrc
@@ -36,7 +40,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      # For the tests of the parser page, which run the parser service.
+      # For the tests of the parser page, which run the parser service, and for the notices of its packages.
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: 0.14.0

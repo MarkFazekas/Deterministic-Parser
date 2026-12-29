@@ -68,7 +68,8 @@ describe('without templates', () => {
     const app = await openApp([]);
 
     expect(app.querySelector('main')?.textContent).toContain('No templates yet');
-    expect(app.querySelector('footer')?.textContent.trim()).toBe('Not certified invoicing software.');
+    const lines = Array.from(app.querySelectorAll(':scope footer p'), (line) => line.textContent.trim());
+    expect(lines).toStrictEqual(['Not certified invoicing software.', 'Open-source licences']);
   });
 });
 

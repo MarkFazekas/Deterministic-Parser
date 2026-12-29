@@ -11,7 +11,7 @@ test('shows the templates and the disclaimer', async ({ page }) => {
   await expect(page).toHaveTitle('Document Generator');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose a template');
   await expectEveryTemplate(page);
-  await expect(page.locator('footer')).toHaveText('Not certified invoicing software.');
+  await expect(page.locator('footer p')).toHaveText(['Not certified invoicing software.', 'Open-source licences']);
 });
 
 for (const colorScheme of ['light', 'dark'] as const) {

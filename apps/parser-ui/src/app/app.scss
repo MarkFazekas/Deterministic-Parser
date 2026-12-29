@@ -14,3 +14,14 @@
   margin: 0 0 2rem;
   color: var(--mat-sys-on-surface-variant);
 }
+
+.footer {
+  padding: 1rem;
+  text-align: center;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+}
+
+.licences {
+  font: var(--mat-sys-body-medium);
+  color: inherit;
+}

@@ -4,18 +4,36 @@
   "sourceRoot": "apps/site/src",
   "projectType": "application",
   "tags": ["type:site"],
-  "implicitDependencies": ["generator-ui", "parser-ui"],
+  "implicitDependencies": ["generator-cli", "generator-ui", "parser-ui"],
+  "namedInputs": {
+    "notices": ["python", "{workspaceRoot}/tools/src/notices/**/*"]
+  },
   "targets": {
+    "notices": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "dependsOn": ["generator-cli:build", "generator-ui:build", "parser-ui:build"],
+      "inputs": ["production", "^production", "notices"],
+      "outputs": ["{workspaceRoot}/dist/notices/notices.html"],
+      "options": {
+        "parallel": false,
+        "commands": [
+          "UV_PROJECT_ENVIRONMENT=dist/notices/python uv sync --locked --no-dev --no-install-workspace --package deterministic-parser-api",
+          "node tools/src/notices/write-notices.ts"
+        ]
+      }
+    },
     "build": {
       "executor": "nx:run-commands",
-      "dependsOn": ["generator-ui:build", "parser-ui:build"],
+      "dependsOn": ["generator-ui:build", "notices", "parser-ui:build"],
+      "inputs": ["production", "^production", "notices"],
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "options": {
         "parallel": false,
         "commands": [
           "rm -rf dist/{projectRoot}",
           "mkdir -p dist/{projectRoot}",
-          "cp {projectRoot}/src/index.html dist/{projectRoot}",
+          "cp {projectRoot}/src/index.html dist/notices/notices.html dist/{projectRoot}",
           "cp -r dist/apps/generator-ui/browser dist/{projectRoot}/generator",
           "cp -r dist/apps/parser-ui/browser dist/{projectRoot}/parser"
         ]

@@ -353,9 +353,11 @@ This serves the UI at <http://localhost:4200> and reloads it on every change. It
 
 ## Publish
 
-`npx nx build site` puts the published site together in `dist/apps/site`: a start page, and each app in its own folder, such as `generator/`. All paths are relative, so the same files work under any address. A push to `main` that changes `apps/site`, `apps/generator-ui`, `apps/parser-ui`, `libs/generator`, the dependencies or the shared build configuration publishes the site to GitHub Pages; a change to unit tests alone does not.
+`npx nx build site` puts the published site together in `dist/apps/site`: a start page, and each app in its own folder, such as `generator/`. All paths are relative, so the same files work under any address. A push to `main` that changes `apps/site`, `apps/generator-ui`, `apps/parser-ui`, `libs/generator`, the dependencies, the notices or the shared build configuration publishes the site to GitHub Pages; a change to unit tests alone does not.
 
-To add an app, change only `apps/site` (copy the build in `project.json`, link it on the start page) and the paths that start [`pages.yml`](.github/workflows/pages.yml).
+`npm run notices` lists every package, font and data file that the pages, the command line and the parser with its service ship, with its licence, and writes their notices to `dist/notices/notices.html`; development tools are left out. The site offers this page as "Open-source licences", and the Python packages point to it. Hand the file over with anything that is given to a customer. The list is generated from the packages' own files. Building the site fails when a licence is missing or not in the list of [`licences.ts`](tools/src/notices/licences.ts); what the files leave open is answered, with the reason, in [`decisions.ts`](tools/src/notices/decisions.ts).
+
+To add an app, change only `apps/site` (copy the build in `project.json`, link it on the start page), [`products.ts`](tools/src/notices/products.ts) and the paths that start [`pages.yml`](.github/workflows/pages.yml).
 
 ## Check a change
 
@@ -452,7 +454,7 @@ Run it after a change of the template, on Linux or WSL without Arial or a substi
 | `libs/generator/shared`    | The template contract, and building blocks for template models                         |
 | `libs/generator/templates` | The templates, with a [guide for template authors](libs/generator/templates/README.md) |
 | `libs/parser`              | The parser: the parse operation, the result format, the schemas and the command line   |
-| `tools`                    | Our own lint rules and the project boundaries                                          |
+| `tools`                    | Our own lint rules, the project boundaries and the notices of shipped packages         |
 
 The picker offers the templates that have a page in `apps/generator-ui/src/app/template-pages.ts`, grouped by document type. The names there are all that the start page downloads; a page and its model come when the user opens it. So the shell must not import `@generator/core`, which holds every template; it checks files with `@generator/core/check-document` and fills the template of the open page with `@generator/core/fill-template`. The shell moves the focus to the `h1` of an opened page, so every page needs one from the start.
 

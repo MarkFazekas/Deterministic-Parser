@@ -13,6 +13,9 @@ dependencies = [
     "pypdfium2==5.16.1",
 ]
 
+[project.urls]
+"Third-party notices" = "https://markfazekas.github.io/Deterministic-Parser/notices.html"
+
 [project.scripts]
 deterministic-parser = "deterministic_parser.cli:main"
 
