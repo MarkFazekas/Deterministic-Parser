@@ -1,8 +1,11 @@
 """Finds the places at which a stray text does not stop a schema.
 
-Put a word and a number at a grid of places over a made-up PDF, and look at each parse that stays complete:
+Put a word and a number at a grid of places over a made-up PDF, and look at each parse that stays complete. Start with
+a coarse grid, and make it finer afterwards, because the default one takes many minutes:
 
-    uv run python libs/parser/tests/strays.py made-up.pdf
+    uv run python libs/parser/tests/strays.py made-up.pdf --across 150 --down 48
+
+On a rotated page it proves less, because the places and the text turn with the page.
 """
 
 import sys
@@ -40,7 +43,7 @@ class Grid:
 
 @dataclass(frozen=True, slots=True)
 class Stray:
-    """A text at a place of a page; the baseline counts from the top."""
+    """A text at a place of a page, from the left and the top of its visible part to the start of the baseline."""
 
     page: int
     left: float
@@ -90,8 +93,8 @@ def main() -> None:
 def _list_strays(pdf: bytes, grid: Grid) -> Iterator[Stray]:
     pages = PdfReader(BytesIO(pdf)).pages
     for number, page in enumerate(pages, start=1):
-        lefts = _list_places(page.mediabox.width, grid.across)
-        baselines = _list_places(page.mediabox.height, grid.down)
+        lefts = _list_places(page.cropbox.width, grid.across)
+        baselines = _list_places(page.cropbox.height, grid.down)
         for baseline, left, text in product(baselines, lefts, grid.texts):
             yield Stray(number, left, baseline, text)
 
@@ -124,11 +127,15 @@ def _list_fields(answer: Complete) -> dict[str, object]:
 def _add_text(pdf: bytes, stray: Stray, size: float) -> bytes:
     writer = PdfWriter(PdfReader(BytesIO(pdf)))
     page = writer.pages[stray.page - 1]
-    # The helper counts from the top of a page of its own height.
-    baseline = stray.baseline + PAGE_HEIGHT - float(page.mediabox.height)
-    drawing = draw_text(stray.left, baseline, stray.text, size)
-    overlay = PdfReader(BytesIO(make_pdf(drawing)))
-    page.merge_page(overlay.pages[0])
+    visible = page.cropbox
+    left = stray.left + float(visible.left)
+    # The helper counts from the top of a page of its own height, whose corner is at zero.
+    baseline = stray.baseline + PAGE_HEIGHT - float(visible.top)
+    drawing = draw_text(left, baseline, stray.text, size)
+    overlay = PdfReader(BytesIO(make_pdf(drawing))).pages[0]
+    # Only what is inside the box of the overlay is drawn.
+    overlay.mediabox = visible
+    page.merge_page(overlay)
     changed = BytesIO()
     writer.write(changed)
     return changed.getvalue()
