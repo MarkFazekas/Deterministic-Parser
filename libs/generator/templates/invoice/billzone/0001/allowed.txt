@@ -1,0 +1,15 @@
+# The name of the template
+Billzone
+# Fixed English labels of the design
+VAT registration No. / Group identification No.
+EU VAT number
+VAT EU
+Number EU
+Payment Information
+Bank IBAN
+HUF Gross
+
+# Its font, with the text of the licence
+file c46fda6859efb80c0a3c1faa868908a3d2fcb26eb7fd9602d73bebeec21bca3a SIL Open Font License, as it is in the source of the font
+file 97459baf549cd03b60f28fa9b4cc11bd7566c30243b6fc4c91c4430a573b7c4f Arimo 1.33 Bold with narrower letters, SIL Open Font License
+file 26dfebffc4803c4d094984c59b09ea2a839b4128c99f62c4f5d29b1d3f9f462d Arimo 1.33 Regular with narrower letters, SIL Open Font License

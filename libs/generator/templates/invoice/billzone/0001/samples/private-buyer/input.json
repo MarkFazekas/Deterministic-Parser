@@ -1,0 +1,22 @@
+{
+  "template": "invoice/billzone/0001",
+  "currency": "HUF",
+  "sellerName": "Saddle & Spoke Ltd.",
+  "sellerAddress": "00063 Sample City,\n63 Example Street",
+  "sellerTaxNumber": "00000063-0-00",
+  "paymentMethod": "CASH",
+  "customerName": "Casey Example",
+  "customerAddress": "35 Placeholder Lane",
+  "invoiceNumber": "SP-2027-092",
+  "issueDate": "2027-07-20",
+  "dueDate": "2027-07-20",
+  "items": [
+    {
+      "description": "Puncture repair",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "2860",
+      "vatRate": "20"
+    }
+  ]
+}

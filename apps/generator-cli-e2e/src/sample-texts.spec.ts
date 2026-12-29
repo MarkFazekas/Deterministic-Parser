@@ -58,6 +58,12 @@ const otherFields = new Set([
   'periodEnd',
   'vatRate',
   'vat',
+  'receivedDate',
+  'originalInvoiceDate',
+  'unitPrice',
+  'availableUntil',
+  'advertLogo',
+  'stamp',
 ]);
 
 /** Collects the texts of an input document. */

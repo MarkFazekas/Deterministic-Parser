@@ -1,0 +1,4 @@
+# Its fonts with serifs; DejaVu Sans is that of `shared`
+file db25ed627ac4e18e1a6b9689e4c3b045a726072da508c4a72c69ebd03ed38b1b Invoice Serif Bold, from Lora 3.021, SIL Open Font License
+file 341c1e3290b9969e87bdddea3b68b8c024038181620f15ed99b3bdd79a5de7f5 Invoice Serif Italic, from Lora 3.021, SIL Open Font License
+file edc78cbb509a22fc0de8832dcfc4da85eb1e5309db091b51a55be7c67b821cc1 Invoice Serif Regular, from Lora 3.021, SIL Open Font License

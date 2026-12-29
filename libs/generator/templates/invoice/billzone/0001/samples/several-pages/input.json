@@ -1,0 +1,445 @@
+{
+  "template": "invoice/billzone/0001",
+  "currency": "HUF",
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABACAIAAAAS6ev4AAABjUlEQVR42u2dwXHDMAwE8cg/neaZIlJampIbyGScmADuTovR1yQXK3koiYTqIqKjSAGCCQQTCCbuKPj98yM+xbuMNcn5/OHrUo2xpJhNTSszliy2hWZ9xhLHltXswlgu5FKOjRjLiFzEsRdjTWLPNzWvVo2xZshF2rwhY3WTKzd+B8ZGwQP5XRes30W5pH7RsTVjGSV9xbE7Y5HubMbDgrf+MAP6auq3vMgne89gRDCCxchnxhDDiGAEP9HxtRHDgk0Zy/HU7h5JEmOZntqtg0liRDCCO+Ff/7m+4F3GNcEdjagJVmDcEfzj3OH76+2vx5FGmprtWxSAYAT/V/CRQf+yeuFIEo/bPTWwg+niCuYKRjCCmUUzi+Y+mPtgnmTxqBLB0oJ5m6TMyPvgcEZWdIQzIhjBevysqkQwgl8TfLGzwYSRvUnhjOwuDGdkf3A4Izv8wxmp0RHOSJWdcEbqZIUzUukunJFaleGMVJsNZ6RedDgjFd/DGflmQzgjX10JZ+S7SeGBYAQTCCZk4wGh+lAqeREZqwAAAABJRU5ErkJggg==",
+  "sellerName": "Saddle & Spoke Ltd.",
+  "sellerAddress": "00063 Sample City,\n63 Example Street",
+  "sellerWebsite": "spoke.example.com",
+  "sellerTaxNumber": "00000063-0-00",
+  "sellerEuVatNumber": "EX00000063",
+  "paymentMethod": "CARD",
+  "bankName": "Example Bank",
+  "bankAccount": "00000000-00000063",
+  "iban": "EX00 0000 0000 0000 0063",
+  "swiftCode": "EXAMPLE0",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerAddress": "00200 Test Springs\n200 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "customerEuVatNumber": "EX00000200",
+  "partnerCode": "P-0417",
+  "invoiceNumber": "SP-2027-105",
+  "issueDate": "2027-09-07",
+  "fulfilmentDate": "2027-09-03",
+  "dueDate": "2027-10-05",
+  "items": [
+    {
+      "description": "Inner tube, type 1, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "1310.5",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Brake pads, type 2, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "1455",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Cassette, type 3, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "1600",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Pedal, type 4, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "1745",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Saddle cover, type 5, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "1890.5",
+      "vatRate": "5",
+      "vatCode": "K2"
+    },
+    {
+      "description": "Handlebar tape, type 6, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "2035",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Bottle cage, type 7, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "2180",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Mudguard, type 8, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "2325",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Front light, type 9, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "2470.5",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Rear light, type 10, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "2615",
+      "vatRate": "5",
+      "vatCode": "K2"
+    },
+    {
+      "description": "Inner tube, type 11, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "2760",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Brake pads, type 12, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "2905",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Cassette, type 13, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "3050.5",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Pedal, type 14, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "3195",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Saddle cover, type 15, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "3340",
+      "vatRate": "5",
+      "vatCode": "K2"
+    },
+    {
+      "description": "Handlebar tape, type 16, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "3485",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Bottle cage, type 17, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "3630.5",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Mudguard, type 18, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "3775",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Front light, type 19, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "3920",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Rear light, type 20, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "4065",
+      "vatRate": "5",
+      "vatCode": "K2"
+    },
+    {
+      "description": "Inner tube, type 21, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "4210.5",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Brake pads, type 22, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "4355",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Cassette, type 23, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "4500",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Pedal, type 24, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "4645",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Saddle cover, type 25, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "4790.5",
+      "vatRate": "5",
+      "vatCode": "K2"
+    },
+    {
+      "description": "Handlebar tape, type 26, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "4935",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Bottle cage, type 27, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "5080",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Mudguard, type 28, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "5225",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Front light, type 29, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "5370.5",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Rear light, type 30, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "5515",
+      "vatRate": "5",
+      "vatCode": "K2"
+    },
+    {
+      "description": "Inner tube, type 31, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "5660",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Brake pads, type 32, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "5805",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Cassette, type 33, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "5950.5",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Pedal, type 34, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "6095",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Saddle cover, type 35, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "6240",
+      "vatRate": "5",
+      "vatCode": "K2"
+    },
+    {
+      "description": "Handlebar tape, type 36, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "6385",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Bottle cage, type 37, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "6530.5",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Mudguard, type 38, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "6675",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Front light, type 39, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "6820",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Rear light, type 40, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "6965",
+      "vatRate": "5",
+      "vatCode": "K2"
+    },
+    {
+      "description": "Inner tube, type 41, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "7110.5",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Brake pads, type 42, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "7255",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Cassette, type 43, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "7400",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Pedal, type 44, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "7545",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Saddle cover, type 45, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "7690.5",
+      "vatRate": "5",
+      "vatCode": "K2"
+    },
+    {
+      "description": "Handlebar tape, type 46, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "7835",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Bottle cage, type 47, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "7980",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Mudguard, type 48, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "8125",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Front light, type 49, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "8270.5",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Rear light, type 50, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "8415",
+      "vatRate": "5",
+      "vatCode": "K2"
+    },
+    {
+      "description": "Inner tube, type 51, fitted in the workshop while you wait",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "8560",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Brake pads, type 52, fitted in the workshop while you wait",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "8705",
+      "vatRate": "20",
+      "vatCode": "K1"
+    }
+  ],
+  "comment": "All parts carry a warranty of two years.",
+  "serviceName": "billing.example.com",
+  "serviceVersion": "7.0.3"
+}
