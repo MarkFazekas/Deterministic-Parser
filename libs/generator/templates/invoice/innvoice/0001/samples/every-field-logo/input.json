@@ -1,0 +1,51 @@
+{
+  "template": "invoice/innvoice/0001",
+  "currency": "EUR",
+  "settings": {
+    "kind": "invoice",
+    "paid": true
+  },
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAABkAgMAAABBb+VTAAAADFBMVEX////wqih4tL4UYHh2Msy8AAAB0klEQVR42u2YPW6DQBCF346RUtgFTXq7TcURfDQfx1IOEY7ghp4rRKKgCOsUgNif2MT7BolEnsY2Eo+Z780sIwPP+Hdx5G4X5/sm19PaZXpahdHTKklgjtYGyLW0dkCmpVUARkurZDtMXFwkMHFxkcDExUUCEw8XB0w8XBww8XB5wK4PROlpFf2H0cir5M8w8XFRwMTHRXWY+LgoYBLgYoBlAS4HmEnMaxepp9dYTFcMq1VqvCUlxEV0mIS4CGAS4iKASYQrHZhEuNKBSYQrHZhEuNKBSYxrBPaL4/Qr0tqED8jTZ/vlfcynpIAZAHIefrwO3fCZA8B1/u4uu7V/sSEAbHjxQvh40tmns/soH8+rDogq7L4a7NH61xpGy6rYqFpjP4tV3wXbPQDgQOVVa9io76NvZLOevOxPLTG3nt7K66S3A2jW6DZFx2q1CjYuUaPlJ1v3XB3fs9VxnO0DzavmbVyC/dQUDa9leRsXOKMHI7d7xsYpr5q2cREfRyMJG+/N0HVmdbudl6VbwuF10vvfRJN93xSdjlbL2qha4+SyDW00q5htoDpu9wclXjVp40L9hZZsCVfLctOoW6Mbbx9YI3vUnZ5W26yzRnvBM/5ofAPazbawOM/QQwAAAABJRU5ErkJggg==",
+  "documentNumber": "2027/000731",
+  "proformaNumber": "630014903",
+  "sellerName": "High Wind Kite Loft Ltd.",
+  "sellerAddress": "Sample City\n14 Example Street\n00014",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerEuVatNumber": "XX00000014",
+  "bankAccount": "XX00 00000000-00000014-00000000",
+  "customerName": "Northfield Test Museum",
+  "customerAddress": "Test Springs\n240 Sample Avenue, back entrance\n00200",
+  "customerTaxNumber": "00000200-0-00",
+  "paymentMethod": "card",
+  "issueDate": "2027-08-24",
+  "fulfilmentDate": "2027-08-13",
+  "dueDate": "2027-09-21",
+  "items": [
+    {
+      "description": "Kite building set for a class, with paper, sticks and glue",
+      "note": "Sticks of spruce",
+      "quantity": "12",
+      "unit": "sets",
+      "unitCost": "8.45",
+      "vatCode": "KTX",
+      "vatCodeName": "No tax on school kites"
+    },
+    {
+      "description": "Hand reel with 60 m of line",
+      "quantity": "2.5",
+      "unit": "pcs",
+      "unitCost": "17.375",
+      "vatRate": "20"
+    },
+    {
+      "description": "Book: How to Fly a Kite",
+      "note": "Second edition",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "23.8",
+      "vatRate": "5.5"
+    }
+  ],
+  "note": "Fly only in dry weather.\n\nThe reel has no brake.",
+  "softwareNote": "billing.example.com prepared this document"
+}
