@@ -1,5 +1,6 @@
 """Reads one PDF with a library, without any protection against a file that hangs or crashes."""
 
+from array import array
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
@@ -25,6 +26,7 @@ from deterministic_parser.text import SchemaError
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
+    from deterministic_parser.extraction import CharacterTable
     from deterministic_parser.library import SchemaEntry, SchemaLibrary
     from deterministic_parser.limits import Limits
     from deterministic_parser.text import Text
@@ -69,6 +71,7 @@ def read_pdf(pdf: bytes, library: SchemaLibrary, limits: Limits) -> ParseResult:
         *_warn_about_invisible(extracted),
         *_warn_about_repeated(extracted),
         *_warn_about_identified(extracted),
+        *_warn_about_same_pages(extracted),
     )
     if not extracted.has_readable_text:
         return NoReadableText(warnings=warnings)
@@ -108,6 +111,28 @@ def _warn_about_identified(extracted: ExtractedDocument) -> Iterator[ParseWarnin
             page=next(iter(counts)) if len(counts) == 1 else None,
             character_count=sum(counts.values()),
         )
+
+
+def _warn_about_same_pages(extracted: ExtractedDocument) -> Iterator[ParseWarning]:
+    """Finds pages that are there twice, for example because somebody has put the file together wrongly."""
+    # A look-up and no comparison of all pages with each other, because a file can have many similar ones.
+    known: dict[tuple[str, bytes], int] = {}
+    for page in extracted.pages:
+        first = known.setdefault(_describe_text(page.characters), page.number)
+        if page.characters.texts and first != page.number:
+            yield ParseWarning(
+                code="repeated_page",
+                message=f"Page {page.number} has the same text at the same places as page {first}.",
+                page=page.number,
+            )
+
+
+def _describe_text(characters: CharacterTable) -> tuple[str, bytes]:
+    """Returns the text, and where each of its letters is."""
+    places = array("d")
+    for edges in (characters.left, characters.top, characters.right, characters.bottom):
+        places.extend(edges)
+    return "".join(characters.texts), places.tobytes()
 
 
 def _try_candidates(laid_out: LaidOutDocument, library: SchemaLibrary) -> Iterator[Attempt]:

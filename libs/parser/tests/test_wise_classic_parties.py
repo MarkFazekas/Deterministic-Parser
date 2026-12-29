@@ -2,7 +2,7 @@
 
 from dataclasses import replace
 
-from wise_classic import PLAIN, list_leftovers, read_fields
+from wise_classic import PLAIN, list_leftovers, read_complete, read_fields
 
 
 def test_address_without_a_name() -> None:
@@ -47,3 +47,10 @@ def test_text_on_the_page_after_a_short_buyer() -> None:
     changed = replace(PLAIN, buyer=buyer, room=40)
 
     assert list_leftovers(changed) == ["Copy"]
+
+
+def test_missing_first_page_is_a_warning() -> None:
+    changed = replace(PLAIN, name=(), address=(), contacts=(), buyer=())
+    codes = [warning.code for warning in read_complete(changed).warnings]
+
+    assert "part_missing" in codes

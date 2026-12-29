@@ -71,6 +71,10 @@ def read_top(
     details = frame.take_aligned(sides, frame.left)
     number, day = _find_details(frame, header.title, details)
     buyer = _find_buyer(frame, parts.above)
+    if not parts.above:
+        # The layout prints the label of the buyer in any case, also without a seller and a buyer.
+        message = "There is nothing above the table, so the first page may be missing."
+        document.warn("part_missing", message, header.page)
     _claim_label(document, header.title, TITLE, is_foreign=is_foreign)
     if buyer:
         _read_seller(document, frame, parts.above, buyer.label)

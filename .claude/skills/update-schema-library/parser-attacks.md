@@ -46,6 +46,7 @@ The guide says how a schema tells such a text from a stray one, and what the gen
 - A text at the top of a page, or in its margin, although the page before was not full: an unknown label that continues the address.
 - A notice that starts, and does not only continue, at the top of a page.
 - The header and footer of a browser, if the layout is printed from one.
+- Each page removed, doubled and swapped with the next one. A test does this with every case, so have a case with several pages of each kind: [missing and repeated pages](../../../libs/parser/src/deterministic_parser/schemas/README.md#missing-and-repeated-pages).
 
 ## Free texts
 
