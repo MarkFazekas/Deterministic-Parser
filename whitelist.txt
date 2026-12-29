@@ -243,3 +243,4 @@ woocommerce
 billingo
 hu
 szamlazz
+billsoft
