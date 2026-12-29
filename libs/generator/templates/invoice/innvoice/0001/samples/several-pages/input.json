@@ -1,0 +1,237 @@
+{
+  "template": "invoice/innvoice/0001",
+  "currency": "HUF",
+  "settings": {
+    "kind": "invoice"
+  },
+  "documentNumber": "2027/000902",
+  "sellerName": "High Wind Kite Loft Ltd.",
+  "sellerAddress": "Sample City\n14 Example Street\n00014",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerEuVatNumber": "XX00000014",
+  "bankAccount": "XX00 00000000-00000014-00000000",
+  "customerName": "Northfield Test Museum",
+  "customerAddress": "Test Springs\n240 Sample Avenue, back entrance\n00200",
+  "customerTaxNumber": "00000200-0-00",
+  "paymentMethod": "bank transfer",
+  "issueDate": "2027-11-23",
+  "fulfilmentDate": "2027-11-02",
+  "dueDate": "2027-12-28",
+  "items": [
+    {
+      "description": "Box kite, with a long tail",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "2980",
+      "vatRate": "5",
+      "note": "checked by hand"
+    },
+    {
+      "description": "Bird kite, in blue silk",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "3395",
+      "vatRate": "20"
+    },
+    {
+      "description": "Sled kite, for light wind",
+      "quantity": "3",
+      "unit": "sets",
+      "unitCost": "3810",
+      "vatRate": "20"
+    },
+    {
+      "description": "Diamond kite, for strong wind",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "4225",
+      "vatRate": "20",
+      "note": "checked by hand"
+    },
+    {
+      "description": "Stunt kite, with a bamboo frame",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "4640",
+      "vatRate": "20"
+    },
+    {
+      "description": "Parafoil, with a long tail",
+      "quantity": "2",
+      "unit": "sets",
+      "unitCost": "5055",
+      "vatRate": "20"
+    },
+    {
+      "description": "Hexagon kite, in blue silk",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "5470",
+      "vatRate": "5",
+      "note": "checked by hand"
+    },
+    {
+      "description": "Pocket kite, for light wind",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "5885",
+      "vatRate": "20"
+    },
+    {
+      "description": "Box kite, for strong wind",
+      "quantity": "1",
+      "unit": "sets",
+      "unitCost": "6300",
+      "vatRate": "20"
+    },
+    {
+      "description": "Bird kite, with a bamboo frame",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "6715",
+      "vatRate": "20",
+      "note": "checked by hand"
+    },
+    {
+      "description": "Sled kite, with a long tail",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "7130",
+      "vatRate": "20"
+    },
+    {
+      "description": "Diamond kite, in blue silk",
+      "quantity": "4",
+      "unit": "sets",
+      "unitCost": "7545",
+      "vatRate": "20"
+    },
+    {
+      "description": "Stunt kite, for light wind",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "7960",
+      "vatRate": "5",
+      "note": "checked by hand"
+    },
+    {
+      "description": "Parafoil, for strong wind",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "8375",
+      "vatRate": "20"
+    },
+    {
+      "description": "Hexagon kite, with a bamboo frame",
+      "quantity": "3",
+      "unit": "sets",
+      "unitCost": "8790",
+      "vatRate": "20"
+    },
+    {
+      "description": "Pocket kite, with a long tail",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "9205",
+      "vatRate": "20",
+      "note": "checked by hand"
+    },
+    {
+      "description": "Box kite, in blue silk",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "9620",
+      "vatRate": "20"
+    },
+    {
+      "description": "Bird kite, for light wind",
+      "quantity": "2",
+      "unit": "sets",
+      "unitCost": "10035",
+      "vatRate": "20"
+    },
+    {
+      "description": "Sled kite, for strong wind",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "10450",
+      "vatRate": "5",
+      "note": "checked by hand"
+    },
+    {
+      "description": "Diamond kite, with a bamboo frame",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "10865",
+      "vatRate": "20"
+    },
+    {
+      "description": "Stunt kite, with a long tail",
+      "quantity": "1",
+      "unit": "sets",
+      "unitCost": "11280",
+      "vatRate": "20"
+    },
+    {
+      "description": "Parafoil, in blue silk",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "11695",
+      "vatRate": "20",
+      "note": "checked by hand"
+    },
+    {
+      "description": "Hexagon kite, for light wind",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "12110",
+      "vatRate": "20"
+    },
+    {
+      "description": "Pocket kite, for strong wind",
+      "quantity": "4",
+      "unit": "sets",
+      "unitCost": "12525",
+      "vatRate": "20"
+    },
+    {
+      "description": "Box kite, with a bamboo frame",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "12940",
+      "vatRate": "5",
+      "note": "checked by hand"
+    },
+    {
+      "description": "Bird kite, with a long tail",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "13355",
+      "vatRate": "20"
+    },
+    {
+      "description": "Sled kite, in blue silk",
+      "quantity": "3",
+      "unit": "sets",
+      "unitCost": "13770",
+      "vatRate": "20"
+    },
+    {
+      "description": "Diamond kite, for light wind",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "14185",
+      "vatRate": "20",
+      "note": "checked by hand"
+    },
+    {
+      "description": "Stunt kite, for strong wind",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "14600",
+      "vatRate": "20"
+    }
+  ],
+  "note": "Each kite has a number on its frame.",
+  "softwareNote": "Made with Example Billing (billing.example.com)"
+}

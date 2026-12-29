@@ -1,0 +1,289 @@
+/* All lengths are in pt, measured in originals of 2021 to 2025. */
+
+/* Whole pixels, 0.75pt each. With fractions, pages can drift. The bottom margin only holds the number of the page, which
+   the margin box lifts to the line of the footer. */
+@page {
+  size: a4;
+  margin: 45pt 29.25pt 6pt;
+
+  @bottom-right {
+    width: 65.6pt;
+    height: 12pt;
+    margin-top: -21.86pt;
+    font:
+      10pt/12pt 'Invoice Serif',
+      serif;
+    font-kerning: none;
+    vertical-align: top;
+    color: #000;
+    text-align: left;
+    white-space: nowrap;
+    content: counter(page) '/' counter(pages);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font:
+    8pt/8.64pt 'Ubuntu derivative Invoice',
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+p,
+dd,
+td + td {
+  white-space: pre-wrap;
+}
+
+h1,
+h2,
+dt,
+th,
+tfoot td,
+.number p,
+.payable {
+  font-family: 'Invoice Serif', serif;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: inherit;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+/* The padding keeps the space of the footer free on every page. */
+main {
+  padding: 0 18.75pt 48pt;
+  box-decoration-break: clone;
+}
+
+/* As high as with a logo, so that the boxes below keep their place. */
+header {
+  display: grid;
+  grid-template-columns: 172.5pt 172.5pt 143.5pt;
+  min-height: 74.7pt;
+  padding: 1.4pt 0 6pt 2.15pt;
+}
+
+img {
+  display: block;
+  width: 172.5pt;
+  height: 57.5pt;
+  object-fit: contain;
+  object-position: left top;
+}
+
+h1 {
+  padding-top: 10.15pt;
+  font-size: 18pt;
+  line-height: 19.44pt;
+  text-align: center;
+}
+
+.number {
+  padding-top: 27.3pt;
+  margin: 0 -8.7pt 0 8.7pt;
+  text-align: center;
+}
+
+.number p {
+  padding-top: 2.4pt;
+  font-size: 18pt;
+  line-height: 19.44pt;
+}
+
+/* The original has a space before the number of an invoice, but not before that of a proforma. */
+.number .shifted {
+  padding-left: 4.7pt;
+}
+
+.parties {
+  display: grid;
+  grid-template-columns: 244.7pt 244.7pt;
+  column-gap: 10pt;
+  min-height: 116.6pt;
+}
+
+section {
+  padding: 7.5pt 7.5pt 19pt;
+  line-height: 11.25pt;
+  background: #fafafa;
+}
+
+section h2 {
+  margin-bottom: -1.3pt;
+  font-size: 12pt;
+  line-height: 12.96pt;
+}
+
+.numbers {
+  padding-top: 10.8pt;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 124.8pt 124.8pt 124.8pt 124.8pt;
+  padding: 21pt 0;
+}
+
+.details > div {
+  padding: 0 7.5pt;
+}
+
+/* A proforma has no date of supply, and leaves its place empty. */
+.due {
+  grid-column: 4;
+}
+
+dt {
+  padding-bottom: 15pt;
+}
+
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+}
+
+th,
+td {
+  vertical-align: top;
+}
+
+.items th {
+  padding: 7.5pt 0 7.5pt 7.5pt;
+  text-align: start;
+}
+
+.items th:first-child {
+  width: 149.8pt;
+}
+
+/* Little space at the sides, so that a unit price of seven digits fits. The original has an empty line of the fill above
+   and below its only item; here one also stands between two items. */
+.items td {
+  padding: 0.75pt 0.75pt 10.5pt;
+  text-align: right;
+  background: #fafafa;
+}
+
+.items td:first-child {
+  padding-left: 7.5pt;
+  text-align: start;
+}
+
+.items :is(th, td):last-child {
+  padding-right: 7.5pt;
+}
+
+.items tr:first-child td {
+  padding-top: 10.5pt;
+}
+
+/* A row without a note is nearly as high as with one. */
+.items div {
+  min-height: 17.3pt;
+}
+
+/* The original has a space before the description and before the note. */
+.items p {
+  text-indent: 1.9pt;
+}
+
+.items .note {
+  padding-top: 2.15pt;
+  font-family: 'Invoice Serif Italic', serif;
+}
+
+/* The totals stay together. Only a block taller than a page is split. */
+.items tr,
+.totals {
+  break-inside: avoid;
+}
+
+/* The totals never stand on a page without an item. */
+.totals {
+  padding-top: 28.5pt;
+  break-before: avoid;
+}
+
+.summary {
+  text-align: right;
+}
+
+.summary :is(th, td) {
+  padding: 7.5pt;
+}
+
+.summary thead td {
+  width: 159.8pt;
+}
+
+.summary tbody :is(th, td) {
+  padding: 0.75pt 0.75pt 5.6pt;
+  background: #fafafa;
+}
+
+.summary tbody td:first-child {
+  background: none;
+}
+
+.summary tbody td:last-child {
+  padding-right: 7.5pt;
+}
+
+.summary tfoot th {
+  text-align: start;
+}
+
+.payable {
+  padding: 7.5pt;
+  margin-top: 13.5pt;
+  text-align: right;
+  background: #fafafa;
+}
+
+.payable .amount {
+  padding: 8.25pt 0;
+  font-size: 18pt;
+  line-height: 19.44pt;
+}
+
+/* The notes begin further to the left than everything else. */
+.notes {
+  padding-top: 15.1pt;
+  margin: 0 -18.75pt;
+}
+
+.notes p {
+  min-height: 8.64pt;
+}
+
+/* On every page. It comes last, so its text does too. The number of the page stands beside it. */
+footer {
+  position: fixed;
+  bottom: 9.15pt;
+  left: 20.9pt;
+  display: grid;
+  grid-template-columns: 322pt 104pt;
+  column-gap: 5.9pt;
+  align-items: end;
+  font:
+    10pt/12pt 'Invoice Serif',
+    serif;
+}
+
+footer p + p {
+  text-align: right;
+}

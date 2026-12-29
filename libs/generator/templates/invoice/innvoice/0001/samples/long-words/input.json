@@ -1,0 +1,42 @@
+{
+  "template": "invoice/innvoice/0001",
+  "currency": "HUF",
+  "settings": {
+    "kind": "invoice",
+    "paid": true
+  },
+  "documentNumber": "2027/0014001400140014001400140014",
+  "proformaNumber": "6300630063006300630063006300630063006300630063006300630063006300630063006300630063006300630063006300630063006300630063006300630063006300630063006300630063006300",
+  "sellerName": "KiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshop",
+  "sellerAddress": "KiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshop",
+  "sellerTaxNumber": "00000014-0000000000000000000000000000000000000000000000000000000000000000000000",
+  "sellerEuVatNumber": "XX0000000000000000000000000000000000000000000000000000000000000000000000",
+  "bankAccount": "XX00 00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "customerName": "KiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshop",
+  "customerAddress": "KiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshop",
+  "customerTaxNumber": "00000200-0000000000000000000000000000000000000000000000000000000000000000000000",
+  "paymentMethod": "KiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshop",
+  "issueDate": "2027-05-18",
+  "fulfilmentDate": "2027-05-06",
+  "dueDate": "2027-06-15",
+  "items": [
+    {
+      "description": "KiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshop",
+      "note": "KiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshop",
+      "quantity": "654321.654321",
+      "unit": "KiteWorkshopKiteWorkshop",
+      "unitCost": "876543219.654321",
+      "vatRate": "20.654321"
+    },
+    {
+      "description": "Reel",
+      "quantity": "1",
+      "unit": "pc",
+      "unitCost": "1234567",
+      "vatCode": "KiteWorkshopKiteWorkshop",
+      "vatCodeName": "KiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshop"
+    }
+  ],
+  "note": "KiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshop",
+  "softwareNote": "KiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshop"
+}

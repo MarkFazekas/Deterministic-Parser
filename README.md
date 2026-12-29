@@ -298,6 +298,10 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 
 `invoice/shift-network/0001` copies the invoice that The Shift Network sends by e-mail for its online courses, on A4. The seller is a field like the client. A discount is an item with a negative `unitCost`, and a sales tax is an item of its own, as in the original. `payments` lists what has been paid; the balance is calculated. The only setting is `rounding`, as in Wise Classic. [Standard](libs/generator/templates/invoice/shift-network/0001/samples/standard/input.json) is an example.
 
+### Innvoice
+
+`invoice/innvoice/0001` copies the electronic invoice and the proforma that an invoicing service makes for its users, on A4, with English labels. The setting `kind` chooses between them, and `paid` prints "PAID!" at the end of an invoice. Only an invoice has a `fulfilmentDate` and the `proformaNumber` of the proforma that it follows. An item has a `note` in italics below its `description`, and a `vatRate` or a `vatCode`, whose meaning prints below the total. The total also stands in English words. Dates look like "2027.05.18." and amounts like "14 650,00". What the service says about itself is a field. [Standard](libs/generator/templates/invoice/innvoice/0001/samples/standard/input.json) is an example.
+
 ### LinkedIn
 
 `invoice/linkedin/0001` copies the tax invoice that LinkedIn makes for a paid subscription, on US Letter. The issuer is a field like the buyer, so the samples use an invented one. Every page repeats the heading and the address of the issuer, and the notes have a page of their own. The invoice is paid: its payment is the total, and its balance is 0. `discount` prints as the last row of the items. `renewalNote` and `helpNote` print on the last page, where text in square brackets looks like a link. Without a `taxRate` the VAT is 0%, and a note about the reverse charge is printed. Every currency has its code before the amount, as in "EUR64.00". It has no settings. [Standard](libs/generator/templates/invoice/linkedin/0001/samples/standard/input.json) is an example.
