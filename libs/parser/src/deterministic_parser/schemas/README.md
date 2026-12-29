@@ -198,6 +198,7 @@ For Hungarian there is no case, because a sample document would be Hungarian tex
 - Every `kind` must agree with the title on the page.
 - Count each warning before and after. `unknown_label` that is left shows a wording that is missing.
 - Take only labels, titles and fixed sentences that the program prints itself, so that they stand in documents of more than one issuer. A text that an issuer or buyer wrote never belongs into the file.
+- The privacy check allows a `hu.po` only by the checksum of its content, so a changed file needs a new `file` line in `apps/dev-loop/allowed.txt`, and all its wordings are read again for that.
 - Report only counts and general reasons, and nothing of what the originals say.
 
 These hold for the files of every language:
