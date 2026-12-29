@@ -72,7 +72,7 @@ const itemSchema = z.strictObject(
     }),
     vatCodeName: textSchema.default('').meta({
       description:
-        'What vatCode means, such as "Taxed abroad", printed below the totals. Items with the same meaning ' +
+        'What vatCode means, such as "Arbour relief", printed below the totals. Items with the same meaning ' +
         `share a line there. Without it the code is printed there too. ${alsoChecked}it needs a vatCode.`,
     }),
     vat: signedSchema(12)
