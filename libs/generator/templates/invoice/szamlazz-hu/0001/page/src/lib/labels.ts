@@ -7,7 +7,7 @@ export const labels = {
   settings: 'Settings',
   'settings.kind': 'Kind of document',
   'settings.electronic': 'Electronic document',
-  'settings.currencySign': 'Currency behind the total',
+  'settings.currencySign': 'Sign behind the total',
   'settings.commentWidth': 'Width of the comment',
   'settings.design': 'Design',
   accentColor: 'Colour',

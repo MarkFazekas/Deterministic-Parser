@@ -52,7 +52,7 @@ export function presentInvoice(input: InvoiceInput): Presentation {
       logo: input.logo ?? '',
       // With `u`, this is a whole character, not half of a surrogate pair.
       initial: (/\S/u.exec(sellerName)?.[0] ?? '').toUpperCase(),
-      bankAccountWords: input.bankAccount.split(/\s+/).filter((word) => word !== ''),
+      bankAccountParts: splitAtNumbers(input.bankAccount.trim()),
       hasMailingAddress: !isBlank(input.sellerMailingAddress),
       serviceLogo: input.serviceLogo ?? '',
       isElectronic: settings.electronic,
@@ -67,6 +67,12 @@ export function presentInvoice(input: InvoiceInput): Presentation {
 
 function isBlank(text: string): boolean {
   return text.trim() === '';
+}
+
+/** Finds the numbers with hyphens, which move to the next line as a whole. */
+function splitAtNumbers(text: string): { text: string; isNumber: boolean }[] {
+  // The capturing group keeps the spaces.
+  return text.split(/(\s+)/).map((part) => ({ text: part, isNumber: /\d-\d/.test(part) }));
 }
 
 /** The last line of a page is lower where two lines about the seller stand above it. */

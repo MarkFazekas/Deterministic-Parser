@@ -83,10 +83,14 @@ p b {
 }
 
 .tall {
+  --end: 36.45pt;
+
   page: tall;
 }
 
 .earlier {
+  --end: 40.85pt;
+
   page: earlier;
 }
 
@@ -113,7 +117,7 @@ header {
 }
 
 /* A number moves to the next line as a whole, although it has hyphens. */
-.word {
+.whole {
   display: inline-block;
 }
 
@@ -263,15 +267,15 @@ h2 {
   display: inline-block;
   width: max-content;
   max-width: 78pt;
-  white-space: normal;
   overflow-wrap: break-word;
+  white-space: normal;
 }
 
 .items td:nth-child(2) span {
   max-width: 74pt;
 }
 
-.items .item td:nth-child(5) span {
+.item td:nth-child(5) span {
   max-width: 34pt;
 }
 
@@ -336,7 +340,7 @@ th:nth-child(7) {
   font-weight: 700;
 }
 
-.items .sums td[colspan] {
+.items .wide td {
   padding: 0;
   text-align: right;
 }
@@ -392,8 +396,8 @@ th:nth-child(7) {
 .comment {
   padding-top: 10.5pt;
   text-align: justify;
-  orphans: 1;
   widows: 1;
+  orphans: 1;
 }
 
 .half {
@@ -423,23 +427,13 @@ th:nth-child(7) {
 
 /* On every page. It comes last, so its text does too. */
 footer {
-  --end: 45.2pt;
-
   position: fixed;
   right: 0;
   bottom: 0;
   left: 0;
-  padding-bottom: var(--end);
+  padding-bottom: var(--end, 45.2pt);
   font-size: 7.97pt;
   line-height: 9.56pt;
-}
-
-footer.tall {
-  --end: 36.45pt;
-}
-
-footer.earlier {
-  --end: 40.85pt;
 }
 
 .service {
@@ -466,7 +460,7 @@ footer.earlier {
 .service img {
   position: absolute;
   right: 2pt;
-  bottom: calc(var(--end) + 1.6pt);
+  bottom: calc(var(--end, 45.2pt) + 1.6pt);
   width: 113.4pt;
   height: 15.8pt;
   object-fit: contain;

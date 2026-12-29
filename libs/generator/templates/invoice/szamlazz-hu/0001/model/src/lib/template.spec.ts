@@ -184,8 +184,20 @@ describe('texts', () => {
 
   it('takes the first letter of the seller, as a reader counts letters', () => {
     expect(present({ sellerName: ' brightwater' })).toMatchObject({ values: { initial: 'B' } });
-    expect(present({ sellerName: '𝔅rightwater' })).toMatchObject({ values: { initial: '𝔅' } });
+    expect(present({ sellerName: '𝔅 Garden' })).toMatchObject({ values: { initial: '𝔅' } });
     expect(present({})).toMatchObject({ values: { initial: '' } });
+  });
+
+  it('marks the numbers with hyphens of the bank account, which stay whole', () => {
+    expect(present({ bankAccount: ' EX00 00000000-00000014' })).toMatchObject({
+      values: {
+        bankAccountParts: [
+          { text: 'EX00', isNumber: false },
+          { text: ' ', isNumber: false },
+          { text: '00000000-00000014', isNumber: true },
+        ],
+      },
+    });
   });
 
   it('splits the comment into paragraphs and keeps the empty lines between them', () => {

@@ -36,7 +36,7 @@
               {%- if bankName == blank %}
               <p></p>
               {%- endif %}
-              <p><b>Account number:</b>{% for word in bankAccountWords %} <span class="word">{{ word }}</span>{% endfor %}</p>
+              <p><b>Account number:</b> {% for part in bankAccountParts %}{% if part.isNumber %}<span class="whole">{{ part.text }}</span>{% else %}{{ part.text }}{% endif %}{% endfor %}</p>
               {%- endif %}
             </div>
           </div>
@@ -130,7 +130,7 @@
                 <td><span>{{ gross }}</span></td>
               </tr>
               {%- if vatGroups.size > 0 %}
-              <tr>
+              <tr class="wide">
                 <td colspan="6">
                   <dl class="groups{% if vatGroups.size > 1 %} several{% endif %}">
                     {%- for group in vatGroups %}
@@ -141,7 +141,7 @@
                 <td></td>
               </tr>
               {%- endif %}
-              <tr>
+              <tr class="wide">
                 <td colspan="7">
                   <div class="total">
                     <p>Total:</p>
