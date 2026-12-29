@@ -1,0 +1,53 @@
+{
+  "template": "invoice/billingo/0003",
+  "currency": "HUF",
+  "documentNumber": "RP-2029-51",
+  "sellerName": "Riverside Paddles",
+  "sellerAddress": "Sample City\n14 Example Street\n00014\nExampleland",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerEuVatNumber": "EX00000014",
+  "bankAccount": "00000000-00000014",
+  "iban": "EX00000000000014",
+  "bankName": "Example Bank (fictional)",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerAddress": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+  "customerTaxNumber": "00000200-0-00",
+  "issueDate": "2029-06-05",
+  "fulfilmentDate": "2029-06-01",
+  "dueDate": "2029-06-27",
+  "paymentMethod": "Bank transfer",
+  "items": [
+    {
+      "description": "Hammock for two",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "43801.67",
+      "vatRate": "20"
+    },
+    {
+      "description": "Garden lantern",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "2868.33",
+      "vatRate": "20"
+    },
+    {
+      "description": "Rope, by the metre",
+      "quantity": "7.5",
+      "unit": "m",
+      "unitCost": "571.5",
+      "vatRate": "20"
+    },
+    {
+      "description": "Price cut for a torn box",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "-1986.17",
+      "vatRate": "20"
+    }
+  ],
+  "comment": "Hang it at least a metre from the wall.",
+  "legalNote": "Whoever finds a mistake in this document may keep it.",
+  "serviceNote": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers.",
+  "serviceLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATgAAABPAQMAAABF4UvkAAAABlBMVEX///+Kiop1YVfXAAAA6UlEQVR42uWWMRLCIBBFHyQFJYW9jBcRb5aj4U08hoVjLDBOHKPsmu1CleLP4+/uhwAbXKEt8UKUB9gZ8w7GvFP9Po5f191r+jcOZjwPOLJpvZ5kyuuJprwgCKCGF+lF2v14E/GSYHeNv4wz43VAAVfs/DloB3DOW8z99aWrLbTz10M7gApekNyAqvtFpovQDqqClyRyBS9DO6jzAs7uZ04LtIMq91c3y2b1VmUy49XOxP/P0eVdF0S/arm/+DG/dbwk0st5dbLOiAfPrg6tPgv9Tcaykb9uyc2K/k2DjUa8IHsrqt5NG1oPZKaEnCzyXJMAAAAASUVORK5CYII="
+}

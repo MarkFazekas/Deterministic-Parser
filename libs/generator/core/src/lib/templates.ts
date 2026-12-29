@@ -1,6 +1,7 @@
 import { alza0001 } from '@generator/invoice-alza-0001-model';
 import { billingo0001 } from '@generator/invoice-billingo-0001-model';
 import { billingo0002 } from '@generator/invoice-billingo-0002-model';
+import { billingo0003 } from '@generator/invoice-billingo-0003-model';
 import { billsoft0001 } from '@generator/invoice-billsoft-0001-model';
 import { billzone0001 } from '@generator/invoice-billzone-0001-model';
 import { digistore240001 } from '@generator/invoice-digistore24-0001-model';
@@ -33,6 +34,7 @@ export const templates: readonly Template[] = [
   alza0001,
   billingo0001,
   billingo0002,
+  billingo0003,
   billsoft0001,
   billzone0001,
   digistore240001,

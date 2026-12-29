@@ -13,7 +13,7 @@
       <gen-input-field [label]="labels.iban" [field]="form().iban" />
       <gen-input-field [label]="labels.bankName" [field]="form().bankName" />
       <gen-input-field [label]="labels.bankCode" [field]="form().bankCode" />
-      <gen-logo-field hint="Prints at the top right of every page." [field]="form().logo" />
+      <gen-logo-field [hint]="logoHint()" [field]="form().logo" />
     </div>
   </div>
 </section>

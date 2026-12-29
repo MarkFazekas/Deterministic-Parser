@@ -1,0 +1,371 @@
+/* All lengths are in pt, measured in originals of 2023 and 2024. */
+
+/* The bottom margin only holds the page number, which the margin box lifts into the footer. */
+@page {
+  size: a4;
+  margin: 27.75pt 36pt 6pt; /* Whole pixels, 0.75pt each. With fractions, pages can drift. */
+
+  @bottom-left {
+    height: 8.4pt;
+    padding-left: 2.4pt;
+    margin-top: -57.2pt;
+    font:
+      700 6pt/8.4pt 'DejaVu Sans',
+      sans-serif;
+    font-kerning: none;
+    vertical-align: top;
+    color: #000;
+    white-space: nowrap;
+    content: counter(page) '/' counter(pages) ' PAGE';
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+.pages,
+footer {
+  font:
+    9pt/12pt 'DejaVu Sans',
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+p {
+  white-space: pre-wrap;
+}
+
+table {
+  border-spacing: 0;
+}
+
+/* The small labels. */
+b,
+th {
+  font-size: 6pt;
+  font-weight: 400;
+  line-height: 7.2pt;
+  color: #5aafca;
+}
+
+h2 {
+  font-size: 7.2pt;
+  line-height: 8.4pt;
+  color: #666;
+  break-after: avoid; /* A heading stays with its text. */
+}
+
+/* Every line is 0.6pt thick in the original, and one pixel here, because a browser prints no thinner border. */
+
+/* The heads and feet of a table are repeated on each page. This one gives every page the title, and keeps the space of
+   the footer free. */
+.pages {
+  width: 522.7pt;
+  table-layout: fixed;
+}
+
+.pages > tfoot td {
+  height: 70.5pt;
+}
+
+header {
+  min-height: 85.5pt;
+  padding: 36.1pt 0 6pt;
+  border-bottom: 0.75pt solid #c0e6ef;
+}
+
+/* A logo moves the title to the right half. */
+header:has(img) {
+  display: grid;
+  grid-template-columns: 270.1pt 1fr;
+  align-items: start;
+  padding-top: 0;
+}
+
+header img {
+  max-width: 180pt;
+  height: 60.6pt;
+  object-fit: contain;
+  object-position: left top;
+}
+
+img + div {
+  padding-top: 37.2pt;
+}
+
+h1,
+.number {
+  font-size: 13.2pt;
+  line-height: 16.8pt;
+}
+
+.number {
+  color: #666;
+}
+
+/* The space below the title is repeated here and not in the head, because Chromium repeats only the head of a table
+   that is lower than a quarter of the page. */
+main {
+  padding-top: 9pt;
+  box-decoration-break: clone;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+.parties {
+  display: grid;
+  grid-template-columns: 268.3pt 1fr;
+  align-items: start;
+  padding: 2.95pt 0 9pt;
+}
+
+.parties > div {
+  padding: 0 10pt 0 2.4pt;
+}
+
+.name {
+  margin-top: 3.15pt;
+  font-size: 12pt;
+  font-weight: 700;
+  line-height: 14.4pt;
+  break-after: avoid;
+}
+
+.address {
+  font-size: 8.4pt;
+}
+
+.name + .address {
+  margin-top: 1.85pt;
+}
+
+.numbers {
+  margin-top: 5.1pt;
+  font-size: 8.4pt;
+  line-height: 12.6pt;
+  color: #818285;
+}
+
+.dates {
+  display: grid;
+  grid-template-columns: 138.6pt 122.5pt 138.6pt 1fr;
+  min-height: 36pt;
+  padding: 8.72pt 0 7.1pt;
+  font-size: 8.4pt;
+  color: #1885b2;
+  background: #d7eff4;
+  break-after: avoid;
+  break-inside: avoid;
+}
+
+.dates > div {
+  padding: 0 2pt 0 8.4pt;
+}
+
+.dates b {
+  display: block;
+  margin-bottom: 0.97pt;
+}
+
+.payment p + p {
+  font-weight: 700;
+}
+
+/* Like the original, the table shares its width by the longest text of each column. */
+.items {
+  width: 100%;
+}
+
+.cells :is(th, td) {
+  padding: 6.36pt 5.4pt 6.74pt;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 0.75pt solid #c0e6ef;
+}
+
+.cells th {
+  padding: 6.92pt 5pt 6.88pt 5.8pt;
+  font-weight: 700;
+}
+
+.cells :is(th, td):first-child {
+  padding-left: 2.4pt;
+  text-align: left;
+}
+
+.cells :is(th, td):last-child {
+  padding-right: 2.4pt;
+  padding-left: 6pt;
+}
+
+.cells td:first-child {
+  white-space: pre-wrap;
+}
+
+.cells td:is(:nth-child(3), :nth-child(4), :nth-child(5)) {
+  color: #666;
+}
+
+/* A number stays on one line up to these widths, which together leave some room for the names. */
+.cells td span {
+  display: inline-block;
+  width: max-content;
+  max-width: 84pt;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.cells td:nth-child(2) span {
+  max-width: 64pt;
+}
+
+.cells td:nth-child(5) span {
+  max-width: 34pt;
+}
+
+/* An item stays with its note. Only one taller than a page is split. */
+.cells {
+  break-inside: avoid;
+}
+
+.noted tr:first-child > td {
+  border-bottom: 0;
+}
+
+/* The note reaches into the space below its item. */
+.cells .note td {
+  padding: 0 2.4pt 7.3pt;
+  font-size: 7.2pt;
+  line-height: 10.8pt;
+  color: #666;
+}
+
+.note p {
+  margin-top: -6.1pt;
+}
+
+/* The totals stay together, and never stand on a page without an item. They are the last row of the table, because
+   Chromium does not keep a block after a table with its last row. */
+.sums {
+  break-before: avoid;
+  break-inside: avoid;
+}
+
+/* Without a width of its own, this row does not change those of the columns. */
+.sums div {
+  contain: inline-size;
+}
+
+.totals {
+  width: 261pt;
+  margin: 28.65pt 0 0 auto;
+  table-layout: fixed;
+}
+
+.totals :is(th, td) {
+  padding: 6.54pt 5.5pt 7.71pt;
+  font-size: 8.4pt;
+  vertical-align: top;
+  color: #818285;
+  text-align: right;
+  border-top: 0.75pt solid #c0e6ef;
+}
+
+.totals th {
+  width: 135pt;
+  padding: 10.37pt 5.35pt 0;
+  font-size: 6pt;
+  color: #5aafca;
+}
+
+.totals .due :is(th, td) {
+  background: #d7eff4;
+  border-top: 0;
+}
+
+.due th {
+  padding-top: 11.12pt;
+}
+
+.totals .due td {
+  padding-top: 6.42pt;
+  padding-bottom: 4.38pt;
+  font-size: 14.4pt;
+  line-height: 16.8pt;
+  color: #1885b2;
+}
+
+.comment {
+  padding: 8.76pt 2.4pt 0;
+  margin-top: 16.8pt;
+  border-top: 0.75pt solid #c0e6ef;
+}
+
+.comment h2 {
+  margin-bottom: 1.8pt;
+}
+
+.comment p {
+  font-size: 7.2pt;
+  line-height: 10.8pt;
+  color: #666;
+  widows: 1;
+  orphans: 1;
+}
+
+.comment .stamp {
+  width: max-content;
+  padding: 0 7pt;
+  margin: 7.7pt 0 0 0.35pt;
+  font-size: 10.2pt;
+  font-weight: 700;
+  line-height: 12.2pt;
+  color: #dd271d;
+  border: 2.25pt double #dd271d;
+  border-radius: 2.4pt;
+  transform: rotate(-15deg);
+  break-before: avoid;
+  break-inside: avoid;
+}
+
+/* On every page, always at the same height. It comes last, so its text does too. */
+footer {
+  position: fixed;
+  top: 743.45pt;
+  left: 0;
+  display: grid;
+  grid-template-columns: 209.4pt 230.4pt 80.5pt;
+  align-items: start;
+  width: 522.7pt;
+  min-height: 36.75pt;
+  padding-left: 2.4pt;
+  font-size: 6pt;
+  line-height: 8.4pt;
+  color: #666;
+  border: solid #c0e6ef;
+  border-width: 0.75pt 0;
+}
+
+.legal {
+  padding: 15.17pt 4pt 7.5pt 0;
+}
+
+.service {
+  padding: 10.37pt 0 7.5pt 8pt;
+  text-align: right;
+}
+
+footer img {
+  width: 72pt;
+  height: 18.6pt;
+  margin: 9.47pt 0 0 6.1pt;
+  object-fit: contain;
+  object-position: right center;
+}
