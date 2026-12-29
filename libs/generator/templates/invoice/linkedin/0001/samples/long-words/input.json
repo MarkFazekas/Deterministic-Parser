@@ -17,7 +17,7 @@
   "customerDetails": "Company0001Company0002Company0003Company0004Company0005Company0006Company0007Company0008Company0009Company0010Company0011Company0012Company0013Company0014Company0015Company0016Company0017Company0018Company0019Company0020Company0021Company0022Company0023Company0024Company0025Company0026Company0027Company0028Company0029Company0030",
   "items": [
     {
-      "description": "https://shop.example.com/product0001product0002product0003product0004product0005product0006product0007product0008product0009product0010product0011product0012product0013product0014product0015product0016product0017product0018product0019product0020product0021product0022product0023product0024product0025product0026product0027product0028product0029product0030",
+      "description": "https://shop.example.com/product0001product0002product0003product0004product0005product0006product0007product0008product0009product0010product0011product0012product0013product0014product0015product0016product0017product0018product0019product0020",
       "unitCost": "95",
       "quantity": "7.5"
     },
