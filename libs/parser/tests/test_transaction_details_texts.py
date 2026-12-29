@@ -20,7 +20,7 @@ def test_known_label_in_a_text(line: str) -> None:
     assert is_left(line, replace(SHORT, memo=("Two tiles", line)))
 
 
-@pytest.mark.parametrize("state", ["Not confirmed", "Not Confirmed 7", "Confirmed\nPaid", "CONFIRMED"])
+@pytest.mark.parametrize("state", ["Not confirmed", "Not Confirmed 7", "Confirmed\nPaid", "ConfirmedPaid", "CONFIRMED"])
 def test_other_state_of_the_address(state: str) -> None:
     lines = state.split("\n")
     changed = vary(address=("Sam Placeholder", *lines))

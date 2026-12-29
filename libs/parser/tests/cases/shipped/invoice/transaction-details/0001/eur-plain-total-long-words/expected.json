@@ -1,5 +1,6 @@
 {
-  "status": "complete",
+  "comment": "The status is not exactly \"Completed\", the only wording that is known for a payment that went through. Another one, such as \"Completed and reversed\", could mean that it did not, so the label and the lines of the status are leftovers.",
+  "status": "incomplete",
   "schema_version": {
     "document_type": "invoice",
     "name": "transaction-details",
@@ -15,7 +16,6 @@
     "transaction_type": "CheckoutWithAnUnusuallyLong\nNameOfItsKind",
     "transaction_id": "00EXAMPLE0000000500EXAM\nPLE00000005",
     "gross_amount": "-1109586180368.78",
-    "transaction_status": "CompletedAfterAnAddit\nionalCheck",
     "billing_address": "NorthfieldTestIndustriesAndPartnersWorldwideIncorporatedWithAnExceptionallyLongNameThatDoesNotFitOnOneLineOfThisPageAtAll\nTest Springs",
     "billing_address_status": "Confirmed",
     "activities": [
@@ -69,6 +69,21 @@
     {
       "code": "amounts_do_not_add_up",
       "message": "No line of the transaction activity has the gross amount of the page."
+    }
+  ],
+  "is_partial": true,
+  "leftovers": [
+    {
+      "text": "Transaction status",
+      "page": 1
+    },
+    {
+      "text": "CompletedAfterAnAddit",
+      "page": 1
+    },
+    {
+      "text": "ionalCheck",
+      "page": 1
     }
   ]
 }

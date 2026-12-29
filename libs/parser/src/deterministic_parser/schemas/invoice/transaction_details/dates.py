@@ -6,10 +6,11 @@ from datetime import date, time
 from deterministic_parser.schemas.dates import MONTHS, make_date
 
 MONTH = "|".join(MONTHS)
-# The page prints the whole name of the month beside the time, and its first three letters in the activity.
-FULL_DATE = re.compile(rf"(?P<day>[0-9]{{2}}) (?P<month>{MONTH}) (?P<year>[0-9]{{4}})")
+# A line can end inside the date and inside the time. The page prints the whole name of the month beside the time, and
+# its first three letters in the activity.
+FULL_DATE = re.compile(rf"(?P<day>[0-9]{{2}})\s(?P<month>{MONTH})\s(?P<year>[0-9]{{4}})")
 SHORT_DATE = re.compile("(?P<day>[0-9]{2}) (?P<month>[A-Z][a-z]{2}) (?P<year>[0-9]{4})")
-TIME = re.compile("(?P<hour>[1-9]|1[0-2]):(?P<minute>[0-5][0-9]):(?P<second>[0-5][0-9]) (?P<half>[AP])M")
+TIME = re.compile(r"(?P<hour>[1-9]|1[0-2]):(?P<minute>[0-5][0-9]):(?P<second>[0-5][0-9])\s(?P<half>[AP])M")
 # Such as "PST", or a name such as "Example Standard Time". A stray word is none.
 ZONE = re.compile(r"[A-Z]{1,4}T|UTC|(?:[A-Z][a-z]+\s)+Time")
 HALF_DAY = 12

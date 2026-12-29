@@ -3,32 +3,36 @@
 from itertools import pairwise
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import BELOW_HEADING, SMALL_SIZE
-
 if TYPE_CHECKING:
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import Frame, Lines
+    from deterministic_parser.schemas.invoice.transaction_details.design import Block
+    from deterministic_parser.schemas.invoice.transaction_details.frame import Frame, Lines
+    from deterministic_parser.schemas.invoice.transaction_details.parts import Section
 
 # The narrowest gap between two words, as a part of the font size.
 WORD_GAP = 0.2
 
 
-def is_block(frame: Frame, lines: Lines) -> bool:
-    """Tells whether these are the lines of one small text at the left edge."""
-    are_lines = frame.are_texts(lines, SMALL_SIZE, frame.left)
+def is_block(frame: Frame, lines: Lines, form: Block | None = None) -> bool:
+    """Tells whether these are the lines of one text. Without a form, it is a small text at the left edge."""
+    form = form or frame.design.text
+    left = frame.left + form.indent * frame.unit
+    are_lines = frame.are_texts(lines, form.size, left)
     return are_lines and frame.are_connected(lines)
 
 
-def is_between(frame: Frame, heading: Text, lines: Lines, below: Text | None) -> bool:
-    """Tells whether the lines are one small text that fills the space between two headings."""
-    if not lines or not is_block(frame, lines):
+def is_between(frame: Frame, section: Section, form: Block | None = None) -> bool:
+    """Tells whether the lines of a section are one text that fills the space between two headings."""
+    heading, lines, below = section
+    form = form or frame.design.text
+    if not lines or not is_block(frame, lines, form):
         return False
     first, last = lines[0], lines[-1]
-    is_near = frame.follows(heading, first, BELOW_HEADING)
+    is_near = frame.follows(heading, first, form.first)
     if heading.page != first.page:
-        _, longest = BELOW_HEADING
+        _, longest = form.first
         is_near = frame.goes_on(heading, first, longest)
-    return is_near and frame.precedes(last, below)
+    return is_near and frame.precedes(last, below, form.end)
 
 
 def is_full(frame: Frame, before: Text, after: Text, width: float) -> bool:

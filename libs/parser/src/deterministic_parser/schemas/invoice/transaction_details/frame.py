@@ -3,30 +3,31 @@
 from dataclasses import dataclass
 from itertools import pairwise
 from math import inf
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
+
+from deterministic_parser.schemas.invoice.transaction_details.design import SMALL_LINE
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Text
+    from deterministic_parser.schemas.invoice.transaction_details.design import Design, Range
     from deterministic_parser.schemas.text_flow import TextFlow
 
     Lines = Sequence[Text]
-    # The smallest and the largest distance, from the top of one line to that of another one.
-    Range = tuple[float, float]
 
-# All lengths are in points at the usual scale, at which the labels of the fields have the size 7.
-SMALL_SIZE = 7
+# All lengths are in points at the usual scale. This is the size of the texts in the tables.
 USUAL_SIZE = 9
-HEADING_SIZE = 12
-TITLE_SIZE = 14
 SAME_SIZE = 0.2
 TOLERANCE = 1
-SMALL_LINE = 12
 SAME_LINE = 0.8
-# From a heading to the first line of a small text, and from its last line to the next heading.
-BELOW_HEADING = (22, 25.5)
-ABOVE_HEADING = (14, 18)
+
+
+class Edges(NamedTuple):
+    """The left and the right edge of something."""
+
+    left: float
+    right: float
 
 
 @dataclass(frozen=True, slots=True)
@@ -37,6 +38,9 @@ class Frame:
     right: float
     unit: float
     flow: TextFlow
+    design: Design
+    # The edges of the texts in the tables.
+    table: Edges
 
     @property
     def width(self) -> float:
@@ -74,11 +78,14 @@ class Frame:
         shortest, longest = distances
         return shortest <= self.measure(before, after) <= longest
 
-    def precedes(self, last: Text, below: Text | None, distances: Range = ABOVE_HEADING) -> bool:
-        """Tells whether the next part stands where it must if nothing comes between, such as a stray text."""
+    def precedes(self, last: Text, below: Text | None, distances: Range | None = None) -> bool:
+        """Tells whether the next part stands where it must if nothing comes between, such as a stray text.
+
+        Without distances, a heading is expected below a small text.
+        """
         if below is None or below.page != last.page:
             return True
-        return self.follows(last, below, distances)
+        return self.follows(last, below, distances or self.design.text.end)
 
     def goes_on(self, before: Text, after: Text, distance: float = SMALL_LINE) -> bool:
         """Tells whether a line belongs to the text of the one before it, also at the top of the next page."""

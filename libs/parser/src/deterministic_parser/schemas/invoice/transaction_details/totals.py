@@ -1,33 +1,31 @@
 """Reads the details of the amount, in which a row can be missing."""
 
 import re
+from functools import partial
 from itertools import pairwise
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schemas.invoice.transaction_details.v0001 import cells, labels
-from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import SAME_SIZE, USUAL_SIZE
-from deterministic_parser.schemas.invoice.transaction_details.v0001.texts import squash
+from deterministic_parser.schemas.invoice.transaction_details import cells, labels
+from deterministic_parser.schemas.invoice.transaction_details.frame import SAME_SIZE, USUAL_SIZE
+from deterministic_parser.schemas.invoice.transaction_details.texts import squash
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
     from decimal import Decimal
 
     from deterministic_parser.schema import Label, Text
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.amounts import Currency
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import Lines
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.parts import Section, Sheet
+    from deterministic_parser.schemas.invoice.transaction_details.amounts import Currency
+    from deterministic_parser.schemas.invoice.transaction_details.frame import Lines
+    from deterministic_parser.schemas.invoice.transaction_details.parts import Section, Sheet
 
     Parse = Callable[[str], Decimal | None]
 
-# All lengths are in points at the usual scale, from the top of one row to that of the next one.
-FIRST_ROW = (15.5, 18.5)
-NEXT_ROW = (15, 17.3)
 SERVICE = "service_amount"
 FEE = "transaction_fee"
 NET = "net_amount"
-# The name of the payment provider stands in front of it.
-FEE_LABEL = r"(?:^|(?<=\s))Transaction Fee$"
+# The name of the payment provider stands in front of it, which has only letters and a few signs.
+FEE_LABEL = re.compile(r"(?:[^\W\d_](?:[^\W\d_]|[ .&'-])*\s)?Transaction Fee")
 ROWS: Mapping[Label, str] = MappingProxyType(
     {
         labels.PURCHASE_TOTAL: "purchase_total",
@@ -59,8 +57,8 @@ BELOW_SERVICE = frozenset((FEE, NET))
 class Totals:
     """Reads the rows, and keeps the amounts to check whether they add up."""
 
-    def __init__(self, sheet: Sheet, currency: Currency, service: str) -> None:
-        """Takes the text of the note. If there is no order, the first row has it as its name."""
+    def __init__(self, sheet: Sheet, currency: Currency, parse_purchase: Parse, service: str = "") -> None:
+        """Takes the text of the note, if the page can have one. Without an order, the first row has it as its name."""
         self.amounts: dict[str, Decimal] = {}
         # Below it stand the other texts of the section.
         self.last_row: Text | None = None
@@ -69,7 +67,7 @@ class Totals:
         self._service = service
         self._parse_paid = currency.parse_paid
         self._parse_others: Mapping[str, Parse] = {
-            "purchase_total": currency.parse_purchase,
+            "purchase_total": parse_purchase,
             "discount": currency.parse_positive,
             FEE: currency.parse,
         }
@@ -80,14 +78,15 @@ class Totals:
         table = cells.find_table(self._document, rows, labels.AMOUNT_COLUMNS)
         if table:
             self._document.label(section.heading, labels.AMOUNTS)
-            distances = FIRST_ROW
+            tables = self._frame.design.tables
+            distances = tables.first_row
             above = [table.header[0]]
             for page in table.pages:
                 above.extend(page)
             for before, row in pairwise(above):
                 if self._frame.precedes(before, row, distances):
                     self._read_row(row)
-                distances = NEXT_ROW
+                distances = tables.next_row
             self.last_row = above[-1]
         return [line for line in section.lines if line not in rows]
 
@@ -97,13 +96,14 @@ class Totals:
 
     def _read_row(self, row: Text) -> None:
         label, *amounts = row.cells
-        is_label = self._frame.is_line(label, USUAL_SIZE)
+        edges = self._frame.table
+        is_label = cells.is_cell(self._frame, [label], edges.left)
         if len(amounts) != 1 or not is_label:
             return
-        name = self._find_name(label.text)
+        name = self._find_name(label)
         parse = self._parse_others.get(name, self._parse_paid)
         amount = parse(amounts[0].text)
-        is_amount = cells.is_amount(self._frame, amounts[0], self._frame.right)
+        is_amount = cells.is_amount(self._frame, amounts[0], edges.right)
         if amount is None or not is_amount or not self._can_follow(name):
             return
         if name == SERVICE:
@@ -115,15 +115,16 @@ class Totals:
         self._document.data.read(name, amounts[0], convert=parse)
         self.amounts[name] = amount
 
-    def _find_name(self, label: str) -> str:
+    def _find_name(self, label: Text) -> str:
         """Returns the field of a row, or nothing for an unknown one."""
         for row, name in ROWS.items():
-            if row.is_known(label):
+            if row.is_known(label.text):
                 return name
-        if re.search(FEE_LABEL, label) and not labels.tells_of_return(label):
+        if _is_fee(label):
             return FEE
-        is_service = bool(self._service) and squash(label) == self._service
-        return SERVICE if is_service else ""
+        if self._service and squash(label.text) == self._service:
+            return SERVICE
+        return ""
 
     def _can_follow(self, name: str) -> bool:
         """Tells whether a row is known and can stand below those that are read already."""
@@ -136,3 +137,12 @@ class Totals:
         for label in ROWS:
             if label.is_known(text.text):
                 self._document.label(text, label)
+
+
+def _is_fee(label: Text) -> bool:
+    """Tells whether a row is the fee, and has nothing but a name in front of it."""
+    text = label.text
+    if FEE_LABEL.fullmatch(text) is None or labels.tells_of_return(text):
+        return False
+    has_known = partial(label.find_words, any_case=True)
+    return not any(map(has_known, labels.LABELS))

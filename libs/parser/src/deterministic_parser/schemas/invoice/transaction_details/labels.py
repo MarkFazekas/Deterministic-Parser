@@ -107,20 +107,20 @@ CLEAR_LABELS = (
     HELP,
 )
 USUAL_LABELS = (NOTE, DATE, REASON, MEMO, QUANTITY, PRICE, SUBTOTAL, DISCOUNT_ROW)
-LABELS = (
-    PAGE_TITLE,
-    *CLEAR_LABELS,
-    *USUAL_LABELS,
-    ACTIVITY_TYPE,
-    DETAILS_COLUMN,
-    AMOUNT_NAME,
-    GROSS_ROW,
-    NET_ROW,
-)
+# Single words that count as labels only if nothing else stands beside them, and the rest of the rows.
+TABLE_LABELS = (ACTIVITY_TYPE, DETAILS_COLUMN, AMOUNT_NAME, GROSS_ROW, NET_ROW)
+LABELS = (PAGE_TITLE, *CLEAR_LABELS, *USUAL_LABELS, *TABLE_LABELS)
 # What happened to a payment. No page that proves how a refund is printed is known, so it must not look like a payment.
 RETURNED = re.compile(
     r"(?i)refund|revers|return|charge\s?back|dispute|cancel|denied|decline|fail|pending|unpaid|\bpaid\b|"
-    r"\bvoid|expired|\bhold\b|received|conversion|convert"
+    r"\bvoid|expired|\bhold\b|received|conversion|convert|reimburse|money\s?back|\bblock(?:ed)?\b|reject|"
+    r"\bnot\s+(?:yet\s+)?(?:complete|verified|confirmed|processed|accepted)"
+)
+# A line that has nothing but such a state. A name or a street can start like one, as in "Pending Lane 5".
+STATE = re.compile(
+    r"(?i)(?:(?:not|partially|fully|on|payment)\s+)*"
+    "(?:refunded|reimbursed|reversed|returned|disputed|canceled|cancelled|denied|declined|rejected|blocked|failed|"
+    "pending|unpaid|paid|voided|expired|hold|received|converted|completed|(?:un)?verified)"
 )
 
 
@@ -133,5 +133,9 @@ def are_known(texts: Sequence[Text], labels: Sequence[Label]) -> bool:
 
 
 def tells_of_return(text: str) -> bool:
-    """Tells whether a text says that a payment came back, did not go through or was converted."""
-    return RETURNED.search(text) is not None
+    """Tells whether a text says that a payment came back, did not go through or was converted.
+
+    A line can end behind a word or, if the word is too long, inside it.
+    """
+    versions = (text.replace("\n", " "), text.replace("\n", ""))
+    return any(map(RETURNED.search, versions))
