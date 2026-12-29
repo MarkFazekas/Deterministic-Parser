@@ -1,3 +1,5 @@
+// cspell:ignore FFFD -- the number of a character
+
 import { execFileSync } from 'node:child_process';
 
 /** Runs Git in a folder and returns its output. Its messages go to the terminal. */
