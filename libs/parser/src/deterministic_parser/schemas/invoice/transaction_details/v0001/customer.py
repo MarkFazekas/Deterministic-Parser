@@ -4,6 +4,7 @@ import re
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.free_text import read_free_text
 from deterministic_parser.schemas.invoice.transaction_details.v0001 import blocks, labels
 from deterministic_parser.schemas.invoice.transaction_details.v0001.contacts import is_contact
 from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import (
@@ -11,7 +12,7 @@ from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import
     BELOW_HEADING,
     SMALL_SIZE,
 )
-from deterministic_parser.schemas.invoice.transaction_details.v0001.texts import has_label, read_block
+from deterministic_parser.schemas.invoice.transaction_details.v0001.texts import has_label
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Text
@@ -136,7 +137,7 @@ def _read_receiver(sheet: Sheet, heading: Text, lines: Lines) -> None:
     label, name, *contacts = lines
     if not labels.CONTACT.is_known(label.text):
         return
-    if read_block(sheet.document, "receiver", [name]):
+    if read_free_text(sheet.document, "receiver", [name], clear=labels.CLEAR_LABELS):
         sheet.document.label(heading, labels.CUSTOMER)
         sheet.document.label(label, labels.CONTACT)
         sheet.document.data.read("receiver_contact", *contacts)

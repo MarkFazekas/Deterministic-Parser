@@ -2,7 +2,7 @@
 
 Each of these gave a wrong complete result in a real schema. Carry each over to every place of the new layout where it fits, not only to that of the example. An attack fails, as it should, when the text becomes a leftover, or a warning where the [guide](../../../libs/parser/src/deterministic_parser/schemas/README.md) asks for one.
 
-Write a module that makes PDFs of the layout, as [`made_orders.py`](../../../libs/parser/tests/made_orders.py) does for its own. Start with a scan, which finds most of the defects: `uv run python libs/parser/tests/strays.py <made-up PDF>` puts a stray word and a stray number at a grid of places over each page, and lists where the parse stays complete, with the fields that changed. A place in a free text, such as an address, may be listed; every other one is a defect.
+Write a module that makes PDFs of the layout, as [`made_orders.py`](../../../libs/parser/tests/made_orders.py) does for its own. Start with a scan, which finds most of the defects: `uv run python libs/parser/tests/strays.py <made-up PDF> --across 150 --down 48` puts a stray word and a stray number at a grid of places over each page, and lists where the parse stays complete, with the fields that changed. Make the grid finer when nothing is left to repair; the default one takes many minutes. A place in a free text, such as an address, may be listed; every other one is a defect.
 
 ## Places
 
