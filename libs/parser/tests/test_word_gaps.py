@@ -20,6 +20,12 @@ def draw(shown: bytes, spacing: bytes = b"") -> bytes:
 DRAWN_APART = draw(b"(Due:)") + b" BT /F1 10 Tf 50 700 Td (Next ) Tj 21.72 42 Td (5) Tj ET"
 
 
+def draw_around(space: bytes) -> bytes:
+    """Draws two texts 0.09 of the font size apart, with a space between them that is placed or drawn otherwise."""
+    # The first text ends at 57.78.
+    return b"BT /F1 10 Tf 50 742 Td (in) Tj ET BT %b ( ) Tj ET BT /F1 10 Tf 58.68 742 Td (to) Tj ET" % space
+
+
 @pytest.mark.parametrize(
     ("drawing", "expected"),
     [
@@ -38,6 +44,11 @@ DRAWN_APART = draw(b"(Due:)") + b" BT /F1 10 Tf 50 700 Td (Next ) Tj 21.72 42 Td
         (draw(b"(12 ) 238 (34)"), "1234"),
         (draw(b"(12 ) 300 (34)"), "1234"),
         (DRAWN_APART, "Due:5\nNext"),
+        (draw(b"(12 ) 188 (34)"), "1234"),
+        (draw_around(b"/F1 10 Tf 57.78 742 Td"), "in to"),
+        (draw_around(b"/F1 10 Tf 107.78 742 Td"), "into"),
+        (draw_around(b"/F1 10 Tf 57.78 700 Td"), "into"),
+        (draw_around(b"/F1 50 Tf 57.78 742 Td"), "into"),
     ],
     ids=[
         "narrow",
@@ -53,6 +64,11 @@ DRAWN_APART = draw(b"(Due:)") + b" BT /F1 10 Tf 50 700 Td (Next ) Tj 21.72 42 Td
         "space over nearly the whole gap",
         "space under the next letter",
         "space that belongs to another text",
+        "space in a number",
+        "space of its own",
+        "space far away",
+        "space on another line",
+        "space of a large font",
     ],
 )
 def test_words_are_apart_and_letters_are_not(make_library: MakeLibrary, drawing: bytes, expected: str) -> None:

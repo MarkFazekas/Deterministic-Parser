@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 SAME_LINE = 0.4
 # Letters that are spaced out inside a word are up to 0.138 apart in real documents, and words can be only 0.141 apart.
 WORD_GAP = 0.14
-# Where a space is drawn between them. The numbers of two cells that touch may have one there too.
+# Where a space is drawn between them. Cells that touch may have one there too.
 DRAWN_GAP = 0.05
 # A wider gap is one between two texts; three spaces are narrower.
 CELL_GAP = 1.0
@@ -81,9 +81,14 @@ class PageLayout:
         return [part + gap for part, gap in pairs]
 
     def _has_space(self, before: int, after: int) -> bool:
-        """Tells whether two characters were drawn one after the other, with a space between them."""
+        """Tells whether two characters were drawn one after the other, with a space between them.
+
+        Not between digits, because a number that is wrongly taken apart is worse than two that are not.
+        """
         is_next = self._drawn[after] == self._drawn[before] + 1
-        return is_next and bool(self.characters.follows_space[after])
+        texts = self.characters.texts
+        is_number = texts[before].isdigit() and texts[after].isdigit()
+        return is_next and not is_number and bool(self.characters.follows_space[after])
 
     def _measure_gap(self, before: int, after: int) -> float:
         characters = self.characters
