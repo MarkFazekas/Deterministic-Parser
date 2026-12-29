@@ -1,0 +1,29 @@
+{
+  "name": "invoice-nav-online-0001-page",
+  "$schema": "../../../../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/generator/templates/invoice/nav-online/0001/page/src",
+  "projectType": "library",
+  "prefix": "gen",
+  "tags": ["type:page", "template:invoice/nav-online/0001"],
+  "targets": {
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "cache": true,
+      "inputs": ["default", "^default", "{workspaceRoot}/apps/generator-ui/project.json"],
+      "options": {
+        "buildTarget": "generator-ui:build:development",
+        "tsConfig": "{projectRoot}/tsconfig.spec.json",
+        "watch": false,
+        "coverage": true,
+        "coverageInclude": ["{projectRoot}/src/**/*.ts"],
+        "coverageThresholds": { "statements": 95, "branches": 95, "functions": 95, "lines": 95 }
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["ngc -p {projectRoot}/tsconfig.lib.json", "ngc -p {projectRoot}/tsconfig.spec.json"]
+      }
+    }
+  }
+}

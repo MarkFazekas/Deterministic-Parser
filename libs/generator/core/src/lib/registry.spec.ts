@@ -10,6 +10,7 @@ it('lists every template version', () => {
     { documentType: 'invoice', name: 'exotic-india', version: '0001' },
     { documentType: 'invoice', name: 'hotmart', version: '0001' },
     { documentType: 'invoice', name: 'linkedin', version: '0001' },
+    { documentType: 'invoice', name: 'nav-online', version: '0001' },
     { documentType: 'invoice', name: 'purchase-confirmed', version: '0001' },
     { documentType: 'invoice', name: 'rounded-table', version: '0001' },
     { documentType: 'invoice', name: 'shift-network', version: '0001' },

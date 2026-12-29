@@ -1,0 +1,159 @@
+<table class="pages" role="presentation">
+  <thead>
+    <tr>
+      <td>
+        <header>
+          <div>
+            {%- if serviceLogo != blank %}
+            <img src="{{ serviceLogo }}" alt="Logo of the invoicing tool">
+            {%- endif %}
+          </div>
+          <div class="identity">
+            <h1>{{ heading }}</h1>
+            {%- if referenceNumber != blank %}
+            <p><b>Cancelled invoice:</b> {{ referenceNumber }}</p>
+            {%- endif %}
+            {%- if documentNumber != blank %}
+            <p><b>Number:</b> {{ documentNumber }}</p>
+            {%- endif %}
+          </div>
+        </header>
+      </td>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <main>
+          <div class="parties">
+            <div class="party">
+              <p><b>Seller: {{ sellerName }}</b></p>
+              {%- if sellerAddress != blank %}
+              <p>{{ sellerAddress }}</p>
+              {%- endif %}
+              {%- if sellerRows.size > 0 %}
+              <table class="facts{% if isEarlier %} earlier{% endif %}" role="presentation">
+                {%- for row in sellerRows %}
+                <tr>
+                  {%- for cell in row.cells %}
+                  <td{% if row.isWide %} colspan="2"{% endif %}>{% if cell.value != blank %}<b>{{ cell.label }}</b> <span>{{ cell.value }}</span>{% endif %}</td>
+                  {%- endfor %}
+                </tr>
+                {%- endfor %}
+              </table>
+              {%- endif %}
+              <p class="status">{{ sellerStatus }}</p>
+            </div>
+            <div class="party">
+              <p><b>Buyer: {{ customerName }}</b></p>
+              {%- if customerAddress != blank %}
+              <p>{{ customerAddress }}</p>
+              {%- endif %}
+              {%- if customerTaxNumber != blank %}
+              <table class="facts" role="presentation">
+                <tr>
+                  <td><b>Local tax number:</b> <span>{{ customerTaxNumber }}</span></td>
+                </tr>
+              </table>
+              {%- endif %}
+              <p class="status"></p>
+            </div>
+          </div>
+          {%- if paymentMethod != blank or fulfilmentDate != blank or issueDate != blank or dueDate != blank %}
+          <table class="terms" role="presentation">
+            <tr>
+              {%- if paymentMethod != blank %}
+              <td><b>Payment via:</b> {{ paymentMethod }}</td>
+              {%- endif %}
+              {%- if fulfilmentDate != blank %}
+              <td><b>Delivered:</b> {{ fulfilmentDate }}</td>
+              {%- endif %}
+              {%- if issueDate != blank %}
+              <td><b>Issued on:</b> {{ issueDate }}</td>
+              {%- endif %}
+              {%- if dueDate != blank %}
+              <td class="end"><b>Payment due on:</b> {{ dueDate }}</td>
+              {%- endif %}
+            </tr>
+          </table>
+          {%- endif %}
+          <table class="terms last" role="presentation">
+            <tr>
+              <td><b>Currency:</b> {{ currency }}</td>
+              {%- if period != blank %}
+              <td><b>Supplied in period:</b> {{ period }}</td>
+              <td class="end"><b>Settlement/payment by the period</b></td>
+              {%- endif %}
+            </tr>
+          </table>
+          <div class="table">
+            <table class="items">
+              <thead>
+                <tr>
+                  <th scope="col">Item name</th>
+                  <th scope="col">Quantity</th>
+                  <th scope="col">Unit of<br>quantity</th>
+                  <th scope="col">Net<br>unit price /<br>Unit price /<br>Tax base</th>
+                  <th scope="col">VAT rate</th>
+                  <th scope="col">VAT value</th>
+                  <th scope="col">Net amount<br>of row</th>
+                  <th scope="col">Amount /<br>Amount<br>with VAT</th>
+                </tr>
+              </thead>
+              {%- for item in items %}
+              <tbody>
+                <tr>
+                  <td>{{ item.description }}</td>
+                  <td><span>{{ item.quantity }}</span></td>
+                  <td>{{ item.unit }}</td>
+                  <td><span>{{ item.unitCost }}</span></td>
+                  <td><span>{{ item.vatRate }}</span></td>
+                  <td><span>{{ item.vat }}</span></td>
+                  <td><span>{{ item.net }}</span></td>
+                  <td><span>{{ item.gross }}</span></td>
+                </tr>
+                <tr class="details">
+                  <td colspan="8">{{ item.details }}</td>
+                </tr>
+              </tbody>
+              {%- endfor %}
+            </table>
+          </div>
+          <div class="summary">
+            <h2>Invoice summary:</h2>
+            <dl>
+              <div class="line"><dt>Net invoice value</dt><dd>{{ net }}</dd></div>
+              {%- if vatGroups.size > 0 %}
+              <div><dt>VAT rate and VAT value</dt><dd></dd></div>
+              {%- for group in vatGroups %}
+              <div class="group{% if group.name == blank %} line{% endif %}"><dt>{{ group.rate }}</dt><dd>{{ group.vat }}</dd></div>
+              {%- if group.name != blank %}
+              <div class="group line"><dt>{{ group.name }}</dt><dd></dd></div>
+              {%- endif %}
+              {%- endfor %}
+              {%- endif %}
+              <div class="line"><dt>VAT charged in total</dt><dd>{{ vat }}</dd></div>
+              <div class="line"><dt>Gross total of the invoice</dt><dd>{{ gross }}</dd></div>
+            </dl>
+            <div class="payable">
+              <p>Amount payable:</p>
+              <p><b>{{ gross }}</b></p>
+            </div>
+          </div>
+        </main>
+      </td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td>
+        <div class="space" aria-hidden="true">
+          <p>{% if serviceNote != blank %}Made with: {{ serviceNote }}{% endif %}</p>
+        </div>
+      </td>
+    </tr>
+  </tfoot>
+</table>
+<footer>
+  <p>{% if serviceNote != blank %}Made with: {{ serviceNote }}{% endif %}</p>
+</footer>

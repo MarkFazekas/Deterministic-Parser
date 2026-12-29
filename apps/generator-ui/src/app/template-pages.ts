@@ -53,6 +53,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-linkedin-0001-page');
     return library.linkedinForm;
   },
+  'invoice/nav-online/0001': async () => {
+    const library = await import('@generator/invoice-nav-online-0001-page');
+    return library.navOnlineForm;
+  },
   'invoice/purchase-confirmed/0001': async () => {
     const library = await import('@generator/invoice-purchase-confirmed-0001-page');
     return library.purchaseConfirmedForm;
