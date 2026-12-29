@@ -1,0 +1,376 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billingo",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Electronic invoice",
+    "kind": "invoice",
+    "invoice_number": "RP-2028-387",
+    "seller_name": "Riverside Paddles",
+    "seller_address": "Sample City\n14 Example Street\n00014\nExampleland",
+    "seller_tax_number": "00000014-0-00",
+    "seller_registration_number": "00-00-000014",
+    "bank_account": "00000000-00000014",
+    "iban": "EX00000000000014",
+    "bank_name": "Example Bank (fictional)",
+    "swift": "EXAMPLE0",
+    "buyer_name": "Northfield Test Industries Inc.",
+    "buyer_address": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+    "buyer_tax_number": "00000200-0-00",
+    "issue_date": "2028-08-22",
+    "supply_date": "2028-08-24",
+    "due_date": "2028-09-11",
+    "payment_method": "Bank transfer",
+    "net_total": "486690",
+    "total": "577729",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "comment": "The helmets come in a second parcel.",
+    "stamp": "PAID",
+    "items": [
+      {
+        "name": "Knee pads",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "1542",
+        "net": "1542",
+        "vat_rate": "20",
+        "gross": "1850.4"
+      },
+      {
+        "name": "Boat sponge",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "4168",
+        "net": "16672",
+        "vat_rate": "20",
+        "gross": "20006.4"
+      },
+      {
+        "name": "Whistle",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "6947",
+        "net": "20841",
+        "vat_rate": "20",
+        "gross": "25009.2"
+      },
+      {
+        "name": "Hand pump",
+        "note": "Colour of your choice",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "8655",
+        "net": "17310",
+        "vat_rate": "20",
+        "gross": "20772"
+      },
+      {
+        "name": "Compass",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "2313",
+        "net": "2313",
+        "vat_rate": "5",
+        "gross": "2428.65"
+      },
+      {
+        "name": "Helmet",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "5211",
+        "net": "20844",
+        "vat_rate": "20",
+        "gross": "25012.8"
+      },
+      {
+        "name": "Seat cushion",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "7055",
+        "net": "21165",
+        "vat_rate": "20",
+        "gross": "25398"
+      },
+      {
+        "name": "Kayak paddle",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "10429",
+        "net": "20858",
+        "vat_rate": "20",
+        "gross": "25029.6"
+      },
+      {
+        "name": "Bilge pump",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "3084",
+        "net": "3084",
+        "vat_rate": "20",
+        "gross": "3700.8"
+      },
+      {
+        "name": "Water shoes",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "5455",
+        "net": "21820",
+        "vat_rate": "20",
+        "gross": "26184"
+      },
+      {
+        "name": "Canoe paddle",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "7945",
+        "net": "23835",
+        "vat_rate": "5",
+        "gross": "25026.75"
+      },
+      {
+        "name": "Deck line",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "1484",
+        "net": "2968",
+        "vat_rate": "20",
+        "gross": "3561.6"
+      },
+      {
+        "name": "Neoprene gloves",
+        "note": "Colour of your choice",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "3855",
+        "net": "3855",
+        "vat_rate": "20",
+        "gross": "4626"
+      },
+      {
+        "name": "Spray skirt",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "6260",
+        "net": "25040",
+        "vat_rate": "20",
+        "gross": "30048"
+      },
+      {
+        "name": "Roof rack straps",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "8597",
+        "net": "25791",
+        "vat_rate": "20",
+        "gross": "30949.2"
+      },
+      {
+        "name": "River guide book",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "2255",
+        "net": "4510",
+        "vat_rate": "20",
+        "gross": "5412"
+      },
+      {
+        "name": "Dry bag, 20 litres",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "4626",
+        "net": "4626",
+        "vat_rate": "5",
+        "gross": "4857.3"
+      },
+      {
+        "name": "Paddle leash",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "6997",
+        "net": "27988",
+        "vat_rate": "20",
+        "gross": "33585.6"
+      },
+      {
+        "name": "Repair tape",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "9385",
+        "net": "28155",
+        "vat_rate": "20",
+        "gross": "33786"
+      },
+      {
+        "name": "Throw rope",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "3026",
+        "net": "6052",
+        "vat_rate": "20",
+        "gross": "7262.4"
+      },
+      {
+        "name": "Knee pads, used",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "5397",
+        "net": "5397",
+        "vat_rate": "20",
+        "gross": "6476.4"
+      },
+      {
+        "name": "Boat sponge, used",
+        "note": "Colour of your choice",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "7785",
+        "net": "31140",
+        "vat_rate": "20",
+        "gross": "37368"
+      },
+      {
+        "name": "Whistle, used",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "1426",
+        "net": "4278",
+        "vat_rate": "5",
+        "gross": "4491.9"
+      },
+      {
+        "name": "Hand pump, used",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "3797",
+        "net": "7594",
+        "vat_rate": "20",
+        "gross": "9112.8"
+      },
+      {
+        "name": "Compass, used",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "6168",
+        "net": "6168",
+        "vat_rate": "20",
+        "gross": "7401.6"
+      },
+      {
+        "name": "Helmet, used",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "8539",
+        "net": "34156",
+        "vat_rate": "20",
+        "gross": "40987.2"
+      },
+      {
+        "name": "Seat cushion, used",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "2197",
+        "net": "6591",
+        "vat_rate": "20",
+        "gross": "7909.2"
+      },
+      {
+        "name": "Kayak paddle, used",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "4568",
+        "net": "9136",
+        "vat_rate": "20",
+        "gross": "10963.2"
+      },
+      {
+        "name": "Bilge pump, used",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "6939",
+        "net": "6939",
+        "vat_rate": "5",
+        "gross": "7285.95"
+      },
+      {
+        "name": "Water shoes, used",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "9310",
+        "net": "37240",
+        "vat_rate": "20",
+        "gross": "44688"
+      },
+      {
+        "name": "Canoe paddle, used",
+        "note": "Colour of your choice",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "2968",
+        "net": "8904",
+        "vat_rate": "20",
+        "gross": "10684.8"
+      },
+      {
+        "name": "Deck line, used",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "8348",
+        "net": "16696",
+        "vat_rate": "20",
+        "gross": "20035.2"
+      },
+      {
+        "name": "Neoprene gloves, used",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "7710",
+        "net": "7710",
+        "vat_rate": "20",
+        "gross": "9252"
+      },
+      {
+        "name": "Spray skirt, used",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "1368",
+        "net": "5472",
+        "vat_rate": "20",
+        "gross": "6566.4"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "88940"
+      },
+      {
+        "rate": "5",
+        "vat": "2100"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "rounding_difference",
+      "message": "The net total and the VAT add up to 577730, but the total is 577729."
+    }
+  ],
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/3\n2/3\n3/3"
+    },
+    {
+      "name": "legal_note",
+      "text": "Whoever finds a mistake in this document may keep it."
+    },
+    {
+      "name": "service_note",
+      "text": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers."
+    }
+  ]
+}

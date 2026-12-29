@@ -240,5 +240,6 @@ xobjid
 xobjmap
 thrivecart
 woocommerce
+billingo
 hu
 szamlazz

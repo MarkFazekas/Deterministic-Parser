@@ -1,0 +1,83 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billingo",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Electronic corrective invoice",
+    "kind": "correction",
+    "invoice_number": "RP-2028-358",
+    "seller_name": "Riverside Paddles",
+    "seller_address": "Sample City\n14 Example Street\n00014\nExampleland",
+    "seller_tax_number": "00000014-0-00",
+    "seller_registration_number": "00-00-000014",
+    "bank_account": "00000000-00000014",
+    "iban": "EX00000000000014",
+    "bank_name": "Example Bank (fictional)",
+    "swift": "EXAMPLE0",
+    "buyer_name": "Northfield Test Industries Inc.",
+    "buyer_address": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+    "buyer_tax_number": "00000200-0-00",
+    "issue_date": "2028-04-19",
+    "supply_date": "2028-02-11",
+    "due_date": "2028-03-01",
+    "payment_method": "Bank transfer",
+    "net_total": "16680",
+    "total": "20016",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "other_document_number": "RP-2028-316",
+    "comment": "We counted four rings, and one of them was a biscuit.",
+    "items": [
+      {
+        "name": "Drip ring",
+        "quantity": "-4",
+        "unit": "pcs",
+        "unit_price": "613.7795",
+        "net": "-2455.12",
+        "vat_rate": "20",
+        "gross": "-2946.14"
+      },
+      {
+        "name": "Drip ring",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "613.7795",
+        "net": "1841.34",
+        "vat_rate": "20",
+        "gross": "2209.61"
+      },
+      {
+        "name": "Spray skirt",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "17294",
+        "net": "17294",
+        "vat_rate": "20",
+        "gross": "20752.8"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "3336"
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/1"
+    },
+    {
+      "name": "legal_note",
+      "text": "Whoever finds a mistake in this document may keep it."
+    },
+    {
+      "name": "service_note",
+      "text": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers."
+    }
+  ]
+}

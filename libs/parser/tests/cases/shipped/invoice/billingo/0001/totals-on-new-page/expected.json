@@ -1,0 +1,164 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billingo",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Electronic invoice",
+    "kind": "invoice",
+    "invoice_number": "RP-2028-394",
+    "seller_name": "Riverside Paddles",
+    "seller_address": "Sample City\n14 Example Street\n00014\nExampleland",
+    "seller_tax_number": "00000014-0-00",
+    "seller_registration_number": "00-00-000014",
+    "bank_account": "00000000-00000014",
+    "iban": "EX00000000000014",
+    "bank_name": "Example Bank (fictional)",
+    "swift": "EXAMPLE0",
+    "buyer_name": "Northfield Test Industries Inc.",
+    "buyer_address": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+    "buyer_tax_number": "00000200-0-00",
+    "issue_date": "2028-09-20",
+    "supply_date": "2028-09-21",
+    "due_date": "2028-10-12",
+    "payment_method": "Bank transfer",
+    "net_total": "145734",
+    "total": "172225",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "comment": "The compass points at the fridge.",
+    "items": [
+      {
+        "name": "Repair tape",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "1579",
+        "net": "1579",
+        "vat_rate": "20",
+        "gross": "1894.8"
+      },
+      {
+        "name": "Throw rope",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "3419",
+        "net": "6838",
+        "vat_rate": "20",
+        "gross": "8205.6"
+      },
+      {
+        "name": "Knee pads",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "5568",
+        "net": "16704",
+        "vat_rate": "20",
+        "gross": "20044.8"
+      },
+      {
+        "name": "Boat sponge",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "7173",
+        "net": "28692",
+        "vat_rate": "20",
+        "gross": "34430.4"
+      },
+      {
+        "name": "Whistle",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "9050",
+        "net": "9050",
+        "vat_rate": "5",
+        "gross": "9502.5"
+      },
+      {
+        "name": "Hand pump",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "2214",
+        "net": "4428",
+        "vat_rate": "20",
+        "gross": "5313.6"
+      },
+      {
+        "name": "Compass",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "5570",
+        "net": "16710",
+        "vat_rate": "20",
+        "gross": "20052"
+      },
+      {
+        "name": "Helmet",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "5968",
+        "net": "23872",
+        "vat_rate": "20",
+        "gross": "28646.4"
+      },
+      {
+        "name": "Seat cushion",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "7845",
+        "net": "7845",
+        "vat_rate": "20",
+        "gross": "9414"
+      },
+      {
+        "name": "Kayak paddle",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "10679",
+        "net": "21358",
+        "vat_rate": "20",
+        "gross": "25629.6"
+      },
+      {
+        "name": "Bilge pump",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "2886",
+        "net": "8658",
+        "vat_rate": "5",
+        "gross": "9090.9"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "25605"
+      },
+      {
+        "rate": "5",
+        "vat": "885"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "rounding_difference",
+      "message": "The net total and the VAT add up to 172224, but the total is 172225."
+    }
+  ],
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/2\n2/2"
+    },
+    {
+      "name": "legal_note",
+      "text": "Whoever finds a mistake in this document may keep it."
+    },
+    {
+      "name": "service_note",
+      "text": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers."
+    }
+  ]
+}
