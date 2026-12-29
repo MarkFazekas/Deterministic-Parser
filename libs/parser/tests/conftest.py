@@ -3,7 +3,7 @@
 A new process takes ten times as long as the reading of a made document, because it loads the parser first. So a test
 that asks the shipped library with the limits by default reads in the process of the tests, with the same engine. Every
 other parse has its own process, as in the product. So has every test with the mark `own_process`: those of the process
-itself, and the one that reads every case.
+itself, `test_file_at_the_limits_is_read`, which needs the limits of time and memory, and the one that reads every case.
 """
 
 import pickle

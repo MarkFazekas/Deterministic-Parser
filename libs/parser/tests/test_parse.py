@@ -40,6 +40,7 @@ def test_unreadable_file(pdf: bytes, reason: UnreadableReason) -> None:
     assert_unreadable(pdf, reason)
 
 
+@pytest.mark.own_process
 def test_file_at_the_limits_is_read() -> None:
     size = 10 * MEGABYTE
     filler = make_stream(bytes(size - 100_000))
