@@ -98,7 +98,7 @@ it('fills in every field from a document', async () => {
     items: [{ description: 'Oak bench', quantity: '2', unitCost: '12.50', tax: '3.50' }],
     shipping: '8',
     taxRate: '8.25',
-    sellerNumbers: 'BIC: TESTGB00',
+    sellerNumbers: 'Bank code: TESTGB00',
   };
   page.instance.loadDocument(saved);
   await page.settle();

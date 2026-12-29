@@ -42,7 +42,7 @@ it('prints every label and value in reading order', () => {
     sellerAddress: '14 Example Street',
     sellerWebsite: 'www.brightwater.example.com',
     sellerEmail: 'info@brightwater.example.com',
-    sellerNumbers: 'BIC: TESTGB00',
+    sellerNumbers: 'Bank code: TESTGB00',
   };
 
   expect(fillLines(document)).toStrictEqual([
@@ -84,7 +84,7 @@ it('prints every label and value in reading order', () => {
     '14 Example Street',
     'www.brightwater.example.com',
     'info@brightwater.example.com',
-    'BIC: TESTGB00',
+    'Bank code: TESTGB00',
   ]);
 });
 

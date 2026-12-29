@@ -167,6 +167,11 @@ tr:nth-last-child(2) td {
   height: 65.35pt;
 }
 
+/* The totals stay with the row above them. */
+.totals {
+  break-before: avoid;
+}
+
 .totals td {
   padding: 0;
   border-top-color: #e9eefa;

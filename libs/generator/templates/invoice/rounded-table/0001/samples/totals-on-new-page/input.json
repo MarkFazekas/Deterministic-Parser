@@ -104,5 +104,5 @@
   "sellerAddress": "14 Example Street\n00014 Sample City\nSampleland",
   "sellerWebsite": "www.brightwater.example.com",
   "sellerEmail": "info@brightwater.example.com",
-  "sellerNumbers": "IBAN: EX00 0000 0000 0014\nBIC/swift: TESTGB00\nVAT no. EX000000014\nCompany no. 00000014"
+  "sellerNumbers": "Company no. 00000014\nTax ID: EX000000014\nAccount: EX00 0000 0000 0014\nBank code: TESTGB00"
 }

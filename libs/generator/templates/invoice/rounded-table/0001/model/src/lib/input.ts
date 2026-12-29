@@ -182,7 +182,7 @@ export const fieldsSchema = z.strictObject({
   sellerNumbers: textSchema.default('').meta({
     description:
       'Bank account, tax number and other numbers of the seller, each with its label and with a line break (\\n) ' +
-      'between them, such as "IBAN: EX00 0000 0000 0014\\nVAT no. EX000000014", printed at the bottom right. ' +
+      'between them, such as "Tax ID: EX000000014\\nAccount: EX00 0000 0000 0014", printed at the bottom right. ' +
       'Without it nothing is printed.',
   }),
 });
@@ -201,7 +201,7 @@ export const invoiceInputSchema = fieldsSchema
   .meta({
     title: 'Invoice / Rounded Table / 0001',
     description:
-      'Input document of the invoice or the credit invoice that a web shop sends for its goods, as of February 2025, ' +
+      'Input document of the invoice or the credit invoice that a web shop sends for its goods, as of 2025, ' +
       'printed on A4 with a blue table that has round corners. Everything that identifies the seller is a field. The ' +
       'taxes, the totals of the rows and those at the end are calculated exactly and rounded only for printing, half ' +
       'away from zero, so printed amounts can differ from their sum by a cent. There is no discount. Money and ' +

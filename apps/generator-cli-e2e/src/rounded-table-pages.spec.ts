@@ -17,15 +17,18 @@ for (const firstCount of [1, 8, 15]) {
         ...template,
         items: makeItems(count),
         sellerName: 'Seller',
-        sellerNumbers: 'IBAN\nfirst number\nsecond number',
+        sellerNumbers: 'Account\nfirst number\nsecond number',
       };
       const pages = await renderPages(document, testInfo.outputPath(String(count)));
-      // The table goes on with its totals, so its header is also above them.
-      const found = joinPages(pages, blocks, 'Product').filter((block) => block !== 'Product');
 
-      expect(found).toEqual([...Array.from({ length: count }, (_, index) => String(index + 1)), 'Total', 'Seller']);
+      expect(joinPages(pages, blocks, 'Product')).toEqual([
+        ...Array.from({ length: count }, (_, index) => String(index + 1)),
+        'Total',
+        'Seller',
+      ]);
+      // At least one item goes along with the totals, so the header never stands above them alone.
       expect(pages.map((page) => page.includes('Product Qty Price VAT Total'))).toEqual(
-        pages.map((page) => /^Item \d+ starts|^Total excl/m.test(page)),
+        pages.map((page) => /^Item \d+ starts/m.test(page)),
       );
     }
   });
