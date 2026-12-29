@@ -13,9 +13,9 @@ const blocks =
   /^Item ID Item name Quantity Price Subtotal$|^Item (\d+) starts\nsecond line\n[^]*?^Item \1 ends$(?:\nPurchase Total \$.*)?|^Amount details\nItem Subtotal\nPurchase Total .*$|^Customer details\nContact information\nBrightwater Art School$|^Need help\? Help starts\n[^]*?^Help ends$/gm;
 
 // A page holds fewer than 24 of these items, so every block meets the end of a page.
-for (const [version, firstCount] of ['0001', '0002'].flatMap((name) =>
-  [1, 9, 17].map((count) => [name, count] as const),
-)) {
+const cases = ['0001', '0002'].flatMap((version) => [1, 9, 17].map((firstCount) => ({ version, firstCount })));
+
+for (const { version, firstCount } of cases) {
   const template = `invoice/transaction-details/${version}`;
   const counts = Array.from({ length: 8 }, (_, index) => firstCount + index);
 
