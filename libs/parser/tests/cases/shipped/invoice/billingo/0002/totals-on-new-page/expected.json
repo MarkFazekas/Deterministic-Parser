@@ -1,0 +1,176 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billingo",
+    "version": "0002"
+  },
+  "data": {
+    "title": "ELECTRONIC INVOICE",
+    "kind": "invoice",
+    "invoice_number": "RP-2029-38",
+    "seller_name": "Riverside Paddles",
+    "seller_address": "Sample City\n14 Example Street\n00014\nExampleland",
+    "seller_tax_number": "00000014-0-00",
+    "seller_registration_number": "00-00-000014",
+    "bank_account": "00000000-00000014",
+    "iban": "EX00000000000014",
+    "bank_name": "Example Bank (fictional)",
+    "swift": "EXAMPLE0",
+    "buyer_name": "Northfield Test Industries\nInc.",
+    "buyer_address": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+    "buyer_tax_number": "00000200-0-00",
+    "issue_date": "2029-05-22",
+    "supply_date": "2029-05-23",
+    "due_date": "2029-06-13",
+    "payment_method": "Bank transfer",
+    "net_total": "141377",
+    "total": "163785",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "items": [
+      {
+        "name": "Thole pin",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "3987",
+        "net": "3987",
+        "vat_rate": "20",
+        "gross": "4784"
+      },
+      {
+        "name": "Mooring line",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "2090",
+        "net": "6270",
+        "vat_rate": "20",
+        "gross": "7524"
+      },
+      {
+        "name": "Boat cover",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "8952",
+        "net": "17904",
+        "vat_rate": "20",
+        "gross": "21485"
+      },
+      {
+        "name": "Fender",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "1371",
+        "net": "1371",
+        "vat_rate": "20",
+        "gross": "1645"
+      },
+      {
+        "name": "Ladder",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "9799",
+        "net": "29397",
+        "vat_rate": "5",
+        "gross": "30867"
+      },
+      {
+        "name": "Oar, spruce",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "8525",
+        "net": "17050",
+        "vat_rate": "20",
+        "gross": "20460"
+      },
+      {
+        "name": "Drain plug",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "9144",
+        "net": "9144",
+        "vat_rate": "20",
+        "gross": "10973"
+      },
+      {
+        "name": "Rowing gloves",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "2386",
+        "net": "7158",
+        "vat_rate": "20",
+        "gross": "8590"
+      },
+      {
+        "name": "Anchor, folding",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "4579",
+        "net": "9158",
+        "vat_rate": "20",
+        "gross": "10990"
+      },
+      {
+        "name": "Cup holder",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "1345",
+        "net": "1345",
+        "vat_rate": "20",
+        "gross": "1614"
+      },
+      {
+        "name": "Boat hook",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "7460",
+        "net": "22380",
+        "vat_rate": "20",
+        "gross": "26856"
+      },
+      {
+        "name": "Bow lamp",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "4862",
+        "net": "9724",
+        "vat_rate": "5",
+        "gross": "10210"
+      },
+      {
+        "name": "Thole pin, spare",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "6489",
+        "net": "6489",
+        "vat_rate": "20",
+        "gross": "7787"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "20452"
+      },
+      {
+        "rate": "5",
+        "vat": "1956"
+      }
+    ],
+    "comment": "All lines are cut to length."
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/2\n2/2"
+    },
+    {
+      "name": "legal_note",
+      "text": "Whoever finds a mistake in this document may keep it."
+    },
+    {
+      "name": "service_note",
+      "text": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers."
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billingo",
+    "version": "0002"
+  },
+  "data": {
+    "title": "ELECTRONIC INVOICE",
+    "kind": "invoice",
+    "invoice_number": "RP-2029-31",
+    "seller_name": "Riverside Paddles",
+    "seller_address": "Sample City\n14 Example Street\n00014\nExampleland",
+    "seller_tax_number": "00000014-0-00",
+    "seller_registration_number": "00-00-000014",
+    "bank_account": "00000000-00000014",
+    "iban": "EX00000000000014",
+    "bank_name": "Example Bank (fictional)",
+    "swift": "EXAMPLE0",
+    "buyer_name": "Northfield Test Industries\nInc.",
+    "buyer_address": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+    "buyer_tax_number": "00000200-0-00",
+    "issue_date": "2029-04-17",
+    "supply_date": "2029-04-19",
+    "due_date": "2029-05-10",
+    "payment_method": "Bank transfer",
+    "net_total": "294461",
+    "total": "350033",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "items": [
+      {
+        "name": "Ladder",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "1808",
+        "net": "1808",
+        "vat_rate": "20",
+        "gross": "2170"
+      },
+      {
+        "name": "Oar, spruce",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "3077",
+        "net": "6154",
+        "vat_rate": "20",
+        "gross": "7385"
+      },
+      {
+        "name": "Drain plug",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "9480",
+        "net": "28440",
+        "vat_rate": "20",
+        "gross": "34128"
+      },
+      {
+        "name": "Rowing gloves",
+        "note": "Measure twice",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "4368",
+        "net": "4368",
+        "vat_rate": "20",
+        "gross": "5242"
+      },
+      {
+        "name": "Anchor, folding",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "1474",
+        "net": "2948",
+        "vat_rate": "5",
+        "gross": "3095"
+      },
+      {
+        "name": "Cup holder",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "2259",
+        "net": "6777",
+        "vat_rate": "20",
+        "gross": "8132"
+      },
+      {
+        "name": "Boat hook",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "4418",
+        "net": "4418",
+        "vat_rate": "20",
+        "gross": "5302"
+      },
+      {
+        "name": "Bow lamp",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "8564",
+        "net": "17128",
+        "vat_rate": "20",
+        "gross": "20554"
+      },
+      {
+        "name": "Thole pin",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "2307",
+        "net": "6921",
+        "vat_rate": "20",
+        "gross": "8305"
+      },
+      {
+        "name": "Mooring line",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "2713",
+        "net": "2713",
+        "vat_rate": "20",
+        "gross": "3256"
+      },
+      {
+        "name": "Boat cover",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "1375",
+        "net": "2750",
+        "vat_rate": "20",
+        "gross": "3300"
+      },
+      {
+        "name": "Fender",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "2727",
+        "net": "8181",
+        "vat_rate": "5",
+        "gross": "8590"
+      },
+      {
+        "name": "Ladder, spare",
+        "note": "Measure twice",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "8033",
+        "net": "8033",
+        "vat_rate": "20",
+        "gross": "9640"
+      },
+      {
+        "name": "Oar, spruce, spare",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "3697",
+        "net": "7394",
+        "vat_rate": "20",
+        "gross": "8873"
+      },
+      {
+        "name": "Drain plug, spare",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "2864",
+        "net": "8592",
+        "vat_rate": "20",
+        "gross": "10310"
+      },
+      {
+        "name": "Rowing gloves, spare",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "4496",
+        "net": "4496",
+        "vat_rate": "20",
+        "gross": "5395"
+      },
+      {
+        "name": "Anchor, folding, spare",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "4237",
+        "net": "8474",
+        "vat_rate": "20",
+        "gross": "10169"
+      },
+      {
+        "name": "Cup holder, spare",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "9182",
+        "net": "27546",
+        "vat_rate": "20",
+        "gross": "33055"
+      },
+      {
+        "name": "Boat hook, spare",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "2814",
+        "net": "2814",
+        "vat_rate": "5",
+        "gross": "2955"
+      },
+      {
+        "name": "Bow lamp, spare",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "8605",
+        "net": "17210",
+        "vat_rate": "20",
+        "gross": "20652"
+      },
+      {
+        "name": "Thole pin, spare",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "1213",
+        "net": "3639",
+        "vat_rate": "20",
+        "gross": "4367"
+      },
+      {
+        "name": "Mooring line, spare",
+        "note": "Measure twice",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "8546",
+        "net": "8546",
+        "vat_rate": "20",
+        "gross": "10255"
+      },
+      {
+        "name": "Boat cover, spare",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "8967",
+        "net": "17934",
+        "vat_rate": "20",
+        "gross": "21521"
+      },
+      {
+        "name": "Fender, spare",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "9193",
+        "net": "27579",
+        "vat_rate": "20",
+        "gross": "33095"
+      },
+      {
+        "name": "Ladder, spare",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "7146",
+        "net": "7146",
+        "vat_rate": "20",
+        "gross": "8575"
+      },
+      {
+        "name": "Oar, spruce, spare",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "4106",
+        "net": "8212",
+        "vat_rate": "5",
+        "gross": "8623"
+      },
+      {
+        "name": "Drain plug, spare",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "1146",
+        "net": "3438",
+        "vat_rate": "20",
+        "gross": "4126"
+      },
+      {
+        "name": "Rowing gloves, spare",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "1524",
+        "net": "1524",
+        "vat_rate": "20",
+        "gross": "1829"
+      },
+      {
+        "name": "Anchor, folding, spare",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "8734",
+        "net": "17468",
+        "vat_rate": "20",
+        "gross": "20962"
+      },
+      {
+        "name": "Cup holder, spare",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "7270",
+        "net": "21810",
+        "vat_rate": "20",
+        "gross": "26172"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "54464"
+      },
+      {
+        "rate": "5",
+        "vat": "1108"
+      }
+    ],
+    "comment": "The ladder travels on another lorry."
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/2\n2/2"
+    },
+    {
+      "name": "legal_note",
+      "text": "Whoever finds a mistake in this document may keep it."
+    },
+    {
+      "name": "service_note",
+      "text": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers."
+    }
+  ]
+}
