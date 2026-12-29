@@ -7,10 +7,9 @@ from deterministic_parser.schemas.invoice.billingo.v0001.check import find_headi
 from deterministic_parser.schemas.invoice.billingo.v0001.closing import split_rate
 from deterministic_parser.schemas.invoice.billingo.v0001.comment import Comment, find_comment
 from deterministic_parser.schemas.invoice.billingo.v0001.details import Details, find_details, find_details_top
-from deterministic_parser.schemas.invoice.billingo.v0001.entries import find_label
 from deterministic_parser.schemas.invoice.billingo.v0001.labels import ACCOUNT, WITHOUT_LANGUAGE
 from deterministic_parser.schemas.invoice.billingo.v0001.pages import Page, measure_flow, split_page
-from deterministic_parser.schemas.invoice.billingo.v0001.parties import Party, find_parties
+from deterministic_parser.schemas.invoice.billingo.v0001.parties import ROWS, Party, find_parties
 from deterministic_parser.schemas.invoice.billingo.v0001.table import Table, find_table
 
 if TYPE_CHECKING:
@@ -83,7 +82,7 @@ def find_parts(document: Document) -> Parts:
 
 def _tells_language(line: Text) -> bool:
     """Tells whether a line can show that the language is known. Many languages have the word "bank" in their labels."""
-    label = find_label(line)
+    label = ROWS.find_label(line)
     if label is None:
         return True
     if any(known.is_known(label.text) for known in WITHOUT_LANGUAGE):

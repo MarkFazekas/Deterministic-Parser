@@ -8,6 +8,7 @@ The documents are printed in the language of the seller, so the places tell what
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schema import Schema
+from deterministic_parser.schemas.invoice.billingo.reader import Reader
 from deterministic_parser.schemas.invoice.billingo.v0001.closing import read_table, read_totals, understand_closing
 from deterministic_parser.schemas.invoice.billingo.v0001.comment import read_comment
 from deterministic_parser.schemas.invoice.billingo.v0001.details import read_details
@@ -16,8 +17,7 @@ from deterministic_parser.schemas.invoice.billingo.v0001.model import BillingoDa
 from deterministic_parser.schemas.invoice.billingo.v0001.pages import read_footers
 from deterministic_parser.schemas.invoice.billingo.v0001.parties import read_parties
 from deterministic_parser.schemas.invoice.billingo.v0001.parts import find_parts
-from deterministic_parser.schemas.invoice.billingo.v0001.reader import Reader
-from deterministic_parser.schemas.invoice.billingo.v0001.title import check_kind, read_number, read_title
+from deterministic_parser.schemas.invoice.billingo.v0001.title import check_kind, read_heading
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Document
@@ -31,8 +31,7 @@ def read(document: Document) -> None:
     reader = Reader(document, is_foreign=document.is_foreign(parts.list_labels()))
     first, *others = parts.pages
     read_footers(reader, parts.pages)
-    kind = read_title(document, first)
-    number = read_number(document, first)
+    kind, number = read_heading(document, first)
     for other in others:
         reader.repeat(first.head, other.head)
     read_parties(reader, parts.seller, parts.buyer)

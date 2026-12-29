@@ -6,11 +6,8 @@ four are there.
 
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.billingo.v0003 import codes, labels
-from deterministic_parser.schemas.invoice.billingo.v0003.entries import Entry, Field, read_entries
-from deterministic_parser.schemas.invoice.billingo.v0003.frame import (
-    LINE,
-    TINY,
+from deterministic_parser.schemas.invoice.billingo.entries import Entry, Field, parse_date, read_entries
+from deterministic_parser.schemas.invoice.billingo.geometry import (
     are_different,
     follows,
     is_near,
@@ -18,32 +15,29 @@ from deterministic_parser.schemas.invoice.billingo.v0003.frame import (
     is_text_from,
     is_wrapped,
 )
-from deterministic_parser.schemas.invoice.billingo.v0003.parties import parse_words
-from deterministic_parser.schemas.invoice.billingo.v0003.title import CONTRADICTION, PROFORMA
+from deterministic_parser.schemas.invoice.billingo.titles import CONTRADICTION
+from deterministic_parser.schemas.invoice.billingo.v0003 import labels
+from deterministic_parser.schemas.invoice.billingo.v0003.frame import LINE, TINY, USUAL
+from deterministic_parser.schemas.invoice.billingo.v0003.parties import PARSE_WORDS
+from deterministic_parser.schemas.invoice.billingo.v0003.title import PROFORMA
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
-    from datetime import date
 
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.billingo.v0003.frame import Lines
-    from deterministic_parser.schemas.invoice.billingo.v0003.reader import Reader
+    from deterministic_parser.schemas.invoice.billingo.geometry import Lines
+    from deterministic_parser.schemas.invoice.billingo.reader import Reader
 
 LEFTS = (44.4, 183, 305.5, 444.1)
 LABEL_TO_VALUE = 9.2
 # Of the last column.
 WIDTH = 111.8
 
-
-def _parse_date(entry: Entry) -> date | None:
-    return codes.parse_date(entry.joined)
-
-
-ISSUE_DATE = Field("issue_date", labels.ISSUE_DATE, _parse_date)
-PROFORMA_DATE = Field("issue_date", labels.PROFORMA_DATE, _parse_date)
-SUPPLY_DATE = Field("supply_date", labels.SUPPLY_DATE, _parse_date)
-DUE_DATE = Field("due_date", labels.DUE_DATE, _parse_date)
-METHOD = Field("payment_method", labels.PAYMENT_METHOD, parse_words)
+ISSUE_DATE = Field("issue_date", labels.ISSUE_DATE, parse_date)
+PROFORMA_DATE = Field("issue_date", labels.PROFORMA_DATE, parse_date)
+SUPPLY_DATE = Field("supply_date", labels.SUPPLY_DATE, parse_date)
+DUE_DATE = Field("due_date", labels.DUE_DATE, parse_date)
+METHOD = Field("payment_method", labels.PAYMENT_METHOD, PARSE_WORDS)
 
 
 class Details(NamedTuple):
@@ -59,7 +53,7 @@ class Details(NamedTuple):
     @property
     def is_certain(self) -> bool:
         """Tells whether there are three dates and words, each with a label of its own."""
-        dates = map(_parse_date, self.entries)
+        dates = map(parse_date, self.entries)
         are_dates = [day is not None for day in dates]
         names = [entry.label for entry in self.entries]
         return are_dates == [True, True, True, False] and are_different(names)
@@ -135,7 +129,7 @@ def _find_entry(label: Text, below: Text) -> Entry:
     """Takes the lines of a value. Only one that had no space for the next word goes on."""
     parts: list[Text] = []
     for cell in below.cells:
-        is_in_column = is_near(cell.left, label.left) and is_text(cell)
+        is_in_column = is_near(cell.left, label.left) and is_text(cell, USUAL)
         if is_in_column and _is_next(label, parts, cell):
             parts.append(cell)
     return Entry(label, parts, parts)

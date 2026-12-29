@@ -3,9 +3,9 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.currencies import derive_currency
+from deterministic_parser.schemas.invoice.billingo.geometry import are_different
 from deterministic_parser.schemas.invoice.billingo.v0001 import labels
 from deterministic_parser.schemas.invoice.billingo.v0001.amounts import parse_code, parse_rate
-from deterministic_parser.schemas.invoice.billingo.v0001.frame import are_different
 from deterministic_parser.schemas.invoice.billingo.v0001.items import check_quantity, read_item, understand
 from deterministic_parser.schemas.invoice.billingo.v0001.sum_check import Numbers, RateNumbers, find_mismatches
 from deterministic_parser.schemas.sums import MISTAKE
@@ -15,8 +15,8 @@ if TYPE_CHECKING:
     from decimal import Decimal
 
     from deterministic_parser.schema import Text
+    from deterministic_parser.schemas.invoice.billingo.reader import Reader
     from deterministic_parser.schemas.invoice.billingo.v0001.items import Item
-    from deterministic_parser.schemas.invoice.billingo.v0001.reader import Reader
     from deterministic_parser.schemas.invoice.billingo.v0001.table import Table, Total
     from deterministic_parser.schemas.sums import Mismatch
 

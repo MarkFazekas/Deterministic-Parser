@@ -8,34 +8,42 @@ from itertools import takewhile
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.free_text import read_free_text
-from deterministic_parser.schemas.invoice.billingo.v0002 import codes, labels
-from deterministic_parser.schemas.invoice.billingo.v0002.entries import (
+from deterministic_parser.schemas.invoice.billingo import codes
+from deterministic_parser.schemas.invoice.billingo.entries import (
     Entry,
     Field,
-    find_label,
+    RowStyle,
     name_by_form,
     name_by_wording,
+    parse_code,
+    parse_words,
     read_entries,
     split_entries,
 )
-from deterministic_parser.schemas.invoice.billingo.v0002.frame import (
-    LEFT,
-    SECOND_LEFT,
-    Design,
+from deterministic_parser.schemas.invoice.billingo.geometry import (
     are_different,
     follows,
     is_block,
     is_near,
     is_text,
-    join,
 )
+from deterministic_parser.schemas.invoice.billingo.v0002 import labels
+from deterministic_parser.schemas.invoice.billingo.v0002.codes import (
+    BUYER_TAX_NUMBER,
+    EU_TAX_NUMBER,
+    IBAN,
+    LONG_NUMBER,
+    REGISTRATION_NUMBER,
+    SHORT_NUMBER,
+)
+from deterministic_parser.schemas.invoice.billingo.v0002.frame import LEFT, SECOND_LEFT, TINY, Design
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Label, Text
-    from deterministic_parser.schemas.invoice.billingo.v0002.frame import Lines
-    from deterministic_parser.schemas.invoice.billingo.v0002.reader import Reader
+    from deterministic_parser.schemas.invoice.billingo.geometry import Lines
+    from deterministic_parser.schemas.invoice.billingo.reader import Reader
 
 NAME_SIZE = 14.4
 HEADING_TO_NAME = 14.8
@@ -47,32 +55,13 @@ NUMBERS_TOLERANCE = 2
 # At the start of a line.
 OTHER_LABEL = r"^[^:,0-9]{1,40}:(?=\s|$)"
 UNUSUAL_NUMBER = "unusual_number"
+ROW = 12.4
+ROW_TOLERANCE = 3
 SELLER_WIDTH = 256.5
 BUYER_WIDTH = 241.9
-
-
-def parse_code(form: str, entry: Entry) -> str | None:
-    """Understands a code, which is broken at the ends of its lines."""
-    code = entry.joined
-    is_date = codes.fits(codes.ANY_DATE, code)
-    return code if codes.fits(form, code) and not is_date else None
-
-
-def parse_words(entry: Entry) -> str | None:
-    """Understands words, which keep their line breaks."""
-    words = join(entry.parts, "\n")
-    has_label = any(map(_has_separate_label, entry.parts))
-    return words if codes.is_words(words) and not has_label else None
-
-
-def _has_separate_label(part: Text) -> bool:
-    printed = [wording for label in labels.SEPARATE_LABELS for wording in label.wordings]
-    wordings = [wording.rstrip(":") for wording in printed]
-    return any(part.find_words(wording, any_case=True) for wording in wordings)
-
-
+PARSE_WORDS = partial(parse_words, labels.SEPARATE_LABELS)
 ANY_CODE = partial(parse_code, codes.CODE)
-BUYER_FIELDS = (Field("buyer_tax_number", labels.TAX_NUMBER, ANY_CODE, codes.BUYER_TAX_NUMBER),)
+BUYER_FIELDS = (Field("buyer_tax_number", labels.TAX_NUMBER, ANY_CODE, BUYER_TAX_NUMBER),)
 # In the order in which they are printed.
 SELLER_FIELDS = (
     Field("seller_tax_number", labels.TAX_NUMBER, ANY_CODE, codes.TAX_NUMBER),
@@ -80,13 +69,13 @@ SELLER_FIELDS = (
         "seller_registration_number",
         labels.REGISTRATION_NUMBER,
         ANY_CODE,
-        codes.REGISTRATION_NUMBER,
+        REGISTRATION_NUMBER,
         above=("seller_tax_number",),
     ),
-    Field("seller_eu_tax_number", labels.EU_TAX_NUMBER, ANY_CODE, codes.EU_TAX_NUMBER),
+    Field("seller_eu_tax_number", labels.EU_TAX_NUMBER, ANY_CODE, EU_TAX_NUMBER),
     Field("bank_account", labels.ACCOUNT, partial(parse_code, codes.ACCOUNT), codes.ACCOUNT),
-    Field("iban", labels.IBAN, partial(parse_code, codes.IBAN)),
-    Field("bank_name", labels.BANK_NAME, parse_words, "[^0-9@]+", above=("bank_account", "iban")),
+    Field("iban", labels.IBAN, partial(parse_code, IBAN)),
+    Field("bank_name", labels.BANK_NAME, PARSE_WORDS, "[^0-9@]+", above=("bank_account", "iban")),
     Field("swift", labels.SWIFT, partial(parse_code, codes.SWIFT)),
 )
 
@@ -99,6 +88,11 @@ class Party(NamedTuple):
     address: Lines
     numbers: Lines
     design: Design
+
+    @property
+    def rows(self) -> RowStyle:
+        """The measures of the numbers."""
+        return RowStyle(TINY, self.design.value_size, ROW, ROW_TOLERANCE)
 
     @property
     def is_in_place(self) -> bool:
@@ -144,7 +138,8 @@ def read_parties(reader: Reader, seller: Party, buyer: Party) -> None:
 
 def _split_party(heading: Text, column: Text, left: float, design: Design) -> Party:
     lines = [line for line in column.lines if is_near(line.left, left)]
-    above = list(takewhile(_has_no_label, lines))
+    rows = RowStyle(TINY, design.value_size, ROW, ROW_TOLERANCE)
+    above = list(takewhile(rows.has_no_label, lines))
     numbers = lines[len(above) :]
     name = _take_size(above, NAME_SIZE)
     address = _take_size(above[len(name) :], design.address_size)
@@ -155,16 +150,12 @@ def _take_size(lines: Lines, size: float) -> Lines:
     return list(takewhile(lambda line: is_text(line, size), lines))
 
 
-def _has_no_label(line: Text) -> bool:
-    return find_label(line) is None
-
-
 def _split_tax_number(party: Party) -> tuple[Party, Text | None]:
     """Takes a tax number without a label from the end of the address."""
     if not party.address:
         return party, None
     *lines, last = party.address
-    if not codes.fits(codes.BUYER_TAX_NUMBER, last.text):
+    if not codes.fits(BUYER_TAX_NUMBER, last.text):
         return party, None
     return party._replace(address=lines), last
 
@@ -178,7 +169,7 @@ def _read_party(reader: Reader, role: str, party: Party, label: Label) -> None:
     texts = (*party.name, *party.address)
     has_label = any(line.search(OTHER_LABEL) for line in texts)
     # The number of a company in the middle of an address may be that of somebody else.
-    numbers = [line for line in texts if codes.fits(codes.BUYER_TAX_NUMBER, line.text)]
+    numbers = [line for line in texts if codes.fits(BUYER_TAX_NUMBER, line.text)]
     if not party.is_in_place or numbers or (reader.is_foreign and has_label):
         return
     if not reader.claim(party.heading, label):
@@ -194,8 +185,8 @@ def _warn_about_numbers(reader: Reader, party: Party) -> None:
     lines = [*party.name, *party.address]
     last = lines[-1]
     for line in lines:
-        is_short = line == last and codes.fits(codes.SHORT_NUMBER, line.text)
-        if is_short or codes.fits(codes.LONG_NUMBER, line.text):
+        is_short = line == last and codes.fits(SHORT_NUMBER, line.text)
+        if is_short or codes.fits(LONG_NUMBER, line.text):
             message = f'"{line.text}" is read as a part of a name or an address, but it may be another number.'
             reader.document.warn(UNUSUAL_NUMBER, message, line)
 
@@ -203,12 +194,12 @@ def _warn_about_numbers(reader: Reader, party: Party) -> None:
 def _read_numbers(reader: Reader, party: Party, fields: Sequence[Field], width: float) -> None:
     if not party.numbers or not party.has_numbers_in_place:
         return
-    entries = split_entries(party.numbers, party.design.value_size, width)
+    entries = split_entries(party.numbers, party.rows, width)
     find_names = name_by_form if reader.is_foreign else name_by_wording
     names = find_names(entries, fields)
     read_entries(reader, entries, names)
     for entry, field in zip(entries, names, strict=False):
-        if field and field.parse is not parse_words:
+        if field and field.parse is not PARSE_WORDS:
             _check_form(reader, entry, field)
 
 

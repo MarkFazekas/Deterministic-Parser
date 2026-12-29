@@ -8,7 +8,6 @@ from deterministic_parser.schemas.invoice.billingo.v0003.check import find_headi
 from deterministic_parser.schemas.invoice.billingo.v0003.closing import split_rate
 from deterministic_parser.schemas.invoice.billingo.v0003.comment import Comment, find_comment
 from deterministic_parser.schemas.invoice.billingo.v0003.details import Details, find_details, find_details_labels
-from deterministic_parser.schemas.invoice.billingo.v0003.entries import find_label
 from deterministic_parser.schemas.invoice.billingo.v0003.labels import (
     ACCOUNT,
     PROFORMA_DATE,
@@ -16,7 +15,7 @@ from deterministic_parser.schemas.invoice.billingo.v0003.labels import (
     WITHOUT_LANGUAGE,
 )
 from deterministic_parser.schemas.invoice.billingo.v0003.pages import Page, measure_flow, split_page
-from deterministic_parser.schemas.invoice.billingo.v0003.parties import Party, find_parties
+from deterministic_parser.schemas.invoice.billingo.v0003.parties import ROWS, Party, find_parties
 from deterministic_parser.schemas.invoice.billingo.v0003.rows import find_header
 from deterministic_parser.schemas.invoice.billingo.v0003.table import Table, find_table
 
@@ -108,7 +107,7 @@ def _is_shared(text: Text) -> bool:
 
 def _tells_language(line: Text) -> bool:
     """Tells whether a line can show that the language is known. Many languages have the word "bank" in their labels."""
-    label = find_label(line)
+    label = ROWS.find_label(line)
     if label is None:
         return True
     if any(known.is_known(label.text) for known in WITHOUT_LANGUAGE):

@@ -3,22 +3,16 @@
 import re
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.invoice.billingo.geometry import follows, is_near, is_text, is_text_from
 from deterministic_parser.schemas.invoice.billingo.v0003 import labels
-from deterministic_parser.schemas.invoice.billingo.v0003.frame import (
-    LEFT,
-    SMALL,
-    follows,
-    is_near,
-    is_text,
-    is_text_from,
-)
+from deterministic_parser.schemas.invoice.billingo.v0003.frame import LEFT, SMALL
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.billingo.v0003.frame import Lines
-    from deterministic_parser.schemas.invoice.billingo.v0003.reader import Reader
+    from deterministic_parser.schemas.invoice.billingo.geometry import Lines
+    from deterministic_parser.schemas.invoice.billingo.reader import Reader
     from deterministic_parser.schemas.invoice.billingo.v0003.table import Table
     from deterministic_parser.schemas.text_flow import TextFlow
 

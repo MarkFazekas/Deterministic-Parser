@@ -5,10 +5,7 @@ from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.free_text import read_free_text, warn_about_line
-from deterministic_parser.schemas.invoice.billingo.v0002 import labels
-from deterministic_parser.schemas.invoice.billingo.v0002.frame import (
-    LEFT,
-    SMALL,
+from deterministic_parser.schemas.invoice.billingo.geometry import (
     follows,
     goes_on,
     is_near,
@@ -16,14 +13,17 @@ from deterministic_parser.schemas.invoice.billingo.v0002.frame import (
     is_text_from,
     is_wrapped,
 )
-from deterministic_parser.schemas.invoice.billingo.v0002.title import join_number
+from deterministic_parser.schemas.invoice.billingo.titles import join_number
+from deterministic_parser.schemas.invoice.billingo.v0002 import labels
+from deterministic_parser.schemas.invoice.billingo.v0002.frame import LEFT, SMALL
+from deterministic_parser.schemas.invoice.billingo.v0002.title import DOCUMENT_NUMBER
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.billingo.v0002.frame import Lines
-    from deterministic_parser.schemas.invoice.billingo.v0002.reader import Reader
+    from deterministic_parser.schemas.invoice.billingo.geometry import Lines
+    from deterministic_parser.schemas.invoice.billingo.reader import Reader
     from deterministic_parser.schemas.invoice.billingo.v0002.table import Table
 
 WIDTH = 518
@@ -163,7 +163,7 @@ def _find_reference(lines: Lines) -> Reference | None:
     beside = first.leave_out(wording)
     parts = [beside] if beside else _take_number(first, others)
     rest = others if beside else others[len(parts) :]
-    number = join_number(parts, WIDTH)
+    number = join_number(parts, DOCUMENT_NUMBER, WIDTH)
     if number is None or not is_text(wording, SMALL):
         return None
     return Reference(wording, parts, number, rest)

@@ -7,27 +7,24 @@ note of the billing service.
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import SchemaError
-from deterministic_parser.schemas.invoice.billingo.v0002.check import find_design
-from deterministic_parser.schemas.invoice.billingo.v0002.frame import (
-    LEFT,
+from deterministic_parser.schemas.invoice.billingo.geometry import (
     SAME_DISTANCE,
-    TINY,
-    TITLE_LEFT,
-    Design,
     follows,
     is_block,
     is_near,
     is_text_from,
     is_text_to,
 )
+from deterministic_parser.schemas.invoice.billingo.v0002.check import find_design
+from deterministic_parser.schemas.invoice.billingo.v0002.frame import LEFT, TINY, TITLE_LEFT, Design
 from deterministic_parser.schemas.invoice.billingo.v0002.labels import CLEAR_LABELS, PAGE
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.billingo.v0002.frame import Lines
-    from deterministic_parser.schemas.invoice.billingo.v0002.reader import Reader
+    from deterministic_parser.schemas.invoice.billingo.geometry import Lines
+    from deterministic_parser.schemas.invoice.billingo.reader import Reader
 
 TITLE_TO_NUMBER = 20.8
 FOOTER_TOP = 780.9

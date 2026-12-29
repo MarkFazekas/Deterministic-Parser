@@ -4,12 +4,7 @@ from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.free_text import read_free_text
-from deterministic_parser.schemas.invoice.billingo.v0001 import labels
-from deterministic_parser.schemas.invoice.billingo.v0001.frame import (
-    ITALIC,
-    LEFT,
-    LINE,
-    SMALL,
+from deterministic_parser.schemas.invoice.billingo.geometry import (
     follows,
     goes_on,
     has_size,
@@ -18,14 +13,17 @@ from deterministic_parser.schemas.invoice.billingo.v0001.frame import (
     is_text_from,
     is_wrapped,
 )
-from deterministic_parser.schemas.invoice.billingo.v0001.title import join_number
+from deterministic_parser.schemas.invoice.billingo.titles import join_number
+from deterministic_parser.schemas.invoice.billingo.v0001 import labels
+from deterministic_parser.schemas.invoice.billingo.v0001.frame import ITALIC, LEFT, LINE, SMALL, USUAL
+from deterministic_parser.schemas.invoice.billingo.v0001.title import DOCUMENT_NUMBER
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Label, Text
-    from deterministic_parser.schemas.invoice.billingo.v0001.frame import Lines
-    from deterministic_parser.schemas.invoice.billingo.v0001.reader import Reader
+    from deterministic_parser.schemas.invoice.billingo.geometry import Lines
+    from deterministic_parser.schemas.invoice.billingo.reader import Reader
     from deterministic_parser.schemas.invoice.billingo.v0001.table import Table
     from deterministic_parser.schemas.text_flow import TextFlow
 
@@ -128,7 +126,7 @@ def _is_below(above: Text, stamp: Text) -> bool:
         return False
     middle = (stamp.top + stamp.bottom) / 2
     is_in_place = is_near(middle, above.top + distance, STAMP_TOLERANCE)
-    return is_in_place and is_text(stamp) and bool(stamp.search(STAMP_WORD))
+    return is_in_place and is_text(stamp, USUAL) and bool(stamp.search(STAMP_WORD))
 
 
 def _find_reference(lines: Lines) -> Reference | None:
@@ -146,7 +144,7 @@ def _take_reference(label: Label, wording: Text, lines: Lines) -> Reference | No
     beside = first.leave_out(wording)
     parts = [beside] if beside else _take_number(first, others)
     rest = others if beside else others[len(parts) :]
-    number = join_number(parts, WIDTH)
+    number = join_number(parts, DOCUMENT_NUMBER, WIDTH)
     if number is None or not is_text(wording, ITALIC):
         return None
     return Reference(wording, label, parts, number, rest)

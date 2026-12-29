@@ -3,16 +3,9 @@
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.invoice.billingo.geometry import follows, is_near, is_text, is_wrapped, join
 from deterministic_parser.schemas.invoice.billingo.v0002.amounts import Money, parse_money
-from deterministic_parser.schemas.invoice.billingo.v0002.frame import (
-    TINY,
-    USUAL,
-    follows,
-    is_near,
-    is_text_to,
-    is_wrapped,
-    join,
-)
+from deterministic_parser.schemas.invoice.billingo.v0002.frame import TINY, USUAL
 from deterministic_parser.schemas.invoice.billingo.v0002.rows import (
     PageRows,
     find_header,
@@ -24,7 +17,7 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.billingo.v0002.frame import Lines
+    from deterministic_parser.schemas.invoice.billingo.geometry import Lines
     from deterministic_parser.schemas.invoice.billingo.v0002.pages import Page
     from deterministic_parser.schemas.invoice.billingo.v0002.rows import Row
 
@@ -55,8 +48,8 @@ class Total(NamedTuple):
     def has_amount(self, size: float, rise: float) -> bool:
         """Tells whether the label is at its edge, with an amount of this size beside it."""
         distance = self.label.top - self.amount.top
-        is_label = is_text_to(self.label, LABEL_RIGHT, TINY, TOTALS_EDGE)
-        is_amount = is_text_to(self.amount, AMOUNT_RIGHT, size, TOTALS_EDGE)
+        is_label = _ends_at(self.label, LABEL_RIGHT, TINY)
+        is_amount = _ends_at(self.amount, AMOUNT_RIGHT, size)
         return is_label and is_amount and is_near(distance, rise, RISE_TOLERANCE)
 
 
@@ -151,10 +144,14 @@ def _are_in_place(totals: Sequence[Total], top: float) -> bool:
 def _take_currency(amount: Text, rest: Lines) -> Text | None:
     """Takes the line directly below the total, if it had no space beside it."""
     line = next(iter(rest), None)
-    if line is None or not is_text_to(line, AMOUNT_RIGHT, LARGE, TOTALS_EDGE):
+    if line is None or not _ends_at(line, AMOUNT_RIGHT, LARGE):
         return None
     is_below = follows(amount, line, CURRENCY_LINE)
     return line if is_below and is_wrapped(amount, line, TOTAL_WIDTH) else None
+
+
+def _ends_at(text: Text, right: float, size: float) -> bool:
+    return is_text(text, size) and is_near(text.right, right, TOTALS_EDGE)
 
 
 def _is_next(before: Text, after: Text) -> bool:

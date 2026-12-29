@@ -7,11 +7,7 @@ note of the billing service.
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import SchemaError
-from deterministic_parser.schemas.invoice.billingo.v0001.check import is_title
-from deterministic_parser.schemas.invoice.billingo.v0001.frame import (
-    LEFT,
-    SMALL,
-    TITLE_LEFT,
+from deterministic_parser.schemas.invoice.billingo.geometry import (
     follows,
     is_block,
     is_near,
@@ -19,6 +15,8 @@ from deterministic_parser.schemas.invoice.billingo.v0001.frame import (
     is_text_from,
     is_text_to,
 )
+from deterministic_parser.schemas.invoice.billingo.v0001.check import is_title
+from deterministic_parser.schemas.invoice.billingo.v0001.frame import LEFT, SMALL, TITLE_LEFT
 from deterministic_parser.schemas.invoice.billingo.v0001.labels import CLEAR_LABELS, PAGE
 from deterministic_parser.schemas.text_flow import Body, TextFlow
 
@@ -26,8 +24,8 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.billingo.v0001.frame import Lines
-    from deterministic_parser.schemas.invoice.billingo.v0001.reader import Reader
+    from deterministic_parser.schemas.invoice.billingo.geometry import Lines
+    from deterministic_parser.schemas.invoice.billingo.reader import Reader
 
 NUMBER_SIZE = 25.2
 TITLE_TO_NUMBER = 20.9

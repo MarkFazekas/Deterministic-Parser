@@ -7,7 +7,6 @@ from deterministic_parser.schemas.invoice.billingo.v0002.check import find_headi
 from deterministic_parser.schemas.invoice.billingo.v0002.closing import split_rate
 from deterministic_parser.schemas.invoice.billingo.v0002.comment import Comment, find_comment
 from deterministic_parser.schemas.invoice.billingo.v0002.details import Detail, find_details, find_details_top
-from deterministic_parser.schemas.invoice.billingo.v0002.entries import find_label
 from deterministic_parser.schemas.invoice.billingo.v0002.labels import ACCOUNT, WITHOUT_LANGUAGE
 from deterministic_parser.schemas.invoice.billingo.v0002.pages import Page, split_page
 from deterministic_parser.schemas.invoice.billingo.v0002.parties import Party, find_parties
@@ -18,6 +17,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
 
     from deterministic_parser.schema import Document, Text
+    from deterministic_parser.schemas.invoice.billingo.entries import RowStyle
 
 
 class Parts(NamedTuple):
@@ -36,7 +36,7 @@ class Parts(NamedTuple):
         for party in (self.seller, self.buyer):
             yield party.heading
             yield from (*party.name, *party.address)
-            yield from filter(_tells_language, party.numbers)
+            yield from (line for line in party.numbers if _tells_language(line, party.rows))
         for detail in self.details:
             yield detail.entry.label
         if self.table:
@@ -85,9 +85,9 @@ def _split_details(below: Text) -> tuple[Text, Sequence[Detail]]:
     return head.within(bottom=top), details
 
 
-def _tells_language(line: Text) -> bool:
+def _tells_language(line: Text, rows: RowStyle) -> bool:
     """Tells whether a line can show that the language is known. Many languages have the word "bank" in their labels."""
-    label = find_label(line)
+    label = rows.find_label(line)
     if label is None:
         return True
     if any(known.is_known(label.text) for known in WITHOUT_LANGUAGE):
