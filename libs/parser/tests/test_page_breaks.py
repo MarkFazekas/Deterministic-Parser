@@ -46,6 +46,7 @@ UNCHECKED = frozenset(
     (
         "alza",
         "billingo",
+        "billsoft",
         "billzone",
         "card-payment",
         "elopage",

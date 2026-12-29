@@ -1,0 +1,113 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billsoft",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice",
+    "kind": "invoice",
+    "copy_count": 2,
+    "copy_note": "Certified copy, identical to the original in every way",
+    "seller_name": "Tidewater Clock Workshop Ltd.",
+    "seller_address": "00014 Sample City, 14 Example Street",
+    "seller_tax_number": "00000014-0-00",
+    "bank_account": "00000000-00000014-00000000",
+    "bank_name": "Example Bank",
+    "seller_email": "clocks@example.com",
+    "buyer_name": "Northfield Test Museum",
+    "buyer_address": "00200 Test Springs, 240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "invoice_number": "TCW/2027-000731",
+    "issue_date": "2027-08-19",
+    "supply_date": "2027-08-11",
+    "due_date": "2027-09-09",
+    "payment_method": "Card",
+    "items": [
+      {
+        "name": "Wall clock, oak case",
+        "quantity": "2.00",
+        "unit": "pcs",
+        "discount_rate": "0",
+        "unit_price": "148.75",
+        "net": "297.50",
+        "vat_rate": "20",
+        "vat": "59.50",
+        "gross": "357.00"
+      },
+      {
+        "name": "Book: How to Wind a Clock",
+        "quantity": "6.00",
+        "unit": "pcs",
+        "discount_rate": "0",
+        "unit_price": "17.35",
+        "net": "104.10",
+        "vat_rate": "5.5",
+        "vat": "5.73",
+        "gross": "109.83"
+      },
+      {
+        "name": "Pocket watch, new glass",
+        "note": "The clock is more than a hundred years old, so its repair has no tax.",
+        "quantity": "1.00",
+        "unit": "job",
+        "discount_rate": "0",
+        "unit_price": "38.40",
+        "net": "38.40",
+        "vat_code": "NTR",
+        "vat": "0.00",
+        "gross": "38.40"
+      },
+      {
+        "name": "Oil for clocks, 20 ml",
+        "quantity": "3.00",
+        "unit": "bottles",
+        "discount_rate": "7.5",
+        "unit_price": "8.95",
+        "net": "24.84",
+        "vat_rate": "20",
+        "vat": "4.97",
+        "gross": "29.81"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "net": "322.34",
+        "vat": "64.47",
+        "gross": "386.81"
+      },
+      {
+        "rate": "5.5",
+        "net": "104.10",
+        "vat": "5.73",
+        "gross": "109.83"
+      },
+      {
+        "code": "NTR",
+        "name": "No tax on repairs",
+        "net": "38.40",
+        "vat": "0.00",
+        "gross": "38.40"
+      }
+    ],
+    "net_total": "464.84",
+    "vat_total": "70.20",
+    "gross_total": "535.04",
+    "total": "535.04",
+    "total_in_words": "say Five hundred thirty-five 04/100"
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "Example Billing - https://billing.example.com"
+    },
+    {
+      "name": "program_note",
+      "text": "Printed by a fictional program"
+    }
+  ]
+}
