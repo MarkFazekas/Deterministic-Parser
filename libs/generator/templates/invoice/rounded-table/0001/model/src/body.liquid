@@ -1,0 +1,123 @@
+<main>
+  <div class="content">
+    <header>
+      <h1>{{ heading }}</h1>
+      {%- if logo != blank %}
+      <img src="{{ logo }}" alt="Logo">
+      {%- endif %}
+    </header>
+    <div class="details">
+      <div class="buyer">
+        {%- if customerName != blank %}
+        <p>{{ customerName }}</p>
+        {%- endif %}
+        {%- if customerAddress != blank %}
+        <p>{{ customerAddress }}</p>
+        {%- endif %}
+        {%- if customerEmail != blank %}
+        <p>{{ customerEmail }}</p>
+        {%- endif %}
+        {%- if customerPhone != blank %}
+        <p>{{ customerPhone }}</p>
+        {%- endif %}
+      </div>
+      <div class="recipient">
+        {%- if recipientName != blank or recipientAddress != blank or recipientEmail != blank or recipientPhone != blank %}
+        <h2>Ship to</h2>
+        {%- if recipientName != blank %}
+        <p>{{ recipientName }}</p>
+        {%- endif %}
+        {%- if recipientAddress != blank %}
+        <p>{{ recipientAddress }}</p>
+        {%- endif %}
+        {%- if recipientEmail != blank %}
+        <p>{{ recipientEmail }}</p>
+        {%- endif %}
+        {%- if recipientPhone != blank %}
+        <p>{{ recipientPhone }}</p>
+        {%- endif %}
+        {%- endif %}
+      </div>
+      <div class="order">
+        {%- if orderNumber != blank %}
+        <p>Order number: {{ orderNumber }}</p>
+        {%- endif %}
+        {%- if invoiceNumber != blank %}
+        <p>Invoice number: {{ invoiceNumber }}</p>
+        {%- endif %}
+        {%- if issueDate != blank %}
+        <p>Invoice date: {{ issueDate }}</p>
+        {%- endif %}
+        {%- if orderDate != blank %}
+        <p>Order date: {{ orderDate }}</p>
+        {%- endif %}
+        {%- if paymentMethod != blank %}
+        <p>Payment Method: {{ paymentMethod }}</p>
+        {%- endif %}
+        {%- if shippingMethod != blank %}
+        <p>Shipping method: {{ shippingMethod }}</p>
+        {%- endif %}
+        {%- if originalInvoiceNumber != blank %}
+        <p><b>Credit invoice for:</b> {{ originalInvoiceNumber }}</p>
+        {%- endif %}
+      </div>
+    </div>
+    <table{% if isCredit %} class="credit"{% endif %}>
+      <thead>
+        <tr>
+          <th scope="col">Product</th>
+          <th scope="col">Qty</th>
+          <th scope="col">Price</th>
+          <th scope="col">VAT</th>
+          <th scope="col">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for row in rows %}
+        <tr>
+          <td>{{ row.description }}</td>
+          <td><span>{{ row.quantity }}</span></td>
+          {%- for amount in row.amounts %}
+          <td>
+            {%- for part in amount %}{% unless forloop.first %}<wbr>{% endunless %}<span>{{ part }}</span>{% endfor -%}
+          </td>
+          {%- endfor %}
+        </tr>
+        {%- endfor %}
+        <tr class="totals">
+          <td></td>
+          <td colspan="4">
+            <dl>
+              <div><dt>Total excl. VAT</dt><dd>{{ net }}</dd></div>
+              <div><dt>VAT {{ taxRate }}</dt><dd>{{ tax }}</dd></div>
+              <div><dt>Total incl. VAT</dt><dd>{{ total }}</dd></div>
+            </dl>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <footer>
+    <div>
+      {%- if sellerName != blank %}
+      <p>{{ sellerName }}</p>
+      {%- endif %}
+      {%- if sellerAddress != blank %}
+      <p>{{ sellerAddress }}</p>
+      {%- endif %}
+    </div>
+    <div class="contact">
+      {%- if sellerWebsite != blank %}
+      <p>{{ sellerWebsite }}</p>
+      {%- endif %}
+      {%- if sellerEmail != blank %}
+      <p>{{ sellerEmail }}</p>
+      {%- endif %}
+    </div>
+    <div class="numbers">
+      {%- if sellerNumbers != blank %}
+      <p>{{ sellerNumbers }}</p>
+      {%- endif %}
+    </div>
+  </footer>
+</main>

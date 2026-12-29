@@ -27,6 +27,7 @@ const otherFields = new Set([
   'discount',
   'discountRate',
   'taxRate',
+  'tax',
   'shipping',
   'installmentFee',
   'productImage',

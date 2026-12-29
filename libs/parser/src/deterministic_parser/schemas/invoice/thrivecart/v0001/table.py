@@ -11,6 +11,8 @@ if TYPE_CHECKING:
 
 # From the top of the paper to the top of a repeated header.
 HEADER_PLACE = 39.2
+# A repeated header, a row and the number of the page.
+SMALLEST_PAGE = 3
 
 
 class Table(NamedTuple):
@@ -22,9 +24,9 @@ class Table(NamedTuple):
 
 def find_table(document: Document, frame: Frame, header: Text, page_numbers: Lines) -> Table:
     """Finds the lines below the first header."""
-    tops = [page.lines[0] for page in document.pages[1:]]
-    repeated = [line for line in tops if _is_repeated(frame, header, line)]
     first_page, *next_pages = document.pages
+    tops = [page.lines[0] for page in next_pages if _has_row(page)]
+    repeated = [line for line in tops if _is_repeated(frame, header, line)]
     pages = (first_page.within(top=header.bottom), *next_pages)
     others = {*repeated, *page_numbers}
     lines = [line for page in pages for line in page.lines]
@@ -38,6 +40,11 @@ def claim_headers(document: Document, table: Table) -> None:
         description, amount = header.cells
         document.label(description, DESCRIPTION)
         document.label(amount, AMOUNT)
+
+
+def _has_row(page: Text) -> bool:
+    """Tells whether a page has a line below its header. Without one, the header stays a leftover."""
+    return len(page.lines) >= SMALLEST_PAGE
 
 
 def _is_repeated(frame: Frame, header: Text, line: Text) -> bool:

@@ -64,6 +64,9 @@ class MadeCart:
     support: Lines = ("Contact support: help@maple.example",)
     link: str = "Click here to manage your billing details and view purchase history"
     notice: str = "Your order was processed by ThriveCart. Copyright \N{COPYRIGHT SIGN} 2031+ All rights reserved."
+    # The top of the totals and of the closing part, if they start a new page.
+    totals_top: float | None = None
+    closing_top: float | None = None
     # Text at any place of the first page and of the last one.
     extra: tuple[ExtraText, ...] = ()
     late_extra: tuple[ExtraText, ...] = ()
@@ -213,6 +216,9 @@ def _write_row(pages: _Pages, row: MadeRow, names: Lines, top: float) -> float:
 
 def _write_totals(pages: _Pages, cart: MadeCart, top: float) -> float:
     """Returns the top of the last row."""
+    if cart.totals_top is not None:
+        pages.drawings.append(b"")
+        top = cart.totals_top
     place = top
     for index, (label, amount) in enumerate(cart.totals):
         place = top + index * 23.3
@@ -226,6 +232,9 @@ def _write_closing(pages: _Pages, cart: MadeCart, last_total: float) -> None:
     place = last_total + 36.7
     if len(pages.drawings) == 1:
         place = max(place, 584.6)
+    if cart.closing_top is not None:
+        pages.drawings.append(b"")
+        place = cart.closing_top
     for line in cart.support:
         pages.write_center(place, line, TOTAL)
         place += 10.5

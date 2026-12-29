@@ -1,7 +1,8 @@
 """Reads the invoices that the platform ThriveCart makes for its sellers.
 
 From top to bottom: the seller, the number and the buyer in two columns beside the total, a table with an amount for each
-item, the totals, and the contact of the seller. The table can go on on the next pages, below a repeated header.
+item, the totals, and the contact of the seller. The table can go on on the next pages, below a repeated header. The
+totals and what is below them are never broken, so each of the two can start a page.
 
 All distances in the layout are fixed. So a line that comes between two parts moves the next one, or stands too near.
 """

@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, NamedTuple
 from deterministic_parser.schemas.invoice.thrivecart.v0001.amounts import LAST_AMOUNT
 from deterministic_parser.schemas.invoice.thrivecart.v0001.frame import INDENT
 from deterministic_parser.schemas.invoice.thrivecart.v0001.labels import SUBTOTAL, TAX, TOTAL
+from deterministic_parser.schemas.invoice.thrivecart.v0001.page_breaks import Part, is_moved
 from deterministic_parser.schemas.money import parse_percentage
 
 if TYPE_CHECKING:
@@ -25,6 +26,10 @@ LINE_TO_TOTALS = (27.9, 28.6)
 NOTE_TO_TOTALS = (27, 27.9)
 HEADER_TO_TOTALS = (27.9,)
 ROW_DISTANCE = (23.3, 24)
+# All rows stay together. The last one is the total.
+PLACE = 37.1
+END = 66.8
+PART = Part(first=PLACE, last=END)
 # There is no tax without a subtotal.
 WITH_TAX = 3
 TAX_NAME = r"^[^()]+(?=\s\()"
@@ -87,18 +92,35 @@ def read_totals(document: Document, totals: Sequence[Total], currency: Currency)
 
 
 def find_totals(frame: Frame, header: Text, rows: Sequence[Row], lines: Lines) -> list[Total]:
-    """Finds the rows, which end at the first line that is not in its place."""
+    """Finds the rows below the items or at the top of the next page."""
+    totals = _find_block(frame, lines)
+    if not totals:
+        return []
     above = rows[-1].last_line if rows else header
     distances = _list_distances(rows)
+    block = lines[: len(totals)]
+    is_below = frame.follows(above, block[0], *distances)
+    is_found = is_below or is_moved(frame, above, block, min(distances), PART)
+    return totals if is_found else []
+
+
+def _find_block(frame: Frame, lines: Lines) -> list[Total]:
+    """Finds rows that follow each other, down to the first line that is not in its place."""
     totals: list[Total] = []
     for line in lines:
         total = _split(frame, line)
-        if total is None or not frame.follows(above, line, *distances):
+        if total is None or not _is_next(frame, totals, total):
             break
         totals.append(total)
-        above = line
-        distances = ROW_DISTANCE
     return totals
+
+
+def _is_next(frame: Frame, totals: Sequence[Total], total: Total) -> bool:
+    """Tells whether a row is the first one, or stands below the one before it."""
+    if not totals:
+        return True
+    before = totals[-1]
+    return frame.follows(before.label, total.label, *ROW_DISTANCE)
 
 
 def _list_distances(rows: Sequence[Row]) -> tuple[float, ...]:
