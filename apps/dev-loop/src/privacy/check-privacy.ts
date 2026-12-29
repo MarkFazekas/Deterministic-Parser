@@ -3,13 +3,12 @@ import { hashBytes, isSameImage } from '../pdf/fingerprint.ts';
 import { type AllowList, linesFor, type Owned } from './allow-list.ts';
 import { readCommonWords } from './common-words.ts';
 import { findTraces, type Traces } from './find-traces.ts';
-import { type PushedPart, readPart, textsOf } from './read-part.ts';
+import { type PartSource, type PushedPart, readPart, textsOf } from './read-part.ts';
 
 /** One file or message that is about to become public. */
-export interface PushedFile extends Owned {
+export interface PushedFile extends Owned, PartSource {
   /** The template versions, and the schema versions without a template, whose layouts are its own. */
   readonly owners?: readonly string[];
-  readonly bytes: Uint8Array;
   /** Its versions in the commits before, whose texts are public or were checked there. */
   readonly before?: readonly Uint8Array[];
 }
@@ -56,7 +55,7 @@ export async function checkPrivacy(
   for (const owned of pushed) {
     const { file, bytes } = owned;
     const hash = hashBytes(bytes);
-    const part = await readPart(file, bytes);
+    const part = await readPart(owned);
     if (part.hasPicture) {
       pictures.add(file);
     }

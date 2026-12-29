@@ -362,6 +362,34 @@ it('says which amounts of shared code it did not compare', async () => {
   expect(output).not.toContain('checks.py');
 });
 
+/** Adds letters to the message of the last commit until its short hash has only digits, as 2% of all have. */
+function makeHashOfDigits(workspace: string): string {
+  const file = path.join(path.dirname(workspace), 'commit');
+  let commit = runGit(workspace, 'cat-file', 'commit', 'HEAD').toString('utf8');
+  let hash = '';
+  while (!/^\d{8}/.test(hash)) {
+    commit += 'x';
+    writeFileSync(file, commit);
+    hash = runGit(workspace, 'hash-object', '-w', '-t', 'commit', file).toString('utf8').trim();
+  }
+  runGit(workspace, 'reset', '-q', '--hard', hash);
+  return hash.slice(0, 8);
+}
+
+it('compares the message of a commit, but not its hash, which can look like an amount', async () => {
+  const { workspace, run, change } = await prepareLayout();
+  change('a.ts', 'nothing');
+  makeHashOfDigits(workspace);
+
+  const [, withoutAmount] = await run(runPrivacy);
+  runGit(workspace, 'commit', '-q', '--amend', '-m', 'such as EUR 47.35');
+  const hash = makeHashOfDigits(workspace);
+  const [, withAmount] = await run(runPrivacy);
+
+  expect(withoutAmount).not.toContain('NOT compared');
+  expect(withAmount).toMatch(new RegExp(`NOT compared .*:\n {2}message of ${hash}: belongs`));
+});
+
 it('warns when the texts of the cases of a schema are not in its layout', async () => {
   const { run, change, layout } = await prepareLayout();
   for (const name of ['one', 'two']) {
