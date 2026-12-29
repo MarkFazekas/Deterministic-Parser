@@ -1,0 +1,223 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "woocommerce",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "BW202700424",
+    "issue_date": "2027-08-02",
+    "total": "2302.50",
+    "currency_symbol": "$",
+    "seller": "Brightwater Ceramics\n14 Example Street, Third Floor\n00014 Sample City\nSampleland\nVAT: EX000000014",
+    "buyer": "Casey Example\n00200 Test Springs\n200 Sample Avenue\nSampleland\ncasey@example.com",
+    "buyer_tax_number": "EX000000200",
+    "order_number": "20424",
+    "order_date": "2027-08-01",
+    "payment_method": "Cash on delivery at the\ndoor",
+    "items": [
+      {
+        "description": "Clay Teapot, No. 1",
+        "quantity": "1",
+        "amount": "11.00"
+      },
+      {
+        "description": "Linen Apron, No. 2",
+        "quantity": "2",
+        "amount": "14.15"
+      },
+      {
+        "description": "Clay Block, No. 3",
+        "quantity": "3",
+        "amount": "17.30"
+      },
+      {
+        "description": "Oak Stand, No. 4",
+        "quantity": "4",
+        "amount": "20.45"
+      },
+      {
+        "description": "Ash Brush, No. 5 with a lid, a saucer and a wooden box that keeps\nit safe on the way",
+        "quantity": "1",
+        "amount": "23.60"
+      },
+      {
+        "description": "Glaze Set, No. 6",
+        "quantity": "2",
+        "amount": "26.75"
+      },
+      {
+        "description": "Clay Teapot, No. 7",
+        "quantity": "3",
+        "amount": "29.90"
+      },
+      {
+        "description": "Linen Apron, No. 8",
+        "quantity": "4",
+        "amount": "32.05"
+      },
+      {
+        "description": "Clay Block, No. 9",
+        "quantity": "1",
+        "amount": "35.20"
+      },
+      {
+        "description": "Oak Stand, No. 10",
+        "quantity": "2",
+        "amount": "38.35"
+      },
+      {
+        "description": "Ash Brush, No. 11",
+        "quantity": "3",
+        "amount": "41.50"
+      },
+      {
+        "description": "Glaze Set, No. 12 with a lid, a saucer and a wooden box that keeps\nit safe on the way",
+        "quantity": "4",
+        "amount": "44.65"
+      },
+      {
+        "description": "Clay Teapot, No. 13",
+        "quantity": "1",
+        "amount": "47.80"
+      },
+      {
+        "description": "Linen Apron, No. 14",
+        "quantity": "2",
+        "amount": "50.95"
+      },
+      {
+        "description": "Clay Block, No. 15",
+        "quantity": "3",
+        "amount": "53.10"
+      },
+      {
+        "description": "Oak Stand, No. 16",
+        "quantity": "4",
+        "amount": "56.25"
+      },
+      {
+        "description": "Ash Brush, No. 17",
+        "quantity": "1",
+        "amount": "59.40"
+      },
+      {
+        "description": "Glaze Set, No. 18",
+        "quantity": "2",
+        "amount": "62.55"
+      },
+      {
+        "description": "Clay Teapot, No. 19 with a lid, a saucer and a wooden box that\nkeeps it safe on the way",
+        "quantity": "3",
+        "amount": "65.70"
+      },
+      {
+        "description": "Linen Apron, No. 20",
+        "quantity": "4",
+        "amount": "68.85"
+      },
+      {
+        "description": "Clay Block, No. 21",
+        "quantity": "1",
+        "amount": "71.00"
+      },
+      {
+        "description": "Oak Stand, No. 22",
+        "quantity": "2",
+        "amount": "74.15"
+      },
+      {
+        "description": "Ash Brush, No. 23",
+        "quantity": "3",
+        "amount": "77.30"
+      },
+      {
+        "description": "Glaze Set, No. 24",
+        "quantity": "4",
+        "amount": "80.45"
+      },
+      {
+        "description": "Clay Teapot, No. 25",
+        "quantity": "1",
+        "amount": "83.60"
+      },
+      {
+        "description": "Linen Apron, No. 26 with a lid, a saucer and a wooden box that\nkeeps it safe on the way",
+        "quantity": "2",
+        "amount": "86.75"
+      },
+      {
+        "description": "Clay Block, No. 27",
+        "quantity": "3",
+        "amount": "89.90"
+      },
+      {
+        "description": "Oak Stand, No. 28",
+        "quantity": "4",
+        "amount": "92.05"
+      },
+      {
+        "description": "Ash Brush, No. 29",
+        "quantity": "1",
+        "amount": "95.20"
+      },
+      {
+        "description": "Glaze Set, No. 30",
+        "quantity": "2",
+        "amount": "98.35"
+      },
+      {
+        "description": "Clay Teapot, No. 31",
+        "quantity": "3",
+        "amount": "101.50"
+      },
+      {
+        "description": "Linen Apron, No. 32",
+        "quantity": "4",
+        "amount": "104.65"
+      },
+      {
+        "description": "Clay Block, No. 33 with a lid, a saucer and a wooden box that keeps\nit safe on the way",
+        "quantity": "1",
+        "amount": "107.80"
+      },
+      {
+        "description": "Oak Stand, No. 34",
+        "quantity": "2",
+        "amount": "110.95"
+      },
+      {
+        "description": "Ash Brush, No. 35",
+        "quantity": "3",
+        "amount": "113.10"
+      },
+      {
+        "description": "Glaze Set, No. 36",
+        "quantity": "4",
+        "amount": "116.25"
+      }
+    ],
+    "subtotal": "2302.50",
+    "footer": "How to Pay\nPlease pay within ten days to EX00 0000 0000 0000 0014, BIC TESTGB00\nLarge orders: orders@brightwater.example.com\nWe take back every crate."
+  },
+  "warnings": [
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"VAT: EX000000014\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "VAT: EX000000014"
+    },
+    {
+      "code": "ambiguous_currency",
+      "message": "\"$\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 2
+    },
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"Large orders: orders@brightwater.example.com\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 2,
+      "text": "Large orders: orders@brightwater.example.com"
+    }
+  ]
+}

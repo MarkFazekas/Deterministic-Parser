@@ -2,7 +2,7 @@
 
 import { expect, it } from 'vitest';
 
-import { findTraces, type Traces } from './find-traces.ts';
+import { findNearby, findTraces, type Traces } from './find-traces.ts';
 
 function find(kind: keyof Traces, ...texts: string[]): string[] {
   return [...findTraces(texts)[kind]];
@@ -29,6 +29,23 @@ it('finds each four words in a row that are long enough, also across lines', () 
   expect(find('phrases', 'a b c d e')).toStrictEqual([]);
 });
 
+it('finds the phrases around a line that repeats, and those that start in earlier texts', () => {
+  expect(find('phrases', 'garden work', 'monthly fee', 'blue bench', 'garden work')).toStrictEqual([
+    'garden work monthly fee',
+    'work monthly fee blue',
+    'monthly fee blue bench',
+    'fee blue bench garden',
+    'blue bench garden work',
+  ]);
+
+  const { last } = findTraces(['Pay the monthly fee']);
+
+  expect([...findTraces(['for garden'], last).phrases]).toStrictEqual([
+    'the monthly fee for',
+    'monthly fee for garden',
+  ]);
+});
+
 it('finds words with a capital, alone, in pairs and written together', () => {
   expect(find('names', 'paid by Alex Sample')).toStrictEqual(['alex', 'sample', 'alexsample']);
   expect(find('pairs', 'paid by Alex Li, UK EU')).toStrictEqual(['alex li']);
@@ -36,7 +53,7 @@ it('finds words with a capital, alone, in pairs and written together', () => {
 
 it('finds words in any case, and those close to each other in both orders', () => {
   expect(find('mentions', 'getAlex by-line SAMPLE')).toStrictEqual(['alex', 'line', 'sample']);
-  expect(find('nearby', 'alex', 'li')).toStrictEqual(['alex li', 'li alex']);
+  expect([...findNearby(['alex', 'li'])]).toStrictEqual(['alex li', 'li alex']);
 });
 
 it('takes no word of an address as an ordinary one', () => {

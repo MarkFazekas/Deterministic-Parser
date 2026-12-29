@@ -110,12 +110,39 @@ it('allows the list of a template for its files and for those of no template', a
   ]);
 });
 
+it('allows what the public texts and the counting list have, also a phrase from one into the other', async () => {
+  const lists = [{ file: 'apps/dev-loop/allowed.txt', lines: ['the blue garden', '7654321'] }];
+  const pushed = [
+    { file: 'notes.md', bytes: Buffer.from('7654321\nMorgan\nPlaceholder\nrepair of the blue garden bench') },
+  ];
+
+  const { leaks } = await checkPrivacy(pushed, [original], { texts: ['Morgan', 'repair of'], lists, files: new Set() });
+
+  expect(leaks.map(({ kind, found }) => `${kind}: ${found}`)).toStrictEqual([
+    'phrase: the blue garden bench',
+    'name: placeholder',
+    'name: morgan placeholder',
+  ]);
+});
+
 it('reads PDFs, with their texts, pictures and links', async () => {
   const copy = makePdf({ pages: [`${write([20, 20, 'Alex Sample'])}\n${drawing}`], image, pageEntries: link });
 
   expect(await check('output.pdf', copy)).toStrictEqual(
     expect.arrayContaining(['address: secret-shop.example.com', 'name: alex sample', pictureLeak]),
   );
+});
+
+it('checks the same PDF under two names', async () => {
+  const bytes = makePdf({ pages: [write([20, 20, 'Alex Sample'])] });
+  const pushed = ['a.pdf', 'b.pdf'].map((file) => ({ file, bytes }));
+
+  const { leaks } = await checkPrivacy(pushed, [original], { texts: [], lists: [], files: new Set() });
+
+  expect(leaks.filter(({ found }) => found === 'alex sample').map(({ file }) => file)).toStrictEqual([
+    'a.pdf',
+    'b.pdf',
+  ]);
 });
 
 it('finds a picture as a file and inside JSON', async () => {

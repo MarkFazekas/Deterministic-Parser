@@ -41,6 +41,7 @@ The command prints the result as JSON. The schema library reads these layouts, a
 - Invoice / Transaction Details
 - Invoice / Wise Classic
 - Invoice / Wise Web
+- Invoice / WooCommerce
 - Transaction statement / Card Payment
 
 The exit code tells the status:

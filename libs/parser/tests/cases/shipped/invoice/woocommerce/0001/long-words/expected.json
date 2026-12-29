@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "woocommerce",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "BW204232042320423\n204232042320423204\n232042320423204232\n042320423204232042\n3",
+    "issue_date": "2027-04-30",
+    "currency": "CHF",
+    "total": "987654321103.76",
+    "currency_symbol": "CHF",
+    "seller": "BrightwaterBrightwaterBrightwaterBright\nwaterBrightwaterBrightwaterBrightwater\nBrightwaterBrightwater\nExampleStreetExampleStreetExampleStreetE\nxampleStreetExampleStreetExampleStreetEx\nampleStreetExampleStreet\nSample City",
+    "buyer": "SamplelandSamplelandSamplelandSam\nplelandSamplelandSamplelandSamplel\nandSamplelandSamplelandSampleland\nSampleland\nSampleAvenueSampleAvenueSampleAv\nenueSampleAvenueSampleAvenueSam\npleAvenueSampleAvenueSampleAvenu\neSampleAvenue\nTest Springs\nCountryCountryCountryCountryCountr\nyCountryCountryCountryCountryCount\nryCountryCountry\ncasey@NorthfieldNorthfieldNorthfieldN\northfieldNorthfieldNorthfieldNorthfield\nNorthfieldNorthfield.example.com",
+    "buyer_tax_number": "EX000000000000000000000000000000\n00000000000000000000000000000000\n00000000",
+    "order_number": "204232042320423204\n232042320423204232\n042320423204232042\n320423",
+    "order_date": "2027-04-30",
+    "payment_method": "BrightwaterVoucherBr\nightwaterVoucherBrig\nhtwaterVoucherBright\nwaterVoucherBrightw\naterVoucher",
+    "items": [
+      {
+        "description": "ClayTeapotClayTeapotClayTeapotClayTeapotClayTeapotClayTeapo\ntClayTeapotClayTeapotClayTeapotClayTeapot",
+        "quantity": "987654321.123456",
+        "amount": "987654321098.76"
+      },
+      {
+        "description": "Tall Vase for dried Grasses, turned by Hand, glazed twice in dark\nGreen and packed with Straw in a Crate that can be used again",
+        "quantity": "1",
+        "amount": "5.00"
+      }
+    ],
+    "subtotal": "987654321103.76",
+    "footer": "AccountDetailsAccountDetailsAccountDetailsAccountDetailsAccountDetailsAccountDetailsAccountDetails\nAccountDetailsAccountDetails\nIBAN:EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00E\nX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00\nThank you."
+  },
+  "warnings": [
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"IBAN:EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00E\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "IBAN:EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00E"
+    }
+  ]
+}

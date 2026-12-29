@@ -64,5 +64,15 @@ function brightness(data: Pixels['data'], offset: number, bytesPerPixel: number)
 
 /** Leaves out the transparency, which a PDF keeps apart and an image file does not. */
 function rgbOf(data: Pixels['data'], bytesPerPixel: number): Pixels['data'] {
-  return bytesPerPixel === 4 ? data.filter((_, index) => index % 4 !== 3) : data;
+  if (bytesPerPixel !== 4) {
+    return data;
+  }
+  const rgb = new Uint8Array((data.length / 4) * 3);
+  // A loop, because calling a function for each byte of a large picture takes seconds.
+  for (let from = 0, to = 0; from < data.length; from += 4, to += 3) {
+    rgb[to] = data[from] ?? 0;
+    rgb[to + 1] = data[from + 1] ?? 0;
+    rgb[to + 2] = data[from + 2] ?? 0;
+  }
+  return rgb;
 }

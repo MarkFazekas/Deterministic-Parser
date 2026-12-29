@@ -1,4 +1,5 @@
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import { Worker } from 'node:worker_threads';
 
@@ -37,7 +38,7 @@ export interface FoundFile {
  */
 export async function readFolder(folder: string, stateFile: string, limits = defaultLimits): Promise<ReadProgress> {
   mkdirSync(path.dirname(stateFile), { recursive: true });
-  const files = listFiles(folder);
+  const files = await listFiles(folder);
   const known = new Map(readRecords(stateFile).map((record) => [`${record.file} ${record.stamp}`, record]));
   const queue = files.filter(({ file, stamp }) => !known.has(`${file} ${stamp}`));
   const deadline = Date.now() + limits.runMilliseconds;
@@ -87,16 +88,21 @@ export function readRecords(stateFile: string): SavedRecord[] {
 const recordVersion = 'v2';
 
 /** Lists every file of a folder and its subfolders by name. */
-export function listFiles(folder: string): FoundFile[] {
+export function listNames(folder: string): string[] {
   return readdirSync(folder, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
-    .map((entry) => {
-      const absolute = path.join(entry.parentPath, entry.name);
-      const { size, mtimeMs } = statSync(absolute);
-      const file = path.relative(folder, absolute).replaceAll('\\', '/');
+    .map((entry) => path.relative(folder, path.join(entry.parentPath, entry.name)).replaceAll('\\', '/'))
+    .toSorted((left, right) => left.localeCompare(right));
+}
+
+/** Lists the files with their stamps. It asks for many at once, because a Windows drive answers WSL slowly. */
+export async function listFiles(folder: string): Promise<FoundFile[]> {
+  return Promise.all(
+    listNames(folder).map(async (file) => {
+      const { size, mtimeMs } = await stat(path.join(folder, file));
       return { file, stamp: `${recordVersion}-${String(size)}-${String(mtimeMs)}` };
-    })
-    .toSorted((left, right) => left.file.localeCompare(right.file));
+    }),
+  );
 }
 
 function startWorker(): Worker {
