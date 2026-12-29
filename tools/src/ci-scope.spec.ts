@@ -91,4 +91,30 @@ describe('readScope', () => {
 
     expect(skippedTests).toBe('');
   });
+
+  describe('testParts', () => {
+    const versions = Array.from({ length: 15 }, (_, index) => `invoice/shop-${String(index)}/0001`);
+    const files = versions.map((version) => `libs/generator/templates/${version}/model/src/index.ts`);
+
+    /** The parts for a change in a library of 15 template versions. */
+    function readParts(base: string, changedFiles: readonly string[]): readonly string[] {
+      const answerOther = answer(...changedFiles);
+      return readScope(base, ['libs'], (program, options) =>
+        options.includes('ls-files') ? files.join('\0') : answerOther(program, options),
+      ).testParts;
+    }
+
+    it('starts a part for every seven template versions', () => {
+      expect(readParts('', [])).toStrictEqual(['1/3', '2/3', '3/3']);
+    });
+
+    it('counts only the versions whose tests run', () => {
+      expect(readParts('base', files.slice(0, 1))).toStrictEqual(['1/1']);
+      expect(readParts('base', files.slice(0, 8))).toStrictEqual(['1/2', '2/2']);
+    });
+
+    it('keeps one part for the shared tests when no template is tested', () => {
+      expect(readParts('base', ['README.md'])).toStrictEqual(['1/1']);
+    });
+  });
 });

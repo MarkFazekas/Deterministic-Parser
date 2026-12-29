@@ -19,6 +19,14 @@ export function findTemplates(files: readonly string[]): string[] {
   return [...new Set(names.filter((name) => name !== undefined))].toSorted((left, right) => left.localeCompare(right));
 }
 
+/** Lists the versions of the templates whose tests a pattern does not skip, such as `invoice/wise-web/0001`. */
+export function findTestedVersions(files: readonly string[], skippedTests: string): string[] {
+  const versions = files.map((file) => /^libs\/generator\/templates\/([a-z\d-]+\/[a-z\d-]+\/\d{4})\//.exec(file)?.[1]);
+  const isSkipped = (version: string): boolean =>
+    skippedTests !== '' && new RegExp(skippedTests).test(`${version}/samples/`);
+  return [...new Set(versions.filter((version) => version !== undefined))].filter((version) => !isSkipped(version));
+}
+
 /** Finds out which tests a change can leave out. `readLines` returns the added and removed lines of a file. */
 export function selectTests(
   templates: readonly string[],
