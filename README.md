@@ -272,6 +272,10 @@ A negative `unitCost` is a credit. With the setting `kind` as `receipt`, the doc
 
 A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The settings are `numberLabel`, "Order Number" by default or "Invoice Number", and `schoolNameOnTop`.
 
+### Billzone
+
+`invoice/billzone/0001` copies the electronic invoice that an invoicing service makes for its users, on A4. The original has each label in English and, smaller, in a second language; here a second English wording stands in its place. Every seller can use it, because the logo, the texts of the bank and the name of the service are fields. An item has a `vatRate` with an optional `vatCode`, which prints in brackets, as in "20% (K1)". Amounts have a comma between the thousands and a point before the decimals; forints have two decimals in the items and none in the summary. It has no settings. [Standard](libs/generator/templates/invoice/billzone/0001/samples/standard/input.json) is an example.
+
 ### Exotic India
 
 `invoice/exotic-india/0001` copies the invoice that the web shop Exotic India shows for an order, on A4. The seller is a field like the client. The first line of a `description` prints in bold and the others small below it. Amounts print as in the shop: whole ones without decimals, and euros with a comma. `discount` is what a coupon takes off. There is no tax, and there are no settings. [Standard](libs/generator/templates/invoice/exotic-india/0001/samples/standard/input.json) is an example.

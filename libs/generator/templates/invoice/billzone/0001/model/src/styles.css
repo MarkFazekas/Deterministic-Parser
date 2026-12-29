@@ -1,0 +1,418 @@
+/* All lengths are in pt, measured in originals of 2024 to 2026. */
+
+/* Whole pixels, 0.75pt each. With fractions, pages can drift. The footer stands where the original has its margin. */
+@page {
+  size: a4;
+  margin: 30pt 14.25pt 0 18.75pt;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font:
+    7.92pt/13pt 'Arial Narrow',
+    'Arimo Narrow',
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+p,
+dd,
+td {
+  white-space: pre-wrap;
+}
+
+h2 {
+  font-size: inherit;
+}
+
+/* The second wording of a label. It never makes its line higher. */
+small {
+  font-size: 6.1pt;
+  line-height: 0;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+/* The padding keeps the space of the footer free on every page. */
+main {
+  padding-bottom: 82pt;
+  box-decoration-break: clone;
+}
+
+/* As high as with every line, so that the boxes below keep their place. */
+header {
+  display: grid;
+  grid-template-columns: 300pt 1fr;
+  column-gap: 12pt;
+  min-height: 191.6pt;
+  padding-right: 9.2pt;
+}
+
+h1 {
+  padding: 14.8pt 0 0 6.7pt;
+  font-size: 19.35pt;
+  line-height: 22pt;
+}
+
+h1 small {
+  font-size: 17.5pt;
+}
+
+img {
+  width: 135pt;
+  height: 54pt;
+  margin: 26.7pt 0 0 8.2pt;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.seller {
+  padding-top: 26pt;
+  line-height: 12.45pt;
+  text-align: right;
+}
+
+.seller h2 {
+  padding-right: 2pt;
+  margin-bottom: -0.6pt;
+  font-size: 9.7pt;
+  line-height: 14pt;
+}
+
+.seller h2 small {
+  font-size: 7.92pt;
+}
+
+.seller .name {
+  font-size: 13.2pt;
+  font-weight: 700;
+  line-height: 14.8pt;
+}
+
+.seller .address {
+  margin: 11.7pt 0 0;
+  font-size: 7.05pt;
+  line-height: 12pt;
+}
+
+h3 {
+  margin: 1.9pt -0.8pt -1.4pt 0;
+  font-size: 7.92pt;
+  line-height: 11.1pt;
+}
+
+.payment {
+  line-height: 13pt;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 297.8pt 259.5pt;
+  gap: 2.2pt;
+}
+
+section,
+.box {
+  border: 1px solid #000;
+}
+
+section {
+  min-height: 95pt;
+  padding: 1pt 4.3pt 0 3pt;
+}
+
+section + section {
+  padding-right: 5pt;
+}
+
+section h2 {
+  font-weight: 400;
+}
+
+section .name {
+  margin-bottom: 2.9pt;
+  font-size: 8.9pt;
+  font-weight: 700;
+}
+
+dl div {
+  display: grid;
+  grid-template-columns: auto minmax(20%, max-content);
+  gap: 6pt;
+}
+
+dd {
+  text-align: right;
+}
+
+section dd {
+  margin: -1.4pt 0 1.4pt;
+  font-weight: 700;
+}
+
+/* The last line of the original nearly touches the frame. */
+section div:last-child {
+  margin-bottom: -1pt;
+}
+
+.box {
+  width: 559.5pt;
+  padding: 2pt 0 5pt 0.75pt;
+  margin-top: 4.5pt;
+  box-decoration-break: clone;
+}
+
+table {
+  border-spacing: 0;
+}
+
+th,
+td {
+  vertical-align: top;
+  text-align: right;
+}
+
+/* A header has three lines: both wordings and the currency. */
+th {
+  font-size: 7.05pt;
+  line-height: 9.7pt;
+  white-space: nowrap;
+}
+
+thead small {
+  display: block;
+  margin: 0.8pt 0;
+  font-size: 5.1pt;
+  line-height: 9.7pt;
+}
+
+.items {
+  width: 557.25pt;
+}
+
+/* The columns have the widths of the original. A longer number takes its space from the names. */
+.items th {
+  padding: 1pt 0 0.6pt 6pt;
+}
+
+.items td {
+  padding: 0.9pt 0 0 6pt;
+  font-size: 7.05pt;
+  line-height: 8pt;
+}
+
+.items :is(th, td):first-child {
+  width: 160pt;
+  padding-left: 1.4pt;
+  text-align: left;
+}
+
+.items :is(th, td):last-child {
+  padding-right: 4.2pt;
+}
+
+.items td:first-child {
+  padding-top: 3.2pt;
+  padding-bottom: 3.6pt;
+  line-height: 6.7pt;
+}
+
+/* A number stays on one line up to these widths, which together leave some room for the names. */
+.items span {
+  display: inline-block;
+  width: max-content;
+  max-width: 74pt;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.items td:nth-child(6) span {
+  max-width: 40pt;
+}
+
+.items th:nth-child(2) {
+  width: 47.9pt;
+}
+
+.items th:nth-child(3) {
+  width: 64pt;
+}
+
+.items th:nth-child(4) {
+  width: 62pt;
+}
+
+.items th:nth-child(5) {
+  width: 66pt;
+}
+
+.items th:nth-child(6) {
+  width: 35.5pt;
+}
+
+.items th:nth-child(7) {
+  width: 55.3pt;
+}
+
+.items tr {
+  break-inside: avoid;
+}
+
+.comment {
+  padding: 10.1pt 2pt 0 1.3pt;
+  line-height: 12pt;
+}
+
+.comment p {
+  min-height: 12pt;
+}
+
+/* The frame of the original grows by less than a line. */
+.comment p:nth-child(2):last-child {
+  margin-bottom: -2.25pt;
+}
+
+.comment p:nth-child(n + 3):last-child {
+  margin-bottom: -4.5pt;
+}
+
+/* The totals stay together. */
+.summary {
+  width: 238.5pt;
+  margin: 6.2pt 0 0 323.5pt;
+  break-inside: avoid;
+}
+
+.summary table {
+  width: 100%;
+}
+
+.summary :is(th, td):first-child {
+  width: 50pt;
+}
+
+.summary :is(th, td):nth-child(2) {
+  width: 65.1pt;
+}
+
+.summary :is(th, td):nth-child(3) {
+  width: 60.5pt;
+}
+
+.summary thead th {
+  padding-bottom: 1.4pt;
+}
+
+.summary td {
+  padding-left: 6pt;
+  font-size: 7.05pt;
+  line-height: 8pt;
+}
+
+.summary td:first-child {
+  padding-right: 1.5pt;
+}
+
+.summary tr:first-child td {
+  padding-top: 3.9pt;
+}
+
+.summary tbody td {
+  padding-bottom: 6.4pt;
+}
+
+.summary tfoot :is(th, td) {
+  padding-top: 2.2pt;
+}
+
+/* A border would be a line of its own in each column. */
+table .line td {
+  height: 1px;
+  padding: 0 !important; /* Over the paddings of each column. */
+  background: currentcolor;
+}
+
+.summary thead .line {
+  color: #808080;
+}
+
+.summary tfoot .line {
+  color: #c0c0c0;
+}
+
+.summary tfoot th {
+  padding-top: 3.7pt;
+  padding-right: 1.5pt;
+}
+
+.summary tfoot small {
+  font-size: 5.1pt;
+}
+
+.total {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6pt;
+  align-items: baseline;
+  padding: 1.9pt 1.9pt 0 5.5pt;
+  font-weight: 700;
+  line-height: 14pt;
+}
+
+.total dd {
+  font-size: 10.6pt;
+}
+
+/* On every page. It comes last, so its text does too. */
+footer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: 140pt 1fr 140pt;
+  column-gap: 6pt;
+  width: 559pt;
+  min-height: 74.2pt;
+  padding-top: 3.8pt;
+  margin-left: -0.45pt;
+  font-size: 6.1pt;
+  line-height: 9.77pt;
+  border-top: 1px solid #d3d3d3;
+}
+
+.contact {
+  margin: -0.8pt -0.9pt 0 0.9pt;
+  text-align: center;
+}
+
+/* The lines keep their places when one is missing. */
+.service {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(20.7pt, auto)) auto;
+  align-content: start;
+  padding-left: 0.4pt;
+  font-size: 7.05pt;
+  color: #808080;
+}
+
+.service small {
+  font-size: 5.1pt;
+}
+
+.issuer {
+  grid-row: 2;
+}
+
+.version {
+  grid-row: 3;
+}
