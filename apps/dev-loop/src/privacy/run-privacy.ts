@@ -9,7 +9,7 @@ import { groupOf, readAllLayouts } from './branch-layout.ts';
 import { checkPrivacy, type Leak, type PushedFile } from './check-privacy.ts';
 import { checkValues, findFilesWithValues } from './check-values.ts';
 import { type Choice, chooseLayouts, type ChosenLayout, type Places } from './choose-layouts.ts';
-import { judgeLayout, readFixedTexts } from './compare-texts.ts';
+import { judgeLayout, readFixedParts } from './compare-texts.ts';
 import { type Push, readPush } from './pushed-files.ts';
 
 /** In full, because a local branch can be called `origin/main` too. */
@@ -107,8 +107,8 @@ async function describeLayout(
   if (owner === undefined) {
     return line;
   }
-  const fixed = await readFixedTexts(workspace, owner);
-  if (fixed.size === 0) {
+  const fixed = await readFixedParts(workspace, owner);
+  if (fixed.texts.size === 0) {
     return `${line}. Too few samples to tell whether it is the right one`;
   }
   const others = [...readAllLayouts(devLoopFolder, originals)].filter(([other]) => !noted.includes(other));
