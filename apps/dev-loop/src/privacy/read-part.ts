@@ -3,6 +3,14 @@ import { createCanvas, type Image, loadImage } from '@napi-rs/canvas';
 import { type DocumentRecord, maximumPages, readRecord } from '../inventory/document-record.ts';
 import { fingerprintImage, type ImageFingerprint } from '../pdf/fingerprint.ts';
 
+/** What `readPart` reads. */
+export interface PartSource {
+  readonly file: string;
+  /** Whether `file` only describes the bytes, such as `message of 1a2b3c4d`, and is no text that somebody wrote. */
+  readonly isLabel?: boolean;
+  readonly bytes: Uint8Array;
+}
+
 /** The parts of a pushed file that can be compared with the originals. */
 export interface PushedPart {
   readonly file: string;
@@ -25,7 +33,7 @@ export function textsOf({ file, texts, metadata, attachments, links }: DocumentR
 }
 
 /** Reads a file by its kind. */
-export async function readPart(file: string, bytes: Uint8Array): Promise<PushedPart> {
+export async function readPart({ file, isLabel = false, bytes }: PartSource): Promise<PushedPart> {
   if (/\.pdf$/i.test(file)) {
     return readPdfPart(file, bytes);
   }
@@ -34,7 +42,8 @@ export async function readPart(file: string, bytes: Uint8Array): Promise<PushedP
     const images = image === undefined ? [] : [image];
     return { file, isReadable: images.length > 0, hasPicture: true, texts: [file], images, fonts: [] };
   }
-  return readTextPart(file, bytes);
+  const part = await readTextPart(file, bytes);
+  return isLabel ? part : { ...part, texts: [file, ...part.texts] };
 }
 
 async function readPdfPart(file: string, bytes: Uint8Array): Promise<PushedPart> {
@@ -50,6 +59,7 @@ async function readPdfPart(file: string, bytes: Uint8Array): Promise<PushedPart>
   };
 }
 
+/** Reads a text without the name of its file. */
 async function readTextPart(file: string, bytes: Uint8Array): Promise<PushedPart> {
   const text = Buffer.from(bytes).toString('utf8');
   const embedded = Array.from(text.matchAll(dataUrl), ([, type = '', base64 = '']) => ({
@@ -68,7 +78,7 @@ async function readTextPart(file: string, bytes: Uint8Array): Promise<PushedPart
       [bytes, ...others].every((data) => !data.includes(0)) &&
       pictures.every(({ size, image }) => image !== undefined || size < smallestPicture),
     hasPicture: pictures.length > 0,
-    texts: [file, ...[text.replaceAll(dataUrl, ' '), ...others.map(String)].flatMap((part) => part.split(/\n|\\n/))],
+    texts: [text.replaceAll(dataUrl, ' '), ...others.map(String)].flatMap((part) => part.split(/\n|\\n/)),
     images: pictures.flatMap(({ image }) => image ?? []),
     fonts: [],
   };

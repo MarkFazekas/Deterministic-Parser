@@ -142,7 +142,7 @@ function groupByValue(leaks: readonly Leak[]): string[] {
 
 function readArgument(argument: string): PushedFile {
   return argument.startsWith('refs/')
-    ? { file: 'name of the branch', bytes: Buffer.from(argument) }
+    ? { file: 'name of the branch', isLabel: true, bytes: Buffer.from(argument) }
     : { file: argument, bytes: readFileSync(argument) };
 }
 
