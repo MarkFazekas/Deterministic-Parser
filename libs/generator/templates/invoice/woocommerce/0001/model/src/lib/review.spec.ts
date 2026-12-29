@@ -6,7 +6,7 @@ const draft: InvoiceDraft = {
   template: 'invoice/woocommerce/0001',
   currency: 'USD',
   issueDate: '2027-03-09',
-  items: [{ description: 'Pottery', price: '73' }],
+  items: [{ description: 'Clay teapot', price: '73' }],
 };
 
 describe('reviewInvoice', () => {

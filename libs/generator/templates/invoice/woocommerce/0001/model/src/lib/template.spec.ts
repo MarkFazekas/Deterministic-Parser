@@ -48,24 +48,24 @@ describe('input', () => {
 describe('presentation', () => {
   it('prints items, amounts and dates as the original does, and does not multiply by the quantity', () => {
     const sale = {
-      sellerName: 'Brightwater Art School',
+      sellerName: 'Brightwater Ceramics',
       invoiceNumber: 'BW202700417',
       issueDate: '2027-03-09',
       orderDate: '2027-03-08',
       items: [
-        { description: 'Pottery', quantity: '2', price: '1040' },
-        { description: 'Membership', price: '18.5' },
+        { description: 'Clay teapot', quantity: '2', price: '1040' },
+        { description: 'Linen apron', price: '18.5' },
       ],
     };
 
     expect(present(sale)).toMatchObject({
-      title: 'Brightwater Art School: Invoice BW202700417',
+      title: 'Brightwater Ceramics: Invoice BW202700417',
       values: {
         issueDate: 'March 9, 2027',
         orderDate: 'March 8, 2027',
         items: [
-          { description: 'Pottery', quantity: '2', price: '1040.00 $' },
-          { description: 'Membership', quantity: '1', price: '18.50 $' },
+          { description: 'Clay teapot', quantity: '2', price: '1040.00 $' },
+          { description: 'Linen apron', quantity: '1', price: '18.50 $' },
         ],
         total: '1058.50 $',
       },

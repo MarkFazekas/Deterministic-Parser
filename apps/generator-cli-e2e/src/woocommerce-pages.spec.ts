@@ -4,7 +4,7 @@ import { renderPages } from './page-breaks.ts';
 
 const wholeItem = /^Item (\d+) starts.*\nsecond line\nthird line\nItem \1 ends$/gm;
 const totals = /^Subtotal .*\nTotal .*$/m;
-const footer = /^Bank Details\nfirst account\nsecond account$/m;
+const footer = /^How to Pay\nfirst account\nsecond account$/m;
 
 /** The complete blocks of a page. A split one is missing. */
 function findBlocks(page: string): string[] {
@@ -29,7 +29,7 @@ for (const firstCount of [1, 8, 15]) {
           description: `Item ${id} starts\nsecond line\nthird line\nItem ${id} ends`,
           price: '10',
         })),
-        footerHeading: 'Bank Details',
+        footerHeading: 'How to Pay',
         footerText: 'first account\nsecond account',
       };
 

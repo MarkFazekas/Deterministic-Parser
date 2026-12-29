@@ -18,7 +18,7 @@ function fillLines(document: object): string[] {
 it('prints every label and value in reading order', () => {
   const document = {
     ...minimal,
-    sellerName: 'Brightwater Art School',
+    sellerName: 'Brightwater Ceramics',
     sellerAddress: '14 Example Street\nVAT: EX000000014',
     customerName: 'Casey Example',
     customerAddress: '200 Sample Avenue\nTest Springs',
@@ -29,17 +29,17 @@ it('prints every label and value in reading order', () => {
     issueDate: '2027-03-09',
     orderNumber: '20417',
     orderDate: '2027-03-08',
-    paymentMethod: 'Credit card',
+    paymentMethod: 'Cash on delivery',
     items: [
-      { description: 'Pottery', price: '73' },
+      { description: 'Clay teapot', price: '73' },
       { description: 'Brushes', quantity: '3', price: '18.50' },
     ],
-    footerHeading: 'Bank Details',
+    footerHeading: 'How to Pay',
     footerText: 'BIC: TESTGB00',
   };
 
   expect(fillLines(document)).toStrictEqual([
-    'Brightwater Art School',
+    'Brightwater Ceramics',
     '14 Example Street',
     'VAT: EX000000014',
     'INVOICE',
@@ -58,11 +58,11 @@ it('prints every label and value in reading order', () => {
     'Order Date:',
     'March 8, 2027',
     'Payment Method:',
-    'Credit card',
+    'Cash on delivery',
     'Product',
     'Quantity',
     'Price',
-    'Pottery',
+    'Clay teapot',
     '1',
     '73.00 $',
     'Brushes',
@@ -72,7 +72,7 @@ it('prints every label and value in reading order', () => {
     '91.50 $',
     'Total',
     '91.50 $',
-    'Bank Details',
+    'How to Pay',
     'BIC: TESTGB00',
   ]);
 });

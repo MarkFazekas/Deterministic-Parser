@@ -10,7 +10,7 @@ export const templateId: TemplateId = { documentType: 'invoice', name: 'woocomme
 const itemSchema = z.strictObject(
   {
     description: textSchema.default('').meta({
-      description: 'Name of the product, such as "Pottery course". Without it the cell is empty.',
+      description: 'Name of the product, such as "Clay teapot". Without it the cell is empty.',
     }),
     quantity: decimalSchema(9).default('1').meta({
       description: 'How many were sold, such as "2". It is only printed, not multiplied. Without it the quantity is 1.',
@@ -48,7 +48,7 @@ export const fieldsSchema = z.strictObject({
   }),
   sellerName: textSchema.default('').meta({
     description:
-      'Name of the seller, such as "Brightwater Art School", printed in bold at the top right. Also part of the title ' +
+      'Name of the seller, such as "Brightwater Ceramics", printed in bold at the top right. Also part of the title ' +
       'of the PDF. Without it the line is not printed.',
   }),
   sellerAddress: textSchema.default('').meta({
@@ -98,7 +98,7 @@ export const fieldsSchema = z.strictObject({
   }),
   paymentMethod: textSchema.default('').meta({
     description:
-      'How the buyer paid, such as "Credit card / debit card", printed after "Payment Method:". Without it the row is ' +
+      'How the buyer paid, such as "Cash on delivery", printed after "Payment Method:". Without it the row is ' +
       'not printed.',
   }),
   items: z
@@ -111,7 +111,7 @@ export const fieldsSchema = z.strictObject({
     }),
   footerHeading: textSchema.default('').meta({
     description:
-      'Bold line above the text at the end, such as "Bank Details". Without it the line is not printed; without ' +
+      'Bold line above the text at the end, such as "How to Pay". Without it the line is not printed; without ' +
       'footerText too, the grey line above it is not printed either.',
   }),
   footerText: textSchema.default('').meta({

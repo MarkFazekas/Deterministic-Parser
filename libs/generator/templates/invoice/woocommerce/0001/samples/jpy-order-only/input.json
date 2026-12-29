@@ -1,14 +1,14 @@
 {
   "template": "invoice/woocommerce/0001",
   "currency": "JPY",
-  "sellerName": "Brightwater Art School",
+  "sellerName": "Brightwater Ceramics",
   "customerName": "Casey Example",
   "customerEmail": "casey@example.com",
   "orderNumber": "20421",
   "orderDate": "2027-12-24",
   "items": [
     {
-      "description": "Colour Mixing",
+      "description": "Oak Stand",
       "quantity": "1",
       "price": "8400"
     }

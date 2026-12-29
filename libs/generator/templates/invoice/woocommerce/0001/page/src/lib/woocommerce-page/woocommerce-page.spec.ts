@@ -44,9 +44,9 @@ it('names the empty important fields', async () => {
   expect(section?.textContent).toContain('Items');
 
   await page.type(page.field('Invoice number'), 'BW202700417');
-  await page.type(page.field('Seller name'), 'Brightwater Art School');
+  await page.type(page.field('Seller name'), 'Brightwater Ceramics');
   await page.type(page.field('Buyer name'), 'Casey Example');
-  await page.type(page.field('Product', page.rows()[0]), 'Pottery');
+  await page.type(page.field('Product', page.rows()[0]), 'Clay teapot');
 
   expect(section?.textContent.trim()).toBe('Every important field is filled in.');
 });
@@ -64,11 +64,11 @@ it('fills in every field from a document', async () => {
     template: 'invoice/woocommerce/0001',
     currency: 'EUR',
     logo: `data:image/png;base64,${pixel}`,
-    sellerName: 'Brightwater Art School',
+    sellerName: 'Brightwater Ceramics',
     customerTaxNumber: 'EX000000200',
     orderDate: '2027-03-08',
     footerText: 'BIC: TESTGB00',
-    items: [{ description: 'Pottery', quantity: '2', price: '12.50' }],
+    items: [{ description: 'Clay teapot', quantity: '2', price: '12.50' }],
   };
   page.instance.loadDocument(saved);
   await page.settle();
