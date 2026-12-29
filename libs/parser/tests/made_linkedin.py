@@ -248,9 +248,9 @@ def _write_parties(pages: _Pages, invoice: MadeInvoice, top: float) -> float:
     if invoice.box:
         box_top = top + 9.75
         last = pages.write_lines(BOX, box_top, invoice.box)
-        # The box is as high as three lines.
-        last = max(last, box_top + 2 * LINE)
-        ends.append(last + 67.5)
+        # The box is at least a little higher than three lines.
+        least = box_top + 2 * LINE + 67.5
+        ends.append(max(last + 64.4, least))
     return max(ends)
 
 

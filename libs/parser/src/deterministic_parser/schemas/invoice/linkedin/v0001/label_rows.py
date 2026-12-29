@@ -6,7 +6,6 @@ from math import inf
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.invoice.linkedin.v0001.frame import (
-    COLUMN_GAP,
     SAME_EDGE,
     SAME_HEIGHT,
     is_below,
@@ -41,18 +40,13 @@ class Cell:
 
     @property
     def has_value(self) -> bool:
-        """Tells whether the lines stand where a value has to be, and do not run into the next column.
-
-        A full line comes near to the next column, but then another line follows. So the last one must have some space,
-        or nothing would tell whether it ends there.
-        """
+        """Tells whether the lines stand where a value has to be, and do not run into the next column."""
         left = self.wording.left
         are_texts = [is_text(line, left) for line in self.lines]
         if not self.lines or not all(are_texts):
             return False
-        is_last_column = left > COLUMN_LEFTS[2] + COLUMN_WIDTH
-        has_space = self.lines[-1].right <= self.right - COLUMN_GAP
-        if not has_space and not is_last_column:
+        end = max(line.right for line in self.lines)
+        if end > self.right + SAME_EDGE:
             return False
         return is_below(self.wording, self.lines[0], VALUE_DISTANCE)
 

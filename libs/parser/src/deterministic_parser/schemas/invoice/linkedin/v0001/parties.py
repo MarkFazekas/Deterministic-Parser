@@ -30,8 +30,9 @@ BOX_LEFT = 315
 BOX_START = 9.75
 # From the name of the buyer to the postcode.
 PLACE_DISTANCE = 23.3
-# From the last line in the box to the heading of the table there is at least this.
-BELOW_BOX = 66
+# From the last line in the box to the heading of the table there is at least this. A box with less than four lines has
+# more space, because it has a least height.
+BELOW_BOX = 63
 
 
 def find_parties_top(region: Text) -> float | None:

@@ -148,6 +148,30 @@ def test_thousands() -> None:
     assert not list_warnings(changed)
 
 
+@pytest.mark.parametrize("count", range(1, 10))
+def test_box_with_any_number_of_lines(count: int) -> None:
+    box = tuple(f"Bakery part {number}" for number in range(count))
+
+    fields = read_fields(vary(box=box))
+
+    assert fields["buyer_details"] == "\n".join(box)
+
+
+@pytest.mark.parametrize("frequency", ["Weekly", "Half-yearly", "Ratebound"])
+def test_frequencies(frequency: str) -> None:
+    assert read_fields(vary_text("second_row", 2, frequency))["billing_frequency"] == frequency
+
+
+@pytest.mark.parametrize("code", ["T0077177177177177177", "T00771771771771771771"])
+def test_code_that_nearly_fills_its_column(code: str) -> None:
+    assert read_fields(vary_text("first_row", 1, code))["transaction_id"] == code
+
+
+@pytest.mark.parametrize("email", ["sam@maple.example", "sam@maple.xn--7a", "s.p+7@a.maple.example"])
+def test_email_addresses(email: str) -> None:
+    assert read_fields(vary_text("first_row", 3, email))["buyer_email"] == email
+
+
 @pytest.mark.parametrize("method", ["PayPal", "VISA ****0000", "Maple Card ****0000"])
 def test_payment_methods(method: str) -> None:
     assert read_fields(vary_text("second_row", 3, method))["payment_method"] == method

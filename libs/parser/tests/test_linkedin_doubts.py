@@ -29,6 +29,8 @@ PLACE = ("00700, Nowhere",)
 FIRST, SECOND = "first_row", "second_row"
 DATE, TRANSACTION, NUMBER, EMAIL = range(4)
 AMOUNT, PAID_ON, FREQUENCY, METHOD = range(4)
+# The first line of the box in the plain invoice.
+BOX_TOP = 269.55
 MISTAKE = "amounts_do_not_add_up"
 
 
@@ -112,6 +114,7 @@ def test_structure_with_another_meaning(changed: MadeInvoice, left: str) -> None
         (SECOND, FREQUENCY, "Weekly Canceled"),
         (SECOND, METHOD, "CARD ****0000 Refunded"),
         (SECOND, METHOD, "Fax: 7"),
+        (FIRST, EMAIL, "sam@maple.example7"),
     ],
 )
 def test_value_with_another_form(row: str, place: int, text: str) -> None:
@@ -277,6 +280,37 @@ def test_stray_text(page: int, left: float, top: float, text: str) -> None:
     stray = (page, left, top, text, 12)
 
     assert has_leftover(vary(extra=(stray,)), text)
+
+
+@pytest.mark.parametrize("place", [FREQUENCY, METHOD])
+@pytest.mark.parametrize("text", ["Balance", "total", "VAT", "7", "5-4-2031", "Refunded", "Canceled"])
+def test_word_that_is_no_frequency_and_no_method(place: int, text: str) -> None:
+    assert has_leftover(vary_text(SECOND, place, text), text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "EUR144.00",
+        "JPY144",
+        "4-May-2031",
+        "sam@maple.example",
+        "Refund to CARD ****0000",
+        "Total CARD ****0000",
+    ],
+)
+def test_text_that_is_no_payment_method(text: str) -> None:
+    assert has_leftover(vary_text(SECOND, METHOD, text), text)
+
+
+@pytest.mark.parametrize("count", [4, 8])
+@pytest.mark.parametrize("distance", [14.4, 30])
+def test_text_below_a_long_box(count: int, distance: float) -> None:
+    box = tuple(f"Bakery part {number}" for number in range(count))
+    last_top = BOX_TOP + 14.4 * (count - 1)
+    stray = (1, 315, last_top + distance, "Paid", 12)
+
+    assert has_leftover(vary(box=box, extra=(stray,)), "Paid")
 
 
 def test_item_name_may_have_a_label() -> None:
