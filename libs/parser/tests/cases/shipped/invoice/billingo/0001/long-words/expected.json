@@ -41,6 +41,64 @@
       "text": "ExampleBillingExampleBillingExampleBillingExampleBillingExampleBillingExa\nmpleBillingExampleBillingExampleBillingExampleBillingExampleBilling"
     }
   ],
+  "warnings": [
+    {
+      "code": "unusual_number",
+      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number: tax number.",
+      "page": 1,
+      "character_count": null,
+      "label": null,
+      "text": "EX000000EX000000EX000000EX000000EX000000EX000000E",
+      "box": {
+        "left": 38.39062340039062,
+        "top": 283.5845879658749,
+        "right": 289.7979640581844,
+        "bottom": 293.7845878408749
+      }
+    },
+    {
+      "code": "unusual_number",
+      "message": "\"000000000000000000000000000000000000000000000000000000000000000000000000\" does not have the usual form of this number: registration number.",
+      "page": 1,
+      "character_count": null,
+      "label": null,
+      "text": "00000000000000000000000000000000000000000000000000",
+      "box": {
+        "left": 38.39062340039062,
+        "top": 323.3345863096249,
+        "right": 291.7451224430529,
+        "bottom": 333.5345861846249
+      }
+    },
+    {
+      "code": "unusual_number",
+      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number: EU tax number.",
+      "page": 1,
+      "character_count": null,
+      "label": null,
+      "text": "EX000000EX000000EX000000EX000000EX000000EX000000E",
+      "box": {
+        "left": 38.39062340039062,
+        "top": 363.084584653375,
+        "right": 289.7979640581844,
+        "bottom": 373.2845845283749
+      }
+    },
+    {
+      "code": "unusual_number",
+      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number: tax number.",
+      "page": 1,
+      "character_count": null,
+      "label": null,
+      "text": "EX000000EX000000EX000000EX000000EX000000EX00000",
+      "box": {
+        "left": 305.4843622714844,
+        "top": 295.58458746587496,
+        "right": 546.4516167302818,
+        "bottom": 305.78458734087496
+      }
+    }
+  ],
   "is_partial": true,
   "failure": "The data does not fit the output model: total: Field required; currency_symbol: Field required; net_total: Field required",
   "leftovers": [
