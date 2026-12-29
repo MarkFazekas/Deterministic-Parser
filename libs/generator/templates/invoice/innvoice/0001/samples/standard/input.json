@@ -5,7 +5,7 @@
     "kind": "invoice",
     "paid": true
   },
-  "documentNumber": "2027/000417",
+  "documentNumber": "2027/003158",
   "proformaNumber": "630014728",
   "sellerName": "High Wind Kite Loft Ltd.",
   "sellerAddress": "Sample City\n14 Example Street\n00014",
@@ -30,5 +30,5 @@
     }
   ],
   "note": "Dry the kite before you fold it.",
-  "softwareNote": "Made with Example Billing (billing.example.com)"
+  "softwareNote": "billing.example.com prepared this document"
 }

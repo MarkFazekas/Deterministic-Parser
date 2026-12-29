@@ -94,7 +94,7 @@ it('fills in every field from a document', async () => {
     sellerEuVatNumber: 'XX00000063',
     fulfilmentDate: '2027-03-17',
     note: 'Dry the kite.',
-    softwareNote: 'Made with a fictional service',
+    softwareNote: 'A fictional service prepared this',
     items: [{ description: 'Reel', note: 'Oak', unitCost: '9.35', vatCode: 'KTX', vatCodeName: 'No tax' }],
   };
   page.instance.loadDocument(saved);

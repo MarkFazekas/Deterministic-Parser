@@ -81,8 +81,8 @@ export const fieldsSchema = z.strictObject({
   }),
   documentNumber: textSchema.default('').meta({
     description:
-      'Number that identifies the document, such as "2027/000417", printed large at the top right and at the bottom of ' +
-      'every page, and in a proforma also below the total as "Proforma: 2027/000417". Also part of the title of the ' +
+      'Number that identifies the document, such as "2027/003158", printed large at the top right and at the bottom of ' +
+      'every page, and in a proforma also below the total as "Proforma: 2027/003158". Also part of the title of the ' +
       'PDF. Without it only its label is printed.',
   }),
   proformaNumber: textSchema.default('').meta({
@@ -164,7 +164,7 @@ export const fieldsSchema = z.strictObject({
   }),
   softwareNote: textSchema.default('').meta({
     description:
-      'What the invoicing service says about itself, such as "Made with Example Billing (billing.example.com)", printed ' +
+      'What the invoicing service says about itself, such as "billing.example.com prepared this document", printed ' +
       'at the bottom left of every page. Keep it to two lines. Without it nothing is printed there.',
   }),
 });

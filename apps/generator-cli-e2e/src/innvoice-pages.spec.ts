@@ -5,7 +5,7 @@ import { joinPages, makeItems, renderPages } from './page-breaks.ts';
 const template = {
   template: 'invoice/innvoice/0001',
   currency: 'HUF',
-  documentNumber: '2027/000417',
+  documentNumber: '2027/003158',
   softwareNote: 'Example Billing',
 };
 

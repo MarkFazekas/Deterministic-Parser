@@ -161,9 +161,11 @@ td {
   vertical-align: top;
 }
 
+/* The border is the empty line above the first item, so that every page repeats it with the header. */
 .items th {
   padding: 7.5pt 0 7.5pt 7.5pt;
   text-align: start;
+  border-bottom: 9.75pt solid #fafafa;
 }
 
 .items th:first-child {
@@ -185,10 +187,6 @@ td {
 
 .items :is(th, td):last-child {
   padding-right: 7.5pt;
-}
-
-.items tr:first-child td {
-  padding-top: 10.5pt;
 }
 
 /* A row without a note is nearly as high as with one. */
