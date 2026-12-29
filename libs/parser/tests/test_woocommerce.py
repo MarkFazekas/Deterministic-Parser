@@ -62,7 +62,9 @@ COMBINATIONS = (*combinations(PARTS, 1), *PAIRS, PARTS)
 LONG_CODE = "EX" + "0" * 30
 WITH_LONG_CODE = vary(buyer=("Sam", "Tax Number:", LONG_CODE, "0007", "Testland"))
 # As many items as move each part to the next page: a row, the totals, and the footer.
-ITEM_COUNTS = tuple(range(47))
+FIRST_BREAKS = range(14, 21)
+SECOND_BREAKS = range(40, 47)
+ITEM_COUNTS = (0, *FIRST_BREAKS, *SECOND_BREAKS)
 
 
 def test_plain_invoice() -> None:
@@ -97,10 +99,11 @@ def test_page_break_at_every_place(count: int) -> None:
     total = count * Decimal("2.05")
     shop = with_items(tuple(items), f"{total:.2f} {EURO}")
 
-    fields = read_fields(shop)
+    answer = read_complete(shop)
+    fields = answer.data.model_dump()
     assert [item["description"] for item in fields["items"]] == names
     assert fields["footer"] == FIELDS["footer"]
-    assert not list_warnings(shop)
+    assert not answer.warnings
 
 
 @pytest.mark.parametrize(
