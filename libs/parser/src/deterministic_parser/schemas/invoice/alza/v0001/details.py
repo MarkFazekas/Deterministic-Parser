@@ -25,6 +25,8 @@ SAME_OFFSET = 1.2
 NUMBER = codes.convert(codes.NUMBER)
 REFERENCE = Field("reference_number", labels.REFERENCE, NUMBER, codes.USUAL_REFERENCE)
 IBAN_NUMBER = codes.convert(codes.IBAN)
+BIC_CODE = codes.convert(codes.BIC)
+BIC = Field("bic", labels.BIC, BIC_CODE, codes.USUAL_BIC)
 IBAN = Field("iban", labels.IBAN, IBAN_NUMBER, codes.USUAL_IBAN)
 COMMON: Rows = (
     (12, Field("issue_date", labels.ISSUE_DATE, codes.parse_date)),
@@ -38,12 +40,12 @@ BANK: Rows = (
     (91.1, Field("bank_name", labels.BANK_NAME)),
     (104.7, IBAN),
     (118.2, Field("account_currency", labels.ACCOUNT_CURRENCY, find_currency)),
-    (131.8, Field("bic", labels.BIC, codes.convert(codes.BIC))),
+    (131.8, BIC),
     (145.3, Field("bank_account", labels.ACCOUNT, codes.convert(codes.ACCOUNT))),
     (157.9, REFERENCE),
 )
 ORIGINAL: Rows = (
-    (88.2, Field("original_invoice_number", labels.ORIGINAL_NUMBER, NUMBER)),
+    (88.2, Field("original_invoice_number", labels.ORIGINAL_NUMBER, NUMBER, codes.USUAL_NUMBER)),
     (99.5, Field("original_invoice_date", labels.ORIGINAL_DATE, codes.parse_original_date)),
     (112.4, REFERENCE),
 )

@@ -326,5 +326,43 @@
       "page": 2
     }
   ],
-  "failure": "The data does not fit the output model: total: Field required; currency_symbol: Field required; net_total: Field required; vat_total: Field required; gross_total: Field required"
+  "failure": "The data does not fit the output model: total: Field required; currency_symbol: Field required; net_total: Field required; vat_total: Field required; gross_total: Field required",
+  "warnings": [
+    {
+      "code": "unusual_number",
+      "message": "\"+000000000014+000000000014+000000000014+000000000014+000000000014\" does not have the usual form of this number: phone, so check that nothing touches it.",
+      "page": 1,
+      "text": "+000000000014+000000000014+000000000014+00000000"
+    },
+    {
+      "code": "unusual_number",
+      "message": "\"BW20423BW20423BW20423BW20423BW20423BW20423BW20423BW20423BW20423\" does not have the usual form of the number of a document, so check that nothing touches it.",
+      "page": 1,
+      "text": "BW20423BW20423BW20423BW20423BW20423BW2"
+    },
+    {
+      "code": "unusual_number",
+      "message": "\"BW2042320423BW2042320423BW2042320423BW2042320423BW2042320423BW2042320423BW2042320423BW2042320423\" does not have the usual form of this number: number of the document, so check that nothing touches it.",
+      "page": 1,
+      "text": "BW2042320423BW2042320423BW2042320423BW2042320423BW2042320423BW2042320423BW2042320423"
+    },
+    {
+      "code": "unusual_number",
+      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number: tax number, so check that nothing touches it.",
+      "page": 1,
+      "text": "EX000000EX000000EX000000EX000000EX0000"
+    },
+    {
+      "code": "unusual_number",
+      "message": "The check digits of \"EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00\" are wrong, so check that no digit is missing or too many.",
+      "page": 1,
+      "text": "EX00EX00EX00EX00EX00EX00EX00"
+    },
+    {
+      "code": "unusual_number",
+      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number: tax number, so check that nothing touches it.",
+      "page": 1,
+      "text": "EX000000EX000000EX000000EX000000EX000000EX000000E"
+    }
+  ]
 }

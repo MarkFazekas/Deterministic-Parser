@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.billzone.v0001 import labels
 from deterministic_parser.schemas.invoice.billzone.v0001.comment import read_comment
-from deterministic_parser.schemas.invoice.billzone.v0001.doubts import warn_about_quantity
 from deterministic_parser.schemas.invoice.billzone.v0001.parsing import (
     parse_amount,
     parse_number,
@@ -31,6 +30,7 @@ from deterministic_parser.schemas.invoice.billzone.v0001.table import (
     read_header,
 )
 from deterministic_parser.schemas.invoice.billzone.v0001.totals import find_totals
+from deterministic_parser.schemas.unusual_numbers import warn_about_quantity
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Sequence

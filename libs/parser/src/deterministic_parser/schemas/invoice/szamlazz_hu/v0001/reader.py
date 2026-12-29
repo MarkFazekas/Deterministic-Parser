@@ -7,7 +7,10 @@ part of the schema asks for a second signal where a place alone is not enough.
 import re
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.codes import USUAL_PHONE
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.frame import are_wrapped, join_word
+from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.labels import PHONE
+from deterministic_parser.schemas.unusual_numbers import CODE_FORM, warn_about_form
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Document, Label, Text
@@ -106,11 +109,18 @@ class Reader(NamedTuple):
         wording = self._find_label(lines[0], form.label) if lines else None
         return self._make_entry(wording, lines, form) if wording else None
 
-    def read_entry(self, name: str, entry: Entry | None, label: Label) -> None:
-        """Reads a number that has no line breaks of its own."""
+    def read_entry(self, name: str, entry: Entry | None, label: Label, usual: str = CODE_FORM) -> None:
+        """Reads a number that has no line breaks of its own, and warns if its form is not the usual one."""
         if entry and self.claim(entry.wording, label):
             fields = self.document.data
             fields.read(name, *entry.parts, convert=lambda _: entry.joined)
+            _check_form(self.document, entry, label, usual)
+
+    def read_phone(self, entry: Entry | None) -> None:
+        """Reads the phone of the seller, and warns if it has too few or too many digits."""
+        if entry and self.claim(entry.wording, PHONE):
+            self.document.data.read("seller_phone", *entry.parts)
+            _check_form(self.document, entry, PHONE, USUAL_PHONE)
 
     def _make_entry(self, wording: Text, lines: Lines, form: Form) -> Entry | None:
         first, *others = lines
@@ -136,3 +146,9 @@ def fits(pattern: str, text: str) -> bool:
 def find_some_label(line: Text) -> Text | None:
     """Finds a text at the start of a line that may be a label, in any language."""
     return line.search(SOME_LABEL)
+
+
+def _check_form(document: Document, entry: Entry, label: Label, usual: str) -> None:
+    """Warns if the form of a number is not the usual one."""
+    role = f"this number: {label.role}"
+    warn_about_form(document, entry.parts[0], role, usual, entry.joined)

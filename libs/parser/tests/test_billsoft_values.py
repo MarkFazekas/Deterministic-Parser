@@ -102,5 +102,5 @@ def test_price_of_zero_proves_no_quantity() -> None:
     )
 
     assert not list_warnings(clear)
-    assert list_warnings(unclear) == ["unusual_number"]
+    assert list_warnings(unclear) == ["ambiguous_number"]
     assert read_incomplete(other).leftovers

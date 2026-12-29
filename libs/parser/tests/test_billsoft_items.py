@@ -61,7 +61,7 @@ def test_other_code_with_a_label_of_a_certain_one(code: str) -> None:
     changed = with_names(FOREIGN, (f"Enamel kettle (Ware: {code})",), ("Old spout (Ware: 00.73.11)",))
 
     assert read_first(changed) == ["Enamel kettle", code]
-    assert not list_warnings(changed)
+    assert list_warnings(changed) == ["unusual_number"]
 
 
 @pytest.mark.parametrize("bracket", ["(Ware: 8471)", "(Ware: 84 71)", "(Ware 2: 00.73.11)"])

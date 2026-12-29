@@ -30,8 +30,7 @@ def read_contacts(reader: Reader, pages: Sequence[Page]) -> None:
     rest, mail = reader.split_last(above, MAIL_ENTRY)
     if rest:
         return
-    if phone and reader.claim(phone.wording, PHONE):
-        reader.document.data.read("seller_phone", *phone.parts)
+    reader.read_phone(phone)
     if mail and reader.claim(mail.wording, MAIL):
         reader.document.data.read("seller_mailing_address", *mail.parts)
         STATUS.warn_about_lines(reader.document, mail.parts)

@@ -3,7 +3,11 @@
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.free_text import Usual, read_free_text
-from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.codes import CERTAIN_TAX_NUMBER, TAX_NUMBERS
+from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.codes import (
+    CERTAIN_TAX_NUMBER,
+    TAX_NUMBERS,
+    USUAL_TAX_NUMBER,
+)
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.frame import (
     HEADING,
     LEFT,
@@ -44,4 +48,4 @@ def read_buyer(reader: Reader, lines: Lines) -> None:
         return
     if read_free_text(reader.document, "buyer", address, clear=CLEAR_LABELS, usual=USUAL):
         STATUS.warn_about_lines(reader.document, address)
-        reader.read_entry("buyer_tax_number", tax_number, TAX_NUMBER)
+        reader.read_entry("buyer_tax_number", tax_number, TAX_NUMBER, USUAL_TAX_NUMBER)

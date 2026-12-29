@@ -13,6 +13,7 @@ from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.cells import (
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.labels import STATUS
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.reader import fits
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.sum_check import ItemNumbers
+from deterministic_parser.schemas.unusual_numbers import warn_about_quantity
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -74,8 +75,7 @@ def read_item(document: Document, item: Item, money: Money) -> None:
     fields = document.data.add_row("items")
     fields.read(NAME, *row.names)
     fields.read("note", *row.note)
-    fields.read(QUANTITY, item.quantity.number, convert=parse_number)
-    _read_unit(document, fields, item)
+    _read_quantity(document, fields, item)
     fields.read(UNIT_PRICE, cells[UNIT_PRICE], convert=parse_number)
     for name in AMOUNTS:
         fields.read(name, cells[name], convert=money.parse)
@@ -85,9 +85,13 @@ def read_item(document: Document, item: Item, money: Money) -> None:
         fields.read("vat_code", cells[RATE], convert=_parse_code)
 
 
-def _read_unit(document: Document, fields: Fields, item: Item) -> None:
-    fields.read("unit", item.quantity.unit)
-    STATUS.warn_about_sentences(document, [*item.row.note, item.quantity.unit])
+def _read_quantity(document: Document, fields: Fields, item: Item) -> None:
+    number, unit = item.quantity
+    fields.read(QUANTITY, number, convert=parse_number)
+    fields.read("unit", unit)
+    STATUS.warn_about_sentences(document, [*item.row.note, unit])
+    if number and not item.numbers.unit_price:
+        warn_about_quantity(document, number)
 
 
 def _parse_numbers(cells: Cells, quantity: Quantity, money: Money) -> ItemNumbers:

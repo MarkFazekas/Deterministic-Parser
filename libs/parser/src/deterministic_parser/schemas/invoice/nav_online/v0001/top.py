@@ -11,6 +11,7 @@ from deterministic_parser.schemas.invoice.nav_online.v0001.labels import (
     ORIGINAL_NUMBER,
 )
 from deterministic_parser.schemas.invoice.nav_online.v0001.values import parse_code
+from deterministic_parser.schemas.unusual_numbers import warn_about_form
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
@@ -93,6 +94,7 @@ def _read_number(claims: Claims, field: Field | None, label: Label, name: str) -
         return
     if claims.label(field.label, label):
         claims.document.data.read(name, field.rest)
+        warn_about_form(claims.document, field.rest, "an invoice number")
 
 
 def _read_title(document: Document, title: Text) -> str | None:

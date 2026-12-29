@@ -12,6 +12,8 @@ from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.codes import ACCOUNT
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.codes import (
     CERTAIN_TAX_NUMBER,
     TAX_NUMBERS,
+    USUAL_TAX_NUMBER,
+    is_usual_account,
 )
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.codes import PHONE as PHONE_FORM
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.frame import (
@@ -119,9 +121,8 @@ def read_seller(reader: Reader, top: Top) -> None:
     if has_other_label or not read_free_text(document, "seller", lines, clear=CLEAR_LABELS, usual=USUAL):
         return
     STATUS.warn_about_lines(document, lines)
-    reader.read_entry("seller_tax_number", tax_number, TAX_NUMBER)
-    if phone and reader.claim(phone.wording, PHONE):
-        document.data.read("seller_phone", *phone.parts)
+    reader.read_entry("seller_tax_number", tax_number, TAX_NUMBER, USUAL_TAX_NUMBER)
+    reader.read_phone(phone)
 
 
 def read_bank(reader: Reader, top: Top) -> None:
@@ -137,6 +138,11 @@ def read_bank(reader: Reader, top: Top) -> None:
         STATUS.warn_about_lines(reader.document, name.parts)
     if account and reader.claim(account.wording, ACCOUNT):
         reader.document.data.read("bank_account", *account.parts)
+        if not is_usual_account(account.joined):
+            message = (
+                f'The check digits of "{account.joined}" are wrong, so check that no digit is missing or too many.'
+            )
+            reader.document.warn("unusual_number", message, account.parts[0])
 
 
 def repeat_top(reader: Reader, first: Top, other: Top) -> None:
