@@ -47,6 +47,7 @@ for (const { name, letters, settings, title, pageWord } of looks) {
             ...Array.from({ length: count }, (_, index) => String(index + 1)),
             'NET',
           ]);
+          expect(pages.filter((page) => page.includes('NET TOTAL:') && !/^note of /m.test(page))).toEqual([]);
           expectFrames(pages);
         }
       });

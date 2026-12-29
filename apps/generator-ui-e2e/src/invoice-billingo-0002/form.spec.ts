@@ -28,6 +28,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
   test(`has no accessibility violation in the ${colorScheme} colours, with an error`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
     await page.getByLabel('Number of the earlier document').fill('RP-2028-409');
+    await page.getByLabel('Number of the earlier document').blur();
     await page.getByLabel('Kind of document').selectOption('advance-invoice');
     await expect(page.getByText('an advance invoice cannot have it')).toBeVisible();
 
