@@ -62,8 +62,8 @@ COMBINATIONS = (*combinations(PARTS, 1), *PAIRS, PARTS)
 LONG_CODE = "EX" + "0" * 30
 WITH_LONG_CODE = vary(buyer=("Sam", "Tax Number:", LONG_CODE, "0007", "Testland"))
 # As many items as move each part to the next page: a row, the totals, and the footer.
-FIRST_BREAKS = range(14, 21)
-SECOND_BREAKS = range(40, 47)
+FIRST_BREAKS = range(16, 23)
+SECOND_BREAKS = range(44, 51)
 ITEM_COUNTS = (0, *FIRST_BREAKS, *SECOND_BREAKS)
 
 
