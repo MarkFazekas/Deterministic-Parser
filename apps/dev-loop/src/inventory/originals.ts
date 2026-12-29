@@ -2,7 +2,7 @@ import { existsSync, globSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import type { DocumentRecord } from './document-record.ts';
-import { listFiles, readRecords } from './read-folder.ts';
+import { listFiles, listNames, readRecords } from './read-folder.ts';
 
 /** Which folder a batch belongs to, and the files that it had at the last inventory. */
 interface BatchFolder {
@@ -22,7 +22,7 @@ export interface Originals {
 export function noteFolder(batch: string, folder: string): void {
   checkFolder(batch, folder);
   const absolute = path.resolve(folder);
-  const noted: BatchFolder = { folder: absolute, files: listFiles(absolute).map(({ file }) => file) };
+  const noted: BatchFolder = { folder: absolute, files: listNames(absolute) };
   writeFileSync(path.join(batch, 'folder.json'), JSON.stringify(noted));
 }
 
@@ -36,14 +36,19 @@ export function checkFolder(batch: string, folder: string): void {
 }
 
 /** Reads the originals of every folder whose inventory was taken, and compares them with the folder of today. */
-export function readOriginals(devLoopFolder: string): Originals {
+export async function readOriginals(devLoopFolder: string): Promise<Originals> {
   const files = globSync('*/{documents.jsonl,folder.json}', { cwd: devLoopFolder });
-  const batches = Array.from(new Set(files.map((file) => path.dirname(file))), (name) => {
+  const reading = Array.from(new Set(files.map((file) => path.dirname(file))), async (name) => {
     const batch = path.join(devLoopFolder, name);
     const records = readRecords(path.join(batch, 'documents.jsonl'));
     const noted = readBatchFolder(batch);
-    return { records, folder: noted?.folder ?? name, gaps: findGaps(records, noted ?? { folder: name, files: [] }) };
+    return {
+      records,
+      folder: noted?.folder ?? name,
+      gaps: await findGaps(records, noted ?? { folder: name, files: [] }),
+    };
   });
+  const batches = await Promise.all(reading);
   return {
     records: batches.flatMap(({ records }) => records),
     folders: batches.map(({ folder }) => folder),
@@ -56,12 +61,12 @@ function readBatchFolder(batch: string): BatchFolder | undefined {
   return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as BatchFolder) : undefined;
 }
 
-function findGaps(records: ReturnType<typeof readRecords>, { folder, files }: BatchFolder): string[] {
+async function findGaps(records: ReturnType<typeof readRecords>, { folder, files }: BatchFolder): Promise<string[]> {
   if (!path.isAbsolute(folder) || !existsSync(folder)) {
     return [`${folder}: the folder is not there`];
   }
   const readable = new Set(records.filter(({ hash }) => hash !== '').map(({ file, stamp }) => `${file} ${stamp}`));
-  const present = listFiles(folder);
+  const present = await listFiles(folder);
   const unread = present.filter(({ file, stamp }) => !readable.has(`${file} ${stamp}`));
   const missing = new Set(files).difference(new Set(present.map(({ file }) => file)));
   return [

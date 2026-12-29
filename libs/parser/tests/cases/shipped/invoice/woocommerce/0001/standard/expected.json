@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "woocommerce",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "BW202700417",
+    "issue_date": "2027-03-09",
+    "currency": "HUF",
+    "total": "12500",
+    "currency_symbol": "Ft",
+    "seller": "Brightwater Ceramics\n14 Example Street, Third Floor\n00014 Sample City\nSampleland\nVAT: EX000000014",
+    "buyer": "Casey Example\n00200 Test Springs\n200 Sample Avenue, Unit 4\nSampleland\ncasey@example.com",
+    "buyer_tax_number": "EX000000200",
+    "order_number": "20417",
+    "order_date": "2027-03-09",
+    "payment_method": "Cash on delivery at the\ndoor",
+    "items": [
+      {
+        "description": "Clay Teapot, speckled blue",
+        "quantity": "1",
+        "amount": "12500"
+      }
+    ],
+    "subtotal": "12500",
+    "footer": "How to Pay\nPlease pay within ten days to EX00 0000 0000 0000 0014, BIC TESTGB00\nLarge orders: orders@brightwater.example.com\nWe take back every crate."
+  },
+  "warnings": [
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"VAT: EX000000014\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "VAT: EX000000014"
+    },
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"Large orders: orders@brightwater.example.com\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "Large orders: orders@brightwater.example.com"
+    }
+  ]
+}

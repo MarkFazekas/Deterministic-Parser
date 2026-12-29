@@ -32,8 +32,17 @@ export function textsOf({ file, texts, metadata, attachments, links }: DocumentR
   return [...file.split('/'), ...texts.map(({ text }) => text), ...Object.values(metadata), ...attachments, ...links];
 }
 
-/** Reads a file by its kind. */
-export async function readPart({ file, isLabel = false, bytes }: PartSource): Promise<PushedPart> {
+/** What was read, by the source itself, because several checks need the same file and reading a PDF takes long. */
+const known = new WeakMap<PartSource, Promise<PushedPart>>();
+
+/** Reads a file by its kind, only once for the same object. */
+export async function readPart(source: PartSource): Promise<PushedPart> {
+  const reading = known.get(source) ?? readNewPart(source);
+  known.set(source, reading);
+  return reading;
+}
+
+async function readNewPart({ file, isLabel = false, bytes }: PartSource): Promise<PushedPart> {
   if (/\.pdf$/i.test(file)) {
     return readPdfPart(file, bytes);
   }

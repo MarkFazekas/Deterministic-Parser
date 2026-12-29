@@ -24,11 +24,16 @@ function prepare(): { folder: string; state: string; take: (limits?: object) => 
   return { folder, state, take };
 }
 
+async function findGaps(state: string): Promise<readonly string[]> {
+  const { gaps } = await readOriginals(state);
+  return gaps;
+}
+
 it('has no gap after a complete inventory', async () => {
   const { folder, state, take } = prepare();
   await take();
 
-  const { records, folders, gaps } = readOriginals(state);
+  const { records, folders, gaps } = await readOriginals(state);
 
   expect(records).toHaveLength(2);
   expect(folders).toStrictEqual([folder]);
@@ -62,29 +67,29 @@ it.each([
   await take();
   change(folder);
 
-  expect(readOriginals(state).gaps).toStrictEqual([`${folder}/${gap}`]);
+  expect(await findGaps(state)).toStrictEqual([`${folder}/${gap}`]);
 });
 
 it('reports an inventory that was stopped, a file that could not be read and a missing folder', async () => {
   const { folder, state, take } = prepare();
   await take({ runMilliseconds: 0 });
 
-  expect(readOriginals(state).gaps).toHaveLength(2);
+  expect(await findGaps(state)).toHaveLength(2);
 
   await take({ fileMilliseconds: 0 });
 
-  expect(readOriginals(state).gaps).toHaveLength(2);
+  expect(await findGaps(state)).toHaveLength(2);
 
   renameSync(folder, `${folder}-moved`);
 
-  expect(readOriginals(state).gaps).toStrictEqual([`${folder}: the folder is not there`]);
+  expect(await findGaps(state)).toStrictEqual([`${folder}: the folder is not there`]);
 });
 
-it('reports a state that does not say where the originals are', () => {
+it('reports a state that does not say where the originals are', async () => {
   const { state } = prepare();
   writeFileSync(path.join(state, 'in/documents.jsonl'), '');
 
-  expect(readOriginals(state).gaps).toStrictEqual(['in: the folder is not there']);
+  expect(await findGaps(state)).toStrictEqual(['in: the folder is not there']);
 });
 
 it('refuses another folder with the same name', async () => {

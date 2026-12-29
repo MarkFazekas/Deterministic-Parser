@@ -2,7 +2,7 @@ import type { DocumentRecord } from '../inventory/document-record.ts';
 import { hashBytes, isSameImage } from '../pdf/fingerprint.ts';
 import { type AllowList, linesFor, type Owned } from './allow-list.ts';
 import { readCommonWords } from './common-words.ts';
-import { findTraces, type Traces } from './find-traces.ts';
+import { findNearby, findTraces, type Traces } from './find-traces.ts';
 import { type PartSource, type PushedPart, readPart, textsOf } from './read-part.ts';
 
 /** One file or message that is about to become public. */
@@ -70,36 +70,39 @@ export async function checkPrivacy(
 
 /** Checks each file with the allow lists that count for it. */
 function makeTextChecks(originals: Traces, { texts, lists }: Allowed): Check {
-  const publicTexts = [...texts];
+  const publicTraces = findTraces(texts);
   const checks = new Map<string, Check>();
   return (part, owned) => {
     const lines = linesFor(owned, lists);
     const key = lines.join('\n');
-    const check = checks.get(key) ?? makeTextCheck(originals, findTraces([...publicTexts, ...lines]));
+    const check = checks.get(key) ?? makeTextCheck(originals, [publicTraces, findTraces(lines, publicTraces.last)]);
     checks.set(key, check);
     return check(part, owned);
   };
 }
 
-function makeTextCheck(originals: Traces, allowed: Traces): Check {
+function makeTextCheck(originals: Traces, allowed: readonly Traces[]): Check {
   const isRare = (word: string): boolean =>
-    !originals.words.has(word) && !allowed.words.has(word) && !allowed.mentions.has(word);
+    !originals.words.has(word) && allowed.every(({ words, mentions }) => !words.has(word) && !mentions.has(word));
+  const removeAllowed = (found: ReadonlySet<string>, kind: 'addresses' | 'codes' | 'pairs' | 'phrases'): Set<string> =>
+    new Set([...found].filter((trace) => allowed.every((traces) => !traces[kind].has(trace))));
   const isCommon = readCommonWords();
-  const pairs = originals.pairs.difference(allowed.pairs);
+  const pairs = removeAllowed(originals.pairs, 'pairs');
   return ({ file, texts }) => {
     const traces = findTraces(texts);
+    const nearby = findNearby(texts);
     // Says nothing alone, but still counts in a pair and beside its neighbour in an address.
     const isOrdinary = (word: string): boolean => !traces.names.has(word) && isCommon(word);
     const found = {
-      code: traces.codes.intersection(originals.codes).difference(allowed.codes),
-      address: traces.addresses.intersection(originals.addresses).difference(allowed.addresses),
-      phrase: traces.phrases.intersection(originals.phrases).difference(allowed.phrases),
+      code: removeAllowed(traces.codes.intersection(originals.codes), 'codes'),
+      address: removeAllowed(traces.addresses.intersection(originals.addresses), 'addresses'),
+      phrase: removeAllowed(traces.phrases.intersection(originals.phrases), 'phrases'),
       name: [
         ...[...traces.mentions.intersection(originals.names)].filter((name) => isRare(name) && !isOrdinary(name)),
-        ...[...traces.nearby.intersection(pairs)].filter(
+        ...[...nearby.intersection(pairs)].filter(
           (pair) => traces.pairs.has(pair) || pair.split(' ').some((word) => isRare(word)),
         ),
-        ...[...traces.nearby.intersection(originals.addressPairs)].filter((pair) =>
+        ...[...nearby.intersection(originals.addressPairs)].filter((pair) =>
           pair.split(' ').some((word) => originals.names.has(word) && isRare(word) && isOrdinary(word)),
         ),
       ],

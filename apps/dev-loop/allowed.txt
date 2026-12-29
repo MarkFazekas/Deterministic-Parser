@@ -51,6 +51,7 @@ Document Type
 Due Date
 electronic invoice
 file name of the
+forma
 french
 glass
 Grand Total

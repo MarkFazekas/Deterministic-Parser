@@ -1,4 +1,4 @@
-import { runGit, splitEntries } from '../run-git.ts';
+import { readBlobs, runGit, splitEntries } from '../run-git.ts';
 import { learnSchemas, listSchemasAlone } from '../schema-files.ts';
 import { listTemplates } from '../template-folder.ts';
 import { type AllowList, isAllowList } from './allow-list.ts';
@@ -77,26 +77,23 @@ function readCommit(repository: string, commit: string, publicBlobs: ReadonlySet
   const options = ['-r', '-z', '-c', '--root', '--no-commit-id', '--name-only', '--no-renames'];
   const blobs = listBlobs(repository, commit);
   const changed = splitEntries(runGit(repository, 'diff-tree', ...options, commit)).filter((file) => blobs.has(file));
-  const parents = listWords(repository, 'rev-parse', `${commit}^@`).map((parent) => ({
-    parent,
-    blobs: listBlobs(repository, parent),
-  }));
+  const parents = listWords(repository, 'rev-parse', `${commit}^@`).map((parent) => listBlobs(repository, parent));
   const { known = [], fresh = [] } = Object.groupBy(changed, (file) =>
     publicBlobs.has(String(blobs.get(file))) ? 'known' : 'fresh',
   );
-  const moved = known.filter((file) => parents.every((before) => !before.blobs.has(file)));
+  const moved = known.filter((file) => parents.every((before) => !before.has(file)));
   const name = commit.slice(0, 8);
+  const contents = readFiles(repository, blobs, fresh);
+  const older = parents.map((before) => readFiles(repository, before, fresh));
   return {
     paths: [...fresh, ...moved],
     files: [
       { file: `message of ${name}`, isLabel: true, bytes: runGit(repository, 'log', '-1', '--format=%B', commit) },
       ...moved.map((file) => ({ file: `name of a file in ${name}`, isLabel: true, bytes: Buffer.from(file) })),
-      ...fresh.map((file) => ({
+      ...Array.from(contents, ([file, bytes]) => ({
         file,
-        bytes: readFile(repository, commit, file),
-        before: parents
-          .filter((before) => before.blobs.has(file))
-          .map(({ parent }) => readFile(repository, parent, file)),
+        bytes,
+        before: older.flatMap((before) => before.get(file) ?? []),
       })),
     ],
   };
@@ -123,18 +120,21 @@ function readOlderTexts(repository: string, base: string, start: string): string
 
 /** Reads the committed lists, because a line that is only on this machine would hide something unseen. */
 function readAllowLists(repository: string, start: string): PushedList[] {
-  const known = new Set(listFiles(repository, start));
-  const lists = listFiles(repository, 'HEAD').filter((file) => isAllowList(file));
-  return lists.map((file) => {
-    const lines = readLines(repository, 'HEAD', file);
-    const before = known.has(file) ? readLines(repository, start, file) : [];
+  const files = listFiles(repository, 'HEAD').filter((file) => isAllowList(file));
+  const lists = readFiles(repository, listBlobs(repository, 'HEAD'), files);
+  const older = readFiles(repository, listBlobs(repository, start), files);
+  return Array.from(lists, ([file, bytes]) => {
+    const lines = listLines(bytes);
+    const before = listLines(older.get(file) ?? Buffer.alloc(0));
     return { file, lines, added: [...new Set(lines).difference(new Set(before))] };
   });
 }
 
-function readLines(repository: string, commit: string, file: string): string[] {
-  const text = readFile(repository, commit, file).toString('utf8');
-  return text.split('\n').filter((line) => line !== '' && !line.startsWith('#'));
+function listLines(bytes: Buffer): string[] {
+  return bytes
+    .toString('utf8')
+    .split('\n')
+    .filter((line) => line !== '' && !line.startsWith('#'));
 }
 
 function listFiles(repository: string, commit: string): string[] {
@@ -146,10 +146,12 @@ function readPublicTexts(repository: string, commit: string): string[] {
 }
 
 function readTexts(repository: string, commit: string, files: readonly string[]): string[] {
-  const texts = files
-    .filter((file) => !binaryFile.test(file))
-    .map((file) => readFile(repository, commit, file).toString('utf8'));
-  return [...files, ...texts.flatMap((text) => text.split('\n'))];
+  const texts = readFiles(
+    repository,
+    listBlobs(repository, commit),
+    files.filter((file) => !binaryFile.test(file)),
+  );
+  return [...files, ...texts.values().flatMap((bytes) => bytes.toString('utf8').split('\n'))];
 }
 
 /** The files of a commit with the identifier of their content. */
@@ -160,6 +162,21 @@ function listBlobs(repository: string, commit: string): Map<string, string> {
     entries.map((entry) => {
       const tab = entry.indexOf('\t');
       return [entry.slice(tab + 1), entry.slice(entry.lastIndexOf(' ', tab) + 1, tab)];
+    }),
+  );
+}
+
+/** Reads those of the files that a commit with these blobs has. */
+function readFiles(
+  repository: string,
+  blobs: ReadonlyMap<string, string>,
+  files: readonly string[],
+): Map<string, Buffer> {
+  return readBlobs(
+    repository,
+    files.flatMap((file) => {
+      const id = blobs.get(file);
+      return id === undefined ? [] : [[file, id]];
     }),
   );
 }

@@ -1,10 +1,10 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 
 import { findPrivateFolder } from '../private-folder.ts';
-import { runGit } from '../run-git.ts';
+import { readBlobs, runGit } from '../run-git.ts';
 import { commitAll, initRepository, makeFolder } from '../testing/make-folder.ts';
 import { readPush } from './pushed-files.ts';
 
@@ -40,6 +40,54 @@ it('reads every version of the new files, every message and the public texts', (
     'new é.txt: secret',
   ]);
   expect(readPush(repository, 'main').publicTexts).toStrictEqual(['old.pdf', 'public.txt', 'one', 'two']);
+});
+
+it('reads several files at once byte by byte, and fails when one is missing', () => {
+  const { repository, commit } = makeRepository();
+  const texts = ['', '\n', 'é\n\nblob 3\n', 'no line break'];
+  const blobs = texts.map((text, index) => {
+    commit(`add ${String(index)}`, 'a.txt', text);
+    return [`${String(index)}.txt`, runGit(repository, 'rev-parse', 'HEAD:a.txt').toString('utf8').trim()] as const;
+  });
+
+  expect(readBlobs(repository, blobs).values().map(String).toArray()).toStrictEqual(texts);
+  expect(() => readBlobs(repository, [...blobs, ['lost.txt', 'f'.repeat(40)]])).toThrow('Git cannot read lost.txt');
+  expect(readBlobs(repository, [])).toStrictEqual(new Map());
+});
+
+it('fails when Git stops in the middle of a file', () => {
+  const folder = makeFolder();
+  const id = 'a'.repeat(40);
+  writeFileSync(path.join(folder, 'git'), `#!/bin/sh\ncat >/dev/null\nprintf '${id} blob 9\\ncut'\n`, { mode: 0o755 });
+  vi.stubEnv('PATH', `${folder}:${process.env['PATH'] ?? ''}`);
+
+  expect(() => readBlobs(folder, [['last.txt', id]])).toThrow('Git sent only 3 of the 9 bytes of last.txt');
+
+  vi.unstubAllEnvs();
+});
+
+it('reads files with unusual names, and the same content under two names', () => {
+  const { repository, commit } = makeRepository();
+  const names = ['"quoted" \'name\'.txt', 'Müller.txt', 'two\nlines.txt', 'a.pdf', 'b.pdf'];
+  for (const name of names) {
+    writeFileSync(path.join(repository, name), name.endsWith('.pdf') ? '%PDF-same' : name);
+  }
+  commit('add', 'last.txt', 'last');
+
+  const { files } = readPush(repository, 'main');
+  const texts = new Map(files.map(({ file, bytes }) => [file, Buffer.from(bytes).toString('utf8')]));
+
+  expect(names.map((name) => texts.get(name))).toStrictEqual([...names.slice(0, 3), '%PDF-same', '%PDF-same']);
+});
+
+it('fails at names that are not valid UTF-8, because two of them can look the same', () => {
+  const { repository, commit } = makeRepository();
+  for (const letter of [0xe8, 0xe9]) {
+    writeFileSync(Buffer.concat([Buffer.from(`${repository}/M`), Buffer.from([letter]), Buffer.from('.txt')]), 'x');
+  }
+  commit('add', 'last.txt', 'last');
+
+  expect(() => readPush(repository, 'main')).toThrow('not valid UTF-8');
 });
 
 it('takes only committed lines of the allow lists, and tells the new ones', () => {

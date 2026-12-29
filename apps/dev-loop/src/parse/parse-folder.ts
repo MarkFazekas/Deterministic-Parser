@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { listFiles } from '../inventory/read-folder.ts';
+import { listNames } from '../inventory/read-folder.ts';
 import { hashBytes } from '../pdf/fingerprint.ts';
 import { hashParser, type ParserAnswer, type ParserCommand, runParser } from './run-parser.ts';
 
@@ -44,7 +44,7 @@ const reasonsOfChance: ReadonlySet<string | undefined> = new Set([
 
 /** Finds the files of a folder and joins those with the same bytes. */
 export function findOriginals(folder: string): Original[] {
-  const files = listFiles(folder).map(({ file }) => ({ file, hash: hashFile(path.join(folder, file)) }));
+  const files = listNames(folder).map((file) => ({ file, hash: hashFile(path.join(folder, file)) }));
   // A file that cannot be opened is named by its path instead.
   const groups = Map.groupBy(files, ({ file, hash }) => (hash ?? hashBytes(Buffer.from(file))).slice(0, 8));
   return Array.from(groups, ([id, same]) => ({

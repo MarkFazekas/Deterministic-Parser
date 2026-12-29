@@ -20,10 +20,10 @@ export interface Traces {
   readonly pairs: ReadonlySet<string>;
   /** Every word of some length, in any case. */
   readonly mentions: ReadonlySet<string>;
-  /** Two words of any case that stand close to each other, in both orders, such as the values of two fields. */
-  readonly nearby: ReadonlySet<string>;
   /** Words in small letters outside of addresses, which show that the same word with a capital is not a name. */
   readonly words: ReadonlySet<string>;
+  /** The last words, with which a phrase of later texts can start. */
+  readonly last: readonly string[];
 }
 
 const phraseLength = 4;
@@ -44,8 +44,8 @@ const calendarWords: ReadonlySet<string> = new Set(
 /** How many words apart the values of two fields can stand. */
 const nearbyDistance = 6;
 
-/** Finds the traces of texts that follow each other, such as the lines of a file. */
-export function findTraces(texts: Iterable<string>): Traces {
+/** Finds the traces of texts that follow each other, such as the lines of a file, and the `last` words before them. */
+export function findTraces(texts: Iterable<string>, last: readonly string[] = []): Traces {
   const traces = {
     codes: new Set<string>(),
     addresses: new Set<string>(),
@@ -54,24 +54,56 @@ export function findTraces(texts: Iterable<string>): Traces {
     names: new Set<string>(),
     pairs: new Set<string>(),
     mentions: new Set<string>(),
-    nearby: new Set<string>(),
     words: new Set<string>(),
   };
-  let last: readonly string[] = [];
+  // Many lines of code and data repeat. Only their phrases depend on the lines before.
+  const known = new Map<string, readonly string[]>();
+  let before = last;
   for (const text of texts) {
-    const cleaned = cleanText(text);
-    findCodes(cleaned, traces.codes);
-    addAddresses(cleaned, traces);
-    addOrdinaryWords(cleaned, traces.words);
-    const words = splitWords(cleaned);
-    addNames(words, traces);
-    // Phrases and close words can go on in the next text.
-    const lowered = words.map((word) => word.toLowerCase());
-    addPhrases([...last.slice(1 - phraseLength), ...lowered], traces.phrases);
-    addNearby([...last, ...lowered], last.length, traces);
-    last = [...last, ...lowered].slice(-nearbyDistance);
+    const words = known.get(text) ?? addText(text, traces);
+    known.set(text, words);
+    // A phrase can go on in the next text.
+    const joined = [...before, ...words];
+    addPhrases(joined, traces.phrases);
+    before = joined.slice(1 - phraseLength);
   }
-  return traces;
+  return { ...traces, last: before };
+}
+
+/**
+ * Finds two words of any case that stand close to each other, in both orders, such as the values of two fields. These
+ * are so many that only the texts of a push are searched for them.
+ */
+export function findNearby(texts: Iterable<string>): Set<string> {
+  const nearby = new Set<string>();
+  let before: readonly string[] = [];
+  for (const text of texts) {
+    const words = splitWords(cleanText(text)).map((word) => word.toLowerCase());
+    const joined = [...before, ...words];
+    addNearby(joined, before.length, nearby);
+    before = joined.slice(-nearbyDistance);
+  }
+  return nearby;
+}
+
+/** Adds what does not depend on other texts, and returns the words in small letters. */
+function addText(
+  text: string,
+  traces: Record<Exclude<keyof Traces, 'last' | 'phrases'>, Set<string>>,
+): readonly string[] {
+  const cleaned = cleanText(text);
+  findCodes(cleaned, traces.codes);
+  addAddresses(cleaned, traces);
+  addOrdinaryWords(cleaned, traces.words);
+  const words = splitWords(cleaned);
+  addNames(words, traces);
+  const lowered = words.map((word) => word.toLowerCase());
+  for (const word of lowered) {
+    if (word.length >= shortestName) {
+      traces.mentions.add(word);
+    }
+  }
+  return lowered;
 }
 
 /** Splits also where a capital starts a new word inside of one, as in `alexSample`. */
@@ -83,6 +115,9 @@ function addAddresses(
   text: string,
   { addresses, addressPairs }: Record<'addresses' | 'addressPairs', Set<string>>,
 ): void {
+  if (!text.includes('.')) {
+    return;
+  }
   for (const token of text.toLowerCase().split(/[^\w.@+-]+/)) {
     const address = token.replaceAll(/^[.+-]+|[.+-]$/g, '').replace(/^www\./, '');
     const [host = ''] = address.split('@').slice(-1);
@@ -141,24 +176,18 @@ function isCalendar(words: readonly string[]): boolean {
 }
 
 function addPhrases(words: readonly string[], phrases: Set<string>): void {
-  for (const index of words.keys()) {
-    const phrase = words.slice(index, index + phraseLength);
-    if (phrase.length === phraseLength && phrase.join('').length >= shortestPhrase && !isCalendar(phrase)) {
-      phrases.add(phrase.join(' '));
+  for (let end = phraseLength; end <= words.length; end += 1) {
+    const phrase = words.slice(end - phraseLength, end);
+    const text = phrase.join(' ');
+    if (text.length - phraseLength + 1 >= shortestPhrase && !isCalendar(phrase)) {
+      phrases.add(text);
     }
   }
 }
 
 /** Adds the words from `start` on, each with those shortly before it. */
-function addNearby(
-  words: readonly string[],
-  start: number,
-  { mentions, nearby }: Record<'mentions' | 'nearby', Set<string>>,
-): void {
+function addNearby(words: readonly string[], start: number, nearby: Set<string>): void {
   for (const [offset, word] of words.slice(start).entries()) {
-    if (word.length >= shortestName) {
-      mentions.add(word);
-    }
     const index = start + offset;
     const others = words.slice(Math.max(0, index - nearbyDistance), index);
     for (const other of others) {
