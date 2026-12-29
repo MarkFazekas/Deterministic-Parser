@@ -119,7 +119,7 @@ def test_state_as_a_line_of_the_address(design: ModuleType, line: str, place: in
     assert design.is_left(line, design.vary(address=tuple(address)))
 
 
-@pytest.mark.parametrize("line", ["Failsworth", "Pending Lane 5", "Return Path Ltd"])
+@pytest.mark.parametrize("line", ["Holdings", "Pending Lane 5", "Return Path Ltd"])
 def test_address_with_a_word_like_a_state(design: ModuleType, line: str) -> None:
     made = design.vary(address=("Sam Placeholder", line, "Nowhere"))
     fields = design.read_fields(made)
