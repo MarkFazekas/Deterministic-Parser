@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { findTemplates, selectTests } from './template-tests.ts';
+import { findTemplates, findTestedVersions, selectTests } from './template-tests.ts';
 
 const templates = ['invoice/wise', 'invoice/wise-web', 'receipt/shop'];
 const register = 'libs/generator/core/src/lib/templates.ts';
@@ -20,6 +20,21 @@ it('findTemplates names each template once, without its versions and other files
     'invoice/wise',
     'receipt/shop',
   ]);
+});
+
+it('findTestedVersions names each version once, unless its tests are skipped', () => {
+  const folder = 'libs/generator/templates';
+  const paths = [
+    'receipt/shop/0002/a.ts',
+    'receipt/shop/0001/a.ts',
+    'receipt/shop/0001/b.ts',
+    'invoice/wise/0001/a.ts',
+  ];
+  const files = ['README.md', ...paths.map((file) => `${folder}/${file}`)];
+  const { skippedTests } = selectTests(findTemplates(files), [`${folder}/receipt/shop/0002/a.ts`], () => []);
+
+  expect(findTestedVersions(files, '')).toStrictEqual(['receipt/shop/0002', 'receipt/shop/0001', 'invoice/wise/0001']);
+  expect(findTestedVersions(files, skippedTests)).toStrictEqual(['receipt/shop/0002', 'receipt/shop/0001']);
 });
 
 describe('selectTests', () => {
