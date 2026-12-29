@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billsoft",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice",
+    "kind": "invoice",
+    "copy_count": 2,
+    "copy_note": "Certified copy, identical to the original in every way",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "net_total": "0",
+    "vat_total": "0",
+    "gross_total": "0",
+    "total": "0",
+    "total_in_words": "say Zero 00/100"
+  }
+}
