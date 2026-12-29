@@ -1,0 +1,36 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "thrivecart",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "000020417",
+    "issue_date": "2027-03-09",
+    "currency": "USD",
+    "total": "64.00",
+    "headline_total": "64.00",
+    "seller": "Brightwater Art School\n14 Example Street, Third Floor\nSample City\nEX, 00014\nSampleland",
+    "buyer": "Casey Example\nNorthfield Test Industries Inc.\n200 Sample Avenue\nTest Springs\nEX, 00200\nSampleland\n+000000000200",
+    "payment_method": "credit card",
+    "items": [
+      {
+        "description": "Watercolour Basics",
+        "note": "Paid at once ($64.00)",
+        "amount": "64.00"
+      }
+    ],
+    "support_contact": "https://help.brightwater.example.com/"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 1"
+    },
+    {
+      "name": "notice",
+      "text": "Your order was processed by ThriveCart. Copyright © 2023+ All rights reserved."
+    }
+  ]
+}

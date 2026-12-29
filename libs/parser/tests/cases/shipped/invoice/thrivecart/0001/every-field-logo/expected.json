@@ -1,0 +1,66 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "thrivecart",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "000020418-1",
+    "issue_date": "2027-03-22",
+    "currency": "EUR",
+    "total": "1462.89",
+    "headline_total": "1462.89",
+    "seller": "Brightwater Art School\n14 Example Street, Third Floor\nSample City\nEX, 00014\nSampleland",
+    "buyer": "Northfield Test Industries Inc. VAT ID:\nEX000000200\n200 Sample Avenue, Unit 4\nTest Springs\nEX, 00200\nSampleland\n+000000000200",
+    "payment_method": "PayPal",
+    "items": [
+      {
+        "description": "Watercolour Basics (Early Booking)",
+        "note": "Paid at once (€1,249.90)",
+        "amount": "1249.90"
+      },
+      {
+        "description": "Brush Workbook",
+        "amount": "18.50"
+      },
+      {
+        "description": "Sketching Membership Set-Up",
+        "note": "First month free",
+        "amount": "0.00",
+        "later_payments": [
+          {
+            "description": "Monthly payments, starting Thu 22nd Apr '27",
+            "amount": "42.75"
+          }
+        ]
+      },
+      {
+        "description": "Pottery at Home",
+        "amount": "83.00"
+      }
+    ],
+    "subtotal": "1351.40",
+    "tax_rate": "8.25",
+    "tax": "111.49",
+    "support_contact": "help@brightwater.example.com"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 1"
+    },
+    {
+      "name": "notice",
+      "text": "Your order was processed by ThriveCart. Copyright © 2023+ All rights reserved."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"Northfield Test Industries Inc. VAT ID:\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "Northfield Test Industries Inc. VAT ID:"
+    }
+  ]
+}

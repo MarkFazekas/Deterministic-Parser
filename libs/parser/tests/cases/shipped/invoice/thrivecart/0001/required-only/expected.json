@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "thrivecart",
+    "version": "0001"
+  },
+  "data": {
+    "currency": "USD",
+    "total": "0.00",
+    "headline_total": "0.00"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 1"
+    },
+    {
+      "name": "notice",
+      "text": "Your order was processed by ThriveCart. Copyright © 2023+ All rights reserved."
+    }
+  ]
+}

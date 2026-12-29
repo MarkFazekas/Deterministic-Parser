@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "thrivecart",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "000020420",
+    "issue_date": "2027-05-23",
+    "currency": "USD",
+    "total": "148.00",
+    "headline_total": "148.00",
+    "seller": "Brightwater Art School\n14 Example Street, Third Floor\nSample City\nEX, 00014\nSampleland",
+    "buyer": "Casey Example\n200 Sample Avenue, 00200\nSampleland",
+    "payment_method": "credit card",
+    "items": [
+      {
+        "description": "Colour Mixing Weekend Course",
+        "note": "Colour Mixing Weekend Course ($148.00)",
+        "amount": "148.00"
+      }
+    ],
+    "subtotal": "148.00",
+    "tax_rate": "0",
+    "tax": "0.00",
+    "support_contact": "https://help.brightwater.example.com/"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 1"
+    },
+    {
+      "name": "notice",
+      "text": "Your order was processed by ThriveCart. Copyright © 2023+ All rights reserved."
+    }
+  ]
+}
