@@ -1,0 +1,9 @@
+# The name of the template
+Alza
+# A generic label
+BIC/SWIFT
+
+# Its fonts, with the letter widths of Arial and Times New Roman
+file ff4f43e59f028891c1d76077a99c1c0bb37089ff7d1e10b54be9a3e15f682bb8 Arimo 1.33 Bold Italic, SIL Open Font License
+file ad43ebb6f4faf1780d5b20ce83e0b5a85fc83b59dd06eb1023af5358e844303b Arimo 1.33 Italic, SIL Open Font License
+file b6772a727634de321461203567c6ceb73c9bea249ac7452e3ec30e127e6a31ab Tinos 1.340 Regular, SIL Open Font License

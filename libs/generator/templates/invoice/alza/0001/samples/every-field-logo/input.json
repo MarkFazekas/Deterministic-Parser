@@ -1,0 +1,100 @@
+{
+  "template": "invoice/alza/0001",
+  "currency": "HUF",
+  "settings": {
+    "kind": "invoice"
+  },
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXYAAABmAgMAAACikVLZAAAADFBMVEX////ZpEEzaR56Sx6avWQsAAACUElEQVR42u2YMU7DMBSGX5wgVahSWNgZEZMPwNAjMAAzR8lRmIGBI5hLIEZ2lrCgSEQ1A5A+59n1i/ETRSRD0v5tP7mf/zhNAeZtRzYjSi9bUXzdZwYq55kuRd1YK2mntrYXlKMBJO1Ya62RVC8pv7Y2t3zlqpeUb62k/PoT3wvJ0V8TLOpGyk75jW9F5CzJg6x4PXwNUfUy8usNvheQo9Eki7qRsFNifJtdjtPGZXa8dr6KqPr88msX32eWo0cTLeombGf/pmGnm9GT0erAu6/hhJsiPGlioJrHAHDNTBGeDDYgvwGABTNFeMP7oa/oj95gil7zjNUrfzEMNp4i/KnnRPC9+QjtYynCG+ZtUINGG0s3eO886rSyj1IVauGS1lrhNkRShPdOY5lU9nGqgnebJqXs41QFTyFNar1AjFi6+fBpYI1OKDtJVfhO3EwvO0lVeG3X08tO0gqWAHBJ2CdNlgu6gteiKGj+UBQVrfX4IhdNlew/LFPwnWN4e8rFL7yf5qY7JGftHLanuzf6L6cdK03AP6N9LPXhDy8YzWxYqQe/t4LzbWVfD3MYTz34A4AiKr9jpgRfrADgbBv+CQCumCnBV8MuVOv1FTxyUxjTDgBidt4u+SmvmFPKTlKMX6F9WtlJivAFUpRY9s5zKecsZOvEVPFWmi4xVaRE1U/KPk4Zox9qnZBWjIVyStlH6S5dTv4xvncOsxwHbz8PrdToTfjfhD/gvkWKBPB99l46eGsA4F6umG1uNy7+3cCd5Gn1cjuvmDN+xs/4eful7QNNHyFxBHSqdwAAAABJRU5ErkJggg==",
+  "sellerName": "Brightwater Birdhouses",
+  "sellerAddress": "14 Example Street, 00014 Sample City",
+  "sellerRegistrationNumber": "0000000014",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerVatNumber": "EX00000014",
+  "sellerWebsite": "birds.example.com",
+  "sellerContact": "birds.example.com/ask",
+  "sellerPhone": "+000000000014",
+  "documentNumber": "BIRD-27-0418",
+  "issueDate": "2027-03-09",
+  "transactionDate": "2027-03-05",
+  "dueDate": "2027-03-24",
+  "receivedDate": "2027-03-17",
+  "paymentMethod": "Cash at the counter",
+  "bankName": "Example Bank (fictional)",
+  "iban": "EX00000000000000000000000014",
+  "bic": "EXAMPLE0",
+  "bankAccount": "00000000-00000000-00000014",
+  "referenceNumber": "20418",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerStreet": "240 Sample Avenue",
+  "customerPostalCode": "00200",
+  "customerCity": "Test Springs",
+  "customerRegistrationNumber": "00-00-000200",
+  "customerTaxNumber": "00000200-0-00",
+  "customerVatNumber": "EX00000200",
+  "customerEmail": "orders@example.com",
+  "customerPhone": "+000000000200",
+  "items": [
+    {
+      "code": "BT204",
+      "description": "Birdhouse, larch, with a hole of 32 mm",
+      "quantity": "3",
+      "unitPrice": "8640",
+      "vatRate": "20",
+      "warranty": "18"
+    },
+    {
+      "code": "CAM7-WIFI",
+      "description": "Nest camera with a night light",
+      "quantity": "1",
+      "unitPrice": "23760",
+      "vatRate": "20",
+      "warranty": "12"
+    },
+    {
+      "code": "CUT3",
+      "description": "Price cut for a scratch on the roof",
+      "quantity": "1",
+      "unitPrice": "-1470",
+      "vatRate": "20"
+    }
+  ],
+  "paymentNote": "Second of three parts.",
+  "erasureCodes": [
+    {
+      "product": "CAM7-WIFI",
+      "code": "SAMPLE-ERASE-014"
+    }
+  ],
+  "productIdentifiers": "BT204: ring 000014, Example Carpentry\nCAM7-WIFI: lens 000015, Sample Optics",
+  "note": "The hook is in the bag with the seeds.",
+  "legalNote": "Every plank has a grain of its own, so no two of them look the same.",
+  "offers": [
+    {
+      "product": "Birdhouse, larch:",
+      "service": "yearly cleaning",
+      "price": "12480",
+      "availableUntil": "2027-04-22"
+    },
+    {
+      "service": "second visit in the autumn",
+      "price": "6315.5",
+      "availableUntil": "2027-04-22"
+    },
+    {
+      "product": "Nest camera:",
+      "service": "setting up on site",
+      "price": "940",
+      "availableUntil": "2027-05-03"
+    }
+  ],
+  "offersNote": "Ladders stay in the workshop, so bring your own.",
+  "advertTitle": "Paint shelf",
+  "advertLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANIAAAAiAgMAAABXZW/IAAAACVBMVEX///96Sx4zaR4jEHhKAAAAs0lEQVR42t2VMQoDIRBFH7MpPIak9Ty5Ty6xl8gpPEr69FunEJ0gXxbCFCFTPYXPfD+jwj9XOsOpDICrb2iUqu/qcT9B1cvIvlYY49BaWMlzUyhV2VtqnGsD2KHUttYYdy6DHpdGqUo+PRoDHWZXa5QZ7tDj0hjn0IahBUpV8iuoMdBh/hxIhTLDvVGpK1S9bIz4AsPOdRkxJRbIbdK8qj8OxgLDHG49LChVI2XSHM/f/03eIuAeJvg4C8QAAAAASUVORK5CYII=",
+  "advertText": "Blue paint is back, and the last tin of green is gone.",
+  "advertLink": "birds.example.com/paint",
+  "stamp": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAABoAQMAAABxDV/4AAAABlBMVEX///96Sx7lJpVVAAADI0lEQVR42rWXMXbUMBCGP633ZVOE2OUWvHgPQJED5GXNHThAjpAyRR5RQcExOAJHEFSUOYJDldJACj+eY1FYsrSWlHUCqFnZ+1v6558ZaQb+79hqXe9H3WitdTNjLa33rrfSZkzeL3Yfr+CLEBto9iwmAfJguQkzNUzKp9gJ3dqp7tLcjvlop0Um05q1bp7WTlhmAGWXtLP3HjKd4rb+6fn0UaoUNWW9VQNlgpzogVwrKLWELEFu1Y5WlB2QcERZu51uFGzj5LYSrK1ZC3ncXz2sxn+2AzRiQQdbR7RGRG3IGvC+b+F9DJYrVr6zoJQRLxSKdeVg94qmihkKV/5z4xnkjWtE7W9whoi5q8VE4srGKBFFRENubDFoyXVowqLhlbFlYP674msIW9a8G2abzRDln7kLYYeKy2F2Xgy/32jCtCkR5mVrmB/tyG3GCZm1xTA/IFPBpiNs0Rjmj/SbAFZxYG0xzHtJEcA6jqwthrmuImHecGptscwvnJPtagIH6wylW5bBpg0XRjZ6Q+mewNKFFyn6MHSlndRi+FS08GF49UAdRu9iDAHr8kUk5aVRd6WgtG7Iw9WWYwhYl4vYwWW0LCS0lVE8dS8MG3ab1EmZW5deDwEPkLGSwWoezAjXy+SmooVRuDS3RQN4uZKALWvAy5UE7FABYa5MYYWEUbg0bPBTINwUdj5IUeyRt8X9ePK6CDnA6T8cMlksQjzZQuEcTDjZjHDLGKxzshnhImmaqUyOegwxzDEn4Wo9Hqzb4G4mH7bRFfDWFDVdARwRHDXmy1GnQ/+tt1rBJz9JlsCaagrTcDvN2lPCy+2K9fSVcgWVO8l5mMa7EqFwZzZnnJT2dvJX+85jAFuEMOHnm8nIZShvI/XFLuzN6GE/4MZbxo7L0XU+k5rXE0NNxO9s2hf82qXmwyLXLk9du+4S58lLfGZJUMody1aKXEVyoam493RaVxTq5cXPzFJqZmE2t8ybWTTOLEFnFrQzy2Pzh22gbtTzS/cXNAIz2wpyLSPTZ7Q8L2mg5rZj3OjBC3t6ylSrOLPxzCbPd1TAj/U/aor/avwB/oVSerJZ/+gAAAAASUVORK5CYII=",
+  "terms": "Hang the birdhouse at least two metres above the ground, where no cat can reach it, and let the hole look to the east. Rain mostly comes from the other side in Sample City, and a wet nest is a cold one.\nWhen the leaves fall, take out the old nest and brush the floor with hot water, without soap. Mice like an empty nest too, so close the hole with a cork until the first warm week of the year.\nOur wood is larch from the hills around Test Springs. It turns grey in its second summer, which harms neither the wood nor the birds. Do not paint it inside.\n\nLarks sing first, owls sing last.",
+  "securityMark": "SAMPLE0MARK0014",
+  "printedBy": "Nest Printer 3",
+  "printedAt": "9.3.2027 14:05:33"
+}

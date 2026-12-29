@@ -9,6 +9,7 @@ from pydantic import BaseModel, ValidationError
 from deterministic_parser.claims import LaidOutDocument, Progress
 from deterministic_parser.document import Document
 from deterministic_parser.extraction import ExtractedDocument, ExtractionError, extract
+from deterministic_parser.header import count_ignored, cut_before_header
 from deterministic_parser.result import (
     Ambiguous,
     Complete,
@@ -64,10 +65,11 @@ class Attempt:
 def read_pdf(pdf: bytes, library: SchemaLibrary, limits: Limits) -> ParseResult:
     """Extracts the document and asks the schemas of the library."""
     try:
-        extracted = extract(pdf, limits.max_pages)
+        extracted = extract(cut_before_header(pdf), limits.max_pages)
     except ExtractionError as error:
         return UnreadableFile(reason=error.reason)
     warnings = (
+        *_warn_about_ignored(pdf),
         *_warn_about_invisible(extracted),
         *_warn_about_repeated(extracted),
         *_warn_about_identified(extracted),
@@ -77,6 +79,15 @@ def read_pdf(pdf: bytes, library: SchemaLibrary, limits: Limits) -> ParseResult:
         return NoReadableText(warnings=warnings)
     attempts = list(_try_candidates(LaidOutDocument(extracted), library))
     return _choose(attempts, extracted, warnings) if attempts else UnknownLayout(warnings=warnings)
+
+
+def _warn_about_ignored(pdf: bytes) -> Iterator[ParseWarning]:
+    count = count_ignored(pdf)
+    if count:
+        yield ParseWarning(
+            code="bytes_before_header",
+            message=f"The file has {count} bytes before the start of the PDF; they are not part of the data.",
+        )
 
 
 def _warn_about_invisible(extracted: ExtractedDocument) -> Iterator[ParseWarning]:

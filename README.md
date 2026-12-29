@@ -59,7 +59,7 @@ The exit code tells the status:
 | 6         | `no_readable_text` | The PDF has no text, so OCR may help                                                                      |
 | 7         | `unreadable_file`  | Empty, damaged, encrypted, not a PDF, or over a limit; `reason` is for programs and `message` for reading |
 
-Every result has the fields `status`, `schema_version`, `data`, `variable_texts`, `warnings`, `images` and `links`; those that do not apply are `null` or empty. Decimals are strings with the printed digits, never with an exponent, and dates are `YYYY-MM-DD`. Text that cannot be seen, such as white text on white, is not data and causes a warning. A letter that is printed twice at the same place for a bold look counts once, also with a warning. A letter that the PDF does not name is read, with a warning, if its font says for certain which one it is. A PDF that is encrypted but opens without a password is read.
+Every result has the fields `status`, `schema_version`, `data`, `variable_texts`, `warnings`, `images` and `links`; those that do not apply are `null` or empty. Decimals are strings with the printed digits, never with an exponent, and dates are `YYYY-MM-DD`. Text that cannot be seen, such as white text on white, is not data and causes a warning. A letter that is printed twice at the same place for a bold look counts once, also with a warning. A letter that the PDF does not name is read, with a warning, if its font says for certain which one it is. A PDF that is encrypted but opens without a password is read. So is one with other bytes before its header, if the header starts in the first 1024 bytes of the file; a warning gives their number, unless they are only whitespace.
 
 From Python, `parse_pdf` takes the bytes of a PDF and returns the same result as a value:
 
@@ -237,6 +237,10 @@ A PDF from `render` uses the bundled free font even where the original, such as 
 
 A negative `unitCost` is a credit. With the setting `kind` as `receipt`, the document confirms a payment with `receiptNumber`, `paidDate`, `paymentMethod` and `closingNote`. An invoice has either a `taxRate`, which adds the lines of the tax to the totals, or `reverseCharge`, which prints 0% beside each item with a note. The settings are `rounding`, as in Wise Classic; `payOnline` and `footerReference`, which switch off a line that some originals do not have; `pricesExcludeTax`, which prints "(excl. tax)" above the prices; `reverseChargeNote`, which moves the note about the tax into the `totals`; and `bankInstructions`, `ach` for a bank in the USA.
 
+### Alza
+
+`invoice/alza/0001` copies the invoice and the credit note that the web shop of this name sends for its goods, on A4, with English labels. Everything that identifies the shop is a field, also its stamp, its terms and its advertisement, so any shop can use it. `unitPrice` includes the VAT, and the net amounts are calculated from it. A discount is an item with a negative price. In forints, the amount to pay is rounded to whole tens, and "Rounding:" prints the difference. The setting `kind` makes a credit note: its prices are negative, and it has the original invoice instead of the bank account, and a line for a signature. The notes, offers, erasure codes and the advertisement are only for an invoice. `documentNumber` also prints as a barcode of the type Code 39, so it can have only capital letters, digits and a few signs. `offers` and `erasureCodes` are lists of their own. [Standard](libs/generator/templates/invoice/alza/0001/samples/standard/input.json) is an example.
+
 ### elopage
 
 `invoice/elopage/0001` copies the invoice of the sales platform elopage, on A4, with labels in English or German. An item can have a period and a discount, the VAT can be left to the customer (reverse charge), and an invoice can be cancelled. With any field about the payment, a page with the payment details follows. [Standard](libs/generator/templates/invoice/elopage/0001/samples/standard/input.json) is an example.
@@ -304,6 +308,8 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 ### Billingo
 
 `invoice/billingo/0001` copies the documents that the invoicing service of this name makes for its users, on A4, with English labels. The setting `kind` is `invoice` by default, `proforma` or `corrective-invoice`, and `electronic` changes the title. No kind changes a sign: as in the original, a corrective invoice takes the wrong items back with negative quantities and lists the right ones after them. `referenceNumber` starts the comment with the number of the earlier document, and the setting `paid` prints a stamp. An item has a `vatRate` or a `vatCode`. Rows in forints print up to two decimals and totals none, as in the original. Everything that the service prints about itself is a field, and the setting `design` chooses between its two states, which differ in the tax number of the buyer. [Standard](libs/generator/templates/invoice/billingo/0001/samples/standard/input.json) is an example.
+
+`invoice/billingo/0002` is the older design of the same service, with grey lines, which it still printed in 2025. It has the same fields and other settings: `kind` is `invoice` or `advance-invoice`, `rounding` rounds the rows in forints to whole ones or to two decimals, and `design` is `newest` by default, `earlier`, which prints the tax number of the buyer without a label, or `serif`, which does so too and has letters with serifs. An invoice that settles an advance names it in `referenceNumber` and takes it off with an item of its own. [Standard](libs/generator/templates/invoice/billingo/0002/samples/standard/input.json) is an example.
 
 ### Szamlazz Hu
 

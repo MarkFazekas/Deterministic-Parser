@@ -1,0 +1,15 @@
+{
+  "name": "invoice-billingo-0002-model",
+  "$schema": "../../../../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/generator/templates/invoice/billingo/0002/model/src",
+  "projectType": "library",
+  "tags": ["type:model", "template:invoice/billingo/0002"],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["tsc -p {projectRoot}/tsconfig.lib.json", "tsc -p {projectRoot}/tsconfig.spec.json"]
+      }
+    }
+  }
+}

@@ -1,0 +1,678 @@
+/* All lengths are in pt, measured in originals of 2025 and 2026. */
+
+/* The bottom margin only holds the page number, which the margin box below lifts beside the footer. */
+@page {
+  size: a4;
+  margin: 17.25pt 13.5pt 6pt 14.25pt; /* Whole pixels, 0.75pt each. With fractions, pages can drift. */
+
+  @bottom-center {
+    height: 21pt;
+    padding-right: 0.7pt;
+    margin-top: -33pt;
+    font:
+      8.9pt/10.5pt Arial,
+      Arimo,
+      sans-serif;
+    font-kerning: none;
+    vertical-align: top;
+    color: #000;
+    white-space: pre;
+    content: 'page ' counter(page) ' of\A total: ' counter(pages);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font:
+    8.9pt/10.5pt Arial,
+    Arimo,
+    sans-serif;
+  font-kerning: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+p,
+dd {
+  white-space: pre-wrap;
+}
+
+b {
+  font-weight: 700;
+}
+
+/* The slanted styles are families of their own; see `fonts.ts`. */
+.slanted,
+dt,
+.summary th {
+  font-family: 'Arial Italic', 'Arimo Italic', sans-serif;
+  font-weight: 400;
+}
+
+.strong,
+.items > thead th {
+  font-family: 'Arial Bold Italic', 'Arimo Bold Italic', sans-serif;
+  font-weight: 400;
+}
+
+svg {
+  display: block;
+}
+
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+}
+
+th,
+td {
+  vertical-align: top;
+}
+
+/* The foot of a table is repeated on each page. This one keeps the space of the footer free. */
+.pages {
+  width: 567.15pt;
+}
+
+main {
+  padding-left: 0.15pt;
+}
+
+.space {
+  height: 40pt;
+}
+
+header {
+  display: grid;
+  grid-template-columns: 151.4pt minmax(0, 1fr) max-content;
+  align-items: start;
+  min-height: 43.8pt;
+}
+
+header .logo {
+  padding: 2.9pt 0 0 2.85pt;
+}
+
+header img {
+  display: block;
+  width: 124.7pt;
+  height: 34pt;
+  object-fit: contain;
+  object-position: left top;
+}
+
+h1 {
+  padding: 3.8pt 8pt 0 1.5pt;
+  font-size: 13.9pt;
+  font-weight: 700;
+  line-height: 16pt;
+}
+
+.barcode {
+  height: 41.1pt;
+  margin-right: 0.4pt;
+}
+
+.subtitle {
+  display: grid;
+  grid-template-columns: 229.8pt 1fr;
+  padding-left: 324.2pt;
+  font-size: 10.9pt;
+  line-height: 12.5pt;
+}
+
+.subtitle p + p {
+  font-size: 9.9pt;
+}
+
+.seller {
+  padding: 2.8pt 10.9pt 0 1.5pt;
+}
+
+.seller p:first-child {
+  display: grid;
+  grid-template-columns: 59.6pt 1fr;
+}
+
+.label {
+  text-decoration: underline 0.75pt;
+  text-underline-offset: 0.75pt;
+}
+
+.seller p + p {
+  min-height: 39.55pt;
+  margin-top: 2.6pt;
+}
+
+.parties {
+  display: grid;
+  grid-template-columns: 289.2pt 1fr;
+  align-items: start;
+}
+
+.parties > div:first-child {
+  padding: 0 10pt 2.9pt 1.5pt;
+}
+
+dl > div {
+  display: grid;
+  grid-template-columns: 119.1pt 1fr;
+}
+
+.dates {
+  line-height: 11.85pt;
+}
+
+.kind {
+  padding-left: 0.4pt;
+}
+
+h2 {
+  font-size: 8.9pt;
+  font-weight: 400;
+}
+
+.dates + h2 {
+  margin: 6.1pt 0 0.5pt;
+}
+
+.bank {
+  padding-top: 1.65pt;
+  line-height: 13.6pt;
+}
+
+.bank dt,
+.offer p:first-child {
+  font-family: Arial, Arimo, sans-serif;
+}
+
+.bank dd {
+  font-weight: 700;
+}
+
+.reference {
+  padding-top: 0.45pt;
+}
+
+.corrected {
+  line-height: 11.35pt;
+}
+
+.corrected + .reference {
+  padding-top: 2pt;
+}
+
+.customer {
+  padding-bottom: 3.7pt;
+}
+
+.customer > * {
+  padding: 0 4pt 0 1.5pt;
+}
+
+.customer h2 {
+  padding-top: 0.67pt;
+  line-height: 10.46pt;
+  border-bottom: 0.75pt solid #000;
+}
+
+.address {
+  min-height: 88.9pt;
+  padding-top: 5.1pt;
+  padding-bottom: 4pt;
+}
+
+.large {
+  font-size: 9.9pt;
+  line-height: 14.9pt;
+}
+
+.address p + .large {
+  margin-top: 4.15pt;
+}
+
+.address .large + .large {
+  margin-top: 0;
+}
+
+.city {
+  display: grid;
+  grid-template-columns: 53.8pt 1fr;
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: 143.7pt 1fr;
+}
+
+.numbers p + p {
+  margin-top: -0.7pt;
+}
+
+.vat-number,
+.email,
+.phone {
+  min-height: 10.5pt;
+}
+
+.vat-number {
+  margin: 4.2pt 0 3.8pt 144.5pt;
+}
+
+.phone {
+  margin-top: 1.6pt;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+.items {
+  width: 567pt;
+}
+
+.items > thead th {
+  padding: 0 0 2.6pt 5pt;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 0.75pt solid #000;
+}
+
+.item td {
+  padding: 0.4pt 0 1.1pt 4pt;
+  text-align: right;
+}
+
+.items .name {
+  padding-right: 0;
+  padding-left: 1.5pt;
+  text-align: left;
+  white-space: pre-wrap;
+}
+
+.item .code {
+  padding-right: 2.8pt;
+}
+
+.item td:nth-child(8) {
+  padding-left: 1pt;
+}
+
+.items > thead th:nth-child(1) {
+  width: 41.1pt;
+}
+
+.items > thead th:nth-child(2) {
+  width: 160pt;
+}
+
+.items > thead th:nth-child(3) {
+  width: 44pt;
+}
+
+.items > thead th:nth-child(4) {
+  width: 59.2pt;
+}
+
+.items > thead th:nth-child(5) {
+  width: 59.6pt;
+}
+
+.items > thead th:nth-child(6) {
+  width: 59.5pt;
+}
+
+.items > thead th:nth-child(7) {
+  width: 31.4pt;
+}
+
+.items > thead th:nth-child(8) {
+  width: 59.3pt;
+}
+
+.item td:nth-child(9) {
+  padding-right: 4.1pt;
+}
+
+.items > thead th:nth-child(9) {
+  padding-right: 2.1pt;
+}
+
+.item,
+.closing,
+.product,
+.offers,
+.signature,
+.advert,
+.stamp,
+.terms {
+  break-inside: avoid;
+}
+
+/* The totals never stand on a page without an item. */
+.closing {
+  break-before: avoid;
+}
+
+.closing > tr > td {
+  padding-top: 8.35pt;
+}
+
+.total {
+  display: grid;
+  grid-template-columns: 90pt 1fr 53pt;
+  padding: 1.1pt 0 0 1.5pt;
+  border-top: 0.75pt solid #000;
+}
+
+.total p + p {
+  text-align: right;
+}
+
+.total p:last-child {
+  padding-left: 6pt;
+  text-align: left;
+}
+
+.sums {
+  display: grid;
+  grid-template-columns: 234.1pt 1fr;
+  align-items: start;
+  min-height: 61.9pt;
+  padding-bottom: 6pt;
+  margin-top: 23.3pt;
+}
+
+.summary > p {
+  padding-left: 4.9pt;
+}
+
+.summary table {
+  width: 229.6pt;
+  margin: 2.3pt 0 0 4.2pt;
+}
+
+.summary :is(th, td) {
+  text-align: right;
+}
+
+.summary th {
+  padding: 0 1.8pt 2.45pt 0;
+  border-bottom: 0.75pt solid #000;
+}
+
+.summary td {
+  padding: 1.8pt 3.2pt 0 4pt;
+}
+
+.summary :is(th, td):first-child {
+  padding-left: 0.2pt;
+  text-align: left;
+}
+
+.summary th:nth-child(1) {
+  width: 60pt;
+}
+
+.summary th:nth-child(2) {
+  width: 100pt;
+}
+
+.summary th:nth-child(2) {
+  padding-right: 4.1pt;
+}
+
+.payable {
+  display: grid;
+  grid-template-columns: max-content 1fr 25.2pt;
+  padding: 0 5pt 0 158.6pt;
+  margin-top: 4.05pt;
+  line-height: 14.2pt;
+}
+
+.payable p:nth-child(3n + 2) {
+  text-align: right;
+}
+
+.payable p:nth-child(3n) {
+  padding-left: 6.8pt;
+  white-space: nowrap;
+}
+
+.paid {
+  min-height: 16pt;
+  padding: 0 5.2pt 0 90pt;
+  font-size: 13.9pt;
+  font-weight: 700;
+  line-height: 16pt;
+  text-align: right;
+}
+
+/* The blocks of the products have less width than the table. */
+.products {
+  width: 564.1pt;
+  margin-top: 15.5pt;
+}
+
+.product {
+  padding: 0.4pt 1.5pt 1.5pt;
+  line-height: 14.2pt;
+  border: solid #000;
+  border-width: 0.75pt 0;
+}
+
+.product + .product {
+  margin-top: 15.55pt;
+}
+
+h3 {
+  padding-left: 0.4pt;
+  margin-bottom: -1.05pt;
+  font-size: 8.9pt;
+  line-height: 10.5pt;
+}
+
+.erasure {
+  display: grid;
+  grid-template-columns: minmax(121.3pt, max-content) 1fr;
+}
+
+.erasure p:first-child {
+  max-width: 300pt;
+  padding-right: 6pt;
+}
+
+.notes {
+  padding: 0 10pt 0 1.5pt;
+  margin-top: 43.35pt;
+  line-height: 14.2pt;
+}
+
+/* Without the blocks of the products, some of their space stays, but never on a page of its own. */
+.items + .notes {
+  margin-top: 73.75pt;
+}
+
+.offers {
+  padding: 0.4pt 1.5pt 0;
+  margin-top: 17.7pt;
+  line-height: 12pt;
+  border-top: 0.75pt dashed #000;
+}
+
+.offers h2 {
+  font-size: 11.9pt;
+  font-weight: 700;
+  line-height: 14pt;
+  text-align: center;
+}
+
+.offers-head {
+  display: flex;
+  justify-content: space-between;
+  padding-right: 1.8pt;
+  margin-top: 1.6pt;
+  line-height: 10.5pt;
+}
+
+.offer {
+  display: grid;
+  grid-template-columns: 1fr 150pt 92.5pt;
+  padding-left: 2.5pt;
+}
+
+.offer p {
+  font-family: 'Arial Italic', 'Arimo Italic', sans-serif;
+  text-align: right;
+}
+
+.offer p:first-child {
+  text-align: left;
+}
+
+.offers-note {
+  min-height: 12pt;
+  padding: 6.5pt 3.8pt 0 0;
+  font-family: 'Times New Roman', Tinos, serif;
+  font-size: 9.9pt;
+  text-align: center;
+}
+
+.signature {
+  width: 209.8pt;
+  margin-top: 95.2pt;
+  border-top: 0.75pt dashed #000;
+}
+
+.items + .signature {
+  margin-top: 125.6pt;
+}
+
+.signature p {
+  padding-top: 0.4pt;
+  font-family: 'Arial Italic', 'Arimo Italic', sans-serif;
+  text-align: center;
+}
+
+.advert {
+  margin-top: 19.7pt;
+}
+
+.offers + .advert {
+  margin-top: 5.9pt;
+}
+
+.advert svg {
+  width: 100%;
+  height: 0.38pt;
+}
+
+.advert-title {
+  display: grid;
+  grid-template-columns: 1fr fit-content(300pt) 1fr;
+  align-items: center;
+  min-height: 7pt;
+  font-size: 5.9pt;
+  line-height: 7pt;
+}
+
+.advert-title p {
+  padding: 0 3.5pt;
+}
+
+.advert-body {
+  display: grid;
+  grid-template-columns: 104.9pt 1fr;
+  min-height: 27.9pt;
+  padding: 0.1pt 0 2.4pt;
+  font-family: 'Arial Italic', 'Arimo Italic', sans-serif;
+  text-align: center;
+}
+
+.advert-body p {
+  font-size: 9pt;
+}
+
+.advert-body img {
+  display: block;
+  width: 104.9pt;
+  height: 17pt;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.advert-body div + div {
+  padding: 2.4pt 115pt 0 0;
+}
+
+.advert u {
+  text-decoration-thickness: 0.72pt;
+  text-underline-offset: 0.75pt;
+}
+
+.stamp {
+  padding-left: 2.9pt;
+  margin-top: 16.5pt;
+}
+
+.stamp img {
+  display: block;
+  width: 150pt;
+  height: 51.9pt;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.signature + .stamp {
+  margin-top: 23pt;
+}
+
+.terms {
+  padding: 1.6pt 10.9pt 0 1.5pt;
+  margin-top: 4.4pt;
+  font-family: 'Arial Italic', 'Arimo Italic', sans-serif;
+}
+
+.terms p {
+  min-height: 12pt;
+}
+
+.terms p:not(:empty) {
+  min-height: 0;
+}
+
+/* On every page. It comes last, so its text does too. */
+footer {
+  position: fixed;
+  right: 0;
+  bottom: 11.6pt;
+  left: 0;
+  display: grid;
+  grid-template-columns: 205.05pt 60pt 1fr;
+  padding-left: 4.95pt;
+}
+
+footer p {
+  min-height: 10.5pt;
+}
+
+footer .mark {
+  width: 10.65pt;
+  height: 10.65pt;
+  padding-left: 1.1pt;
+  margin-top: -2pt;
+  font-size: 6.9pt;
+  line-height: 9.6pt;
+  border: 0.75pt solid #000;
+}
+
+footer .printed {
+  padding-right: 7.9pt;
+  font-size: 9pt;
+  text-align: right;
+}

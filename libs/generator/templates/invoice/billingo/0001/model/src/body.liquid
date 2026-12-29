@@ -74,7 +74,7 @@
           </div>
           <p class="due"><b>TOTAL DUE:</b><span>{{ total }}</span></p>
           <table class="items">
-            <thead>
+            <thead class="cells">
               <tr>
                 <td></td>
                 <th scope="col">DESCRIPTION</th>
@@ -86,7 +86,7 @@
               </tr>
             </thead>
             {%- for item in items %}
-            <tbody{% if item.note != blank %} class="noted"{% endif %}>
+            <tbody class="cells{% if item.note != blank %} noted{% endif %}">
               <tr>
                 <td>{{ forloop.index }}</td>
                 <td>{{ item.description }}</td>
@@ -103,14 +103,22 @@
               {%- endif %}
             </tbody>
             {%- endfor %}
-          </table>
-          <table class="totals">
-            <tbody>
-              <tr><th scope="row">NET TOTAL:</th><td>{{ net }}</td></tr>
-              {%- for group in vatGroups %}
-              <tr><th scope="row">{{ group.name }}</th><td>{{ group.vat }}</td></tr>
-              {%- endfor %}
-              <tr><th scope="row">TOTAL DUE:</th><td>{{ total }}</td></tr>
+            <tbody class="sums">
+              <tr>
+                <td colspan="7">
+                  <div>
+                    <table class="totals">
+                      <tbody>
+                        <tr><th scope="row">NET TOTAL:</th><td>{{ net }}</td></tr>
+                        {%- for group in vatGroups %}
+                        <tr><th scope="row">{{ group.name }}</th><td>{{ group.vat }}</td></tr>
+                        {%- endfor %}
+                        <tr><th scope="row">TOTAL DUE:</th><td>{{ total }}</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </td>
+              </tr>
             </tbody>
           </table>
           {%- if comment.size > 0 or isPaid %}
