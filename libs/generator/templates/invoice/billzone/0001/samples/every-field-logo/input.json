@@ -1,0 +1,53 @@
+{
+  "template": "invoice/billzone/0001",
+  "currency": "EUR",
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABACAIAAAAS6ev4AAABjUlEQVR42u2dwXHDMAwE8cg/neaZIlJampIbyGScmADuTovR1yQXK3koiYTqIqKjSAGCCQQTCCbuKPj98yM+xbuMNcn5/OHrUo2xpJhNTSszliy2hWZ9xhLHltXswlgu5FKOjRjLiFzEsRdjTWLPNzWvVo2xZshF2rwhY3WTKzd+B8ZGwQP5XRes30W5pH7RsTVjGSV9xbE7Y5HubMbDgrf+MAP6auq3vMgne89gRDCCxchnxhDDiGAEP9HxtRHDgk0Zy/HU7h5JEmOZntqtg0liRDCCO+Ff/7m+4F3GNcEdjagJVmDcEfzj3OH76+2vx5FGmprtWxSAYAT/V/CRQf+yeuFIEo/bPTWwg+niCuYKRjCCmUUzi+Y+mPtgnmTxqBLB0oJ5m6TMyPvgcEZWdIQzIhjBevysqkQwgl8TfLGzwYSRvUnhjOwuDGdkf3A4Izv8wxmp0RHOSJWdcEbqZIUzUukunJFaleGMVJsNZ6RedDgjFd/DGflmQzgjX10JZ+S7SeGBYAQTCCZk4wGh+lAqeREZqwAAAABJRU5ErkJggg==",
+  "sellerName": "Saddle & Spoke Ltd.",
+  "sellerAddress": "00063 Sample City,\n63 Example Street",
+  "sellerWebsite": "spoke.example.com",
+  "sellerTaxNumber": "00000063-0-00",
+  "sellerEuVatNumber": "EX00000063",
+  "paymentMethod": "CARD",
+  "bankName": "Example Bank",
+  "bankAccount": "00000000-00000063",
+  "iban": "EX00 0000 0000 0000 0063",
+  "swiftCode": "EXAMPLE0",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerAddress": "00200 Test Springs\n200 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "customerEuVatNumber": "EX00000200",
+  "partnerCode": "P-0417",
+  "invoiceNumber": "SP-2027-071",
+  "issueDate": "2027-05-04",
+  "fulfilmentDate": "2027-04-28",
+  "dueDate": "2027-05-25",
+  "items": [
+    {
+      "description": "Wheel truing",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "18.375",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Repair manual",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "36.4",
+      "vatRate": "5",
+      "vatCode": "K2"
+    },
+    {
+      "description": "Workshop hire by the hour, including the use of all tools",
+      "quantity": "2.5",
+      "unit": "Hour",
+      "unitCost": "42.6",
+      "vatRate": "20",
+      "vatCode": "K1"
+    }
+  ],
+  "comment": "The workshop is closed on Mondays.\n\nPark in the yard behind the workshop.",
+  "serviceName": "billing.example.com",
+  "serviceVersion": "7.0.3"
+}

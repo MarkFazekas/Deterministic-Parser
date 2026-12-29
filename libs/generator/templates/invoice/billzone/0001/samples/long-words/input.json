@@ -1,0 +1,37 @@
+{
+  "template": "invoice/billzone/0001",
+  "currency": "EUR",
+  "sellerName": "SaddleAndSpokeSaddleAndSpokeSaddleAndSpoke",
+  "sellerAddress": "SampleTownshipSampleTownshipSampleTownshipSampleTownshipSampleTownshipSampleTownship,\n63 Example Street",
+  "sellerWebsite": "spoke-spoke-spoke-spoke-spoke-spoke-spoke-spoke.example.com",
+  "sellerTaxNumber": "000000000000000000000000000000000000000000000000000000000000",
+  "paymentMethod": "CARD",
+  "bankName": "ExampleBankExampleBankExampleBankExampleBank",
+  "bankAccount": "0000000000000000000000000000000000000000000000000000000000000000000000",
+  "customerName": "NorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfield",
+  "customerAddress": "PlaceholderLanePlaceholderLanePlaceholderLanePlaceholderLanePlaceholderLanePlaceholderLanePlaceholderLanePlaceholderLane",
+  "customerTaxNumber": "0000000000000000000000000000000000000000",
+  "partnerCode": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+  "invoiceNumber": "SP2027SP2027SP2027SP2027SP2027SP2027SP2027SP2027SP2027",
+  "issueDate": "2027-08-02",
+  "items": [
+    {
+      "description": "UnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+      "quantity": "999999.999999",
+      "unit": "KilometreHoursKilometreHours",
+      "unitCost": "987654321.123456",
+      "vatRate": "999.999999",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Horn",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "9.35",
+      "vatRate": "20",
+      "vatCode": "K1"
+    }
+  ],
+  "comment": "RingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRing",
+  "serviceName": "billing.example.com"
+}

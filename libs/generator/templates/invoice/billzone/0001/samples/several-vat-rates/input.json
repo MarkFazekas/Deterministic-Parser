@@ -1,0 +1,59 @@
+{
+  "template": "invoice/billzone/0001",
+  "currency": "HUF",
+  "sellerName": "Saddle & Spoke Ltd.",
+  "sellerAddress": "00063 Sample City,\n63 Example Street",
+  "sellerWebsite": "spoke.example.com",
+  "sellerTaxNumber": "00000063-0-00",
+  "sellerEuVatNumber": "EX00000063",
+  "paymentMethod": "CARD",
+  "bankName": "Example Bank",
+  "bankAccount": "00000000-00000063",
+  "iban": "EX00 0000 0000 0000 0063",
+  "swiftCode": "EXAMPLE0",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerAddress": "00200 Test Springs\n200 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "customerEuVatNumber": "EX00000200",
+  "partnerCode": "P-0417",
+  "invoiceNumber": "SP-2027-084",
+  "issueDate": "2027-06-15",
+  "fulfilmentDate": "2027-06-15",
+  "dueDate": "2027-07-06",
+  "items": [
+    {
+      "description": "Tandem rental",
+      "quantity": "3",
+      "unit": "Day",
+      "unitCost": "8640.55",
+      "vatRate": "20",
+      "vatCode": "K1"
+    },
+    {
+      "description": "Route map",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "1475.25",
+      "vatRate": "5",
+      "vatCode": "K2"
+    },
+    {
+      "description": "Travel insurance",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "3280",
+      "vatRate": "0",
+      "vatCode": "K3"
+    },
+    {
+      "description": "Child seat",
+      "quantity": "3",
+      "unit": "Day",
+      "unitCost": "965.35",
+      "vatRate": "20",
+      "vatCode": "K1"
+    }
+  ],
+  "serviceName": "billing.example.com",
+  "serviceVersion": "7.0.3"
+}

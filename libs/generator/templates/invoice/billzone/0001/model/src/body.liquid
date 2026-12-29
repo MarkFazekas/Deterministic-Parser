@@ -1,0 +1,179 @@
+<main>
+  <header>
+    <div>
+      <h1>Invoice <small>/ e-Invoice</small></h1>
+      {%- if logo != blank %}
+      <img src="{{ logo }}" alt="Logo">
+      {%- endif %}
+    </div>
+    <div class="seller">
+      <h2>Issuer <small>/ Seller</small></h2>
+      {%- if sellerName != blank %}
+      <p class="name">{{ sellerName }}</p>
+      {%- endif %}
+      {%- if sellerAddress != blank %}
+      <p class="address">{{ sellerAddress }}</p>
+      {%- endif %}
+      {%- if sellerWebsite != blank %}
+      <p>{{ sellerWebsite }}</p>
+      {%- endif %}
+      {%- if sellerTaxNumber != blank %}
+      <p>{{ sellerTaxNumber }}</p>
+      {%- endif %}
+      {%- if sellerEuVatNumber != blank %}
+      <p>{{ sellerEuVatNumber }}</p>
+      {%- endif %}
+      {%- if payment != blank or bankAccount != blank or iban != blank or swiftCode != blank %}
+      <div class="payment">
+        <h3>Payment Information <small>/ Details of payment</small></h3>
+        {%- if payment != blank %}
+        <p>{{ payment }}</p>
+        {%- endif %}
+        {%- if bankAccount != blank %}
+        <p>{{ bankAccount }}</p>
+        {%- endif %}
+        {%- if iban != blank %}
+        <p>{{ iban }}</p>
+        {%- endif %}
+        {%- if swiftCode != blank %}
+        <p>{{ swiftCode }}</p>
+        {%- endif %}
+      </div>
+      {%- endif %}
+    </div>
+  </header>
+  <div class="details">
+    <section>
+      <h2>Customer <small>/ Buyer</small></h2>
+      {%- if customerName != blank %}
+      <p class="name">{{ customerName }}</p>
+      {%- endif %}
+      {%- if customerAddress != blank %}
+      <p>{{ customerAddress }}</p>
+      {%- endif %}
+      <dl>
+        {%- if customerTaxNumber != blank %}
+        <div><dt>VAT registration No. / Group identification No. <small>/ Tax number / Group number</small></dt><dd>{{ customerTaxNumber }}</dd></div>
+        {%- endif %}
+        {%- if customerEuVatNumber != blank %}
+        <div><dt>EU VAT number <small>/ Community tax ID</small></dt><dd>{{ customerEuVatNumber }}</dd></div>
+        {%- endif %}
+        {%- if partnerCode != blank %}
+        <div><dt>Partner code <small>/ Buyer code</small></dt><dd>{{ partnerCode }}</dd></div>
+        {%- endif %}
+      </dl>
+    </section>
+    <section>
+      <dl>
+        {%- if invoiceNumber != blank %}
+        <div><dt>Invoice No. <small>/ Document no.</small></dt><dd>{{ invoiceNumber }}</dd></div>
+        {%- endif %}
+        {%- if issueDate != blank %}
+        <div><dt>Invoice date <small>/ Issued on</small></dt><dd>{{ issueDate }}</dd></div>
+        {%- endif %}
+        {%- if fulfilmentDate != blank %}
+        <div><dt>Delivery date <small>/ Date of fulfilment</small></dt><dd>{{ fulfilmentDate }}</dd></div>
+        {%- endif %}
+        {%- if dueDate != blank %}
+        <div><dt>Payment due <small>/ Payment deadline</small></dt><dd>{{ dueDate }}</dd></div>
+        {%- endif %}
+      </dl>
+    </section>
+  </div>
+  <div class="box">
+    <table class="items">
+      <thead>
+        <tr>
+          <th scope="col">Description <small>Item name</small></th>
+          <th scope="col">Quantity <small>How many</small></th>
+          <th scope="col">UOM <small>Quantity unit</small></th>
+          <th scope="col">Unit price <small>Net unit price</small> ({{ currency }})</th>
+          <th scope="col">Amount <small>Net value</small> ({{ currency }})</th>
+          <th scope="col">VAT <small>Tax</small></th>
+          <th scope="col">VAT amount <small>Tax value</small> ({{ currency }})</th>
+          <th scope="col">Gross amount <small>Gross value</small> ({{ currency }})</th>
+        </tr>
+        <tr class="line" aria-hidden="true">
+          <td colspan="8"></td>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for item in items %}
+        <tr>
+          <td>{{ item.description }}</td>
+          <td><span>{{ item.quantity }}</span></td>
+          <td><span>{{ item.unit }}</span></td>
+          <td><span>{{ item.unitCost }}</span></td>
+          <td><span>{{ item.net }}</span></td>
+          <td><span>{{ item.vatRate }}</span></td>
+          <td><span>{{ item.vat }}</span></td>
+          <td><span>{{ item.gross }}</span></td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    {%- if comment.size > 0 %}
+    <div class="comment">
+      {%- for line in comment %}
+      <p>{{ line }}</p>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+  <div class="summary">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">VAT rate <small>Tax rate</small></th>
+          <th scope="col">VAT basis <small>Tax basis</small> ({{ currency }})</th>
+          <th scope="col">VAT amount <small>Tax value</small> ({{ currency }})</th>
+          <th scope="col">Gross amount <small>Invoice value</small> ({{ currency }})</th>
+        </tr>
+        <tr class="line" aria-hidden="true">
+          <td colspan="4"></td>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for group in vatGroups %}
+        <tr>
+          <td>{{ group.vatRate }}</td>
+          <td>{{ group.net }}</td>
+          <td>{{ group.vat }}</td>
+          <td>{{ group.gross }}</td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+      <tfoot>
+        <tr class="line" aria-hidden="true">
+          <td colspan="4"></td>
+        </tr>
+        <tr>
+          <th scope="row">Sum <small>/ Altogether</small></th>
+          <td>{{ sum.net }}</td>
+          <td>{{ sum.vat }}</td>
+          <td>{{ sum.gross }}</td>
+        </tr>
+      </tfoot>
+    </table>
+    <dl class="total">
+      <dt>Invoice total <small>/ Final amount payable</small></dt>
+      <dd>{{ total }}</dd>
+    </dl>
+  </div>
+</main>
+<footer>
+  <div class="service">
+    {%- if serviceName != blank %}
+    <p>Service provider <small>/ Contractor</small> {{ serviceName }}</p>
+    {%- endif %}
+    <p class="issuer">Issuer <small>/ Seller</small></p>
+    {%- if serviceVersion != blank %}
+    <p class="version"><small>{{ serviceVersion }}</small></p>
+    {%- endif %}
+  </div>
+  <div class="contact">
+    {%- for line in footerLines %}
+    <p>{{ line }}</p>
+    {%- endfor %}
+  </div>
+</footer>
