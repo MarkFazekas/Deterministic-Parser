@@ -48,6 +48,7 @@ def test_missing_cancelled_invoice_is_a_warning() -> None:
         ({"seller": ("Kites Test Ltd", "Tax number: 31 VAT ID XX31")}, "31 VAT ID XX31"),
         ({"seller": ("Kites Test Ltd", "VAT ID XX31 Phone: 77")}, "XX31 Phone: 77"),
         ({"buyer": ("Kim", "VAT ID: ZZ31 Phone: 77")}, "ZZ31 Phone: 77"),
+        ({"buyer": ("Kim", "Hut.VAT ID 17")}, "Hut.VAT ID 17"),
         ({"number": "KITE-0031 Offer: 77"}, "KITE-0031 Offer: 77"),
         ({"number": "KITE-0031 Customer ID: 77"}, "KITE-0031 Customer ID: 77"),
         ({"customer": ("Customer ID: 5 Phone: 77",)}, "5 Phone: 77"),
@@ -117,3 +118,11 @@ def test_other_total_on_the_payment_page_is_a_leftover(paid: str) -> None:
     invoice = replace(SHARED_SIGN, payment_right=(("Total:", paid),))
 
     assert list_leftovers(invoice) == [paid]
+
+
+def test_unknown_label_in_an_address_is_a_warning() -> None:
+    changed = vary(buyer=("Kim Placeholder", "Phone: 77", "VAT ID: ZZ31"))
+    fields = read_fields(changed)
+
+    assert (fields["buyer"], fields["buyer_vat_id"]) == ("Kim Placeholder\nPhone: 77", "ZZ31")
+    assert list_warnings(changed) == ["labelled_line_in_text"]

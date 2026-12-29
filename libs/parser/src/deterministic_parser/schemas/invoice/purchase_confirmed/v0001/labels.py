@@ -3,6 +3,7 @@
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schema import Label
+from deterministic_parser.schemas.free_text import read_free_text
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -38,16 +39,20 @@ UNKNOWN_LABEL = r"(?<![0-9])(?<![cC]/[oO]):(?=\s|$)"
 
 def has_label(line: Text) -> bool:
     """Tells whether a line of a free text has a known label of the layout, so that it may not be a part of the text."""
-    # A stray digit in front of a label, as in "5Tax #:", does not hide it.
-    text = line.text
-    has_wording = any(wording in text for wording in CLEAR_WORDINGS)
-    return has_wording or any(_starts_with(line, label) for label in LABELS)
+    starts = any(_starts_with(line, label) for label in LABELS)
+    return starts or _has_wording(line)
 
 
-def has_label_inside(line: Text) -> bool:
-    """Tells whether a line of a name or an address has a known label of the layout anywhere."""
-    is_inside = any(line.find_words(label, any_case=True) for label in BLOCK_LABELS)
-    return is_inside or has_label(line) or line.search(WORD_LABEL) is not None
+def read_block(document: Document, name: str, lines: Sequence[Text]) -> bool:
+    """Reads a name or an address, and tells whether it is read.
+
+    The columns stand close to each other, so the label of the next one may have come into a line, as in "Sam Date 5".
+    Therefore a usual word with a digit counts in the middle of a line too, which it does not in `read_free_text`.
+    """
+    has_word = any(line.search(WORD_LABEL) for line in lines)
+    if has_word or any(map(_has_wording, lines)):
+        return False
+    return read_free_text(document, name, lines, clear=BLOCK_LABELS)
 
 
 def has_any_label(line: Text) -> bool:
@@ -63,12 +68,9 @@ def is_number(lines: Sequence[Text]) -> bool:
     return has_digit and " " not in text and not any(map(has_any_label, lines))
 
 
-def warn_about_labels(document: Document, *lines: Text) -> None:
-    """Warns about the lines of a free text that have an unknown label, such as "VAT ID: 5"."""
-    for line in lines:
-        if line.search(UNKNOWN_LABEL):
-            message = f'"{line.text}" looks like a label with a value. It is returned as a part of the text around it.'
-            document.warn("labelled_line_in_text", message, line)
+def _has_wording(line: Text) -> bool:
+    """Tells whether a line has a clear label, also behind a stray digit or word, as in "5Tax #:" and "HutTax #:"."""
+    return any(wording in line.text for wording in CLEAR_WORDINGS)
 
 
 def _starts_with(line: Text, label: Label) -> bool:

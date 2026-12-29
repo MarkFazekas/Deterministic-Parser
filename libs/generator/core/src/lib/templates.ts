@@ -13,6 +13,7 @@ import { thrivecart0001 } from '@generator/invoice-thrivecart-0001-model';
 import { transactionDetails0001 } from '@generator/invoice-transaction-details-0001-model';
 import { wiseClassic0001 } from '@generator/invoice-wise-classic-0001-model';
 import { wiseWeb0001 } from '@generator/invoice-wise-web-0001-model';
+import { woocommerce0001 } from '@generator/invoice-woocommerce-0001-model';
 import type { Template } from '@generator/shared';
 import { cardPayment0001 } from '@generator/transaction-statement-card-payment-0001-model';
 
@@ -33,5 +34,6 @@ export const templates: readonly Template[] = [
   transactionDetails0001,
   wiseClassic0001,
   wiseWeb0001,
+  woocommerce0001,
   cardPayment0001,
 ];

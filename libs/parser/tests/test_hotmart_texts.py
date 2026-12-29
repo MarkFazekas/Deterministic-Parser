@@ -60,6 +60,8 @@ def test_long_small_print() -> None:
         (vary(seller=("Maple", "VAT# QQ1", "More")), ["Maple", "VAT# QQ1", "More"]),
         (vary(seller=("Maple", "VAT# QQ1", "VAT# QQ2")), ["Maple", "VAT# QQ1", "VAT# QQ2"]),
         (vary(seller=("Maple", "VAT#")), ["Maple", "VAT#"]),
+        (vary(seller=("Maple", "Hut.issue date 17")), ["Maple", "Hut.issue date 17"]),
+        (vary(seller=("Maple", "Hut.VAT# 17")), ["Maple", "Hut.VAT# 17"]),
         (vary(seller=("Maple", "8 Lane       Paid")), ["Paid"]),
         (vary(buyer=("Sam", "VAT Nowhere 5")), ["Sam", "VAT Nowhere 5"]),
         (vary(buyer=("Sam", "VAT ST 5")), ["Sam", "VAT ST 5"]),
@@ -162,8 +164,10 @@ def test_unclear_label_of_the_buyer(above: tuple[str, ...], line: str) -> None:
         ("seller", "Tax ID: 55"),
         ("seller", "Phone:555"),
         ("seller", "VAT ID: 5"),
+        ("seller", "2nd Tax ID: 5"),
         ("buyer", "Tax ID: 55"),
         ("buyer", "SHIP TO: Bob"),
+        ("buyer", "Hut Ltd. (Tax number: 5)"),
     ],
 )
 def test_unknown_label_in_an_address_is_a_warning(name: str, line: str) -> None:

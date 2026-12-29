@@ -3,8 +3,14 @@
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.free_text import read_free_text, warn_about_labels
 from deterministic_parser.schemas.invoice.stripe.v0001.frame import LINE, SAME_DISTANCE, squash
-from deterministic_parser.schemas.invoice.stripe.v0001.labelled_lines import is_label, looks_labelled, warn_about
+from deterministic_parser.schemas.invoice.stripe.v0001.labelled_lines import (
+    is_label,
+    starts_with_label,
+    warn_about,
+)
+from deterministic_parser.schemas.invoice.stripe.v0001.labels import LABELS, TAX_RATE, USUAL_IN_TEXTS
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -27,9 +33,12 @@ TAG_DISTANCES = (1.5, 1.67, 1.83)
 BLOCK_DISTANCES = (1.7, 2.1)
 # Such as "EX VAT 5": a country and the kind of the number in capitals, and a word with a digit. Without an
 # address, a tax number stands where the address would be.
-TAX_ID = r"^[A-Z]{2}(?: [A-Z]+)+ [^ ]*[0-9][^ ]*$"
+TAX_ID = r"^[A-Z]{2}(?: [A-Z]+)+ [^ :]*[0-9][^ :]*$"
+# Such as "Tax ID: 5", with no word behind it, but not "Tax: 5".
+LABELLED_TAX_ID = r"^(?!(?i:tax)\s*:)[^:]*\b(?i:tax|vat)\b[^:]*:[^:a-z]*$"
 # The space on the right of a column.
 SPACE_BETWEEN = 1
+OTHER_LABELS = tuple(label for label in LABELS if label != TAX_RATE)
 # The name, the address and the tax numbers.
 BLOCK_COUNT = 3
 
@@ -47,14 +56,17 @@ class Seller(NamedTuple):
 def read_seller(document: Document, finder: SellerFinder, brand: str) -> None:
     """Reads the seller, if every line is at its place."""
     seller = finder.find()
-    if seller is None or any(map(is_label, finder.lines)):
+    if seller is None:
         return
     lines = seller.name_and_address
-    document.data.read("seller", *lines)
+    others = (*seller.tag, *seller.tax_ids)
+    has_label = any(map(is_label, others))
+    if has_label or not read_free_text(document, "seller", lines, clear=(), usual=USUAL_IN_TEXTS):
+        return
     document.data.read("seller_handle", *seller.tag)
     document.data.read("seller_tax_ids", *seller.tax_ids)
-    warn_about(document, filter(looks_labelled, lines))
     warn_about(document, filter(_is_tax_id, lines))
+    _warn_about_tax_ids(document, seller.tax_ids)
     length = seller.name_length or _find_brand(lines, brand)
     if length:
         name = [line.text for line in lines[:length]]
@@ -73,11 +85,6 @@ class SellerFinder:
         self._frame = frame
         self._column = column
         self._has_name_gap = has_name_gap
-
-    @property
-    def lines(self) -> Lines:
-        """All lines of the column."""
-        return self._column.lines
 
     def find(self) -> Seller | None:
         """Returns the parts, or nothing if a line is not at its place."""
@@ -160,8 +167,21 @@ class SellerFinder:
         return (name, (tag,)) if narrowest <= gap <= widest else (line, ())
 
 
+def _warn_about_tax_ids(document: Document, lines: Lines) -> None:
+    """Warns about each line that may be something else, such as "Total excluding tax: 5"."""
+    others = [line for line in lines if not _is_labelled_tax_id(line)]
+    known = [line for line in others if starts_with_label(line)]
+    warn_about(document, known)
+    warn_about_labels(document, [line for line in others if line not in known], USUAL_IN_TEXTS)
+
+
+def _is_labelled_tax_id(line: Text) -> bool:
+    """Tells whether a line is like "Tax ID: 5". It may start with the label "Tax", but with no other one."""
+    return line.search(LABELLED_TAX_ID) is not None and not starts_with_label(line, OTHER_LABELS)
+
+
 def _is_tax_id(line: Text) -> bool:
-    return not looks_labelled(line) and line.search(TAX_ID) is not None
+    return line.search(TAX_ID) is not None
 
 
 def _join(blocks: Sequence[Lines], tag: Lines, name_length: int | None) -> Seller | None:

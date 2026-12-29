@@ -3,8 +3,9 @@
 from itertools import pairwise
 from typing import TYPE_CHECKING
 
+from deterministic_parser.schemas.free_text import read_free_text
 from deterministic_parser.schemas.invoice.teachable.v0001.flow import count_breaks, find_first, find_start, is_broken
-from deterministic_parser.schemas.invoice.teachable.v0001.labels import TAX_ID, has_known_label, has_label, is_labelled
+from deterministic_parser.schemas.invoice.teachable.v0001.labels import TAX_ID, TOP_LABELS, has_label
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -32,7 +33,7 @@ def read_contact(document: Document, frame: Frame, lines: Sequence[Text]) -> Non
 def read_party(document: Document, frame: Frame, name: str, lines: Sequence[Text]) -> None:
     """Reads an address, whose lines have no labels, and the tax ID, which is always the last."""
     start = find_first(lines, TAX_ID)
-    if not read_address(document, name, lines[:start]):
+    if not read_free_text(document, name, lines[:start], clear=TOP_LABELS):
         return
     last = lines[start:]
     label = find_start(last[0], TAX_ID) if last else None
@@ -47,17 +48,6 @@ def read_party(document: Document, frame: Frame, name: str, lines: Sequence[Text
     if is_certain and not has_label(printed):
         document.label(label, TAX_ID)
         document.data.read(f"{name}_tax_id", *printed)
-
-
-def read_address(document: Document, name: str, lines: Sequence[Text]) -> bool:
-    """Reads an address, unless a line has a known label. It is free text, so a line may have a label of its own."""
-    if any(map(has_known_label, lines)):
-        return False
-    document.data.read(name, *lines)
-    for line in filter(is_labelled, lines):
-        message = f'"{line.text}" looks like a label with a value. It is returned as a part of the text around it.'
-        document.warn("labelled_line_in_text", message, line)
-    return True
 
 
 def _is_email(lines: Sequence[Text], end: float) -> bool:

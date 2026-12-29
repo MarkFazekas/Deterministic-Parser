@@ -2,12 +2,13 @@
 
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.free_text import read_free_text
 from deterministic_parser.schemas.invoice.exotic_india.v0001.frame import SPACED_EDGE, USUAL_SIZE
 from deterministic_parser.schemas.invoice.exotic_india.v0001.labels import (
     BILLING,
+    CLEAR_LABELS,
     EXPORTER,
     claim_label,
-    read_free_text,
 )
 
 if TYPE_CHECKING:
@@ -60,9 +61,9 @@ def find_addresses(frame: Frame, above: Text, lines: Sequence[Text]) -> Addresse
 def read_addresses(document: Document, addresses: Addresses, *, is_foreign: bool) -> None:
     """Reads each address whose label is clear."""
     if claim_label(document, addresses.exporter_label, EXPORTER, is_foreign=is_foreign):
-        read_free_text(document, "exporter_address", addresses.exporter)
+        read_free_text(document, "exporter_address", addresses.exporter, clear=CLEAR_LABELS)
     if claim_label(document, addresses.billing_label, BILLING, is_foreign=is_foreign):
-        read_free_text(document, "billing_address", addresses.billing)
+        read_free_text(document, "billing_address", addresses.billing, clear=CLEAR_LABELS)
 
 
 def _has_labels(frame: Frame, line: Text) -> bool:

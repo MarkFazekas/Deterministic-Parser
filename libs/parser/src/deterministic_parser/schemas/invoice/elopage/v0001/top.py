@@ -3,6 +3,7 @@
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.free_text import read_free_text
 from deterministic_parser.schemas.invoice.elopage.v0001 import labels
 from deterministic_parser.schemas.invoice.elopage.v0001.frame import (
     LARGE,
@@ -14,7 +15,7 @@ from deterministic_parser.schemas.invoice.elopage.v0001.frame import (
     Zone,
     follows,
 )
-from deterministic_parser.schemas.invoice.elopage.v0001.reader import has_label, is_value, split_known
+from deterministic_parser.schemas.invoice.elopage.v0001.reader import is_value, split_known
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
@@ -132,11 +133,12 @@ def _read_party(reader: Reader, lines: Sequence[Text], party: Party) -> None:
     numbered = enumerate(lines[1:], start=1)
     starts = [place for place, line in numbered if _split_tax(line, party)]
     address = lines[: starts[0]] if starts else lines
-    # A label inside a line means that something else stands beside it.
-    clear = [line for line in address if not has_label(line, *labels.INLINE_LABELS)]
-    reader.document.data.read(party.name, *clear)
-    if reader.is_foreign and not starts:
+    if reader.is_foreign:
+        # No label is known, so there is one warning for the whole text instead of one for each line.
+        reader.document.data.read(party.name, *address)
         _warn_about_labels(reader, lines[0], party)
+    else:
+        read_free_text(reader.document, party.name, address, clear=labels.INLINE_LABELS)
     waiting = list(party.known)
     for start, stop in pairwise((*starts, len(lines))):
         block = Block(lines[start:stop])
