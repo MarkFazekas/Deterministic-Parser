@@ -80,7 +80,7 @@ describe('input', () => {
   });
 
   it('refuses a rate or a tax beside a code, and the meaning of a missing code', () => {
-    const items = [{ vatCode: 'ABR', vatRate: '20', vat: '5' }, { vatCodeName: 'Taxed abroad' }];
+    const items = [{ vatCode: 'ABR', vatRate: '20', vat: '5' }, { vatCodeName: 'Arbour relief' }];
 
     expect(problems({ items })).toStrictEqual([
       'items.0.vatRate: Must be left out when the item has a vatCode',
@@ -140,13 +140,13 @@ describe('amounts', () => {
 
   it('adds the tax up by rate, from high to low, and then by the meaning of the code', () => {
     const items = [
-      { unitCost: '100', vatCode: 'ABR', vatCodeName: 'Taxed abroad' },
+      { unitCost: '100', vatCode: 'ABR', vatCodeName: 'Arbour relief' },
       { unitCost: '100', vatRate: '5' },
       { unitCost: '100', vatCode: 'OUT' },
       { unitCost: '100', vatRate: '20' },
       { unitCost: '100', vatRate: '5.0' },
       { unitCost: '100' },
-      { unitCost: '100', vatCode: 'AB', vatCodeName: 'Taxed abroad' },
+      { unitCost: '100', vatCode: 'AB', vatCodeName: 'Arbour relief' },
     ];
 
     expect(present({ items })).toMatchObject({
@@ -155,7 +155,7 @@ describe('amounts', () => {
           { name: 'VAT 20 %:', vat: '20' },
           { name: 'VAT   5 %:', vat: '10' },
           { name: 'VAT   0 %:', vat: '0' },
-          { name: 'Taxed abroad:', vat: '0' },
+          { name: 'Arbour relief:', vat: '0' },
           { name: 'OUT:', vat: '0' },
         ],
       },

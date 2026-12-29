@@ -1,6 +1,7 @@
 import Big from 'big.js';
 import { describe, expect, it } from 'vitest';
 
+import { currencyDecimals } from '../index';
 import { formatDate, formatFixed, formatNumber } from '../model';
 
 describe('numbers', () => {
@@ -13,6 +14,15 @@ describe('numbers', () => {
   ])('prints $value without trailing zeros or with two decimals', ({ value, plain, fixed }) => {
     expect(formatNumber(new Big(value))).toBe(plain);
     expect(formatFixed(new Big(value), 2)).toBe(fixed);
+  });
+
+  it.each([
+    { currency: 'JPY', value: '1234.5', printed: '1,235' },
+    { currency: 'EUR', value: '1234.565', printed: '1,234.57' },
+    { currency: 'KWD', value: '1234.5', printed: '1,234.500' },
+    { currency: 'KWD', value: '-0.0005', printed: '-0.001' },
+  ] as const)('prints $value with the decimals of $currency', ({ currency, value, printed }) => {
+    expect(formatFixed(new Big(value), currencyDecimals[currency])).toBe(printed);
   });
 });
 

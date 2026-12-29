@@ -1,0 +1,25 @@
+# The name of the template, which is that of the service
+Billingo
+
+# The English labels of the design
+COMPANY REGISTRATION NUMBER
+EU VAT ID
+# The same label beside the ones around it
+VAT EU
+NUMBER EU
+BANK ACCOUNT NO.
+FULFILLMENT DATE
+NET UNIT PRICE
+NET LINE TOTAL
+GROSS LINE TOTAL
+NET TOTAL
+
+# From the licence of its fonts
+in the United States and/or other countries
+
+# Its fonts
+file eca3279cdd476a419943f3c9a5b3e576ceb5a0666e8fc22cf9e8f56168d09f4d Glegoo Bold 2.0.1, SIL Open Font License
+file a9d3703e779f4a8ca053bce2ba16d8ab2882b20e89c47926ae570241266c2d76 Invoice Sans Bold, from Source Sans Pro 2.045, SIL Open Font License
+file caf7656d2723c6f6f20f8958c4cfa2064219bd85e5ab943dc8a5a337e6e6f065 Invoice Sans Italic, from Source Sans Pro 1.095, SIL Open Font License
+file 0788e3a55ee9847ecc3730f8097e87fe12bc1b80a41d01cc7efc78085a0daf37 Invoice Sans Light, from Source Sans Pro 2.045, SIL Open Font License
+file 522e4414be038b8e9b2b895ada3d11d245893f29916f334a9f081ea1a8109cd0 Invoice Sans Regular, from Source Sans Pro 2.045, SIL Open Font License

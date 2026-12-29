@@ -3,6 +3,8 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import type { ReadonlyFieldTree } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
 
+import { focusField } from '../find-field';
+
 /** An important field that is still empty, or a list or group without any value. */
 interface EmptyField {
   readonly label: string;
@@ -38,6 +40,6 @@ export class OpenPoints {
   protected readonly wrongCount = computed(() => this.wrong().length);
 
   protected focusFirstWrong(): void {
-    this.wrong()[0]?.fieldTree().focusBoundControl();
+    focusField(this.wrong()[0]?.fieldTree);
   }
 }

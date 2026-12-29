@@ -52,5 +52,18 @@ export function listErrors(form: ReadonlyFieldTree<unknown>): readonly FieldPath
 
 /** Leads to the first field of a form whose value needs correction. */
 export function focusFirstError(form: ReadonlyFieldTree<unknown>): void {
-  form().errorSummary()[0]?.fieldTree().focusBoundControl();
+  focusField(form().errorSummary()[0]?.fieldTree);
+}
+
+/** Puts the focus into the control of a field, if there is one. */
+export function focusField(field: ReadonlyFieldTree<unknown> | undefined): void {
+  if (field === undefined) {
+    return;
+  }
+  field().focusBoundControl();
+  // Angular focuses the element around a Material checkbox, which cannot have the focus itself.
+  const [binding] = field().formFieldBindings();
+  if (binding?.element.contains(document.activeElement) === false) {
+    binding.element.querySelector<HTMLInputElement>(':scope input')?.focus();
+  }
 }
