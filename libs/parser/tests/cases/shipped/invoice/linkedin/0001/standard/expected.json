@@ -1,0 +1,64 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "linkedin",
+    "version": "0001"
+  },
+  "data": {
+    "effective_date": "2027-03-09",
+    "transaction_id": "P0000020417",
+    "invoice_number": "400000020417",
+    "buyer_email": "casey.example.accounts@example.com",
+    "currency": "EUR",
+    "amount": "51.20",
+    "transaction_date": "2027-03-17",
+    "billing_frequency": "Quarterly",
+    "payment_method": "VISA ****0000",
+    "seller_name": "Brightwater Networks Ltd.",
+    "seller_address": "14 Example Street, Sample City, Sampleland",
+    "seller_vat_number": "EX000000014",
+    "buyer": "Casey Example\n00200, Exampleland",
+    "buyer_vat_number": "EX000000200",
+    "buyer_details": "Northfield Test Industries Inc., accounts office, 200\nSample Avenue, Test Springs, tax number\nEX000000200",
+    "items": [
+      {
+        "name": "Design Library",
+        "details": "March 9 to June 8, 2027",
+        "rate": "64.00",
+        "quantity": "1",
+        "price": "64.00"
+      }
+    ],
+    "discount_name": "Welcome discount, 20%",
+    "discount": "-12.80",
+    "subtotal": "51.20",
+    "tax_rate": "0",
+    "tax": "0.00",
+    "total": "51.20",
+    "amount_paid": "51.20",
+    "balance": "0.00"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 2\nPage 2 of 2"
+    },
+    {
+      "name": "note",
+      "text": "This plan goes on by itself. On June 9, 2027 we charge EUR64.00 without tax to the same card, and then again at the start of every new period. If\nyou no longer need it, open the billing page of your account at least one day earlier and turn the automatic payment off. Everything that you\nsaved stays readable for ninety days."
+    },
+    {
+      "name": "note",
+      "text": "Prices are subject to change."
+    },
+    {
+      "name": "note",
+      "text": "You may be required to account for VAT under the reverse charge procedure according to the local VAT rules in your country."
+    },
+    {
+      "name": "note",
+      "text": "Something looks wrong? Write to accounts@brightwater.example.com and name the number of this invoice."
+    }
+  ]
+}

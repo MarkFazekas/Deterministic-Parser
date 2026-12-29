@@ -1,0 +1,217 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "linkedin",
+    "version": "0001"
+  },
+  "data": {
+    "effective_date": "2027-07-14",
+    "transaction_id": "P0000020422",
+    "invoice_number": "400000020422",
+    "buyer_email": "casey.example.accounts@example.com",
+    "currency": "EUR",
+    "amount": "1276.40",
+    "transaction_date": "2027-07-20",
+    "billing_frequency": "Quarterly",
+    "payment_method": "VISA ****0000",
+    "seller_name": "Brightwater Networks Ltd.",
+    "seller_address": "14 Example Street, Sample City, Sampleland",
+    "seller_vat_number": "EX000000014",
+    "buyer": "Casey Example\n00200, Exampleland",
+    "buyer_vat_number": "EX000000200",
+    "buyer_details": "Northfield Test Industries Inc., accounts office, 200\nSample Avenue, Test Springs, tax number\nEX000000200",
+    "items": [
+      {
+        "name": "Course pack 01",
+        "details": "July 14 to October 13, 2027",
+        "rate": "12.25",
+        "quantity": "2",
+        "price": "24.50"
+      },
+      {
+        "name": "Course pack 02",
+        "details": "July 14 to October 13, 2027",
+        "rate": "13.25",
+        "quantity": "3",
+        "price": "39.75"
+      },
+      {
+        "name": "Extra seats for team 03",
+        "rate": "14.25",
+        "quantity": "4",
+        "price": "57.00"
+      },
+      {
+        "name": "Course pack 04",
+        "details": "July 14 to October 13, 2027",
+        "rate": "15.25",
+        "quantity": "1",
+        "price": "15.25"
+      },
+      {
+        "name": "Course pack 05",
+        "details": "July 14 to October 13, 2027",
+        "rate": "16.25",
+        "quantity": "2",
+        "price": "32.50"
+      },
+      {
+        "name": "Extra seats for team 06",
+        "rate": "17.25",
+        "quantity": "3",
+        "price": "51.75"
+      },
+      {
+        "name": "Course pack 07",
+        "details": "July 14 to October 13, 2027",
+        "rate": "18.25",
+        "quantity": "4",
+        "price": "73.00"
+      },
+      {
+        "name": "Course pack 08",
+        "details": "July 14 to October 13, 2027",
+        "rate": "19.25",
+        "quantity": "1",
+        "price": "19.25"
+      },
+      {
+        "name": "Extra seats for team 09",
+        "rate": "20.25",
+        "quantity": "2",
+        "price": "40.50"
+      },
+      {
+        "name": "Course pack 10",
+        "details": "July 14 to October 13, 2027",
+        "rate": "21.25",
+        "quantity": "3",
+        "price": "63.75"
+      },
+      {
+        "name": "Course pack 11",
+        "details": "July 14 to October 13, 2027",
+        "rate": "22.25",
+        "quantity": "4",
+        "price": "89.00"
+      },
+      {
+        "name": "Extra seats for team 12",
+        "rate": "23.25",
+        "quantity": "1",
+        "price": "23.25"
+      },
+      {
+        "name": "Course pack 13",
+        "details": "July 14 to October 13, 2027",
+        "rate": "24.25",
+        "quantity": "2",
+        "price": "48.50"
+      },
+      {
+        "name": "Course pack 14",
+        "details": "July 14 to October 13, 2027",
+        "rate": "25.25",
+        "quantity": "3",
+        "price": "75.75"
+      },
+      {
+        "name": "Extra seats for team 15",
+        "rate": "26.25",
+        "quantity": "4",
+        "price": "105.00"
+      },
+      {
+        "name": "Course pack 16",
+        "details": "July 14 to October 13, 2027",
+        "rate": "27.25",
+        "quantity": "1",
+        "price": "27.25"
+      },
+      {
+        "name": "Course pack 17",
+        "details": "July 14 to October 13, 2027",
+        "rate": "28.25",
+        "quantity": "2",
+        "price": "56.50"
+      },
+      {
+        "name": "Extra seats for team 18",
+        "rate": "29.25",
+        "quantity": "3",
+        "price": "87.75"
+      },
+      {
+        "name": "Course pack 19",
+        "details": "July 14 to October 13, 2027",
+        "rate": "30.25",
+        "quantity": "4",
+        "price": "121.00"
+      },
+      {
+        "name": "Course pack 20",
+        "details": "July 14 to October 13, 2027",
+        "rate": "31.25",
+        "quantity": "1",
+        "price": "31.25"
+      },
+      {
+        "name": "Extra seats for team 21",
+        "rate": "32.25",
+        "quantity": "2",
+        "price": "64.50"
+      },
+      {
+        "name": "Course pack 22",
+        "details": "July 14 to October 13, 2027",
+        "rate": "33.25",
+        "quantity": "3",
+        "price": "99.75"
+      },
+      {
+        "name": "Course pack 23",
+        "details": "July 14 to October 13, 2027",
+        "rate": "34.25",
+        "quantity": "4",
+        "price": "137.00"
+      },
+      {
+        "name": "Extra seats for team 24",
+        "rate": "35.25",
+        "quantity": "1",
+        "price": "35.25"
+      }
+    ],
+    "discount_name": "Season discount, 10%",
+    "discount": "-142.60",
+    "subtotal": "1276.40",
+    "tax_rate": "0",
+    "tax": "0.00",
+    "total": "1276.40",
+    "amount_paid": "1276.40",
+    "balance": "0.00"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 4\nPage 2 of 4\nPage 3 of 4\nPage 4 of 4"
+    },
+    {
+      "name": "note",
+      "text": "This plan goes on by itself. On October 14, 2027 we charge EUR1,426.00 without tax to the same card, and then again at the start of every new\nperiod. If you no longer need it, open the billing page of your account at least one day earlier and turn the automatic payment off. Everything that\nyou saved stays readable for ninety days."
+    },
+    {
+      "name": "note",
+      "text": "Prices are subject to change."
+    },
+    {
+      "name": "note",
+      "text": "You may be required to account for VAT under the reverse charge procedure according to the local VAT rules in your country."
+    },
+    {
+      "name": "note",
+      "text": "Something looks wrong? Write to accounts@brightwater.example.com and name the number of this invoice."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "linkedin",
+    "version": "0001"
+  },
+  "data": {
+    "effective_date": "2027-12-05",
+    "transaction_id": "P0000020419",
+    "invoice_number": "400000020419",
+    "buyer_email": "casey@example.com",
+    "currency": "USD",
+    "amount": "41.68",
+    "transaction_date": "2027-12-07",
+    "billing_frequency": "Quarterly",
+    "payment_method": "VISA ****0000",
+    "seller_name": "Brightwater Networks Ltd.",
+    "seller_address": "14 Example Street, Sample City, Sampleland",
+    "seller_vat_number": "EX000000014",
+    "buyer": "Casey Example\n00200, Exampleland",
+    "buyer_details": "Northfield Test Industries Inc., accounts office, 200\nSample Avenue, Test Springs, tax number\nEX000000200",
+    "items": [
+      {
+        "name": "Recipe Archive",
+        "details": "December 5, 2027 to March 4, 2028",
+        "rate": "38.50",
+        "quantity": "1",
+        "price": "38.50"
+      }
+    ],
+    "subtotal": "38.50",
+    "tax_rate": "8.25",
+    "tax": "3.18",
+    "total": "41.68",
+    "amount_paid": "41.68",
+    "balance": "0.00"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 2\nPage 2 of 2"
+    },
+    {
+      "name": "note",
+      "text": "This plan goes on by itself. On March 5, 2028 we charge USD38.50 without tax to the same card, and then again at the start of every new period.\nIf you no longer need it, open the billing page of your account at least one day earlier and turn the automatic payment off. Everything that you\nsaved stays readable for ninety days."
+    },
+    {
+      "name": "note",
+      "text": "Prices are subject to change."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "linkedin",
+    "version": "0001"
+  },
+  "data": {
+    "effective_date": "2027-08-02",
+    "transaction_id": "P0000020421",
+    "invoice_number": "400000020421",
+    "buyer_email": "alexandra.featherstone.accounts.payable@northfield.example.com",
+    "currency": "KWD",
+    "amount": "192.375",
+    "transaction_date": "2027-08-09",
+    "billing_frequency": "Half-yearly",
+    "payment_method": "AMEX ****0000",
+    "seller_name": "Brightwater Professional Networks and Learning Services Holding\nCompany Limited",
+    "seller_address": "Building B, Floor 12, 14 Example\nStreet, Northern Quarter, Sample City, 00014, Sampleland",
+    "seller_vat_number": "EX000000014",
+    "buyer": "Alexandra Featherstone-\nExample of Test Springs\n00200, Federated Islands of\nExampleland",
+    "buyer_vat_number": "EX000000200",
+    "buyer_details": "Northfield Test Industries and Sample Trading\nCompany Inc. Accounts Payable Department, Building\nC, 200 Sample Avenue 00200 Test Springs, Federated\nIslands of Exampleland EX000000200",
+    "items": [
+      {
+        "name": "Design Library for agencies with unlimited downloads, fonts, patterns and\nprint templates",
+        "details": "August 2, 2027 to February 1, 2028",
+        "rate": "21.375",
+        "quantity": "12",
+        "price": "256.500"
+      }
+    ],
+    "discount_name": "Discount for new teams that order ten or more seats at once, 25% off the\nlist price",
+    "discount": "-64.125",
+    "subtotal": "192.375",
+    "tax_rate": "0",
+    "tax": "0.000",
+    "total": "192.375",
+    "amount_paid": "192.375",
+    "balance": "0.000"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 3\nPage 2 of 3\nPage 3 of 3"
+    },
+    {
+      "name": "note",
+      "text": "Prices are subject to change."
+    },
+    {
+      "name": "note",
+      "text": "You may be required to account for VAT under the reverse charge procedure according to the local VAT rules in your country."
+    },
+    {
+      "name": "note",
+      "text": "Something looks wrong? Write to accounts@brightwater.example.com and name the number of this invoice."
+    }
+  ]
+}

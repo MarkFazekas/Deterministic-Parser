@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "linkedin",
+    "version": "0001"
+  },
+  "data": {
+    "currency": "USD",
+    "amount": "0.00",
+    "items": [],
+    "subtotal": "0.00",
+    "tax_rate": "0",
+    "tax": "0.00",
+    "total": "0.00",
+    "amount_paid": "0.00",
+    "balance": "0.00"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 2\nPage 2 of 2"
+    },
+    {
+      "name": "note",
+      "text": "Prices are subject to change."
+    },
+    {
+      "name": "note",
+      "text": "You may be required to account for VAT under the reverse charge procedure according to the local VAT rules in your country."
+    }
+  ]
+}
