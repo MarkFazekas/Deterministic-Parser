@@ -58,7 +58,7 @@ The exit code tells the status:
 | 6         | `no_readable_text` | The PDF has no text, so OCR may help                                                                      |
 | 7         | `unreadable_file`  | Empty, damaged, encrypted, not a PDF, or over a limit; `reason` is for programs and `message` for reading |
 
-Every result has the fields `status`, `schema_version`, `data`, `variable_texts`, `warnings`, `images` and `links`; those that do not apply are `null` or empty. Decimals are strings with the printed digits, never with an exponent, and dates are `YYYY-MM-DD`. Text that cannot be seen, such as white text on white, is not data and causes a warning. A letter that is printed twice at the same place for a bold look counts once, also with a warning. A letter that the PDF does not name is read, with a warning, if its font says for certain which one it is. A PDF that is encrypted but opens without a password is read.
+Every result has the fields `status`, `schema_version`, `data`, `variable_texts`, `warnings`, `images` and `links`; those that do not apply are `null` or empty. Decimals are strings with the printed digits, never with an exponent, and dates are `YYYY-MM-DD`. Text that cannot be seen, such as white text on white, is not data and causes a warning. A letter that is printed twice at the same place for a bold look counts once, also with a warning. A letter that the PDF does not name is read, with a warning, if its font says for certain which one it is. A PDF that is encrypted but opens without a password is read. So is one with other bytes before its header, if the header starts in the first 1024 bytes of the file; a warning gives their number, unless they are only whitespace.
 
 From Python, `parse_pdf` takes the bytes of a PDF and returns the same result as a value:
 
@@ -235,6 +235,10 @@ A PDF from `render` uses the bundled free font even where the original, such as 
 ```
 
 A negative `unitCost` is a credit. With the setting `kind` as `receipt`, the document confirms a payment with `receiptNumber`, `paidDate`, `paymentMethod` and `closingNote`. An invoice has either a `taxRate`, which adds the lines of the tax to the totals, or `reverseCharge`, which prints 0% beside each item with a note. The settings are `rounding`, as in Wise Classic; `payOnline` and `footerReference`, which switch off a line that some originals do not have; `pricesExcludeTax`, which prints "(excl. tax)" above the prices; `reverseChargeNote`, which moves the note about the tax into the `totals`; and `bankInstructions`, `ach` for a bank in the USA.
+
+### Alza
+
+`invoice/alza/0001` copies the invoice and the credit note that the web shop of this name sends for its goods, on A4, with English labels. Everything that identifies the shop is a field, also its stamp, its terms and its advertisement, so any shop can use it. `unitPrice` includes the VAT, and the net amounts are calculated from it. A discount is an item with a negative price. In forints, the amount to pay is rounded to whole tens, and "Rounding:" prints the difference. The setting `kind` makes a credit note: its prices are negative, and it has the original invoice instead of the bank account, and a line for a signature. The notes, offers, erasure codes and the advertisement are only for an invoice. `documentNumber` also prints as a barcode of the type Code 39, so it can have only capital letters, digits and a few signs. `offers` and `erasureCodes` are lists of their own. [Standard](libs/generator/templates/invoice/alza/0001/samples/standard/input.json) is an example.
 
 ### elopage
 

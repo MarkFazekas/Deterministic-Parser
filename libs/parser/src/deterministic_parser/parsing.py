@@ -4,13 +4,12 @@ import pickle
 import subprocess
 import sys
 
+from deterministic_parser.header import find_header
 from deterministic_parser.library import SHIPPED_LIBRARY, SchemaLibrary
 from deterministic_parser.limits import DEFAULT_LIMITS, Limits
 from deterministic_parser.result import ParseResult, UnreadableFile, UnreadableReason
 from deterministic_parser.stopping import ParseStoppedError, ParseStopper
 
-# Readers accept a header that starts anywhere in the first 1024 bytes.
-HEADER_AREA = 1024
 START_WORKER = """
 import pickle, sys
 sys.path[:] = pickle.load(sys.stdin.buffer)
@@ -45,7 +44,7 @@ def _find_obstacle(pdf: bytes, limits: Limits) -> UnreadableReason | None:
         return UnreadableReason.EMPTY
     if len(pdf) > limits.max_bytes:
         return UnreadableReason.TOO_LARGE
-    if b"%PDF-" not in pdf[:HEADER_AREA]:
+    if find_header(pdf) is None:
         return UnreadableReason.NOT_A_PDF
     return None
 

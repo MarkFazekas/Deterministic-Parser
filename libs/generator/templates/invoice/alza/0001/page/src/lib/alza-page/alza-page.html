@@ -1,0 +1,220 @@
+<h1 class="title">Alza invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="invoice-heading">
+    <h2 id="invoice-heading" class="heading">Document</h2>
+    <div class="fields">
+      <div class="column">
+        <mat-form-field
+          ><mat-label>{{ labels['settings.kind'] }}</mat-label
+          ><select matNativeControl [formField]="form.settings.kind">
+            <option value="invoice">Invoice</option>
+            <option value="credit-note">Credit note</option>
+          </select>
+          @if (isCredit()) {
+          <mat-hint>Type the prices with a minus. The amounts follow them.</mat-hint>
+          }
+        </mat-form-field>
+        <gen-input-field
+          hint="Also prints as a barcode: capital letters, digits, spaces and - . $ / + %"
+          important="documents"
+          [label]="labels.documentNumber"
+          [field]="form.documentNumber"
+        />
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+        <gen-input-field [label]="labels.paymentMethod" [field]="form.paymentMethod" />
+        <gen-input-field [label]="labels.referenceNumber" [field]="form.referenceNumber" />
+        @if (isCredit()) {
+        <gen-input-field
+          hint="The invoice that this one corrects"
+          important="credit notes"
+          [label]="labels.originalInvoiceNumber"
+          [field]="form.originalInvoiceNumber"
+        /><gen-input-field
+          kind="date"
+          [label]="labels.originalInvoiceDate"
+          [field]="form.originalInvoiceDate"
+          [hint]="describeDate(form.originalInvoiceDate().value(), dates().originalInvoiceDate)"
+        />
+        }
+      </div>
+      <div class="column">
+        <gen-input-field
+          important="documents"
+          kind="date"
+          [label]="labels.issueDate"
+          [field]="form.issueDate"
+          [hint]="describeDate(form.issueDate().value(), dates().issueDate)"
+        />
+        <gen-input-field
+          kind="date"
+          [label]="labels.transactionDate"
+          [field]="form.transactionDate"
+          [hint]="describeDate(form.transactionDate().value(), dates().transactionDate)"
+        />
+        <gen-input-field
+          important="documents"
+          kind="date"
+          [label]="labels.dueDate"
+          [field]="form.dueDate"
+          [hint]="describeDate(form.dueDate().value(), dates().dueDate)"
+        />
+        @if (!isCredit()) {
+        <gen-input-field
+          kind="date"
+          [label]="labels.receivedDate"
+          [field]="form.receivedDate"
+          [hint]="describeDate(form.receivedDate().value(), dates().receivedDate)"
+        />
+        }
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">Seller</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="documents" [label]="labels.sellerName" [field]="form.sellerName" />
+        <gen-input-field hint="In one line" [label]="labels.sellerAddress" [field]="form.sellerAddress" />
+        <gen-input-field [label]="labels.sellerRegistrationNumber" [field]="form.sellerRegistrationNumber" />
+        <gen-input-field [label]="labels.sellerTaxNumber" [field]="form.sellerTaxNumber" />
+        <gen-input-field [label]="labels.sellerVatNumber" [field]="form.sellerVatNumber" />
+        <gen-input-field kind="url" [label]="labels.sellerWebsite" [field]="form.sellerWebsite" />
+        <gen-input-field
+          hint="Page or address for questions"
+          [label]="labels.sellerContact"
+          [field]="form.sellerContact"
+        />
+        <gen-input-field kind="tel" [label]="labels.sellerPhone" [field]="form.sellerPhone" />
+      </div>
+      <div class="column">
+        @if (!isCredit()) { <gen-input-field [label]="labels.bankName" [field]="form.bankName" /><gen-input-field
+          [label]="labels.iban"
+          [field]="form.iban"
+        /><gen-input-field [label]="labels.bic" [field]="form.bic" /><gen-input-field
+          [label]="labels.bankAccount"
+          [field]="form.bankAccount"
+        />
+        }
+        <gen-logo-field hint="Prints at the top left." [field]="form.logo" />
+        <gen-logo-field hint="Prints below everything else but the terms." name="stamp" [field]="form.stamp" />
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="customer-heading">
+    <h2 id="customer-heading" class="heading">Customer</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="documents" [label]="labels.customerName" [field]="form.customerName" />
+        <gen-input-field kind="lines" [label]="labels.customerStreet" [field]="form.customerStreet" />
+        <gen-input-field [label]="labels.customerPostalCode" [field]="form.customerPostalCode" />
+        <gen-input-field [label]="labels.customerCity" [field]="form.customerCity" />
+      </div>
+      <div class="column">
+        <gen-input-field [label]="labels.customerRegistrationNumber" [field]="form.customerRegistrationNumber" />
+        <gen-input-field [label]="labels.customerTaxNumber" [field]="form.customerTaxNumber" />
+        <gen-input-field [label]="labels.customerVatNumber" [field]="form.customerVatNumber" />
+        <gen-input-field kind="email" [label]="labels.customerEmail" [field]="form.customerEmail" />
+        <gen-input-field kind="tel" [label]="labels.customerPhone" [field]="form.customerPhone" />
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <gen-entry-list name="Item" [entries]="form.items" [cells]="itemCells()" [create]="createItem" />
+  </section>
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">Totals</h2>
+    <div class="fields">
+      <div class="column">
+        @if (!isCredit()) {
+        <gen-input-field
+          hint="Large, such as “Second of three parts.”"
+          [label]="labels.paymentNote"
+          [field]="form.paymentNote"
+        />
+        }
+        <gen-input-field
+          hint="A line for each product, such as “BT204: ring 000014”"
+          kind="lines"
+          [label]="labels.productIdentifiers"
+          [field]="form.productIdentifiers"
+        />
+        @if (!isCredit()) {
+        <gen-input-field [label]="labels.note" [field]="form.note" />
+        <gen-input-field hint="Prints below the note" [label]="labels.legalNote" [field]="form.legalNote" />
+        }
+      </div>
+      <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    </div>
+  </section>
+  @if (!isCredit()) {
+  <section class="section" aria-labelledby="erasure-heading">
+    <h2 id="erasure-heading" class="heading">Erasure codes</h2>
+    <p>With these codes the customer can have the data on a product erased.</p>
+    <gen-entry-list
+      name="Erasure code"
+      [entries]="form.erasureCodes"
+      [cells]="erasureCodeCells"
+      [create]="createErasureCode"
+    />
+  </section>
+  <section class="section" aria-labelledby="offers-heading">
+    <h2 id="offers-heading" class="heading">Offers</h2>
+    <p>Services that the customer can still buy. They print below the notes.</p>
+    <gen-entry-list
+      name="Offer"
+      [entries]="form.offers"
+      [cells]="offerCells()"
+      [create]="createOffer"
+    /><gen-input-field hint="Prints below the offers" [label]="labels.offersNote" [field]="form.offersNote" />
+  </section>
+  <section class="section" aria-labelledby="advertisement-heading">
+    <h2 id="advertisement-heading" class="heading">Advertisement</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Very small, within the line above"
+          [label]="labels.advertTitle"
+          [field]="form.advertTitle"
+        />
+        <gen-input-field [label]="labels.advertText" [field]="form.advertText" />
+        <gen-input-field kind="url" [label]="labels.advertLink" [field]="form.advertLink" />
+      </div>
+      <div class="column">
+        <gen-logo-field hint="Prints at the left of the text." name="advertisement picture" [field]="form.advertLogo" />
+      </div>
+    </div>
+  </section>
+  }
+  <section class="section" aria-labelledby="end-heading">
+    <h2 id="end-heading" class="heading">Terms and bottom of the page</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Print at the end, on a new page if they do not fit"
+          kind="lines"
+          [label]="labels.terms"
+          [field]="form.terms"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field hint="Prints on every page" [label]="labels.securityMark" [field]="form.securityMark" />
+        <gen-input-field
+          hint="The program that prints the document"
+          [label]="labels.printedBy"
+          [field]="form.printedBy"
+        />
+        <gen-input-field
+          hint="As it prints, such as “9.3.2027 14:05:33”"
+          [label]="labels.printedAt"
+          [field]="form.printedAt"
+        />
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="documents" [form]="form" [missing]="missing()" />
+  </section>
+</form>

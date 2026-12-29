@@ -1,3 +1,4 @@
+import { alza0001 } from '@generator/invoice-alza-0001-model';
 import { billingo0001 } from '@generator/invoice-billingo-0001-model';
 import { billingo0002 } from '@generator/invoice-billingo-0002-model';
 import { billingo0003 } from '@generator/invoice-billingo-0003-model';
@@ -29,6 +30,7 @@ import { cardPayment0001 } from '@generator/transaction-statement-card-payment-0
 
 /** Every template version the generator can fill, of any document type, in the order in which the CLI lists them. */
 export const templates: readonly Template[] = [
+  alza0001,
   billingo0001,
   billingo0002,
   billingo0003,
