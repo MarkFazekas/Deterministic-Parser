@@ -38,14 +38,14 @@ export const itemSchema = z.strictObject(
     }),
     note: textSchema.default('').meta({
       description:
-        'More about the item, such as "Ash wood, two parts", printed in small grey letters below its row, over the ' +
+        'More about the item, such as "Ash wood, two parts", printed in small letters below its row, over the ' +
         'whole width of the table. A line break (\\n) starts a new line. Without it nothing is printed.',
     }),
     quantity: signedSchema(6)
       .default('1')
       .meta({
         description:
-          'How many are sold, such as "2", or "-2" for something that a corrective invoice takes back, which makes ' +
+          'How many are sold, such as "2", or "-2" for something that is taken back, which makes ' +
           'the amounts of the row negative. Without it the quantity is 1.',
       }),
     unit: textSchema.default('').meta({
@@ -136,23 +136,24 @@ export const commonFields = {
   }),
   fulfilmentDate: dateSchema.optional().meta({
     description:
-      'Day on which the goods or services were supplied, which decides the tax period, as YYYY-MM-DD, printed after ' +
-      '"FULFILLMENT DATE:" like issueDate. Without it the line is not printed.',
+      'Day on which the goods or services were supplied, which decides the tax period, as YYYY-MM-DD, printed with ' +
+      'the label "FULFILLMENT DATE:" like issueDate. Without it neither is printed.',
   }),
   dueDate: dateSchema.optional().meta({
     description:
-      'Last day for the payment, as YYYY-MM-DD, printed in bold after "DUE DATE:" like issueDate. Without it the line ' +
-      'is not printed.',
+      'Last day for the payment, as YYYY-MM-DD, printed with the label "DUE DATE:" like issueDate. Without it neither ' +
+      'is printed.',
   }),
   paymentMethod: textSchema.default('').meta({
-    description: describeLine('How the buyer pays, such as "Bank transfer"', 'PAYMENT METHOD:'),
+    description:
+      'How the buyer pays, such as "Bank transfer", printed with the label "PAYMENT METHOD:". Without it neither is printed.',
   }),
   items: z
     .array(itemSchema, { error: 'Must be a list of items in square brackets' })
     .default([])
     .meta({
       description:
-        'What is sold, one numbered table row for each item, in this order. A discount is an item with a negative ' +
+        'What is sold, one table row for each item, in this order. A discount is an item with a negative ' +
         'unitCost. Without items only the header of the table and the totals are printed.',
     }),
   comment: textSchema.default('').meta({

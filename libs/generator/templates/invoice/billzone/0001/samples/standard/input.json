@@ -1,0 +1,37 @@
+{
+  "template": "invoice/billzone/0001",
+  "currency": "HUF",
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABACAIAAAAS6ev4AAABjUlEQVR42u2dwXHDMAwE8cg/neaZIlJampIbyGScmADuTovR1yQXK3koiYTqIqKjSAGCCQQTCCbuKPj98yM+xbuMNcn5/OHrUo2xpJhNTSszliy2hWZ9xhLHltXswlgu5FKOjRjLiFzEsRdjTWLPNzWvVo2xZshF2rwhY3WTKzd+B8ZGwQP5XRes30W5pH7RsTVjGSV9xbE7Y5HubMbDgrf+MAP6auq3vMgne89gRDCCxchnxhDDiGAEP9HxtRHDgk0Zy/HU7h5JEmOZntqtg0liRDCCO+Ff/7m+4F3GNcEdjagJVmDcEfzj3OH76+2vx5FGmprtWxSAYAT/V/CRQf+yeuFIEo/bPTWwg+niCuYKRjCCmUUzi+Y+mPtgnmTxqBLB0oJ5m6TMyPvgcEZWdIQzIhjBevysqkQwgl8TfLGzwYSRvUnhjOwuDGdkf3A4Izv8wxmp0RHOSJWdcEbqZIUzUukunJFaleGMVJsNZ6RedDgjFd/DGflmQzgjX10JZ+S7SeGBYAQTCCZk4wGh+lAqeREZqwAAAABJRU5ErkJggg==",
+  "sellerName": "Saddle & Spoke Ltd.",
+  "sellerAddress": "00063 Sample City,\n63 Example Street",
+  "sellerWebsite": "spoke.example.com",
+  "sellerTaxNumber": "00000063-0-00",
+  "sellerEuVatNumber": "EX00000063",
+  "paymentMethod": "CARD",
+  "bankName": "Example Bank",
+  "bankAccount": "00000000-00000063",
+  "iban": "EX00 0000 0000 0000 0063",
+  "swiftCode": "EXAMPLE0",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerAddress": "00200 Test Springs\n200 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "customerEuVatNumber": "EX00000200",
+  "partnerCode": "P-0417",
+  "invoiceNumber": "SP-2027-063",
+  "issueDate": "2027-03-09",
+  "fulfilmentDate": "2027-03-12",
+  "dueDate": "2027-04-06",
+  "items": [
+    {
+      "description": "Bicycle storage in the covered yard, with a numbered rack",
+      "quantity": "2",
+      "unit": "Month",
+      "unitCost": "7350",
+      "vatRate": "20",
+      "vatCode": "K1"
+    }
+  ],
+  "comment": "Please bring your own lock.",
+  "serviceName": "billing.example.com",
+  "serviceVersion": "7.0.3"
+}

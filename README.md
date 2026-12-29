@@ -268,6 +268,10 @@ A negative `unitCost` is a credit. With the setting `kind` as `receipt`, the doc
 
 A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The settings are `numberLabel`, "Order Number" by default or "Invoice Number", and `schoolNameOnTop`.
 
+### Billzone
+
+`invoice/billzone/0001` copies the electronic invoice that an invoicing service makes for its users, on A4. The original has each label in English and, smaller, in a second language; here a second English wording stands in its place. Every seller can use it, because the logo, the texts of the bank and the name of the service are fields. An item has a `vatRate` with an optional `vatCode`, which prints in brackets, as in "20% (K1)". Amounts have a comma between the thousands and a point before the decimals; forints have two decimals in the items and none in the summary. It has no settings. [Standard](libs/generator/templates/invoice/billzone/0001/samples/standard/input.json) is an example.
+
 ### Exotic India
 
 `invoice/exotic-india/0001` copies the invoice that the web shop Exotic India shows for an order, on A4. The seller is a field like the client. The first line of a `description` prints in bold and the others small below it. Amounts print as in the shop: whole ones without decimals, and euros with a comma. `discount` is what a coupon takes off. There is no tax, and there are no settings. [Standard](libs/generator/templates/invoice/exotic-india/0001/samples/standard/input.json) is an example.
@@ -300,7 +304,7 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 
 `invoice/billingo/0001` copies the documents that the invoicing service of this name makes for its users, on A4, with English labels. The setting `kind` is `invoice` by default, `proforma` or `corrective-invoice`, and `electronic` changes the title. No kind changes a sign: as in the original, a corrective invoice takes the wrong items back with negative quantities and lists the right ones after them. `referenceNumber` starts the comment with the number of the earlier document, and the setting `paid` prints a stamp. An item has a `vatRate` or a `vatCode`. Rows in forints print up to two decimals and totals none, as in the original. Everything that the service prints about itself is a field, and the setting `design` chooses between its two states, which differ in the tax number of the buyer. [Standard](libs/generator/templates/invoice/billingo/0001/samples/standard/input.json) is an example.
 
-`invoice/billingo/0002` is the older design of the same service, with grey lines, which it still printed in 2025. It has the same fields and other settings: `kind` is `invoice` or `advance-invoice`, `rounding` rounds the rows in forints to whole ones or to two decimals, and `design` chooses between letters without and with serifs. An invoice that settles an advance names it in `referenceNumber` and takes it off with an item of its own. [Standard](libs/generator/templates/invoice/billingo/0002/samples/standard/input.json) is an example.
+`invoice/billingo/0002` is the older design of the same service, with grey lines, which it still printed in 2025. It has the same fields and other settings: `kind` is `invoice` or `advance-invoice`, `rounding` rounds the rows in forints to whole ones or to two decimals, and `design` is `newest` by default, `earlier`, which prints the tax number of the buyer without a label, or `serif`, which does so too and has letters with serifs. An invoice that settles an advance names it in `referenceNumber` and takes it off with an item of its own. [Standard](libs/generator/templates/invoice/billingo/0002/samples/standard/input.json) is an example.
 
 ### Szamlazz Hu
 

@@ -29,15 +29,15 @@
   "paymentMethod": "On account",
   "items": [
     {
-      "description": "Rowing lessons",
-      "note": "On the quiet side of the river\nThe boat is included",
+      "description": "Hire of a boat trailer",
+      "note": "With a spare wheel\nTows up to three canoes",
       "quantity": "2.5",
-      "unit": "hours",
+      "unit": "days",
       "unitCost": "10600.255",
       "vatRate": "20"
     },
     {
-      "description": "Book of knots",
+      "description": "Coil of hemp rope",
       "quantity": "1",
       "unit": "pcs",
       "unitCost": "3447.3333",
@@ -58,7 +58,7 @@
       "vatRate": "0"
     }
   ],
-  "comment": "Leave the oars on the rack.\n\nThe key hangs behind the oldest boat.",
+  "comment": "Return the trailer without the ducks.\n\nThe key hangs behind the oldest boat.",
   "legalNote": "Whoever finds a mistake in this document may keep it.",
   "serviceNote": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers.",
   "serviceLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATgAAABPAQMAAABF4UvkAAAABlBMVEX///+Kiop1YVfXAAAA6UlEQVR42uWWMRLCIBBFHyQFJYW9jBcRb5aj4U08hoVjLDBOHKPsmu1CleLP4+/uhwAbXKEt8UKUB9gZ8w7GvFP9Po5f191r+jcOZjwPOLJpvZ5kyuuJprwgCKCGF+lF2v14E/GSYHeNv4wz43VAAVfs/DloB3DOW8z99aWrLbTz10M7gApekNyAqvtFpovQDqqClyRyBS9DO6jzAs7uZ04LtIMq91c3y2b1VmUy49XOxP/P0eVdF0S/arm/+DG/dbwk0st5dbLOiAfPrg6tPgv9Tcaykb9uyc2K/k2DjUa8IHsrqt5NG1oPZKaEnCzyXJMAAAAASUVORK5CYII="
