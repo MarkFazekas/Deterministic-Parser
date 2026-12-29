@@ -240,6 +240,8 @@ Two numbers that should be the same but differ are a warning, and no value chang
 
 For the second one, tell `describe_mismatch` how many rounded amounts are in the two numbers. Each explains half a unit of the last decimal, and a larger difference stays a mistake. Count only amounts that the layout rounds: one too many can hide a wrong cent. Test that a lost row, a doubled row and a wrong digit are still mistakes.
 
+An amount that is not read is no zero. A message such as "The amounts add up to 90.04, but the total is 0.00" states a number that nobody printed. So check a sum only if every amount in it is read, as [LinkedIn](invoice/linkedin/v0001/items.py) does; the leftover already says what is missing. An optional row that is not printed counts as zero.
+
 If the layout always loses something in one place, such as the rounding of a single product, allow it without a warning. A warning that most correct documents cause is not read.
 
 ## Missing and repeated pages

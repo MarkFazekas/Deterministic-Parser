@@ -12,6 +12,9 @@ if TYPE_CHECKING:
 
     from deterministic_parser.schemas.sums import Mismatch
 
+# Only the discount can be missing.
+REQUIRED = frozenset(("price", "subtotal", "tax", "total"))
+
 
 def parse_amount(text: str, symbol: str, currency: str) -> Decimal | None:
     """Understands an amount that is not negative.
@@ -35,14 +38,20 @@ def parse_discount(text: str, symbol: str, currency: str) -> Decimal | None:
 
 
 def find_mistakes(numbers: Mapping[str, Decimal | None]) -> Iterator[Mismatch]:
-    """Describes what does not add up. A missing row counts as zero."""
-    subtotal = numbers.get("subtotal") or ZERO
-    tax = numbers.get("tax") or ZERO
-    price = numbers.get("price") or ZERO
-    total = numbers.get("total") or ZERO
+    """Describes what does not add up. An amount that is not read is no zero, so nothing is said about the sums then."""
+    pairs = numbers.items()
+    clear = {name: number for name, number in pairs if number is not None}
+    unread = numbers.keys() - clear.keys()
+    if unread <= {"tax_rate"} and clear.keys() >= REQUIRED:
+        yield from _check_sums(clear)
+
+
+def _check_sums(numbers: Mapping[str, Decimal]) -> Iterator[Mismatch]:
+    subtotal, total = numbers["subtotal"], numbers["total"]
+    tax = numbers["tax"]
+    reduced = numbers["price"] + numbers.get("discount", ZERO)
     # Each amount has all decimals of the currency or none.
-    decimals = max(map(count_decimals, (price, subtotal, tax, total)))
-    reduced = price + (numbers.get("discount") or ZERO)
+    decimals = max(map(count_decimals, (reduced, subtotal, tax, total)))
     yield from compare(("The price and the discount add up to", reduced), ("the subtotal is", subtotal), decimals)
     yield from compare(("The subtotal and the tax add up to", subtotal + tax), ("the total is", total), decimals)
     rate = numbers.get("tax_rate")

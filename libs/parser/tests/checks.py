@@ -14,7 +14,7 @@ from deterministic_parser import (
     parse_pdf,
     serialize_result,
 )
-from deterministic_parser.schemas.sums import MISTAKE
+from deterministic_parser.schemas.sums import MISTAKE, ROUNDING
 
 NUMBER = r"-?[0-9]+(?:[.][0-9]+)?"
 BOTH_NUMBERS = re.compile(f".+ {NUMBER}, but .+ {NUMBER}[.]")
@@ -49,7 +49,12 @@ def parse_as[Expected: ParseResult](expected: type[Expected], pdf: bytes, librar
     answer = parse_pdf(pdf, library)
 
     assert isinstance(answer, expected), serialize_result(answer)
-    messages = [warning.message for warning in answer.warnings if warning.code == MISTAKE]
+    messages = list_sum_warnings(answer)
     # A user can only tell a cent from a lost row if the message has both numbers.
     assert all(map(BOTH_NUMBERS.fullmatch, messages)), messages
     return answer
+
+
+def list_sum_warnings(answer: ParseResult) -> list[str]:
+    """Returns the messages about amounts that do not add up."""
+    return [warning.message for warning in answer.warnings if warning.code in {MISTAKE, ROUNDING}]

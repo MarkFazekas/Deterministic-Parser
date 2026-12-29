@@ -45,20 +45,6 @@
     "bank_details": "Example Bank (fictional), account 000000000058"
   },
   "is_partial": true,
-  "warnings": [
-    {
-      "code": "amounts_do_not_add_up",
-      "message": "The items add up to 1311703925.966864200001, but the subtotal is 0.000."
-    },
-    {
-      "code": "amounts_do_not_add_up",
-      "message": "The tax rate of the subtotal and the discount gives 0.000, but the tax is 345679012346334518.284."
-    },
-    {
-      "code": "amounts_do_not_add_up",
-      "message": "The amounts add up to 345679012346334518.284, but the total is 691703703705015371086.226."
-    }
-  ],
   "failure": "The data does not fit the output model: subtotal: Field required; tax_rate: Field required",
   "leftovers": [
     {

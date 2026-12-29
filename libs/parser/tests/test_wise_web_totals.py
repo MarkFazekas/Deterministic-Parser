@@ -88,7 +88,10 @@ def test_row_with_an_unclear_amount_is_a_leftover(amount: str) -> None:
             replace(PLAIN, items=(("Chair", "40", "2", "92.5"),)),
             "The unit cost of item 1 times its quantity is 80.00, but its amount is 92.50.",
         ),
-        (replace(PLAIN, items=(("Chair", "40", "2", "80"),)), "The items add up to 80.00, but the subtotal is "),
+        (
+            replace(PLAIN, items=(("Chair", "40", "2", "80"),)),
+            "The rows above the subtotal add up to 80.00, but the subtotal is ",
+        ),
         (replace(PLAIN, rows=WITH_HIGHER_RATE), "The tax rate of the subtotal and the discount gives "),
         (replace(PLAIN, total=("INVOICE TOTAL", "US$ 95.77")), "The amounts add up to "),
     ],

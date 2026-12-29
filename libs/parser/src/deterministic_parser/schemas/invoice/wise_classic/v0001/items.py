@@ -24,6 +24,8 @@ COLUMNS = (
     Label("quantity", "QTY/HR RATE"),
     Label("amount", "AMOUNT"),
 )
+# The amounts of an item that is not read.
+NOT_READ = ItemAmounts(None, None, None)
 
 
 def read_columns(document: Document, header: Header) -> bool:
@@ -50,7 +52,7 @@ def _read_item(document: Document, item: Item, style: Style) -> ItemAmounts:
     most_lines = max(len(run.lines) for run in runs)
     # Two lines are only certainly one number if the item adds up with it.
     if most_lines > 1 and not amounts.is_product(style.decimals):
-        return ItemAmounts(None, None, None)
+        return NOT_READ
     for name, number in zip(NUMBERS, amounts, strict=True):
         run = item.numbers.get(name)
         if run:

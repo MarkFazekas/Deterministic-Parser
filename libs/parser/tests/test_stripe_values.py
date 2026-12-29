@@ -3,13 +3,17 @@
 from typing import Any
 
 import pytest
+from checks import list_sum_warnings
 from made_stripe import NARROW, MadeReceipt
 from stripe import (
     BANK,
+    PLAIN,
     RECEIPT,
     list_labelled_lines,
     list_warnings,
+    read_complete,
     read_fields,
+    read_incomplete,
     vary,
     with_extra_total,
     with_item,
@@ -208,3 +212,33 @@ def test_labelled_line_in_a_name_or_an_address(receipt: MadeReceipt, lines: list
 )
 def test_known_label_in_a_text_of_the_seller(receipt: MadeReceipt, lines: list[str]) -> None:
     assert list_labelled_lines(receipt) == lines
+
+
+@pytest.mark.parametrize("place", range(6))
+def test_an_unclear_amount_is_no_zero(place: int) -> None:
+    _, amount = PLAIN.totals[place]
+
+    assert not list_sum_warnings(read_incomplete(with_total(place, "", f"{amount}7")))
+
+
+def test_an_unclear_item_is_not_missing_in_the_sum() -> None:
+    receipt = with_item(("Lesson",), "2 7", "$40.00", "0%", "$80.00")
+
+    assert not list_sum_warnings(read_incomplete(receipt))
+
+
+def test_each_wrong_tax_is_named() -> None:
+    totals = (
+        ("Subtotal", "$101.30"),
+        ("Total excluding tax", "$101.30"),
+        ("QQ VAT (8% on $101.30)", "$3.00"),
+        ("ZZ VAT (2.5% on $101.30)", "$4.00"),
+        ("Total", "$108.30"),
+        ("Amount due", "$108.30 USD"),
+    )
+    receipt = vary(totals=totals, headline="$108.30 USD due June 6, 2031", footer="")
+
+    assert list_sum_warnings(read_complete(receipt)) == [
+        "8 % of 101.30 is 8.104, but the tax is 3.00.",
+        "2.5 % of 101.30 is 2.5325, but the tax is 4.00.",
+    ]

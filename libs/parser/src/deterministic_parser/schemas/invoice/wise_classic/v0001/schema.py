@@ -13,7 +13,7 @@ from deterministic_parser.schema import Schema, SchemaError
 from deterministic_parser.schemas.invoice.document_type import Invoice
 from deterministic_parser.schemas.invoice.wise_classic.v0001.closing import BANK_DETAILS, TERMS, read_closing
 from deterministic_parser.schemas.invoice.wise_classic.v0001.header import find_header, make_frame
-from deterministic_parser.schemas.invoice.wise_classic.v0001.items import COLUMNS, read_columns, read_items
+from deterministic_parser.schemas.invoice.wise_classic.v0001.items import COLUMNS, NOT_READ, read_columns, read_items
 from deterministic_parser.schemas.invoice.wise_classic.v0001.language import list_possible_labels
 from deterministic_parser.schemas.invoice.wise_classic.v0001.pages import read_pages
 from deterministic_parser.schemas.invoice.wise_classic.v0001.rows import find_totals
@@ -69,7 +69,8 @@ def read(document: Document) -> None:
     totals = find_totals(frame, parts.closing)
     is_foreign = document.is_foreign(list_possible_labels(frame, header, parts))
     read_top(document, frame, header, parts, is_foreign=is_foreign)
-    items = []
+    # Without its header, nobody knows what the table adds up to.
+    items = [NOT_READ]
     if read_columns(document, header):
         found = Table(frame, header).find_items(parts.table)
         items = read_items(document, found, totals.style)

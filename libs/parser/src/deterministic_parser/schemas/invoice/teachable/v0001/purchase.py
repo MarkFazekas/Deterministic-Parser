@@ -61,6 +61,7 @@ def read_table(document: Document, rows: Sequence[Row], total: Total, heading: S
         parts = _split_label(join(document, row.label))
         name = _find_name(parts, waiting)
         if parts is None or name is None:
+            numbers["unknown"] = None
             continue
         waiting = waiting[waiting.index(name) + 1 :]
         document.label(parts.label, ROWS[name])

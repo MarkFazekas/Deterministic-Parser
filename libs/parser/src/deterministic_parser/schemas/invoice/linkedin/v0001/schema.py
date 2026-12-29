@@ -20,7 +20,7 @@ from deterministic_parser.schemas.invoice.linkedin.v0001.seller import read_sell
 from deterministic_parser.schemas.invoice.linkedin.v0001.sheets import claim_repeated, find_sheets
 from deterministic_parser.schemas.invoice.linkedin.v0001.table import RowFinder, find_parts
 from deterministic_parser.schemas.invoice.linkedin.v0001.totals import find_totals, read_totals
-from deterministic_parser.schemas.sums import ZERO, compare
+from deterministic_parser.schemas.sums import compare
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -42,7 +42,7 @@ def read(document: Document) -> None:
         return
     amount = read_top(document, main, finder.parts[0].headers.line, currency)
     if amount is not None:
-        _check_top(document, amount, amounts.get("total", ZERO), currency.decimals)
+        _check_top(document, amount, amounts["total"], currency.decimals)
     if finder.is_placed(totals[0].label):
         read_table(document, finder, currency, amounts)
 

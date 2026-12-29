@@ -95,6 +95,11 @@ class Sums:
         rounded_last = sum((item.exact for item in items), ZERO)
         self._item_sums = (rounded_first, rounded_last)
 
+    @property
+    def are_items_read(self) -> bool:
+        """Tells whether the amount of each item is known. Otherwise, their sum says nothing."""
+        return all(item.amount is not None for item in self._items)
+
     def find_item_mistakes(self) -> Iterator[Mismatch]:
         """Describes each item whose amount is not its unit cost times its quantity."""
         for number, item in enumerate(self._items, start=1):
@@ -126,7 +131,7 @@ class Sums:
 
     def _check_items(self, subtotal: Decimal) -> Iterator[Mismatch]:
         if not self._agrees(subtotal, self._item_sums):
-            items = ("The items add up to", self._item_sums[0])
+            items = ("The rows above the subtotal add up to", self._item_sums[0])
             yield describe_mismatch(items, ("the subtotal is", subtotal), self._decimals)
 
     def _agrees(self, printed: Decimal, candidates: Iterable[Decimal]) -> bool:

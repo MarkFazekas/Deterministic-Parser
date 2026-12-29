@@ -35,13 +35,17 @@ TAX_WORDS = ((r"\((?=[^()]+\)$)", "("), (r"on(?=\s[^()]+\)$)", "on"), (r"\)$", "
 DISCOUNT_WORDS = ((r"\((?=[^()]+\)$)", "("), (r"off\)$", "off)"))
 
 
-def read_totals(document: Document, totals: Totals, kind: Kind, items: Sequence[ItemAmounts]) -> None:
-    """Reads all rows, and warns if the amounts do not add up."""
+def read_totals(
+    document: Document, totals: Totals, kind: Kind, items: Sequence[ItemAmounts], *, item_count: int
+) -> None:
+    """Reads all rows, and warns if the amounts do not add up. `items` has only the clear ones of all `item_count`."""
     reader = _RowReader(document, totals.currency, kind)
     for row in totals.rows:
         reader.read(row)
     _derive_currency(document, totals)
-    for mistake in find_mistakes(items, reader.amounts, totals.currency.decimals):
+    are_rows_read = reader.amounts.count == totals.amount_count
+    are_all_read = are_rows_read and len(items) == item_count
+    for mistake in find_mistakes(items, reader.amounts, totals.currency.decimals, are_all_read=are_all_read):
         document.warn(*mistake)
 
 
