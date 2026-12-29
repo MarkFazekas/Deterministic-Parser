@@ -9,11 +9,15 @@ if TYPE_CHECKING:
     from deterministic_parser.schema import Document, Text
     from deterministic_parser.schemas.invoice.thrivecart.v0001.frame import Lines
 
-NUMBER_LABEL = r"invoice\s(?:no|nr|number)\b\W{0,4}"
-# Not in "Sam Total, 7 Hut Lane" and "invoice.7@hut.example".
-WORD_LABEL = r"(?:invoice|total|subtotal)[^\w.,@'-]\W{0,3}"
-# Such as "Sam Invoice 7" and "Sam Total $7", or with the code of a currency in brackets.
-LABEL_BEHIND_WORDS = rf"(?<=\w)\W+(?i:{NUMBER_LABEL}|{WORD_LABEL})(?:[0-9]|[A-Z]{{3}}\))"
+NUMBER_LABEL = r"(?i:invoice\s(?:no|nr|number)\b)"
+# As in "Sam Invoice 7" and "Sam Total $7", or with the code of a currency in brackets. Not in "Sam Total, 7 Hut Lane".
+WORD_WITH_VALUE = r"(?i:invoice|total|subtotal)[^\w.,@'-]\W{0,3}(?:[0-9]|[A-Z]{3}\))"
+# No address has the sign of a currency, as in "Sam Total,$7.00".
+WORD_WITH_CURRENCY = r"(?i:total|subtotal)\b[^\w@]*[$\u00a2-\u00a5\u20a0-\u20cf]"
+LABEL_BEHIND_WORDS = rf"(?<=\w)\W+(?:{NUMBER_LABEL}|{WORD_WITH_VALUE}|{WORD_WITH_CURRENCY})"
+# With a digit behind it, `read_free_text` reads the line and warns. Without one, the number may be in the next line.
+LABEL_WITHOUT_NUMBER = rf"^\W*{NUMBER_LABEL}(?!.*[0-9])"
+OTHER_LABEL = f"{LABEL_BEHIND_WORDS}|{LABEL_WITHOUT_NUMBER}"
 
 
 def has_label(text: Text) -> bool:
@@ -28,5 +32,5 @@ def read_block(document: Document, name: str, lines: Lines) -> None:
     "Sam Total $7". Therefore a usual word with a value counts behind other words too, which it does not in
     `read_free_text`.
     """
-    if not any(line.search(LABEL_BEHIND_WORDS) for line in lines):
+    if not any(line.search(OTHER_LABEL) for line in lines):
         read_free_text(document, name, lines, clear=BLOCK_LABELS)

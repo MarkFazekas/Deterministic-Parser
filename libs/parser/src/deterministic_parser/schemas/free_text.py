@@ -24,9 +24,9 @@ COLON_OUTSIDE_BRACKETS = rf"^\(?(?:{BRACKETS}|(?!{BRACKETS}).)*?{COLON}"
 NO_ADDRESS = r"(?<!@)(?<!\w\.)(?<!//)"
 # A value behind a label, which a part of a web address does not have.
 PRINTED_VALUE = r"[:#]?(?:\s+\S*[0-9]|[0-9]+(?!\S))"
-# What follows a usual word in a name or an address, as in "Total Tools", "Total & Sons", "Total-Tools", "Total's" and
-# "total@hut.example".
-NAME_GOES_ON = rf"\w|\s*&|[@.'\u2019-]{LETTER}|\s*{LETTER}"
+# What follows a usual word in a name or an address, as in "Total Tools", "Total & Sons", "Total-Tools", "Total, Sam",
+# "Total - Tools", "Total's" and "total@hut.example".
+NAME_GOES_ON = rf"\w|\s*&|[@.'\u2019]{LETTER}|\s*[,\u2013\u2014-]?\s*{LETTER}"
 # As a part of the font size.
 SAME_SIZE = 0.05
 

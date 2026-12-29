@@ -4,6 +4,8 @@ Put a word and a number at a grid of places over a made-up PDF, and look at each
 a coarse grid, and make it finer afterwards, because the default one takes many minutes:
 
     uv run python libs/parser/tests/strays.py made-up.pdf --across 150 --down 48
+
+On a rotated page it proves less, because the places and the text turn with the page.
 """
 
 import sys
