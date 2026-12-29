@@ -278,6 +278,10 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 
 `invoice/purchase-confirmed/0001` copies the receipt "Your purchase is confirmed" that the buyer of an online course gets by email, on A4. The originals do not name the software behind it. The seller is a field, so any company can use it. A receipt has one `productName` with a `price`. The discount of a coupon is an amount (`discount`) or a percentage (`discountRate`), and a `taxRate` adds a line for the tax. It has no settings. [Standard](libs/generator/templates/invoice/purchase-confirmed/0001/samples/standard/input.json) is an example.
 
+### ThriveCart
+
+`invoice/thrivecart/0001` copies the invoice that the checkout software ThriveCart makes for the sellers who use it, on A4. The seller is a field like the buyer; without its name, address and logo the buyer moves to the top, as in the original. An item has a `price` and a small `note`. Payments that start later get a row of their own with `laterPayment` and `laterPrice`, which do not count towards the total. A `taxRate`, also "0", adds lines for the subtotal and the tax. It has no settings. [Standard](libs/generator/templates/invoice/thrivecart/0001/samples/standard/input.json) is an example.
+
 ### Transaction Details
 
 `invoice/transaction-details/0001` copies the page on which a payment provider shows the buyer one payment, as a browser prints it on A4. The name and the texts of the provider are fields, and so is the seller, so the samples use invented ones. It covers payments that were sent, not refunds. All amounts are written without a sign; those that were paid print with a minus, and with a comma before the decimals. A payment without `items` has an `amount`, and `paidFor` says what it was for. The settings are `pageName`, `purchaseTotal` and `showZeroRows`; `schema` describes them. [Standard](libs/generator/templates/invoice/transaction-details/0001/samples/standard/input.json) is an example.

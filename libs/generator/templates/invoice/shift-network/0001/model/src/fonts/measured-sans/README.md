@@ -10,7 +10,7 @@ No free font has these widths under a licence that suits this repository:
 | DejaVu Sans Condensed        | 5.1%                                            | Too wide, but the letters are the most alike |
 | Open Sans, Noto Sans (width) | 6.4% or more at every width                     | Digits and capitals differ in different ways |
 
-A letter is stretched by at most 5% and keeps the rest of the difference as space around it, which only shows at the capital I. The files hold the same characters as [DejaVu Sans of Digistore24](../../../../../../digistore24/0001/model/src/fonts/dejavu-sans/README.md), without hinting and kerning. To make them again, run `pyftsubset` as described there on `DejaVuSansCondensed.ttf` and `DejaVuSansCondensed-Bold.ttf`, but into TTF files without `--flavor`, and then this script with [fonttools](https://github.com/fonttools/fonttools) and brotli:
+A letter is stretched by at most 5% and keeps the rest of the difference as space around it, which only shows at the capital I. The files hold the same characters as [DejaVu Sans](../../../../../../../../shared/src/fonts/dejavu-sans/README.md), without hinting and kerning. To make them again, run `pyftsubset` as described there on `DejaVuSansCondensed.ttf` and `DejaVuSansCondensed-Bold.ttf`, but into TTF files without `--flavor`, and then this script with [fonttools](https://github.com/fonttools/fonttools) and brotli:
 
 ```sh
 python make.py subset-regular.ttf tahoma.ttf Regular measured-sans-regular.woff2

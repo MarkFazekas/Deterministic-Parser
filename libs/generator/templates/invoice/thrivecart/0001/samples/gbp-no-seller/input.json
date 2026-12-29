@@ -1,0 +1,17 @@
+{
+  "template": "invoice/thrivecart/0001",
+  "currency": "GBP",
+  "issueDate": "2027-03-01",
+  "invoiceNumber": "000020419",
+  "customerName": "Casey Example",
+  "customerAddress": "Northfield Test Industries Inc.\n200 Sample Avenue\nTest Springs\nEX, 00200\nSampleland\n+000000000200",
+  "paymentMethod": "credit card",
+  "items": [
+    {
+      "description": "Drawing in Ink",
+      "note": "Monthly payments, starting Mon 1st Mar '27",
+      "price": "112.40"
+    }
+  ],
+  "supportContact": "help@brightwater.example.com"
+}

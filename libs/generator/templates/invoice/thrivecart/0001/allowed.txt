@@ -1,0 +1,9 @@
+# The fixed texts of invoice/thrivecart, also in the order in which they are printed
+ThriveCart
+thrivecart
+Company info
+Billing info
+Total USD Paid via credit card Description Total
+Subtotal Sales tax Total Contact support https
+com Click here to
+Click here to manage your billing details and view purchase history Your order was processed by ThriveCart. Copyright © 2023+ All rights reserved.

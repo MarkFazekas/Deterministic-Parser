@@ -1,0 +1,77 @@
+{%- assign hasSeller = false %}
+{%- if logo != blank or sellerName != blank or sellerAddress != blank %}{% assign hasSeller = true %}{% endif %}
+<main>
+  <p class="date">{{ issueDate }}</p>
+  <header{% unless hasSeller %} class="no-seller"{% endunless %}>
+    {%- if logo != blank %}
+    <img src="{{ logo }}" alt="Logo">
+    {%- endif %}
+    <div class="seller">
+      {%- if sellerName != blank or sellerAddress != blank %}
+      <h2>Company info</h2>
+      {%- if sellerName != blank %}
+      <p class="name">{{ sellerName }}</p>
+      {%- endif %}
+      {%- if sellerAddress != blank %}
+      <p>{{ sellerAddress }}</p>
+      {%- endif %}
+      {%- endif %}
+      <h1>Invoice {{ invoiceNumber }}</h1>
+    </div>
+    <div class="buyer">
+      {%- if customerName != blank or customerAddress != blank %}
+      <h2>Billing info</h2>
+      {%- if customerName != blank %}
+      <p>{{ customerName }}</p>
+      {%- endif %}
+      {%- if customerAddress != blank %}
+      <p>{{ customerAddress }}</p>
+      {%- endif %}
+      {%- endif %}
+    </div>
+    <div class="payment">
+      <h2>Total ({{ currency }})</h2>
+      <p class="paid">{{ total }}</p>
+      {%- if paymentMethod != blank %}
+      <p class="method">Paid via {{ paymentMethod }}</p>
+      {%- endif %}
+    </div>
+  </header>
+  <table>
+    <thead>
+      <tr><th scope="col">Description</th><th scope="col">Total</th></tr>
+    </thead>
+    <tbody>
+      {%- for item in items %}
+      <tr class="product">
+        <td>
+          <p>{{ item.description }}</p>
+          {%- if item.note != blank %}
+          <p class="note">{{ item.note }}</p>
+          {%- endif %}
+        </td>
+        <td>{{ item.price }}</td>
+      </tr>
+      {%- if item.laterPayment != blank or item.laterPrice != blank %}
+      <tr class="later">
+        <td><p>{{ item.laterPayment }}</p></td>
+        <td>{{ item.laterPrice }}</td>
+      </tr>
+      {%- endif %}
+      {%- endfor %}
+    </tbody>
+  </table>
+  <dl>
+    {%- for line in totals %}
+    <div><dt>{{ line.name }}:</dt><dd>{{ line.value }}</dd></div>
+    {%- endfor %}
+    <div><dt>Total:</dt><dd>{{ total }}</dd></div>
+  </dl>
+</main>
+<footer>
+  {%- if supportContact != blank %}
+  <p class="support">Contact support: <span class="link">{{ supportContact }}</span></p>
+  {%- endif %}
+  <p class="link">Click here to manage your billing details and view purchase history</p>
+  <p class="imprint">Your order was processed by ThriveCart. Copyright © 2023+ All rights reserved.</p>
+</footer>
