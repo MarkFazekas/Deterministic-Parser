@@ -1,0 +1,159 @@
+{
+  "template": "invoice/alza/0001",
+  "currency": "HUF",
+  "sellerName": "Brightwater Birdhouses",
+  "sellerAddress": "14 Example Street, 00014 Sample City",
+  "sellerRegistrationNumber": "0000000014",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerVatNumber": "EX00000014",
+  "sellerWebsite": "birds.example.com",
+  "sellerContact": "birds.example.com/ask",
+  "sellerPhone": "+000000000014",
+  "documentNumber": "BIRD-27-0424",
+  "issueDate": "2027-03-09",
+  "transactionDate": "2027-03-05",
+  "dueDate": "2027-03-24",
+  "receivedDate": "2027-03-17",
+  "paymentMethod": "Cash at the counter",
+  "bankName": "Example Bank (fictional)",
+  "iban": "EX00000000000000000000000014",
+  "bic": "EXAMPLE0",
+  "bankAccount": "00000000-00000000-00000014",
+  "referenceNumber": "20424",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerStreet": "240 Sample Avenue",
+  "customerPostalCode": "00200",
+  "customerCity": "Test Springs",
+  "customerRegistrationNumber": "00-00-000200",
+  "customerTaxNumber": "00000200-0-00",
+  "customerVatNumber": "EX00000200",
+  "customerEmail": "orders@example.com",
+  "customerPhone": "+000000000200",
+  "items": [
+    {
+      "code": "BLA204",
+      "description": "Birdhouse made of larch, size 1, with a roof of tin and a hook",
+      "quantity": "1",
+      "unitPrice": "7615",
+      "vatRate": "5",
+      "warranty": "18"
+    },
+    {
+      "code": "BOA211",
+      "description": "Feeder made of oak, size 2",
+      "quantity": "2",
+      "unitPrice": "3505",
+      "vatRate": "20",
+      "warranty": "18"
+    },
+    {
+      "code": "BPI218",
+      "description": "Nest box made of pine, size 3",
+      "quantity": "3",
+      "unitPrice": "6135",
+      "vatRate": "20",
+      "warranty": "18"
+    },
+    {
+      "code": "BCH225",
+      "description": "Perch made of cherry, size 4, with a roof of tin and a hook",
+      "quantity": "4",
+      "unitPrice": "3370",
+      "vatRate": "20",
+      "warranty": "18"
+    },
+    {
+      "code": "BBE232",
+      "description": "Bat box made of beech, size 1",
+      "quantity": "1",
+      "unitPrice": "7615",
+      "vatRate": "5",
+      "warranty": "18"
+    },
+    {
+      "code": "BWI239",
+      "description": "Birdhouse made of willow, size 2",
+      "quantity": "2",
+      "unitPrice": "3505",
+      "vatRate": "20",
+      "warranty": "18"
+    },
+    {
+      "code": "BLA246",
+      "description": "Feeder made of larch, size 3, with a roof of tin and a hook",
+      "quantity": "3",
+      "unitPrice": "6135",
+      "vatRate": "20",
+      "warranty": "18"
+    },
+    {
+      "code": "BOA253",
+      "description": "Nest box made of oak, size 4",
+      "quantity": "4",
+      "unitPrice": "3370",
+      "vatRate": "20",
+      "warranty": "18"
+    },
+    {
+      "code": "BPI260",
+      "description": "Perch made of pine, size 1",
+      "quantity": "1",
+      "unitPrice": "7615",
+      "vatRate": "5",
+      "warranty": "18"
+    },
+    {
+      "code": "BCH267",
+      "description": "Bat box made of cherry, size 2, with a roof of tin and a hook",
+      "quantity": "2",
+      "unitPrice": "3505",
+      "vatRate": "20",
+      "warranty": "18"
+    },
+    {
+      "code": "BBE274",
+      "description": "Birdhouse made of beech, size 3",
+      "quantity": "3",
+      "unitPrice": "6135",
+      "vatRate": "20",
+      "warranty": "18"
+    },
+    {
+      "code": "BWI281",
+      "description": "Feeder made of willow, size 4",
+      "quantity": "4",
+      "unitPrice": "3370",
+      "vatRate": "20",
+      "warranty": "18"
+    }
+  ],
+  "productIdentifiers": "BLA204: ring 000017",
+  "note": "Please keep the box until spring.",
+  "offers": [
+    {
+      "product": "Birdhouse, larch:",
+      "service": "yearly cleaning",
+      "price": "12480",
+      "availableUntil": "2027-04-22"
+    },
+    {
+      "service": "second visit in the autumn",
+      "price": "6315.5",
+      "availableUntil": "2027-04-22"
+    },
+    {
+      "product": "Nest camera:",
+      "service": "setting up on site",
+      "price": "940",
+      "availableUntil": "2027-05-03"
+    }
+  ],
+  "offersNote": "Our carpenter calls you back within a week.",
+  "advertTitle": "Bird friends",
+  "advertText": "Do you count birds? We meet by the pond every spring.",
+  "advertLink": "birds.example.com/friends",
+  "terms": "Hang the birdhouse at least two metres above the ground, where no cat can reach it, and let the hole look to the east. Rain mostly comes from the other side in Sample City, and a wet nest is a cold one.\nBEFORE WINTER: Take out the old nest and brush the floor with hot water, without soap. Mice like an empty nest too, so close the hole with a cork until the first warm week of the year.\nTHE WOOD is larch from the hills around Test Springs. It turns grey in its second summer, which harms neither the wood nor the birds. Do not paint it inside.\n\nQuestions are welcome at birds.example.com/ask",
+  "securityMark": "SAMPLE0MARK0014",
+  "printedBy": "Nest Printer 3",
+  "printedAt": "9.3.2027 14:05:33"
+}

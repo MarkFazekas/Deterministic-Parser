@@ -1,0 +1,32 @@
+<ol class="entries">
+  @for (entry of rows(); track entry) {
+  <li>
+    <div class="entry" role="group" [attr.aria-label]="`${name()} ${$index + 1}`">
+      @for (cell of cells(); track cell.key) {
+      <gen-input-field
+        [class.wide]="cell.isWide"
+        [compact]="true"
+        [field]="fieldOf(entry, cell.key)"
+        [hint]="cell.hint ?? ''"
+        [important]="cell.important ?? ''"
+        [kind]="cell.kind ?? 'text'"
+        [label]="cell.label"
+        [unit]="cell.unit ?? ''"
+      />
+      }
+      <button
+        matIconButton
+        class="remove"
+        type="button"
+        [attr.aria-label]="`Remove ${lowerName()} ${$index + 1}`"
+        (click)="remove($index, lastButton)"
+      >
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5" />
+        </svg>
+      </button>
+    </div>
+  </li>
+  }
+</ol>
+<button #lastButton="matButton" matButton="tonal" type="button" (click)="add()">Add {{ lowerName() }}</button>

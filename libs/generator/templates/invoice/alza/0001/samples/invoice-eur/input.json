@@ -1,0 +1,61 @@
+{
+  "template": "invoice/alza/0001",
+  "currency": "EUR",
+  "sellerName": "Brightwater Birdhouses",
+  "sellerAddress": "14 Example Street, 00014 Sample City",
+  "sellerRegistrationNumber": "0000000014",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerVatNumber": "EX00000014",
+  "sellerWebsite": "birds.example.com",
+  "sellerContact": "birds.example.com/ask",
+  "sellerPhone": "+000000000014",
+  "documentNumber": "BIRD-27-0421",
+  "issueDate": "2027-03-09",
+  "transactionDate": "2027-03-05",
+  "dueDate": "2027-03-24",
+  "receivedDate": "2027-03-17",
+  "paymentMethod": "Cash at the counter",
+  "bankName": "Example Bank (fictional)",
+  "iban": "EX00000000000000000000000014",
+  "bic": "EXAMPLE0",
+  "bankAccount": "00000000-00000000-00000014",
+  "referenceNumber": "20421",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerStreet": "240 Sample Avenue",
+  "customerPostalCode": "00200",
+  "customerCity": "Test Springs",
+  "customerRegistrationNumber": "00-00-000200",
+  "customerTaxNumber": "00000200-0-00",
+  "customerVatNumber": "EX00000200",
+  "customerEmail": "orders@example.com",
+  "customerPhone": "+000000000200",
+  "items": [
+    {
+      "code": "BT204",
+      "description": "Birdhouse, larch, with a hole of 32 mm",
+      "quantity": "3",
+      "unitPrice": "22.45",
+      "vatRate": "20",
+      "warranty": "18"
+    },
+    {
+      "code": "CUT3",
+      "description": "Price cut for a scratch on the roof",
+      "quantity": "1",
+      "unitPrice": "-3.7",
+      "vatRate": "20",
+      "warranty": ""
+    }
+  ],
+  "note": "Please keep the box until spring.",
+  "offers": [
+    {
+      "service": "yearly cleaning",
+      "price": "1234.5",
+      "availableUntil": "2027-04-22"
+    }
+  ],
+  "securityMark": "SAMPLE0MARK0014",
+  "printedBy": "Nest Printer 3",
+  "printedAt": "9.3.2027 14:05:33"
+}

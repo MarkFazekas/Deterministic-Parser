@@ -1,0 +1,79 @@
+{
+  "template": "invoice/alza/0001",
+  "currency": "HUF",
+  "settings": {
+    "kind": "invoice"
+  },
+  "sellerName": "LarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPine",
+  "sellerAddress": "14 Example Street, 00014 Sample City",
+  "sellerRegistrationNumber": "0000000014",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerVatNumber": "EX00000014",
+  "sellerWebsite": "birds.example.com/nest-nest-nest-nest-nest-nest-nest-nest-nest-nest-nest-nest-nest-nest-",
+  "sellerContact": "birds.example.com/ask",
+  "sellerPhone": "+000000000014",
+  "documentNumber": "LONG-NUMBER-27-04170",
+  "issueDate": "2027-03-09",
+  "transactionDate": "2027-03-05",
+  "dueDate": "2027-03-24",
+  "receivedDate": "2027-03-17",
+  "paymentMethod": "LarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPine",
+  "bankName": "LarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPine",
+  "iban": "EX000000000000000000000000000000000000000014",
+  "bic": "EXAMPLE0",
+  "bankAccount": "00000000-00000000-00000014",
+  "referenceNumber": "204172041720417204172041720417204172041720417",
+  "customerName": "LarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPine",
+  "customerStreet": "LarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPine",
+  "customerPostalCode": "00200",
+  "customerCity": "TestSpringsTestSpringsTestSpringsTestSprings",
+  "customerRegistrationNumber": "00-00-000200",
+  "customerTaxNumber": "0000020000000200000002000000020000000200",
+  "customerVatNumber": "EX00000200",
+  "customerEmail": "orders.orders.orders.orders.orders.orders.orders.orders.orders.orders.@example.com",
+  "customerPhone": "+000000000200",
+  "items": [
+    {
+      "code": "LARCH-BT-204-WITH-A-ROOF",
+      "description": "LarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPine",
+      "quantity": "200000",
+      "unitPrice": "876543215.55",
+      "vatRate": "20",
+      "warranty": "18/6"
+    },
+    {
+      "code": "CUT3",
+      "description": "Price cut",
+      "quantity": "1",
+      "unitPrice": "-876543215.55",
+      "vatRate": "12.125",
+      "warranty": ""
+    }
+  ],
+  "paymentNote": "LarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPine",
+  "erasureCodes": [
+    {
+      "product": "BT204BT204BT204BT204BT204BT204BT204BT204BT204BT204BT204BT204BT204BT204BT204BT204",
+      "code": "SAMPLE0SAMPLE0SAMPLE0SAMPLE0SAMPLE0SAMPLE0SAMPLE0SAMPLE0SAMPLE0SAMPLE0SAMPLE0"
+    }
+  ],
+  "productIdentifiers": "RingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRing",
+  "note": "LarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPine",
+  "legalNote": "LarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPine",
+  "offers": [
+    {
+      "product": "LarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPine",
+      "service": "LarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPine",
+      "price": "876543215.55",
+      "availableUntil": "2027-04-22"
+    }
+  ],
+  "offersNote": "LarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPine",
+  "advertTitle": "BirdPondBirdPondBirdPond",
+  "advertText": "LarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPine",
+  "advertLink": "birds.example.com/pond-pond-pond-pond-pond-pond-pond-pond-pond-pond-pond-pond-pond-pond-pond-pond-",
+  "terms": "LarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPine",
+  "securityMark": "SAMPLE0MARK0SAMPLE0MARK0SAMPLE0MARK0SAMPLE0MARK0",
+  "printedBy": "NestPrinterNestPrinterNestPrinterNestPrinterNestPrinter",
+  "printedAt": "9.3.2027 14:05:33"
+}

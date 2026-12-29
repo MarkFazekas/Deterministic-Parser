@@ -1,0 +1,233 @@
+<table class="pages" role="presentation">
+  <tbody>
+    <tr>
+      <td>
+        <main>
+          <header>
+            <div class="logo">{% if logo != blank %}<img src="{{ logo }}" alt="Logo">{% endif %}</div>
+            <h1>{{ heading }}</h1>
+            {%- if barcode != blank %}
+            <svg class="barcode" width="{{ barcode.points }}pt" viewBox="0 0 {{ barcode.width }} 1" preserveAspectRatio="none" aria-hidden="true"><path d="{{ barcode.path }}"/></svg>
+            {%- endif %}
+          </header>
+          <div class="subtitle">
+            <p>{% unless isCredit %}Warranty card and receipt{% endunless %}</p>
+            <p>-</p>
+          </div>
+          <div class="seller">
+            <p><span class="strong label">Seller:</span><b>{{ sellerName }}</b></p>
+            <p>{{ sellerDetails }}</p>
+          </div>
+          <div class="parties">
+            <div>
+              <dl class="dates">
+                <div><dt class="kind">VAT invoice:</dt><dd><b>{{ kindName }}</b></dd></div>
+                <div><dt>Date of issue:</dt><dd>{{ issueDate }}</dd></div>
+                <div><dt>Transaction:</dt><dd>{{ transactionDate }}</dd></div>
+                <div><dt>Payment due:</dt><dd>{{ dueDate }}</dd></div>
+                <div><dt>Goods received on</dt><dd>{{ receivedDate }}</dd></div>
+                <div><dt>Payment method:</dt><dd>{{ paymentMethod }}</dd></div>
+              </dl>
+              <h2 class="strong">Bank account:</h2>
+              {%- if isCredit %}
+              <dl class="corrected">
+                <div><dt>Invoice:</dt><dd>{{ originalInvoiceNumber }}</dd></div>
+                <div><dt>Original invoice date:</dt><dd>{{ originalInvoiceDate }}</dd></div>
+              </dl>
+              {%- elsif hasBankAccount %}
+              <dl class="bank">
+                {%- if bankName != blank %}
+                <div><dt>Bank:</dt><dd>{{ bankName }}</dd></div>
+                {%- endif %}
+                {%- if iban != blank %}
+                <div><dt>IBAN:</dt><dd>{{ iban }}</dd></div>
+                {%- endif %}
+                <div><dt>Currency:</dt><dd>{{ currency }}</dd></div>
+                {%- if bic != blank %}
+                <div><dt>BIC/SWIFT code:</dt><dd>{{ bic }}</dd></div>
+                {%- endif %}
+                {%- if bankAccount != blank %}
+                <div><dt>Account number:</dt><dd>{{ bankAccount }}</dd></div>
+                {%- endif %}
+              </dl>
+              {%- endif %}
+              <dl class="reference">
+                <div><dt>Reference no.:</dt><dd>{{ referenceNumber }}</dd></div>
+              </dl>
+            </div>
+            <div class="customer">
+              <h2 class="strong">Customer:</h2>
+              <div class="address">
+                {%- if customerName != blank %}
+                <p><b>{{ customerName }}</b></p>
+                {%- endif %}
+                {%- if customerStreet != blank %}
+                <p class="large">{{ customerStreet }}</p>
+                {%- endif %}
+                <div class="large city"><p>{{ customerPostalCode }}</p><p>{{ customerCity }}</p></div>
+              </div>
+              <div class="numbers">
+                <p>Reg. no.: {{ customerRegistrationNumber }}</p>
+                <p>{% if customerTaxNumber != blank %}Tax no.: {{ customerTaxNumber }}{% endif %}</p>
+              </div>
+              <p class="vat-number">{% if customerVatNumber != blank %}VAT reg. no.: {{ customerVatNumber }}{% endif %}</p>
+              <p class="email">{% if customerEmail != blank %}E-mail: {{ customerEmail }}{% endif %}</p>
+              <p class="phone">{% if customerPhone != blank %}Phone: {{ customerPhone }}{% endif %}</p>
+            </div>
+          </div>
+          <table class="items">
+            <thead>
+              <tr>
+                <th scope="col" class="name">Code</th>
+                <th scope="col" class="name">Description</th>
+                <th scope="col">Qty.</th>
+                <th scope="col">Unit price</th>
+                <th scope="col">Excl. VAT</th>
+                <th scope="col">VAT</th>
+                <th scope="col">VAT%</th>
+                <th scope="col">Price</th>
+                <th scope="col">Warr. (m)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for item in items %}
+              <tr class="item">
+                <td class="name code">{{ item.code }}</td>
+                <td class="name">{{ item.description }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.unitNet }}</td>
+                <td>{{ item.net }}</td>
+                <td>{{ item.vat }}</td>
+                <td>{{ item.vatRate }}</td>
+                <td>{{ item.gross }}</td>
+                <td>{{ item.warranty }}</td>
+              </tr>
+              {%- endfor %}
+            </tbody>
+            <tbody class="closing">
+              <tr>
+                <td colspan="9">
+                  <div class="total">
+                    <p class="strong">Total:</p>
+                    <p><b>{{ total }}</b></p>
+                    <p><b>{{ currency }}</b></p>
+                  </div>
+                  <div class="sums">
+                    <div class="summary">
+                      <p class="slanted">VAT summary {{ currency }}:</p>
+                      <table>
+                        <thead>
+                          <tr><th scope="col">VAT rate</th><th scope="col">Tax base</th><th scope="col">VAT</th></tr>
+                        </thead>
+                        <tbody>
+                          {%- for group in vatGroups %}
+                          <tr><td>{{ group.rate }}</td><td>{{ group.net }}</td><td>{{ group.vat }}</td></tr>
+                          {%- endfor %}
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="payable">
+                      <p class="slanted">Rounding:</p>
+                      <p>{{ rounding }}</p>
+                      <p>{{ currency }}</p>
+                      <p class="strong">Total:</p>
+                      <p><b>{{ payable }}</b></p>
+                      <p><b>{{ currency }}</b></p>
+                    </div>
+                  </div>
+                  <p class="paid">{{ paymentNote }}</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="products">
+            {%- if erasureCodes.size > 0 %}
+            <div class="product">
+              <h3 class="slanted">Erasure code(s):</h3>
+              {%- for entry in erasureCodes %}
+              <div class="erasure"><p>{% if entry.product != blank %}<b>For {{ entry.product }}:</b>{% endif %}</p><p>{{ entry.code }}</p></div>
+              {%- endfor %}
+            </div>
+            {%- endif %}
+            {%- if productIdentifiers.size > 0 %}
+            <div class="product">
+              <h3 class="slanted">Product identifier:</h3>
+              {%- for line in productIdentifiers %}
+              <p>{{ line }}</p>
+              {%- endfor %}
+            </div>
+            {%- endif %}
+          </div>
+          {%- if note != blank or legalNote != blank %}
+          <div class="notes">
+            {%- if note != blank %}
+            <p>{{ note }}</p>
+            {%- endif %}
+            {%- if legalNote != blank %}
+            <p class="slanted">{{ legalNote }}</p>
+            {%- endif %}
+          </div>
+          {%- endif %}
+          {%- if offers.size > 0 %}
+          <div class="offers">
+            <h2>Services that you forgot to buy</h2>
+            <div class="strong offers-head"><p>Type of service:</p><p>Available until</p></div>
+            {%- for offer in offers %}
+            {%- if offer.product != blank %}
+            <p>{{ offer.product }}</p>
+            {%- endif %}
+            <div class="offer"><p>- {{ offer.service }}</p><p>{{ offer.price }}</p><p>{{ offer.availableUntil }}</p></div>
+            {%- endfor %}
+            <p class="offers-note">{{ offersNote }}</p>
+          </div>
+          {%- endif %}
+          {%- if isCredit %}
+          <div class="signature">
+            <p>Customer signature</p>
+          </div>
+          {%- endif %}
+          {%- if hasAdvert %}
+          <div class="advert">
+            <div class="advert-title">
+              <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="1"/></svg>
+              {%- if advertTitle != blank %}
+              <p>{{ advertTitle }}</p>
+              {%- endif %}
+              <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="1"/></svg>
+            </div>
+            <div class="advert-body">
+              <div>{% if advertLogo != blank %}<img src="{{ advertLogo }}" alt="Advertisement">{% endif %}</div>
+              <div>
+                <p>{{ advertText }}</p>
+                <p><u>{{ advertLink }}</u></p>
+              </div>
+            </div>
+            <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="1"/></svg>
+          </div>
+          {%- endif %}
+          {%- if stamp != blank %}
+          <div class="stamp"><img src="{{ stamp }}" alt="Company stamp"></div>
+          {%- endif %}
+          {%- if terms.size > 0 %}
+          <div class="terms">
+            {%- for line in terms %}
+            <p>{{ line }}</p>
+            {%- endfor %}
+          </div>
+          {%- endif %}
+        </main>
+      </td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr><td><div class="space"></div></td></tr>
+  </tfoot>
+</table>
+<footer>
+  <div>
+    <p>Security mark</p>
+    <p>{{ securityMark }}</p>
+  </div>
+  <p class="mark">E</p>
+  <p class="printed">{% if printedBy != blank or printedAt != blank %}<span class="slanted">Printed by: </span>{{ printedBy }}{% if printedBy != blank and printedAt != blank %}   {% endif %}{{ printedAt }}{% endif %}</p>
+</footer>

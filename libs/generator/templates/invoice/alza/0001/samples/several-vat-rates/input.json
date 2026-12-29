@@ -1,0 +1,71 @@
+{
+  "template": "invoice/alza/0001",
+  "currency": "HUF",
+  "sellerName": "Brightwater Birdhouses",
+  "sellerAddress": "14 Example Street, 00014 Sample City",
+  "sellerRegistrationNumber": "0000000014",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerVatNumber": "EX00000014",
+  "sellerWebsite": "birds.example.com",
+  "sellerContact": "birds.example.com/ask",
+  "sellerPhone": "+000000000014",
+  "documentNumber": "BIRD 27/0420",
+  "issueDate": "2027-03-09",
+  "transactionDate": "2027-03-05",
+  "dueDate": "2027-03-24",
+  "receivedDate": "2027-03-17",
+  "paymentMethod": "Cash at the counter",
+  "bankName": "Example Bank (fictional)",
+  "iban": "EX00000000000000000000000014",
+  "bic": "EXAMPLE0",
+  "bankAccount": "00000000-00000000-00000014",
+  "referenceNumber": "20420",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerStreet": "240 Sample Avenue",
+  "customerPostalCode": "00200",
+  "customerCity": "Test Springs",
+  "customerRegistrationNumber": "00-00-000200",
+  "customerTaxNumber": "00000200-0-00",
+  "customerVatNumber": "EX00000200",
+  "customerEmail": "orders@example.com",
+  "customerPhone": "+000000000200",
+  "items": [
+    {
+      "code": "BT310K",
+      "description": "Seed mix for the winter, 5 kg",
+      "quantity": "2",
+      "unitPrice": "3125",
+      "vatRate": "5",
+      "warranty": "6"
+    },
+    {
+      "code": "GUIDE",
+      "description": "Walk along the ponds with a guide",
+      "quantity": "2",
+      "unitPrice": "1850",
+      "vatRate": "0",
+      "warranty": ""
+    },
+    {
+      "code": "BT204",
+      "description": "Birdhouse, larch, with a hole of 32 mm",
+      "quantity": "3",
+      "unitPrice": "8640",
+      "vatRate": "20",
+      "warranty": "18"
+    },
+    {
+      "code": "BOOK5",
+      "description": "Which bird sings there? A book about songs",
+      "quantity": "4",
+      "unitPrice": "2365.5",
+      "vatRate": "5",
+      "warranty": ""
+    }
+  ],
+  "paymentNote": "Please pay by bank transfer.",
+  "productIdentifiers": "BT204: ring 000016, Example Carpentry",
+  "securityMark": "SAMPLE0MARK0014",
+  "printedBy": "Nest Printer 3",
+  "printedAt": "9.3.2027 14:05:33"
+}
