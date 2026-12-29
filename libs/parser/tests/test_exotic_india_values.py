@@ -179,6 +179,21 @@ def test_label_in_a_text_is_a_leftover(name: str, label: str) -> None:
 
 
 @pytest.mark.parametrize("name", ["exporter", "billing"])
+def test_label_behind_a_full_stop_is_a_leftover(name: str) -> None:
+    order = vary(**{name: ("Maple Test Goods", "Hut.Order Total 17")})
+
+    assert "Hut.Order Total 17" in join_leftovers(order)
+
+
+@pytest.mark.parametrize("name", ["exporter", "billing"])
+def test_usual_label_in_an_email_address_is_no_label(name: str) -> None:
+    order = vary(**{name: ("Maple Test Goods", "invoice@hut.example")})
+
+    assert read_fields(order)[f"{name}_address"] == "Maple Test Goods\ninvoice@hut.example"
+    assert not list_warnings(order)
+
+
+@pytest.mark.parametrize("name", ["exporter", "billing"])
 def test_unknown_label_in_an_address_is_a_warning(name: str) -> None:
     order = vary(**{name: ("Maple Test Goods", "VAT ID: QQ000", "c/o: Sam")})
 

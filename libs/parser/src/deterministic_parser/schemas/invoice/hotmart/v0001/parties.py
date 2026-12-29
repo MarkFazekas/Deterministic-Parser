@@ -4,6 +4,7 @@ from itertools import pairwise
 from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.free_text import read_free_text
 from deterministic_parser.schemas.invoice.hotmart.v0001.codes import is_code, is_country_and_number, is_email
 from deterministic_parser.schemas.invoice.hotmart.v0001.frame import (
     BUYER_START,
@@ -16,10 +17,9 @@ from deterministic_parser.schemas.invoice.hotmart.v0001.frame import (
 from deterministic_parser.schemas.invoice.hotmart.v0001.labels import (
     BUYER,
     BUYER_VAT,
+    CLEAR_LABELS,
     EMAIL,
-    LABELLED_LINE,
     SELLER_VAT,
-    has_label,
 )
 
 if TYPE_CHECKING:
@@ -108,19 +108,11 @@ def _read_block(document: Document, frame: Frame, lines: Sequence[Text], block: 
     if not parts or not _are_certain(parts, block):
         return
     address, *labelled = parts
-    _read_address(document, block.name, address.lines)
+    if not read_free_text(document, block.name, address.lines, clear=CLEAR_LABELS):
+        return
     for lines_of_field, label, wording in labelled:
         if label and document.label(wording, label):
             document.data.read(FIELDS[label], *lines_of_field)
-
-
-def _read_address(document: Document, name: str, lines: Sequence[Text]) -> None:
-    """Reads the name and the address. They are free text, so a line may have a label of its own."""
-    document.data.read(name, *lines)
-    for line in lines:
-        if line.search(LABELLED_LINE):
-            message = f'"{line.text}" looks like a label with a value. It is returned as a part of the text around it.'
-            document.warn("labelled_line_in_text", message, line)
 
 
 def _split_block(document: Document, frame: Frame, lines: Sequence[Text], block: Block) -> list[Part]:
@@ -142,7 +134,7 @@ def _split_block(document: Document, frame: Frame, lines: Sequence[Text], block:
 def _continues(frame: Frame, part: Part, pair: tuple[Text, Text], width: float) -> bool:
     """Tells whether a line belongs to the field above it, which needs no reason only for the name and the address."""
     if part.label is None:
-        return not has_label(pair[1])
+        return True
     return frame.is_wrapped(*pair, width)
 
 

@@ -4,7 +4,7 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from digistore24 import PLAIN, list_leftovers, read_fields, vary
+from digistore24 import PLAIN, list_leftovers, list_warnings, read_fields, vary
 from made_sales import PAGE_BREAK
 
 if TYPE_CHECKING:
@@ -84,6 +84,13 @@ def test_label_in_a_text_is_a_leftover(name: str, line: str) -> None:
     changed = vary(**{name: text})
 
     assert line in list_leftovers(changed)
+
+
+def test_unknown_label_in_the_buyer_is_a_warning() -> None:
+    changed = vary(buyer=("Sam Placeholder", "2nd Tax ID: 5"))
+
+    assert read_fields(changed)["buyer"] == "Sam Placeholder\n2nd Tax ID: 5"
+    assert list_warnings(changed) == ["labelled_line_in_text"]
 
 
 def test_label_as_a_product_number_is_a_leftover() -> None:

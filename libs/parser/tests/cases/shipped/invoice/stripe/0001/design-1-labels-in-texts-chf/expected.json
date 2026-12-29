@@ -122,6 +122,12 @@
     },
     {
       "code": "labelled_line_in_text",
+      "message": "\"Sample Storage, Bill to desk\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "Sample Storage, Bill to desk"
+    },
+    {
+      "code": "labelled_line_in_text",
       "message": "\"Description Qty Unit price Amount\" looks like a label with a value. It is returned as a part of the text around it.",
       "page": 1,
       "text": "Description Qty Unit price Amount"

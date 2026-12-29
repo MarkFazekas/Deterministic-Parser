@@ -13,6 +13,7 @@ const otherFields = new Set([
   'logo',
   'accentColor',
   'issueDate',
+  'orderDate',
   'purchaseDate',
   'dueDate',
   'effectiveDate',

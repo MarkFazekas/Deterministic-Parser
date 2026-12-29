@@ -62,11 +62,17 @@ KINDS = (
         "Payout amount:",
     ),
 )
-# Words such as "Product" can start any text, but nobody starts one with these.
-CLEAR_WORDINGS = (
-    "Discount code",
-    *(wording for label in LABELS for wording in label.wordings if wording.endswith(":")),
+# Words such as "Product" can be in any text, but nobody writes these into one.
+CLEAR_LABELS = (
+    INVOICE_NUMBER,
+    CREDIT_NOTE_NUMBER,
+    *(label for _, label in OTHER_NUMBERS),
+    NET_SUM,
+    TOTAL,
+    SERVICE_DATE,
+    CONDITIONS,
 )
+CLEAR_WORDINGS = ("Discount code", *(wording for label in CLEAR_LABELS for wording in label.wordings))
 
 
 def starts_with(text: Text, wording: Label | str) -> bool:

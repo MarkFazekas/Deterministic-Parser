@@ -37,3 +37,9 @@ The receiver of this payment is Verified Need help
 # Its font
 file d4a33ab5da51d8a1ef61d008cb8cd91f4d0d2bc3e8fc0e2f176a70014fd30d42 Measured Grotesque Bold, made from Figtree 2.002, SIL Open Font License
 file 464b7d83e097a0835dc465a7a2dd6026b83f4e5d0d4dc595ab7c311728f5e4d9 Measured Grotesque Regular, made from Figtree 2.002, SIL Open Font License
+
+# Labels and values of the page as the parser's schema and its tests name them
+Payment Sent
+Invoice Sent
+Transaction status Completed Billing address
+transaction_status Completed billing_address

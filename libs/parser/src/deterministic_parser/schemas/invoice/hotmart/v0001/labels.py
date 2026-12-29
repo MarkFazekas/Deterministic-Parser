@@ -71,7 +71,6 @@ CLEAR_LABELS = (
 SHORT_LABEL = r"(?i)^(?:invoice|vat|item|quantity|total)(?!\s*[^\W\d_])(?!\w)"
 # A colon after a word, as in "Phone: 5", but not one in a time or in a web address.
 COLON = r"(?<![0-9])(?<![cC]/[oO]):(?!//)|(?<=[0-9]):(?![0-9])"
-LABELLED_LINE = rf"^[^\W\d_][^:]*(?:{COLON})"
 
 
 def has_label(text: Text) -> bool:

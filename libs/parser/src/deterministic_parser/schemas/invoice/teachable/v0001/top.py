@@ -4,6 +4,7 @@ import re
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.dates import make_date
+from deterministic_parser.schemas.free_text import read_free_text
 from deterministic_parser.schemas.invoice.teachable.v0001.flow import (
     PART_DISTANCE,
     count_breaks,
@@ -25,7 +26,7 @@ from deterministic_parser.schemas.invoice.teachable.v0001.labels import (
     TOP_LABELS,
     has_label,
 )
-from deterministic_parser.schemas.invoice.teachable.v0001.party import read_address, read_contact, read_party
+from deterministic_parser.schemas.invoice.teachable.v0001.party import read_contact, read_party
 from deterministic_parser.schemas.spacing import measure_distance
 
 if TYPE_CHECKING:
@@ -137,7 +138,8 @@ def _read_addresses(document: Document, frame: Frame, column: Sequence[Text]) ->
         before = first[-1]
         first = below if _is_delivery(before, below) else []
     label, *address = first or (None,)
-    if label and DELIVERY.is_known(label.text) and read_address(document, "delivery_address", address):
+    is_delivery = label is not None and DELIVERY.is_known(label.text)
+    if is_delivery and read_free_text(document, "delivery_address", address, clear=TOP_LABELS):
         document.label(label, DELIVERY)
 
 

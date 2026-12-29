@@ -8,9 +8,8 @@ from deterministic_parser.schemas.invoice.purchase_confirmed.v0001.labels import
     AMOUNT_PAID,
     TAX_NUMBER,
     TITLE,
-    has_label_inside,
     is_number,
-    warn_about_labels,
+    read_block,
 )
 from deterministic_parser.schemas.invoice.purchase_confirmed.v0001.wrapping import is_one_word
 
@@ -46,9 +45,7 @@ def read_header(document: Document, parts: Parts) -> None:
     is_aligned = frame.start_at(seller, start)
     if not is_aligned or not _fits(parts, seller, address):
         return
-    if not any(map(has_label_inside, seller)):
-        document.data.read("seller", *seller)
-        warn_about_labels(document, *seller)
+    read_block(document, "seller", seller)
     _read_address(document, frame, address)
 
 
@@ -100,10 +97,7 @@ def _read_address(document: Document, frame: Frame, lines: Lines) -> None:
     splits = [document.split_label(line, TAX_NUMBER) for line in lines]
     starts = [index for index, split in enumerate(splits) if split]
     start = starts[0] if starts else len(lines)
-    address = lines[:start]
-    if not any(map(has_label_inside, address)):
-        document.data.read("seller_address", *address)
-        warn_about_labels(document, *address)
+    read_block(document, "seller_address", lines[:start])
     split = splits[start] if starts else None
     if split and split.rest is not None:
         _read_tax_number(document, frame, split.wording, lines[start:], split.rest)

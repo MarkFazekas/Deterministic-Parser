@@ -113,6 +113,7 @@ loopback
 lru
 lzw
 lzwdecode
+mailto
 maketrans
 maxlen
 mediabox

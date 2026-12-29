@@ -109,4 +109,7 @@ def _read_row(document: Document, table: Table, labels: Labels, regions: Iterabl
             left, right = label.left, label.left + width
             lines = [line for region in usual for line in take_lines(region, left, right)]
             lines = drop_crowded(table.take_connected(lines))[: entry.most_lines]
+            # The user types the seller and the buyer below their labels, often with a line such as "Tax ID: 17",
+            # and samples have even labels of the layout there. So neither is a reason for a doubt, as it is for
+            # `read_free_text`.
             document.data.read(entry.name, *lines, convert=entry.convert)

@@ -111,11 +111,6 @@ def contains_label(text: Text) -> bool:
     return _contains(text, CLEAR)
 
 
-def is_labelled(text: Text) -> bool:
-    """Tells whether a text looks like an unknown label with a value, such as `VAT ID: 5`."""
-    return text.search(f"^{WORDS}") is not None
-
-
 def has_unknown_label(text: Text) -> bool:
     """Tells whether a text has something like `Fax: 5` anywhere outside of brackets."""
     outside = re.sub(r"\([^()]*\)", " ", text.text)

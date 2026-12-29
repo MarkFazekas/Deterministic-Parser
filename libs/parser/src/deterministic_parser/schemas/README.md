@@ -14,7 +14,7 @@ schemas/
         schema.py           output model and `read`
 ```
 
-`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code goes into a shared module only when a second schema needs exactly the same, and the results of no other schema may change. It stands beside the document types, not in a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code and the number of its decimals, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`named_dates.py`](named_dates.py) reads dates with the name of a month [in any language](#dates-in-any-language), [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the amounts of an invoice add up, [`spacing.py`](spacing.py) measures the distances between lines, and [`text_flow.py`](text_flow.py) tells whether a text [goes on at the next page](#texts-over-several-pages). A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
+`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code goes into a shared module only when a second schema needs exactly the same, and the results of no other schema may change. It stands beside the document types, not in a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code and the number of its decimals, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`named_dates.py`](named_dates.py) reads dates with the name of a month [in any language](#dates-in-any-language), [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the amounts of an invoice add up, [`spacing.py`](spacing.py) measures the distances between lines, [`text_flow.py`](text_flow.py) tells whether a text [goes on at the next page](#texts-over-several-pages), and [`free_text.py`](free_text.py) reads [names and addresses](#names-and-addresses). A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
 
 Import from `deterministic_parser.schema` and Pydantic only. Never import pdfplumber.
 
@@ -114,21 +114,51 @@ A longer label that nobody has declared cannot be recognised: if only "Order" is
 
 Declare all labels in `Schema(labels=...)`; using another one is an error. `label_by_place` accepts any wording except one that is known for another label of the schema, because then the document is not what the schema expects. It returns whether it accepted the label. Read the text of a label only if it did.
 
-| To claim                            | Use                                                                     |
-| ----------------------------------- | ----------------------------------------------------------------------- |
-| Data                                | `document.data.read("total", text, convert=...)`                        |
-| A row of a list                     | `row = document.data.add_row("items")`, then `row.read(...)`            |
-| A label whose place says what it is | `document.label_by_place(text, LABEL)`; an unknown wording is a warning |
-| A label whose place does not say it | `document.label(text, LABEL)`; an unknown wording stays a leftover      |
-| Text that is always the same        | `document.fixed_text(region, "Thank you")`                              |
-| Text that may differ but is no data | `document.variable_text("notice", text)`                                |
-| A filled form field                 | `document.data.read("name", document.form_field("customer"))`           |
+| To claim                            | Use                                                                                      |
+| ----------------------------------- | ---------------------------------------------------------------------------------------- |
+| Data                                | `document.data.read("total", text, convert=...)`                                         |
+| A row of a list                     | `row = document.data.add_row("items")`, then `row.read(...)`                             |
+| A label whose place says what it is | `document.label_by_place(text, LABEL)`; an unknown wording is a warning                  |
+| A label whose place does not say it | `document.label(text, LABEL)`; an unknown wording stays a leftover                       |
+| A name or an address                | `read_free_text(document, "buyer", lines, clear=...)`, see [below](#names-and-addresses) |
+| Text that is always the same        | `document.fixed_text(region, "Thank you")`                                               |
+| Text that may differ but is no data | `document.variable_text("notice", text)`                                                 |
+| A filled form field                 | `document.data.read("name", document.form_field("customer"))`                            |
 
-- `document.data.derive("currency", "USD")` stores something that has no characters of its own. `document.warn(code, message)` tells the user what to check, such as amounts that do not add up. Given a text as its third argument, the warning repeats it with its place. In a block without labels of its own, such as an address, read a line with an unknown label, such as "VAT ID: 17", as a part of the block and warn with `labelled_line_in_text`; a line with a known label of the layout stays a leftover.
+- `document.data.derive("currency", "USD")` stores something that has no characters of its own. `document.warn(code, message)` tells the user what to check, such as amounts that do not add up. Given a text as its third argument, the warning repeats it with its place.
 - If `convert` returns `None` or raises an error such as those of `Decimal` and `date`, the text stays a leftover and `read` returns `None`. So a schema need not check first whether a text is an amount or a date.
 - `read` takes several texts, for one that continues on the next page, and joins them with a line break. If there is no text, the field stays empty.
 - Data keeps the characters of the PDF. `find_words`, `search` and the labels see a ligature as its letters.
 - A field holds text, a whole number, a `Decimal`, a date or a time. Floats are refused, also as the type of a field, because they change amounts.
+
+## Names and addresses
+
+A block such as an address has no labels of its own, so nothing tells a line that has come into it from the rest. Read it with `read_free_text`:
+
+```python
+# Nobody writes these into a name or an address. The other labels of this layout, such as "Total", are usual words.
+CLEAR_LABELS = (INVOICE_NUMBER, DUE_DATE, BUYER)
+
+lines = page.take_column_lines(left=buyer.left, right=seller.left)
+if read_free_text(document, "buyer", lines, clear=CLEAR_LABELS):
+    document.label(buyer, BUYER)
+```
+
+It reads all lines or none, and the answer tells which:
+
+| Line                                                          | What happens                                         |
+| ------------------------------------------------------------- | ---------------------------------------------------- |
+| `VAT ID: 17`, `2nd Tax ID: 5`, `8 Lane, Fax: 23`              | It is read, with the warning `labelled_line_in_text` |
+| `Total USD 17`, with any label, a word and a digit            | It is read, with the same warning                    |
+| `c/o: Sam`, `Open 10:30`, `Total Tools Ltd`                   | It is read                                           |
+| `DUE DATE 17`, `8 Lane, due date 17`, with a clear label      | The block stays a leftover                           |
+| `Total`, `(Total)`, `Total: 17`, with any label of the schema | The block stays a leftover                           |
+| Small print, a wide gap, a line too close to the one above it | The block stays a leftover                           |
+
+- Take the lines first, as the layout has them: their edge, their distance, and with [`TextFlow`](#texts-over-several-pages) whether they go on at the next page.
+- If samples or originals have clear labels in such a text, give them as `usual=Usual(labels=...)` instead of `clear`, as [Stripe](invoice/stripe/v0001/labels.py) does. Then a line such as `8 Lane, date due 17` is read with the warning. `Date due 17` still makes the block a leftover, as with any label at the start of a line.
+- `Maple Ltd. (Tax number: 5)` causes the warning too. If the originals have such brackets, `Usual(has_brackets=True)` leaves it out, as [Shift Network](invoice/shift_network/v0001/parties.py) does.
+- For a text with other rules for known labels, `warn_about_labels(document, lines)` gives only the warnings. State the reason in the code. In [Wise Web](invoice/wise_web/v0001/top.py), for example, the user often types such a line, so a warning would say little.
 
 ## Dates in any language
 
@@ -142,7 +172,7 @@ def parse_date(text: str) -> date | None:
 - Try the usual form of the layout first, and call `parse_named_date` only if the labels are in another language too (`document.is_foreign`). Loading the languages takes about half a second for each document that needs them, several seconds on an overloaded machine, and nothing for others. After that each different date takes a few milliseconds, so a table with thousands of them may reach the time limit.
 - `orders` says in which orders the layout prints the day, the month and the year. Leave it out only if the order follows the language. The parts cannot be confused, because the year must have four digits.
 - The text must be the date and nothing else. The weekday, words such as "de" and signs between the parts are understood if the language of the month writes them there. A comma behind the date is not a part of it.
-- The answer is nothing if the date does not exist, if the weekday is wrong, for a year before 1900 or after 2099, and for the months of another calendar. The same holds for a word that is another month in another language. Even "mai" and "may" are such words, because one or two other languages shorten another month to them.
+- The answer is nothing if the date does not exist, if the weekday is wrong, for a year before 1900 or after 2099, and for the months of another calendar. The same holds for a word that is another month in another language. Even "mai" and "may" are such words, because one or two other languages shorten another month to them. A full name that Babel knows only from another language is read as the month of that language.
 - An abbreviation such as "sep." is never enough, because programs shorten names in different ways. It needs a weekday or `beside`, and it stays unclear if the full names of two months begin with it in that language, such as "jui" in French.
 - A word of the date, such as the weekday, can decide the language. So can another date of the same document: give it as `beside`, as [elopage](invoice/elopage/v0001/reader.py) does.
 

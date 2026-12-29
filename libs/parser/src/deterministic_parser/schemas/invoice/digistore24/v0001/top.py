@@ -4,6 +4,7 @@ import re
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.free_text import read_free_text
 from deterministic_parser.schemas.invoice.digistore24.v0001.dates import parse_date
 from deterministic_parser.schemas.invoice.digistore24.v0001.frame import (
     LINE,
@@ -13,6 +14,7 @@ from deterministic_parser.schemas.invoice.digistore24.v0001.frame import (
     is_row_place,
 )
 from deterministic_parser.schemas.invoice.digistore24.v0001.labels import (
+    CLEAR_LABELS,
     INVOICE_NUMBER,
     KINDS,
     OTHER_NUMBERS,
@@ -57,7 +59,7 @@ def read_parties(document: Document, frame: Frame, lines: Sequence[Text], title:
         _read_seller(document, seller, sender)
     buyer = [line for line in lines if frame.is_text(line)]
     if _is_block(frame, buyer, LINE) and _is_buyer(frame, sender, buyer, title):
-        document.data.read("buyer", *buyer)
+        read_free_text(document, "buyer", buyer, clear=CLEAR_LABELS)
 
 
 def _is_buyer(frame: Frame, sender: Sequence[Text], buyer: Sequence[Text], title: Text) -> bool:
@@ -124,7 +126,8 @@ def _is_block(frame: Frame, lines: Sequence[Text], distance: float) -> bool:
 def _read_seller(document: Document, seller: Sequence[Text], sender: Sequence[Text]) -> None:
     """Reads the name and the address, which the sender line repeats with bullets between them.
 
-    So it is certain where the name ends, and that no other text has come into one of the two.
+    So it is certain where the name ends, and that no other text has come into one of the two. That is more than
+    `read_free_text` could tell.
     """
     parts = _squash(sender).split(BULLET)
     if _squash(seller) != "".join(parts):

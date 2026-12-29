@@ -1,0 +1,6 @@
+# The fixed texts of invoice/woocommerce, also in the order in which they are printed
+WooCommerce
+Order Number Order Date
+Subtotal Ft Total Ft
+Ft Subtotal Ft Total
+Ft Total Ft Bank Details
