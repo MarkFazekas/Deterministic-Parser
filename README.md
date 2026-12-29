@@ -28,7 +28,8 @@ uv run deterministic-parser parse invoice.pdf
 
 The command prints the result as JSON. The schema library reads these layouts, and the [guide for schema authors](libs/parser/src/deterministic_parser/schemas/README.md) tells how to add a schema:
 
-- Invoice / Billingo, also in its older design with grey lines
+- Invoice / alza
+- Invoice / Billingo, also in its blue design and its older design with grey lines
 - Invoice / Billsoft
 - Invoice / billzone
 - Invoice / Digistore24

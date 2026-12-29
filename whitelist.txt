@@ -233,6 +233,7 @@ utils
 uvicorn
 v0001
 v0002
+v0003
 validator
 ws
 x0
@@ -244,4 +245,5 @@ billingo
 billzone
 hu
 szamlazz
+alza
 billsoft

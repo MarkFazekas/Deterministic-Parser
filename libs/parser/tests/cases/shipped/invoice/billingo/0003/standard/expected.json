@@ -1,0 +1,98 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billingo",
+    "version": "0003"
+  },
+  "data": {
+    "title": "ELECTRONIC INVOICE",
+    "kind": "invoice",
+    "invoice_number": "RP-2029-51",
+    "seller_name": "Riverside Paddles",
+    "seller_address": "Sample City\n14 Example Street\n00014\nExampleland",
+    "seller_tax_number": "00000014-0-00",
+    "seller_eu_tax_number": "EX00000014",
+    "bank_account": "00000000-00000014",
+    "iban": "EX00000000000014",
+    "bank_name": "Example Bank (fictional)",
+    "buyer_name": "Northfield Test Industries Inc.",
+    "buyer_address": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+    "buyer_tax_number": "00000200-0-00",
+    "issue_date": "2029-06-05",
+    "supply_date": "2029-06-01",
+    "due_date": "2029-06-27",
+    "payment_method": "Bank transfer",
+    "net_total": "54707",
+    "total": "65648",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "comment": "Hang it at least a metre from the wall.",
+    "items": [
+      {
+        "name": "Hammock for two",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "43802",
+        "net": "43802",
+        "vat_rate": "20",
+        "gross": "52562"
+      },
+      {
+        "name": "Garden lantern",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "2868",
+        "net": "8605",
+        "vat_rate": "20",
+        "gross": "10326"
+      },
+      {
+        "name": "Rope, by the metre",
+        "quantity": "7.5",
+        "unit": "m",
+        "unit_price": "572",
+        "net": "4286",
+        "vat_rate": "20",
+        "gross": "5144"
+      },
+      {
+        "name": "Price cut for a torn box",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "-1986",
+        "net": "-1986",
+        "vat_rate": "20",
+        "gross": "-2383"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "10941"
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/1"
+    },
+    {
+      "name": "legal_note",
+      "text": "Whoever finds a mistake in this document may keep it."
+    },
+    {
+      "name": "service_note",
+      "text": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "invalid_iban",
+      "message": "The IBAN is not valid: its check digits or its form are wrong. It is returned as it is printed.",
+      "page": 1,
+      "text": "EX00000000000014"
+    }
+  ]
+}
