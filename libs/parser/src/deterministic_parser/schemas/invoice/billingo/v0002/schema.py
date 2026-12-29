@@ -8,13 +8,13 @@ The documents are printed in the language of the seller, so the places tell what
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schema import Schema
+from deterministic_parser.schemas.invoice.billingo.footers import read_footers
 from deterministic_parser.schemas.invoice.billingo.reader import Reader
+from deterministic_parser.schemas.invoice.billingo.v0002 import labels
 from deterministic_parser.schemas.invoice.billingo.v0002.closing import read_table, read_totals, understand_closing
 from deterministic_parser.schemas.invoice.billingo.v0002.comment import read_comment
 from deterministic_parser.schemas.invoice.billingo.v0002.details import read_details
-from deterministic_parser.schemas.invoice.billingo.v0002.labels import LABELS
 from deterministic_parser.schemas.invoice.billingo.v0002.model import BillingoData
-from deterministic_parser.schemas.invoice.billingo.v0002.pages import read_footers
 from deterministic_parser.schemas.invoice.billingo.v0002.parties import read_parties
 from deterministic_parser.schemas.invoice.billingo.v0002.parts import find_parts
 from deterministic_parser.schemas.invoice.billingo.v0002.title import check_total, read_heading
@@ -30,7 +30,8 @@ def read(document: Document) -> None:
     parts = find_parts(document)
     reader = Reader(document, is_foreign=document.is_foreign(parts.list_labels()))
     first, *others = parts.pages
-    read_footers(reader, parts.pages)
+    footers = [page.footer for page in parts.pages]
+    read_footers(reader, footers, labels.PAGE, labels.CLEAR_LABELS)
     kind = read_heading(document, first)
     for other in others:
         reader.repeat(first.head, other.head)
@@ -52,4 +53,4 @@ def _read_table(reader: Reader, table: Table, comment: Comment | None) -> None:
         read_comment(reader, comment)
 
 
-SCHEMA = Schema(model=BillingoData, read=read, labels=LABELS)
+SCHEMA = Schema(model=BillingoData, read=read, labels=labels.LABELS)

@@ -118,7 +118,7 @@ class MadeInvoice:
         ("{account}", "30000031-31000003"),
         ("{iban}", "EX33300000313100000300000031"),
         ("{bank}", "Made-up Bank"),
-        ("{swift}", "KITEEX31"),
+        ("{swift}", "SAMPLE31"),
     )
     buyer_name: Lines = ("Kim Placeholder",)
     buyer_address: Lines = ("Test Springs", "9 Made-up Road", "00039")

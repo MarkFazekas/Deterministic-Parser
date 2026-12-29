@@ -52,7 +52,7 @@ def test_every_field_is_read() -> None:
         "bank_account": "30000031-31000003",
         "iban": "EX33300000313100000300000031",
         "bank_name": "Made-up Bank",
-        "swift": "KITEEX31",
+        "swift": "SAMPLE31",
         "buyer_name": "Kim Placeholder",
         "buyer_address": "Test Springs\n9 Made-up Road\n00039",
         "buyer_tax_number": "90000039-3-39",

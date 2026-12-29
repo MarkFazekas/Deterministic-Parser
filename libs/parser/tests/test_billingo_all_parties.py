@@ -61,9 +61,9 @@ def test_text_that_touches_a_number_is_a_warning(design: Design, place: int, tou
         ("{registration}", "3130000031", []),
         ("{registration}", "30000031", []),
         ("{registration}", "313000003", ["unusual_number"]),
-        ("{swift}", "KITEEX31", []),
-        ("{swift}", "KITEEX31XXX", []),
-        ("{swift}", "KITEEX3100", ["unusual_number"]),
+        ("{swift}", "SAMPLE31", []),
+        ("{swift}", "SAMPLE31XXX", []),
+        ("{swift}", "SAMPLE3100", ["unusual_number"]),
         # The name of a bank can have a digit.
         ("{bank}", "Kite31", []),
     ],
