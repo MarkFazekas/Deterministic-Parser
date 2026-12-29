@@ -3,6 +3,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 
 import type { Context } from '../command.ts';
+import { hasNoText } from '../inventory/document-record.ts';
 import { type Originals, readOriginals } from '../inventory/originals.ts';
 import { checkPrivacy, type Leak, type PushedFile } from './check-privacy.ts';
 import { checkValues, findFilesWithValues } from './check-values.ts';
@@ -45,6 +46,7 @@ export async function runPrivacy(args: readonly string[], context: Context): Pro
     await listNotCompared(files, choice),
   );
   const isClean = await compareAll({ ...push, files }, originals, choice, context.print);
+  printWithoutText(originals, devLoopFolder, context.print);
   const isGood = isClean && originals.gaps.length === 0 && choice.unknown.length === 0;
   context.print(
     `${isGood ? 'PASS' : 'FAIL'}. Compared ${String(files.length)} files and messages with ${describe(originals)}`,
@@ -152,8 +154,20 @@ function printAll(print: Context['print'], title: string, lines: readonly string
   }
 }
 
+/** Tells only the number, because the inventory sorts no document without text into a layout. */
+function printWithoutText({ records }: Originals, devLoopFolder: string, print: Context['print']): void {
+  const count = records.filter((record) => hasNoText(record)).length;
+  if (count === 0) {
+    return;
+  }
+  const lists = path.join(devLoopFolder, '*/layouts.md');
+  print(
+    `${String(count)} originals hold no readable text and were NOT compared; compare them by eye. They are under "Set aside" in ${lists}\n`,
+  );
+}
+
 function describe({ records, folders }: Originals): string {
-  const unread = records.filter(({ setAside, texts }) => setAside !== undefined && texts.length === 0);
+  const unread = records.filter((record) => hasNoText(record));
   return [
     `${String(records.length)} originals, ${String(unread.length)} of which have no readable text, from:`,
     ...folders.map((folder) => `  ${folder}`),

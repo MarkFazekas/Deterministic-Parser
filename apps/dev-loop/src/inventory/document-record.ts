@@ -35,6 +35,14 @@ const minimumCharacters = 40;
 /** Later pages are not read. */
 export const maximumPages = 100;
 
+/** Why a scan is set aside. Its few characters, if any, say nothing about what it shows. */
+const scan = 'no text, probably a scan';
+
+/** Whether nobody can compare the texts of a document, because it is a scan, has only outlines or could not be read. */
+export function hasNoText({ setAside, texts }: DocumentRecord): boolean {
+  return texts.length === 0 || setAside === scan;
+}
+
 /** Reads a document. Never fails: a file that cannot be read is set aside with the reason. */
 export async function readRecord(file: string, bytes: Uint8Array): Promise<DocumentRecord> {
   const empty = { file, hash: hashBytes(bytes), pageCount: 0, paper: [], metadata: {} } as const;
@@ -69,7 +77,7 @@ function describe(pdf: PdfContent): Omit<DocumentRecord, 'file' | 'hash'> {
   const texts = pdf.pages.flatMap((page, index) => recordTexts(page, index + 1));
   const characters = texts.reduce((sum, { text }) => sum + text.length, 0);
   return {
-    ...(characters < minimumCharacters * pdf.pages.length && { setAside: 'no text, probably a scan' }),
+    ...(characters < minimumCharacters * pdf.pages.length && { setAside: scan }),
     pageCount: pdf.pageCount,
     paper: pdf.pages.slice(0, 1).flatMap(({ width, height }) => [round(width), round(height)]),
     metadata: pdf.metadata,
