@@ -68,7 +68,7 @@ export async function fillForm(page: Page, invoice: SampleInvoice): Promise<void
     await chooseLogo(page, invoice.logo);
   }
   if (invoice.serviceLogo !== undefined) {
-    await chooseLogo(page, invoice.serviceLogo, 'Service logo');
+    await chooseLogo(page, invoice.serviceLogo, 'Service picture');
   }
 }
 

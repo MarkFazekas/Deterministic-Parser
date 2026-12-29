@@ -42,7 +42,7 @@ export const labels = {
   'items[].vat': 'VAT value',
   comment: 'Comment',
   serviceNote: 'Service note',
-  serviceLogo: 'Service logo',
+  serviceLogo: 'Service picture',
   serviceName: 'Service name',
   serviceSlogan: 'Service slogan',
 } as const satisfies FieldLabels;
