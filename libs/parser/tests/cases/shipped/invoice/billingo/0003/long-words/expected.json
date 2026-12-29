@@ -1,0 +1,307 @@
+{
+  "comment": "Numbers of the first row and the total go on on a second line, which no document of the layout is known to do. A second line there could also be a stray number, so the table and what stands below it are leftovers.",
+  "status": "incomplete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billingo",
+    "version": "0003"
+  },
+  "data": {
+    "title": "ELECTRONIC INVOICE",
+    "kind": "invoice",
+    "invoice_number": "RP409RP409RP409RP409RP409RP409RP409RP409RP409RP409RP409RP409RP409RP409",
+    "seller_name": "RiversideRiversideRiversideRiverside\nRiversideRiversideRiversideRiverside\nRiverside",
+    "seller_address": "ExampleStreetExampleStreetExampleStreetExampleStreetE\nxampleStreetExampleStreetExampleStreetExampleStreet\nSample City",
+    "seller_tax_number": "EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000",
+    "seller_registration_number": "000000000000000000000000000000000000000000000000000000000000000000000000",
+    "seller_eu_tax_number": "EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000",
+    "bank_account": "00000014000000140000001400000014000000140000001400000014000000140000001400000014",
+    "iban": "EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00",
+    "bank_name": "ExampleBankExampleBankExampleBankExampleBankExam\npleBankExampleBankExampleBankExampleBank",
+    "swift": "EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0",
+    "buyer_name": "SamplelandSamplelandSampleland\nSamplelandSamplelandSampleland\nSamplelandSamplelandSampleland",
+    "buyer_address": "SampleAvenueSampleAvenueSampleAvenueSampleAven\nueSampleAvenueSampleAvenueSampleAvenueSampleAv\nenue\nTest Springs\nEX000000EX000000EX000000EX000000EX000000EX00\n0000EX000000EX000000EX000000EX000000",
+    "issue_date": "2028-07-18",
+    "supply_date": "2028-07-18",
+    "due_date": "2028-08-07",
+    "payment_method": "SwapForFirewoodSwap\nForFirewoodSwapForFi\nrewoodSwapForFirewo\nodSwapForFirewood"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/2\n2/2"
+    },
+    {
+      "name": "legal_note",
+      "text": "WithCareWithCareWithCareWithCareWithCareWithCareWithCareWit\nhCareWithCareWithCareWithCareWithCare"
+    },
+    {
+      "name": "service_note",
+      "text": "ExampleBillingExampleBillingExampleBillingExampleBillingExampleBilling\nExampleBillingExampleBillingExampleBillingExampleBillingExampleBilling"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "unusual_number",
+      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number: tax number.",
+      "page": 1,
+      "text": "EX000000EX000000EX000000EX000000EX000000EX00000"
+    },
+    {
+      "code": "unusual_number",
+      "message": "\"000000000000000000000000000000000000000000000000000000000000000000000000\" does not have the usual form of this number: registration number.",
+      "page": 1,
+      "text": "00000000000000000000000000000000000000000000000"
+    },
+    {
+      "code": "unusual_number",
+      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number: EU tax number.",
+      "page": 1,
+      "text": "EX000000EX000000EX000000EX000000EX000000EX00000"
+    },
+    {
+      "code": "invalid_iban",
+      "message": "The IBAN is not valid: its check digits or its form are wrong. It is returned as it is printed.",
+      "page": 1,
+      "text": "EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX0"
+    },
+    {
+      "code": "unusual_number",
+      "message": "\"EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0\" does not have the usual form of this number: SWIFT code.",
+      "page": 1,
+      "text": "EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPL"
+    },
+    {
+      "code": "unusual_number",
+      "message": "\"EX000000EX000000EX000000EX000000EX000000EX00\" is read as a part of an address, but it may be another number.",
+      "page": 1,
+      "text": "EX000000EX000000EX000000EX000000EX000000EX00"
+    },
+    {
+      "code": "unusual_number",
+      "message": "\"0000EX000000EX000000EX000000EX000000\" is read as a part of an address, but it may be another number.",
+      "page": 1,
+      "text": "0000EX000000EX000000EX000000EX000000"
+    }
+  ],
+  "is_partial": true,
+  "failure": "The data does not fit the output model: total: Field required; currency_symbol: Field required; net_total: Field required",
+  "leftovers": [
+    {
+      "text": "DESCRIPTION",
+      "page": 1
+    },
+    {
+      "text": "QUANTITY",
+      "page": 1
+    },
+    {
+      "text": "NET UNIT PRICE",
+      "page": 1
+    },
+    {
+      "text": "NET LINE TOTAL",
+      "page": 1
+    },
+    {
+      "text": "VAT",
+      "page": 1
+    },
+    {
+      "text": "GROSS LINE TOTAL",
+      "page": 1
+    },
+    {
+      "text": "KayakPaddleKayakPaddle",
+      "page": 1
+    },
+    {
+      "text": "KayakPaddleKayakPaddle",
+      "page": 1
+    },
+    {
+      "text": "-987654.1234",
+      "page": 1
+    },
+    {
+      "text": "-975 457 590 355",
+      "page": 1
+    },
+    {
+      "text": "-1 170 549 108",
+      "page": 1
+    },
+    {
+      "text": "KayakPaddleKayakPaddle",
+      "page": 1
+    },
+    {
+      "text": "987 651 008 Ft",
+      "page": 1
+    },
+    {
+      "text": "20%",
+      "page": 1
+    },
+    {
+      "text": "57 barrels",
+      "page": 1
+    },
+    {
+      "text": "990 Ft",
+      "page": 1
+    },
+    {
+      "text": "427 189 Ft",
+      "page": 1
+    },
+    {
+      "text": "KayakPaddleKayakPaddle",
+      "page": 1
+    },
+    {
+      "text": "KayakPaddle",
+      "page": 1
+    },
+    {
+      "text": "AshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOil",
+      "page": 1
+    },
+    {
+      "text": "AshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOil",
+      "page": 1
+    },
+    {
+      "text": "AshAndOilAshAndOil",
+      "page": 1
+    },
+    {
+      "text": "DESCRIPTION",
+      "page": 2
+    },
+    {
+      "text": "QUANTITY",
+      "page": 2
+    },
+    {
+      "text": "NET UNIT PRICE",
+      "page": 2
+    },
+    {
+      "text": "NET LINE TOTAL",
+      "page": 2
+    },
+    {
+      "text": "VAT",
+      "page": 2
+    },
+    {
+      "text": "GROSS LINE TOTAL",
+      "page": 2
+    },
+    {
+      "text": "A drying rack for wet",
+      "page": 2
+    },
+    {
+      "text": "suits, welded from old",
+      "page": 2
+    },
+    {
+      "text": "bicycle frames, painted",
+      "page": 2
+    },
+    {
+      "text": "PADDL",
+      "page": 2
+    },
+    {
+      "text": "1 pcs",
+      "page": 2
+    },
+    {
+      "text": "7 Ft",
+      "page": 2
+    },
+    {
+      "text": "7 Ft",
+      "page": 2
+    },
+    {
+      "text": "7 Ft",
+      "page": 2
+    },
+    {
+      "text": "twice in dark blue and",
+      "page": 2
+    },
+    {
+      "text": "E",
+      "page": 2
+    },
+    {
+      "text": "folded so that it fits under",
+      "page": 2
+    },
+    {
+      "text": "a bed",
+      "page": 2
+    },
+    {
+      "text": "NET TOTAL:",
+      "page": 2
+    },
+    {
+      "text": "-975 457 590 355 983 Ft",
+      "page": 2
+    },
+    {
+      "text": "20% VAT:",
+      "page": 2
+    },
+    {
+      "text": "-195 091 518 071 198 Ft",
+      "page": 2
+    },
+    {
+      "text": "PADDLE VAT:",
+      "page": 2
+    },
+    {
+      "text": "0 Ft",
+      "page": 2
+    },
+    {
+      "text": "TOTAL DUE:",
+      "page": 2
+    },
+    {
+      "text": "-1 170 549 108",
+      "page": 2
+    },
+    {
+      "text": "427 182 Ft",
+      "page": 2
+    },
+    {
+      "text": "COMMENT",
+      "page": 2
+    },
+    {
+      "text": "PaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPad",
+      "page": 2
+    },
+    {
+      "text": "dlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddle",
+      "page": 2
+    },
+    {
+      "text": "sFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloat",
+      "page": 2
+    },
+    {
+      "text": "PAID",
+      "page": 2
+    }
+  ]
+}

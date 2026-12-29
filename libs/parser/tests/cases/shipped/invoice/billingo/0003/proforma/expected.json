@@ -1,0 +1,68 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billingo",
+    "version": "0003"
+  },
+  "data": {
+    "title": "PROFORMA",
+    "kind": "proforma",
+    "invoice_number": "RP-P-88",
+    "seller_name": "Riverside Paddles",
+    "seller_address": "Sample City\n14 Example Street\n00014\nExampleland",
+    "seller_tax_number": "00000014-0-00",
+    "bank_account": "00000000-00000014",
+    "iban": "EX00000000000014",
+    "bank_name": "Example Bank (fictional)",
+    "swift": "EXAMPLE0",
+    "buyer_name": "Northfield Test Industries Inc.",
+    "buyer_address": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+    "buyer_tax_number": "00000200-0-00",
+    "issue_date": "2029-08-14",
+    "supply_date": "2029-09-03",
+    "due_date": "2029-08-30",
+    "payment_method": "Bank transfer",
+    "net_total": "276982",
+    "total": "332378",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "comment": "We start to build when the ground is dry.",
+    "items": [
+      {
+        "name": "Greenhouse",
+        "note": "Three metres long, with two roof windows",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "276982",
+        "net": "276982",
+        "vat_rate": "20",
+        "gross": "332378"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "55396"
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/1"
+    },
+    {
+      "name": "service_note",
+      "text": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "invalid_iban",
+      "message": "The IBAN is not valid: its check digits or its form are wrong. It is returned as it is printed.",
+      "page": 1,
+      "text": "EX00000000000014"
+    }
+  ]
+}
