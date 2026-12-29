@@ -215,7 +215,7 @@ it('warns when a layout that is not noted has more of the fixed texts, and names
   writeFileSync(
     path.join(originals, 'two.pdf'),
     makePdf({
-      pages: [write([90, 90, 'Brightwater'], [90, 70, 'Harbour fee'], [90, 50, 'Paid by card at the office'])],
+      pages: [write([90, 90, 'Brightwater'], [90, 70, 'Harbour fee'], [10, 80, 'Paid by card at the office'])],
     }),
   );
   await run(runInventory, originals);
@@ -228,7 +228,9 @@ it('warns when a layout that is not noted has more of the fixed texts, and names
   addSamples(change, 'Brightwater', 'Delivery');
   const [, unclear] = await run(runPrivacy, '--layout', layout);
 
-  expect(wrong).toContain(`with 33% of its fixed texts. WARNING: ${other} has 67%, so this is the wrong layout`);
+  expect(wrong).toContain(
+    `with 33% of its fixed texts. WARNING: ${other} has 50% of its texts and places and this one 33%, so this is`,
+  );
   expect(both).not.toContain('WARNING');
   expect(unclear).toContain(
     `with 0% of its fixed texts. This cannot tell whether it is the right one; ${other} has 50%`,
