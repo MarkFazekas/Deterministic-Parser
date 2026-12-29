@@ -37,6 +37,7 @@ The command prints the result as JSON. The schema library reads these layouts, a
 - Invoice / Rounded Table
 - Invoice / Shift Network
 - Invoice / Stripe
+- Invoice / szamlazz-hu
 - Invoice / Teachable
 - Invoice / Terms and Notes
 - Invoice / ThriveCart

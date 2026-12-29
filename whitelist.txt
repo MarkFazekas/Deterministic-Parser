@@ -236,3 +236,5 @@ xobjid
 xobjmap
 thrivecart
 woocommerce
+hu
+szamlazz

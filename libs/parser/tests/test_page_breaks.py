@@ -49,6 +49,7 @@ UNCHECKED = frozenset(
         "exotic-india",
         "rounded-table",
         "shift-network",
+        "szamlazz-hu",
         "thrivecart",
         "transaction-details",
         "woocommerce",
