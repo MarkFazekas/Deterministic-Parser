@@ -34,8 +34,10 @@ class Parts(NamedTuple):
     def list_labels(self) -> Iterator[Text]:
         """Lists every text that may be a label. The word before the page number is the same in several languages."""
         yield from list_title_words(self.top)
-        for block in (*self.top[1:], self.buyer, self.table.sentences):
+        for block in self.top[1:]:
             yield from block
+        yield from self.buyer
+        yield from self.table.sentences
         yield from self.pages[0].contacts
         yield from (detail.label for detail in self.details)
         yield from self.table.headers[0].cells
