@@ -1,0 +1,87 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "szamlazz-hu",
+    "version": "0001"
+  },
+  "data": {
+    "title": "ELECTRONIC INVOICE",
+    "kind": "invoice",
+    "invoice_number": "BW-2027-417",
+    "seller": "Brightwater Garden Goods\n00014 Sample City\n14 Example Street",
+    "seller_tax_number": "00000014-0-00, EX00000014",
+    "bank_name": "Example Bank (fictional)",
+    "bank_account": "00000000-00000014-00000000",
+    "seller_mailing_address": "00014 Sample City, Mailbox 14",
+    "seller_phone": "+000000000014",
+    "buyer": "Northfield Test Industries Inc.\n00200 Test Springs\n240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "payment_method": "bank transfer",
+    "issue_date": "2027-03-11",
+    "due_date": "2027-03-30",
+    "supply_date": "2027-03-09",
+    "order_number": "W-20417",
+    "items": [
+      {
+        "name": "Garden bench, oak",
+        "note": "Oiled, 180 cm",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "61350",
+        "net": "122700",
+        "vat_rate": "20",
+        "vat": "24540",
+        "gross": "147240"
+      },
+      {
+        "name": "Watering can",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "4871.6667",
+        "net": "14615",
+        "vat_rate": "20",
+        "vat": "2923",
+        "gross": "17538"
+      },
+      {
+        "name": "Price cut",
+        "note": "For a scratch on the left armrest",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "-9400",
+        "net": "-9400",
+        "vat_rate": "20",
+        "vat": "-1880",
+        "gross": "-11280"
+      }
+    ],
+    "net_total": "127915",
+    "vat_total": "25583",
+    "gross_total": "153498",
+    "total": "153498",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "25583"
+      }
+    ],
+    "comment": "The gate squeaks, so please ring twice."
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/1"
+    },
+    {
+      "name": "service_note",
+      "text": "Example Billing lives in Sample City."
+    },
+    {
+      "name": "logo",
+      "text": "B"
+    }
+  ]
+}

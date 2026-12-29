@@ -1,0 +1,62 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "szamlazz-hu",
+    "version": "0001"
+  },
+  "data": {
+    "title": "PROFORMA",
+    "kind": "proforma",
+    "invoice_number": "P-BW-93",
+    "seller": "Brightwater Garden Goods\n00014 Sample City\n14 Example Street",
+    "seller_tax_number": "00000014-0-00, EX00000014",
+    "seller_phone": "+000000000014",
+    "bank_name": "Example Bank (fictional)",
+    "bank_account": "00000000-00000014-00000000",
+    "buyer": "Northfield Test Industries Inc.\n00200 Test Springs\n240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "payment_method": "bank transfer",
+    "issue_date": "2027-05-04",
+    "due_date": "2027-05-18",
+    "supply_date": "2027-05-13",
+    "items": [
+      {
+        "name": "Greenhouse, small",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "312700",
+        "net": "312700",
+        "vat_rate": "20",
+        "vat": "62540",
+        "gross": "375240"
+      }
+    ],
+    "net_total": "312700",
+    "vat_total": "62540",
+    "gross_total": "375240",
+    "total": "375240",
+    "currency": "HUF",
+    "currency_symbol": "HUF",
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "62540"
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/1"
+    },
+    {
+      "name": "service_note",
+      "text": "Example Billing lives in Sample City."
+    },
+    {
+      "name": "logo",
+      "text": "B"
+    }
+  ]
+}

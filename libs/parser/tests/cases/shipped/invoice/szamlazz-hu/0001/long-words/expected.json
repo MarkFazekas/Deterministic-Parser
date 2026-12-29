@@ -1,0 +1,81 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "szamlazz-hu",
+    "version": "0001"
+  },
+  "data": {
+    "title": "BW20423BW20423BW20423BW20423BW20423BW2\n0423BW20423BW20423BW20423 CREDIT NOTE",
+    "kind": "credit note",
+    "other_document_number": "BW20423BW20423BW20423BW20423BW20423BW20423BW20423BW20423BW20423",
+    "invoice_number": "BW2042320423BW2042320423BW2042320423BW2042320423BW2042320423BW2042320423BW2042320423BW2042320423",
+    "seller": "BrightwaterBrightwaterBrightwaterBrightwate\nrBrightwaterBrightwaterBrightwaterBrightwat\ner\nExampleStreetExampleStreetExampleStreetExam\npleStreetExampleStreetExampleStreetExampleStr\neetExampleStreet\nSample City",
+    "seller_tax_number": "EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000",
+    "bank_name": "ExampleBankExampleBankExampleB\nankExampleBankExampleBankExam\npleBankExampleBank",
+    "bank_account": "EX00EX00EX00EX00EX00EX00EX00\nEX00EX00EX00EX00EX00EX00EX00\nEX00EX00EX00EX00EX00EX00",
+    "buyer": "SamplelandSamplelandSamplelandSamplelandSamplelandSa\nmplelandSamplelandSamplelandSampleland\nSampleAvenueSampleAvenueSampleAvenueSampleAvenueSa\nmpleAvenueSampleAvenueSampleAvenueSampleAvenue\nTest Springs",
+    "buyer_tax_number": "EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000",
+    "payment_method": "WeeklyInstalmentWeeklyI\nnstalmentWeeklyInstalme\nntWeeklyInstalment",
+    "issue_date": "2027-07-20",
+    "due_date": "2027-08-03",
+    "supply_date": "2027-07-20",
+    "order_number": "204232042320423204232042320423204232042320423",
+    "seller_mailing_address": "PostOfficeBoxPostOfficeBoxPostOfficeBoxPostOfficeBoxPostO\nfficeBoxPostOfficeBoxPostOfficeBoxPostOfficeBox",
+    "seller_phone": "+000000000014+000000000014+000000000014+00000000\n0014+000000000014",
+    "items": [
+      {
+        "name": "GardenBenc\nhGardenBen\nchGardenBe\nnchGardenB\nenchGarden\nBenchGarde\nnBenchGard\nenBenchGar\ndenBenchGa\nrdenBench",
+        "note": "OakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAn\ndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOil",
+        "quantity": "-987654.123456",
+        "unit": "bags",
+        "unit_price": "987654321.123456",
+        "net": "-975460862806718",
+        "vat_rate": "20",
+        "vat": "-195092172561344",
+        "gross": "-1170553035368062"
+      },
+      {
+        "name": "A tall vase\nfor dried\ngrasses,\nturned by\nhand, glazed\ntwice in dark\ngreen and\npacked with\nstraw in a\ncrate that\ncan be used\nagain",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "5",
+        "net": "5",
+        "vat_code": "ABROAD",
+        "vat": "0",
+        "gross": "5"
+      }
+    ],
+    "net_total": "-975460862806713",
+    "vat_total": "-195092172561344",
+    "gross_total": "-1170553035368057",
+    "total": "-1170553035368057",
+    "currency": "HUF",
+    "currency_symbol": "HUF",
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "-195092172561344"
+      },
+      {
+        "name": "Taxed in another country, where the goods are handed over",
+        "vat": "0"
+      }
+    ],
+    "comment": "EnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGar\ndenEnjoyYourGardenEnjoyYourGarden"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/2\n2/2"
+    },
+    {
+      "name": "service_note",
+      "text": "ExampleBillingLivesHereExampleBillingLivesHereExampleBilling\nLivesHereExampleBillingLivesHereExampleBillingLivesHere"
+    },
+    {
+      "name": "logo",
+      "text": "B"
+    }
+  ]
+}
