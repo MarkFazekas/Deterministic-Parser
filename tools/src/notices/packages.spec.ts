@@ -255,11 +255,11 @@ it('reads the products of a workspace, and reports a problem once and a product 
     'dist/apps/generator-ui/3rdpartylicenses.txt': `\n${line}\nPackage: tool\n`,
     'dist/apps/parser-ui/3rdpartylicenses.txt': '',
     'dist/apps/generator-cli/meta.json': JSON.stringify(metafile),
-    'dist/notices/python/lib/python3.14/site-packages/pylib-1.dist-info/METADATA':
-      'Name: pylib\nVersion: 1\nLicense: ISC\n\n',
-    'dist/notices/python/lib/python3.14/site-packages/pylib-1.dist-info/RECORD':
-      'pylib-1.dist-info/licenses/LICENSE,,\n',
-    'dist/notices/python/lib/python3.14/site-packages/pylib-1.dist-info/licenses/LICENSE': ISC,
+    'dist/notices/python/lib/python3.14/site-packages/library-1.dist-info/METADATA':
+      'Name: library\nVersion: 1\nLicense: ISC\n\n',
+    'dist/notices/python/lib/python3.14/site-packages/library-1.dist-info/RECORD':
+      'library-1.dist-info/licenses/LICENSE,,\n',
+    'dist/notices/python/lib/python3.14/site-packages/library-1.dist-info/licenses/LICENSE': ISC,
     'libs/generator/fonts/sample/OFL.txt': OFL,
     'libs/generator/fonts/sample/sample.woff2': '',
     'libs/parser/src/deterministic_parser/extraction/known_outlines.json': '[]',
@@ -277,7 +277,7 @@ it('reads the products of a workspace, and reports a problem once and a product 
     '  tool 1.0.0: GPL-3.0-only',
     '  tool 1.0.0: GPL-3.0-only',
     '  fonts/sample: OFL-1.1',
-    '  pylib 1: ISC',
+    '  library 1: ISC',
   ]);
   expect(checkProducts(products)).toStrictEqual([
     'tool 1.0.0: the licence GPL-3.0-only is not accepted',
