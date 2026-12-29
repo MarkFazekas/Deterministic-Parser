@@ -2,20 +2,18 @@
 
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import USUAL_SIZE
-from deterministic_parser.schemas.invoice.transaction_details.v0001.labels import are_known
+from deterministic_parser.schemas.invoice.transaction_details.frame import USUAL_SIZE
+from deterministic_parser.schemas.invoice.transaction_details.labels import are_known
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
 
     from deterministic_parser.schema import Document, Label, Text
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import Frame, Lines
+    from deterministic_parser.schemas.invoice.transaction_details.frame import Frame, Lines
 
 # All lengths are in points at the usual scale.
 CELL_LINE = 8
 SAME_PLACE = 1.3
-# This space stays free at the right of a column. It is a little more than in any document.
-COLUMN_SPACE = 4
 # As parts of the font size. The space between two words is 0.25 to 0.28, and the one between two columns 0.33 or more.
 # The engine cuts only at a gap of 0.4, so a narrower one is a cut only if a text stands exactly at the edge.
 COLUMN_GAP = 0.3
@@ -78,7 +76,7 @@ def is_amount(frame: Frame, text: Text, right: float) -> bool:
 
 def measure_column(frame: Frame, left: float, right: float) -> float:
     """Measures how much of a column a line can use."""
-    return (right - left) / frame.unit - COLUMN_SPACE
+    return (right - left) / frame.unit - frame.design.tables.column_space
 
 
 def cut_before(line: Text, edge: float) -> Cut:

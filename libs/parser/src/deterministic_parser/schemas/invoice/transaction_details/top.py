@@ -3,28 +3,23 @@
 import re
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.transaction_details.v0001 import blocks, labels
-from deterministic_parser.schemas.invoice.transaction_details.v0001.amounts import find_currency
-from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import TITLE_SIZE
-from deterministic_parser.schemas.invoice.transaction_details.v0001.grid import GROSS_FORM, are_at_place
-from deterministic_parser.schemas.invoice.transaction_details.v0001.texts import has_label, squash
+from deterministic_parser.schemas.invoice.transaction_details import blocks, labels
+from deterministic_parser.schemas.invoice.transaction_details.amounts import find_currency
+from deterministic_parser.schemas.invoice.transaction_details.grid import are_at_place
+from deterministic_parser.schemas.invoice.transaction_details.texts import has_label, squash
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
     from decimal import Decimal
 
     from deterministic_parser.schema import Document
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.amounts import Currency
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.grid import Field
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.parts import Parts, Sheet
+    from deterministic_parser.schemas.invoice.transaction_details.amounts import Currency
+    from deterministic_parser.schemas.invoice.transaction_details.grid import Field
+    from deterministic_parser.schemas.invoice.transaction_details.parts import Parts, Sheet
 
 # The titles of a payment that was sent. Another one, such as that of a refund, can turn the meaning of the page around.
 WITH_NAME = re.compile(r"(?:Payment sent to|Invoice from(?: to)?)\s(?P<name>(?:.|\s)+)")
 WITHOUT_NAME = re.compile("(?:Payment|Invoice|Recurring) Sent|Invoice")
-# All lengths are in points at the usual scale.
-TITLE_LINE = 18
-TITLE_DISTANCE = (14, 25)
-TITLE_TO_FIELDS = (22, 39)
 
 
 class Paid(NamedTuple):
@@ -46,7 +41,7 @@ def read_names(document: Document, parts: Parts, receiver: str) -> list[str]:
 def read_gross(sheet: Sheet, fields: Sequence[Field]) -> Paid | None:
     """Reads the gross amount, which says what the currency is. Money that came in is another kind of page."""
     gross = next(field for field in fields if field.label == labels.GROSS)
-    is_at_place = are_at_place(sheet.frame, gross, GROSS_FORM)
+    is_at_place = are_at_place(sheet.frame, gross, sheet.frame.design.fields.gross)
     if len(gross.lines) != 1 or not is_at_place:
         return None
     currency = find_currency(gross.text)
@@ -85,10 +80,11 @@ def _leave_out_name(text: str, receiver: str) -> str:
 def _is_at_place(parts: Parts) -> bool:
     """Tells whether the title fills the space between the title of the page and the fields."""
     frame, title = parts.frame, parts.title
-    if not frame.are_texts(title, TITLE_SIZE, frame.left):
+    form = frame.design.title
+    if not frame.are_texts(title, form.size, frame.left):
         return False
     is_full = blocks.are_full(frame, title, frame.width)
     first, last = title[0], title[-1]
-    is_near = frame.follows(parts.page_title, first, TITLE_DISTANCE)
-    is_closed = frame.precedes(last, parts.fields[0], TITLE_TO_FIELDS)
-    return is_full and is_near and is_closed and frame.are_connected(title, TITLE_LINE)
+    is_near = frame.follows(parts.page_title, first, form.first)
+    is_closed = frame.precedes(last, parts.fields[0], form.end)
+    return is_full and is_near and is_closed and frame.are_connected(title, form.line)

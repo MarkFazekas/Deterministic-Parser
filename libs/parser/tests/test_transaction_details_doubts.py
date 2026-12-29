@@ -99,6 +99,11 @@ def test_unknown_row(label: str, place: int) -> None:
         ("Transaction ID", "TRANSACTIONS"),
         ("Transaction ID", "03.04.2031"),
         (STATUS, "Completed 7"),
+        # Other values where any word or code can stand.
+        ("Transaction type", "Memo"),
+        ("Transaction type", "Sam@maple.example"),
+        ("Invoice ID", "55.10"),
+        ("Invoice ID", "sam7@maple.example"),
         ("Invoice ID", "Paid"),
         ("Invoice ID", "T-501 Paid"),
         ("Invoice ID", "T-501 88"),

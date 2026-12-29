@@ -3,14 +3,14 @@
 import re
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schemas.invoice.transaction_details.v0001 import blocks, labels
-from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import SMALL_SIZE
-from deterministic_parser.schemas.invoice.transaction_details.v0001.texts import has_label
+from deterministic_parser.schemas.invoice.transaction_details import blocks, labels
+from deterministic_parser.schemas.invoice.transaction_details.texts import has_label
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import Frame, Lines, Range
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.parts import Sheet
+    from deterministic_parser.schemas.invoice.transaction_details.design import Range
+    from deterministic_parser.schemas.invoice.transaction_details.frame import Frame, Lines
+    from deterministic_parser.schemas.invoice.transaction_details.parts import Sheet
 
 # All lengths are in points at the usual scale, from the top of one line to that of the next one.
 # From the net amount to the link to the agreement, and from there to the next part.
@@ -44,7 +44,7 @@ def _is_link(frame: Frame, link: Text, last_row: Text) -> bool:
     if link.page != last_row.page:
         _, longest = TO_AGREEMENT
         is_near = frame.goes_on(last_row, link, longest)
-    if not is_near or not frame.is_line(link, SMALL_SIZE):
+    if not is_near or not frame.is_line(link, frame.design.text.size):
         return False
     is_data = LINK.fullmatch(link.text) is None or has_label(link)
     return not is_data and not labels.tells_of_return(link.text)
