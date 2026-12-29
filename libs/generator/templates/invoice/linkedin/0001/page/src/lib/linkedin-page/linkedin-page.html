@@ -1,0 +1,130 @@
+<h1 class="title">LinkedIn invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="invoice-heading">
+    <h2 id="invoice-heading" class="heading">Invoice</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="invoices" [label]="labels.invoiceNumber" [field]="form.invoiceNumber" />
+        <gen-input-field
+          important="invoices"
+          kind="date"
+          [label]="labels.effectiveDate"
+          [field]="form.effectiveDate"
+          [hint]="describeDate(form.effectiveDate().value(), dates().effectiveDate)"
+        />
+      </div>
+      <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="payment-heading">
+    <h2 id="payment-heading" class="heading">Payment</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field [label]="labels.transactionId" [field]="form.transactionId" />
+        <gen-input-field
+          kind="date"
+          [label]="labels.transactionDate"
+          [field]="form.transactionDate"
+          [hint]="describeDate(form.transactionDate().value(), dates().transactionDate)"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field [label]="labels.billingFrequency" [field]="form.billingFrequency" />
+        <gen-input-field hint="Such as VISA ****0000" [label]="labels.paymentMethod" [field]="form.paymentMethod" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="issuer-heading">
+    <h2 id="issuer-heading" class="heading">Issuer</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="invoices" [label]="labels.sellerName" [field]="form.sellerName" />
+        <gen-input-field hint="In one line" [label]="labels.sellerAddress" [field]="form.sellerAddress" />
+        <gen-input-field [label]="labels.sellerTaxId" [field]="form.sellerTaxId" />
+      </div>
+      <gen-logo-field hint="Prints at the top left of every page." [field]="form.logo" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="buyer-heading">
+    <h2 id="buyer-heading" class="heading">Buyer</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="invoices" [label]="labels.customerName" [field]="form.customerName" />
+        <gen-input-field [label]="labels.customerLocation" [field]="form.customerLocation" />
+        <gen-input-field kind="email" [label]="labels.customerEmail" [field]="form.customerEmail" />
+      </div>
+      <div class="column">
+        <gen-input-field [label]="labels.customerTaxId" [field]="form.customerTaxId" />
+        <gen-input-field
+          hint="Prints in a box, such as the company with its address"
+          kind="lines"
+          [label]="labels.customerDetails"
+          [field]="form.customerDetails"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <gen-items-editor [items]="form.items" [labels]="itemLabels" [printed]="amounts().items" />
+  </section>
+
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">Totals</h2>
+    <p class="introduction">
+      The invoice always prints as paid in full: the payment is the total, and the balance is 0.
+    </p>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Prints as the last row of the items, if there is a discount"
+          [label]="labels.discountDescription"
+          [field]="form.discountDescription"
+        />
+        <gen-input-field
+          hint="Without a minus sign"
+          kind="number"
+          [label]="labels.discount"
+          [field]="form.discount"
+          [unit]="form.currency().value()"
+        />
+        <gen-input-field
+          hint="With 0 or without it, a note about the reverse charge follows"
+          kind="number"
+          unit="%"
+          [label]="labels.taxRate"
+          [field]="form.taxRate"
+        />
+      </div>
+      <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="notes-heading">
+    <h2 id="notes-heading" class="heading">Last page</h2>
+    <div class="column">
+      <gen-input-field
+        hint="Text in [square brackets] prints as a link"
+        kind="lines"
+        [label]="labels.renewalNote"
+        [field]="form.renewalNote"
+      />
+      <gen-input-field
+        hint="Text in [square brackets] prints as a link"
+        kind="lines"
+        [label]="labels.helpNote"
+        [field]="form.helpNote"
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="invoices" [form]="form" [missing]="missing()" />
+  </section>
+</form>

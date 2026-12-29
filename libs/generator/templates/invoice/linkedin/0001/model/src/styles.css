@@ -1,0 +1,284 @@
+/* All lengths are in pt, measured in originals of 2026. */
+
+/* The bottom margin only holds the page number, which the margin box below lifts to the last line of the footer. */
+@page {
+  size: letter;
+  margin: 18pt 18.75pt 6pt 20.25pt; /* Whole pixels, 0.75pt each. With fractions, pages can drift. */
+
+  @bottom-right {
+    height: 14.4pt;
+    padding-right: 2.75pt;
+    margin-top: -30pt;
+    font:
+      12pt/14.4pt 'Measured Geometric',
+      Arimo,
+      sans-serif;
+    font-kerning: none;
+    font-variant-ligatures: none;
+    vertical-align: top;
+    color: #000;
+    white-space: nowrap;
+    content: 'Page ' counter(page) ' of ' counter(pages);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font:
+    12pt/14.4pt 'Measured Geometric',
+    Arimo,
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+/* The heads and feet of a table are repeated on each page. This one gives every page its header, and keeps the space of
+   the footer free, however many lines the name and the address of the issuer need. */
+table {
+  width: 100%;
+  border-spacing: 0;
+}
+
+.pages {
+  table-layout: fixed;
+}
+
+header {
+  display: grid;
+  grid-template-columns: 30pt 1fr;
+  gap: 11pt;
+  align-items: start;
+  min-height: 60pt;
+  padding: 0 0 12pt 1.25pt;
+}
+
+.logo {
+  height: 30pt;
+}
+
+img {
+  width: 30pt;
+  height: 30pt;
+  object-fit: contain;
+}
+
+h1 {
+  margin-top: 5.4pt;
+  font-size: 16pt;
+  font-weight: 700;
+  line-height: 19.2pt;
+  letter-spacing: -0.32pt;
+}
+
+strong {
+  font-weight: 700;
+}
+
+h2,
+b,
+th {
+  font-weight: 600;
+}
+
+h2 {
+  font-size: inherit;
+  break-after: avoid;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+/* The lines between the sections are filled boxes in the colour that the original's transparent black has on white. */
+.details {
+  display: grid;
+  grid-template-columns: repeat(4, 142.875pt);
+  padding: 11.25pt 0 27.75pt;
+  break-inside: avoid;
+}
+
+.details + .details {
+  padding: 27.75pt 0 16.5pt;
+}
+
+.details,
+.totals {
+  border-bottom: 1.5pt solid #ebebeb;
+}
+
+.details > * {
+  padding: 0 0.75pt;
+}
+
+.details p {
+  margin-top: 3pt;
+  white-space: pre-wrap;
+}
+
+.buyer p + p {
+  margin-top: 9pt;
+}
+
+.details .box {
+  grid-column: 3 / 5;
+  min-height: 66pt;
+  padding: 9.1pt 7.5pt;
+  margin: 0 0.75pt;
+  border: 0.75pt solid #ebebeb;
+  border-radius: 6.75pt;
+}
+
+.summary {
+  margin: 22.1pt 0 11.6pt;
+  font-size: 14pt;
+  line-height: 16.8pt;
+}
+
+/* The filled area of the original is wider than its rows. The shadows are the rest of it. */
+.items {
+  width: 571.5pt;
+  padding: 0 6.75pt 3.7pt 7.5pt;
+  background: #f9fafb;
+  box-decoration-break: clone;
+}
+
+tr {
+  break-inside: avoid;
+}
+
+/* The widths come from the content, as in the original. */
+th,
+.items td {
+  padding: 6.75pt 6.4pt 6.75pt 0;
+  text-align: left;
+}
+
+th {
+  padding: 8.3pt 5.65pt 9pt 0.75pt;
+  font-size: 10pt;
+  line-height: 12pt;
+  white-space: nowrap;
+  border-bottom: 1.5pt solid #e5e6e7;
+}
+
+.items tr:first-child td {
+  padding-top: 11.25pt;
+}
+
+.items td:not(:nth-child(2)) {
+  white-space: nowrap;
+}
+
+.items td:nth-child(2) p:not(:last-child) {
+  margin-bottom: 7.5pt;
+}
+
+.items p + p:last-child {
+  margin-bottom: 1.5pt;
+}
+
+/* A single paragraph keeps the gap below, so it stands a little above the numbers. */
+.items p:only-child {
+  margin-bottom: 7.5pt;
+}
+
+.items :is(th, td):nth-child(3) {
+  padding-right: 5.6pt;
+}
+
+.items :is(th, td):nth-child(4) {
+  padding-right: 3.25pt;
+}
+
+.items :is(th, td):last-child {
+  padding-right: 0.75pt;
+  padding-left: 4pt;
+  text-align: right;
+}
+
+.totals {
+  padding: 9pt 9pt 15pt;
+  break-inside: avoid;
+}
+
+/* As wide as the longest amount needs. */
+dl {
+  display: grid;
+  grid-template-columns: 143.2pt max-content;
+  justify-content: end;
+}
+
+dl div {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / 3;
+  padding: 4.5pt 0;
+}
+
+dl .ruled {
+  padding-bottom: 9pt;
+  margin-bottom: 4.5pt;
+  border-bottom: 0.75pt solid #ebebeb;
+}
+
+dd {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Always on a page of its own. */
+.notes {
+  width: 572.25pt;
+  font-size: 10pt;
+  line-height: 12pt;
+  break-before: page;
+}
+
+.own {
+  white-space: pre-wrap;
+}
+
+.notes p + p {
+  margin-top: 6pt;
+}
+
+.link {
+  color: #00f;
+  text-decoration: underline;
+  text-decoration-thickness: 0.75pt;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.6pt;
+}
+
+.imprint {
+  padding: 12pt 0 15.5pt 1.25pt;
+}
+
+/* The original has a wider space of another font after the name. */
+.imprint strong {
+  margin-right: 0.9pt;
+}
+
+.imprint p + p {
+  min-height: 14.4pt;
+  padding-right: 90pt; /* The place of the page number. */
+  margin-top: 7.6pt;
+}
+
+tfoot .imprint {
+  visibility: hidden;
+}
+
+/* On every page. It comes last, so its text does too. */
+footer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
