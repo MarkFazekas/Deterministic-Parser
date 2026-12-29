@@ -112,8 +112,46 @@ describe('Python packages', () => {
     });
 
     expect(shipped.parts).toStrictEqual([
+      { name: 'PIL/IcoImagePlugin.py', licence: '' },
       { name: 'libXau 9', licence: 'MIT-open-group' },
       { name: 'libimagequant 5', licence: 'GPL-3.0-or-later' },
+    ]);
+  });
+
+  it('reads notices from files that are not named after a licence', () => {
+    const pdfminer = {
+      'pdfminer/cmap/README.txt': '%%Copyright: Adobe',
+      'pdfminer/glyphlist.py': '"Doc"\n# ###\n# Copyright (c) 1997 Adobe\n# May be used.\n# ###\ncode = 1\n',
+      'pdfminer/fontmetrics.py':
+        '###  BEGIN Verbatim copy of the license part\n# Free\n###  END Verbatim copy\ncode = 1',
+      'pdfminer/_saslprep.py': '# Copyright 2016 Maker\n# Licensed freely\n\n\ncode = 1',
+    };
+
+    const { parts } = readPython('pdfminer.six', 'License: MIT', pdfminer);
+
+    expect(parts).toStrictEqual([
+      { name: 'pdfminer/cmap/README.txt', licence: 'BSD-3-Clause', text: '%%Copyright: Adobe' },
+      { name: 'pdfminer/glyphlist.py', licence: 'Adobe-Glyph', text: '# Copyright (c) 1997 Adobe\n# May be used.\n' },
+      { name: 'pdfminer/fontmetrics.py', licence: 'APAFML', text: '# Free\n' },
+      { name: 'pdfminer/_saslprep.py', licence: 'Apache-2.0', text: '# Copyright 2016 Maker\n# Licensed freely\n' },
+    ]);
+  });
+
+  it('reports such a notice when an update has moved or removed it', () => {
+    const files = { 'INFO/licenses/LICENSE': ISC, 'pdfminer/glyphlist.py': 'code = 1' };
+
+    expect(findProblems(readPython('pdfminer.six', 'License: MIT', files))).toStrictEqual(
+      ['cmap/README.txt', 'glyphlist.py', 'fontmetrics.py', '_saslprep.py'].map(
+        (file) => `pdfminer.six 1.0, pdfminer/${file}: has no licence, or one that is not known here`,
+      ),
+    );
+  });
+
+  it('asks again about a decision that was made for another version', () => {
+    const files = { 'INFO/licenses/BUILD_LICENSES/icu.txt': GPL };
+
+    expect(findProblems(readPython('pypdfium2', 'License: none', files))).toStrictEqual([
+      'pypdfium2 1.0, BUILD_LICENSES/icu.txt: the licence GPL is not accepted',
     ]);
   });
 
@@ -189,6 +227,8 @@ describe('npm packages', () => {
       ['a@1', 'ISC'],
       ['b@2', 'LGPL-3.0'],
     ]);
+    expect(readNotice('LICENSE', `declared licenses: MIT)\n${GPL}`)[0]?.licence).toBe('GPL');
+    expect(readNotice('LICENSE', section('a@1', `declared licenses: MIT)\n${GPL}`))[0]?.licence).toBe('GPL');
   });
 });
 
@@ -210,17 +250,29 @@ it('tells a licence file from code by its name', () => {
 
 describe('fonts', () => {
   it('reads the licence beside a font and reports a font without one', () => {
-    const root = write({ 'a/OFL.txt': OFL, 'a/one.woff2': '', 'a/two.woff2': '', 'b/three.woff2': '' });
+    const root = write({
+      'a/OFL.txt': `Copyright 2026 The Sample Sans Project Authors (https://font.example.com)\n${OFL}`,
+      'a/one.woff2': '',
+      'a/two.ttf': '',
+      'b/three.woff': '',
+      'c/four.otf': '',
+      'd/LICENSE.txt': 'DejaVu changes are in public domain.\nBitstream Vera Fonts Copyright',
+      'd/five.woff2': '',
+    });
 
     const fonts = readFonts(root);
 
     expect(fonts.map(({ name, licence }) => [name, licence])).toStrictEqual([
-      ['a', 'OFL-1.1'],
+      ['Sample Sans', 'OFL-1.1'],
       ['b', ''],
+      ['c', ''],
+      ['DejaVu', 'Bitstream-Vera'],
     ]);
     expect(fonts.flatMap((font) => findProblems(font))).toStrictEqual([
       'b: has no licence, or one that is not known here',
       'b: has no licence file',
+      'c: has no licence, or one that is not known here',
+      'c: has no licence file',
     ]);
   });
 

@@ -1,7 +1,9 @@
 /** The licences that a shipped package may have. The owner decides about any other. */
 const accepted: ReadonlySet<string> = new Set([
   '0BSD',
+  'Adobe-Glyph',
   'Apache-2.0',
+  'APAFML',
   'Bitstream-Vera',
   'BlueOak-1.0.0',
   'BSD-2-Clause',
@@ -34,6 +36,20 @@ const otherNames: Readonly<Record<string, string>> = {
 
 /** Phrases that only the text of one licence contains, once every space, line break and comment sign is one space. */
 const phrases: readonly (readonly [licence: string, phrase: RegExp])[] = [
+  // The exception of LLVM speaks of other software "licensed under the GPLv2", which it calls "Combined Software".
+  ['AGPL', /(?:licensed|licenced) under (?:the )?(?:terms of (?:the )?)?(?:GNU )?(?:Affero General Public|AGPL)/i],
+  [
+    'LGPL',
+    /(?:licensed|licenced) under (?:the )?(?:terms of (?:the )?)?(?:GNU )?(?:(?:Lesser|Library) General Public|LGPL)/i,
+  ],
+  [
+    'GPL',
+    /(?:licensed|licenced) under (?:the )?(?:terms of (?:the )?)?(?:GNU )?(?:General Public|GPL(?!v2 \("Combined Software"))/i,
+  ],
+  ['SSPL', /Server Side Public License/i],
+  ['EPL', /Eclipse Public License/i],
+  ['BUSL', /Business Source License/i],
+  ['LicenseRef-NonCommercial', /non-?commercial (?:use|purposes?)/i],
   ['AGPL', /GNU AFFERO GENERAL PUBLIC LICENSE|terms of the GNU Affero General Public License/],
   ['LGPL', /GNU (?:LESSER|LIBRARY) GENERAL PUBLIC LICENSE|terms of the GNU (?:Lesser|Library) General Public License/],
   ['GPL', /GNU GENERAL PUBLIC LICENSE|terms of the GNU General Public License/],
@@ -67,7 +83,10 @@ export function recogniseLicences(notice: string): string[] {
   const found = phrases.filter(([, phrase]) => phrase.test(text)).map(([licence]) => licence);
   const isShortBsd =
     text.includes('Redistribution and use in source and binary forms') && !found.includes('BSD-3-Clause');
-  return isShortBsd ? [...found, 'BSD-2-Clause'] : found;
+  const named = Array.from(notice.matchAll(/SPDX-License-Identifier:\s*(\w[\w.+() -]*\w\)?)/g), ([, name = '']) =>
+    name.includes(' ') ? `(${name})` : name,
+  );
+  return [...new Set([...found, ...(isShortBsd ? ['BSD-2-Clause'] : []), ...named])];
 }
 
 /** Gives the SPDX identifier for another name of a licence, and anything else unchanged. */

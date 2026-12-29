@@ -41,6 +41,19 @@ describe('recogniseLicences', () => {
     ['GNU GENERAL PUBLIC LICENSE\nVersion 3', ['GPL']],
     ['under the terms of the GNU Lesser General Public License', ['LGPL']],
     ['GNU AFFERO GENERAL PUBLIC LICENSE', ['AGPL']],
+    ['Licensed under the GNU General Public License v3 or later.', ['GPL']],
+    ['licensed under the terms of the GNU LGPL', ['LGPL']],
+    ['licensed under AGPLv3', ['AGPL']],
+    ['# SPDX-License-Identifier: GPL-3.0-or-later\n# by A', ['GPL-3.0-or-later']],
+    ['/* SPDX-License-Identifier: MIT OR GPL-2.0-only */', ['(MIT OR GPL-2.0-only)']],
+    ['Server Side Public License', ['SSPL']],
+    ['Eclipse Public License - v 2.0', ['EPL']],
+    ['Business Source License 1.1', ['BUSL']],
+    ['For non-commercial use only.', ['LicenseRef-NonCommercial']],
+    // What the licence of Python says about other software.
+    ['Python was previously distributed under the GNU General Public License (GPL)', []],
+    ['combine it with Software that is licensed under the GPLv2 ("Combined Software")', []],
+    ['software that is released under the GPL', []],
     ['All rights reserved.', []],
   ])('reads "%s" as %j', (text, licences) => {
     expect(recogniseLicences(text)).toStrictEqual(licences);
@@ -54,6 +67,14 @@ describe('recogniseLicences', () => {
     expect(recogniseLicences(`${bsd} Not to endorse or promote products.`)).toStrictEqual(['BSD-3-Clause']);
     expect(recogniseLicences(`${isc}. As is.`)).toStrictEqual(['0BSD']);
     expect(recogniseLicences(`${isc}, provided that it stays.`)).toStrictEqual(['ISC']);
+  });
+
+  it('does not lose a licence that is added to a text with an accepted one', () => {
+    const texts = ['licensed under the GNU GPL', 'SPDX-License-Identifier: GPL-3.0-only', 'Business Source License'];
+
+    for (const text of texts) {
+      expect(isAccepted(recogniseLicences(`SIL Open Font License, Version 1.1\n${text}`).join(' AND '))).toBe(false);
+    }
   });
 
   it('finds every licence of a text with several', () => {

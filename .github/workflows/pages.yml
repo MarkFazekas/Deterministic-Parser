@@ -10,6 +10,7 @@ on:
       - apps/parser-ui/**
       - libs/generator/**
       # What the page with the notices lists.
+      - apps/generator-cli/**
       - tools/src/notices/**
       - uv.lock
       - libs/parser/src/deterministic_parser/extraction/known_outlines.json

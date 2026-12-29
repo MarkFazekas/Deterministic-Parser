@@ -39,23 +39,26 @@ export function readNotice(name: string, text: string): Part[] {
   const sections = text.matchAll(/^%% (\S+) NOTICES AND INFORMATION BEGIN HERE\n=+\n([\s\S]*?)\n=+\nEND OF/gm);
   const bundled = [...sections].map(([, title = '', section = '']) => ({ title, section }));
   return bundled.length === 0
-    ? [{ name, licence: recogniseAll(text), text }]
-    : bundled.map(({ title, section }) => ({ name: title, licence: recogniseAll(section), text: section }));
+    ? [{ name, licence: recogniseLicences(text).join(' AND '), text }]
+    : bundled.map(({ title, section }) => ({ name: title, licence: readSection(section), text: section }));
 }
 
-function recogniseAll(text: string): string {
-  return /declared licenses: ([^)]+)\)/.exec(text)?.[1] ?? recogniseLicences(text).join(' AND ');
+/** Of a package without a licence file, Playwright gives only the licence that it declares. */
+function readSection(text: string): string {
+  const declared = /^\(no license text found; declared licenses: ([^)]+)\)$/.exec(text.trim());
+  return declared?.[1] ?? recogniseLicences(text).join(' AND ');
 }
 
 /** Puts a package together with what its own files leave open, as decided in `decisions.ts`. */
-export function describePackage({ name, version, licence, parts }: Shipped): Shipped {
+export function describePackage(shipped: Shipped): Shipped {
+  const { name, version, licence, parts } = shipped;
   return {
     name,
     version,
-    licence: decide(name) ?? licence,
+    licence: decide(shipped) ?? licence,
     parts: [...parts, ...listUnnamedParts(name).map((part) => ({ name: part, licence: '' }))]
-      .filter((part) => !isLeftOut(name, part.name))
-      .map((part) => ({ ...part, licence: decide(name, part.name) ?? part.licence })),
+      .filter((part) => !isLeftOut(shipped, part.name))
+      .map((part) => ({ ...part, licence: decide(shipped, part.name) ?? part.licence })),
   };
 }
 

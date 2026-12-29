@@ -1,6 +1,7 @@
 import { globSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
+import { listExtraNotices } from './decisions.ts';
 import { normaliseLicence } from './licences.ts';
 import { describePackage, isLicenceFile, type Part, readNotice, type Shipped } from './shipped.ts';
 
@@ -36,12 +37,17 @@ function readPythonPackage(folder: string, metadataFolder: string): Shipped {
     // Everything in the folder `licenses` counts, whatever its name.
     .filter((file) => file.startsWith(`${metadataFolder}/licenses/`) || isLicenceFile(file))
     .flatMap((file) => readNotice(file.replace(`${metadataFolder}/`, '').replace(/^licenses\//, ''), read(file)));
+  // A notice that an update has moved or removed is left without a licence, which the check reports.
+  const extraNotices = listExtraNotices(name).map(({ file, licence, excerpt = /^[\s\S]+$/ }): Part => {
+    const text = files.includes(file) ? excerpt.exec(read(file))?.[0] : undefined;
+    return text === undefined ? { name: file, licence: '' } : { name: file, licence, text };
+  });
   const partLists = files.filter((file) => file.startsWith(`${metadataFolder}/sboms/`));
   return describePackage({
     name,
     version: readField(header, 'Version'),
     licence: readLicence(header),
-    parts: [...ownNotices, ...partLists.flatMap((file) => readPartList(name, read(file)))],
+    parts: [...ownNotices, ...extraNotices, ...partLists.flatMap((file) => readPartList(name, read(file)))],
   });
 }
 
