@@ -1,0 +1,193 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billingo",
+    "version": "0003"
+  },
+  "data": {
+    "title": "ELECTRONIC INVOICE",
+    "kind": "invoice",
+    "invoice_number": "RP-2029-93",
+    "seller_name": "Riverside Paddles",
+    "seller_address": "Sample City\n14 Example Street\n00014\nExampleland",
+    "seller_tax_number": "00000014-0-00",
+    "seller_registration_number": "00-00-000014",
+    "seller_eu_tax_number": "EX00000014",
+    "bank_account": "00000000-00000014",
+    "iban": "EX00000000000014",
+    "bank_name": "Example Bank (fictional)",
+    "buyer_name": "Northfield Test Industries Inc.",
+    "buyer_address": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+    "buyer_tax_number": "00000200-0-00",
+    "issue_date": "2029-10-16",
+    "supply_date": "2029-10-17",
+    "due_date": "2029-11-06",
+    "payment_method": "Bank transfer",
+    "net_total": "144262",
+    "total": "171765",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "comment": "Everything stands behind the shed.",
+    "items": [
+      {
+        "name": "Nesting box",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "3497",
+        "net": "3497",
+        "vat_rate": "20",
+        "gross": "4197"
+      },
+      {
+        "name": "Trellis",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "7570",
+        "net": "22709",
+        "vat_rate": "20",
+        "gross": "27250"
+      },
+      {
+        "name": "Bamboo canes",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "2756",
+        "net": "5511",
+        "vat_rate": "20",
+        "gross": "6614"
+      },
+      {
+        "name": "Rake",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "8334",
+        "net": "8334",
+        "vat_rate": "20",
+        "gross": "10001"
+      },
+      {
+        "name": "Wheelbarrow",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "1256",
+        "net": "3769",
+        "vat_rate": "10",
+        "gross": "4146"
+      },
+      {
+        "name": "Watering can",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "8895",
+        "net": "17789",
+        "vat_rate": "20",
+        "gross": "21347"
+      },
+      {
+        "name": "Garden gloves",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "2744",
+        "net": "2744",
+        "vat_rate": "20",
+        "gross": "3292"
+      },
+      {
+        "name": "Doormat",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "9437",
+        "net": "28311",
+        "vat_rate": "20",
+        "gross": "33973"
+      },
+      {
+        "name": "Bird bath",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "2250",
+        "net": "4501",
+        "vat_rate": "20",
+        "gross": "5401"
+      },
+      {
+        "name": "Hose reel",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "7661",
+        "net": "7661",
+        "vat_rate": "20",
+        "gross": "9193"
+      },
+      {
+        "name": "Clay pot",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "1787",
+        "net": "5360",
+        "vat_rate": "20",
+        "gross": "6432"
+      },
+      {
+        "name": "Seed tray",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "4862",
+        "net": "9724",
+        "vat_rate": "10",
+        "gross": "10696"
+      },
+      {
+        "name": "Nesting box, spare",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "6489",
+        "net": "6489",
+        "vat_rate": "20",
+        "gross": "7787"
+      },
+      {
+        "name": "Trellis, spare",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "5955",
+        "net": "17864",
+        "vat_rate": "20",
+        "gross": "21436"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "26154"
+      },
+      {
+        "rate": "10",
+        "vat": "1349"
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/2\n2/2"
+    },
+    {
+      "name": "legal_note",
+      "text": "Whoever finds a mistake in this document may keep it."
+    },
+    {
+      "name": "service_note",
+      "text": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "invalid_iban",
+      "message": "The IBAN is not valid: its check digits or its form are wrong. It is returned as it is printed.",
+      "page": 1,
+      "text": "EX00000000000014"
+    }
+  ]
+}
