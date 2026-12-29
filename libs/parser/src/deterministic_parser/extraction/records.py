@@ -36,6 +36,8 @@ class Character(NamedTuple):
     baseline: float
     start: float
     end: float
+    # Whether a space was drawn right before it.
+    follows_space: bool
 
     @property
     def area(self) -> Area:
@@ -62,6 +64,8 @@ class CharacterTable:
     baseline: Sequence[float]
     start: Sequence[float]
     end: Sequence[float]
+    # 1 or 0.
+    follows_space: Sequence[float]
 
     @classmethod
     def collect(cls, characters: Sequence[Character]) -> CharacterTable:

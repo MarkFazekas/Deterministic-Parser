@@ -103,6 +103,17 @@ def make_stream(raw: bytes, entries: bytes = b"") -> bytes:
     return b"\n".join([dictionary, b"stream", raw, b"endstream"])
 
 
+def update_pdf(pdf: bytes, drawing: bytes) -> bytes:
+    """Adds another content of the first page behind the end of a PDF, as a program does that saves only changes."""
+    old_table = pdf.rindex(b"xref\n0 1")
+    updated = b"%b\n11 0 obj\n%b\nendobj\n" % (pdf, make_stream(drawing))
+    entry = b"%010d 00000 n " % (len(pdf) + 1)
+    trailer = b"trailer << /Size 12 /Root 1 0 R /Prev %d >>" % old_table
+    end = b"startxref\n%d\n%%%%EOF" % len(updated)
+    lines = [b"xref", b"11 1", entry, trailer, end]
+    return updated + b"\n".join(lines)
+
+
 def _assemble(bodies: dict[int, bytes]) -> bytes:
     pdf = b"%PDF-1.7\n"
     table = [b"xref", b"0 1", b"0000000000 65535 f "]

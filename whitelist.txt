@@ -130,6 +130,7 @@ ncs
 nohup
 num
 objid
+objids
 objs
 openapi
 opsz
@@ -152,6 +153,7 @@ pdftypes
 pil
 pofile
 popen
+pos
 prctl
 prepend
 prlimit
@@ -175,6 +177,7 @@ removeprefix
 removesuffix
 resolve1
 rglob
+rfind
 rindex
 rlim
 rlimit
