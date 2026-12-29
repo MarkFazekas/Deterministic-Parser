@@ -205,3 +205,56 @@ it('prints the older design in the same order, with a point in the quantity', ()
     'Example Billing prints it.',
   ]);
 });
+
+it('prints the blue design with its own title and label of the date', () => {
+  const document = {
+    ...minimal,
+    template: 'invoice/billingo/0003',
+    settings: { kind: 'proforma', paid: true },
+    documentNumber: 'RP-P-88',
+    sellerName: 'Riverside Paddles',
+    iban: 'EX00000000000014',
+    customerName: 'Casey Example',
+    customerTaxNumber: '00000200-0-00',
+    issueDate: '2029-08-14',
+    dueDate: '2029-09-11',
+    items: [{ description: 'Oar', note: 'Spruce', quantity: '2.5', unit: 'm', unitCost: '483.6', vatRate: '20' }],
+    comment: 'Wave.\nTwice.',
+    serviceNote: 'Example Billing prints it.',
+  };
+
+  expect(fillLines(document)).toStrictEqual([
+    'PROFORMA',
+    'RP-P-88',
+    'SELLER',
+    'Riverside Paddles',
+    'IBAN:',
+    'EX00000000000014',
+    'BUYER',
+    'Casey Example',
+    '00000200-0-00',
+    'PROFORMA DATE:',
+    '2029. 08. 14.',
+    'DUE DATE:',
+    '2029. 09. 11.',
+    ...tableHeader,
+    'Oar',
+    '2.5 m',
+    '484 Ft',
+    '1 209 Ft',
+    '20%',
+    '1 451 Ft',
+    'Spruce',
+    'NET TOTAL:',
+    '1 209 Ft',
+    '20% VAT:',
+    '242 Ft',
+    'TOTAL DUE:',
+    '1 451 Ft',
+    'COMMENT',
+    'Wave.',
+    'Twice.',
+    'PAID',
+    'Example Billing prints it.',
+  ]);
+});

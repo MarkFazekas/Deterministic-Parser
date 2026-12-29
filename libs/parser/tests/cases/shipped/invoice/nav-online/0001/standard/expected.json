@@ -1,0 +1,69 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "nav-online",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "TK-2027-58",
+    "issue_date": "2027-03-09",
+    "due_date": "2027-04-02",
+    "currency": "HUF",
+    "total": "69765.00",
+    "title": "e-INVOICE",
+    "kind": "invoice",
+    "seller": "TANDEM KITE WORKS\nExampleland 00027 Sample City, 27 Example Street",
+    "seller_tax_number": "00000027-0-00",
+    "seller_registration_number": "00002742",
+    "bank_account": "00000000-00000027-00000000",
+    "seller_note": "Workers' cooperative",
+    "buyer": "Harbourside Placeholder Society\nExampleland 00350 Demo Harbour, 35 Placeholder\nLane, second floor",
+    "buyer_tax_number": "00000350-0-00",
+    "payment_method": "bank transfer",
+    "supply_date": "2027-03-17",
+    "supply_start": "2027-02-08",
+    "supply_end": "2027-02-21",
+    "period_note": "Settlement/payment by the period",
+    "items": [
+      {
+        "name": "Kite repair",
+        "note": "Margin scheme, List K: 40-7, New spars, a longer tail and a patch of ripstop nylon where the wind had torn the left wing, with a test flight\non the beach before the owners took the kites back Exemption details: Margin scheme",
+        "quantity": "7.25",
+        "unit": "hours",
+        "unit_price": "8640.00",
+        "vat_code": "MGN",
+        "vat": "0.00",
+        "net": "62640.00",
+        "gross": "62640.00"
+      },
+      {
+        "name": "Spare line",
+        "note": "Margin scheme, Exemption details: Margin scheme",
+        "quantity": "3.00",
+        "unit": "reels",
+        "unit_price": "2375.00",
+        "vat_code": "MGN",
+        "vat": "0.00",
+        "net": "7125.00",
+        "gross": "7125.00"
+      }
+    ],
+    "net_total": "69765.00",
+    "vat_rates": [
+      {
+        "code": "MGN",
+        "name": "Margin scheme",
+        "vat": "0.00"
+      }
+    ],
+    "vat_total": "0.00",
+    "gross_total": "69765.00"
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "Example Billing | billing.example.com"
+    }
+  ]
+}

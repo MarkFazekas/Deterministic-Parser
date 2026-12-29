@@ -1,0 +1,33 @@
+{
+  "template": "invoice/billsoft/0001",
+  "currency": "HUF",
+  "settings": {
+    "kind": "proforma"
+  },
+  "documentNumber": "P-TCW/2027-000063",
+  "sellerName": "Tidewater Clock Workshop Ltd.",
+  "sellerAddress": "00014 Sample City, 14 Example Street",
+  "sellerTaxNumber": "00000014-0-00",
+  "bankAccount": "00000000-00000014-00000000 (Example Bank)",
+  "sellerEmail": "clocks@example.com",
+  "customerName": "Casey Example",
+  "customerAddress": "00350 Placeholder Falls, 35 Placeholder Lane",
+  "paymentMethod": "Bank transfer",
+  "issueDate": "2027-05-06",
+  "fulfilmentDate": "2027-05-24",
+  "dueDate": "2027-05-15",
+  "items": [
+    {
+      "description": "Cuckoo clock, carving of a new bird",
+      "classification": "00.14.63",
+      "note": "The clock is more than a hundred years old, so its repair has no tax.",
+      "quantity": "2",
+      "unit": "birds",
+      "unitCost": "7350",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    }
+  ],
+  "softwareNote": "Example Billing - https://billing.example.com",
+  "complianceNote": "Printed by a fictional program"
+}

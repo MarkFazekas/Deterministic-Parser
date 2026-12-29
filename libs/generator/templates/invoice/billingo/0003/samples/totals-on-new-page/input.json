@@ -1,0 +1,124 @@
+{
+  "template": "invoice/billingo/0003",
+  "currency": "HUF",
+  "documentNumber": "RP-2029-93",
+  "sellerName": "Riverside Paddles",
+  "sellerAddress": "Sample City\n14 Example Street\n00014\nExampleland",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerCompanyNumber": "00-00-000014",
+  "sellerEuVatNumber": "EX00000014",
+  "bankAccount": "00000000-00000014",
+  "iban": "EX00000000000014",
+  "bankName": "Example Bank (fictional)",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerAddress": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+  "customerTaxNumber": "00000200-0-00",
+  "issueDate": "2029-10-16",
+  "fulfilmentDate": "2029-10-17",
+  "dueDate": "2029-11-06",
+  "paymentMethod": "Bank transfer",
+  "items": [
+    {
+      "description": "Nesting box",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "3497.33",
+      "vatRate": "20"
+    },
+    {
+      "description": "Trellis",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "7569.5",
+      "vatRate": "20"
+    },
+    {
+      "description": "Bamboo canes",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "2755.67",
+      "vatRate": "20"
+    },
+    {
+      "description": "Rake",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "8334",
+      "vatRate": "20"
+    },
+    {
+      "description": "Wheelbarrow",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "1256.33",
+      "vatRate": "10"
+    },
+    {
+      "description": "Watering can",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "8894.5",
+      "vatRate": "20"
+    },
+    {
+      "description": "Garden gloves",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "2743.67",
+      "vatRate": "20"
+    },
+    {
+      "description": "Doormat",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "9437",
+      "vatRate": "20"
+    },
+    {
+      "description": "Bird bath",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "2250.33",
+      "vatRate": "20"
+    },
+    {
+      "description": "Hose reel",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "7660.5",
+      "vatRate": "20"
+    },
+    {
+      "description": "Clay pot",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "1786.67",
+      "vatRate": "20"
+    },
+    {
+      "description": "Seed tray",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "4862",
+      "vatRate": "10"
+    },
+    {
+      "description": "Nesting box, spare",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "6489.33",
+      "vatRate": "20"
+    },
+    {
+      "description": "Trellis, spare",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "5954.5",
+      "vatRate": "20"
+    }
+  ],
+  "comment": "Everything stands behind the shed.",
+  "legalNote": "Whoever finds a mistake in this document may keep it.",
+  "serviceNote": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers.",
+  "serviceLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATgAAABPAQMAAABF4UvkAAAABlBMVEX///+Kiop1YVfXAAAA6UlEQVR42uWWMRLCIBBFHyQFJYW9jBcRb5aj4U08hoVjLDBOHKPsmu1CleLP4+/uhwAbXKEt8UKUB9gZ8w7GvFP9Po5f191r+jcOZjwPOLJpvZ5kyuuJprwgCKCGF+lF2v14E/GSYHeNv4wz43VAAVfs/DloB3DOW8z99aWrLbTz10M7gApekNyAqvtFpovQDqqClyRyBS9DO6jzAs7uZ04LtIMq91c3y2b1VmUy49XOxP/P0eVdF0S/arm/+DG/dbwk0st5dbLOiAfPrg6tPgv9Tcaykb9uyc2K/k2DjUa8IHsrqt5NG1oPZKaEnCzyXJMAAAAASUVORK5CYII="
+}

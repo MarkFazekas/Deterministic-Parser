@@ -23,6 +23,15 @@ export function findSamples(): SamplePair[] {
   });
 }
 
+/** Keeps the samples of a template or a version of it, such as `invoice/wise-web`, and all of them without a name. */
+export function chooseSamples<Sample extends SamplePair>(samples: readonly Sample[], template = ''): Sample[] {
+  const chosen = samples.filter(({ name }) => template === '' || name.startsWith(`${template}/`));
+  if (chosen.length === 0) {
+    throw new Error(`No template with samples has the name ${template}`);
+  }
+  return chosen;
+}
+
 /** The samples that also have a PDF with the installed original font: what a reader meets on one and on several pages. */
 const originalFontSamples = new Set([
   'invoice/wise-classic/0001/samples/standard',

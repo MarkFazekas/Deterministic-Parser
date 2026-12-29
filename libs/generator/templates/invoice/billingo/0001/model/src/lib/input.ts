@@ -54,16 +54,16 @@ export const invoiceInputSchema = fieldsSchema
   .meta({
     title: 'Invoice / Billingo / 0001',
     description:
-      'Input document of the invoice, proforma or corrective invoice that an invoicing service makes for its users, as ' +
-      'of 2026, printed on A4 with English labels. Everything that identifies the seller or the service is a field. The ' +
-      'net amount and the value added tax of a row are rounded half away from zero to the decimals that ISO 4217 gives ' +
-      'the currency. All totals are sums of rounded amounts; in forints each is rounded once more to a whole number, so ' +
-      'the net total and the tax can differ from the total by 1. Every page repeats the title, the number, the logo and ' +
-      'the bottom. Numbers are strings, so that they stay exact. Also checked, but not expressed in this JSON Schema: ' +
-      'no text contains control characters other than tabs and line breaks, or broken Unicode (half of a surrogate ' +
-      'pair), and the fields whose descriptions say so have rules that need more than one field. Those are checked only ' +
-      'once all fields are valid by themselves. Not reported: of a key that is written twice in one object, only the ' +
-      'last value counts.',
+      'Input document of the invoice, proforma or corrective invoice that an invoicing service makes for its users, ' +
+      'as of 2026, printed on A4 with English labels. Everything that identifies the seller or the service is a ' +
+      'field. A unit price prints with all its decimals. The net amount and the value added tax of a row are rounded ' +
+      'half away from zero to the decimals that ISO 4217 gives the currency. All totals are sums of rounded amounts; ' +
+      'in forints each is rounded once more to a whole number, so the net total and the tax can differ from the ' +
+      'total by 1. Every page repeats the title, the number, the logo and the bottom. Numbers are strings, so that ' +
+      'they stay exact. Also checked, but not expressed in this JSON Schema: no text contains control characters ' +
+      'other than tabs and line breaks, or broken Unicode (half of a surrogate pair), and the fields whose ' +
+      'descriptions say so have rules that need more than one field. Those are checked only once all fields are ' +
+      'valid by themselves. Not reported: of a key that is written twice in one object, only the last value counts.',
   });
 
 /** A validated input document, with a default for each setting, text, number and list that was left out. */

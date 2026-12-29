@@ -1,0 +1,48 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "nav-online",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "TK-2023-22",
+    "issue_date": "2023-08-22",
+    "currency": "JPY",
+    "total": "10591",
+    "title": "INVOICE",
+    "kind": "invoice",
+    "seller": "TANDEM KITE WORKS\nExampleland 00027 Sample City, 27 Example Street",
+    "seller_tax_number": "00000027-0-00",
+    "bank_account": "00000000-00000027-00000000",
+    "buyer": "Harbourside Placeholder Society\nExampleland 00350 Demo Harbour, 35 Placeholder\nLane, second floor",
+    "buyer_tax_number": "00000350-0-00",
+    "items": [
+      {
+        "name": "Paper kite",
+        "quantity": "12.00",
+        "unit": "pcs",
+        "unit_price": "735.5",
+        "vat_rate": "20",
+        "vat": "1765",
+        "net": "8826",
+        "gross": "10591"
+      }
+    ],
+    "net_total": "8826",
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "1765"
+      }
+    ],
+    "vat_total": "1765",
+    "gross_total": "10591"
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "Example Billing | billing.example.com"
+    }
+  ]
+}

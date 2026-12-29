@@ -1,0 +1,196 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "nav-online",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "TK-2027-97",
+    "issue_date": "2027-09-15",
+    "due_date": "2027-10-06",
+    "currency": "HUF",
+    "total": "186939.00",
+    "title": "INVOICE",
+    "kind": "invoice",
+    "seller": "TANDEM KITE WORKS\nExampleland 00027 Sample City, 27 Example Street",
+    "seller_tax_number": "00000027-0-00",
+    "bank_account": "00000000-00000027-00000000",
+    "buyer": "Harbourside Placeholder Society\nExampleland 00350 Demo Harbour, 35 Placeholder\nLane, second floor",
+    "buyer_tax_number": "00000350-0-00",
+    "payment_method": "bank transfer",
+    "supply_date": "2027-09-14",
+    "items": [
+      {
+        "name": "Diamond kite",
+        "note": "Shelf 1",
+        "quantity": "1.00",
+        "unit": "pcs",
+        "unit_price": "11830.00",
+        "vat_rate": "5",
+        "vat": "591.50",
+        "net": "11830.00",
+        "gross": "12421.50"
+      },
+      {
+        "name": "Parafoil",
+        "quantity": "2.00",
+        "unit": "pcs",
+        "unit_price": "7310.00",
+        "vat_rate": "20",
+        "vat": "2924.00",
+        "net": "14620.00",
+        "gross": "17544.00"
+      },
+      {
+        "name": "Swivel, brass",
+        "quantity": "3.00",
+        "unit": "pcs",
+        "unit_price": "415.00",
+        "vat_rate": "5",
+        "vat": "62.25",
+        "net": "1245.00",
+        "gross": "1307.25"
+      },
+      {
+        "name": "Kite line, dyed twice and\nwound on a wooden reel",
+        "note": "Shelf 4",
+        "quantity": "4.00",
+        "unit": "pcs",
+        "unit_price": "2930.00",
+        "vat_rate": "20",
+        "vat": "2344.00",
+        "net": "11720.00",
+        "gross": "14064.00"
+      },
+      {
+        "name": "Tail ribbon",
+        "note": "Margin scheme, Exemption details: Margin scheme",
+        "quantity": "1.00",
+        "unit": "pcs",
+        "unit_price": "1765.00",
+        "vat_code": "MGN",
+        "vat": "0.00",
+        "net": "1765.00",
+        "gross": "1765.00"
+      },
+      {
+        "name": "Diamond kite",
+        "quantity": "2.00",
+        "unit": "pcs",
+        "unit_price": "11830.00",
+        "vat_rate": "20",
+        "vat": "4732.00",
+        "net": "23660.00",
+        "gross": "28392.00"
+      },
+      {
+        "name": "Parafoil",
+        "note": "Shelf 7",
+        "quantity": "3.00",
+        "unit": "pcs",
+        "unit_price": "7310.00",
+        "vat_rate": "5",
+        "vat": "1096.50",
+        "net": "21930.00",
+        "gross": "23026.50"
+      },
+      {
+        "name": "Swivel, brass",
+        "quantity": "4.00",
+        "unit": "pcs",
+        "unit_price": "415.00",
+        "vat_rate": "20",
+        "vat": "332.00",
+        "net": "1660.00",
+        "gross": "1992.00"
+      },
+      {
+        "name": "Kite line, dyed twice and\nwound on a wooden reel",
+        "quantity": "1.00",
+        "unit": "pcs",
+        "unit_price": "2930.00",
+        "vat_rate": "5",
+        "vat": "146.50",
+        "net": "2930.00",
+        "gross": "3076.50"
+      },
+      {
+        "name": "Tail ribbon",
+        "note": "Margin scheme, Shelf 10 Exemption details: Margin scheme",
+        "quantity": "2.00",
+        "unit": "pcs",
+        "unit_price": "1765.00",
+        "vat_code": "MGN",
+        "vat": "0.00",
+        "net": "3530.00",
+        "gross": "3530.00"
+      },
+      {
+        "name": "Diamond kite",
+        "quantity": "3.00",
+        "unit": "pcs",
+        "unit_price": "11830.00",
+        "vat_rate": "5",
+        "vat": "1774.50",
+        "net": "35490.00",
+        "gross": "37264.50"
+      },
+      {
+        "name": "Parafoil",
+        "quantity": "4.00",
+        "unit": "pcs",
+        "unit_price": "7310.00",
+        "vat_rate": "20",
+        "vat": "5848.00",
+        "net": "29240.00",
+        "gross": "35088.00"
+      },
+      {
+        "name": "Swivel, brass",
+        "note": "Shelf 13",
+        "quantity": "1.00",
+        "unit": "pcs",
+        "unit_price": "415.00",
+        "vat_rate": "5",
+        "vat": "20.75",
+        "net": "415.00",
+        "gross": "435.75"
+      },
+      {
+        "name": "Kite line, dyed twice and\nwound on a wooden reel",
+        "quantity": "2.00",
+        "unit": "pcs",
+        "unit_price": "2930.00",
+        "vat_rate": "20",
+        "vat": "1172.00",
+        "net": "5860.00",
+        "gross": "7032.00"
+      }
+    ],
+    "net_total": "165895.00",
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "17352.00"
+      },
+      {
+        "rate": "5",
+        "vat": "3692.00"
+      },
+      {
+        "code": "MGN",
+        "name": "Margin scheme",
+        "vat": "0.00"
+      }
+    ],
+    "vat_total": "21044.00",
+    "gross_total": "186939.00"
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "Example Billing | billing.example.com"
+    }
+  ]
+}

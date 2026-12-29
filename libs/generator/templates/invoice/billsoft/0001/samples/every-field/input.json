@@ -1,0 +1,44 @@
+{
+  "template": "invoice/billsoft/0001",
+  "currency": "HUF",
+  "settings": {
+    "kind": "invoice"
+  },
+  "documentNumber": "TCW/2027-000588",
+  "proformaNumber": "P-TCW/2027-000063",
+  "sellerName": "Tidewater Clock Workshop Ltd.",
+  "sellerAddress": "00014 Sample City\n14 Example Street",
+  "sellerTaxNumber": "00000014-0-00",
+  "bankAccount": "00000000-00000014-00000000 (Example Bank)",
+  "sellerEmail": "clocks@example.com",
+  "customerName": "Northfield Test Museum",
+  "customerAddress": "00200 Test Springs, 240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "paymentMethod": "Cash on collection",
+  "issueDate": "2027-06-02",
+  "fulfilmentDate": "2027-05-24",
+  "dueDate": "2027-06-22",
+  "items": [
+    {
+      "description": "Long-case clock, repair of the striking train with a new hammer, a new gong and two new cords for the weights, tested on the wall of our workshop for nine days and nights",
+      "classification": "00.14.63",
+      "note": "The clock is more than a hundred years old, so its repair has no tax.\nThe old gong is in the box.",
+      "quantity": "1.5",
+      "unit": "days",
+      "discountRate": "15",
+      "unitCost": "46800.5",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Winding key, brass",
+      "classification": "00.25.72",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "2365",
+      "vatRate": "20"
+    }
+  ],
+  "softwareNote": "Example Billing - https://billing.example.com",
+  "complianceNote": "Printed by a fictional program"
+}

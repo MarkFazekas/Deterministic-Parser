@@ -23,6 +23,9 @@ if TYPE_CHECKING:
     from deterministic_parser.extraction.picture import Colour
 
 WHITESPACE = " \t\n\r\f\v"
+# In units of the font size of the letter before a space: how far away the space starts, and its own font size.
+SPACE_REACH = 0.15
+LARGEST_SPACE = 1.5
 STROKE_MODES = frozenset((1, 5))
 FULL_COLOUR = 255
 COLOUR_SPACES = frozenset(("DeviceGray", "CalGray", "DeviceRGB", "CalRGB", "DeviceCMYK", "ICCBased"))
@@ -39,6 +42,8 @@ class DrawingReader:
         self._limit: Rect | None = None
         self._clip: Area | None = None
         self._scales: dict[object, GlyphScale] = {}
+        # The last character, if it was one.
+        self._space: Character | None = None
 
     def read(self, page: LTContainer[Any]) -> None:
         """Adds what is in a page."""
@@ -52,8 +57,11 @@ class DrawingReader:
         """Adds an object of the page."""
         position = len(self.drawing.characters)
         if isinstance(part, LTChar):
-            if not _is_blank(part.get_text()):
-                self.drawing.characters.append(self._read_character(part))
+            drawn = self._read_character(part)
+            is_space = _is_blank(part.get_text())
+            self._space = drawn.character if is_space else None
+            if not is_space:
+                self.drawing.characters.append(drawn)
             return
         area = self._frame.place(part.bbox)
         if isinstance(part, LTImage):
@@ -77,6 +85,7 @@ class DrawingReader:
             baseline=baseline,
             start=start,
             end=start + abs(part.adv) * direction.stretch,
+            follows_space=self._follows_space(),
         )
         if string.rise:
             # The letters of an exponent start above the line.
@@ -95,6 +104,12 @@ class DrawingReader:
             outline=string.outline,
             letter=_read_letter(part, character, direction.turn(*origin)),
         )
+
+    def _follows_space(self) -> bool:
+        """Tells whether the last character is a space that stands right behind the letter before it."""
+        if self._space is None or not self.drawing.characters:
+            return False
+        return _is_behind(self._space, self.drawing.characters[-1].character)
 
     def _place_limit(self, limit: Rect | None) -> Area | None:
         # Most characters have the same one as the character before.
@@ -133,6 +148,14 @@ def _is_blank(text: str) -> bool:
         return False
     others = set(text).difference(WHITESPACE)
     return "Cc" not in map(category, others)
+
+
+def _is_behind(space: Character, letter: Character) -> bool:
+    across = abs(space.start - letter.end)
+    down = abs(space.baseline - letter.baseline)
+    is_near = max(across, down) <= SPACE_REACH * letter.em
+    is_large = space.em > LARGEST_SPACE * letter.em
+    return is_near and not is_large and space.angle == letter.angle
 
 
 def _read_letter(part: Operand, character: Character, place: Point) -> Letter:
