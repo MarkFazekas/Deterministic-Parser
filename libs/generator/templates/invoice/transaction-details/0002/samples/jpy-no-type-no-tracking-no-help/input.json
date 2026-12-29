@@ -1,0 +1,31 @@
+{
+  "template": "invoice/transaction-details/0002",
+  "currency": "JPY",
+  "providerName": "Example Pay",
+  "title": "Payment sent to Brightwater Paper Shop",
+  "transactionDate": "2027-03-09",
+  "transactionTime": "14:05:09",
+  "transactionId": "00EXAMPLE00000023",
+  "transactionStatus": "Completed",
+  "invoiceId": "WEB-20453",
+  "billingAddress": "Northfield Test Industries Inc. EX000000200\nTest Springs\n200 Sample Avenue\n00000\nEXAMPLELAND",
+  "addressStatus": "Confirmed",
+  "items": [
+    {
+      "productNumber": "40702",
+      "description": "Ink, black",
+      "unitCost": "6420",
+      "quantity": "1"
+    },
+    {
+      "description": "Paper block",
+      "unitCost": "185",
+      "quantity": "12"
+    }
+  ],
+  "sellerName": "Brightwater Paper Shop",
+  "sellerEmail": "shop@brightwater.example.com",
+  "sellerPhone": "+1 555 0100",
+  "receiverStatus": "Verified",
+  "shipping": "950"
+}

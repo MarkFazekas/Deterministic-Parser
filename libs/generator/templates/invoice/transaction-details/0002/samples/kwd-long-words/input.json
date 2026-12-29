@@ -1,0 +1,36 @@
+{
+  "template": "invoice/transaction-details/0002",
+  "currency": "KWD",
+  "providerName": "Example Pay",
+  "title": "Payment sent to BrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwater",
+  "transactionDate": "2027-03-09",
+  "transactionTime": "14:05:09",
+  "timeZone": "PST",
+  "transactionType": "Checkout",
+  "transactionId": "00EXAMPLE00000024",
+  "transactionStatus": "Completed",
+  "invoiceId": "WEB-012345678901234567890123456789012345678901234567890123456789",
+  "billingAddress": "NorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfield\nTest Springs\nEXAMPLELAND",
+  "addressStatus": "Confirmed",
+  "trackingNote": "Add a tracking number for each parcel, so that both sides can follow it on the way.",
+  "items": [
+    {
+      "productNumber": "ITEM-0123456789012345678901234567890123456789",
+      "description": "NorthfieldNorthfieldNorthfieldNorthfieldNorthfield",
+      "unitCost": "1234.565",
+      "quantity": "2"
+    },
+    {
+      "description": "Frame NorthfieldNorthfieldNorthfieldNorthfieldNorthfield",
+      "unitCost": "8.125",
+      "quantity": "1"
+    }
+  ],
+  "sellerName": "BrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwater",
+  "sellerWebsite": "https://brightwater.example.com/gallerygallerygallerygallerygallerygallerygallerygallerygallerygallerygallerygallerygallerygallerygallerygallerygallerygallerygallerygallery",
+  "sellerEmail": "hellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohello@brightwater.example.com",
+  "receiverStatus": "Verified",
+  "helpNote": "Visit the Example Pay Help Desk to ask about this payment, or report a problem with the seller.",
+  "helpLink": "Example Pay Help Desk",
+  "discount": "4.350"
+}

@@ -1,0 +1,3 @@
+# Labels of the page in the order in which they are printed, without the parts that a payment may lack
+Transaction status Completed Invoice ID Billing address
+Confirmed Order details Item ID

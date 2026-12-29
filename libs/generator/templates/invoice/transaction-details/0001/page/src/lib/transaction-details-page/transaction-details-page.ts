@@ -15,14 +15,10 @@ import {
   listUsedRows,
   OpenPoints,
   placeProblems,
-  Totals,
 } from '@generator/form';
-import {
-  currencyCodes,
-  pageNames,
-  type PurchaseTotal,
-  reviewTransaction,
-} from '@generator/invoice-transaction-details-0001-model';
+import { pageNames, type PurchaseTotal, reviewTransaction } from '@generator/invoice-transaction-details-0001-model';
+import { currencyCodes } from '@generator/invoice-transaction-details-model';
+import { AmountsFields, itemLabels, PartiesFields } from '@generator/invoice-transaction-details-page';
 import type { FieldPath, TemplatePage } from '@generator/shared';
 
 import { ActivitiesEditor } from '../activities-editor/activities-editor';
@@ -46,6 +42,7 @@ const importantFields = ['title', 'transactionId', 'billingAddress', 'sellerName
   selector: 'gen-transaction-details-page',
   imports: [
     ActivitiesEditor,
+    AmountsFields,
     CurrencyField,
     FormField,
     FormRoot,
@@ -57,7 +54,7 @@ const importantFields = ['title', 'transactionId', 'billingAddress', 'sellerName
     MatInput,
     MatLabel,
     OpenPoints,
-    Totals,
+    PartiesFields,
   ],
   templateUrl: './transaction-details-page.html',
   styleUrl: './transaction-details-page.scss',
@@ -83,7 +80,6 @@ export class TransactionDetailsPage implements TemplatePage {
   protected readonly amounts = computed(() => this.review().amounts);
   protected readonly dates = computed(() => this.review().dates);
   protected readonly describeDate = describeDate;
-  protected readonly totals = computed(() => this.amounts().rows.map(({ name, value }) => ({ label: name, value })));
 
   /** Whether a number is wrong, so that the sums will still change. */
   protected readonly arePreliminary = computed(
@@ -104,12 +100,7 @@ export class TransactionDetailsPage implements TemplatePage {
   });
 
   protected readonly labels = labels;
-  protected readonly itemLabels = {
-    productNumber: labels['items[].productNumber'],
-    description: labels['items[].description'],
-    unitCost: labels['items[].unitCost'],
-    quantity: labels['items[].quantity'],
-  };
+  protected readonly itemLabels = itemLabels;
   protected readonly currencyCodes = currencyCodes;
   protected readonly pageNames = pageNames;
   protected readonly purchaseTotalChoices = Object.entries(purchaseTotalChoices);

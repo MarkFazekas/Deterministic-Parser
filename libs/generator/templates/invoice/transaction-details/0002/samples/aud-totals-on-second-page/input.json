@@ -1,0 +1,132 @@
+{
+  "template": "invoice/transaction-details/0002",
+  "currency": "AUD",
+  "providerName": "Example Pay",
+  "title": "Payment sent to Brightwater Art School",
+  "transactionDate": "2027-03-22",
+  "transactionTime": "15:16:44",
+  "timeZone": "PST",
+  "transactionType": "Checkout",
+  "transactionId": "00EXAMPLE00000026",
+  "transactionStatus": "Completed",
+  "invoiceId": "WEB-90412",
+  "billingAddress": "Northfield Test Industries Inc. EX000000200\nTest Springs\n200 Sample Avenue\n00000\nEXAMPLELAND",
+  "addressStatus": "Confirmed",
+  "trackingNote": "Add a tracking number for each parcel, so that both sides can follow it on the way.",
+  "items": [
+    {
+      "description": "Watercolour paper, cold pressed",
+      "unitCost": "7.37",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "ART-102",
+      "description": "Sketchbook with a hard cover",
+      "unitCost": "11.04",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "ART-103",
+      "description": "Set of soft pastels in a wooden box, with a sheet of paper that explains how to blend them",
+      "unitCost": "14.71",
+      "quantity": "3"
+    },
+    {
+      "description": "Charcoal sticks",
+      "unitCost": "18.38",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "ART-105",
+      "description": "Palette knife",
+      "unitCost": "22.05",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "ART-106",
+      "description": "Gouache, titanium white",
+      "unitCost": "25.72",
+      "quantity": "2"
+    },
+    {
+      "description": "Kneaded eraser",
+      "unitCost": "29.39",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "ART-108",
+      "description": "Fixative spray for drawings in pencil, chalk, charcoal and pastel",
+      "unitCost": "33.06",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "ART-109",
+      "description": "Watercolour paper, cold pressed",
+      "unitCost": "36.73",
+      "quantity": "1"
+    },
+    {
+      "description": "Sketchbook with a hard cover",
+      "unitCost": "40.40",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "ART-111",
+      "description": "Set of soft pastels in a wooden box, with a sheet of paper that explains how to blend them",
+      "unitCost": "4.40",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "ART-112",
+      "description": "Charcoal sticks",
+      "unitCost": "8.07",
+      "quantity": "4"
+    },
+    {
+      "description": "Palette knife",
+      "unitCost": "11.74",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "ART-114",
+      "description": "Gouache, titanium white",
+      "unitCost": "15.41",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "ART-115",
+      "description": "Kneaded eraser",
+      "unitCost": "19.08",
+      "quantity": "3"
+    },
+    {
+      "description": "Fixative spray for drawings in pencil, chalk, charcoal and pastel",
+      "unitCost": "22.75",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "ART-117",
+      "description": "Watercolour paper, cold pressed",
+      "unitCost": "26.42",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "ART-118",
+      "description": "Sketchbook with a hard cover",
+      "unitCost": "30.09",
+      "quantity": "2"
+    },
+    {
+      "description": "Set of soft pastels in a wooden box, with a sheet of paper that explains how to blend them",
+      "unitCost": "33.76",
+      "quantity": "3"
+    }
+  ],
+  "sellerName": "Brightwater Art School",
+  "sellerWebsite": "https://brightwater.example.com",
+  "sellerEmail": "hello@brightwater.example.com",
+  "sellerPhone": "+1 555 0100",
+  "receiverStatus": "Verified",
+  "helpNote": "Visit the Example Pay Help Desk to ask about this payment, or report a problem with the seller.",
+  "helpLink": "Example Pay Help Desk"
+}

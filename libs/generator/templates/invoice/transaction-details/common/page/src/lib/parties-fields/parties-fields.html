@@ -1,0 +1,32 @@
+<section class="section" aria-labelledby="buyer-heading">
+  <h2 id="buyer-heading" class="heading">Buyer</h2>
+  <div class="fields">
+    <div class="column">
+      <gen-input-field
+        hint="Name, tax number and address"
+        important="documents"
+        kind="lines"
+        [label]="labels.billingAddress"
+        [field]="form().billingAddress"
+      />
+    </div>
+    <div class="column">
+      <gen-input-field hint="Such as “Confirmed”" [label]="labels.addressStatus" [field]="form().addressStatus" />
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="seller-heading">
+  <h2 id="seller-heading" class="heading">Seller</h2>
+  <div class="fields">
+    <div class="column">
+      <gen-input-field important="documents" [label]="labels.sellerName" [field]="form().sellerName" />
+      <gen-input-field hint="Such as “Verified”" [label]="labels.receiverStatus" [field]="form().receiverStatus" />
+    </div>
+    <div class="column">
+      <gen-input-field kind="url" [label]="labels.sellerWebsite" [field]="form().sellerWebsite" />
+      <gen-input-field kind="email" [label]="labels.sellerEmail" [field]="form().sellerEmail" />
+      <gen-input-field kind="tel" [label]="labels.sellerPhone" [field]="form().sellerPhone" />
+    </div>
+  </div>
+</section>
