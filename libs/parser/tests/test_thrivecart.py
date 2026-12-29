@@ -160,7 +160,20 @@ def test_line_that_ends_close_to_its_edge() -> None:
     assert item["description"] == "\n".join(names)
 
 
-@pytest.mark.parametrize("name", ["Total Tools Ltd", "Subtotal Books", "Invoice Works", "Description Lab"])
+@pytest.mark.parametrize(
+    "name",
+    [
+        "Total Tools Ltd",
+        "Total-Tools Ltd",
+        "Total & Sons Ltd",
+        "Subtotal Books",
+        "Invoice Works",
+        "Description Lab",
+        "invoice@hut.example",
+        "Sam, invoice.7@hut.example",
+        "Sam Total, 7 Hut Lane",
+    ],
+)
 @pytest.mark.parametrize("field", ["seller", "buyer"])
 def test_name_that_starts_like_a_label(field: str, name: str) -> None:
     changed = vary(**{field: (name, "Nowhere")})
@@ -196,6 +209,14 @@ def test_unknown_label_in_a_free_text_is_a_warning(name: str) -> None:
     warning = only(read_complete(changed).warnings)
 
     assert (warning.code, warning.text) == ("labelled_line_in_text", "VAT ID: 5")
+
+
+@pytest.mark.parametrize("line", ["Total USD 17", "Invoice No. 7", "Invoice number: 7"])
+def test_usual_word_with_a_value_is_a_warning(line: str) -> None:
+    changed = vary(buyer=("Sam", line))
+
+    assert read_fields(changed)["buyer"] == f"Sam\n{line}"
+    assert list_warnings(changed) == ["labelled_line_in_text"]
 
 
 @pytest.mark.parametrize(

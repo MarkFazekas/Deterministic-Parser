@@ -2,19 +2,18 @@
 
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schemas.invoice.thrivecart.v0001.labels import CLEAR_LABELS
+from deterministic_parser.schemas.free_text import read_free_text
+from deterministic_parser.schemas.invoice.thrivecart.v0001.labels import BLOCK_LABELS, CLEAR_LABELS
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Document, Text
     from deterministic_parser.schemas.invoice.thrivecart.v0001.frame import Lines
 
-# These are normal words, so at the start of a line they are labels unless a word follows, as in "Total Tools Ltd".
-AT_THE_START = r"^(?:invoice|total|subtotal|description)(?!\w|\s*[^\W\d_])"
-# Behind other words they are labels if a value follows, such as "7", "$7" or a bracket.
-BEFORE_A_VALUE = r"(?:^|\s)(?:invoice|total|subtotal):?\s*[^\w\s]{0,2}\s?[0-9(]"
-OTHER_LABELS = rf"(?i:{AT_THE_START}|{BEFORE_A_VALUE}|(?:^|\s)paid\svia\s|(?:^|\s)invoice\s(?:no|nr|number)\b)"
-# Such as "VAT ID: 17", and not such as "c/o: Sam".
-UNKNOWN_LABEL = r"^(?![cC]/[oO]:)[^\W\d][^:]*:(?=\s|$)"
+NUMBER_LABEL = r"invoice\s(?:no|nr|number)\b\W{0,4}"
+# Not in "Sam Total, 7 Hut Lane" and "invoice.7@hut.example".
+WORD_LABEL = r"(?:invoice|total|subtotal)[^\w.,@'-]\W{0,3}"
+# Such as "Sam Invoice 7" and "Sam Total $7", or with the code of a currency in brackets.
+LABEL_BEHIND_WORDS = rf"(?<=\w)\W+(?i:{NUMBER_LABEL}|{WORD_LABEL})(?:[0-9]|[A-Z]{{3}}\))"
 
 
 def has_label(text: Text) -> bool:
@@ -22,16 +21,12 @@ def has_label(text: Text) -> bool:
     return any(text.find_words(label, any_case=True) for label in CLEAR_LABELS)
 
 
-def _has_any_label(line: Text) -> bool:
-    return has_label(line) or line.search(OTHER_LABELS) is not None
-
-
 def read_block(document: Document, name: str, lines: Lines) -> None:
-    """Reads a name with an address. A line with an unknown label is a part of it, but causes a warning."""
-    if any(map(_has_any_label, lines)):
-        return
-    document.data.read(name, *lines)
-    for line in lines:
-        if line.search(UNKNOWN_LABEL):
-            message = f'"{line.text}" looks like a label with a value. It is returned as a part of the text around it.'
-            document.warn("labelled_line_in_text", message, line)
+    """Reads a name with an address, or leaves all of it.
+
+    The number and the total stand just beside and below these blocks, so they may have come into a line, as in
+    "Sam Total $7". Therefore a usual word with a value counts behind other words too, which it does not in
+    `read_free_text`.
+    """
+    if not any(line.search(LABEL_BEHIND_WORDS) for line in lines):
+        read_free_text(document, name, lines, clear=BLOCK_LABELS)

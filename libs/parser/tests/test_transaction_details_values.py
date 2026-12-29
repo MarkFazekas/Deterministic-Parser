@@ -1,4 +1,4 @@
-"""Tests of the numbers of Invoice / Transaction Details: the IDs, the amounts and what does not add up."""
+"""Tests of the values of Invoice / Transaction Details: the IDs, the amounts, the free texts and what does not add up."""
 
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any
@@ -162,3 +162,22 @@ def test_price_with_more_decimals_than_printed() -> None:
 )
 def test_contradiction_is_a_warning(made: MadeTransaction, message: str) -> None:
     assert message in list_warnings(made)
+
+
+@pytest.mark.parametrize("name", ["invoice@hut.example", "Item-Tools Ltd", "Date & Sons Ltd", "Type Works Ltd"])
+def test_name_that_starts_like_a_label(name: str) -> None:
+    fields = read_fields(vary(address=(name, "Nowhere"), receiver=(name,)))
+
+    assert fields["billing_address"] == f"{name}\nNowhere"
+    assert fields["receiver"] == name
+
+
+@pytest.mark.parametrize("text", ["Invoice 17 for two tiles", "Item 7", "Details: ring twice"])
+def test_usual_word_in_a_text_of_the_buyer(text: str) -> None:
+    label, _ = NOTE
+    note = (label, (text,))
+    with_note = (*PLAIN.fields, note)
+    fields = read_fields(replace(SHORT, fields=with_note, memo=(text,)))
+
+    assert fields["note"] == text
+    assert fields["memo"] == text

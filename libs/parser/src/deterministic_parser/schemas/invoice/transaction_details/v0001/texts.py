@@ -1,16 +1,15 @@
-"""Reads the texts that somebody has typed: the address, the note, the memo and the names."""
+"""Reads the texts that the buyer has typed, and tells whether a text has a label."""
 
 import re
 from typing import TYPE_CHECKING
 
+from deterministic_parser.schemas.free_text import warn_about_labels
 from deterministic_parser.schemas.invoice.transaction_details.v0001 import labels
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Document, Text
     from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import Lines
 
-# Such as "Fax: 23", but not "10:30", "c/o: Sam" or "https://shop.example".
-UNKNOWN_LABEL = r"(?<![0-9])(?<![cC]/[oO]):(?=\s|$)"
 # A usual word is a label if nothing or no other word follows, as in "Date" and "Date: 5", but not in "Date Palm Ltd".
 NO_WORD = re.compile(r"[\W_]*(?:[0-9].*)?")
 
@@ -23,15 +22,16 @@ def has_label(line: Text) -> bool:
     return any(_is_label(line, start) for start in starts if start)
 
 
-def read_block(document: Document, name: str, lines: Lines) -> bool:
-    """Reads a text, or leaves all of it if a line has a known label. An unknown label only causes a warning."""
+def read_typed_text(document: Document, name: str, lines: Lines) -> bool:
+    """Reads a note or a memo, or leaves all of it if a line has a known label.
+
+    Buyers often start one with "Invoice 17" or "Item 7". So the words that are only the title of the page or the header
+    of a column are no labels here, as they are for `read_free_text`.
+    """
     if not lines or any(map(has_label, lines)):
         return False
     document.data.read(name, *lines)
-    for line in lines:
-        if line.search(UNKNOWN_LABEL):
-            message = f'"{line.text}" looks like a label with a value. It is returned as a part of the text around it.'
-            document.warn("labelled_line_in_text", message, line)
+    warn_about_labels(document, lines)
     return True
 
 
