@@ -1,0 +1,84 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billingo",
+    "version": "0002"
+  },
+  "data": {
+    "title": "ELECTRONIC INVOICE",
+    "kind": "invoice",
+    "invoice_number": "RP-2028-409",
+    "seller_name": "Riverside Paddles",
+    "seller_address": "Sample City\n14 Example Street\n00014\nExampleland",
+    "seller_tax_number": "00000014-0-00",
+    "seller_registration_number": "00-00-000014",
+    "bank_account": "00000000-00000014",
+    "iban": "EX00000000000014",
+    "bank_name": "Example Bank (fictional)",
+    "swift": "EXAMPLE0",
+    "buyer_name": "Northfield Test Industries\nInc.",
+    "buyer_address": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+    "buyer_tax_number": "00000200-0-00",
+    "issue_date": "2028-10-04",
+    "supply_date": "2028-10-06",
+    "due_date": "2028-10-31",
+    "payment_method": "Bank transfer",
+    "net_total": "89183",
+    "total": "107020",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "items": [
+      {
+        "name": "Rowing machine",
+        "note": "With a water tank",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "90188",
+        "net": "90188",
+        "vat_rate": "20",
+        "gross": "108226"
+      },
+      {
+        "name": "Oar lock",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "1309.3375",
+        "net": "5237",
+        "vat_rate": "20",
+        "gross": "6284"
+      },
+      {
+        "name": "Price cut for the last one in the shop",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "-6242",
+        "net": "-6242",
+        "vat_rate": "20",
+        "gross": "-7490"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "17837"
+      }
+    ],
+    "comment": "Fill the tank to the line and not to the brim.",
+    "stamp": "PAID"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/1"
+    },
+    {
+      "name": "legal_note",
+      "text": "Whoever finds a mistake in this document may keep it."
+    },
+    {
+      "name": "service_note",
+      "text": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers."
+    }
+  ]
+}

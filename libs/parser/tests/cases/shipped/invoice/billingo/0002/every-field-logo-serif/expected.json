@@ -1,0 +1,107 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billingo",
+    "version": "0002"
+  },
+  "data": {
+    "title": "ELECTRONIC INVOICE",
+    "kind": "invoice",
+    "invoice_number": "RP-2028-423",
+    "seller_name": "Riverside Paddles",
+    "seller_address": "Sample City\n14 Example Street\n00014\nExampleland",
+    "seller_tax_number": "00000014-0-00",
+    "seller_registration_number": "00-00-000014",
+    "bank_account": "00000000-00000014",
+    "iban": "EX00000000000014",
+    "bank_name": "Example Bank (fictional)",
+    "swift": "EXAMPLE0",
+    "buyer_name": "Northfield Test Industries Inc.",
+    "buyer_address": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+    "buyer_tax_number": "00000200-0-00",
+    "issue_date": "2028-11-08",
+    "supply_date": "2028-11-17",
+    "due_date": "2028-12-06",
+    "payment_method": "On account",
+    "seller_eu_tax_number": "EX00000014",
+    "net_total": "37975",
+    "total": "43447",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "items": [
+      {
+        "name": "Hire of a boat trailer",
+        "note": "With a spare wheel\nTows up to three canoes",
+        "quantity": "2.5",
+        "unit": "days",
+        "unit_price": "10600.255",
+        "net": "26500.64",
+        "vat_rate": "20",
+        "gross": "31800.77"
+      },
+      {
+        "name": "Coil of hemp rope",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "3447.3333",
+        "net": "3447.33",
+        "vat_rate": "5",
+        "gross": "3619.7"
+      },
+      {
+        "name": "Place in the boathouse",
+        "quantity": "1",
+        "unit": "month",
+        "unit_price": "6578",
+        "net": "6578",
+        "vat_code": "NTX",
+        "gross": "6578"
+      },
+      {
+        "name": "Mooring tax, passed on",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "483",
+        "net": "1449",
+        "vat_rate": "0",
+        "gross": "1449"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "5300"
+      },
+      {
+        "rate": "5",
+        "vat": "172"
+      },
+      {
+        "rate": "0",
+        "vat": "0"
+      },
+      {
+        "name": "NTX",
+        "vat": "0"
+      }
+    ],
+    "other_document_number": "RP-2028-411",
+    "comment": "Return the trailer without the ducks.\nThe key hangs behind the oldest boat.",
+    "stamp": "PAID"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/1"
+    },
+    {
+      "name": "legal_note",
+      "text": "Whoever finds a mistake in this document may keep it."
+    },
+    {
+      "name": "service_note",
+      "text": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers."
+    }
+  ]
+}

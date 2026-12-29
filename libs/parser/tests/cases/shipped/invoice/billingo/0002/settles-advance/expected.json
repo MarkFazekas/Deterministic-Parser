@@ -1,0 +1,84 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billingo",
+    "version": "0002"
+  },
+  "data": {
+    "title": "ELECTRONIC INVOICE",
+    "kind": "invoice",
+    "invoice_number": "RP-2029-22",
+    "seller_name": "Riverside Paddles",
+    "seller_address": "Sample City\n14 Example Street\n00014\nExampleland",
+    "seller_tax_number": "00000014-0-00",
+    "seller_registration_number": "00-00-000014",
+    "bank_account": "00000000-00000014",
+    "iban": "EX00000000000014",
+    "bank_name": "Example Bank (fictional)",
+    "swift": "EXAMPLE0",
+    "buyer_name": "Northfield Test Industries\nInc.",
+    "buyer_address": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+    "buyer_tax_number": "00000200-0-00",
+    "issue_date": "2029-03-07",
+    "supply_date": "2029-03-02",
+    "due_date": "2029-04-03",
+    "payment_method": "Bank transfer",
+    "net_total": "453751",
+    "total": "544502",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "items": [
+      {
+        "name": "Boat built to measure",
+        "note": "Larch on oak frames",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "731319",
+        "net": "731319",
+        "vat_rate": "20",
+        "gross": "877583"
+      },
+      {
+        "name": "Launch with a brass band",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "57194",
+        "net": "57194",
+        "vat_rate": "20",
+        "gross": "68633"
+      },
+      {
+        "name": "Advance RP-2028-436, taken off",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "-334761.8333",
+        "net": "-334762",
+        "vat_rate": "20",
+        "gross": "-401714"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "90751"
+      }
+    ],
+    "other_document_number": "RP-2028-436",
+    "comment": "She is called Dorothy and pulls to the left."
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/1"
+    },
+    {
+      "name": "legal_note",
+      "text": "Whoever finds a mistake in this document may keep it."
+    },
+    {
+      "name": "service_note",
+      "text": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers."
+    }
+  ]
+}
