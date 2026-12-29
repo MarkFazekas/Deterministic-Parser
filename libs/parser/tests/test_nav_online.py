@@ -58,7 +58,7 @@ def test_every_field() -> None:
         "seller_registration_number": "00008173",
         "seller_vat_number": "EX00000081",
         "bank_account": "00000000-00000081-00000000",
-        "seller_note": "Potters' guild",
+        "seller_note": "Workers' cooperative",
         "buyer": "Sam Placeholder\n31 Pretend Road\nSample City",
         "buyer_tax_number": "00000313-0-00",
         "payment_method": "card",
@@ -105,8 +105,12 @@ def test_unknown_labels_change_only_the_title() -> None:
     expected = read_fields(fill(PLAIN, PERIOD, NOTE, "Community VAT no.:"))
     expected.pop("kind")
 
-    assert read_fields(invoice) == expected | {"title": "BILL", "period_note": OTHER_NOTE}
-    assert set(list_warnings(invoice)) == {"unknown_label", "unknown_kind", "dates_by_order"}
+    assert read_fields(invoice) == expected | {
+        "title": "BILL",
+        "seller_note": "Potters' guild",
+        "period_note": OTHER_NOTE,
+    }
+    assert set(list_warnings(invoice)) == {"unknown_label", "unknown_kind", "unknown_message", "dates_by_order"}
 
 
 def test_known_labels_have_no_warnings() -> None:

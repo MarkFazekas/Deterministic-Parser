@@ -14,7 +14,7 @@ from deterministic_parser.schemas.invoice.nav_online.v0001.frame import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Iterator, Sequence
 
     from deterministic_parser.schema import Text
     from deterministic_parser.schemas.invoice.nav_online.v0001.header import Header
@@ -24,6 +24,9 @@ TO_DETAILS = (17, 18.2)
 # To the next item or to the summary. An item without details keeps the space for them.
 BELOW_NAME = (28.2, 29.6)
 BELOW_DETAILS = (22.2, 24.3)
+# A number with decimals, at the end of a name and at the start of several amounts.
+QUANTITY = r"-?[0-9][0-9 ]*,[0-9]+$"
+AMOUNT = r"^-?[0-9](?:[0-9 ]*[0-9])?,[0-9]+"
 # The place of the VAT rate in a row.
 RATE = 4
 
@@ -91,22 +94,46 @@ def _add_line(row: Row, line: Text) -> Row:
 
 
 def _split_row(header: Header, line: Text) -> Cells | None:
-    """Cuts a line before each column that has a left edge, because a long name nearly touches the quantity.
+    """Cuts a line before each column that has a left edge, up to the three amounts, which only their decimals part.
 
-    The VAT rate stands in the middle of its column and the gross amount at the right of its own, so both have to lie
-    clearly apart from the value before them.
+    The VAT rate stands in the middle of its column, so it has to lie clearly apart from the value before it.
     """
     labels = Cells(*header.labels)
-    found: list[Text] = []
-    rest = line
-    for label in (*labels[1:RATE], labels.vat_amount, labels.net_amount):
+    name, rest = _cut_name(line, labels.quantity.left)
+    found = list(name.cells)
+    for label in (*labels[2:RATE], labels.vat_amount):
         before, rest = rest.cut_before(label.left)
         found += before.cells
-    found += rest.cells
+    found += _split_amounts(rest)
     if len(found) != len(labels):
         return None
     cells = Cells(*found)
     return cells if _are_aligned(cells, labels) else None
+
+
+def _cut_name(line: Text, edge: float) -> tuple[Text, Text]:
+    """Cuts a line before the quantity, which a long name can nearly touch.
+
+    A digit at the end of such a name could belong to the quantity. Then the number does not start at the edge.
+    """
+    name, rest = line.cut_before(edge)
+    if name or rest:
+        return name, rest
+    first = line.cells[0]
+    quantity = first.search(QUANTITY)
+    if quantity and is_left(quantity, edge):
+        name = first.leave_out(quantity)
+    return name, line.leave_out(name)
+
+
+def _split_amounts(text: Text) -> Iterator[Text]:
+    """Splits the cells with amounts behind the decimals of each, because large ones nearly touch."""
+    for cell in text.cells:
+        rest = cell
+        while rest:
+            amount = rest.search(AMOUNT) or rest
+            yield amount
+            rest = rest.leave_out(amount)
 
 
 def _are_aligned(cells: Cells, labels: Cells) -> bool:

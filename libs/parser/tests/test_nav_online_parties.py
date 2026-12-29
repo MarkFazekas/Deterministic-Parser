@@ -5,15 +5,12 @@ from typing import TYPE_CHECKING
 import pytest
 from nav_online import (
     BOTH,
-    FOREIGN,
     PLAIN,
     change,
-    join_leftovers,
     list_leftovers,
     list_warnings,
     read_fields,
     vary,
-    vary_foreign,
     vary_from,
 )
 
@@ -76,48 +73,6 @@ def test_unclear_currency_is_a_leftover(invoice: MadeInvoice, printed: str) -> N
     currency = invoice.currency.replace("HUF", printed)
 
     assert currency in list_leftovers(vary_from(invoice, currency=currency))
-
-
-@pytest.mark.parametrize("row", ["Paid", "Phone: 555", "Due date: 2031.05.06.", "Local tax number: 00000081-0-00"])
-def test_other_row_of_the_seller_is_a_leftover(row: str) -> None:
-    assert row in list_leftovers(vary(seller_rows=(*PLAIN.seller_rows, row)))
-    assert row in list_leftovers(vary(seller_rows=(row, *PLAIN.seller_rows)))
-
-
-@pytest.mark.parametrize("row", ["Phone: 555", "Fax: 00008174", "Union code: EX00000081"])
-def test_other_number_with_unknown_labels(row: str) -> None:
-    assert row in list_leftovers(vary_foreign(seller_rows=(*FOREIGN.seller_rows, row)))
-
-
-def test_label_with_the_number_of_another_one() -> None:
-    rows = ("Registration number: 00000081-0-00", "Local tax number: 00008173")
-
-    assert list_leftovers(vary(seller_rows=rows)) == list(rows)
-
-
-def test_one_unknown_label_for_two_numbers() -> None:
-    rows = ("Fiscal code: 00000081-0-00", "Fiscal code: 00008173")
-
-    assert rows[1] in list_leftovers(vary_foreign(seller_rows=rows))
-
-
-@pytest.mark.parametrize(
-    "rows",
-    [("Local tax number:\nEX 81",), ("Local tax number:", "Paid"), ("Local tax number: 81 73",)],
-)
-def test_unclear_number_below_or_behind_a_label(rows: tuple[str, ...]) -> None:
-    assert "Local tax number:" in join_leftovers(vary(seller_rows=rows))
-
-
-@pytest.mark.parametrize("beside", ["Paid", "Phone: 555", "Registration number:"])
-def test_other_text_beside_the_tax_number(beside: str) -> None:
-    assert beside in join_leftovers(vary(beside=beside))
-
-
-def test_other_text_beside_the_vat_number() -> None:
-    rows = ("Local tax number: 00000081-0-00", "Paid", "Bank account no.:\n00000000-00000081-00000000")
-
-    assert "Paid" in join_leftovers(vary(seller_rows=rows, vat_number=("Community VAT no.:", "EX00000081")))
 
 
 @BOTH

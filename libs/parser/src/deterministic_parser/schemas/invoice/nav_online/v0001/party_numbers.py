@@ -80,7 +80,15 @@ def read_numbers(claims: Claims, numbers: Sequence[Field], names: Mapping[Label,
         label = _identify(claims, number, labels)
         if label and claims.label(number.label, label):
             claims.document.data.read(names[label], number.rest)
+            _check_form(claims, number.rest, label)
             labels = labels[labels.index(label) + 1 :]
+
+
+def _check_form(claims: Claims, number: Text, label: Label) -> None:
+    """Warns if only the label tells which number it is. A digit too many could touch it."""
+    if not FORMS[label](number.text):
+        message = f'"{number.text}" does not have the usual form of this number: {label.role}.'
+        claims.document.warn("unusual_number", message, number)
 
 
 def _split_line(lines: Sequence[Text], left: float) -> Sequence[Field]:
@@ -101,7 +109,9 @@ def _split_two_lines(lines: Sequence[Text], left: float) -> Sequence[Field]:
     # In the only column, or in the right one of two.
     is_alone = is_same(heading.left, left) and not others
     first = below.cells[0]
-    is_beside = heading.left > BESIDE_LEFT and is_left(first, left)
+    # The registration number to its left can be missing.
+    is_at_edge = is_left(first, left) or not others
+    is_beside = is_at_edge and heading.left > BESIDE_LEFT
     is_below = is_left(printed, heading.left)
     if is_below and (is_alone or is_beside):
         return (*_split_all(others), Field(empty.label, printed))

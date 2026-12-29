@@ -75,7 +75,7 @@ class MadeInvoice:
     beside: str = ""
     # The label and the number in the second column. Then the bank account stands below its label.
     vat_number: Lines = ()
-    status: str = "Potters' guild"
+    status: str = "Workers' cooperative"
     buyer: Lines = ("Buyer: Sam Placeholder", "31 Pretend Road", "Sample City")
     buyer_rows: Lines = ("Local tax number: 00000313-0-00",)
     terms: Lines = (

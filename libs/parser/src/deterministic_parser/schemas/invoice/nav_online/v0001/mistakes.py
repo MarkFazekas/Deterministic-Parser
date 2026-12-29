@@ -38,9 +38,11 @@ def _check_item(item: ItemAmounts, number: int, decimals: int) -> Iterator[Misma
     if not is_rounding(item.net, product, decimals):
         exact = (f"The unit price of item {number} times its quantity is", product)
         yield describe_mismatch(exact, ("its net amount is", item.net), decimals)
-    vat = item.net * (item.vat_rate.rate or ZERO) * PERCENT
-    if not is_rounding(item.vat, vat, decimals):
-        exact = (f"The VAT rate of item {number} gives", vat)
+    part = (item.vat_rate.rate or ZERO) * PERCENT
+    # The VAT can come from the net amount or from the exact product.
+    possible = [item.net * part, product * part]
+    if not any(is_rounding(item.vat, vat, decimals) for vat in possible):
+        exact = (f"The VAT rate of item {number} gives", possible[0])
         yield describe_mismatch(exact, ("its VAT is", item.vat), decimals)
     both = (f"The net amount and the VAT of item {number} add up to", item.net + item.vat)
     yield from compare(both, ("its gross amount is", item.gross), decimals)

@@ -21,6 +21,7 @@ from deterministic_parser.schemas.invoice.nav_online.v0001.labels import (
     CLEAR_LABELS,
     REGISTRATION,
     SELLER,
+    SELLER_NOTE,
     TAX_NUMBER,
     VAT_NUMBER,
     has_label,
@@ -81,6 +82,9 @@ def read_seller(claims: Claims, seller: Party) -> None:
     status = seller.status
     if status and not status.search("[0-9:]") and not has_label(status):
         claims.document.data.read("seller_note", status)
+        if not SELLER_NOTE.is_known(status.text):
+            message = f'"{status.text}" is not a known note about the seller. It may contradict the invoice.'
+            claims.document.warn("unknown_message", message, status)
 
 
 def read_buyer(claims: Claims, buyer: Party) -> None:

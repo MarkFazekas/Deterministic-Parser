@@ -24,6 +24,7 @@ TAX_NUMBER = LANGUAGES.label("tax number", "Local tax number:")
 REGISTRATION = LANGUAGES.label("registration number", "Registration number:")
 VAT_NUMBER = LANGUAGES.label("community VAT number", "Community VAT no.:")
 BANK_ACCOUNT = LANGUAGES.label("bank account", "Bank account no.:")
+SELLER_NOTE = LANGUAGES.label("note about the seller", "Workers' cooperative", "Hobby maker")
 
 PAYMENT = LANGUAGES.label("payment method", "Payment via:")
 SUPPLY_DATE = LANGUAGES.label("supply date", "Delivered:")
@@ -62,7 +63,7 @@ CLEAR_LABELS = (
 LABELS = (
     *(INVOICE, CREDIT_NOTE, INVOICE_NUMBER),
     *(ITEM_NAME, QUANTITY, UNIT, UNIT_PRICE, VAT_RATE, VAT_VALUE, NET_AMOUNT, GROSS_AMOUNT),
-    *(PROGRAM, *CLEAR_LABELS),
+    *(SELLER_NOTE, PROGRAM, *CLEAR_LABELS),
 )
 
 

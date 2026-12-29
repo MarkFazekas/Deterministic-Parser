@@ -24,6 +24,7 @@ FOREIGN = MadeInvoice(
         "Guild entry: 00008173",
         "Money goes to: 00000000-00000081-00000000",
     ),
+    status="Potters' guild",
     buyer=("Client: Sam Placeholder", "31 Pretend Road", "Sample City"),
     buyer_rows=("Fiscal code: 00000313-0-00",),
     terms=("Settled with: card", "Handed over: 2031.05.06.", "Written: 2031.05.08.", "Settle until: 2031.05.21."),
