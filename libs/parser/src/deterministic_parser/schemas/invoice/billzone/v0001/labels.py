@@ -20,7 +20,8 @@ class Pair(NamedTuple):
 
 
 def _pair(role: str, first: str, second: str) -> Pair:
-    return Pair(Label(role, first), LANGUAGES.label(f"{role}, second wording", second))
+    second_label = LANGUAGES.label(f"{role}, second wording", second)
+    return Pair(Label(role, first), second_label)
 
 
 TITLE = _pair("title of an invoice", "Invoice", "/ e-Invoice")
