@@ -32,16 +32,30 @@ export function readBlobs(
         throw new Error(`Git cannot read ${file}: ${header}`);
       }
       const bytes = output.subarray(end + 1, end + 1 + Number(size));
+      if (bytes.length !== Number(size)) {
+        throw new Error(`Git sent only ${String(bytes.length)} of the ${size} bytes of ${file}`);
+      }
       start = end + bytes.length + 2;
       return [file, bytes];
     }),
   );
 }
 
-/** Splits the output of a Git command with the option `-z`. */
+/** What decoding puts in place of bytes that are not valid UTF-8. */
+const replacementCharacter = '\u{FFFD}';
+
+/**
+ * Splits the output of a Git command with the option `-z`. Fails at a name that is not valid UTF-8, because two such
+ * names can look the same, and then one of the files would not be checked.
+ */
 export function splitEntries(output: Buffer): string[] {
-  return output
+  const entries = output
     .toString('utf8')
     .split('\0')
     .filter((entry) => entry !== '');
+  const broken = entries.find((entry) => entry.includes(replacementCharacter));
+  if (broken !== undefined) {
+    throw new Error(`The name of a file is not valid UTF-8. Rename it, also in the commits before: ${broken}`);
+  }
+  return entries;
 }

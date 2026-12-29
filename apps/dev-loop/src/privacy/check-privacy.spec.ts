@@ -133,6 +133,18 @@ it('reads PDFs, with their texts, pictures and links', async () => {
   );
 });
 
+it('checks the same PDF under two names', async () => {
+  const bytes = makePdf({ pages: [write([20, 20, 'Alex Sample'])] });
+  const pushed = ['a.pdf', 'b.pdf'].map((file) => ({ file, bytes }));
+
+  const { leaks } = await checkPrivacy(pushed, [original], { texts: [], lists: [], files: new Set() });
+
+  expect(leaks.filter(({ found }) => found === 'alex sample').map(({ file }) => file)).toStrictEqual([
+    'a.pdf',
+    'b.pdf',
+  ]);
+});
+
 it('finds a picture as a file and inside JSON', async () => {
   expect(await check('logo.png', encodePicture('image/png'))).toContain(pictureLeak);
 
