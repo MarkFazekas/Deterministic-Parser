@@ -157,7 +157,7 @@ def test_box_with_any_number_of_lines(count: int) -> None:
     assert fields["buyer_details"] == "\n".join(box)
 
 
-@pytest.mark.parametrize("frequency", ["Weekly", "Half-yearly", "Ratebound"])
+@pytest.mark.parametrize("frequency", ["Weekly", "Half-yearly", "Itemized"])
 def test_frequencies(frequency: str) -> None:
     assert read_fields(vary_text("second_row", 2, frequency))["billing_frequency"] == frequency
 
