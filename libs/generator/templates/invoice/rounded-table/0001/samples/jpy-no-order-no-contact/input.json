@@ -1,0 +1,25 @@
+{
+  "template": "invoice/rounded-table/0001",
+  "currency": "JPY",
+  "customerName": "Casey Example",
+  "recipientName": "Jamie Example",
+  "recipientAddress": "7 Placeholder Lane",
+  "invoiceNumber": "BW-270421",
+  "issueDate": "2027-10-04",
+  "items": [
+    {
+      "description": "Garden Twine",
+      "quantity": "12",
+      "unitCost": "640"
+    },
+    {
+      "description": "Zinc Watering Can",
+      "quantity": "1",
+      "unitCost": "8400"
+    }
+  ],
+  "shipping": "0",
+  "taxRate": "10",
+  "sellerName": "Brightwater Garden Goods",
+  "sellerAddress": "14 Example Street\n00014 Sample City\nSampleland"
+}

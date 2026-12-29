@@ -57,6 +57,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-purchase-confirmed-0001-page');
     return library.purchaseConfirmedForm;
   },
+  'invoice/rounded-table/0001': async () => {
+    const library = await import('@generator/invoice-rounded-table-0001-page');
+    return library.roundedTableForm;
+  },
   'invoice/terms-and-notes/0001': async () => {
     const library = await import('@generator/invoice-terms-and-notes-0001-page');
     return library.termsAndNotesForm;

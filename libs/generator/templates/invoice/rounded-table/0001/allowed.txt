@@ -1,0 +1,3 @@
+# The fixed texts of invoice/rounded-table, also in the order in which they are printed
+Product Qty Price VAT Total
+Shipping packaging Total excl VAT VAT Total incl VAT
