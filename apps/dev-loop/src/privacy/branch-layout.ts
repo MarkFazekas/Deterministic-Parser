@@ -24,20 +24,42 @@ export function splitLayouts(text: string): string[] {
   return text.split(',').filter((layout) => layout !== '' && layout !== 'none');
 }
 
-/** The originals of a layout as the inventory sorted them. A part of a split group, `<id>-a`, means the whole group. */
+/** Every layout of every inventory by its name. One whose originals are gone is empty. */
+export function readAllLayouts(
+  devLoopFolder: string,
+  originals: readonly DocumentRecord[],
+): Map<string, DocumentRecord[]> {
+  const files = globSync('*/layouts/*.md', { cwd: devLoopFolder });
+  return new Map(files.map((file) => [path.parse(file).name, readDocuments(devLoopFolder, [file], originals)]));
+}
+
+/** The name of the whole group of a part of it, `<id>-a`. */
+export function groupOf(layout: string): string {
+  return layout.replace(/-[a-z]$/, '');
+}
+
+/** The originals of a layout as the inventory sorted them. A part of a split group means the whole group. */
 export function readLayout(
   devLoopFolder: string,
   layout: string,
   originals: readonly DocumentRecord[],
 ): DocumentRecord[] {
-  const id = layout.replace(/-[a-z]$/, '');
+  const id = groupOf(layout);
   const files = /^[\da-f]{8}$/.test(id) ? globSync(`*/layouts/${id}.md`, { cwd: devLoopFolder }) : [];
-  const lines = files.flatMap((file) => readFileSync(path.join(devLoopFolder, file), 'utf8').split('\n'));
-  const documents = originals.filter(({ file }) => lines.some((line) => line.endsWith(`: ${file}`)));
+  const documents = readDocuments(devLoopFolder, files, originals);
   if (documents.length === 0) {
     throw new Error(`No originals of a layout ${layout}. Take its name from layouts.md of the batch.`);
   }
   return documents;
+}
+
+function readDocuments(
+  devLoopFolder: string,
+  files: readonly string[],
+  originals: readonly DocumentRecord[],
+): DocumentRecord[] {
+  const lines = files.flatMap((file) => readFileSync(path.join(devLoopFolder, file), 'utf8').split('\n'));
+  return originals.filter(({ file }) => lines.some((line) => line.endsWith(`: ${file}`)));
 }
 
 /** No key for a commit without a branch. */
