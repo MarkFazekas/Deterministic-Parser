@@ -1,0 +1,45 @@
+{
+  "template": "invoice/nav-online/0001",
+  "currency": "EUR",
+  "settings": {
+    "kind": "credit-note"
+  },
+  "serviceNote": "ExampleBillingFliesHereExampleBillingFliesHereExampleBillingFliesHereExampleBillingFliesHereExampleBillingFliesHereExampleBillingFliesHereExampleBillingFliesHere",
+  "documentNumber": "TK2758TK2758TK2758TK2758TK2758TK2758TK2758TK2758TK2758TK2758TK2758TK2758TK2758TK2758",
+  "referenceNumber": "TK2751TK2751TK2751TK2751TK2751TK2751TK2751TK2751TK2751TK2751TK2751TK2751TK2751TK2751",
+  "sellerName": "TandemKiteWorksTandemKiteWorksTandemKiteWorksTandemKiteWorksTandemKiteWorksTandemKiteWorksTandemKiteWorksTandemKiteWorksTandemKiteWorks",
+  "sellerAddress": "ExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreet\nSample City",
+  "sellerTaxNumber": "EX000027EX000027EX000027EX000027EX000027EX000027EX000027EX000027EX000027EX000027",
+  "sellerRegistrationNumber": "000027420000274200002742000027420000274200002742000027420000274200002742",
+  "sellerCommunityVatNumber": "EX00000027EX00000027EX00000027EX00000027EX00000027EX00000027EX00000027",
+  "bankAccount": "EX00EX27EX00EX27EX00EX27EX00EX27EX00EX27EX00EX27EX00EX27EX00EX27EX00EX27EX00EX27EX00EX27EX00EX27",
+  "sellerStatus": "CooperativeCooperativeCooperativeCooperativeCooperativeCooperativeCooperativeCooperativeCooperativeCooperativeCooperative",
+  "customerName": "HarboursideSocietyHarboursideSocietyHarboursideSocietyHarboursideSocietyHarboursideSocietyHarboursideSocietyHarboursideSocietyHarboursideSocietyHarboursideSociety",
+  "customerAddress": "PlaceholderLanePlaceholderLanePlaceholderLanePlaceholderLanePlaceholderLanePlaceholderLanePlaceholderLanePlaceholderLanePlaceholderLanePlaceholderLane\nDemo Harbour",
+  "customerTaxNumber": "EX000350EX000350EX000350EX000350EX000350EX000350EX000350EX000350EX000350EX000350EX000350EX000350",
+  "paymentMethod": "WeeklyInstalmentWeeklyInstalmentWeeklyInstalmentWeeklyInstalment",
+  "fulfilmentDate": "2027-07-15",
+  "issueDate": "2027-07-16",
+  "dueDate": "2027-08-10",
+  "periodStart": "2027-06-14",
+  "periodEnd": "2027-07-04",
+  "items": [
+    {
+      "description": "BoxKiteBoxKiteBoxKiteBoxKiteBoxKiteBoxKiteBoxKiteBoxKiteBoxKiteBoxKiteBoxKiteBoxKiteBoxKite",
+      "classification": "ListKListKListKListKListKListKListKListKListKListKListKListKListKListKListKListKListKListKListKListKListKListK",
+      "note": "RipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylonRipstopNylon",
+      "quantity": "-987654.123456",
+      "unit": "BagsBagsBagsBagsBagsBagsBagsBags",
+      "unitCost": "987654321.123456",
+      "vatRate": "20.555"
+    },
+    {
+      "description": "A kite in the shape of a whale, sewn by hand from eleven colours, that needs two people and a steady wind to leave the ground",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "5",
+      "vatCode": "OUTSIDE",
+      "vatCodeName": "Outside the scope, because the kite is handed over in another country"
+    }
+  ]
+}

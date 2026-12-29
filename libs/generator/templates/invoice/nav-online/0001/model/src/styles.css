@@ -1,0 +1,300 @@
+/* All lengths are in pt, measured in originals of 2022 to 2026. */
+
+/* The bottom margin only holds the page number, which the margin box below lifts to the last line of the footer. */
+@page {
+  size: a4;
+  margin: 4.5pt 24pt 6pt; /* Whole pixels, 0.75pt each. With fractions, pages can drift. */
+
+  @bottom-right {
+    height: 12pt;
+    margin-top: -22.35pt;
+    font:
+      9pt/12pt Roboto,
+      sans-serif;
+    vertical-align: top;
+    color: #000;
+    white-space: nowrap;
+    content: 'Page number: ' counter(page) '/' counter(pages);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font:
+    9pt/12pt Roboto,
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+p,
+dd {
+  white-space: pre-wrap;
+}
+
+b,
+h1,
+h2,
+th {
+  font-size: 9pt;
+  font-weight: 700;
+}
+
+table {
+  border-spacing: 0;
+}
+
+td,
+th {
+  vertical-align: top;
+  text-align: left;
+}
+
+/* The head and foot of a table are repeated on each page. This one gives every page the top with the title, and keeps
+   the space of the footer free. */
+.pages {
+  width: 547.3pt;
+  table-layout: fixed;
+}
+
+header {
+  display: grid;
+  grid-template-columns: 84pt 1fr;
+  gap: 12pt;
+  align-items: end;
+  min-height: 46pt;
+  padding-bottom: 3.4pt;
+  border-bottom: 1.5pt solid #000;
+}
+
+header img {
+  display: block;
+  width: 84pt;
+  height: 39pt;
+  margin-bottom: 0.6pt;
+  object-fit: contain;
+  object-position: left;
+}
+
+.identity {
+  text-align: right;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+/* The line between the seller and the buyer is as long as the longer one of them. */
+.parties {
+  display: grid;
+  grid-template-columns: 328.35pt 1fr;
+  margin: 9.5pt 0 4pt;
+}
+
+.party {
+  padding-top: 0.6pt;
+}
+
+.party:first-child {
+  padding-right: 5pt;
+  border-right: 0.75pt solid #000;
+}
+
+.party:last-child {
+  padding-left: 5.05pt;
+}
+
+.facts {
+  width: 100%;
+  margin-top: 3.4pt;
+}
+
+.facts td {
+  padding: 4.6pt 0.75pt 3.4pt;
+  vertical-align: bottom;
+  border-bottom: 0.75pt solid #e8e8e8;
+}
+
+.facts tr:first-child td {
+  border-top: 0.75pt solid #e8e8e8;
+}
+
+/* In a narrow column, a number moves to the next line as a whole. */
+.facts b {
+  white-space: nowrap;
+}
+
+.facts span {
+  display: inline-block;
+}
+
+.earlier td + td {
+  text-align: right;
+}
+
+.status {
+  min-height: 4pt;
+  padding-top: 4pt;
+}
+
+/* The columns share the width by the length of their texts, as in the original. */
+.terms {
+  width: 100%;
+  border-top: 0.75pt solid #000;
+}
+
+.terms td {
+  padding: 5.35pt 0.75pt 4.2pt;
+}
+
+.terms .end {
+  text-align: right;
+}
+
+.terms.last,
+.table {
+  border-bottom: 1.5pt solid #000;
+}
+
+.items {
+  width: 544.3pt;
+  margin: 0 1.5pt;
+}
+
+.items th {
+  padding: 6.1pt 1.5pt 5pt 0;
+  vertical-align: middle;
+  border-bottom: 0.75pt solid #000;
+}
+
+.items td {
+  padding: 5.95pt 1.5pt 0 0;
+}
+
+.items .details td {
+  padding: 5.6pt 0 4.9pt;
+  white-space: pre-wrap;
+}
+
+tbody:not(:last-child) > .details td {
+  border-bottom: 0.75pt solid #000;
+}
+
+.items td:first-child {
+  white-space: pre-wrap;
+}
+
+.items tr:first-child td:first-child {
+  font-weight: 700;
+}
+
+/* A number stays on one line up to these widths, which together leave some room for the names. */
+.items span {
+  display: inline-block;
+  width: max-content;
+  max-width: 70pt;
+  overflow-wrap: break-word;
+}
+
+.items td:nth-child(5) span {
+  max-width: 40pt;
+}
+
+.items :is(th, td):nth-child(5) {
+  text-align: center;
+}
+
+.items :is(th, td):nth-child(8) {
+  padding-inline-end: 0;
+  text-align: right;
+}
+
+/* The columns have the widths of the original. A longer number takes its space from the names. */
+th {
+  width: 60.65pt;
+}
+
+th:first-child {
+  width: 121.25pt;
+}
+
+th:last-child {
+  width: 59.15pt;
+}
+
+.items tbody,
+.summary,
+.terms,
+.facts tr {
+  break-inside: avoid;
+}
+
+.summary {
+  width: 437.8pt;
+  padding-top: 4.6pt;
+  margin-left: auto;
+}
+
+.summary dl > div {
+  display: grid;
+  grid-template-columns: 1fr max-content;
+  gap: 12pt;
+  padding: 4pt 0.75pt 0;
+}
+
+.summary .line {
+  padding-bottom: 3.4pt;
+  border-bottom: 0.75pt solid #e8e8e8;
+}
+
+.summary .line + div {
+  padding-top: 4.6pt;
+}
+
+.summary dl > div:last-child {
+  border-color: #000;
+}
+
+.summary dt {
+  white-space: pre-wrap;
+}
+
+.summary .group dt {
+  padding-left: 3.3pt;
+  font-family: 'Roboto Italic', sans-serif;
+}
+
+.payable {
+  padding-top: 4.5pt;
+  text-align: right;
+}
+
+/* The footer grows upwards, and the hidden copy of its text keeps its space free. */
+footer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 5.55pt 80pt 9.6pt 0;
+  border-top: 0.75pt solid #000;
+}
+
+footer p {
+  min-height: 12pt;
+}
+
+.space {
+  visibility: hidden;
+  padding: 17.55pt 80pt 9.6pt 0;
+  border-top: 0.75pt solid #000;
+}
+
+.space p {
+  min-height: 12pt;
+}
