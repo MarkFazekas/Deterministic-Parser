@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "terms-and-notes",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "receipt",
+    "receipt_number": "RCT-20420",
+    "payment_date": "2027-02-26",
+    "currency": "GBP",
+    "amount_paid": "116.70",
+    "seller_name": "Northfield Test Industries Inc.",
+    "seller_details": "200 Sample Avenue\nExampleland",
+    "buyer": "Alex Sample\nalex@example.net",
+    "items": [
+      {
+        "name": "Workbook",
+        "price": "8.35",
+        "quantity": "12",
+        "subtotal": "100.20"
+      },
+      {
+        "name": "Printed cards",
+        "price": "4.20",
+        "quantity": "2.5",
+        "subtotal": "10.50"
+      },
+      {
+        "name": "Shipping",
+        "price": "6.00",
+        "quantity": "1",
+        "subtotal": "6.00"
+      }
+    ],
+    "subtotal": "116.70"
+  }
+}
