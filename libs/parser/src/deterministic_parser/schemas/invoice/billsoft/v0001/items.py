@@ -2,6 +2,7 @@
 
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.free_text import warn_about_line
 from deterministic_parser.schemas.invoice.billsoft.v0001.labels import CLASSIFICATION, has_label
 from deterministic_parser.schemas.invoice.billsoft.v0001.values import leave_out_brackets, parse_exact, parse_rate
 
@@ -18,8 +19,10 @@ if TYPE_CHECKING:
 # Such as "(Goods / service: 00.14.63)" at the end of a description.
 BRACKET = r"\([^():]+:\s[^()\s]*[0-9][^()\s]*\)$"
 BRACKET_LABEL = r"(?<=\()[^():]+:"
-# If the label is not known, only the form of the code tells what it is.
+# If the label is not known, only the form of a code tells what it is, here or in another item with the same label.
 CERTAIN_CODE = r"[0-9]{2}[.][0-9]{2}[.][0-9]{2}\)$"
+# Such as "(Goods / service: 84 71)".
+POSSIBLE_BRACKET = r"\([^():]+:\s[^()]*[0-9][^()]*\)$"
 
 # Three digits behind the point can also be thousands.
 THOUSANDS = "^-?[1-9][0-9]{0,2}[.][0-9]{3}$"
@@ -33,25 +36,48 @@ class Name(NamedTuple):
     code: Text | None = None
 
 
-def list_classification_labels(claims_pages: Sequence[Text], items: Sequence[Sequence[Text]]) -> list[Text]:
-    """Lists the labels of the classifications, which can tell the language."""
-    names = [split_name(claims_pages, lines) for lines in items]
-    return [name.label for name in names if name.label]
+def split_names(pages: Sequence[Text], rows: Sequence[Row]) -> Sequence[Name]:
+    """Splits each description before its last brackets, if they are a classification.
+
+    They are one if their label is known, or if it stands before a certain code in any of the items.
+    """
+    printed = [_join_lines(pages, row.names) for row in rows]
+    names = [_split_name(text) for text in printed]
+    certain = {_join_words(name.label) for name in names if _is_certain(name)}
+    split = []
+    for name, text in zip(names, printed, strict=True):
+        is_split = _join_words(name.label) in certain
+        split.append(name if is_split else Name(text))
+    return split
 
 
-def split_name(pages: Sequence[Text], lines: Sequence[Text]) -> Name:
-    """Splits a description before its last brackets, if they have the form or the label of a classification."""
-    printed = pages[lines[0].page - 1].pick(lines)
+def _join_lines(pages: Sequence[Text], lines: Sequence[Text]) -> Text:
+    page = pages[lines[0].page - 1]
+    return page.pick(lines)
+
+
+def _split_name(printed: Text) -> Name:
     bracket = printed.search(BRACKET)
     label = bracket.search(BRACKET_LABEL) if bracket else None
     if bracket is None or label is None or bracket == printed:
         return Name(printed)
-    if CLASSIFICATION.is_known(label.text) or bracket.search(CERTAIN_CODE):
-        return Name(printed.leave_out(bracket), label, bracket.leave_out(label))
-    return Name(printed)
+    return Name(printed.leave_out(bracket), label, bracket.leave_out(label))
 
 
-def read_item(claims: Claims, item: Item, money: Money) -> None:
+def _is_certain(name: Name) -> bool:
+    if name.label is None or name.code is None:
+        return False
+    has_form = name.code.search(CERTAIN_CODE) is not None
+    return has_form or CLASSIFICATION.is_known(name.label.text)
+
+
+def _join_words(label: Text | None) -> str:
+    """Returns a label without its line breaks."""
+    words = label.text.split() if label else ()
+    return " ".join(words)
+
+
+def read_item(claims: Claims, item: Item, name: Name, money: Money) -> None:
     """Reads an item, unless its texts have a label of another part of the layout."""
     row = item.row
     cells = row.cells
@@ -59,7 +85,7 @@ def read_item(claims: Claims, item: Item, money: Money) -> None:
     if cells is None or any(map(has_label, texts)):
         return
     fields = claims.document.data.add_row("items")
-    _read_texts(claims, fields, row)
+    _read_texts(claims, fields, row, name)
     fields.read("quantity", item.quantity, convert=parse_exact)
     fields.read("unit", item.unit)
     fields.read("discount_rate", cells.discount, convert=parse_rate)
@@ -76,16 +102,28 @@ def _read_amounts(fields: Fields, cells: Cells, rate: Rate, money: Money) -> Non
     fields.read("gross", cells.gross, convert=money.parse_with_symbol)
 
 
-def _read_texts(claims: Claims, fields: Fields, row: Row) -> None:
-    name = split_name(claims.document.pages, row.names)
+def _read_texts(claims: Claims, fields: Fields, row: Row, name: Name) -> None:
     if name.label and claims.label(name.label, CLASSIFICATION):
         fields.read("name", name.words)
         fields.read("classification", name.code, convert=leave_out_brackets)
     else:
         fields.read("name", *row.names)
+        _warn_about_brackets(claims, row.names)
     fields.read("note", *row.notes)
     for note in row.notes:
         claims.warn_about_stamp(note)
+
+
+def _warn_about_brackets(claims: Claims, lines: Sequence[Text]) -> None:
+    """Warns about brackets at the end of a description that can be a classification, but do not have its form."""
+    printed = _join_lines(claims.document.pages, lines)
+    bracket = printed.search(POSSIBLE_BRACKET)
+    label = bracket.search(BRACKET_LABEL) if bracket else None
+    if bracket is None or label is None:
+        return
+    is_possible = claims.is_foreign or CLASSIFICATION.is_known(label.text)
+    if is_possible or bracket.search(CERTAIN_CODE):
+        warn_about_line(claims.document, bracket)
 
 
 def _warn_about_thousands(claims: Claims, numbers: Sequence[Text]) -> None:

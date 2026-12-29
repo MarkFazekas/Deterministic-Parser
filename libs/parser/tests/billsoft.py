@@ -83,20 +83,26 @@ def with_one_item(invoice: MadeInvoice, cells: str) -> MadeInvoice:
     )
 
 
-def with_many_items(invoice: MadeInvoice) -> MadeInvoice:
-    """Fills two pages with items."""
+def with_many_items(invoice: MadeInvoice, count: int = MANY) -> MadeInvoice:
+    """Fills pages with equal items, two of them unless there is another number of items."""
     cells = split("1.00 pcs|0 %|100.00|100|20 %|20|120 Ft")
-    numbers = range(1, MANY + 1)
+    numbers = range(1, count + 1)
     names = [(f"Kettle number {number}",) for number in numbers]
     label, _ = invoice.payable.split(":")
-    sums = ("3 000", "600", "3 600 Ft")
+    amounts = (count * 100, count * 20, count * 120)
+    net, vat, gross = map(_group, amounts)
+    sums = (net, vat, f"{gross} Ft")
     return vary(
         invoice,
         items=tuple(MadeItem(name, cells) for name in names),
         groups=(("20 %", *sums),),
         total=(invoice.total[0], *sums),
-        payable=f"{label}: 3 600 Ft",
+        payable=f"{label}: {sums[-1]}",
     )
+
+
+def _group(amount: int) -> str:
+    return f"{amount:,}".replace(",", " ")
 
 
 def read_complete(*copies: MadeInvoice) -> Complete:

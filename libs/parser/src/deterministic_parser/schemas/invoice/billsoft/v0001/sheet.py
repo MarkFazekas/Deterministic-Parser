@@ -21,6 +21,7 @@ from deterministic_parser.schemas.invoice.billsoft.v0001.frame import (
     starts_at,
 )
 from deterministic_parser.schemas.invoice.billsoft.v0001.labels import BUYER, COLUMNS, SELLER, TERMS
+from deterministic_parser.schemas.invoice.billsoft.v0001.summary import FROM_HEADER
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
@@ -42,6 +43,8 @@ TO_VALUES = 9.4
 # From the values to the header of the table, or from their labels if all of them are empty.
 TO_HEADER = 30.2
 WITHOUT_VALUES = 39.6
+# If the summary stands alone on the last page, its header is so much lower than that of the items would be.
+SUMMARY_LOWER = 11.05
 
 
 class Place(NamedTuple):
@@ -51,6 +54,11 @@ class Place(NamedTuple):
     copy_count: int
     page: int
     page_count: int
+
+    @property
+    def is_last(self) -> bool:
+        """Whether this is the last page of a copy, and not its only one."""
+        return self.page == self.page_count and self.page > 1
 
 
 class Foot(NamedTuple):
@@ -77,15 +85,20 @@ class Sheet(NamedTuple):
     terms: Sequence[Text]
     # The line below the labels of the terms, if one of them has a value.
     terms_line: Text | None
+    # The header of the items, which is missing if the summary stands alone on the last page.
     header: Sequence[Text]
+    # The last line above the items and the summary that each page repeats.
+    last_repeated: Text
+    # From that line to the header of the summary, if there are no items between them.
+    to_summary: float
     body: Text
     foot: Foot
     place: Place
 
     def list_repeated(self) -> Iterator[Text]:
         """Lists every text that is the same on all pages of a copy, but not the line below the title."""
-        above = self.page.within(bottom=self.header[0].bottom).cells
-        yield from (cell for cell in above if cell != self.copy_note)
+        above = self.page.within(bottom=self.last_repeated.bottom)
+        yield from (cell for cell in above.cells if cell != self.copy_note)
         foot = self.foot
         yield foot.copy
         yield from filter(None, (foot.number, foot.program, foot.program_note))
@@ -102,6 +115,8 @@ class _Table(NamedTuple):
     terms: Sequence[Text]
     terms_line: Text | None
     header: Sequence[Text]
+    last_repeated: Text
+    to_summary: float
 
 
 def find_sheet(page: Text) -> Sheet | None:
@@ -113,7 +128,7 @@ def find_sheet(page: Text) -> Sheet | None:
         return None
     seller, buyer = box_labels
     rows = page.within(top=seller.bottom, bottom=foot.copy.top)
-    table = _find_table(rows.lines)
+    table = _find_table(rows.lines, is_last=place.is_last)
     if table is None:
         return None
     above = page.within(bottom=seller.top)
@@ -127,7 +142,9 @@ def find_sheet(page: Text) -> Sheet | None:
         terms=table.terms,
         terms_line=table.terms_line,
         header=table.header,
-        body=rows.within(top=table.header[0].bottom),
+        last_repeated=table.last_repeated,
+        to_summary=table.to_summary,
+        body=rows.within(top=table.last_repeated.bottom),
         foot=foot,
         place=place,
     )
@@ -190,17 +207,17 @@ def _find_place(foot: Foot) -> Place | None:
     return place
 
 
-def _find_table(lines: Sequence[Text]) -> _Table | None:
+def _find_table(lines: Sequence[Text], *, is_last: bool) -> _Table | None:
     """Finds the row of terms, which is the first line with five cells, and the header of the table below it."""
     for place, line in enumerate(lines):
         terms = split_cells(line)
         if len(terms) == len(TERMS):
-            return _find_header(terms, lines[place + 1 :])
+            return _find_header(terms, lines[place + 1 :], is_last=is_last)
     return None
 
 
-def _find_header(terms: Sequence[Text], lines: Sequence[Text]) -> _Table | None:
-    """Finds the line below the labels of the terms, and the header."""
+def _find_header(terms: Sequence[Text], lines: Sequence[Text], *, is_last: bool) -> _Table | None:
+    """Finds the line below the labels of the terms, and the header, which the last page can have for the summary only."""
     above, distance = terms[0], WITHOUT_VALUES
     below = None
     if lines and follows(above, lines[0], TO_VALUES):
@@ -210,7 +227,11 @@ def _find_header(terms: Sequence[Text], lines: Sequence[Text]) -> _Table | None:
         cells = split_cells(line) if follows(above, line, distance) else ()
         # All labels of the table are at the height of the header.
         if len(cells) == len(COLUMNS) and are_below(cells, cells):
-            return _Table(terms, below, cells)
+            return _Table(terms, below, cells, cells[0], FROM_HEADER)
+    to_summary = distance + SUMMARY_LOWER
+    is_alone = any(follows(above, summary, to_summary) for summary in lines)
+    if is_last and is_alone:
+        return _Table(terms, below, (), above, to_summary)
     return None
 
 

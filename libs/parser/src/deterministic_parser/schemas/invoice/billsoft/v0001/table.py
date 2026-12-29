@@ -55,6 +55,8 @@ class Row(NamedTuple):
 def find_rows(header: Sequence[Text], lines: Sequence[Text]) -> Sequence[Row]:
     """Finds the items below a header. A line that does not follow the one before is in none of them."""
     rows: list[Row] = []
+    if not header:
+        return rows
     above = header[0]
     distance: float = FROM_HEADER
     for line in lines:

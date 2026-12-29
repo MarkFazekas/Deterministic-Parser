@@ -33,10 +33,11 @@ def find_body(sheets: Sequence[Sheet]) -> Body:
     for sheet in sheets:
         lines = sheet.body.lines
         end = below.find_header(lines)
+        # A last page with only the summary has no header for items.
         found = find_rows(sheet.header, lines[:end])
         rows += found
         if sheet.place.page == sheet.place.page_count:
-            above, distance = sheet.header[0], below.FROM_HEADER
+            above, distance = sheet.last_repeated, sheet.to_summary
             if found:
                 above, distance = found[-1].last_line, below.FROM_ROW
             summary = below.find_summary(above, distance, lines[end:])

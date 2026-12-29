@@ -6,6 +6,7 @@ import pytest
 from billsoft import (
     BOTH,
     MANY,
+    PLAIN,
     change,
     find_messages,
     list_leftovers,
@@ -25,6 +26,14 @@ if TYPE_CHECKING:
 
 DIFFERENT = "copies_differ"
 MISSING = "part_missing"
+PAGES = "pages_doubtful"
+# With so many items, the summary has no room below them.
+FULL_PAGE = 18
+
+
+def _list_codes(answer: Incomplete) -> list[str]:
+    """Lists the warnings about pages and copies."""
+    return [warning.code for warning in answer.warnings if warning.code in {PAGES, MISSING}]
 
 
 @BOTH
@@ -112,9 +121,10 @@ def test_only_one_copy(invoice: MadeInvoice, copy: int) -> None:
 @pytest.mark.parametrize("order", ["21", "11", "112", "122"])
 @BOTH
 def test_one_page_each_in_another_order(invoice: MadeInvoice, order: str) -> None:
-    leftovers = read_pages(Incomplete, invoice, order).leftovers
+    answer = read_pages(Incomplete, invoice, order)
 
-    assert "1 / 1" in {leftover.text for leftover in leftovers}
+    assert "1 / 1" in {leftover.text for leftover in answer.leftovers}
+    assert _list_codes(answer) == [PAGES]
 
 
 @pytest.mark.parametrize(
@@ -129,6 +139,39 @@ def test_pages_missing_doubled_or_swapped(invoice: MadeInvoice, order: str) -> N
     answer = read_pages(Incomplete, with_many_items(invoice), order)
 
     assert answer.leftovers
+    assert _list_codes(answer) == [PAGES]
+
+
+def test_message_names_the_pages_in_the_file() -> None:
+    answer = read_pages(Incomplete, with_many_items(PLAIN), "1432")
+
+    assert find_messages(answer, PAGES).endswith(
+        "In the file they are: copy 1 page 1, copy 2 page 2, copy 2 page 1, copy 1 page 2."
+    )
+
+
+@BOTH
+def test_summary_alone_on_the_last_page(invoice: MadeInvoice) -> None:
+    """That page has no header for the items."""
+    changed = with_many_items(invoice, FULL_PAGE)
+
+    assert len(read_fields(changed)["items"]) == FULL_PAGE
+    assert not list_warnings(changed)
+
+
+@BOTH
+def test_summary_alone_without_values_above(invoice: MadeInvoice) -> None:
+    changed = with_many_items(invoice, FULL_PAGE)
+    no_values = tuple("" for _ in changed.term_cells)
+    empty = vary(changed, term_cells=no_values, number="")
+
+    assert len(read_fields(empty)["items"]) == FULL_PAGE
+
+
+@pytest.mark.parametrize("order", ["2", "24", "21", "13"])
+@BOTH
+def test_summary_without_its_items(invoice: MadeInvoice, order: str) -> None:
+    assert read_pages(Incomplete, with_many_items(invoice, FULL_PAGE), order).leftovers
 
 
 @pytest.mark.parametrize("order", ["12", "34"])

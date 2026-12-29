@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.currencies import derive_currency
-from deterministic_parser.schemas.invoice.billsoft.v0001.items import read_item, read_rate
+from deterministic_parser.schemas.invoice.billsoft.v0001.items import read_item, read_rate, split_names
 from deterministic_parser.schemas.invoice.billsoft.v0001.labels import (
     COLUMNS,
     PAYABLE,
@@ -13,6 +13,7 @@ from deterministic_parser.schemas.invoice.billsoft.v0001.labels import (
 from deterministic_parser.schemas.invoice.billsoft.v0001.mistakes import find_mistakes, is_proved
 from deterministic_parser.schemas.invoice.billsoft.v0001.numbers_in_rows import (
     Group,
+    Item,
     understand_all,
     understand_group,
     understand_item,
@@ -26,7 +27,13 @@ if TYPE_CHECKING:
     from deterministic_parser.schema import Label, Text
     from deterministic_parser.schemas.invoice.billsoft.v0001.body import Body
     from deterministic_parser.schemas.invoice.billsoft.v0001.claims import Claims
+    from deterministic_parser.schemas.invoice.billsoft.v0001.items import Name
     from deterministic_parser.schemas.invoice.billsoft.v0001.summary import Summary
+
+    # An item is missing if one of its values does not have its form.
+    Items = Sequence[Item | None]
+
+BY_ORDER = "The labels are not known and no quantity has a unit, so only the order tells the quantity and the unit price apart."
 
 
 def read_body(claims: Claims, body: Body) -> Decimal | None:
@@ -47,13 +54,23 @@ def read_body(claims: Claims, body: Body) -> Decimal | None:
         return None
     for mistake in mistakes:
         claims.document.warn(*mistake, summary.payable.label.page)
-    if _claim_labels(claims, body.header, COLUMNS):
-        for item in filter(None, items):
-            read_item(claims, item, money)
+    if body.header and _claim_labels(claims, body.header, COLUMNS):
+        names = split_names(claims.document.pages, body.rows)
+        _read_items(claims, items, names, money)
     if _claim_labels(claims, summary.header, SUMMARY_COLUMNS):
         _read_groups(claims, groups, money)
     _read_totals(claims, summary, money)
     return money.amount
+
+
+def _read_items(claims: Claims, items: Items, names: Sequence[Name], money: Money) -> None:
+    units = []
+    for name, item in zip(names, items, strict=True):
+        if item:
+            read_item(claims, item, name, money)
+            units.append(item.unit)
+    if claims.is_foreign and units and not any(units):
+        claims.document.warn("quantity_by_order", BY_ORDER)
 
 
 def _claim_labels(claims: Claims, printed: Sequence[Text], labels: Sequence[Label]) -> bool:

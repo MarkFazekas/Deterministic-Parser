@@ -14,7 +14,7 @@ from deterministic_parser.schema import Schema, SchemaError
 from deterministic_parser.schemas.invoice.billsoft.v0001.body import Body, find_body
 from deterministic_parser.schemas.invoice.billsoft.v0001.claims import Claims
 from deterministic_parser.schemas.invoice.billsoft.v0001.copies import Copies, arrange, read_copies
-from deterministic_parser.schemas.invoice.billsoft.v0001.items import list_classification_labels
+from deterministic_parser.schemas.invoice.billsoft.v0001.items import split_names
 from deterministic_parser.schemas.invoice.billsoft.v0001.labels import LABELS, PROFORMA
 from deterministic_parser.schemas.invoice.billsoft.v0001.model import BillsoftData
 from deterministic_parser.schemas.invoice.billsoft.v0001.parties import list_labels, read_parties
@@ -67,7 +67,8 @@ def _list_labels(document: Document, copies: Copies, body: Body) -> Iterator[Tex
     yield from copies.list_labels()
     yield from (*list_labels(first), *first.terms)
     yield from body.list_labels()
-    yield from list_classification_labels(document.pages, [row.names for row in body.rows])
+    names = split_names(document.pages, body.rows)
+    yield from (name.label for name in names if name.label)
 
 
 SCHEMA = Schema(model=BillsoftData, read=read, labels=LABELS)

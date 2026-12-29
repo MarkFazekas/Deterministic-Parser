@@ -92,8 +92,8 @@ def parse_code(text: str) -> str | None:
 
 
 def leave_out_brackets(text: str) -> str:
-    """Returns what stands in brackets."""
-    return text.strip("() ")
+    """Returns what stands in brackets, also if a line breaks there."""
+    return text.strip("()").strip()
 
 
 def _parse_number(text: str) -> Decimal | None:

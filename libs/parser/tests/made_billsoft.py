@@ -119,8 +119,8 @@ class _Copy:
         self.top: float = 0
         self.start()
 
-    def start(self) -> None:
-        """Starts a page with everything that each page has."""
+    def start(self, *, has_items: bool = True) -> None:
+        """Starts a page with everything that each page has. Only one with items has their header."""
         invoice = self.invoice
         self.page = len(self.drawings)
         self.drawings.append(b"")
@@ -139,7 +139,8 @@ class _Copy:
             self.top += 30.2
         else:
             self.top += 39.6
-        self.write_row(COLUMNS, invoice.header)
+        if has_items:
+            self.write_row(COLUMNS, invoice.header)
 
     def write(self, left: float, top: float, text: str, size: float = USUAL) -> None:
         if text:
@@ -234,8 +235,8 @@ def _write_summary(pages: _Copy, distance: float) -> None:
     invoice = pages.invoice
     height = 85 + 11 * len(invoice.groups)
     if pages.top + distance + height > END:
-        pages.start()
-        distance = 29.25
+        pages.start(has_items=False)
+        distance = 11.05
     pages.top += distance
     pages.write_row(SUMMARY, invoice.summary)
     for number, group in enumerate(invoice.groups):

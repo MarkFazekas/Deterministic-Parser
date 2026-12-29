@@ -41,6 +41,8 @@ class Copies(NamedTuple):
     by_number: Mapping[int, Pages]
     # Whether each copy in the file has all its pages, and all of them stand in the usual order.
     is_whole: bool
+    # What each page in the file prints about itself, if it has all parts of the layout.
+    places: Sequence[Place | None]
 
     @property
     def first(self) -> Sequence[Sheet]:
@@ -75,9 +77,9 @@ def arrange(sheets: Sequence[Sheet | None]) -> Copies:
         by_number[sheet.place.copy].setdefault(sheet.place.page, sheet)
     first = next(filter(None, places), None)
     if first is None:
-        return Copies(by_number, is_whole=False)
+        return Copies(by_number, is_whole=False, places=places)
     usual = list(_list_places(first, sorted(by_number)))
-    return Copies(by_number, is_whole=places == usual)
+    return Copies(by_number, is_whole=places == usual, places=places)
 
 
 def _list_places(first: Place, copies: Iterable[int]) -> Iterator[Place]:
@@ -99,7 +101,10 @@ def read_copies(claims: Claims, copies: Copies) -> None:
     for sheet in later:
         _claim_repeated(claims.document, first.list_repeated(), sheet.list_repeated())
     _compare_copies(claims, copies)
-    _warn_about_missing(claims.document, first, copies)
+    if copies.is_whole:
+        _warn_about_missing(claims.document, first, copies)
+    else:
+        _warn_about_pages(claims.document, copies.places)
 
 
 def _claim_copy(claims: Claims, sheet: Sheet) -> Text | None:
@@ -202,6 +207,18 @@ def _is_same_place(cell: Text, other: Text) -> bool:
     is_beside = is_same(here.left, there.left)
     is_level = is_same(here.top, there.top)
     return is_beside and is_level and is_same(here.right, there.right)
+
+
+def _name_page(place: Place | None) -> str:
+    return f"copy {place.copy} page {place.page}" if place else "a page that is not clear"
+
+
+def _warn_about_pages(document: Document, places: Iterable[Place | None]) -> None:
+    """Names all pages, because a page that is missing, doubled or swapped leaves many texts over."""
+    listed = ", ".join(map(_name_page, places))
+    problem = "Pages are missing, doubled, not in their usual order or without all parts of the layout."
+    message = f"{problem} In the file they are: {listed}."
+    document.warn("pages_doubtful", message)
 
 
 def _warn_about_missing(document: Document, first: Sheet, copies: Copies) -> None:
