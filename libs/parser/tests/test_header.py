@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 import pytest
 from checks import assert_unreadable, only, parse_as, read_text
 from deterministic_parser import Complete, SchemaLibrary, UnknownLayout, UnreadableReason, parse_pdf
-from made_pdfs import draw_lines, make_pdf, make_stream
+from made_pdfs import draw_lines, make_pdf, update_pdf
 
 if TYPE_CHECKING:
     from conftest import MakeLibrary
@@ -34,17 +34,6 @@ def count_from_file_start(before: bytes, pdf: bytes) -> bytes:
     return before + moved
 
 
-def update(pdf: bytes, drawing: bytes) -> bytes:
-    """Adds another content of the first page behind the end of a PDF, as a program does that saves only changes."""
-    old_table = pdf.rindex(b"xref\n0 1")
-    updated = b"%b\n11 0 obj\n%b\nendobj\n" % (pdf, make_stream(drawing))
-    entry = b"%010d 00000 n " % (len(pdf) + 1)
-    trailer = b"trailer << /Size 12 /Root 1 0 R /Prev %d >>" % old_table
-    end = b"startxref\n%d\n%%%%EOF" % len(updated)
-    lines = [b"xref", b"11 1", entry, trailer, end]
-    return updated + b"\n".join(lines)
-
-
 @pytest.mark.parametrize("count", COUNTS)
 def test_places_may_count_from_the_header(library: SchemaLibrary, count: int) -> None:
     pdf = b"x" * count + PDF
@@ -68,8 +57,20 @@ def test_table_may_start_behind_a_line_break(library: SchemaLibrary) -> None:
     assert read_text(parse_as(Complete, pdf, library)) == "Total 5"
 
 
+def test_object_at_the_stated_place_is_no_table(library: SchemaLibrary) -> None:
+    body, _, end = PDF.rpartition(b"startxref")
+    # A file for the web has its table before most of the objects, with an end of its own.
+    body += b"startxref\n0000000000\n%%EOF\n"
+    table = PDF.rindex(b"xref\n0 1")
+    # Counted from the header, the place of the table is the one of the last object.
+    before = b"x" * (len(body) - table)
+    pdf = b"%b99 0 obj\nnull\nendobj\nstartxref%b" % (body, end)
+
+    assert read_text(parse_as(Complete, count_from_file_start(before, pdf), library)) == "Total 5"
+
+
 def test_last_version_of_a_changed_file_is_read(library: SchemaLibrary) -> None:
-    changed = update(PDF, draw_lines("Total 7"))
+    changed = update_pdf(PDF, draw_lines("Total 7"))
     pdf = b"x" * 100 + changed
 
     assert read_text(parse_as(Complete, pdf, library)) == "Total 7"

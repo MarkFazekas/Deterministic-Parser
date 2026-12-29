@@ -7,6 +7,7 @@ import {
   type CurrencyCode,
   findVatProblems,
   formatDecimal,
+  formatTotal,
   listCommentLines,
   listSellerNumbers,
   presentAmounts,
@@ -52,6 +53,18 @@ describe('presentAmounts', () => {
         { net: '-4 074,45 Ft', gross: '-4 278,17 Ft' },
       ],
       net: '-146 Ft',
+      total: '435 Ft',
+    });
+  });
+
+  it('prints each amount of a row in the given format', () => {
+    const input = { currency: 'HUF', items: items.map((item) => ({ ...emptyItem, ...item })) } as const;
+
+    expect(presentAmounts(input, 2, formatDecimal, formatTotal)).toMatchObject({
+      items: [
+        { unitCost: '1 309 Ft', net: '3 928 Ft', gross: '4 714 Ft' },
+        { unitCost: '-2 716 Ft', net: '-4 074 Ft', gross: '-4 278 Ft' },
+      ],
       total: '435 Ft',
     });
   });

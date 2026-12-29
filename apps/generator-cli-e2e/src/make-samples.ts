@@ -2,9 +2,12 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { runCli } from './cli.ts';
 import { drawPdf, type PageSummary, readPdf, withoutDates } from './read-pdf.ts';
-import { findSamples, type SamplePair } from './samples.ts';
+import { chooseSamples, findSamples, type SamplePair } from './samples.ts';
 
-for (const sample of findSamples()) {
+// A template or a version of it, or nothing for all of them.
+const samples = chooseSamples(findSamples(), process.argv[2]);
+
+for (const sample of samples) {
   // One after the other, so that the report keeps its order.
   process.stdout.write(`${sample.name}: ${await makePdf(sample)}\n`);
 }

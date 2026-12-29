@@ -14,6 +14,7 @@ const looks = [
   { name: '0001', letters: 'sans', settings: {}, title: 'Invoice', pageWord: 'Page' },
   { name: '0002', letters: 'sans', settings: {}, title: 'INVOICE', pageWord: 'PAGE' },
   { name: '0002', letters: 'serif', settings: { design: 'serif' }, title: 'INVOICE', pageWord: 'PAGE' },
+  { name: '0003', letters: 'sans', settings: {}, title: 'ELECTRONIC INVOICE', pageWord: 'PAGE' },
 ];
 
 const blocks =

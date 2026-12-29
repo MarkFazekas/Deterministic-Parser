@@ -12,7 +12,7 @@ from deterministic_parser.extraction.extras import read_annotations, read_field,
 from deterministic_parser.extraction.geometry import find_frame
 from deterministic_parser.extraction.pdfium import SecondOpinion
 from deterministic_parser.extraction.records import ExtractedDocument, ExtractedPage, FilledField
-from deterministic_parser.extraction.strictness import check_pages, strict
+from deterministic_parser.extraction.strictness import check_pages, check_version, strict
 from deterministic_parser.result import UnreadableReason
 
 if TYPE_CHECKING:
@@ -52,6 +52,7 @@ def _explain(error: Exception) -> UnreadableReason:
 
 def _read(pdf: bytes, max_pages: int) -> ExtractedDocument:
     with pdfplumber.open(BytesIO(pdf)) as document:
+        check_version(document.doc, pdf)
         with strict():
             pages = document.pages
         if not pages:

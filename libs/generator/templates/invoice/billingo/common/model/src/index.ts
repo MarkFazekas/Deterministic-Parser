@@ -4,6 +4,7 @@ export {
   type CurrencyCode,
   currencyCodes,
   formatDecimal,
+  formatTotal,
 } from './lib/currency';
 export { alsoChecked, commonFields, findVatProblems, imageRule, isBlank } from './lib/fields';
 export {

@@ -16,6 +16,8 @@ if TYPE_CHECKING:
 SAME_LINE = 0.4
 # Letters that are spaced out inside a word are up to 0.138 apart in real documents, and words can be only 0.141 apart.
 WORD_GAP = 0.14
+# Where a space is drawn between them. Cells that touch may have one there too.
+DRAWN_GAP = 0.05
 # A wider gap is one between two texts; three spaces are narrower.
 CELL_GAP = 1.0
 SAME_HEIGHT = 0.1
@@ -59,7 +61,8 @@ class PageLayout:
         """Returns what separates two characters: a line break, a space or nothing."""
         if self.is_new_line(before, after):
             return "\n"
-        return " " if self._measure_gap(before, after) > WORD_GAP else ""
+        limit = DRAWN_GAP if self._has_space(before, after) else WORD_GAP
+        return " " if self._measure_gap(before, after) > limit else ""
 
     def is_even(self, line: Sequence[int]) -> bool:
         """Tells whether the characters of a line have the same size and stand at the same height."""
@@ -76,6 +79,16 @@ class PageLayout:
         gaps = [self.find_gap(*pair) for pair in pairwise(indexes)]
         pairs = zip_longest(parts, gaps, fillvalue="")
         return [part + gap for part, gap in pairs]
+
+    def _has_space(self, before: int, after: int) -> bool:
+        """Tells whether two characters were drawn one after the other, with a space between them.
+
+        Not between digits, because a number that is wrongly taken apart is worse than two that are not.
+        """
+        is_next = self._drawn[after] == self._drawn[before] + 1
+        texts = self.characters.texts
+        is_number = texts[before].isdigit() and texts[after].isdigit()
+        return is_next and not is_number and bool(self.characters.follows_space[after])
 
     def _measure_gap(self, before: int, after: int) -> float:
         characters = self.characters

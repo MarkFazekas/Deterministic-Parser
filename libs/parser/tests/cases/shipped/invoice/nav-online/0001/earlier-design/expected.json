@@ -1,0 +1,58 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "nav-online",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "TK-2023-19",
+    "issue_date": "2023-07-20",
+    "due_date": "2023-08-09",
+    "currency": "HUF",
+    "total": "95370.00",
+    "title": "e-INVOICE",
+    "kind": "invoice",
+    "seller": "TANDEM KITE WORKS\nExampleland 00027 Sample City, 27 Example Street",
+    "seller_tax_number": "00000027-0-00",
+    "seller_registration_number": "00002742",
+    "bank_account": "00000000-00000027-00000000",
+    "seller_note": "Workers' cooperative",
+    "buyer": "Harbourside Placeholder Society\nExampleland 00350 Demo Harbour, 35 Placeholder\nLane, second floor",
+    "buyer_tax_number": "00000350-0-00",
+    "payment_method": "bank transfer",
+    "supply_date": "2023-07-28",
+    "supply_start": "2023-06-12",
+    "supply_end": "2023-07-09",
+    "period_note": "Settlement/payment by the period",
+    "items": [
+      {
+        "name": "Banner towing",
+        "note": "Margin scheme, List K: 51-3, Along the pier Exemption details: Margin scheme",
+        "quantity": "5.50",
+        "unit": "flights",
+        "unit_price": "17340.00",
+        "vat_code": "MGN",
+        "vat": "0.00",
+        "net": "95370.00",
+        "gross": "95370.00"
+      }
+    ],
+    "net_total": "95370.00",
+    "vat_rates": [
+      {
+        "code": "MGN",
+        "name": "Margin scheme",
+        "vat": "0.00"
+      }
+    ],
+    "vat_total": "0.00",
+    "gross_total": "95370.00"
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "Example Billing | billing.example.com"
+    }
+  ]
+}

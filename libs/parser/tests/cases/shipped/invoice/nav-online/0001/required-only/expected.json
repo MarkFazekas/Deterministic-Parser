@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "nav-online",
+    "version": "0001"
+  },
+  "data": {
+    "currency": "HUF",
+    "total": "0.00",
+    "title": "INVOICE",
+    "kind": "invoice",
+    "net_total": "0.00",
+    "vat_total": "0.00",
+    "gross_total": "0.00"
+  }
+}

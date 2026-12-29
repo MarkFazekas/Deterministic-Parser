@@ -1,0 +1,83 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "nav-online",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "TK-2027-71",
+    "issue_date": "2027-05-24",
+    "due_date": "2027-06-14",
+    "currency": "HUF",
+    "total": "-55140.50",
+    "title": "CANCELLATION INVOICE",
+    "kind": "credit note",
+    "other_document_number": "TK-2027-66",
+    "seller": "TANDEM KITE WORKS\nExampleland 00027 Sample City, 27 Example Street",
+    "seller_tax_number": "00000027-0-00",
+    "bank_account": "00000000-00000027-00000000",
+    "buyer": "Harbourside Placeholder Society\nExampleland 00350 Demo Harbour, 35 Placeholder\nLane, second floor",
+    "buyer_tax_number": "00000350-0-00",
+    "payment_method": "gift voucher",
+    "supply_date": "2027-05-27",
+    "items": [
+      {
+        "name": "Stunt kite",
+        "note": "List K: 12-1",
+        "quantity": "-1.00",
+        "unit": "pcs",
+        "unit_price": "37260.00",
+        "vat_rate": "20",
+        "vat": "-7452.00",
+        "net": "-37260.00",
+        "gross": "-44712.00"
+      },
+      {
+        "name": "Winder",
+        "quantity": "-3.00",
+        "unit": "pcs",
+        "unit_price": "2790.00",
+        "vat_rate": "5",
+        "vat": "-418.50",
+        "net": "-8370.00",
+        "gross": "-8788.50"
+      },
+      {
+        "name": "Used windsock",
+        "note": "Margin scheme, Exemption details: Margin scheme",
+        "quantity": "-1.00",
+        "unit": "pcs",
+        "unit_price": "1640.00",
+        "vat_code": "MGN",
+        "vat": "0.00",
+        "net": "-1640.00",
+        "gross": "-1640.00"
+      }
+    ],
+    "net_total": "-47270.00",
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "-7452.00"
+      },
+      {
+        "rate": "5",
+        "vat": "-418.50"
+      },
+      {
+        "code": "MGN",
+        "name": "Margin scheme",
+        "vat": "0.00"
+      }
+    ],
+    "vat_total": "-7870.50",
+    "gross_total": "-55140.50"
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "Example Billing | billing.example.com"
+    }
+  ]
+}

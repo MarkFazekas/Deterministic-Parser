@@ -34,6 +34,7 @@ The command prints the result as JSON. The schema library reads these layouts, a
 - Invoice / Exotic India
 - Invoice / Hotmart
 - Invoice / LinkedIn
+- Invoice / Nav Online, in its present and its earlier design
 - Invoice / Purchase Confirmed
 - Invoice / Rounded Table
 - Invoice / Shift Network
@@ -274,6 +275,10 @@ A negative `unitCost` is a credit. With the setting `kind` as `receipt`, the doc
 
 A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The settings are `numberLabel`, "Order Number" by default or "Invoice Number", and `schoolNameOnTop`.
 
+### Billsoft
+
+`invoice/billsoft/0001` copies the invoice and the proforma that an invoicing program makes for its users, on A4, with English labels. An invoice is printed twice in one file, as the original and a copy that says so, each with its own page numbers; the setting `kind` as `proforma` prints one. The `description` of an item stands on a row of its own above the numbers, with its `classification` in brackets, and `note` below it. An item has a `vatRate`, or a `vatCode` with its meaning. The total also stands in English words. `proformaNumber` is for an invoice that a paid proforma has settled. What the program says about itself is a field. [Standard](libs/generator/templates/invoice/billsoft/0001/samples/standard/input.json) is an example.
+
 ### Billzone
 
 `invoice/billzone/0001` copies the electronic invoice that an invoicing service makes for its users, on A4. The original has each label in English and, smaller, in a second language; here a second English wording stands in its place. Every seller can use it, because the logo, the texts of the bank and the name of the service are fields. An item has a `vatRate` with an optional `vatCode`, which prints in brackets, as in "20% (K1)". Amounts have a comma between the thousands and a point before the decimals; forints have two decimals in the items and none in the summary. It has no settings. [Standard](libs/generator/templates/invoice/billzone/0001/samples/standard/input.json) is an example.
@@ -311,6 +316,8 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 `invoice/billingo/0001` copies the documents that the invoicing service of this name makes for its users, on A4, with English labels. The setting `kind` is `invoice` by default, `proforma` or `corrective-invoice`, and `electronic` changes the title. No kind changes a sign: as in the original, a corrective invoice takes the wrong items back with negative quantities and lists the right ones after them. `referenceNumber` starts the comment with the number of the earlier document, and the setting `paid` prints a stamp. An item has a `vatRate` or a `vatCode`. Rows in forints print up to two decimals and totals none, as in the original. Everything that the service prints about itself is a field, and the setting `design` chooses between its two states, which differ in the tax number of the buyer. [Standard](libs/generator/templates/invoice/billingo/0001/samples/standard/input.json) is an example.
 
 `invoice/billingo/0002` is the older design of the same service, with grey lines, which it still printed in 2025. It has the same fields and other settings: `kind` is `invoice` or `advance-invoice`, `rounding` rounds the rows in forints to whole ones or to two decimals, and `design` is `newest` by default, `earlier`, which prints the tax number of the buyer without a label, or `serif`, which does so too and has letters with serifs. An invoice that settles an advance names it in `referenceNumber` and takes it off with an item of its own. [Standard](libs/generator/templates/invoice/billingo/0002/samples/standard/input.json) is an example.
+
+`invoice/billingo/0003` is the blue design of the same service, seen in 2023 and 2024, with bands behind the dates and the total. Its `kind` is `invoice` by default, which prints "ELECTRONIC INVOICE", or `proforma`, and `paid` prints the stamp. It has no `referenceNumber`. Rows in forints are calculated with two decimals, but every amount prints as a whole number, also a unit price, so the printed rows can differ from the totals by a few forints. [Standard](libs/generator/templates/invoice/billingo/0003/samples/standard/input.json) is an example.
 
 ### Szamlazz Hu
 
@@ -442,7 +449,7 @@ Everything that shows a part of an original goes to the ignored folder `private/
 
 ## Sample pairs
 
-`npm run samples` makes the PDF of every sample pair again. It leaves a PDF alone when only its date would change. Run it after a change that alters a PDF, look at the new files and commit them. It prints what changed in each sample: text, page count, paper size, fonts, and which pages look different. The end-to-end test compares text, page count, paper size and embedded fonts with the committed PDF. It also draws both and compares every pixel. For a page that differs it saves the expected image, the actual one and their difference in `dist/test-results`; CI keeps them as artifacts whose names start with `sample-differences`.
+`npm run samples` makes the PDF of every sample pair again, and `npm run samples -- invoice/wise-web/0001` only those of one template version; without the version, those of all its versions. It leaves a PDF alone when only its date would change. Run it after a change that alters a PDF, look at the new files and commit them. It prints what changed in each sample: text, page count, paper size, fonts, and which pages look different. The end-to-end test compares text, page count, paper size and embedded fonts with the committed PDF. It also draws both and compares every pixel. For a page that differs it saves the expected image, the actual one and their difference in `dist/test-results`; CI keeps them as artifacts whose names start with `sample-differences`.
 
 To add a sample, write `samples/<name>/input.json` in the folder of the template version, next to `model`, and run the command. It becomes a test by itself. Use fictional data only.
 

@@ -53,6 +53,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-shift-network-0001-page');
     return library.shiftNetworkForm;
   },
+  'invoice/billsoft/0001': async () => {
+    const library = await import('@generator/invoice-billsoft-0001-page');
+    return library.billsoftForm;
+  },
   'invoice/billzone/0001': async () => {
     const library = await import('@generator/invoice-billzone-0001-page');
     return library.billzoneForm;
@@ -80,6 +84,10 @@ export const templatePages: TemplatePages = {
   'invoice/billingo/0002': async () => {
     const library = await import('@generator/invoice-billingo-0002-page');
     return library.billingo0002Form;
+  },
+  'invoice/billingo/0003': async () => {
+    const library = await import('@generator/invoice-billingo-0003-page');
+    return library.billingo0003Form;
   },
   'invoice/szamlazz-hu/0001': async () => {
     const library = await import('@generator/invoice-szamlazz-hu-0001-page');

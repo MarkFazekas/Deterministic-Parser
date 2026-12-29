@@ -9,9 +9,12 @@ from pdfminer import pdftypes as pdf_objects
 from pdfminer.pdfexceptions import PDFException
 from pdfminer.psparser import PSLiteral, literal_name
 
+from deterministic_parser.extraction.versions import is_last_version
+
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
+    from pdfminer.pdfdocument import PDFDocument
     from pdfplumber.page import Page
 
 # pdfminer.six reads as much of a broken file as it can and says nothing about the rest. A schema could then account
@@ -91,6 +94,13 @@ def strict() -> Iterator[None]:
         yield
     finally:
         settings.STRICT = False
+
+
+def check_version(document: PDFDocument, pdf: bytes) -> None:
+    """Raises an error if the file may have a later version than the one that pdfminer.six reads."""
+    if not is_last_version(document, pdf):
+        message = "the last version has no proper end"
+        raise PDFException(message)
 
 
 def check_pages(pages: list[Page]) -> None:

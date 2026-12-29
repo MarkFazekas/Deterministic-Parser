@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 
 import { runCli } from './cli.ts';
 import { drawPdf, readPdf } from './read-pdf.ts';
-import { findSamples } from './samples.ts';
+import { chooseSamples, findSamples } from './samples.ts';
 
 const samples = findSamples();
 
@@ -14,6 +14,16 @@ test('every template has a sample pair', () => {
   const templatesWithSample = samples.map(({ name }) => name.replace(/\/samples\/.*/, ''));
 
   expect(new Set(templatesWithSample)).toEqual(new Set(templates));
+});
+
+test('the samples of one template or version can be chosen', () => {
+  const names = ['invoice/acme/0001/samples/a', 'invoice/acme/0002/samples/a', 'invoice/acme-web/0001/samples/a'];
+  const pairs = names.map((name) => ({ name, input: '', pdf: '' }));
+
+  expect(chooseSamples(pairs)).toEqual(pairs);
+  expect(chooseSamples(pairs, 'invoice/acme')).toEqual(pairs.slice(0, 2));
+  expect(chooseSamples(pairs, 'invoice/acme/0002')).toEqual(pairs.slice(1, 2));
+  expect(() => chooseSamples(pairs, 'acme')).toThrow('No template with samples has the name acme');
 });
 
 for (const { name, input, pdf } of samples) {

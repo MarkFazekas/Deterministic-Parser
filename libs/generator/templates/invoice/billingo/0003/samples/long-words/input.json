@@ -1,0 +1,45 @@
+{
+  "template": "invoice/billingo/0003",
+  "currency": "HUF",
+  "settings": {
+    "paid": true
+  },
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAADwAgMAAABQyRbcAAAADFBMVEX///86m7AvfU96Sh0VNVIgAAADz0lEQVR42u2avU4bQRSFP9/FkoWQIBJQbxVFpEGKlAolfgQXAVG6z0vso1AihBBlSkfKA6QiSGncQ2EUZFkCPCl2/bN/BO/cISyeKYCzoLOXe87cM/Ya/PLLr9e3ojQUPWbZiVxRw86RI+oWrB65oQ6B1WNHDQFkxt3QYz1Jvh+oVy3ZW4gDf59EytStORNGutRh1uDibt+LmwnS16QWh1W7o265ow5zja9DQyJn1MIzOWSsSd1yV3VIHbdM2iAjRWqhjg1puaPOGKRfj4ZEzqiFZ3OI4mGh5a7qkDpumahgXOtQC3VsSMsdddYgo1o0JHJGLTyfQ/oArNgTrY2dVf0ndEUdLPyLJ69P3e3spa86VQc948rXa+62zID77KWhDnUAg2JbW1PvFZzbIxXqoAe9zLVLnV6vgSkp2pZ6kL800nHIOuQM0tWh3s0XPtTxddArG6jW1HuQNcg40qHukTPIpc5GXy/fLrbUA3IGGemMp6DA2V0d6oLxMVQaqj1yBunrUMcimjIRbajjJt+WOM+GOsizpYuuTh2L+NAtcZ4FdTI+fpQ5z+JglgR5+6TEeRZVxyLeSJnzqlMn42OjXMTK1LuxiPOvYi6zf1PtCUcQD6XvbaYPp8aHOqenxHntuVpH6FQdb++bDWbPpg50znzzIg6LnVeVeiIiAIeFzqtInd6J46jIeRWpZyICcFHkvIrLGGOMmSXX6smxEvN6TD13Jf10VLFovfdDkgz4mXvXxn59NsYYc+/g9XcQ96PngDovotrKi/gfihab8eFFfBkiLipjLUV0Nz5eiohOi17AIQUZ8PJFXJLxIV5EnwEaDvEZsHwZsIBDajk+lknEp8joM2BJM+CJDvEZUIvxIV5EnwFVHeIzYLkz4F8OqeX4WFIRS2X0GeAz4BGH+Ayo3fgQL6LPgIUc4jPAZ8AjDvFv6NV1fIjPgFeRARupVj9spH7ZsIErzRS+TMNNLGBj35wmvR7AsMsEAjQ7NlBotOOfb4EuUwjQsYICW1N4AfNwyw5KfD/gYfLxts5Eh7YdFKCZ/B/Jpx8n8IsllJm2H9NSN22hnAONDtAIATODHVsod5O7bAJcK0LhNO5Nsw3c9RRhAFchNLY/AJyhCAWupo68mn7RgAKcT2ZfPKu1YACMr0IAkgmgBQXgGoC7iTeVYJy1v9+BOZsOAB0o07tcz6aWDkxOCL/ePnybG+OKEN6gDxXD8PFstArDDFxppwKtjR4UxTB8LBu3HGWjfRhmYPAegu0+APvJuVIJimIYlmdjx2ejz0afjT4bK0K/nmH9BXC4F489kYvCAAAAAElFTkSuQmCC",
+  "documentNumber": "RP409RP409RP409RP409RP409RP409RP409RP409RP409RP409RP409RP409RP409RP409",
+  "sellerName": "RiversideRiversideRiversideRiversideRiversideRiversideRiversideRiversideRiverside",
+  "sellerAddress": "ExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreet\nSample City",
+  "sellerTaxNumber": "EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000",
+  "sellerCompanyNumber": "000000000000000000000000000000000000000000000000000000000000000000000000",
+  "sellerEuVatNumber": "EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000",
+  "bankAccount": "00000014000000140000001400000014000000140000001400000014000000140000001400000014",
+  "iban": "EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00",
+  "bankName": "ExampleBankExampleBankExampleBankExampleBankExampleBankExampleBankExampleBankExampleBank",
+  "bankCode": "EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0",
+  "customerName": "SamplelandSamplelandSamplelandSamplelandSamplelandSamplelandSamplelandSamplelandSampleland",
+  "customerAddress": "SampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenue\nTest Springs",
+  "customerTaxNumber": "EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000",
+  "issueDate": "2028-07-18",
+  "fulfilmentDate": "2028-07-18",
+  "dueDate": "2028-08-07",
+  "paymentMethod": "SwapForFirewoodSwapForFirewoodSwapForFirewoodSwapForFirewoodSwapForFirewood",
+  "items": [
+    {
+      "description": "KayakPaddleKayakPaddleKayakPaddleKayakPaddleKayakPaddleKayakPaddleKayakPaddleKayakPaddleKayakPaddle",
+      "note": "AshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOil",
+      "quantity": "-987654.123457",
+      "unit": "barrels",
+      "unitCost": "987651007.765432",
+      "vatRate": "20"
+    },
+    {
+      "description": "A drying rack for wet suits, welded from old bicycle frames, painted twice in dark blue and folded so that it fits under a bed",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "7",
+      "vatCode": "PADDLE"
+    }
+  ],
+  "comment": "PaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloat",
+  "legalNote": "WithCareWithCareWithCareWithCareWithCareWithCareWithCareWithCareWithCareWithCareWithCareWithCare",
+  "serviceNote": "ExampleBillingExampleBillingExampleBillingExampleBillingExampleBillingExampleBillingExampleBillingExampleBillingExampleBillingExampleBilling"
+}
