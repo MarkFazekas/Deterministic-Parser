@@ -7,7 +7,7 @@ const { billingAddress, sellerPhone, ...sharedLabels } = paymentLabels;
 export const labels = {
   ...sharedLabels,
   settings: 'Settings',
-  'settings.addressHeading': 'Heading of the address',
+  'settings.design': 'Design',
   shippingAddress: 'Shipping address',
   discountName: 'Name of the discount',
   paidTo: 'Payment sent to',

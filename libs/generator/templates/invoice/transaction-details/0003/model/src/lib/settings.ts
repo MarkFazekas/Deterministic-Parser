@@ -1,25 +1,22 @@
 import * as z from 'zod';
 
-const addressHeadingSchema = z.enum(['bold', 'plain'], { error: 'Must be "bold" or "plain"' });
+const designSchema = z.enum(['newest', 'earlier'], { error: 'Must be "newest" or "earlier"' });
 
 /** The settings of this template version; one that is left out starts as in most originals. */
 export const settingsSchema = z.strictObject(
   {
-    addressHeading: addressHeadingSchema.default('bold').meta({
+    design: designSchema.default('newest').meta({
       description:
-        'How "Shipping address" is printed. "bold" prints it in bold with a dotted line below, as in the newer ' +
-        'originals. "plain" prints it in regular letters close to the address, as in the oldest one, which has no ' +
-        'trackingNote. The heading of the trackingNote is always bold.',
+        'State of the design. "newest" prints "Shipping address" in bold with a dotted line below. "earlier" is how ' +
+        'the page looked until 2023: the same, but with that heading in regular letters close to the address. The ' +
+        'heading of the trackingNote is always bold.',
     }),
   },
-  { error: 'Must be settings in curly brackets, such as { "addressHeading": "plain" }' },
+  { error: 'Must be settings in curly brackets, such as { "design": "earlier" }' },
 );
 
-/** How the heading of the address is printed. */
-export type AddressHeading = z.output<typeof addressHeadingSchema>;
-
-/** The ways to choose from. */
-export const addressHeadings: readonly AddressHeading[] = addressHeadingSchema.options;
+/** The state of the design. */
+export type Design = z.output<typeof designSchema>;
 
 /** The settings of a new document. */
 export const defaultSettings = settingsSchema.parse({});

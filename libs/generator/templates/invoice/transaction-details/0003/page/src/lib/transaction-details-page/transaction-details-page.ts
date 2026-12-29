@@ -15,11 +15,7 @@ import {
   OpenPoints,
   placeProblems,
 } from '@generator/form';
-import {
-  type AddressHeading,
-  addressHeadings,
-  reviewTransaction,
-} from '@generator/invoice-transaction-details-0003-model';
+import { reviewTransaction } from '@generator/invoice-transaction-details-0003-model';
 import { currencyCodes } from '@generator/invoice-transaction-details-model';
 import { AmountsFields, emptyPaymentAmounts, itemLabels } from '@generator/invoice-transaction-details-page';
 import type { FieldPath, TemplatePage } from '@generator/shared';
@@ -32,14 +28,6 @@ const amountFields = Object.keys(emptyPaymentAmounts) as (keyof typeof emptyPaym
 
 /** The texts that a document should have, in the order of the form. */
 const importantFields = ['title', 'transactionId', 'shippingAddress', 'sellerName'] as const;
-
-/** What the form says about each way to print the heading of the address. */
-const headingNames: Readonly<Record<AddressHeading, string>> = {
-  bold: 'Bold, with a line below',
-  plain: 'Plain',
-};
-
-const headingChoices = addressHeadings.map((value) => ({ value, name: headingNames[value] }));
 
 /** The form of Invoice / Transaction Details / 0003, with the amounts that the document will print. */
 @Component({
@@ -102,7 +90,6 @@ export class TransactionDetailsPage implements TemplatePage {
   protected readonly labels = labels;
   protected readonly itemLabels = itemLabels;
   protected readonly currencyCodes = currencyCodes;
-  protected readonly headingChoices = headingChoices;
 
   /** Lists the wrong values, also an unfinished date, which the data does not show. */
   listErrors(): readonly FieldPath[] {
