@@ -15,6 +15,8 @@ from made_pdfs import HELLO, make_pdf
 if TYPE_CHECKING:
     from collections.abc import Callable
 
+pytestmark = pytest.mark.own_process
+
 PR_GET_DUMPABLE = 3
 
 

@@ -42,6 +42,7 @@ def drop_optional(part: Any) -> Any:  # noqa: ANN401 -- JSON can be anything
     return {name: field for name, field in fields.items() if field not in EMPTY}
 
 
+@pytest.mark.own_process
 @pytest.mark.parametrize("path", PDFS, ids=name_case)
 def test_case(path: Path) -> None:
     library = LIBRARIES[path.relative_to(CASES).parts[0]]
