@@ -1,0 +1,32 @@
+{
+  "template": "invoice/billingo/0001",
+  "currency": "EUR",
+  "documentNumber": "RP-2028-372",
+  "sellerName": "Riverside Paddles",
+  "sellerAddress": "Sample City\n14 Example Street\n00014\nExampleland",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerEuVatNumber": "EX00000014",
+  "iban": "EX00000000000014",
+  "customerName": "Casey Example",
+  "customerAddress": "Demo Harbour\n7 Placeholder Lane\n00300",
+  "issueDate": "2028-05-08",
+  "dueDate": "2028-05-29",
+  "paymentMethod": "Cash",
+  "items": [
+    {
+      "description": "Rent of a rowing boat",
+      "quantity": "2.5",
+      "unit": "hours",
+      "unitCost": "13.4",
+      "vatRate": "20"
+    },
+    {
+      "description": "Swim vest, small",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "36.725",
+      "vatRate": "20"
+    }
+  ],
+  "legalNote": "Whoever finds a mistake in this document may keep it."
+}
