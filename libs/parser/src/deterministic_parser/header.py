@@ -7,7 +7,8 @@ HEADER = b"%PDF-"
 HEADER_AREA = 1024
 SEARCHED = HEADER_AREA + len(HEADER) - 1
 WHITESPACE = b"\0\t\n\f\r "
-TABLE_PLACE = re.compile(rb"\s+(\d{1,10})")
+END = b"startxref"
+TABLE_PLACE = re.compile(rb"startxref\s+(\d{1,10})")
 # The table of the objects is written out or is an object itself. Behind a digit it is only the rest of a number. Some
 # programs state the place of the line break before it.
 TABLE_START = re.compile(rb"(?<!\d)\s*(?:xref|\d+\s+\d+\s+obj)\b")
@@ -27,12 +28,17 @@ def cut_before_header(pdf: bytes) -> bytes:
     start = find_header(pdf)
     if not start:
         return pdf
+    return pdf[start:] if points_to_table(pdf, start) else pdf
+
+
+def points_to_table(pdf: bytes, start: int = 0) -> bool:
+    """Tells whether the table of the objects is at the place that the PDF states, counted from `start`."""
     # The last one counts, because a program that changes a PDF may add its changes at the end.
-    place = TABLE_PLACE.match(pdf.rpartition(b"startxref")[-1])
+    place = TABLE_PLACE.match(pdf, max(pdf.rfind(END), 0))
     if place is None:
-        return pdf
+        return False
     table = start + int(place[1])
-    return pdf[start:] if TABLE_START.match(pdf, table) else pdf
+    return TABLE_START.match(pdf, table) is not None
 
 
 def count_ignored(pdf: bytes) -> int:
