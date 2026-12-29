@@ -3,14 +3,17 @@
 import re
 from typing import TYPE_CHECKING
 
+from deterministic_parser.schemas.free_text import read_free_text
 from deterministic_parser.schemas.invoice.transaction_details.v0001 import blocks, labels
-from deterministic_parser.schemas.invoice.transaction_details.v0001.texts import read_block
+from deterministic_parser.schemas.invoice.transaction_details.v0001.texts import read_typed_text
 
 if TYPE_CHECKING:
     from deterministic_parser.schemas.invoice.transaction_details.v0001.parts import Section, Sheet
 
 # What the payment provider says about the address, below its last line.
 ADDRESS_STATES = frozenset(("Confirmed", "Unconfirmed"))
+# Nobody writes this into an address, so it is another state, such as "Not confirmed", or one at a wrong place.
+STATE_WORD = r"(?i:\b(?:un)?confirmed\b)"
 # The provider's sentence about tracking numbers has neither digits nor labels, unlike data.
 SENTENCE = re.compile(r"[^0-9:]+[.]")
 
@@ -23,7 +26,9 @@ def read_address(sheet: Sheet, section: Section) -> None:
     states = []
     if lines[-1].text in ADDRESS_STATES:
         states.append(lines.pop())
-    if read_block(sheet.document, "billing_address", lines):
+    if not lines or any(line.search(STATE_WORD) for line in lines):
+        return
+    if read_free_text(sheet.document, "billing_address", lines, clear=labels.CLEAR_LABELS):
         sheet.document.label(section.heading, labels.BILLING_ADDRESS)
         sheet.document.data.read("billing_address_status", *states)
 
@@ -42,5 +47,5 @@ def read_tracking(sheet: Sheet, section: Section) -> None:
 def read_memo(sheet: Sheet, section: Section) -> None:
     """Reads the memo, which is the end of the page."""
     is_whole = blocks.is_between(sheet.frame, *section)
-    if is_whole and read_block(sheet.document, "memo", section.lines):
+    if is_whole and read_typed_text(sheet.document, "memo", section.lines):
         sheet.document.label(section.heading, labels.MEMO)

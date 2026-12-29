@@ -8,46 +8,30 @@ import {
   toIsoDate,
 } from '@generator/form';
 import {
-  type CurrencyCode,
   defaultSettings,
   type PageName,
   type PurchaseTotal,
   templateId,
   type TransactionDraft,
 } from '@generator/invoice-transaction-details-0001-model';
+import type { CurrencyCode } from '@generator/invoice-transaction-details-model';
+import { emptyPaymentAmounts, emptyPaymentTexts, readAmounts } from '@generator/invoice-transaction-details-page';
 import { formatTemplateId } from '@generator/shared';
 
 /** The texts and dates that a document may leave out, all empty. */
 const emptyTexts = {
-  providerName: '',
-  title: '',
-  transactionDate: '',
-  transactionTime: '',
-  timeZone: '',
-  transactionType: '',
-  transactionId: '',
-  transactionStatus: '',
-  invoiceId: '',
+  ...emptyPaymentTexts,
   billingAgreementId: '',
   reason: '',
   note: '',
-  billingAddress: '',
-  addressStatus: '',
-  trackingNote: '',
   paidFor: '',
   agreementNote: '',
   cardResponses: '',
-  sellerName: '',
-  sellerWebsite: '',
-  sellerEmail: '',
-  sellerPhone: '',
-  receiverStatus: '',
-  helpNote: '',
   memo: '',
 };
 
 /** The amounts that a document may leave out, all empty. */
-const emptyAmounts = { amount: '', salesTax: '', shipping: '', handling: '', insurance: '', discount: '', fee: '' };
+const emptyAmounts = { ...emptyPaymentAmounts, amount: '' };
 
 /** A step of the payment as typed. */
 export interface ActivityData {
@@ -112,12 +96,7 @@ export function toDocument({
     ...omitEmpty({
       ...texts,
       amount: readTypedNumber(amount),
-      salesTax: readTypedNumber(salesTax),
-      shipping: readTypedNumber(shipping),
-      handling: readTypedNumber(handling),
-      insurance: readTypedNumber(insurance),
-      discount: readTypedNumber(discount),
-      fee: readTypedNumber(fee),
+      ...readAmounts({ salesTax, shipping, handling, insurance, discount, fee }),
     }),
     items: toDocumentItems(items),
     ...(activities.length > 0 && {

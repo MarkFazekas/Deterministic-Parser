@@ -18,6 +18,7 @@ it('lists every template version', () => {
     { documentType: 'invoice', name: 'terms-and-notes', version: '0001' },
     { documentType: 'invoice', name: 'thrivecart', version: '0001' },
     { documentType: 'invoice', name: 'transaction-details', version: '0001' },
+    { documentType: 'invoice', name: 'transaction-details', version: '0002' },
     { documentType: 'invoice', name: 'wise-classic', version: '0001' },
     { documentType: 'invoice', name: 'wise-web', version: '0001' },
     { documentType: 'invoice', name: 'woocommerce', version: '0001' },

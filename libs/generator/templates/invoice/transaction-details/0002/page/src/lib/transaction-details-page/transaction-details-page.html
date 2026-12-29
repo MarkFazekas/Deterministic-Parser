@@ -1,0 +1,99 @@
+<h1 class="title">Transaction details</h1>
+<p class="introduction">
+  The older page of a payment provider about one payment, with boxed tables. Fill in what you need. Amounts are
+  calculated while you type.
+</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="payment-heading">
+    <h2 id="payment-heading" class="heading">Payment</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Such as “Payment sent to” and the seller"
+          important="documents"
+          [label]="labels.title"
+          [field]="form.title"
+        />
+        <gen-input-field
+          kind="date"
+          [label]="labels.transactionDate"
+          [field]="form.transactionDate"
+          [hint]="describeDate(form.transactionDate().value(), printedDate())"
+        />
+        <gen-input-field
+          hint="With 24 hours, such as 14:05:09"
+          [label]="labels.transactionTime"
+          [field]="form.transactionTime"
+        />
+        <gen-input-field hint="Such as PST" [label]="labels.timeZone" [field]="form.timeZone" />
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+      </div>
+      <div class="column">
+        <gen-input-field hint="Such as “Checkout”" [label]="labels.transactionType" [field]="form.transactionType" />
+        <gen-input-field
+          hint="Prints as “Invoice ID” if there is no invoice ID"
+          important="documents"
+          [label]="labels.transactionId"
+          [field]="form.transactionId"
+        />
+        <gen-input-field
+          hint="Such as “Completed”"
+          [label]="labels.transactionStatus"
+          [field]="form.transactionStatus"
+        />
+        <gen-input-field [label]="labels.invoiceId" [field]="form.invoiceId" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="provider-heading">
+    <h2 id="provider-heading" class="heading">Payment provider</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Prints before “Transaction Fee”"
+          [label]="labels.providerName"
+          [field]="form.providerName"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="Prints below “Tracking Information”"
+          kind="lines"
+          [label]="labels.trackingNote"
+          [field]="form.trackingNote"
+        />
+        <gen-input-field
+          hint="Prints after “Need help?”"
+          kind="lines"
+          [label]="labels.helpNote"
+          [field]="form.helpNote"
+        />
+        <gen-input-field
+          hint="Words of the text about help that look like a link"
+          [label]="labels.helpLink"
+          [field]="form.helpLink"
+        />
+      </div>
+    </div>
+  </section>
+
+  <gen-parties-fields [form]="form" />
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <gen-items-editor [items]="form.items" [labels]="itemLabels" [printed]="amounts().items" />
+  </section>
+
+  <gen-amounts-fields
+    [currency]="form.currency().value()"
+    [form]="form"
+    [preliminary]="arePreliminary()"
+    [totals]="amounts().rows"
+  />
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="documents" [form]="form" [missing]="missing()" />
+  </section>
+</form>

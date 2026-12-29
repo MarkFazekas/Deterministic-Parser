@@ -4,11 +4,11 @@ import Big from 'big.js';
 import type { CurrencyCode } from './currency';
 
 /** What the calculation needs from an input document; every number is a decimal string without a sign. */
-interface CalculationInput {
+export interface CalculationInput {
   readonly currency: CurrencyCode;
   readonly items: readonly { readonly unitCost: string; readonly quantity: string }[];
-  /** What was paid, if there are no items. */
-  readonly amount: string;
+  /** What was paid, if there are no items and the version has such payments. */
+  readonly amount?: string;
   readonly salesTax: string;
   readonly shipping: string;
   readonly handling: string;
@@ -33,7 +33,7 @@ export function calculateAmounts(input: CalculationInput): PaymentAmounts {
     new Big(unitCost).times(quantity).round(decimals, Big.roundHalfUp),
   );
   const purchaseTotal = sum(items);
-  const paidFor = items.length > 0 ? purchaseTotal : new Big(input.amount);
+  const paidFor = items.length > 0 ? purchaseTotal : new Big(input.amount ?? 0);
   const extras = sum([input.salesTax, input.shipping, input.handling, input.insurance]);
   const difference = paidFor.plus(extras).minus(input.discount);
   // A form shows amounts although the discount is still too large.

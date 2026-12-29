@@ -1,4 +1,7 @@
-"""Tells what a seller prints below its name: a web address, an email address or a telephone number."""
+"""Tells what a seller prints below its name: a web address, an email address or a telephone number.
+
+Each line has one of these forms. So it is not read as free text, in which a stray word would be accepted.
+"""
 
 import re
 

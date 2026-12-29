@@ -18,4 +18,6 @@ SUPPORT = Label("support", "Contact support:")
 
 # Nobody writes these in a name, an address or the name of a product.
 CLEAR_LABELS = (COMPANY, BILLING, SUBTOTAL, TAX, TOTAL, SUPPORT)
+# Nor these in a name or an address.
+BLOCK_LABELS = (*CLEAR_LABELS, PAID)
 LABELS = (*CLEAR_LABELS, INVOICE, HEADLINE, PAID, DESCRIPTION, AMOUNT)
