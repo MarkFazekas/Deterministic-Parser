@@ -125,8 +125,9 @@ jobs:
           # Dealt out in turn, so that the slow tests of one file do not stay together.
           PYTEST_ADDOPTS: >-
             --numprocesses=auto --splits=${{ strategy.job-total }} --group=${{ matrix.part }}
-            --splitting-algorithm=least_duration
-        run: npx nx run-many -t $TARGETS --configuration=part --projects="$PROJECTS"
+            --splitting-algorithm=least_duration --durations=25
+        # The output tells the number of tests and which of them are slow.
+        run: npx nx run-many -t $TARGETS --configuration=part --projects="$PROJECTS" --output-style=static
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: python-coverage-${{ matrix.part }}
