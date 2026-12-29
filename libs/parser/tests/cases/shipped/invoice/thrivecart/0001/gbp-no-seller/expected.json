@@ -1,0 +1,35 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "thrivecart",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "000020419",
+    "issue_date": "2027-03-01",
+    "currency": "GBP",
+    "total": "112.40",
+    "headline_total": "112.40",
+    "buyer": "Casey Example\nNorthfield Test Industries Inc.\n200 Sample Avenue\nTest Springs\nEX, 00200\nSampleland\n+000000000200",
+    "payment_method": "credit card",
+    "items": [
+      {
+        "description": "Drawing in Ink",
+        "note": "Monthly payments, starting Mon 1st Mar '27",
+        "amount": "112.40"
+      }
+    ],
+    "support_contact": "help@brightwater.example.com"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 1"
+    },
+    {
+      "name": "notice",
+      "text": "Your order was processed by ThriveCart. Copyright © 2023+ All rights reserved."
+    }
+  ]
+}

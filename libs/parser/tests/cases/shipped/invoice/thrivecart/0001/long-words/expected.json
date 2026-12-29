@@ -1,0 +1,49 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "thrivecart",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "00020423204232042320423204232042320423204\n23204232042320423204232042320423",
+    "issue_date": "2027-09-30",
+    "currency": "KWD",
+    "total": "2206980632358.223",
+    "headline_total": "2206980632358.223",
+    "seller": "BrightwaterBrightwaterBrightwaterBrightwat\nerBrightwaterBrightwaterBrightwaterBrightw\naterBrightwater\nExampleStreetExampleStreetExampleStreetExampl\neStreetExampleStreetExampleStreetExampleStreet\nExampleStreet\nSample City",
+    "buyer": "SamplelandSamplelandSamplelandSampleland\nSamplelandSamplelandSamplelandSampleland\nSamplelandSamplelandSampleland\nSampleAvenueSampleAvenueSampleAvenueS\nampleAvenueSampleAvenueSampleAvenueSa\nmpleAvenueSampleAvenueSampleAvenue\nTest Springs",
+    "payment_method": "BrightwaterVoucherBrightwaterVoucherBrightwaterVoucherBrig\nhtwaterVoucherBrightwaterVoucher",
+    "items": [
+      {
+        "description": "WatercolourWatercolourWatercolourWatercolourWatercolourWaterco\nlourWatercolourWatercolourWatercolourWatercolourWatercolourWat\nercolour",
+        "note": "PaymentPaymentPaymentPaymentPaymentPaymentPaymentPaymentPaymentPaymentPayme\nntPaymentPaymentPaymentPaymentPaymentPaymentPaymentPaymentPaymentPaymentPaym\nentPaymentPaymentPaymentPaymentPaymentPaymentPaymentPayment",
+        "amount": "987654321098.765",
+        "later_payments": [
+          {
+            "description": "LaterInstalmentLaterInstalmentLaterInstalmentLaterInstalmentLat\nerInstalmentLaterInstalmentLaterInstalmentLaterInstalment",
+            "amount": "987654321098.765"
+          }
+        ]
+      },
+      {
+        "description": "Pottery at Home and at the Workshop, with every Tool, Glaze and\nFiring that a Newcomer needs for the First Season of Weekly Lessons",
+        "amount": "5.000"
+      }
+    ],
+    "subtotal": "987654321103.765",
+    "tax_rate": "123.456789",
+    "tax": "1219326311254.458",
+    "support_contact": "help@BrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBri\nghtwater.example.com"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 1"
+    },
+    {
+      "name": "notice",
+      "text": "Your order was processed by ThriveCart. Copyright © 2023+ All rights reserved."
+    }
+  ]
+}
