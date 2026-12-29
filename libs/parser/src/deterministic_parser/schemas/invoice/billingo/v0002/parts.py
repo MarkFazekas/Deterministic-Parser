@@ -3,8 +3,8 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import SchemaError
+from deterministic_parser.schemas.invoice.billingo.closing import split_rate
 from deterministic_parser.schemas.invoice.billingo.v0002.check import find_headings
-from deterministic_parser.schemas.invoice.billingo.v0002.closing import split_rate
 from deterministic_parser.schemas.invoice.billingo.v0002.comment import Comment, find_comment
 from deterministic_parser.schemas.invoice.billingo.v0002.details import Detail, find_details, find_details_top
 from deterministic_parser.schemas.invoice.billingo.v0002.labels import ACCOUNT, WITHOUT_LANGUAGE

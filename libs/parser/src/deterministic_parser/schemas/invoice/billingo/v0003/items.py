@@ -2,10 +2,10 @@
 
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.invoice.billingo.closing import ItemNumbers
 from deterministic_parser.schemas.invoice.billingo.codes import fits
 from deterministic_parser.schemas.invoice.billingo.v0003.amounts import parse_code, parse_quantity, parse_rate
 from deterministic_parser.schemas.invoice.billingo.v0003.rows import GROSS, NAME, NET, QUANTITY, RATE, UNIT_PRICE
-from deterministic_parser.schemas.invoice.billingo.v0003.sum_check import ItemNumbers
 
 if TYPE_CHECKING:
     from decimal import Decimal
