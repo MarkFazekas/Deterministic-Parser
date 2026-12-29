@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, NamedTuple
 from deterministic_parser.schemas.dates import MONTHS, make_date
 from deterministic_parser.schemas.invoice.rounded_table.v0001 import labels
 from deterministic_parser.schemas.invoice.rounded_table.v0001.frame import are_wrapped
+from deterministic_parser.schemas.invoice.rounded_table.v0001.wordings import parse_words
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
@@ -24,8 +25,6 @@ DATE = re.compile(f"(?P<month>{NAMES}) (?P<day>[1-9]|[12][0-9]|3[01]) (?P<year>[
 # It has no space, and is not a date.
 CODE = re.compile(r"(?![0-9]+([./-])[0-9]+\1[0-9]+$)\w+(?:[./#-]+\w+)*")
 DIGIT = re.compile("[0-9]")
-# Such as "bank card on delivery". A digit would be of another text, such as a date or an amount.
-WORDS = re.compile(r"[^\W\d_](?:[^\W\d_]|[\s&,.()'/-])*")
 COLON = r":(?:\s|$)"
 
 
@@ -43,18 +42,14 @@ def _parse_long_number(text: str) -> str | None:
     return text if CODE.fullmatch(text.replace("\n", "")) else None
 
 
-def _parse_words(text: str) -> str | None:
-    return text if WORDS.fullmatch(text) else None
-
-
 FIELDS: Mapping[Label, tuple[str, Convert]] = MappingProxyType(
     {
         labels.ORDER_NUMBER: ("order_number", _parse_number),
         labels.INVOICE_NUMBER: ("invoice_number", _parse_number),
         labels.INVOICE_DATE: ("issue_date", _parse_date),
         labels.ORDER_DATE: ("order_date", _parse_date),
-        labels.PAYMENT_METHOD: ("payment_method", _parse_words),
-        labels.SHIPPING_METHOD: ("shipping_method", _parse_words),
+        labels.PAYMENT_METHOD: ("payment_method", parse_words),
+        labels.SHIPPING_METHOD: ("shipping_method", parse_words),
         labels.ORIGINAL_INVOICE: ("original_invoice_number", _parse_number),
     }
 )
@@ -77,6 +72,12 @@ class _Detail(NamedTuple):
             return False
         return are_wrapped((self.first, *self.others), WIDTH)
 
+    @property
+    def printed(self) -> str:
+        """The text on one line."""
+        parts = filter(None, (self.rest, *self.others))
+        return "".join(part.text for part in parts)
+
     def read(self, document: Document) -> bool:
         """Reads the text into its field, if it is clear, and tells whether it did."""
         if not self.is_clear:
@@ -90,16 +91,16 @@ class _Detail(NamedTuple):
         return document.label(self.wording, self.label)
 
 
-def read_details(document: Document, lines: Lines, *, is_credit: bool) -> list[Label]:
-    """Reads the details that stand in their usual order, and returns their labels."""
+def read_details(document: Document, lines: Lines, *, is_credit: bool) -> Mapping[Label, str]:
+    """Reads the details that stand in their usual order, and returns their texts by their labels."""
     details = _find_details(document, lines)
     clear = [detail for detail in details if not _has_label(document, detail.others)]
     # Only a credit invoice belongs to another one.
     expected = [label for label in labels.DETAILS if is_credit or label is not labels.ORIGINAL_INVOICE]
     found = [detail.label for detail in details]
     if found != [label for label in expected if label in found]:
-        return []
-    return [detail.label for detail in clear if detail.read(document)]
+        return {}
+    return {detail.label: detail.printed for detail in clear if detail.read(document)}
 
 
 def _find_details(document: Document, lines: Lines) -> list[_Detail]:

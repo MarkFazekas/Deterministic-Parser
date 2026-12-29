@@ -28,13 +28,27 @@ LINE = 13.35
 TOTAL_TO_FOOTER = 59.2
 # From the top of the first line to the end of the paper.
 FOOTER_PLACE = 79.55
-PAGE_START = 57.1
+# It is high enough for this many lines. With more, its end stays where it is.
+USUAL_COUNT = 4
+# On a new page, the space above the footer moves with it, or a part of it stays on the page before.
+SPACES_ABOVE = (19.6, 33.6)
+# In the numbers of the seller, "Total Bank: 17" and "VAT: 17" are usual, but not a title or an amount of the invoice.
+TITLES = "Credit invoice|Invoice|Total"
+NAME = r"\s*[&-]?\s*[^\W\d_]"
+AMOUNT = r"\d\s*%|[€$£¥]|\b[A-Z]{3} -?\d"
+OTHER_PART = rf"^(?i:{TITLES})(?!\w|{NAME})|^(?i:{TITLES}|VAT)(?!\w).*(?:{AMOUNT})"
 
 
 def read_footer(document: Document, total: Text, rest: Lines) -> None:
     """Reads the lines below the total, if they stand where the layout has them."""
-    if not rest or not _is_in_its_place(document, total, rest):
-        return
+    if not rest:
+        message = "There is nothing about the seller below the totals, so the last page may be missing."
+        document.warn("part_missing", message, total.page)
+    elif _is_in_its_place(document, total, rest):
+        _read_columns(document, rest)
+
+
+def _read_columns(document: Document, rest: Lines) -> None:
     page = document.pages[rest[0].page - 1]
     lines = [line for line in rest if line.page == page.page]
     region = page.pick(lines)
@@ -61,6 +75,7 @@ def _read_details(document: Document, lines: Lines) -> None:
     """Reads the numbers. The seller chooses their labels, so an unknown one is no reason for a warning."""
     pairs = product(lines, CLEAR_LABELS)
     found = [line.find_words(label, any_case=True) for line, label in pairs]
+    found.extend(line.search(OTHER_PART) for line in lines)
     if end_at(lines, RIGHT) and not any(found):
         document.data.read("seller_details", *lines)
 
@@ -69,12 +84,28 @@ def _is_in_its_place(document: Document, total: Text, lines: Lines) -> bool:
     """Tells whether the first line is at the end of the first page, right below the totals, or at the top of a page."""
     first = lines[0]
     if first.page != total.page:
-        flow = TextFlow.between(document.pages, MARGINS)
-        return is_near(first.top, PAGE_START) and flow.can_start(total, lines, TOTAL_TO_FOOTER)
+        return _is_on_new_page(document, total, lines)
     below = total.top + TOTAL_TO_FOOTER
     # Only the first page is filled up to its end.
     end = first.page_height - FOOTER_PLACE if first.page == 1 else below
+    count = len(lines)
+    if count > USUAL_COUNT:
+        # Measured from the last line, because each distance is rounded.
+        height = LINE * (count - 1)
+        start = lines[-1].top - height
+        end -= LINE * (count - USUAL_COUNT)
+        if end > below:
+            return is_near(start, end)
     return is_near(first.top, max(below, end))
+
+
+def _is_on_new_page(document: Document, total: Text, lines: Lines) -> bool:
+    top, bottom = MARGINS
+    for space in SPACES_ABOVE:
+        flow = TextFlow.between(document.pages, (top + space, bottom))
+        if is_near(lines[0].top, top + space):
+            return flow.can_start(total, lines, TOTAL_TO_FOOTER)
+    return False
 
 
 def _take_block(column: Text, top: float) -> Lines:

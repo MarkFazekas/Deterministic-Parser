@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.invoice.rounded_table.v0001.items import read_items
-from deterministic_parser.schemas.invoice.rounded_table.v0001.sum_check import find_mistakes
+from deterministic_parser.schemas.invoice.rounded_table.v0001.sum_check import find_mismatches
 from deterministic_parser.schemas.invoice.rounded_table.v0001.top import CREDIT_NOTE
 from deterministic_parser.schemas.invoice.rounded_table.v0001.totals import read_totals
 
@@ -29,5 +29,5 @@ def read_amounts(document: Document, table: Table, totals: Totals, notation: Not
     is_negative = numbers.with_tax < 0
     if numbers.with_tax and is_negative != (kind == CREDIT_NOTE):
         document.warn("unusual_sign", "The sign of the total does not fit the title of the document.")
-    for mistake in find_mistakes(items, numbers, notation.decimals):
-        document.warn("amounts_do_not_add_up", mistake)
+    for mismatch in find_mismatches(items, numbers, notation.decimals):
+        document.warn(mismatch.code, mismatch.message)

@@ -14,5 +14,12 @@
     "tax_rate": "0",
     "tax": "0",
     "total": "0"
-  }
+  },
+  "warnings": [
+    {
+      "code": "part_missing",
+      "message": "There is nothing about the seller below the totals, so the last page may be missing.",
+      "page": 1
+    }
+  ]
 }

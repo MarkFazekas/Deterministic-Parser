@@ -1,5 +1,7 @@
 """Checks that a credit invoice with the layout Rounded Table is never taken for an invoice."""
 
+from dataclasses import replace
+
 import pytest
 from made_rounded_tables import MadeItem
 from rounded_table import PLAIN, is_left, list_warnings, read_fields, vary
@@ -33,6 +35,12 @@ def test_a_missing_corrected_invoice_is_reported() -> None:
     invoice = vary(title="Credit invoice", items=CREDIT.items, totals=CREDIT.totals)
 
     assert list_warnings(invoice) == ["original_invoice_missing"]
+
+
+def test_a_reference_to_itself_is_reported() -> None:
+    details = (*PLAIN.details, "Credit invoice for: T-7002")
+
+    assert list_warnings(replace(CREDIT, details=details)) == ["original_invoice_doubtful"]
 
 
 def test_an_unusual_sign_is_reported() -> None:

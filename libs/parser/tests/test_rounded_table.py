@@ -103,6 +103,12 @@ def test_other_parts_can_be_absent(name: str) -> None:
         (4, "Payment Method: Ship to"),
         (4, "Payment Method: €5.00"),
         (4, "Payment Method: Total"),
+        (4, "Payment Method: Tax ID"),
+        (4, "Payment Method: gift card Paid"),
+        (4, "Payment Method: not paid"),
+        (4, "Payment Method: Refunded to gift card"),
+        (5, "Shipping method: Cancelled"),
+        (5, "Shipping method: by bicycle, order date"),
     ],
 )
 def test_an_unclear_detail_is_left(index: int, line: str) -> None:
@@ -161,3 +167,20 @@ def test_a_stray_text_is_left(left: float, top: float, text: str) -> None:
     extra = (left, top, text, 9.375)
 
     assert list_leftovers(vary(extra=(extra,)))
+
+
+@pytest.mark.parametrize(
+    "lines",
+    [
+        ("Payment Method: bank transfer on arrival not", "paid"),
+        ("Payment Method: cash transfer on arrival Tax", "ID"),
+    ],
+)
+def test_a_doubtful_wording_on_two_lines_is_left(lines: tuple[str, ...]) -> None:
+    assert is_left(lines[1], vary(details=lines))
+
+
+def test_a_long_wording_can_have_two_lines() -> None:
+    lines = ("Payment Method: bank transfer on receipt of", "parcels")
+
+    assert read_fields(vary(details=lines))["payment_method"] == "bank transfer on receipt of\nparcels"

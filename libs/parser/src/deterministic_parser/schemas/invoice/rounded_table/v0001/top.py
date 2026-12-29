@@ -19,12 +19,15 @@ from deterministic_parser.schemas.invoice.rounded_table.v0001.frame import (
 from deterministic_parser.schemas.invoice.rounded_table.v0001.labels import (
     CREDIT_INVOICE,
     INVOICE,
+    INVOICE_NUMBER,
     ORIGINAL_INVOICE,
     SHIP_TO,
 )
 from deterministic_parser.schemas.invoice.rounded_table.v0001.parties import BUYER, RECIPIENT
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from deterministic_parser.schema import Document, Label, Text
     from deterministic_parser.schemas.invoice.rounded_table.v0001.frame import Lines
 
@@ -68,12 +71,15 @@ def _read_right(document: Document, columns: Text, middle: float, *, is_credit: 
     """Reads the details of the order, one of which only a credit invoice has."""
     lines = columns.take_column_lines(left=DETAILS_LEFT, right=DETAILS_RIGHT)
     is_clear = is_block(lines, LINE) and end_at(lines, DETAILS_RIGHT)
-    found: list[Label] = []
+    found: Mapping[Label, str] = {}
     if is_clear and _is_in_the_middle(lines, middle):
         found = read_details(document, lines, is_credit=is_credit)
     if is_credit and ORIGINAL_INVOICE not in found:
         message = "This is a credit invoice, but it does not say to which invoice it belongs."
         document.warn("original_invoice_missing", message)
+    if is_credit and found.get(ORIGINAL_INVOICE) == found.get(INVOICE_NUMBER, ""):
+        message = "This credit invoice names its own number as that of the invoice to which it belongs."
+        document.warn("original_invoice_doubtful", message)
 
 
 def _read_title(document: Document, region: Text) -> str | None:

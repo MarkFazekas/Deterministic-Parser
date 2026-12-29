@@ -48,3 +48,15 @@ def test_another_heading_is_left(heading: str) -> None:
 def test_a_known_label_in_the_footer_is_left() -> None:
     assert is_left("Invoice number: 8", vary(numbers=("Invoice number: 8",)))
     assert is_left("Paid", vary(contact=("www.maple.example", "Paid")))
+
+
+@pytest.mark.parametrize(
+    "line", ["Total €5.00", "Total: 5", "VAT 20% €242.00", "VAT EUR 242.00", "Credit invoice", "Invoice"]
+)
+def test_an_amount_or_a_title_in_the_footer_is_left(line: str) -> None:
+    assert is_left(line, vary(numbers=("Company no. 00000031", line)))
+
+
+@pytest.mark.parametrize("line", ["Tax ID: EX31", "VAT: EX31", "VAT Number: EX31", "Total Bank: 31"])
+def test_the_seller_has_numbers_of_its_own(line: str) -> None:
+    assert read_fields(vary(numbers=(line,)))["seller_details"] == line

@@ -78,6 +78,8 @@ class MadeRoundedTable:
     # Whether the totals start a new page without a row, and where the footer starts if not at its usual place.
     are_totals_alone: bool = False
     is_footer_on_new_page: bool = False
+    # It starts lower if only the space above it moves to the new page.
+    page_start: float = 57.1
     # Text at any place of the first page and of the last one.
     extra: tuple[ExtraText, ...] = ()
     late_extra: tuple[ExtraText, ...] = ()
@@ -206,10 +208,13 @@ def _write_totals(pages: _Pages, invoice: MadeRoundedTable, place: float) -> flo
 def _write_footer(pages: _Pages, invoice: MadeRoundedTable, last: float) -> None:
     top = last + 59.2
     if len(pages.drawings) == 1:
-        top = max(top, PAGE_HEIGHT - 79.55)
+        # The end of the footer is fixed, and it is high enough for four lines. With more, it starts higher.
+        columns = (invoice.seller, invoice.contact, invoice.numbers)
+        count = max(4, *map(len, columns))
+        top = max(top, PAGE_HEIGHT - 26.15 - count * FOOTER_LINE)
     if invoice.is_footer_on_new_page:
         pages.drawings.append(b"")
-        top = 57.1
+        top = invoice.page_start
     pages.write_lines(FOOTER_LEFT, top, invoice.seller, FOOTER_LINE)
     pages.write_centered_lines(FOOTER_MIDDLE, top, invoice.contact, FOOTER_LINE)
     pages.write_right_lines(FOOTER_RIGHT, top, invoice.numbers, FOOTER_LINE)

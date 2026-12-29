@@ -57,15 +57,15 @@
     },
     {
       "code": "amounts_do_not_add_up",
-      "message": "The VAT of item 1 is not the VAT rate of its price."
+      "message": "The VAT rate of the price of item 1 gives -0.71775, but its VAT is -0.95."
     },
     {
       "code": "amounts_do_not_add_up",
-      "message": "The VAT of the items does not add up to the VAT of the totals."
+      "message": "The VAT of the items adds up to -4.07, but the VAT of the totals is -3.85."
     },
     {
-      "code": "amounts_do_not_add_up",
-      "message": "The total excluding VAT and the VAT do not add up to the total including VAT."
+      "code": "rounding_difference",
+      "message": "The total excluding VAT and the VAT add up to -50.56, but the total including VAT is -50.57."
     }
   ]
 }

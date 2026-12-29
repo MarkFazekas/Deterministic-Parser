@@ -51,7 +51,7 @@ def _find_numbers(row: Row, notation: Notation) -> ItemNumbers | None:
     price, tax, total = amounts
     numbers = ItemNumbers(quantity, price, tax, total)
     # Only the other numbers can tell that "1.125" is not 1125.
-    is_proved = price != 0 and numbers.is_total_right(notation.decimals)
+    is_proved = price != 0 and numbers.is_product(notation.decimals)
     return numbers if is_proved or not can_be_thousands(quantity) else None
 
 
