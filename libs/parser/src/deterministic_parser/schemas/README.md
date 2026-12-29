@@ -231,6 +231,24 @@ terms = flow.take_connected(terms, distance=1.35 * size)
 - a field that goes on at the next page in no case. Give each schema a case with such a text; one without any has to be listed in the test;
 - margins that are too large, as long as the opened page still has more room.
 
+## Missing and repeated pages
+
+Somebody can lose a page of a document, put it in twice or put the pages in another order. Then rows are missing or counted twice, so the result must be incomplete or have a warning. [`test_missing_pages.py`](../../../tests/test_missing_pages.py) does all three with every page of every case, and needs no code for a new schema.
+
+The engine warns with `repeated_page` if two pages have the same text at the same places. The rest is for the schema:
+
+- If the layout prints page numbers, compare them with the pages, and leave a wrong one as a leftover.
+- Warn if the items do not add up to the total.
+- If the layout prints a heading or a label in every document, also above an empty part, warn with `part_missing` if it is not there, as [Exotic India](invoice/exotic_india/v0001/schema.py) does for the addresses at the end.
+
+In a layout without page numbers, some changes cannot be noticed, because no other page shows them:
+
+- The last page is missing, and it has only optional parts, such as terms, bank details, contacts, a footer or the details of the payment.
+- A page is missing that has only lines of one free text, such as a long address.
+- Two pages that have only whole items are swapped. All items are there, but in the wrong order.
+
+The test fails for such a case until it is listed there with its reason. List a change only after you have looked at the pages and found nothing that shows it.
+
 ## Rules
 
 - Never guess. If neither the place nor the wording says for certain what a text is, do not claim it. A leftover is a good answer, and wrong data is not.

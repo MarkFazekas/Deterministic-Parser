@@ -149,7 +149,7 @@ def test_only_invisible_text_is_no_readable_text() -> None:
 
 
 def test_unknown_layout_warns_about_invisible_text() -> None:
-    answer = parse_pdf(make_pdf(SEEN, SEEN + b"3 Tr " + SECRET))
+    answer = parse_pdf(make_pdf(b"", SEEN + b"3 Tr " + SECRET))
 
     assert isinstance(answer, UnknownLayout)
     assert [warning.page for warning in answer.warnings] == [2]

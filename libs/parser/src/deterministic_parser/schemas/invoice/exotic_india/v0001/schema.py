@@ -37,6 +37,10 @@ def read(document: Document) -> None:
     read_totals(document, parts.rows, is_foreign=is_foreign)
     if parts.addresses:
         read_addresses(document, parts.addresses, is_foreign=is_foreign)
+        return
+    # The layout prints their labels in any case, also above an empty address.
+    message = "The addresses below the total are missing, so the last page may be missing."
+    document.warn("part_missing", message, lines[-1].page)
 
 
 SCHEMA = Schema(model=ExoticIndiaData, read=read, labels=LABELS)

@@ -5,7 +5,7 @@ from itertools import repeat
 import pytest
 from checks import parse_as
 from deterministic_parser import SHIPPED_LIBRARY, Complete
-from exotic_india import PLAIN, list_leftovers, read_complete, read_fields, vary
+from exotic_india import PLAIN, list_leftovers, list_warnings, read_complete, read_fields, vary
 from made_web_orders import PAGE_BREAK, MadeItem, MadeOrder, make_order
 
 # On a page that is almost full: the items end near its lower edge.
@@ -111,3 +111,9 @@ def test_other_scale(scale: bytes) -> None:
     answer = parse_as(Complete, make_order(make_long(5), scale), SHIPPED_LIBRARY)
 
     assert answer.data == read_complete(make_long(5)).data
+
+
+def test_missing_last_page_is_a_warning() -> None:
+    order = vary(labels=("", ""), exporter=(), billing=())
+
+    assert list_warnings(order) == ["part_missing"]
