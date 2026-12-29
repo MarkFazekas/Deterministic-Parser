@@ -1,0 +1,49 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "woocommerce",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "BW202700422",
+    "issue_date": "2027-08-15",
+    "currency": "KWD",
+    "total": "64.625",
+    "currency_symbol": "KWD",
+    "seller": "Brightwater Ceramics\n14 Example Street, Third Floor\n00014 Sample City\nSampleland\nVAT: EX000000014",
+    "buyer": "Casey Example\n00200 Test Springs\n200 Sample Avenue",
+    "buyer_tax_number": "EX000000200",
+    "order_number": "20422",
+    "order_date": "2027-08-14",
+    "payment_method": "Cash on delivery at the\ndoor",
+    "items": [
+      {
+        "description": "Glaze Set",
+        "quantity": "2.5",
+        "amount": "18.125"
+      },
+      {
+        "description": "Kiln Rental",
+        "quantity": "1",
+        "amount": "46.500"
+      }
+    ],
+    "subtotal": "64.625",
+    "footer": "How to Pay\nPlease pay within ten days to EX00 0000 0000 0000 0014, BIC TESTGB00\nLarge orders: orders@brightwater.example.com\nWe take back every crate."
+  },
+  "warnings": [
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"VAT: EX000000014\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "VAT: EX000000014"
+    },
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"Large orders: orders@brightwater.example.com\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "Large orders: orders@brightwater.example.com"
+    }
+  ]
+}

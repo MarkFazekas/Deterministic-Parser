@@ -227,3 +227,4 @@ x0
 xobjid
 xobjmap
 thrivecart
+woocommerce

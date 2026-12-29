@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "woocommerce",
+    "version": "0001"
+  },
+  "data": {
+    "total": "0.00",
+    "currency_symbol": "$",
+    "subtotal": "0.00"
+  },
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"$\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 1
+    }
+  ]
+}

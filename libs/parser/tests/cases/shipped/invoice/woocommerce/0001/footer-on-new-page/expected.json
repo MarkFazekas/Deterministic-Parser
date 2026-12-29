@@ -1,0 +1,114 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "woocommerce",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "BW202700426",
+    "issue_date": "2027-08-02",
+    "currency": "HUF",
+    "total": "66375",
+    "currency_symbol": "Ft",
+    "seller": "Brightwater Ceramics\n14 Example Street, Third Floor\n00014 Sample City\nSampleland\nVAT: EX000000014",
+    "buyer": "Casey Example\n00200 Test Springs\n200 Sample Avenue\nSampleland\ncasey@example.com",
+    "buyer_tax_number": "EX000000200",
+    "order_number": "20431",
+    "order_date": "2027-08-01",
+    "payment_method": "Cash on delivery at the\ndoor",
+    "items": [
+      {
+        "description": "Clay Teapot, No. 1",
+        "quantity": "1",
+        "amount": "2150"
+      },
+      {
+        "description": "Linen Apron, No. 2",
+        "quantity": "2",
+        "amount": "2475"
+      },
+      {
+        "description": "Clay Block, No. 3",
+        "quantity": "3",
+        "amount": "2800"
+      },
+      {
+        "description": "Oak Stand, No. 4",
+        "quantity": "1",
+        "amount": "3125"
+      },
+      {
+        "description": "Ash Brush, No. 5",
+        "quantity": "2",
+        "amount": "3450"
+      },
+      {
+        "description": "Glaze Set, No. 6",
+        "quantity": "3",
+        "amount": "3775"
+      },
+      {
+        "description": "Clay Teapot, No. 7",
+        "quantity": "1",
+        "amount": "4100"
+      },
+      {
+        "description": "Linen Apron, No. 8",
+        "quantity": "2",
+        "amount": "4425"
+      },
+      {
+        "description": "Clay Block, No. 9",
+        "quantity": "3",
+        "amount": "4750"
+      },
+      {
+        "description": "Oak Stand, No. 10",
+        "quantity": "1",
+        "amount": "5075"
+      },
+      {
+        "description": "Ash Brush, No. 11",
+        "quantity": "2",
+        "amount": "5400"
+      },
+      {
+        "description": "Glaze Set, No. 12",
+        "quantity": "3",
+        "amount": "5725"
+      },
+      {
+        "description": "Clay Teapot, No. 13",
+        "quantity": "1",
+        "amount": "6050"
+      },
+      {
+        "description": "Linen Apron, No. 14",
+        "quantity": "2",
+        "amount": "6375"
+      },
+      {
+        "description": "Clay Block, No. 15",
+        "quantity": "3",
+        "amount": "6700"
+      }
+    ],
+    "subtotal": "66375",
+    "footer": "How to Pay\nPlease pay within ten days to EX00 0000 0000 0000 0014, BIC TESTGB00\nLarge orders: orders@brightwater.example.com\nWe take back every crate."
+  },
+  "warnings": [
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"VAT: EX000000014\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "VAT: EX000000014"
+    },
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"Large orders: orders@brightwater.example.com\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 2,
+      "text": "Large orders: orders@brightwater.example.com"
+    }
+  ]
+}

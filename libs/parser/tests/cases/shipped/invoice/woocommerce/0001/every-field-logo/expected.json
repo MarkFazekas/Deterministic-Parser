@@ -1,0 +1,54 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "woocommerce",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "BW202700418",
+    "issue_date": "2027-03-22",
+    "currency": "EUR",
+    "total": "1305.40",
+    "currency_symbol": "€",
+    "seller": "Brightwater Ceramics\n14 Example Street, Third Floor\n00014 Sample City\nSampleland\nVAT: EX000000014",
+    "buyer": "Casey Example\nNorthfield Test Industries Inc.\n00200 Test Springs\n200 Sample Avenue, Unit 4\nSampleland\ncasey@northfield.example.com",
+    "buyer_tax_number": "EX000000200",
+    "order_number": "20418",
+    "order_date": "2027-03-21",
+    "payment_method": "Bank transfer",
+    "items": [
+      {
+        "description": "Potter's Wheel, 40 kg",
+        "quantity": "1",
+        "amount": "1249.90"
+      },
+      {
+        "description": "Ash Brush",
+        "quantity": "3",
+        "amount": "55.50"
+      },
+      {
+        "description": "Spare Sponge, a gift from us",
+        "quantity": "1",
+        "amount": "0.00"
+      }
+    ],
+    "subtotal": "1305.40",
+    "footer": "How to Pay\nPlease pay within ten days to EX00 0000 0000 0000 0014, BIC TESTGB00\nLarge orders: orders@brightwater.example.com\nWe take back every crate."
+  },
+  "warnings": [
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"VAT: EX000000014\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "VAT: EX000000014"
+    },
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"Large orders: orders@brightwater.example.com\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "Large orders: orders@brightwater.example.com"
+    }
+  ]
+}
