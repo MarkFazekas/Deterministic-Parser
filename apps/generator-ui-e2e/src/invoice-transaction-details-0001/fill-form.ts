@@ -5,7 +5,12 @@ import { chooseCurrency, fillItems, item, type SampleItem } from '../form-parts'
 /** The part of an input document that the tests type into the form. */
 export interface SampleTransaction extends Readonly<Partial<Record<keyof typeof labels, string>>> {
   readonly currency: string;
-  readonly settings?: { readonly pageName?: string; readonly purchaseTotal?: string; readonly showZeroRows?: boolean };
+  readonly settings?: {
+    readonly design?: string;
+    readonly pageName?: string;
+    readonly purchaseTotal?: string;
+    readonly showZeroRows?: boolean;
+  };
   readonly items?: readonly (SampleItem & { readonly productNumber?: string })[];
   readonly activities?: readonly SampleActivity[];
 }
@@ -62,9 +67,11 @@ export async function fillForm(page: Page, transaction: SampleTransaction): Prom
   await chooseCurrency(page, transaction.currency);
   const {
     pageName = 'Transaction details',
+    design = 'newest',
     purchaseTotal = 'negative',
     showZeroRows = true,
   } = transaction.settings ?? {};
+  await page.getByLabel('Design').selectOption(design);
   await page.getByLabel('Text above the title').selectOption(pageName);
   await page.getByLabel('Second purchase total').selectOption(purchaseTotal);
   await page.getByLabel('Print tax, shipping, handling and insurance of 0').setChecked(showZeroRows);

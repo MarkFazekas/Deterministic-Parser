@@ -87,15 +87,6 @@
       </div>
       <div class="column">
         <gen-input-field hint="Such as “Confirmed”" [label]="labels.addressStatus" [field]="form.addressStatus" />
-        <mat-form-field>
-          <mat-label>{{ labels['settings.addressHeading'] }}</mat-label>
-          <select matNativeControl [formField]="form.settings.addressHeading">
-            @for (choice of headingChoices; track choice.value) {
-            <option [value]="choice.value">{{ choice.name }}</option>
-            }
-          </select>
-          <mat-hint>The oldest original has a plain one</mat-hint>
-        </mat-form-field>
       </div>
     </div>
   </section>
@@ -138,6 +129,20 @@
       [field]="form.discountName"
     />
   </gen-amounts-fields>
+
+  <section class="section" aria-labelledby="look-heading">
+    <h2 id="look-heading" class="heading">Look</h2>
+    <div class="fields">
+      <mat-form-field>
+        <mat-label>{{ labels['settings.design'] }}</mat-label>
+        <select matNativeControl [formField]="form.settings.design">
+          <option value="newest">Newest</option>
+          <option value="earlier">Until 2023</option>
+        </select>
+        <mat-hint>Until 2023, the heading “Shipping address” was not bold and had no line below.</mat-hint>
+      </mat-form-field>
+    </div>
+  </section>
 
   <section class="section" aria-labelledby="open-points-heading">
     <h2 id="open-points-heading" class="heading">Before you send it</h2>

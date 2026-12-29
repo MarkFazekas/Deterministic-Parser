@@ -5,7 +5,7 @@ import { chooseCurrency, fillItems, item, type SampleItem } from '../form-parts'
 /** The part of an input document that the tests type into the form. */
 export interface SampleTransaction extends Readonly<Partial<Record<keyof typeof labels, string>>> {
   readonly currency: string;
-  readonly settings?: { readonly addressHeading: string };
+  readonly settings?: { readonly design: string };
   readonly items?: readonly (SampleItem & { readonly productNumber?: string })[];
 }
 
@@ -49,7 +49,7 @@ export async function fillForm(
     await page.getByLabel(labels[field], { exact: true }).fill(texts[field] ?? '');
   }
   if (settings !== undefined) {
-    await page.getByLabel('Heading of the address').selectOption(settings.addressHeading);
+    await page.getByLabel('Design').selectOption(settings.design);
   }
   await chooseCurrency(page, currency);
   await fillItems(page, items);

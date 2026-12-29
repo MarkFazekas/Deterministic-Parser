@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 from made_transactions import PAGE_BREAK
-from transaction_details import PLAIN, SHORT, is_left, vary
+from transaction_details import FIELDS, PLAIN, SHORT, is_left, read_fields, vary
 
 CARD = "Card and the Processor Response Details"
 
@@ -39,6 +39,21 @@ def test_known_label_in_a_name() -> None:
 @pytest.mark.parametrize("line", ["Number 17 was sent.", "Carrier: Test.", "Sent"])
 def test_data_about_a_parcel(line: str) -> None:
     assert is_left(line, vary(tracking=(line,)))
+
+
+# The earlier design prints it in another font, whose top is nearer to the heading: 21.94 or 22.44 points below it. The
+# font of these pages adds 0.375 to the distance.
+@pytest.mark.parametrize("distance", [21.565, 22.065])
+def test_hint_about_tracking_in_another_font(distance: float) -> None:
+    hint = "The payment is Refunded."
+    near = vary(to_hint=distance)
+
+    assert read_fields(near) == FIELDS
+    assert is_left(hint, replace(near, tracking=(hint,)))
+
+
+def test_hint_about_tracking_too_near_to_its_heading() -> None:
+    assert is_left("Tracking Information", vary(to_hint=21.4))
 
 
 @pytest.mark.parametrize("status", ["of this payment is Verified 7", "of this payment is Paid", "is Verified"])
