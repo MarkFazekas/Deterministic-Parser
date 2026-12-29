@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, NamedTuple
 from deterministic_parser.schemas.invoice.transaction_details.v0001 import blocks, labels
 from deterministic_parser.schemas.invoice.transaction_details.v0001.dates import parse_full_date, parse_time, parse_zone
 from deterministic_parser.schemas.invoice.transaction_details.v0001.grid import STATUS_FORM, USUAL_FORM, are_at_place
-from deterministic_parser.schemas.invoice.transaction_details.v0001.texts import join, read_block, squash
+from deterministic_parser.schemas.invoice.transaction_details.v0001.texts import join, read_typed_text, squash
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping, Sequence
@@ -147,7 +147,7 @@ def _read_note(sheet: Sheet, field: Field, names: Sequence[str]) -> str:
     printed = [field.wording.leave_out(label), *field.lines]
     end = _find_end(printed, set(map(squash, names)))
     note = printed[end:]
-    if not read_block(document, "note", note):
+    if not read_typed_text(document, "note", note):
         return ""
     document.label(label, labels.NOTE)
     for line in printed[:end]:

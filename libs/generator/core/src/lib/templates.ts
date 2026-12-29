@@ -2,6 +2,7 @@ import { digistore240001 } from '@generator/invoice-digistore24-0001-model';
 import { elopage0001 } from '@generator/invoice-elopage-0001-model';
 import { exoticIndia0001 } from '@generator/invoice-exotic-india-0001-model';
 import { hotmart0001 } from '@generator/invoice-hotmart-0001-model';
+import { linkedin0001 } from '@generator/invoice-linkedin-0001-model';
 import { purchaseConfirmed0001 } from '@generator/invoice-purchase-confirmed-0001-model';
 import { shiftNetwork0001 } from '@generator/invoice-shift-network-0001-model';
 import { stripe0001 } from '@generator/invoice-stripe-0001-model';
@@ -11,6 +12,7 @@ import { teachable0001 } from '@generator/invoice-teachable-0001-model';
 import { termsAndNotes0001 } from '@generator/invoice-terms-and-notes-0001-model';
 import { thrivecart0001 } from '@generator/invoice-thrivecart-0001-model';
 import { transactionDetails0001 } from '@generator/invoice-transaction-details-0001-model';
+import { transactionDetails0002 } from '@generator/invoice-transaction-details-0002-model';
 import { wiseClassic0001 } from '@generator/invoice-wise-classic-0001-model';
 import { wiseWeb0001 } from '@generator/invoice-wise-web-0001-model';
 import { woocommerce0001 } from '@generator/invoice-woocommerce-0001-model';
@@ -23,6 +25,7 @@ export const templates: readonly Template[] = [
   elopage0001,
   exoticIndia0001,
   hotmart0001,
+  linkedin0001,
   purchaseConfirmed0001,
   shiftNetwork0001,
   stripe0001,
@@ -32,6 +35,7 @@ export const templates: readonly Template[] = [
   termsAndNotes0001,
   thrivecart0001,
   transactionDetails0001,
+  transactionDetails0002,
   wiseClassic0001,
   wiseWeb0001,
   woocommerce0001,

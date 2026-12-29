@@ -1,0 +1,28 @@
+{
+  "template": "invoice/linkedin/0001",
+  "currency": "KWD",
+  "sellerName": "Brightwater Professional Networks and Learning Services Holding Company Limited",
+  "sellerAddress": "Building B, Floor 12, 14 Example Street, Northern Quarter, Sample City, 00014, Sampleland",
+  "sellerTaxId": "EX000000014",
+  "effectiveDate": "2027-08-02",
+  "transactionId": "P0000020421",
+  "invoiceNumber": "400000020421",
+  "customerEmail": "alexandra.featherstone.accounts.payable@northfield.example.com",
+  "transactionDate": "2027-08-09",
+  "billingFrequency": "Half-yearly",
+  "paymentMethod": "AMEX ****0000",
+  "customerName": "Alexandra Featherstone-Example of Test Springs",
+  "customerLocation": "00200, Federated Islands of Exampleland",
+  "customerTaxId": "EX000000200",
+  "customerDetails": "Northfield Test Industries and Sample Trading Company Inc. Accounts Payable Department, Building C, 200 Sample Avenue 00200 Test Springs, Federated Islands of Exampleland EX000000200",
+  "items": [
+    {
+      "description": "Design Library for agencies with unlimited downloads, fonts, patterns and print templates\nAugust 2, 2027 to February 1, 2028",
+      "unitCost": "21.375",
+      "quantity": "12"
+    }
+  ],
+  "discountDescription": "Discount for new teams that order ten or more seats at once, 25% off the list price",
+  "discount": "64.125",
+  "helpNote": "Something looks wrong? Write to [accounts@brightwater.example.com] and name the number of this invoice."
+}

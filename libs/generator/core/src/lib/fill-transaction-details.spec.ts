@@ -113,3 +113,50 @@ it('prints every label and value of a Transaction Details document in reading or
     'Spring course',
   ]);
 });
+
+it('prints the older version in the same order, without the parts that only the newer one has', () => {
+  const document = {
+    template: 'invoice/transaction-details/0002',
+    currency: 'USD',
+    title: 'Payment sent to Brightwater Art School',
+    transactionId: '00EXAMPLE00000001',
+    invoiceId: 'WEB-20417',
+    billingAddress: '200 Sample Avenue',
+    trackingNote: 'Add a tracking number.',
+    items: [{ productNumber: '20417', description: 'Course', unitCost: '32', quantity: '2' }],
+    sellerName: 'Brightwater Art School',
+    sellerWebsite: 'https://example.com',
+    receiverStatus: 'Verified',
+    helpNote: 'Visit the Help Desk.',
+    helpLink: 'Help Desk',
+  };
+
+  const lines = fillLines(document);
+
+  expect(lines.slice(0, 13)).toStrictEqual([
+    'Transaction details',
+    'Payment sent to Brightwater Art School',
+    'Transaction ID',
+    '00EXAMPLE00000001',
+    'Gross amount',
+    '-$64,00 USD',
+    'Invoice ID',
+    'WEB-20417',
+    'Billing address',
+    '200 Sample Avenue',
+    'Tracking Information',
+    'Add a tracking number.',
+    'Order details',
+  ]);
+  expect(lines.slice(-9)).toStrictEqual([
+    'Customer details',
+    'Contact information',
+    'Brightwater Art School',
+    'https://example.com',
+    'The receiver of this payment is Verified',
+    'Need help?',
+    'Visit the',
+    'Help Desk',
+    '.',
+  ]);
+});

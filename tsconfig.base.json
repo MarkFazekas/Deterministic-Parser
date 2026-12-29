@@ -45,6 +45,8 @@
       ],
       "@generator/invoice-hotmart-0001-model": ["./libs/generator/templates/invoice/hotmart/0001/model/src/index.ts"],
       "@generator/invoice-hotmart-0001-page": ["./libs/generator/templates/invoice/hotmart/0001/page/src/index.ts"],
+      "@generator/invoice-linkedin-0001-model": ["./libs/generator/templates/invoice/linkedin/0001/model/src/index.ts"],
+      "@generator/invoice-linkedin-0001-page": ["./libs/generator/templates/invoice/linkedin/0001/page/src/index.ts"],
       "@generator/invoice-purchase-confirmed-0001-model": [
         "./libs/generator/templates/invoice/purchase-confirmed/0001/model/src/index.ts"
       ],
@@ -86,6 +88,18 @@
       ],
       "@generator/invoice-transaction-details-0001-page": [
         "./libs/generator/templates/invoice/transaction-details/0001/page/src/index.ts"
+      ],
+      "@generator/invoice-transaction-details-0002-model": [
+        "./libs/generator/templates/invoice/transaction-details/0002/model/src/index.ts"
+      ],
+      "@generator/invoice-transaction-details-0002-page": [
+        "./libs/generator/templates/invoice/transaction-details/0002/page/src/index.ts"
+      ],
+      "@generator/invoice-transaction-details-model": [
+        "./libs/generator/templates/invoice/transaction-details/common/model/src/index.ts"
+      ],
+      "@generator/invoice-transaction-details-page": [
+        "./libs/generator/templates/invoice/transaction-details/common/page/src/index.ts"
       ],
       "@generator/invoice-wise-classic-0001-banner/wise-logo.svg": [
         "./libs/generator/templates/invoice/wise-classic/0001/model/src/banner/wise-logo.svg",

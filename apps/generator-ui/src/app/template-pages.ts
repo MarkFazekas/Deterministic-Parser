@@ -49,6 +49,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-shift-network-0001-page');
     return library.shiftNetworkForm;
   },
+  'invoice/linkedin/0001': async () => {
+    const library = await import('@generator/invoice-linkedin-0001-page');
+    return library.linkedinForm;
+  },
   'invoice/purchase-confirmed/0001': async () => {
     const library = await import('@generator/invoice-purchase-confirmed-0001-page');
     return library.purchaseConfirmedForm;
@@ -64,6 +68,10 @@ export const templatePages: TemplatePages = {
   'invoice/transaction-details/0001': async () => {
     const library = await import('@generator/invoice-transaction-details-0001-page');
     return library.transactionDetailsForm;
+  },
+  'invoice/transaction-details/0002': async () => {
+    const library = await import('@generator/invoice-transaction-details-0002-page');
+    return library.transactionDetails0002Form;
   },
   'invoice/woocommerce/0001': async () => {
     const library = await import('@generator/invoice-woocommerce-0001-page');

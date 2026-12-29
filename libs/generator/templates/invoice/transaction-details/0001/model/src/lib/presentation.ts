@@ -1,18 +1,19 @@
+import {
+  calculateAmounts,
+  formatMoney,
+  formatPlainMoney,
+  formatShortDate,
+  isBlank,
+  labelTransactionId,
+  listTexts,
+  presentItems,
+  type PrintedItem,
+  printTransactionDate,
+} from '@generator/invoice-transaction-details-model';
 import type { Presentation } from '@generator/shared';
-import { formatNumber } from '@generator/shared/model';
 import Big from 'big.js';
 
-import { calculateAmounts } from './calculation';
-import { formatMoney, formatPlainMoney, useComma } from './currency';
-import { formatLongDate, formatShortDate, formatTime } from './format';
 import type { TransactionInput } from './input';
-
-/** An item with its numbers as they are printed. */
-interface PrintedItem {
-  readonly unitCost: string;
-  readonly quantity: string;
-  readonly amount: string;
-}
 
 /** A step of the payment with its amounts as they are printed. */
 interface PrintedActivity {
@@ -74,28 +75,16 @@ export function presentTransaction(input: TransactionInput): Presentation {
         details,
         ...amounts.activities[index],
       })),
-      items: input.items.map(({ productNumber, description }, index) => ({
-        productNumber: isBlank(productNumber) ? '-' : `Item # ${productNumber}`,
-        description,
-        ...amounts.items[index],
-      })),
       contactLines: listTexts(input.sellerName, input.sellerWebsite, input.sellerEmail, input.sellerPhone),
     },
   };
 }
 
 /** Formats the dates. */
-export function presentDates({
-  transactionDate,
-  transactionTime,
-  timeZone,
-  activities,
-}: TransactionInput): PrintedDates {
-  const day = formatLongDate(transactionDate);
-  const time = formatTime(transactionTime);
+export function presentDates(input: TransactionInput): PrintedDates {
   return {
-    transactionDate: listTexts(day, day === '' || time === '' ? time : `at ${time}`, timeZone).join(' '),
-    activities: activities.map(({ date }) => formatShortDate(date)),
+    transactionDate: printTransactionDate(input),
+    activities: input.activities.map(({ date }) => formatShortDate(date)),
   };
 }
 
@@ -106,11 +95,7 @@ export function presentAmounts(input: TransactionInput): PrintedAmounts {
   const print = (amount: Big): string => formatMoney(amount, currency);
   const printPaid = (amount: Big | string): string => print(new Big(amount).neg());
   return {
-    items: input.items.map(({ unitCost, quantity }, index) => ({
-      unitCost: print(new Big(unitCost)),
-      quantity: useComma(formatNumber(new Big(quantity))),
-      amount: print(items[index] ?? new Big(0)),
-    })),
+    items: presentItems(input.items, items, currency),
     activities: input.activities.map(({ grossAmount, feeAmount }) => ({
       grossAmount: printPaid(grossAmount),
       feeAmount: printPaid(feeAmount),
@@ -163,11 +148,7 @@ function listDetails(input: TransactionInput, date: string, gross: string): Deta
   const fields: Detail[] = [
     { label: 'Date', value: date, kind: 'text' },
     { label: 'Transaction type', value: input.transactionType, kind: 'text' },
-    {
-      label: isBlank(input.invoiceId) ? 'Invoice ID' : 'Transaction ID',
-      value: input.transactionId,
-      kind: 'text',
-    },
+    { label: labelTransactionId(input.invoiceId), value: input.transactionId, kind: 'text' },
     { label: 'Transaction status', value: input.transactionStatus, kind: 'status' },
     { label: 'Invoice ID', value: input.invoiceId, kind: 'text' },
     { label: 'Billing Agreement ID', value: input.billingAgreementId, kind: 'text' },
@@ -177,12 +158,4 @@ function listDetails(input: TransactionInput, date: string, gross: string): Deta
   return fields
     .filter(({ value }) => !isBlank(value))
     .toSpliced(fieldsBeforeAmount, 0, { label: 'Gross amount', value: gross, kind: 'amount' });
-}
-
-function listTexts(...texts: readonly string[]): string[] {
-  return texts.filter((text) => !isBlank(text));
-}
-
-function isBlank(text: string): boolean {
-  return text.trim() === '';
 }

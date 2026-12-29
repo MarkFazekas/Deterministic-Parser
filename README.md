@@ -36,6 +36,7 @@ The command prints the result as JSON. The schema library reads these layouts, a
 - Invoice / Shift Network
 - Invoice / Stripe
 - Invoice / Teachable
+- Invoice / Terms and Notes
 - Invoice / ThriveCart
 - Invoice / Transaction Details
 - Invoice / Wise Classic
@@ -276,6 +277,10 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 
 `invoice/shift-network/0001` copies the invoice that The Shift Network sends by e-mail for its online courses, on A4. The seller is a field like the client. A discount is an item with a negative `unitCost`, and a sales tax is an item of its own, as in the original. `payments` lists what has been paid; the balance is calculated. The only setting is `rounding`, as in Wise Classic. [Standard](libs/generator/templates/invoice/shift-network/0001/samples/standard/input.json) is an example.
 
+### LinkedIn
+
+`invoice/linkedin/0001` copies the tax invoice that LinkedIn makes for a paid subscription, on US Letter. The issuer is a field like the buyer, so the samples use an invented one. Every page repeats the heading and the address of the issuer, and the notes have a page of their own. The invoice is paid: its payment is the total, and its balance is 0. `discount` prints as the last row of the items. `renewalNote` and `helpNote` print on the last page, where text in square brackets looks like a link. Without a `taxRate` the VAT is 0%, and a note about the reverse charge is printed. Every currency has its code before the amount, as in "EUR64.00". It has no settings. [Standard](libs/generator/templates/invoice/linkedin/0001/samples/standard/input.json) is an example.
+
 ### Purchase Confirmed
 
 `invoice/purchase-confirmed/0001` copies the receipt "Your purchase is confirmed" that the buyer of an online course gets by email, on A4. The originals do not name the software behind it. The seller is a field, so any company can use it. A receipt has one `productName` with a `price`. The discount of a coupon is an amount (`discount`) or a percentage (`discountRate`), and a `taxRate` adds a line for the tax. It has no settings. [Standard](libs/generator/templates/invoice/purchase-confirmed/0001/samples/standard/input.json) is an example.
@@ -291,6 +296,8 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 ### Transaction Details
 
 `invoice/transaction-details/0001` copies the page on which a payment provider shows the buyer one payment, as a browser prints it on A4. The name and the texts of the provider are fields, and so is the seller, so the samples use invented ones. It covers payments that were sent, not refunds. All amounts are written without a sign; those that were paid print with a minus, and with a comma before the decimals. A payment without `items` has an `amount`, and `paidFor` says what it was for. The settings are `pageName`, `purchaseTotal` and `showZeroRows`; `schema` describes them. [Standard](libs/generator/templates/invoice/transaction-details/0001/samples/standard/input.json) is an example.
+
+`invoice/transaction-details/0002` is the design before that, in Arial and with boxed tables. It has the fields that its originals show, so it has no steps, no payment without `items`, no memo and no settings. A `sellerWebsite` underlines itself and the name of the seller like links, and `helpLink` names the words of `helpNote` that are underlined. [Standard](libs/generator/templates/invoice/transaction-details/0002/samples/standard/input.json) is an example.
 
 ### WooCommerce
 
