@@ -1,14 +1,13 @@
-"""Reads the sections that have only one small text: the address, the hint about tracking numbers and the memo."""
+"""Reads the sections that have only one text: the address and the hint about tracking numbers."""
 
 import re
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.free_text import read_free_text
-from deterministic_parser.schemas.invoice.transaction_details.v0001 import blocks, labels
-from deterministic_parser.schemas.invoice.transaction_details.v0001.texts import read_typed_text
+from deterministic_parser.schemas.invoice.transaction_details import blocks, labels
 
 if TYPE_CHECKING:
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.parts import Section, Sheet
+    from deterministic_parser.schemas.invoice.transaction_details.parts import Section, Sheet
 
 # What the payment provider says about the address, below its last line.
 ADDRESS_STATES = frozenset(("Confirmed", "Unconfirmed"))
@@ -20,7 +19,7 @@ SENTENCE = re.compile(r"[^0-9:]+[.]")
 
 def read_address(sheet: Sheet, section: Section) -> None:
     """Reads the address, and whether it is confirmed."""
-    if not blocks.is_between(sheet.frame, *section):
+    if not blocks.is_between(sheet.frame, section):
         return
     lines = list(section.lines)
     states = []
@@ -36,16 +35,11 @@ def read_address(sheet: Sheet, section: Section) -> None:
 def read_tracking(sheet: Sheet, section: Section) -> None:
     """Reads the hint of the provider that a tracking number can be added. A number itself stays a leftover."""
     text = "\n".join(line.text for line in section.lines)
-    is_whole = blocks.is_between(sheet.frame, *section)
+    frame, form = sheet.frame, sheet.frame.design.tracking
+    is_whole = blocks.is_between(frame, section, form)
     if not is_whole or not SENTENCE.fullmatch(text):
         return
-    if blocks.are_full(sheet.frame, section.lines, sheet.frame.width):
+    width = frame.width - form.indent - form.space
+    if blocks.are_full(frame, section.lines, width):
         sheet.document.label(section.heading, labels.TRACKING)
         sheet.document.variable_text("tracking", *section.lines)
-
-
-def read_memo(sheet: Sheet, section: Section) -> None:
-    """Reads the memo, which is the end of the page."""
-    is_whole = blocks.is_between(sheet.frame, *section)
-    if is_whole and read_typed_text(sheet.document, "memo", section.lines):
-        sheet.document.label(section.heading, labels.MEMO)

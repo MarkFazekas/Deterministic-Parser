@@ -5,28 +5,19 @@ from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.free_text import read_free_text
-from deterministic_parser.schemas.invoice.transaction_details.v0001 import blocks, labels
-from deterministic_parser.schemas.invoice.transaction_details.v0001.contacts import is_contact
-from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import (
-    ABOVE_HEADING,
-    BELOW_HEADING,
-    SMALL_SIZE,
-)
-from deterministic_parser.schemas.invoice.transaction_details.v0001.texts import has_label
+from deterministic_parser.schemas.invoice.transaction_details import blocks, labels
+from deterministic_parser.schemas.invoice.transaction_details.contacts import is_contact
+from deterministic_parser.schemas.invoice.transaction_details.texts import has_label
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import Frame, Lines, Range
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.parts import Section, Sheet
+    from deterministic_parser.schemas.invoice.transaction_details.design import Range
+    from deterministic_parser.schemas.invoice.transaction_details.frame import Frame, Lines
+    from deterministic_parser.schemas.invoice.transaction_details.parts import Section, Sheet
 
 # All lengths are in points at the usual scale, from the top of one line to that of the next one.
 TO_STATUS = (9.5, 12.8)
-TO_HELP = (18, 23)
-BELOW_HELP = (22, 27.5)
-HELP_INDENT = 8.5
 FIRST_HELP_LINE = (11.2, 14.5)
-# The box with the help ends before the right edge of the page.
-HELP_MARGIN = 18
 # The label and the name.
 LEAST_LINES = 2
 VERIFIED = re.compile("(?:[A-Z][A-Za-z-]* - )?(?:Unverified|Verified)")
@@ -39,12 +30,12 @@ class _Next(NamedTuple):
     distances: Range
 
 
-def find_receiver(section: Section | None) -> str:
+def find_receiver(frame: Frame, section: Section | None) -> str:
     """Returns the name of the receiver before it is read, because the label of the note has it too."""
-    lines = section.lines if section else ()
     # The first line is the label.
-    names = [line.text for line in lines[1:2]]
-    return "".join(names)
+    lines = section.lines[1:] if section else ()
+    count = _count_name_lines(frame, lines)
+    return "\n".join(line.text for line in lines[:count])
 
 
 def read_customer(sheet: Sheet, section: Section) -> None:
@@ -53,10 +44,10 @@ def read_customer(sheet: Sheet, section: Section) -> None:
     start = _find_help(frame, section.lines)
     lines = list(section.lines[:start])
     help_lines = section.lines[start:]
-    below = _Next(section.below, ABOVE_HEADING)
+    below = _Next(section.below, frame.design.text.end)
     if help_lines:
         _read_help(sheet, help_lines, section.below)
-        below = _Next(help_lines[0], TO_HELP)
+        below = _Next(help_lines[0], frame.design.help_box.above)
     if lines and lines[-1].find_words(labels.RECEIVER_STATUS):
         status = lines.pop()
         _read_status(sheet, status, below)
@@ -67,7 +58,7 @@ def read_customer(sheet: Sheet, section: Section) -> None:
 
 def _find_help(frame: Frame, lines: Lines) -> int:
     """Returns the number of the first line that starts where the box has its label, or of the end."""
-    indent = frame.left + HELP_INDENT * frame.unit
+    indent = frame.left + frame.design.help_box.indent * frame.unit
     for number, line in enumerate(lines):
         if frame.is_near(line.left, indent):
             return number
@@ -77,14 +68,15 @@ def _find_help(frame: Frame, lines: Lines) -> int:
 def _read_help(sheet: Sheet, lines: Lines, below: Text | None) -> None:
     """Reads the text in the box, whose lines start behind the label."""
     first, *others = lines
+    frame, form = sheet.frame, sheet.frame.design.help_box
     label = first.find_words(labels.HELP)
-    if label is None or not sheet.frame.is_text(first, SMALL_SIZE):
+    if label is None or not frame.is_text(first, form.size):
         return
     texts = [first.leave_out(label), *others]
     if not all(texts) or texts[0].left < label.right:
         return
-    is_closed = sheet.frame.precedes(lines[-1], below, BELOW_HELP)
-    if is_closed and _is_help(sheet.frame, texts):
+    is_closed = frame.precedes(lines[-1], below, form.end)
+    if is_closed and _is_help(frame, texts):
         sheet.document.label(label, labels.HELP)
         sheet.document.variable_text("help", *texts)
 
@@ -92,8 +84,9 @@ def _read_help(sheet: Sheet, lines: Lines, below: Text | None) -> None:
 def _is_help(frame: Frame, texts: Lines) -> bool:
     """Tells whether the texts behind the label are one, which fills the width of the box."""
     left = texts[0].left
-    width = (frame.right - left) / frame.unit - HELP_MARGIN
-    are_lines = frame.are_texts(texts, SMALL_SIZE, left)
+    form = frame.design.help_box
+    width = (frame.right - left) / frame.unit - form.space
+    are_lines = frame.are_texts(texts, form.size, left)
     if not are_lines or any(map(has_label, texts)):
         return False
     first, *others = texts
@@ -105,22 +98,34 @@ def _is_help(frame: Frame, texts: Lines) -> bool:
 
 def _read_status(sheet: Sheet, line: Text, below: _Next) -> None:
     """Reads what the payment provider says about the receiver."""
+    frame = sheet.frame
     found = sheet.document.split_label(line, labels.RECEIVER_STATUS)
-    is_line = sheet.frame.is_line(line, SMALL_SIZE)
+    is_line = frame.is_line(line, frame.design.text.size)
     if found is None or not found.rest or not is_line:
         return
-    is_closed = sheet.frame.precedes(line, *below)
+    is_closed = frame.precedes(line, *below)
     if is_closed and VERIFIED.fullmatch(found.rest.text):
         sheet.document.label(found.wording, labels.RECEIVER_STATUS)
         sheet.document.data.read("receiver_status", found.rest)
+
+
+def _count_name_lines(frame: Frame, lines: Lines) -> int:
+    """Counts the lines of a name. It takes another one only if the one before is full."""
+    for number, (before, line) in enumerate(pairwise(lines), start=1):
+        is_full = blocks.is_full(frame, before, line, frame.width)
+        if is_contact(line.text) or not is_full:
+            return number
+    return len(lines)
 
 
 def _is_receiver(frame: Frame, heading: Text, lines: Lines, below: _Next) -> bool:
     """Tells whether a label, a name and maybe some contacts fill the space between two parts."""
     if len(lines) < LEAST_LINES or not blocks.is_block(frame, lines):
         return False
-    is_near = frame.precedes(heading, lines[0], BELOW_HEADING)
-    contacts = pairwise(lines[1:])
+    is_near = frame.precedes(heading, lines[0], frame.design.text.first)
+    # The last line of the name stands at this place, because the label is the first line.
+    place = _count_name_lines(frame, lines[1:])
+    contacts = pairwise(lines[place:])
     are_contacts = all(_is_contact(frame, *pair) for pair in contacts)
     return is_near and are_contacts and frame.precedes(lines[-1], *below)
 
@@ -134,10 +139,12 @@ def _is_contact(frame: Frame, before: Text, line: Text) -> bool:
 
 
 def _read_receiver(sheet: Sheet, heading: Text, lines: Lines) -> None:
-    label, name, *contacts = lines
+    label, *others = lines
+    count = _count_name_lines(sheet.frame, others)
+    name, contacts = others[:count], others[count:]
     if not labels.CONTACT.is_known(label.text):
         return
-    if read_free_text(sheet.document, "receiver", [name], clear=labels.CLEAR_LABELS):
+    if read_free_text(sheet.document, "receiver", name, clear=labels.CLEAR_LABELS):
         sheet.document.label(heading, labels.CUSTOMER)
         sheet.document.label(label, labels.CONTACT)
         sheet.document.data.read("receiver_contact", *contacts)

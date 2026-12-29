@@ -2,26 +2,17 @@
 
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.transaction_details.v0001 import blocks, cells, labels
-from deterministic_parser.schemas.invoice.transaction_details.v0001.amounts import AMOUNT
-from deterministic_parser.schemas.invoice.transaction_details.v0001.dates import parse_short_date
-from deterministic_parser.schemas.invoice.transaction_details.v0001.texts import has_label
+from deterministic_parser.schemas.invoice.transaction_details import blocks, cells, labels
+from deterministic_parser.schemas.invoice.transaction_details.amounts import AMOUNT
+from deterministic_parser.schemas.invoice.transaction_details.dates import parse_short_date
+from deterministic_parser.schemas.invoice.transaction_details.sums import ActivityRow
+from deterministic_parser.schemas.invoice.transaction_details.texts import has_label
 
 if TYPE_CHECKING:
-    from decimal import Decimal
-
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.amounts import Currency
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import Lines
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.parts import Section, Sheet
-
-
-class ActivityRow(NamedTuple):
-    """The amounts of a row."""
-
-    gross: Decimal
-    fee: Decimal
-    net: Decimal
+    from deterministic_parser.schemas.invoice.transaction_details.amounts import Currency
+    from deterministic_parser.schemas.invoice.transaction_details.frame import Lines
+    from deterministic_parser.schemas.invoice.transaction_details.parts import Section, Sheet
 
 
 class _Edges(NamedTuple):

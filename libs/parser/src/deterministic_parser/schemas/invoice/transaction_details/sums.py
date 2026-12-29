@@ -6,13 +6,39 @@ from typing import TYPE_CHECKING, NamedTuple
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping, Sequence
 
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.activities import ActivityRow
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.order import Order, OrderRow
+    from deterministic_parser.schema import Document
+
 
 ZERO = Decimal(0)
 HALF = Decimal("0.5")
 # The rows between the purchase and the gross amount. What was paid is negative, so the discount is positive.
 PARTS = ("sales_tax", "shipping_amount", "handling_amount", "insurance_amount", "discount")
+
+
+class ActivityRow(NamedTuple):
+    """The amounts of a row of the activity."""
+
+    gross: Decimal
+    fee: Decimal
+    net: Decimal
+
+
+class OrderRow(NamedTuple):
+    """The amounts of an item."""
+
+    quantity: Decimal
+    price: Decimal
+    subtotal: Decimal
+
+
+class Order(NamedTuple):
+    """The items and their total."""
+
+    rows: Sequence[OrderRow]
+    total: Decimal | None
+
+
+NO_ORDER = Order((), None)
 
 
 class Amounts(NamedTuple):
@@ -26,8 +52,13 @@ class Amounts(NamedTuple):
     details: Mapping[str, Decimal]
 
 
-def find_mistakes(amounts: Amounts) -> Iterator[str]:
-    """Describes what does not agree."""
+def warn_about_mistakes(document: Document, amounts: Amounts) -> None:
+    """Warns about everything that does not agree."""
+    for mistake in _find_mistakes(amounts):
+        document.warn("amounts_do_not_add_up", mistake)
+
+
+def _find_mistakes(amounts: Amounts) -> Iterator[str]:
     yield from _check_activities(amounts)
     yield from _check_order(amounts)
     yield from _check_details(amounts)

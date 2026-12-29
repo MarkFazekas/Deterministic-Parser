@@ -3,37 +3,22 @@
 import re
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.transaction_details.v0001 import blocks, cells, labels
-from deterministic_parser.schemas.invoice.transaction_details.v0001.amounts import AMOUNT, parse_quantity
-from deterministic_parser.schemas.invoice.transaction_details.v0001.sums import is_product
+from deterministic_parser.schemas.invoice.transaction_details import blocks, cells, labels
+from deterministic_parser.schemas.invoice.transaction_details.amounts import AMOUNT, parse_quantity
+from deterministic_parser.schemas.invoice.transaction_details.sums import Order, OrderRow, is_product
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.amounts import Currency
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import Lines
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.parts import Section, Sheet
+    from deterministic_parser.schemas.invoice.transaction_details.amounts import Currency
+    from deterministic_parser.schemas.invoice.transaction_details.frame import Lines
+    from deterministic_parser.schemas.invoice.transaction_details.parts import Section, Sheet
 
 # What stands in front of the number of an item, and instead of it.
 ITEM_MARK = "Item #"
 NO_ITEM_ID = "-"
 ITEM_ID = re.compile(r"(?=.*[0-9])\S+")
-
-
-class OrderRow(NamedTuple):
-    """The amounts of an item."""
-
-    quantity: Decimal
-    price: Decimal
-    subtotal: Decimal
-
-
-class Order(NamedTuple):
-    """What the sums need."""
-
-    rows: list[OrderRow]
-    total: Decimal | None
 
 
 class _Edges(NamedTuple):
@@ -107,7 +92,7 @@ class _OrderReader:
         if last is None or not labels.PURCHASE_TOTAL.is_known(last.text):
             return None
         label, name, printed = page.pop()
-        is_label = cells.is_cell(self._frame, [label], self._frame.left)
+        is_label = cells.is_cell(self._frame, [label], self._frame.table.left)
         is_amount = cells.is_amount(self._frame, printed, self._edges.subtotal)
         if name or not is_label or not is_amount:
             return None
