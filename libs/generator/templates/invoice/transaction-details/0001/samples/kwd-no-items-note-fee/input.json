@@ -1,0 +1,25 @@
+{
+  "template": "invoice/transaction-details/0001",
+  "currency": "KWD",
+  "settings": {
+    "pageName": "Invoice"
+  },
+  "providerName": "Example Pay",
+  "title": "Invoice from Brightwater Art School",
+  "transactionDate": "2027-10-04",
+  "transactionTime": "09:08:07",
+  "timeZone": "PDT",
+  "transactionType": "Goods and Services",
+  "transactionId": "00EXAMPLE00000003",
+  "transactionStatus": "Completed",
+  "note": "Art lessons",
+  "billingAddress": "Northfield Test Industries Inc. EX000000200\nTest Springs\n200 Sample Avenue\n00000\nEXAMPLELAND",
+  "amount": "1435.275",
+  "paidFor": "Art lessons",
+  "fee": "2.125",
+  "sellerName": "Brightwater Art School",
+  "sellerEmail": "hello@brightwater.example.com",
+  "sellerPhone": "+1 555 0100",
+  "receiverStatus": "Non-US - Unverified",
+  "helpNote": "Ask Example Pay about this payment on its help page, or report a problem with the seller."
+}

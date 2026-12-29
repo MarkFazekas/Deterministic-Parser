@@ -15,6 +15,7 @@ it('lists every template version', () => {
     { documentType: 'invoice', name: 'stripe', version: '0003' },
     { documentType: 'invoice', name: 'teachable', version: '0001' },
     { documentType: 'invoice', name: 'thrivecart', version: '0001' },
+    { documentType: 'invoice', name: 'transaction-details', version: '0001' },
     { documentType: 'invoice', name: 'wise-classic', version: '0001' },
     { documentType: 'invoice', name: 'wise-web', version: '0001' },
     { documentType: 'transaction-statement', name: 'card-payment', version: '0001' },

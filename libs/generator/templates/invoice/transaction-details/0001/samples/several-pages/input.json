@@ -1,0 +1,434 @@
+{
+  "template": "invoice/transaction-details/0001",
+  "currency": "USD",
+  "providerName": "Example Pay",
+  "title": "Payment sent to Brightwater Art School",
+  "transactionDate": "2027-05-02",
+  "transactionTime": "14:05:09",
+  "timeZone": "PST",
+  "transactionType": "Checkout",
+  "transactionId": "00EXAMPLE00000006",
+  "transactionStatus": "Completed",
+  "invoiceId": "WEB-20433",
+  "billingAddress": "Northfield Test Industries Inc. EX000000200\nTest Springs\n200 Sample Avenue\n00000\nEXAMPLELAND",
+  "addressStatus": "Confirmed",
+  "trackingNote": "Add a tracking number for each parcel, so that both sides can follow it on the way.",
+  "items": [
+    {
+      "description": "Watercolour paper, cold pressed",
+      "unitCost": "3.15",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "40107",
+      "description": "Sketchbook with a hard cover",
+      "unitCost": "40.46",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "40114",
+      "description": "Set of soft pastels in a wooden box, with a sheet of paper that explains how to blend them",
+      "unitCost": "36.77",
+      "quantity": "3"
+    },
+    {
+      "description": "Charcoal sticks",
+      "unitCost": "32.28",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "40128",
+      "description": "Palette knife",
+      "unitCost": "28.59",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "40135",
+      "description": "Gouache, titanium white",
+      "unitCost": "24.90",
+      "quantity": "2"
+    },
+    {
+      "description": "Kneaded eraser",
+      "unitCost": "20.41",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "40149",
+      "description": "Fixative spray for drawings in pencil, chalk, charcoal and pastel",
+      "unitCost": "16.72",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "40156",
+      "description": "Watercolour paper, cold pressed",
+      "unitCost": "12.23",
+      "quantity": "1"
+    },
+    {
+      "description": "Sketchbook with a hard cover",
+      "unitCost": "8.54",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "40170",
+      "description": "Set of soft pastels in a wooden box, with a sheet of paper that explains how to blend them",
+      "unitCost": "4.85",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "40177",
+      "description": "Charcoal sticks",
+      "unitCost": "41.36",
+      "quantity": "4"
+    },
+    {
+      "description": "Palette knife",
+      "unitCost": "37.67",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "40191",
+      "description": "Gouache, titanium white",
+      "unitCost": "33.18",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "40198",
+      "description": "Kneaded eraser",
+      "unitCost": "29.49",
+      "quantity": "3"
+    },
+    {
+      "description": "Fixative spray for drawings in pencil, chalk, charcoal and pastel",
+      "unitCost": "25.80",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "40212",
+      "description": "Watercolour paper, cold pressed",
+      "unitCost": "21.31",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "40219",
+      "description": "Sketchbook with a hard cover",
+      "unitCost": "17.62",
+      "quantity": "2"
+    },
+    {
+      "description": "Set of soft pastels in a wooden box, with a sheet of paper that explains how to blend them",
+      "unitCost": "13.93",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "40233",
+      "description": "Charcoal sticks",
+      "unitCost": "9.44",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "40240",
+      "description": "Palette knife",
+      "unitCost": "5.75",
+      "quantity": "1"
+    },
+    {
+      "description": "Gouache, titanium white",
+      "unitCost": "42.26",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "40254",
+      "description": "Kneaded eraser",
+      "unitCost": "38.57",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "40261",
+      "description": "Fixative spray for drawings in pencil, chalk, charcoal and pastel",
+      "unitCost": "34.88",
+      "quantity": "4"
+    },
+    {
+      "description": "Watercolour paper, cold pressed",
+      "unitCost": "30.39",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "40275",
+      "description": "Sketchbook with a hard cover",
+      "unitCost": "26.70",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "40282",
+      "description": "Set of soft pastels in a wooden box, with a sheet of paper that explains how to blend them",
+      "unitCost": "22.21",
+      "quantity": "3"
+    },
+    {
+      "description": "Charcoal sticks",
+      "unitCost": "18.52",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "40296",
+      "description": "Palette knife",
+      "unitCost": "14.83",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "40303",
+      "description": "Gouache, titanium white",
+      "unitCost": "10.34",
+      "quantity": "2"
+    },
+    {
+      "description": "Kneaded eraser",
+      "unitCost": "6.65",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "40317",
+      "description": "Fixative spray for drawings in pencil, chalk, charcoal and pastel",
+      "unitCost": "43.16",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "40324",
+      "description": "Watercolour paper, cold pressed",
+      "unitCost": "39.47",
+      "quantity": "1"
+    },
+    {
+      "description": "Sketchbook with a hard cover",
+      "unitCost": "35.78",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "40338",
+      "description": "Set of soft pastels in a wooden box, with a sheet of paper that explains how to blend them",
+      "unitCost": "31.29",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "40345",
+      "description": "Charcoal sticks",
+      "unitCost": "27.60",
+      "quantity": "4"
+    },
+    {
+      "description": "Palette knife",
+      "unitCost": "23.91",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "40359",
+      "description": "Gouache, titanium white",
+      "unitCost": "19.42",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "40366",
+      "description": "Kneaded eraser",
+      "unitCost": "15.73",
+      "quantity": "3"
+    },
+    {
+      "description": "Fixative spray for drawings in pencil, chalk, charcoal and pastel",
+      "unitCost": "11.24",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "40380",
+      "description": "Watercolour paper, cold pressed",
+      "unitCost": "7.55",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "40387",
+      "description": "Sketchbook with a hard cover",
+      "unitCost": "3.86",
+      "quantity": "2"
+    },
+    {
+      "description": "Set of soft pastels in a wooden box, with a sheet of paper that explains how to blend them",
+      "unitCost": "40.37",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "40401",
+      "description": "Charcoal sticks",
+      "unitCost": "36.68",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "40408",
+      "description": "Palette knife",
+      "unitCost": "32.19",
+      "quantity": "1"
+    },
+    {
+      "description": "Gouache, titanium white",
+      "unitCost": "28.50",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "40422",
+      "description": "Kneaded eraser",
+      "unitCost": "24.81",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "40429",
+      "description": "Fixative spray for drawings in pencil, chalk, charcoal and pastel",
+      "unitCost": "20.32",
+      "quantity": "4"
+    },
+    {
+      "description": "Watercolour paper, cold pressed",
+      "unitCost": "16.63",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "40443",
+      "description": "Sketchbook with a hard cover",
+      "unitCost": "12.94",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "40450",
+      "description": "Set of soft pastels in a wooden box, with a sheet of paper that explains how to blend them",
+      "unitCost": "8.45",
+      "quantity": "3"
+    },
+    {
+      "description": "Charcoal sticks",
+      "unitCost": "4.76",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "40464",
+      "description": "Palette knife",
+      "unitCost": "41.27",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "40471",
+      "description": "Gouache, titanium white",
+      "unitCost": "37.58",
+      "quantity": "2"
+    },
+    {
+      "description": "Kneaded eraser",
+      "unitCost": "33.89",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "40485",
+      "description": "Fixative spray for drawings in pencil, chalk, charcoal and pastel",
+      "unitCost": "29.40",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "40492",
+      "description": "Watercolour paper, cold pressed",
+      "unitCost": "25.71",
+      "quantity": "1"
+    },
+    {
+      "description": "Sketchbook with a hard cover",
+      "unitCost": "21.22",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "40506",
+      "description": "Set of soft pastels in a wooden box, with a sheet of paper that explains how to blend them",
+      "unitCost": "17.53",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "40513",
+      "description": "Charcoal sticks",
+      "unitCost": "13.84",
+      "quantity": "4"
+    },
+    {
+      "description": "Palette knife",
+      "unitCost": "9.35",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "40527",
+      "description": "Gouache, titanium white",
+      "unitCost": "5.66",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "40534",
+      "description": "Kneaded eraser",
+      "unitCost": "42.17",
+      "quantity": "3"
+    },
+    {
+      "description": "Fixative spray for drawings in pencil, chalk, charcoal and pastel",
+      "unitCost": "38.48",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "40548",
+      "description": "Watercolour paper, cold pressed",
+      "unitCost": "34.79",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "40555",
+      "description": "Sketchbook with a hard cover",
+      "unitCost": "30.30",
+      "quantity": "2"
+    },
+    {
+      "description": "Set of soft pastels in a wooden box, with a sheet of paper that explains how to blend them",
+      "unitCost": "26.61",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "40569",
+      "description": "Charcoal sticks",
+      "unitCost": "22.92",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "40576",
+      "description": "Palette knife",
+      "unitCost": "18.43",
+      "quantity": "1"
+    },
+    {
+      "description": "Gouache, titanium white",
+      "unitCost": "14.74",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "40590",
+      "description": "Kneaded eraser",
+      "unitCost": "10.25",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "40597",
+      "description": "Fixative spray for drawings in pencil, chalk, charcoal and pastel",
+      "unitCost": "6.56",
+      "quantity": "4"
+    }
+  ],
+  "sellerName": "Brightwater Art School",
+  "sellerWebsite": "https://brightwater.example.com",
+  "sellerEmail": "hello@brightwater.example.com",
+  "receiverStatus": "Non-US - Verified",
+  "helpNote": "Ask Example Pay about this payment on its help page, or report a problem with the seller.",
+  "shipping": "18.35",
+  "discount": "25",
+  "memo": "Parcel 1 has six lines of the order\nParcel 2 has six lines of the order\nParcel 3 has six lines of the order\nParcel 4 has six lines of the order\nParcel 5 has six lines of the order\nParcel 6 has six lines of the order\nParcel 7 has six lines of the order\nParcel 8 has six lines of the order\nParcel 9 has six lines of the order\nParcel 10 has six lines of the order\nParcel 11 has six lines of the order\nParcel 12 has six lines of the order"
+}

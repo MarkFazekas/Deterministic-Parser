@@ -41,6 +41,14 @@ const otherFields = new Set([
   'reverseChargeAmount',
   'paymentDate',
   'paymentUpdatedDate',
+  'transactionDate',
+  'transactionTime',
+  'grossAmount',
+  'feeAmount',
+  'salesTax',
+  'handling',
+  'insurance',
+  'fee',
 ]);
 
 /** Collects the texts of an input document. */

@@ -1,0 +1,28 @@
+{
+  "template": "invoice/transaction-details/0001",
+  "currency": "USD",
+  "providerName": "Example Pay",
+  "title": "Payment sent to Brightwater Art School",
+  "transactionDate": "2027-03-09",
+  "transactionTime": "14:05:09",
+  "timeZone": "PST",
+  "transactionType": "Checkout",
+  "transactionId": "00EXAMPLE00000001",
+  "transactionStatus": "Completed",
+  "invoiceId": "WEB-20417",
+  "billingAddress": "Northfield Test Industries Inc. EX000000200\nTest Springs\n200 Sample Avenue\n00000\nEXAMPLELAND",
+  "addressStatus": "Confirmed",
+  "trackingNote": "Add a tracking number for each parcel, so that both sides can follow it on the way.",
+  "items": [
+    {
+      "description": "Watercolour Basics",
+      "unitCost": "64",
+      "quantity": "1"
+    }
+  ],
+  "sellerName": "Brightwater Art School",
+  "sellerWebsite": "https://brightwater.example.com",
+  "sellerEmail": "hello@brightwater.example.com",
+  "receiverStatus": "Non-US - Verified",
+  "helpNote": "Ask Example Pay about this payment on its help page, or report a problem with the seller."
+}

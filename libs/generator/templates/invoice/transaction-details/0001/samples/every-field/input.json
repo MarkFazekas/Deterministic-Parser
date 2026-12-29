@@ -1,0 +1,73 @@
+{
+  "template": "invoice/transaction-details/0001",
+  "currency": "EUR",
+  "settings": {
+    "pageName": "Invoice",
+    "purchaseTotal": "negative",
+    "showZeroRows": true
+  },
+  "providerName": "Example Pay",
+  "title": "Invoice from Brightwater Art School",
+  "transactionDate": "2027-05-19",
+  "transactionTime": "00:41:57",
+  "timeZone": "PDT",
+  "transactionType": "Checkout",
+  "transactionId": "00EXAMPLE00000002",
+  "transactionStatus": "Completed",
+  "invoiceId": "sample-order-20418-of-the-large-spring-sale",
+  "billingAgreementId": "B-00EXAMPLE0000002",
+  "reason": "Billing Agreement",
+  "note": "Please send both parcels together.\nThank you!",
+  "billingAddress": "Northfield Test Industries Inc. EX000000200\nTest Springs\n200 Sample Avenue\n00000\nEXAMPLELAND",
+  "addressStatus": "Confirmed",
+  "trackingNote": "Add a tracking number for each parcel, so that both sides can follow it on the way.",
+  "activities": [
+    {
+      "date": "2027-05-18",
+      "type": "Authorization to Brightwater Art School",
+      "details": "Held",
+      "grossAmount": "1322.35",
+      "feeAmount": "0"
+    },
+    {
+      "date": "2027-05-19",
+      "type": "Payment to Brightwater Art School",
+      "grossAmount": "1322.35",
+      "feeAmount": "3.45"
+    }
+  ],
+  "items": [
+    {
+      "productNumber": "30551",
+      "description": "Easel, beech wood",
+      "unitCost": "1187.50",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "BRUSH-SET-12",
+      "description": "Brush set with twelve sizes, in a rolled case of canvas",
+      "unitCost": "23.75",
+      "quantity": "3"
+    },
+    {
+      "description": "Paper, sold by weight",
+      "unitCost": "8.336",
+      "quantity": "2.5"
+    }
+  ],
+  "salesTax": "31.26",
+  "shipping": "17.65",
+  "handling": "2.35",
+  "insurance": "4.15",
+  "discount": "12.65",
+  "fee": "3.45",
+  "agreementNote": "View the terms of this agreement",
+  "cardResponses": "Card check: passed\nAddress check: not done",
+  "sellerName": "Brightwater Art School",
+  "sellerWebsite": "https://brightwater.example.com",
+  "sellerEmail": "hello@brightwater.example.com",
+  "sellerPhone": "+1 555 0100",
+  "receiverStatus": "Verified",
+  "helpNote": "Ask Example Pay about this payment on its help page, or report a problem with the seller.",
+  "memo": "Easel, brush set and paper for the spring course"
+}

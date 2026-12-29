@@ -1,0 +1,227 @@
+/* All lengths are in pt, measured from originals of 2026. A browser printed them from a web page at half its size, so
+   1 px of the page is 0.5 pt here. */
+
+@page {
+  size: a4;
+
+  /* Whole pixels, 0.75pt each: with fractions, pages can drift. */
+  margin: 28.5pt 42pt 28.5pt 48.75pt;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  padding-top: 10.6pt;
+  font:
+    7pt/12pt 'Measured Grotesque',
+    Arial,
+    Arimo,
+    sans-serif;
+  font-variant-ligatures: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+h1,
+p,
+dt,
+dd,
+td {
+  white-space: pre-wrap;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+.page-name {
+  font-size: 9pt;
+  line-height: 16pt;
+}
+
+/* Bold headings are thickened regular letters, as in the original. */
+h1 {
+  margin-top: 8.8pt;
+  font-size: 14pt;
+  font-weight: 700;
+  line-height: 18pt;
+}
+
+h2 {
+  font-size: 12pt;
+  font-weight: 700;
+  line-height: 16pt;
+  break-after: avoid;
+}
+
+.strong {
+  font-weight: 700;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 116.3pt)) minmax(min-content, 1fr);
+  gap: 16pt 13pt;
+  margin-top: 15.9pt;
+}
+
+.details > div {
+  break-inside: avoid;
+}
+
+dt,
+.label {
+  color: #545d68;
+}
+
+.label {
+  break-after: avoid;
+}
+
+/* Always in the last column of the first row, which grows for a very long amount. */
+.amount {
+  grid-row: 1;
+  grid-column: 4;
+}
+
+.amount dd {
+  height: 16pt;
+  padding-top: 4.25pt;
+  font:
+    700 12pt/16pt 'Measured Grotesque Bold',
+    Arial,
+    Arimo,
+    sans-serif;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.status dd {
+  padding: 0 0 2.75pt 1.5pt;
+  font-size: 9pt;
+  line-height: 16pt;
+  color: #001435;
+}
+
+section {
+  margin-top: 6.1pt;
+}
+
+h2 + p {
+  margin-top: 5.75pt;
+}
+
+.order + section,
+.amounts + section {
+  margin-top: 7.7pt;
+}
+
+table {
+  width: 100%;
+  margin-top: 5pt;
+  font-size: 9pt;
+  line-height: 8pt;
+  border-spacing: 0;
+}
+
+/* Rows move to the next page as a whole; only a row taller than a page is split. */
+tr {
+  break-inside: avoid;
+}
+
+/* The sum stays with the row above it. */
+.sum {
+  break-before: avoid;
+}
+
+th {
+  height: 17pt;
+  padding-bottom: 1pt;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+td {
+  height: 16pt;
+}
+
+td:not(:last-child) {
+  padding-right: 3pt;
+}
+
+th:last-child,
+td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.items th {
+  width: 15%;
+}
+
+.items th:nth-child(2) {
+  width: 40%;
+}
+
+.items td:nth-child(n + 3) {
+  white-space: nowrap;
+}
+
+.activities th:first-child {
+  width: 69pt;
+}
+
+.activities th:nth-child(3) {
+  width: 38.5pt;
+}
+
+.activities th:nth-child(5) {
+  width: 66.5pt;
+}
+
+.activities th:nth-child(4),
+.activities th:last-child {
+  width: 79.5pt;
+}
+
+.activities :is(th, td):nth-child(n + 4) {
+  padding-right: 0;
+  padding-left: 3pt;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.agreement {
+  margin: 18.7pt 0 12.75pt;
+}
+
+.card {
+  margin-top: 12.7pt;
+}
+
+.agreement + .card {
+  margin-top: 0;
+}
+
+.amounts:has(.card) + section {
+  margin-top: 6.1pt;
+}
+
+.amounts:has(.agreement):not(:has(.card)) + section {
+  margin-top: 0;
+}
+
+/* The line of the frame is 0.5pt wide, thinner than a border can be. */
+.help {
+  display: grid;
+  grid-template-columns: minmax(43.6pt, max-content) 1fr;
+  width: 495.5pt;
+  padding: 8.7pt;
+  border-radius: 6pt;
+  box-shadow: inset 0 0 0 0.5pt #545d68;
+  break-inside: avoid;
+}

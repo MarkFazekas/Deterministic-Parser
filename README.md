@@ -282,6 +282,10 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 
 `invoice/thrivecart/0001` copies the invoice that the checkout software ThriveCart makes for the sellers who use it, on A4. The seller is a field like the buyer; without its name, address and logo the buyer moves to the top, as in the original. An item has a `price` and a small `note`. Payments that start later get a row of their own with `laterPayment` and `laterPrice`, which do not count towards the total. A `taxRate`, also "0", adds lines for the subtotal and the tax. It has no settings. [Standard](libs/generator/templates/invoice/thrivecart/0001/samples/standard/input.json) is an example.
 
+### Transaction Details
+
+`invoice/transaction-details/0001` copies the page on which a payment provider shows the buyer one payment, as a browser prints it on A4. The name and the texts of the provider are fields, and so is the seller, so the samples use invented ones. It covers payments that were sent, not refunds. All amounts are written without a sign; those that were paid print with a minus, and with a comma before the decimals. A payment without `items` has an `amount`, and `paidFor` says what it was for. The settings are `pageName`, `purchaseTotal` and `showZeroRows`; `schema` describes them. [Standard](libs/generator/templates/invoice/transaction-details/0001/samples/standard/input.json) is an example.
+
 ### For scripts and AI
 
 `schema <template>` prints the input schema as [JSON Schema](https://json-schema.org/) 2020-12, with the meaning, the format and the default of every field. JSON Schema cannot express every rule. The descriptions name the others, so a file that matches the JSON Schema can still be invalid; `validate` decides.
