@@ -21,3 +21,20 @@ export function findDiscountProblems(input: CalculationInput): FieldProblem[] {
     ? [{ path: ['discount'], message: `Must not be larger than what it is taken from, which is ${sum.toFixed()}` }]
     : [];
 }
+
+/** The fields with an amount that must fit the currency. */
+const amountFields = ['salesTax', 'shipping', 'handling', 'insurance', 'discount', 'fee'] as const;
+
+/** Finds the problems that need more than one field, for the versions that mark words about help. */
+export function findPaymentProblems(
+  input: CalculationInput & { readonly helpNote: string; readonly helpLink: string },
+): FieldProblem[] {
+  const amounts = amountFields.map((field) => ({ path: [field], amount: input[field] }));
+  return [
+    ...findDecimalProblems(input.currency, amounts),
+    ...findDiscountProblems(input),
+    ...(input.helpNote.includes(input.helpLink)
+      ? []
+      : [{ path: ['helpLink'], message: 'Must be words of the text about help' }]),
+  ];
+}

@@ -1,0 +1,114 @@
+<main>
+<header>
+  <h1>Transaction details</h1>
+  {%- if headTexts.size > 0 %}
+  <p>{% for text in headTexts %}{% unless forloop.first %} <span class="divider">|</span>{% endunless %}<span>{{ text }}</span>{% endfor %}</p>
+  {%- endif %}
+</header>
+<div class="summary">
+  <div>
+    {%- if title != blank %}
+    <p>{{ title }}</p>
+    {%- endif %}
+    {%- if transactionStatus != blank %}
+    <p>Payment Status: <span class="black">{{ transactionStatus }}</span></p>
+    {%- endif %}
+    {%- if transactionType != blank %}
+    <p>Payment Type: {{ transactionType }}</p>
+    {%- endif %}
+  </div>
+  <div class="gross">
+    <p>Gross amount</p>
+    <p class="large">{{ gross }}</p>
+  </div>
+</div>
+{%- if shippingAddress != blank or addressStatus != blank %}
+<section class="address {{ settings.addressHeading }}">
+  <h2>Shipping address</h2>
+  {%- if buyer != blank %}
+  <p class="buyer">{{ buyer }}</p>
+  {%- endif %}
+  {%- if address != blank %}
+  <p>{{ address }}</p>
+  {%- endif %}
+  {%- if addressStatus != blank %}
+  <p class="status">{{ addressStatus }}</p>
+  {%- endif %}
+</section>
+{%- endif %}
+{%- if trackingNote != blank %}
+<section class="tracking bold">
+  <h2>Tracking Information</h2>
+  <p>{{ trackingNote }}</p>
+</section>
+{%- endif %}
+{%- if items.size > 0 %}
+<table class="items">
+  <colgroup>
+    <col class="number"><col class="description"><col class="quantity"><col class="price"><col>
+  </colgroup>
+  <thead>
+    <tr><th colspan="5"><div class="band"><span>Order details</span> <span>Quantity</span> <span>Price</span> <span>Subtotal</span></div></th></tr>
+  </thead>
+  <tbody>
+    {%- for item in items %}
+    <tr>
+      <td class="text">{{ item.productNumber }}</td>
+      <td class="text">{{ item.description }}</td>
+      <td>{{ item.quantity }}</td>
+      <td>{{ item.unitCost }}</td>
+      <td>{{ item.amount }}</td>
+    </tr>
+    {%- endfor %}
+    <tr class="total"><td colspan="4">Purchase Total</td><td>{{ purchaseTotal }}</td></tr>
+  </tbody>
+</table>
+{%- endif %}
+<section class="payment">
+  <h2>Your Payment</h2>
+  {%- for rows in amountGroups %}
+  {%- assign isFirstGroup = forloop.first %}
+  <table>
+    {%- for row in rows %}
+    <tr{% if row.note != blank %} class="noted"{% elsif forloop.first and isFirstGroup == false %} class="ruled"{% endif %}><td>{{ row.name }}</td><td>{{ row.value }}</td><td>{{ row.note }}</td></tr>
+    {%- endfor %}
+  </table>
+  {%- endfor %}
+</section>
+{%- if invoiceId != blank %}
+<dl class="row"><dt>Invoice ID</dt><dd>{{ invoiceId }}</dd></dl>
+{%- endif %}
+{%- if sellerName != blank or receiverStatus != blank or sellerWebsite != blank or sellerEmail != blank or paidTo != blank %}
+<div class="row contact">
+  {%- if sellerName != blank or receiverStatus != blank or sellerWebsite != blank or sellerEmail != blank %}
+  <dl>
+    <dt>Contact information</dt>
+    {%- if sellerName != blank %}
+    <dd class="black">{{ sellerName }}</dd>
+    {%- endif %}
+    {%- if receiverStatus != blank %}
+    <dd class="receiver">The receiver of this payment is <strong>{{ receiverStatus }}</strong></dd>
+    {%- endif %}
+    {%- if sellerWebsite != blank %}
+    <dd class="black">{{ sellerWebsite }}</dd>
+    {%- endif %}
+    {%- if sellerEmail != blank %}
+    <dd>{{ sellerEmail }}</dd>
+    {%- endif %}
+  </dl>
+  {%- endif %}
+  {%- if paidTo != blank %}
+  <dl><dt>Payment Sent to</dt><dd>{{ paidTo }}</dd></dl>
+  {%- endif %}
+</div>
+{%- endif %}
+{%- if helpNote != blank %}
+<section class="row help">
+  <h2>Need help?</h2>
+  <p>{{ help.before }}{% if help.link != blank %}<span class="black">{{ help.link }}</span>{% endif %}{{ help.after }}</p>
+</section>
+{%- endif %}
+{%- if memo != blank %}
+<dl class="row"><dt>Memo</dt><dd>{{ memo }}</dd></dl>
+{%- endif %}
+</main>

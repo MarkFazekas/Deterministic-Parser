@@ -14,6 +14,7 @@ import { termsAndNotes0001 } from '@generator/invoice-terms-and-notes-0001-model
 import { thrivecart0001 } from '@generator/invoice-thrivecart-0001-model';
 import { transactionDetails0001 } from '@generator/invoice-transaction-details-0001-model';
 import { transactionDetails0002 } from '@generator/invoice-transaction-details-0002-model';
+import { transactionDetails0003 } from '@generator/invoice-transaction-details-0003-model';
 import { wiseClassic0001 } from '@generator/invoice-wise-classic-0001-model';
 import { wiseWeb0001 } from '@generator/invoice-wise-web-0001-model';
 import { woocommerce0001 } from '@generator/invoice-woocommerce-0001-model';
@@ -38,6 +39,7 @@ export const templates: readonly Template[] = [
   thrivecart0001,
   transactionDetails0001,
   transactionDetails0002,
+  transactionDetails0003,
   wiseClassic0001,
   wiseWeb0001,
   woocommerce0001,
