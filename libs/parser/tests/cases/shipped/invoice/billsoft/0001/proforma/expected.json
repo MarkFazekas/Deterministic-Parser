@@ -1,0 +1,67 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billsoft",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Proforma",
+    "kind": "proforma",
+    "copy_count": 1,
+    "seller_name": "Tidewater Clock Workshop Ltd.",
+    "seller_address": "00014 Sample City, 14 Example Street",
+    "seller_tax_number": "00000014-0-00",
+    "bank_account": "00000000-00000014-00000000",
+    "bank_name": "Example Bank",
+    "seller_email": "clocks@example.com",
+    "buyer_name": "Casey Example",
+    "buyer_address": "00350 Placeholder Falls, 35 Placeholder Lane",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "invoice_number": "P-TCW/2027-000063",
+    "issue_date": "2027-05-06",
+    "supply_date": "2027-05-24",
+    "due_date": "2027-05-15",
+    "payment_method": "Bank transfer",
+    "items": [
+      {
+        "name": "Cuckoo clock, carving of a new bird",
+        "classification": "00.14.63",
+        "note": "The clock is more than a hundred years old, so its repair has no tax.",
+        "quantity": "2.00",
+        "unit": "birds",
+        "discount_rate": "0",
+        "unit_price": "7350.00",
+        "net": "14700",
+        "vat_code": "NTR",
+        "vat": "0",
+        "gross": "14700"
+      }
+    ],
+    "vat_rates": [
+      {
+        "code": "NTR",
+        "name": "No tax on repairs",
+        "net": "14700",
+        "vat": "0",
+        "gross": "14700"
+      }
+    ],
+    "net_total": "14700",
+    "vat_total": "0",
+    "gross_total": "14700",
+    "total": "14700",
+    "total_in_words": "say Fourteen thousand seven hundred 00/100"
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "Example Billing - https://billing.example.com"
+    },
+    {
+      "name": "program_note",
+      "text": "Printed by a fictional program"
+    }
+  ]
+}

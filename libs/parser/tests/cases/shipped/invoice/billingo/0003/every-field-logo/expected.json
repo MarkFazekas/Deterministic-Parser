@@ -1,0 +1,101 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billingo",
+    "version": "0003"
+  },
+  "data": {
+    "title": "ELECTRONIC INVOICE",
+    "kind": "invoice",
+    "invoice_number": "RP-2029-64",
+    "seller_name": "Riverside Paddles",
+    "seller_address": "Sample City\n14 Example Street\n00014\nExampleland",
+    "seller_tax_number": "00000014-0-00",
+    "seller_registration_number": "00-00-000014",
+    "seller_eu_tax_number": "EX00000014",
+    "bank_account": "00000000-00000014",
+    "iban": "EX00000000000014",
+    "bank_name": "Example Bank (fictional)",
+    "swift": "EXAMPLE0",
+    "buyer_name": "Northfield Test Industries Inc.",
+    "buyer_address": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+    "buyer_tax_number": "00000200-0-00",
+    "issue_date": "2029-07-09",
+    "supply_date": "2029-07-19",
+    "due_date": "2029-08-08",
+    "payment_method": "On account",
+    "net_total": "55022",
+    "total": "64253",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "comment": "Keep the barrel in the shade.\nThe crate goes back with the next lorry.",
+    "stamp": "PAID",
+    "items": [
+      {
+        "name": "Rain barrel",
+        "note": "Oak, with a brass tap\nThe lid is included",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "21436",
+        "net": "42872",
+        "vat_rate": "20",
+        "gross": "51446"
+      },
+      {
+        "name": "Bags of soil",
+        "quantity": "12",
+        "unit": "pcs",
+        "unit_price": "547",
+        "net": "6569",
+        "vat_rate": "10",
+        "gross": "7226"
+      },
+      {
+        "name": "Deposit for the crate",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "5581",
+        "net": "5581",
+        "vat_code": "NTX",
+        "gross": "5581"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "8574"
+      },
+      {
+        "rate": "10",
+        "vat": "657"
+      },
+      {
+        "name": "NTX",
+        "vat": "0"
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/1"
+    },
+    {
+      "name": "legal_note",
+      "text": "Whoever finds a mistake in this document may keep it."
+    },
+    {
+      "name": "service_note",
+      "text": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "invalid_iban",
+      "message": "The IBAN is not valid: its check digits or its form are wrong. It is returned as it is printed.",
+      "page": 1,
+      "text": "EX00000000000014"
+    }
+  ]
+}
