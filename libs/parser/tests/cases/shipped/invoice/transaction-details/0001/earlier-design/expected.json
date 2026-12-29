@@ -1,0 +1,68 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "transaction-details",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "WEB-20471",
+    "currency": "USD",
+    "title": "Payment sent to Brightwater Art School",
+    "transaction_date": "2027-03-16",
+    "transaction_time": "16:27:41",
+    "time_zone": "PST",
+    "transaction_type": "Checkout",
+    "transaction_id": "00EXAMPLE00000008",
+    "gross_amount": "-75.90",
+    "transaction_status": "Completed",
+    "billing_address": "Northfield Test Industries Inc. EX000000200\nTest Springs\n200 Sample Avenue\n00000\nEXAMPLELAND",
+    "billing_address_status": "Confirmed",
+    "activities": [
+      {
+        "day": "2027-03-16",
+        "kind": "Authorization to Brightwater Art School",
+        "gross_amount": "-75.90",
+        "fee_amount": "0.00",
+        "net_amount": "-75.90"
+      }
+    ],
+    "items": [
+      {
+        "item_id": "20471",
+        "name": "Sketchbook with a cloth cover, bound by hand",
+        "quantity": "3",
+        "price": "24.30",
+        "subtotal": "72.90"
+      }
+    ],
+    "order_total": "72.90",
+    "purchase_total": "-72.90",
+    "sales_tax": "0.00",
+    "shipping_amount": "-7.35",
+    "handling_amount": "0.00",
+    "insurance_amount": "0.00",
+    "discount": "4.35",
+    "gross_amount_in_details": "-75.90",
+    "fee_name": "Example Pay Transaction Fee",
+    "transaction_fee": "0.00",
+    "net_amount": "-75.90",
+    "receiver": "Brightwater Art School",
+    "receiver_contact": "https://brightwater.example.com\nhello@brightwater.example.com",
+    "receiver_status": "Non-US - Verified"
+  },
+  "variable_texts": [
+    {
+      "name": "tracking",
+      "text": "Add a tracking number for each parcel, so that both sides can follow it on the way."
+    },
+    {
+      "name": "agreement_terms",
+      "text": "View the terms of this agreement"
+    },
+    {
+      "name": "help",
+      "text": "Ask Example Pay about this payment on its help page, or report a problem with the seller."
+    }
+  ]
+}
