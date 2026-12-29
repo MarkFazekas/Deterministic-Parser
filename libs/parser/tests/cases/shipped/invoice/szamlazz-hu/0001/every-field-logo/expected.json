@@ -1,0 +1,106 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "szamlazz-hu",
+    "version": "0001"
+  },
+  "data": {
+    "title": "INVOICE BASED ON PROFORMA P-BW-88",
+    "kind": "invoice",
+    "other_document_number": "P-BW-88",
+    "invoice_number": "BW-2027-431",
+    "seller": "Brightwater Garden Goods\n00014 Sample City\n14 Example Street",
+    "seller_tax_number": "00000014-0-00, EX00000014",
+    "bank_name": "Example Bank (fictional)",
+    "bank_account": "00000000-00000014-00000000",
+    "seller_mailing_address": "00014 Sample City, Mailbox 14",
+    "seller_phone": "+000000000014",
+    "buyer": "Northfield Test Industries Inc.\n00200 Test Springs\n240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "payment_method": "on account",
+    "issue_date": "2027-04-07",
+    "due_date": "2027-04-21",
+    "supply_date": "2027-04-06",
+    "order_number": "W-20455",
+    "items": [
+      {
+        "name": "Planting plan for a small front\ngarden",
+        "note": "Drawn to scale\nWith a list of plants",
+        "quantity": "1.5",
+        "unit": "days",
+        "unit_price": "83640",
+        "net": "125460",
+        "vat_rate": "20",
+        "vat": "25092",
+        "gross": "150552"
+      },
+      {
+        "name": "Wicker basket",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "3317.4603",
+        "net": "13270",
+        "vat_rate": "5",
+        "vat": "664",
+        "gross": "13934"
+      },
+      {
+        "name": "Seeds",
+        "quantity": "12",
+        "unit": "bags",
+        "unit_price": "735",
+        "net": "8820",
+        "vat_rate": "0",
+        "vat": "0",
+        "gross": "8820"
+      },
+      {
+        "name": "Insurance of the parcel",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "2180",
+        "net": "2180",
+        "vat_code": "ABR",
+        "vat": "0",
+        "gross": "2180"
+      }
+    ],
+    "net_total": "149730",
+    "vat_total": "25756",
+    "gross_total": "175486",
+    "total": "175486",
+    "currency": "HUF",
+    "currency_symbol": "HUF",
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "25092"
+      },
+      {
+        "rate": "5",
+        "vat": "664"
+      },
+      {
+        "rate": "0",
+        "vat": "0"
+      },
+      {
+        "name": "Arbour relief",
+        "vat": "0"
+      }
+    ],
+    "comment": "Please water the young plants every evening during the\nfirst two weeks after they were planted.\nPlease ring twice.",
+    "signature_note": "The invoice is valid without signature and stamp!"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/1"
+    },
+    {
+      "name": "service_note",
+      "text": "EXAMPLE BILL\nU P H I L L A L L T H E W A Y\nExample Billing lives in Sample City."
+    }
+  ]
+}
