@@ -4,6 +4,7 @@ import re
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.invoice.thrivecart.v0001.labels import SUPPORT
+from deterministic_parser.schemas.invoice.thrivecart.v0001.page_breaks import Part, is_moved
 from deterministic_parser.schemas.invoice.thrivecart.v0001.rows import NOTE_SIZE
 from deterministic_parser.schemas.invoice.thrivecart.v0001.totals import SIZE
 
@@ -18,9 +19,14 @@ CONTACT = re.compile(r"https?://\S+|[^\s@:]+@[^\s@:]+[.][^\s@:.]+")
 WIDTH = 478.5
 # From the top of one line to the top of the next. On a page with much space, the closing part moves down.
 SMALLEST_DISTANCE = 36.1
+USUAL_DISTANCE = 36.7
 SUPPORT_LINE = 10.5
 SUPPORT_TO_LINK = (16.4, 17.1)
 LINK_TO_NOTICE = (27.6, 28.5)
+# All of it stays together. The last line is the notice.
+PLACE = 29.5
+END = 36.7
+PART = Part(first=PLACE, last=END)
 PAGE_NUMBER_SIZE = 8
 # From the top of the number of the page to the end of the paper.
 PAGE_NUMBER_PLACE = 26.8
@@ -29,9 +35,12 @@ PAGE_NUMBER_PLACE = 26.8
 def read_closing(document: Document, frame: Frame, last_total: Text, lines: Lines) -> None:
     """Reads the contact of the seller, a link without data, and the notice of the platform."""
     texts = [line.text for line in lines]
-    if LINK not in texts or not _is_below(frame, last_total, lines[0]):
+    if LINK not in texts:
         return
     place = texts.index(LINK)
+    block = lines[: place + 2]
+    if not _is_below(frame, last_total, block):
+        return
     support = lines[:place]
     link, *others = lines[place:]
     if not _is_in_the_middle(frame, link, NOTE_SIZE):
@@ -44,14 +53,19 @@ def read_closing(document: Document, frame: Frame, last_total: Text, lines: Line
 
 
 def claim_page_numbers(document: Document, frame: Frame) -> Lines:
-    """Claims the last line of each page, and returns nothing if one of them is not the right number."""
+    """Claims the last line of each page, and returns nothing if one is not the right number or stands alone."""
     count = len(document.pages)
-    numbers = [page.lines[-1] for page in document.pages if page]
+    pages = filter(_has_content, document.pages)
+    numbers = [page.lines[-1] for page in pages]
     are_right = [_is_page_number(frame, number, count) for number in numbers]
     if len(numbers) != count or not all(are_right):
         return ()
     document.variable_text("page_numbers", *numbers)
     return numbers
+
+
+def _has_content(page: Text) -> bool:
+    return len(page.lines) > 1
 
 
 def _is_page_number(frame: Frame, number: Text, count: int) -> bool:
@@ -62,9 +76,12 @@ def _is_page_number(frame: Frame, number: Text, count: int) -> bool:
     return is_at_the_end and _is_in_the_middle(frame, number, PAGE_NUMBER_SIZE)
 
 
-def _is_below(frame: Frame, last_total: Text, first: Text) -> bool:
-    is_same_page = first.page == last_total.page
-    return is_same_page and frame.measure(last_total, first) >= SMALLEST_DISTANCE
+def _is_below(frame: Frame, last_total: Text, lines: Lines) -> bool:
+    """Tells whether the closing part stands below the totals or at the top of the next page."""
+    first = lines[0]
+    if first.page == last_total.page:
+        return frame.measure(last_total, first) >= SMALLEST_DISTANCE
+    return is_moved(frame, last_total, lines, USUAL_DISTANCE, PART)
 
 
 def _is_in_the_middle(frame: Frame, line: Text, size: float) -> bool:

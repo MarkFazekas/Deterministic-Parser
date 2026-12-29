@@ -1,0 +1,93 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "thrivecart",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "000020431",
+    "issue_date": "2027-08-02",
+    "currency": "EUR",
+    "total": "509.10",
+    "headline_total": "509.10",
+    "seller": "Brightwater Art School\n14 Example Street, Third Floor\nSample City\nEX, 00014\nSampleland",
+    "buyer": "Casey Example\nNorthfield Test Industries Inc.\n200 Sample Avenue\nTest Springs\nEX, 00200\nSampleland\n+000000000200",
+    "payment_method": "PayPal",
+    "items": [
+      {
+        "description": "Watercolour Basics, Lesson 1",
+        "note": "Recording and worksheet 1",
+        "amount": "14.75"
+      },
+      {
+        "description": "Drawing in Ink, Lesson 2",
+        "amount": "17.50"
+      },
+      {
+        "description": "Pottery at Home, Lesson 3",
+        "amount": "20.25"
+      },
+      {
+        "description": "Colour Mixing, Lesson 4",
+        "amount": "24.00",
+        "later_payments": [
+          {
+            "description": "Monthly payments, starting Thu 2nd Sep '27",
+            "amount": "17.00"
+          }
+        ]
+      },
+      {
+        "description": "Portraits in Charcoal, Lesson 5",
+        "amount": "26.75"
+      },
+      {
+        "description": "Printmaking, Lesson 6",
+        "amount": "29.50"
+      },
+      {
+        "description": "Paper Folding, Lesson 7",
+        "amount": "32.25"
+      },
+      {
+        "description": "Watercolour Basics, Lesson 8",
+        "amount": "36.00"
+      },
+      {
+        "description": "Drawing in Ink, Lesson 9",
+        "amount": "38.75"
+      },
+      {
+        "description": "Pottery at Home, Lesson 10",
+        "amount": "41.50"
+      },
+      {
+        "description": "Colour Mixing, Lesson 11",
+        "amount": "44.25"
+      },
+      {
+        "description": "Portraits in Charcoal, Lesson 12",
+        "amount": "48.00"
+      },
+      {
+        "description": "Printmaking, Lesson 13",
+        "amount": "50.75"
+      }
+    ],
+    "subtotal": "424.25",
+    "tax_rate": "20",
+    "tax": "84.85",
+    "support_contact": "https://help.brightwater.example.com/"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 2\nPage 2 of 2"
+    },
+    {
+      "name": "notice",
+      "text": "Your order was processed by ThriveCart. Copyright © 2023+ All rights reserved."
+    }
+  ]
+}
