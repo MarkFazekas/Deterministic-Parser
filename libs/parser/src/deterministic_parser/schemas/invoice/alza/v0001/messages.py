@@ -1,7 +1,8 @@
 """The sentences of the layout that have no label. Any other wording can say that the document is worth something else.
 
 They are no labels of the schema, because they do not tell what stands beside them. Only the sentence about the payment
-has wordings in the `.po` files: it says that the document is paid. The others are texts of the shop, which nobody checks.
+has wordings in the `.po` files: it says that the document is paid. The others are texts of the shop, so they stay
+unknown and cause a warning.
 """
 
 from deterministic_parser.schema import Label

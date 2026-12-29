@@ -15,9 +15,14 @@ import pytest
 import szamlazz_hu
 from checks import parse_as
 from deterministic_parser import SHIPPED_LIBRARY, Complete
+from deterministic_parser.schemas.invoice.billzone.v0001 import labels as billzone_labels
+from deterministic_parser.schemas.invoice.szamlazz_hu.v0001 import labels as szamlazz_labels
+from deterministic_parser.schemas.status_words import IN_FILE
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator
+
+    from deterministic_parser.schemas.languages import Languages
 
     Make = Callable[[str], Iterator[bytes]]
 
@@ -144,3 +149,13 @@ def test_usual_text_is_no_state() -> None:
 
     assert not list_warnings(make_alza(dates=method))
     assert not list_warnings(make_alza(terms=terms))
+
+
+@pytest.mark.parametrize(
+    ("make", "languages"),
+    [(make_billzone, billzone_labels.LANGUAGES), (make_szamlazz, szamlazz_labels.LANGUAGES)],
+)
+def test_word_of_a_file_is_never_silent(make: Callable[..., bytes], languages: Languages) -> None:
+    role, first = IN_FILE
+    for word in languages.list_words(role, first)[-2:]:
+        assert list_warnings(make(comment=(word,))) == [MESSAGE]

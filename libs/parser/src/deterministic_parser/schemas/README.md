@@ -226,7 +226,7 @@ For Hungarian there is no case, because a sample document would be Hungarian tex
 - Every value must stay the same. Only `kind` and the fields that need a known title or label may change, and no document may become incomplete.
 - Every `kind` must agree with the title on the page.
 - Count each warning before and after. `unknown_label` that is left shows a wording that is missing.
-- Take only labels, titles and fixed sentences that the program prints itself. Most stand in documents of more than one issuer; a wording of a single one is fine if it is clearly a text of the program. A text that an issuer or buyer wrote never belongs into the file.
+- Take only labels, titles and fixed sentences that the program prints itself. Most stand in documents of more than one issuer; a wording of a single one is fine if it is clearly a text of the program. A text that an issuer or buyer wrote never belongs into the file. The words about the state of the document are the only others, and only general ones.
 - The privacy check allows a `hu.po` only by the checksum of its content, so a changed file needs a new `file` line in `apps/dev-loop/allowed.txt`, and all its wordings are read again for that.
 - Report only counts and general reasons, and nothing of what the originals say.
 
