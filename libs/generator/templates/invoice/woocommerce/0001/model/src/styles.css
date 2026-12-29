@@ -1,0 +1,181 @@
+/* All lengths are in pt, measured in originals of 2024 to 2026. */
+
+/* Whole pixels, 0.75pt each. With fractions, pages can drift. The footer stands where the original has its margin. */
+@page {
+  size: a4;
+  margin: 28.5pt 56.25pt 18pt;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  width: 481.9pt;
+  margin-left: 0.45pt;
+  font:
+    9pt/13.48pt 'Open Sans',
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+p,
+dd,
+td {
+  white-space: pre-wrap;
+}
+
+.name,
+.totals dt,
+.total dd {
+  font-weight: 700;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+/* As high as a page, so that the footer is at its bottom. */
+main {
+  display: flex;
+  flex-direction: column;
+  min-height: 795pt;
+}
+
+header {
+  display: grid;
+  grid-template-columns: 289.9pt 1fr;
+  align-items: start;
+  padding-top: 0.6pt;
+}
+
+/* As large as it fits into the space beside the seller. */
+img {
+  max-width: 288pt;
+  height: 85pt;
+  margin-left: 0.7pt;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.seller {
+  grid-column: 2;
+  padding-top: 0.6pt;
+}
+
+h1 {
+  margin: 27.4pt 0 12.9pt;
+  font-size: 16pt;
+  line-height: 23.97pt;
+  break-after: avoid; /* A heading stays with its text. */
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 289.9pt 1fr;
+  align-items: start;
+  margin-bottom: 28.05pt;
+}
+
+.buyer {
+  width: 168.7pt; /* The original has empty space beside it, but longer lines break here. */
+  padding: 0 0.7pt;
+}
+
+.order {
+  grid-column: 2;
+  padding: 0.7pt 0 0.7pt 0.7pt;
+}
+
+.order div {
+  display: grid;
+  grid-template-columns: 95.7pt 1fr;
+  break-inside: avoid;
+}
+
+.order div + div {
+  margin-top: 1.52pt;
+}
+
+table {
+  width: 100%;
+  border-spacing: 0;
+}
+
+/* A row moves to the next page as a whole; only one taller than a page is split. */
+tr,
+.totals {
+  break-inside: avoid;
+}
+
+th,
+td {
+  padding: 4.4pt 3.4pt 8.35pt;
+  vertical-align: top;
+  text-align: left;
+}
+
+th {
+  padding: 5.2pt 3.4pt 3.12pt;
+  color: #fff;
+  background: #000;
+}
+
+td {
+  border-bottom: 0.75pt solid #ccc;
+}
+
+/* A longer number takes its space from the names. */
+th:not(:first-child),
+td:not(:first-child) {
+  width: 96.4pt;
+  white-space: nowrap;
+}
+
+/* Under the last two columns. A longer amount extends it to the left. */
+.totals {
+  width: fit-content;
+  min-width: 193.6pt;
+  margin-top: 14.15pt;
+  margin-left: auto;
+  border-top: 0.75pt solid #ccc;
+}
+
+.totals div {
+  display: grid;
+  grid-template-columns: minmax(96.4pt, 1fr) minmax(96.4pt, max-content);
+  padding: 4.4pt 0 2.35pt;
+  border-bottom: 1.5pt solid #000;
+}
+
+.totals dt,
+.totals dd {
+  padding: 0 3.4pt;
+}
+
+/* The lines start a little further to the left than the columns of the table. */
+.totals dt {
+  padding-left: 4pt;
+}
+
+/* The line is thinner than a border can be. The shadow leaves the box by 1pt on each side, or a viewer would show a hair
+   of it there. The white one moves the line down to its place, between two pixels. A longer text
+   grows upwards, until it needs a page of its own. */
+footer {
+  min-height: 72.6pt;
+  padding-top: 6.9pt;
+  margin-top: auto;
+  text-align: center;
+  box-shadow:
+    inset 0 1.13pt 0 -1pt #fff,
+    inset 0 1.4pt 0 -1pt #808080;
+  break-inside: avoid;
+}
+
+.content {
+  padding-bottom: 14pt;
+}

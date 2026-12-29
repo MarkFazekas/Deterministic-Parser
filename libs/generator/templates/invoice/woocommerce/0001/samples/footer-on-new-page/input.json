@@ -1,0 +1,96 @@
+{
+  "template": "invoice/woocommerce/0001",
+  "currency": "HUF",
+  "logo": "data:image/png;base64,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",
+  "sellerName": "Brightwater Ceramics",
+  "sellerAddress": "14 Example Street, Third Floor\n00014 Sample City\nSampleland\nVAT: EX000000014",
+  "customerName": "Casey Example",
+  "customerAddress": "00200 Test Springs\n200 Sample Avenue",
+  "customerTaxNumber": "EX000000200",
+  "customerCountry": "Sampleland",
+  "customerEmail": "casey@example.com",
+  "invoiceNumber": "BW202700426",
+  "issueDate": "2027-08-02",
+  "orderNumber": "20431",
+  "orderDate": "2027-08-01",
+  "paymentMethod": "Cash on delivery at the door",
+  "items": [
+    {
+      "description": "Clay Teapot, No. 1",
+      "quantity": "1",
+      "price": "2150"
+    },
+    {
+      "description": "Linen Apron, No. 2",
+      "quantity": "2",
+      "price": "2475"
+    },
+    {
+      "description": "Clay Block, No. 3",
+      "quantity": "3",
+      "price": "2800"
+    },
+    {
+      "description": "Oak Stand, No. 4",
+      "quantity": "1",
+      "price": "3125"
+    },
+    {
+      "description": "Ash Brush, No. 5",
+      "quantity": "2",
+      "price": "3450"
+    },
+    {
+      "description": "Glaze Set, No. 6",
+      "quantity": "3",
+      "price": "3775"
+    },
+    {
+      "description": "Clay Teapot, No. 7",
+      "quantity": "1",
+      "price": "4100"
+    },
+    {
+      "description": "Linen Apron, No. 8",
+      "quantity": "2",
+      "price": "4425"
+    },
+    {
+      "description": "Clay Block, No. 9",
+      "quantity": "3",
+      "price": "4750"
+    },
+    {
+      "description": "Oak Stand, No. 10",
+      "quantity": "1",
+      "price": "5075"
+    },
+    {
+      "description": "Ash Brush, No. 11",
+      "quantity": "2",
+      "price": "5400"
+    },
+    {
+      "description": "Glaze Set, No. 12",
+      "quantity": "3",
+      "price": "5725"
+    },
+    {
+      "description": "Clay Teapot, No. 13",
+      "quantity": "1",
+      "price": "6050"
+    },
+    {
+      "description": "Linen Apron, No. 14",
+      "quantity": "2",
+      "price": "6375"
+    },
+    {
+      "description": "Clay Block, No. 15",
+      "quantity": "3",
+      "price": "6700"
+    }
+  ],
+  "footerHeading": "How to Pay",
+  "footerText": "Please pay within ten days to EX00 0000 0000 0000 0014, BIC TESTGB00\nLarge orders: orders@brightwater.example.com\nWe take back every crate."
+}

@@ -1,6 +1,6 @@
 # Open Sans
 
-The font of the original. Version 3.003 from [google/fonts](https://github.com/google/fonts/tree/main/ofl/opensans), under the SIL Open Font License in [OFL.txt](OFL.txt), which reserves no font name, so a reduced file may keep the name.
+The font of Exotic India and WooCommerce. Version 3.003 from [google/fonts](https://github.com/google/fonts/tree/main/ofl/opensans), under the SIL Open Font License in [OFL.txt](OFL.txt), which reserves no font name, so a reduced file may keep the name.
 
 The files are the weights 400, 600 and 700 of the variable font, in normal width. They hold Latin, Greek, Cyrillic, punctuation, currency signs and common symbols, without hinting. To make them again with [fonttools](https://github.com/fonttools/fonttools) and brotli, for each weight:
 

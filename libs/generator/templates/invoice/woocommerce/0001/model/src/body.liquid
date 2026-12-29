@@ -1,0 +1,80 @@
+<main>
+  <div class="content">
+    <header>
+      {%- if logo != blank %}
+      <img src="{{ logo }}" alt="Logo">
+      {%- endif %}
+      <div class="seller">
+        {%- if sellerName != blank %}
+        <p class="name">{{ sellerName }}</p>
+        {%- endif %}
+        {%- if sellerAddress != blank %}
+        <p>{{ sellerAddress }}</p>
+        {%- endif %}
+      </div>
+    </header>
+    <h1>INVOICE</h1>
+    <div class="details">
+      <div class="buyer">
+        {%- if customerName != blank %}
+        <p>{{ customerName }}</p>
+        {%- endif %}
+        {%- if customerAddress != blank %}
+        <p>{{ customerAddress }}</p>
+        {%- endif %}
+        {%- if customerTaxNumber != blank %}
+        <p>Tax Number: {{ customerTaxNumber }}</p>
+        {%- endif %}
+        {%- if customerCountry != blank %}
+        <p>{{ customerCountry }}</p>
+        {%- endif %}
+        {%- if customerEmail != blank %}
+        <p>{{ customerEmail }}</p>
+        {%- endif %}
+      </div>
+      {%- if invoiceNumber != blank or issueDate != blank or orderNumber != blank or orderDate != blank or paymentMethod != blank %}
+      <dl class="order">
+        {%- if invoiceNumber != blank %}
+        <div><dt>Invoice Number:</dt><dd>{{ invoiceNumber }}</dd></div>
+        {%- endif %}
+        {%- if issueDate != blank %}
+        <div><dt>Invoice Date:</dt><dd>{{ issueDate }}</dd></div>
+        {%- endif %}
+        {%- if orderNumber != blank %}
+        <div><dt>Order Number:</dt><dd>{{ orderNumber }}</dd></div>
+        {%- endif %}
+        {%- if orderDate != blank %}
+        <div><dt>Order Date:</dt><dd>{{ orderDate }}</dd></div>
+        {%- endif %}
+        {%- if paymentMethod != blank %}
+        <div><dt>Payment Method:</dt><dd>{{ paymentMethod }}</dd></div>
+        {%- endif %}
+      </dl>
+      {%- endif %}
+    </div>
+    <table>
+      <thead>
+        <tr><th scope="col">Product</th><th scope="col">Quantity</th><th scope="col">Price</th></tr>
+      </thead>
+      <tbody>
+        {%- for item in items %}
+        <tr><td>{{ item.description }}</td><td>{{ item.quantity }}</td><td>{{ item.price }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    <dl class="totals">
+      <div><dt>Subtotal</dt><dd>{{ total }}</dd></div>
+      <div class="total"><dt>Total</dt><dd>{{ total }}</dd></div>
+    </dl>
+  </div>
+  {%- if footerHeading != blank or footerText != blank %}
+  <footer>
+    {%- if footerHeading != blank %}
+    <p class="name">{{ footerHeading }}</p>
+    {%- endif %}
+    {%- if footerText != blank %}
+    <p>{{ footerText }}</p>
+    {%- endif %}
+  </footer>
+  {%- endif %}
+</main>

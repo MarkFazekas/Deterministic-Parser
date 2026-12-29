@@ -99,12 +99,19 @@
       ],
       "@generator/invoice-wise-web-0001-model": ["./libs/generator/templates/invoice/wise-web/0001/model/src/index.ts"],
       "@generator/invoice-wise-web-0001-page": ["./libs/generator/templates/invoice/wise-web/0001/page/src/index.ts"],
+      "@generator/invoice-woocommerce-0001-model": [
+        "./libs/generator/templates/invoice/woocommerce/0001/model/src/index.ts"
+      ],
+      "@generator/invoice-woocommerce-0001-page": [
+        "./libs/generator/templates/invoice/woocommerce/0001/page/src/index.ts"
+      ],
       "@generator/renderer": ["./libs/generator/renderer/src/index.ts"],
       "@generator/shared": ["./libs/generator/shared/src/index.ts"],
       "@generator/shared/arimo": ["./libs/generator/shared/src/lib/arimo.ts"],
       "@generator/shared/dejavu-sans": ["./libs/generator/shared/src/lib/dejavu-sans.ts"],
       "@generator/shared/model": ["./libs/generator/shared/src/model.ts"],
       "@generator/shared/inter": ["./libs/generator/shared/src/lib/inter.ts"],
+      "@generator/shared/open-sans": ["./libs/generator/shared/src/lib/open-sans.ts"],
       "@generator/shared/roboto": ["./libs/generator/shared/src/lib/roboto.ts"],
       "@generator/transaction-statement-card-payment-0001-model": [
         "./libs/generator/templates/transaction-statement/card-payment/0001/model/src/index.ts"
