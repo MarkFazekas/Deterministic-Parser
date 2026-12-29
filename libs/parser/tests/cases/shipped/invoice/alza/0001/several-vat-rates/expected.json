@@ -1,0 +1,125 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "alza",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice",
+    "kind": "invoice",
+    "subtitle": "Warranty card and receipt",
+    "invoice_number": "BIRD 27/0420",
+    "seller_name": "Brightwater Birdhouses",
+    "seller_address": "14 Example Street, 00014 Sample City",
+    "seller_registration_number": "0000000014",
+    "seller_tax_number": "00000014-0-00",
+    "seller_vat_number": "EX00000014",
+    "seller_website": "birds.example.com",
+    "seller_contact": "birds.example.com/ask",
+    "seller_phone": "+000000000014",
+    "issue_date": "2027-03-09",
+    "supply_date": "2027-03-05",
+    "due_date": "2027-03-24",
+    "received_date": "2027-03-17",
+    "payment_method": "Cash at the counter",
+    "bank_name": "Example Bank (fictional)",
+    "iban": "EX00000000000000000000000014",
+    "account_currency": "HUF",
+    "bic": "EXAMPLE0",
+    "bank_account": "00000000-00000000-00000014",
+    "reference_number": "20420",
+    "buyer_name": "Northfield Test Industries Inc.",
+    "buyer_address": "240 Sample Avenue",
+    "buyer_postal_code": "00200",
+    "buyer_city": "Test Springs",
+    "buyer_registration_number": "00-00-000200",
+    "buyer_tax_number": "00000200-0-00",
+    "buyer_vat_number": "EX00000200",
+    "buyer_email": "orders@example.com",
+    "buyer_phone": "+000000000200",
+    "items": [
+      {
+        "code": "BT310K",
+        "name": "Seed mix for the winter, 5 kg",
+        "quantity": "2",
+        "unit_price": "2976.19",
+        "net": "5952.38",
+        "vat": "297.62",
+        "vat_rate": "5",
+        "gross": "6250.00",
+        "warranty": "6"
+      },
+      {
+        "code": "GUIDE",
+        "name": "Walk along the ponds with a guide",
+        "quantity": "2",
+        "unit_price": "1850.00",
+        "net": "3700.00",
+        "vat": "0.00",
+        "vat_rate": "0",
+        "gross": "3700.00"
+      },
+      {
+        "code": "BT204",
+        "name": "Birdhouse, larch, with a hole of 32 mm",
+        "quantity": "3",
+        "unit_price": "7200.00",
+        "net": "21600.00",
+        "vat": "4320.00",
+        "vat_rate": "20",
+        "gross": "25920.00",
+        "warranty": "18"
+      },
+      {
+        "code": "BOOK5",
+        "name": "Which bird sings there? A book about\nsongs",
+        "quantity": "4",
+        "unit_price": "2252.86",
+        "net": "9011.43",
+        "vat": "450.57",
+        "vat_rate": "5",
+        "gross": "9462.00"
+      }
+    ],
+    "gross_total": "45332.00",
+    "rounding": "-2.00",
+    "total": "45330.00",
+    "currency": "HUF",
+    "vat_rates_without_sign": false,
+    "vat_rates": [
+      {
+        "rate": "20",
+        "net": "21600.00",
+        "vat": "4320.00"
+      },
+      {
+        "rate": "5",
+        "net": "14963.81",
+        "vat": "748.19"
+      },
+      {
+        "rate": "0",
+        "net": "3700.00",
+        "vat": "0.00"
+      }
+    ],
+    "payment_note": "First of two parts.",
+    "product_identifiers": "BT204: ring 000016, Example Carpentry",
+    "security_mark": "SAMPLE0MARK0014"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1"
+    },
+    {
+      "name": "boxed_letter",
+      "text": "E"
+    },
+    {
+      "name": "printed_by",
+      "text": "Nest Printer 3 9.3.2027 14:05:33"
+    }
+  ]
+}
