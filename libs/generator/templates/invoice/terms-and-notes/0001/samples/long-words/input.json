@@ -1,0 +1,33 @@
+{
+  "template": "invoice/terms-and-notes/0001",
+  "currency": "CHF",
+  "sellerName": "Seller0001Seller0002Seller0003Seller0004Seller0005Seller0006Seller0007Seller0008Seller0009Seller0010Seller0011Seller0012",
+  "sellerPhone": "Phone0001Phone0002Phone0003Phone0004Phone0005Phone0006Phone0007Phone0008Phone0009Phone0010Phone0011Phone0012Phone0013Phone0014Phone0015Phone0016Phone0017Phone0018Phone0019Phone0020Phone0021Phone0022Phone0023Phone0024Phone0025Phone0026Phone0027Phone0028Phone0029Phone0030",
+  "sellerAddress": "Street0001Street0002Street0003Street0004Street0005Street0006Street0007Street0008Street0009Street0010Street0011Street0012Street0013Street0014Street0015Street0016Street0017Street0018Street0019Street0020Street0021Street0022Street0023Street0024Street0025Street0026Street0027Street0028Street0029Street0030",
+  "sellerWebsite": "https://website0001website0002website0003website0004website0005website0006website0007website0008website0009website0010website0011website0012website0013website0014website0015website0016website0017website0018website0019website0020website0021website0022website0023website0024website0025website0026website0027website0028website0029website0030.example.com",
+  "customerName": "Customer0001Customer0002Customer0003Customer0004Customer0005Customer0006Customer0007Customer0008Customer0009Customer0010Customer0011Customer0012",
+  "customerPhone": "Call0001Call0002Call0003Call0004Call0005Call0006Call0007Call0008Call0009Call0010Call0011Call0012",
+  "customerEmail": "department0001department0002department0003department0004department0005department0006department0007department0008@example.com",
+  "customerAddress": "Avenue0001Avenue0002Avenue0003Avenue0004Avenue0005Avenue0006Avenue0007Avenue0008Avenue0009Avenue0010Avenue0011Avenue0012",
+  "receiptNumber": "Serial0001Serial0002Serial0003Serial0004Serial0005Serial0006Serial0007Serial0008Serial0009Serial0010Serial0011Serial0012Serial0013Serial0014Serial0015Serial0016Serial0017Serial0018Serial0019Serial0020Serial0021Serial0022Serial0023Serial0024",
+  "paidDate": "2027-10-30",
+  "items": [
+    {
+      "description": "https://shop.example.com/product0001product0002product0003product0004product0005product0006product0007product0008product0009product0010product0011product0012product0013product0014product0015product0016product0017product0018product0019product0020product0021product0022product0023product0024product0025product0026product0027product0028product0029product0030product0031product0032product0033product0034product0035product0036product0037product0038product0039product0040product0041product0042product0043product0044product0045product0046product0047product0048product0049product0050product0051product0052product0053product0054product0055product0056product0057product0058product0059product0060",
+      "unitCost": "95",
+      "quantity": "7.5"
+    },
+    {
+      "description": "Item taller than a page\nPart 01: lesson, see page 01\nPart 02: lesson, see page 02\nPart 03: lesson, see page 03\nPart 04: lesson, see page 04\nPart 05: lesson, see page 05\nPart 06: lesson, see page 06\nPart 07: lesson, see page 07\nPart 08: lesson, see page 08\nPart 09: lesson, see page 09\nPart 10: lesson, see page 10\nPart 11: lesson, see page 11\nPart 12: lesson, see page 12\nPart 13: lesson, see page 13\nPart 14: lesson, see page 14\nPart 15: lesson, see page 15\nPart 16: lesson, see page 16\nPart 17: lesson, see page 17\nPart 18: lesson, see page 18\nPart 19: lesson, see page 19\nPart 20: lesson, see page 20\nPart 21: lesson, see page 21\nPart 22: lesson, see page 22\nPart 23: lesson, see page 23\nPart 24: lesson, see page 24\nPart 25: lesson, see page 25\nPart 26: lesson, see page 26\nPart 27: lesson, see page 27\nPart 28: lesson, see page 28\nPart 29: lesson, see page 29\nPart 30: lesson, see page 30\nPart 31: lesson, see page 31\nPart 32: lesson, see page 32\nPart 33: lesson, see page 33\nPart 34: lesson, see page 34\nPart 35: lesson, see page 35\nPart 36: lesson, see page 36\nPart 37: lesson, see page 37\nPart 38: lesson, see page 38\nPart 39: lesson, see page 39\nPart 40: lesson, see page 40\nPart 41: lesson, see page 41\nPart 42: lesson, see page 42\nPart 43: lesson, see page 43\nPart 44: lesson, see page 44\nPart 45: lesson, see page 45\nPart 46: lesson, see page 46\nPart 47: lesson, see page 47\nPart 48: lesson, see page 48\nPart 49: lesson, see page 49\nPart 50: lesson, see page 50\nPart 51: lesson, see page 51\nPart 52: lesson, see page 52\nPart 53: lesson, see page 53\nPart 54: lesson, see page 54",
+      "unitCost": "12.5",
+      "quantity": "4"
+    },
+    {
+      "description": "Largest numbers",
+      "unitCost": "888888888888.888888",
+      "quantity": "900000000.000001"
+    }
+  ],
+  "discount": "888888888888.88",
+  "terms": "Remark0001Remark0002Remark0003Remark0004Remark0005Remark0006Remark0007Remark0008Remark0009Remark0010Remark0011Remark0012Remark0013Remark0014Remark0015Remark0016Remark0017Remark0018Remark0019Remark0020Remark0021Remark0022Remark0023Remark0024Remark0025Remark0026Remark0027Remark0028Remark0029Remark0030Remark0031Remark0032Remark0033Remark0034Remark0035Remark0036Remark0037Remark0038Remark0039Remark0040Remark0041Remark0042Remark0043Remark0044Remark0045Remark0046Remark0047Remark0048Remark0049Remark0050Remark0051Remark0052Remark0053Remark0054Remark0055Remark0056Remark0057Remark0058Remark0059Remark0060Remark0061Remark0062Remark0063Remark0064Remark0065Remark0066Remark0067Remark0068Remark0069Remark0070Remark0071Remark0072Remark0073Remark0074Remark0075Remark0076Remark0077Remark0078Remark0079Remark0080Remark0081Remark0082Remark0083Remark0084Remark0085Remark0086Remark0087Remark0088Remark0089Remark0090"
+}

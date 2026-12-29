@@ -1,0 +1,26 @@
+{
+  "template": "invoice/terms-and-notes/0001",
+  "currency": "EUR",
+  "settings": {
+    "showTotal": false
+  },
+  "sellerName": "Brightwater Art School",
+  "sellerPhone": "(555) 010-0142",
+  "sellerAddress": "14 Example Street, Building B\nSample City, EX 00000\nSampleland",
+  "sellerWebsite": "https://brightwater.example.com",
+  "customerName": "Alex Placeholder",
+  "customerPhone": "+00 555 010 0163",
+  "customerEmail": "alex@example.org",
+  "customerAddress": "Exampleland",
+  "receiptNumber": "RCT-20419",
+  "paidDate": "2027-01-08",
+  "items": [
+    {
+      "description": "Drawing Course (Early Booking)",
+      "unitCost": "312.40",
+      "quantity": "1"
+    }
+  ],
+  "discount": "62.48",
+  "terms": "Paid by card."
+}

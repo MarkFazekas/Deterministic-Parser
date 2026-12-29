@@ -8,6 +8,7 @@ import { stripe0001 } from '@generator/invoice-stripe-0001-model';
 import { stripe0002 } from '@generator/invoice-stripe-0002-model';
 import { stripe0003 } from '@generator/invoice-stripe-0003-model';
 import { teachable0001 } from '@generator/invoice-teachable-0001-model';
+import { termsAndNotes0001 } from '@generator/invoice-terms-and-notes-0001-model';
 import { transactionDetails0001 } from '@generator/invoice-transaction-details-0001-model';
 import { wiseClassic0001 } from '@generator/invoice-wise-classic-0001-model';
 import { wiseWeb0001 } from '@generator/invoice-wise-web-0001-model';
@@ -26,6 +27,7 @@ export const templates: readonly Template[] = [
   stripe0002,
   stripe0003,
   teachable0001,
+  termsAndNotes0001,
   transactionDetails0001,
   wiseClassic0001,
   wiseWeb0001,
