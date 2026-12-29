@@ -15,8 +15,8 @@ export const settingsSchema = z.strictObject(
   {
     design: designSchema.default('newest').meta({
       description:
-        'State of the design. "earlier" is how the page looked until 2026: the same, but with the text above the title, ' +
-        'the headings, the tables, trackingNote, agreementNote and helpNote in Arial.',
+        'State of the design. "earlier" is how the page looked until summer 2026: the same, but with the text above ' +
+        'the title, the headings, the tables, trackingNote, agreementNote and helpNote in Arial.',
     }),
     pageName: pageNameSchema.default('Transaction details').meta({
       description:
