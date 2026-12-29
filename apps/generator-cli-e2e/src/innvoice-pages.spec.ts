@@ -10,7 +10,7 @@ const template = {
 };
 
 const blocks =
-  /^Description Quantity [\s\S]*?^value value value$|^Item (\d+) starts[\s\S]*?^Item \1 ends$|^VAT Net value VAT value Gross value$[\s\S]*?^Payable$[\s\S]*? Ft$/gm;
+  /^Description Quantity [\s\S]*?^Gross\nvalue$|^Item (\d+) starts[\s\S]*?^Item \1 ends\n2 .*$|^VAT Net value VAT value Gross value$[\s\S]*?^Payable$[\s\S]*? Ft$/gm;
 
 /** Checks that every page has the bottom with its number. */
 function expectFrames(pages: readonly string[]): void {
@@ -20,7 +20,7 @@ function expectFrames(pages: readonly string[]): void {
   }
 }
 
-// A page holds fewer than 16 of these items, so every block meets the end of a page.
+// A page holds fewer than 14 of these items, so every block meets the end of a page.
 for (const firstCount of [6, 14, 22]) {
   const counts = Array.from({ length: 8 }, (_, index) => firstCount + index);
 

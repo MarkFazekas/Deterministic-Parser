@@ -212,10 +212,10 @@ td {
   break-inside: avoid;
 }
 
-/* The totals never stand on a page without an item. */
+/* They may start a page without an item. With `break-before: avoid`, Chromium splits them when the items began two pages
+   earlier. */
 .totals {
   padding-top: 28.5pt;
-  break-before: avoid;
 }
 
 .summary {
@@ -286,4 +286,11 @@ footer {
 
 footer p + p {
   text-align: right;
+}
+
+/* A margin box loads no font, so without any text in the footer the number of the page would have another one. */
+footer::after {
+  position: absolute;
+  visibility: hidden;
+  content: '0/0';
 }
