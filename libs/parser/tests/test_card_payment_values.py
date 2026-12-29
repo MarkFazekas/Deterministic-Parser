@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING
 
 import pytest
-from card_payment import PLAIN, list_leftovers, read_fields, read_incomplete, vary
+from card_payment import PLAIN, list_leftovers, list_warnings, read_fields, read_incomplete, vary
 
 if TYPE_CHECKING:
     from made_statements import ExtraText, MadeStatement
@@ -112,3 +112,11 @@ def test_second_label_on_a_line_is_a_leftover(second: str) -> None:
     line = f"To: CORNER SHOP {second}"
 
     assert line in list_leftovers(vary(details=(line, *others)))
+
+
+@pytest.mark.parametrize("name", ["bank", "holder", "address"])
+def test_unknown_label_in_a_name_is_a_warning(name: str) -> None:
+    changed = vary(**{name: ("Phone: 55",)})
+
+    assert "Phone: 55" in read_fields(changed).values()
+    assert list_warnings(changed) == ["labelled_line_in_text"]

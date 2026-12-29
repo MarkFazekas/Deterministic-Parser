@@ -92,11 +92,8 @@ def _read_column(document: Document, frame: Frame, column: Column, label: Label)
 
 
 def _read_buyer(document: Document, column: Column) -> None:
-    if any(map(labels.has_label_inside, column.lines)):
-        return
-    document.label(column.label, labels.BUYER)
-    document.data.read("buyer", *column.lines)
-    labels.warn_about_labels(document, *column.lines)
+    if labels.read_block(document, "buyer", column.lines):
+        document.label(column.label, labels.BUYER)
 
 
 def _is_number(frame: Frame, lines: Lines) -> bool:

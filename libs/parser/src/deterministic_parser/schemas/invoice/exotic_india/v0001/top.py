@@ -3,6 +3,7 @@
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.free_text import read_free_text
 from deterministic_parser.schemas.invoice.exotic_india.v0001.dates import parse_date
 from deterministic_parser.schemas.invoice.exotic_india.v0001.frame import (
     ROW_SIZE,
@@ -11,13 +12,13 @@ from deterministic_parser.schemas.invoice.exotic_india.v0001.frame import (
     is_wrapped,
 )
 from deterministic_parser.schemas.invoice.exotic_india.v0001.labels import (
+    CLEAR_LABELS,
     GREETING,
     INVOICE_NUMBER,
     ITEMS,
     TITLE,
     claim_label,
     has_label,
-    read_free_text,
 )
 from deterministic_parser.schemas.invoice.exotic_india.v0001.prose import Prose, find_prose
 
@@ -132,7 +133,7 @@ def _read_greeting(document: Document, lines: Sequence[Text]) -> None:
     if _is_name(name):
         document.label(word, GREETING)
         document.fixed_text(comma, ",")
-        read_free_text(document, "customer_name", name)
+        read_free_text(document, "customer_name", name, clear=CLEAR_LABELS)
 
 
 def _is_name(lines: Sequence[Text]) -> bool:

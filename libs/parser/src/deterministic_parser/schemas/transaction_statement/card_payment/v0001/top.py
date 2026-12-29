@@ -5,6 +5,7 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Label
+from deterministic_parser.schemas.free_text import warn_about_labels
 from deterministic_parser.schemas.iban import is_valid_iban
 from deterministic_parser.schemas.spacing import drop_crowded
 from deterministic_parser.schemas.transaction_statement.card_payment.v0001.dates import DATE_AT_THE_END, parse_date
@@ -78,13 +79,18 @@ def read_top(document: Document, frame: Frame, heading: Heading, lines: Sequence
 
 
 def _read_parties(document: Document, frame: Frame, heading: Heading, left: Sequence[Text]) -> None:
-    """Reads the bank, which stands beside the title, and the holder of the account below it."""
+    """Reads the bank, which stands beside the title, and the holder of the account below it.
+
+    A sample has the labels of the layout in all of these texts, also at the start of a line. So a known label makes
+    none of them a leftover, as `read_free_text` would do.
+    """
     end = heading.subtitle.bottom
     left = [line for line in left if not _is_over_title(line, heading)]
     if left and _is_beside(left[0], heading):
         # A long name of the bank may reach below the date.
         bank = _take_name(frame, left)
         document.data.read("bank_name", *bank)
+        warn_about_labels(document, bank)
         bottoms = [line.bottom for line in bank]
         end = max((end, *bottoms))
         # Any other text beside the title is unexpected.
@@ -177,6 +183,7 @@ def _read_holder(document: Document, frame: Frame, lines: Sequence[Text]) -> Non
             return
     address = take_run(frame, usual)
     document.data.read("account_holder_address", *address)
+    warn_about_labels(document, (*name, *address))
 
 
 def _take_name(frame: Frame, lines: Sequence[Text]) -> list[Text]:

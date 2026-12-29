@@ -104,6 +104,11 @@ class Document:  # noqa: WPS214 -- it has everything that a schema can do with a
         self._laid_out = laid_out
         self._progress = progress
 
+    @property
+    def labels(self) -> Sequence[Label]:
+        """All labels of the schema."""
+        return self._labels
+
     @cached_property
     def pages(self) -> tuple[Text, ...]:
         """The visible text of each page."""
@@ -153,7 +158,7 @@ class Document:  # noqa: WPS214 -- it has everything that a schema can do with a
         several languages, such as "Description", tells nothing. Without any text the answer is false.
         """
         wordings = {text.text for text in printed if text}
-        telling = WordingSet(wording for label in self._labels for wording in label.telling)
+        telling = WordingSet(wording for label in self.labels for wording in label.telling)
         return bool(wordings) and not any(map(telling.starts, wordings))
 
     def split_label(self, line: Text, *labels: Label) -> Labelled | None:
@@ -166,7 +171,7 @@ class Document:  # noqa: WPS214 -- it has everything that a schema can do with a
         """
         for label in labels:
             self._check_label(label)
-        return split_label(line, labels, self._labels)
+        return split_label(line, labels, self.labels)
 
     def fixed_text(self, region: Text, wording: str) -> bool:
         """Claims the first place in a region with a text that is the same in every document of the layout.
@@ -210,14 +215,14 @@ class Document:  # noqa: WPS214 -- it has everything that a schema can do with a
         self._progress.warnings.append(warning)
 
     def _check_label(self, label: Label) -> None:
-        if label not in self._labels:
+        if label not in self.labels:
             message = f'The label "{label.role}" is missing in the labels of the schema'
             raise SchemaError(message)
 
     def _is_other_label(self, wording: str, label: Label) -> bool:
         if label.resembles(wording):
             return False
-        return any(other.resembles(wording) for other in self._labels)
+        return any(other.resembles(wording) for other in self.labels)
 
 
 def _convert[Converted](text: str, convert: Callable[[str], Converted]) -> Converted | None:
