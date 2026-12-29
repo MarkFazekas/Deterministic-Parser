@@ -1,4 +1,7 @@
-"""Checks whether the amounts add up. It allows the differences that the ways of rounding of the layout produce."""
+"""Checks whether the amounts add up. It allows the differences that the ways of rounding of the layout produce.
+
+`describe_mismatch` makes the warning about two numbers that differ, and tells a rounding from a mistake.
+"""
 
 from decimal import Decimal
 from typing import TYPE_CHECKING, NamedTuple
@@ -9,6 +12,49 @@ if TYPE_CHECKING:
 ZERO = Decimal(0)
 HALF = Decimal("0.5")
 PERCENT = Decimal("0.01")
+MISTAKE = "amounts_do_not_add_up"
+ROUNDING = "rounding_difference"
+
+
+# A number, and the words before it in a message, such as "The items add up to".
+type Named = tuple[str, Decimal]
+# How many rounded amounts are in two numbers. An amount that is multiplied can count as a part of one.
+type Count = Decimal | int
+
+
+class Mismatch(NamedTuple):
+    """The code and the message of a warning."""
+
+    code: str
+    message: str
+
+
+def is_rounding(first: Decimal, second: Decimal, decimals: int, rounded: Count = 1) -> bool:
+    """Tells whether rounding alone can explain the difference of two numbers.
+
+    `rounded` says how many rounded amounts are in them. Each can be half a unit of the last decimal off. An amount that
+    is multiplied counts as often as that, such as 0.2 times for a tax of 20 %.
+    """
+    return abs(first - second).scaleb(decimals) <= HALF * rounded
+
+
+def describe_mismatch(first: Named, second: Named, decimals: int, rounded: Count = 0) -> Mismatch:
+    """Describes two numbers that differ but should be the same.
+
+    It is a mistake, unless the schema says how many amounts are `rounded` and `is_rounding` explains it with them.
+    """
+    first_words, first_number = first
+    second_words, second_number = second
+    can_be_rounded = is_rounding(first_number, second_number, decimals, rounded)
+    start = f"{first_words} {_print(first_number, decimals)}"
+    end = f"{second_words} {_print(second_number, decimals)}"
+    return Mismatch(ROUNDING if can_be_rounded else MISTAKE, f"{start}, but {end}.")
+
+
+def compare(first: Named, second: Named, decimals: int) -> Iterator[Mismatch]:
+    """Describes two numbers if they are not exactly the same."""
+    if first[1] != second[1]:
+        yield describe_mismatch(first, second, decimals)
 
 
 class ItemAmounts(NamedTuple):
@@ -33,7 +79,7 @@ class ItemAmounts(NamedTuple):
     def is_product(self, decimals: int) -> bool:
         """Tells whether all three are printed and the amount is the unit cost times the quantity."""
         is_complete = None not in {self.unit_cost, self.quantity, self.amount}
-        return is_complete and _is_rounded(self.printed, self.exact, decimals)
+        return is_complete and is_rounding(self.printed, self.exact, decimals)
 
 
 class Sums:
@@ -49,35 +95,42 @@ class Sums:
         rounded_last = sum((item.exact for item in items), ZERO)
         self._item_sums = (rounded_first, rounded_last)
 
-    def find_item_mistakes(self) -> Iterator[str]:
+    def find_item_mistakes(self) -> Iterator[Mismatch]:
         """Describes each item whose amount is not its unit cost times its quantity."""
         for number, item in enumerate(self._items, start=1):
             # An amount may also be printed with all its decimals.
             decimals = max(self._decimals, count_decimals(item.printed))
-            is_right = _is_rounded(item.printed, item.exact, decimals)
+            is_right = is_rounding(item.printed, item.exact, decimals)
             if item.amount is not None and not is_right:
-                yield f"The amount of item {number} is not its unit cost times its quantity."
+                product = (f"The unit cost of item {number} times its quantity is", item.exact)
+                yield describe_mismatch(product, ("its amount is", item.printed), self._decimals)
 
-    def find_mistakes(self, amounts: Mapping[str, Decimal]) -> Iterator[str]:
+    def find_mistakes(self, amounts: Mapping[str, Decimal]) -> Iterator[Mismatch]:
         """Describes what does not agree in the rows between the items and the total. A missing row counts as zero."""
         subtotal = amounts.get("subtotal", ZERO)
         discount = amounts.get("discount", ZERO)
         rate = amounts.get("tax_rate", ZERO) * PERCENT
         tax = amounts.get("tax", ZERO)
         shipping = amounts.get("shipping", ZERO)
-        if not self._agrees(subtotal, self._item_sums):
-            yield "The items do not add up to the subtotal."
+        yield from self._check_items(subtotal)
         # The tax and the total come from the rounded amounts or from the exact ones.
         taxed = [each + discount for each in (subtotal, *self._item_sums)]
         if not self._agrees(tax, (base * rate for base in taxed)):
-            yield "The tax is not the tax rate of the subtotal and the discount."
+            exact = ("The tax rate of the subtotal and the discount gives", taxed[0] * rate)
+            yield describe_mismatch(exact, ("the tax is", tax), self._decimals)
         totals = [base + base * rate + shipping for base in taxed]
         printed_sum = subtotal + discount + tax + shipping
         if self._total != printed_sum and not self._agrees(self._total, totals):
-            yield "The amounts do not add up to the total."
+            rows = ("The amounts add up to", printed_sum)
+            yield describe_mismatch(rows, ("the total is", self._total), self._decimals)
+
+    def _check_items(self, subtotal: Decimal) -> Iterator[Mismatch]:
+        if not self._agrees(subtotal, self._item_sums):
+            items = ("The items add up to", self._item_sums[0])
+            yield describe_mismatch(items, ("the subtotal is", subtotal), self._decimals)
 
     def _agrees(self, printed: Decimal, candidates: Iterable[Decimal]) -> bool:
-        return any(_is_rounded(printed, exact, self._decimals) for exact in candidates)
+        return any(is_rounding(printed, exact, self._decimals) for exact in candidates)
 
 
 def count_decimals(number: Decimal) -> int:
@@ -87,7 +140,7 @@ def count_decimals(number: Decimal) -> int:
     return len(fraction)
 
 
-def _is_rounded(printed: Decimal, exact: Decimal, decimals: int) -> bool:
-    """Tells whether a number can be the rounded form of another one; a half may go up or down."""
-    difference = abs(printed - exact)
-    return difference.scaleb(decimals) <= HALF
+def _print(number: Decimal, decimals: int) -> str:
+    """Prints a number with the usual number of decimals, or with more if it has them."""
+    count = max(decimals, count_decimals(number.normalize()))
+    return f"{number:.{count}f}"

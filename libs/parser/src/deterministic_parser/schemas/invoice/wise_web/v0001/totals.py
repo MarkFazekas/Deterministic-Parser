@@ -168,7 +168,7 @@ def read_totals(
     if not mistakes or TOTAL.is_known(total.label.text):
         _read_total(document, total)
     for mistake in (*sums.find_item_mistakes(), *mistakes):
-        document.warn("amounts_do_not_add_up", mistake)
+        document.warn(*mistake)
 
 
 def _find_rows(closing: Closing, total: Total) -> list[Row]:

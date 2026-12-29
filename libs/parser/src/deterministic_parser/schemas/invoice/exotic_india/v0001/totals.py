@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from deterministic_parser.schemas.currencies import derive_currency
 from deterministic_parser.schemas.invoice.exotic_india.v0001.amounts import parse_money
 from deterministic_parser.schemas.invoice.exotic_india.v0001.labels import ADJUSTMENT, TOTAL, claim_label
+from deterministic_parser.schemas.sums import count_decimals, describe_mismatch
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -17,6 +18,7 @@ if TYPE_CHECKING:
 
 # An adjustment and the total.
 MOST_ROWS = 2
+ADDED = "The items and the adjustment add up to"
 
 
 def find_symbol(rows: Rows) -> str:
@@ -36,7 +38,8 @@ def read_totals(document: Document, rows: Rows, *, is_foreign: bool) -> None:
     total = parse_money(last.amount.text)
     if total is None or total.is_reduction:
         return
-    adds_up = _add_up(rows) == total.amount
+    printed_sum = _add_up(rows)
+    adds_up = printed_sum == total.amount
     if is_foreign and not (adds_up and _can_prove(rows, total)):
         return
     claim = partial(claim_label, document, is_foreign=is_foreign)
@@ -47,8 +50,9 @@ def read_totals(document: Document, rows: Rows, *, is_foreign: bool) -> None:
         _read_amount(document, "total", last, total)
         derive_currency(document, total.symbol, last.amount.page)
     if not adds_up:
-        message = "The items and the adjustment do not add up to the total."
-        document.warn("amounts_do_not_add_up", message, last.amount.page)
+        printed = ("the total is", total.amount)
+        mismatch = describe_mismatch((ADDED, printed_sum), printed, count_decimals(total.amount))
+        document.warn(*mismatch, last.amount.page)
 
 
 def _add_up(rows: Rows) -> Decimal:

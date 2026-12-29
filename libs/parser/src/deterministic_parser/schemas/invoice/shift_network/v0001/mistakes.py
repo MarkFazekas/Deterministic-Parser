@@ -2,33 +2,35 @@
 
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schemas.sums import Sums
+from deterministic_parser.schemas.sums import ZERO, Sums, compare, describe_mismatch
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
     from decimal import Decimal
 
     from deterministic_parser.schemas.invoice.shift_network.v0001.totals import Totals
-    from deterministic_parser.schemas.sums import ItemAmounts
+    from deterministic_parser.schemas.sums import ItemAmounts, Mismatch
 
 
-def find_mistakes(totals: Totals, items: Sequence[ItemAmounts], paid: Decimal, due: Decimal) -> Iterator[str]:
+def find_mistakes(totals: Totals, items: Sequence[ItemAmounts], paid: Decimal, due: Decimal) -> Iterator[Mismatch]:
     """Describes what does not agree, given the sums of the payments and of the payments due."""
     total = totals.purchases.number
-    sums = Sums(items, total, totals.currency.decimals)
+    decimals = totals.currency.decimals
+    sums = Sums(items, total, decimals)
     yield from sums.find_item_mistakes()
     # A discount and a tax are items, so nothing stands between the items and the total.
     if any(sums.find_mistakes({"subtotal": total})):
-        yield "The items do not add up to the total."
-    if paid != totals.payments.number:
-        yield "The payments do not add up to their total."
+        item_sum = sum((item.printed for item in items), ZERO)
+        yield describe_mismatch(("The items add up to", item_sum), ("the total is", total), decimals)
+    total_paid = totals.payments.number
     outstanding = totals.outstanding.number
-    if due != outstanding:
-        yield "The payments due do not add up to the outstanding balance."
-    if total - totals.payments.number != outstanding:
-        yield "The outstanding balance is not the total without the payments."
+    balance = ("the outstanding balance is", outstanding)
+    yield from compare(("The payments add up to", paid), ("their total is", total_paid), decimals)
+    yield from compare(("The payments due add up to", due), balance, decimals)
+    yield from compare(("The total without the payments is", total - total_paid), balance, decimals)
     due_now = totals.due_now.number
     # It is the outstanding balance or a part of it, so it lies between that and zero.
     has_same_sign = due_now * outstanding >= 0
     if not has_same_sign or abs(due_now) > abs(outstanding):
-        yield "The balance due now is not a part of the outstanding balance."
+        part = ("the balance due now, which should be a part of it, is", due_now)
+        yield describe_mismatch(("The outstanding balance is", outstanding), part, decimals)

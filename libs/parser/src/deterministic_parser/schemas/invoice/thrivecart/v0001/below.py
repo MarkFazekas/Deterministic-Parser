@@ -29,4 +29,4 @@ def read_table(document: Document, frame: Frame, table: Table, headline: Headlin
     amounts["headline_total"] = headline.total
     decimals = count_usual_decimals(headline.currency.code)
     for mistake in find_mistakes(paid_now, amounts, decimals):
-        document.warn("amounts_do_not_add_up", mistake)
+        document.warn(*mistake)

@@ -5,16 +5,17 @@ from typing import TYPE_CHECKING, NamedTuple
 from deterministic_parser.schemas.currencies import derive_currency
 from deterministic_parser.schemas.invoice.woocommerce.v0001.amounts import find_currency_of, parse_quantity
 from deterministic_parser.schemas.invoice.woocommerce.v0001.labels import HEADER_LABELS, SUBTOTAL, TOTAL
-from deterministic_parser.schemas.sums import ZERO
+from deterministic_parser.schemas.sums import ZERO, compare
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Iterator, Sequence
     from decimal import Decimal
 
     from deterministic_parser.schema import Document, Label, Text
     from deterministic_parser.schemas.invoice.woocommerce.v0001.amounts import Currency
     from deterministic_parser.schemas.invoice.woocommerce.v0001.language import Language
     from deterministic_parser.schemas.invoice.woocommerce.v0001.table import Table
+    from deterministic_parser.schemas.sums import Mismatch
 
 
 class Amounts(NamedTuple):
@@ -75,7 +76,13 @@ def read_totals(document: Document, table: Table, amounts: Amounts, language: La
     if claim_label(document, total.label, TOTAL, by_place=language.totals):
         document.data.read("total", total.amount, convert=parse)
     derive_currency(document, amounts.currency.symbol, total.amount.page)
-    if sum(amounts.items, ZERO) != amounts.subtotal:
-        document.warn("amounts_do_not_add_up", "The items do not add up to the subtotal.")
-    if amounts.subtotal != amounts.total:
-        document.warn("amounts_do_not_add_up", "The amounts do not add up to the total.")
+    for mistake in find_mistakes(amounts):
+        document.warn(*mistake)
+
+
+def find_mistakes(amounts: Amounts) -> Iterator[Mismatch]:
+    """Describes what does not add up."""
+    decimals, subtotal = amounts.currency.decimals, amounts.subtotal
+    items = ("The items add up to", sum(amounts.items, ZERO))
+    yield from compare(items, ("the subtotal is", subtotal), decimals)
+    yield from compare(("The subtotal is", subtotal), ("the total is", amounts.total), decimals)

@@ -68,7 +68,7 @@
   "warnings": [
     {
       "code": "amounts_do_not_add_up",
-      "message": "No line of the transaction activity has the gross amount of the page."
+      "message": "The gross amount at the top is -1109586180368.78, but the nearest one in the transaction activity is -987654321098.76."
     }
   ],
   "is_partial": true,

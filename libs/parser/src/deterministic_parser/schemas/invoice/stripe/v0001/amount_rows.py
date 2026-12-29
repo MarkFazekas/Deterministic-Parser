@@ -42,7 +42,7 @@ def read_totals(document: Document, totals: Totals, kind: Kind, items: Sequence[
         reader.read(row)
     _derive_currency(document, totals)
     for mistake in find_mistakes(items, reader.amounts, totals.currency.decimals):
-        document.warn("amounts_do_not_add_up", mistake)
+        document.warn(*mistake)
 
 
 def _derive_currency(document: Document, totals: Totals) -> None:

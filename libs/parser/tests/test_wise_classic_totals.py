@@ -118,7 +118,7 @@ def test_wrong_total_causes_a_warning() -> None:
     answer = read_complete(replace(PLAIN, total=("INVOICE TOTAL", "$91.75")))
 
     assert answer.data.model_dump(mode="json")["total"] == "91.75"
-    assert answer.warnings[-1].message == "The amounts do not add up to the total."
+    assert answer.warnings[-1].message == "The amounts add up to 90.75, but the total is 91.75."
 
 
 @pytest.mark.parametrize("line", [".75", "1.75", "0"])

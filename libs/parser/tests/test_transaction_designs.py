@@ -17,8 +17,8 @@ if TYPE_CHECKING:
 
 SAMPLES = CASES / "shipped" / "invoice" / "transaction-details"
 TYPE = "Transaction type"
-LOST_ITEMS = "The items do not add up to the total of the order."
-NO_ORDER = "The page has a total of the purchase but no items."
+LOST_ITEMS = "The items add up to "
+NO_ORDER = "The page has no items, so they add up to 0.00, but the total of the purchase is -49.05."
 
 DESIGNS = (transaction_details, boxed_transactions)
 
@@ -59,7 +59,7 @@ def test_sample_without_its_middle_page(design: ModuleType) -> None:
     """In the later design, the lost page has the total of the order, and in the older one only items."""
     if design is boxed_transactions:
         answer = parse_as(Complete, remove_page("0002", 1), SHIPPED_LIBRARY)
-        assert LOST_ITEMS in [warning.message for warning in answer.warnings]
+        assert any(warning.message.startswith(LOST_ITEMS) for warning in answer.warnings)
     else:
         left = parse_as(Incomplete, remove_page("0001", 1), SHIPPED_LIBRARY).leftovers
         assert "Order details" in [leftover.text for leftover in left]

@@ -6,10 +6,12 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.currencies import CODES, can_stand_for, count_usual_decimals
 from deterministic_parser.schemas.money import SIGN
-from deterministic_parser.schemas.sums import ZERO, ItemAmounts, Sums, count_decimals
+from deterministic_parser.schemas.sums import ZERO, ItemAmounts, Sums, compare, count_decimals
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping, Sequence
+
+    from deterministic_parser.schemas.sums import Mismatch
 
     Amounts = Mapping[str, Decimal]
 
@@ -48,12 +50,12 @@ def find_currency(code: str, amount: str) -> Currency | None:
     return Currency(code, printed) if is_clear else None
 
 
-def find_mistakes(items: Sequence[Decimal], amounts: Amounts, decimals: int) -> Iterator[str]:
+def find_mistakes(items: Sequence[Decimal], amounts: Amounts, decimals: int) -> Iterator[Mismatch]:
     """Describes what does not add up. Later payments do not count."""
-    if amounts["total"] != amounts["headline_total"]:
-        yield "The total at the top is not the total of the table."
+    total, headline = amounts["total"], amounts["headline_total"]
+    yield from compare(("The total at the top is", headline), ("the total of the table is", total), decimals)
     rows = dict(amounts)
     # Without tax, there is only the total.
     rows.setdefault("subtotal", sum(items, ZERO))
     paid_now = [ItemAmounts(None, None, amount) for amount in items]
-    yield from Sums(paid_now, amounts["total"], decimals).find_mistakes(rows)
+    yield from Sums(paid_now, total, decimals).find_mistakes(rows)

@@ -7,13 +7,13 @@ from typing import TYPE_CHECKING, NamedTuple
 from deterministic_parser.schemas.currencies import CODES, list_possible_decimals
 from deterministic_parser.schemas.dates import make_date
 from deterministic_parser.schemas.invoice.linkedin.v0001.labels import LABELS
-from deterministic_parser.schemas.sums import ZERO, Sums, count_decimals
+from deterministic_parser.schemas.sums import ZERO, Sums, compare, count_decimals
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping, Sequence
     from datetime import date
 
-    from deterministic_parser.schemas.sums import ItemAmounts
+    from deterministic_parser.schemas.sums import ItemAmounts, Mismatch
 
     Amounts = Mapping[str, Decimal]
 
@@ -131,11 +131,12 @@ def _is_wording(text: str) -> bool:
     return has_letter and NO_WORDING.search(text) is None
 
 
-def find_mistakes(items: Sequence[ItemAmounts], amounts: Amounts, decimals: int) -> Iterator[str]:
+def find_mistakes(items: Sequence[ItemAmounts], amounts: Amounts, decimals: int) -> Iterator[Mismatch]:
     """Describes what does not add up. The discount is one of the items, because the subtotal is printed below it."""
     total = amounts.get("total", ZERO)
     sums = Sums(items, total, decimals)
     yield from sums.find_item_mistakes()
     yield from sums.find_mistakes(amounts)
-    if amounts.get("balance") != total - amounts.get("amount_paid", ZERO):
-        yield "The balance is not the total without the payment."
+    left = total - amounts.get("amount_paid", ZERO)
+    balance = amounts.get("balance", ZERO)
+    yield from compare(("The total without the payment is", left), ("the balance is", balance), decimals)

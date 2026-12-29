@@ -55,7 +55,7 @@ def read_totals(
     if has_label and (is_certain or len(total.lines) == 1):
         _read_total(document, total)
     for mistake in mistakes:
-        document.warn("amounts_do_not_add_up", mistake)
+        document.warn(*mistake)
 
 
 def _find_names(closing: Closing) -> list[str]:

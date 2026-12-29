@@ -118,7 +118,8 @@ def test_page_with_every_part() -> None:
         "card_details": "Card check: passed",
         "memo": "Two tiles\nand a brush",
     }
-    assert list_warnings(made) == ["The page has a total of the purchase but no items."]
+    message = "The page has no items, so they add up to 0.00, but the total of the purchase is -49.05."
+    assert list_warnings(made) == [message]
 
 
 @pytest.mark.parametrize("scale", [0.5, 0.8, 1.05])
