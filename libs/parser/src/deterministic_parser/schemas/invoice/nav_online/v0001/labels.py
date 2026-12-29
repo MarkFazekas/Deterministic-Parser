@@ -1,8 +1,4 @@
-"""The labels of the layout.
-
-They are made with `Languages` although there is no `.po` file yet, because the documents of this layout are in another
-language: such a file can be added to this folder without a change of the code.
-"""
+"""The labels of the layout. Their wordings in other languages stand in `.po` files in this folder."""
 
 from typing import TYPE_CHECKING
 

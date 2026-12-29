@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "title of an invoice"
+msgid "INVOICE"
+msgstr ""
+"SZÁMLA\n"
+"e-SZÁMLA"
+
+msgctxt "title of a credit note"
+msgid "CANCELLATION INVOICE"
+msgstr "ÉRVÉNYTELENÍTŐ SZÁMLA"
+
+msgctxt "invoice number"
+msgid "Number:"
+msgstr "Sorszám:"
+
+msgctxt "number of the original invoice"
+msgid "Cancelled invoice:"
+msgstr "Érvénytelenített számla:"
+
+msgctxt "seller"
+msgid "Seller:"
+msgstr "Eladó:"
+
+msgctxt "buyer"
+msgid "Buyer:"
+msgstr "Vevő:"
+
+msgctxt "tax number"
+msgid "Local tax number:"
+msgstr "Magyar adószám:"
+
+msgctxt "registration number"
+msgid "Registration number:"
+msgstr "Nyilvántartási szám:"
+
+msgctxt "community VAT number"
+msgid "Community VAT no.:"
+msgstr "Közösségi adószám:"
+
+msgctxt "bank account"
+msgid "Bank account no.:"
+msgstr "Bankszámlaszám:"
+
+msgctxt "note about the seller"
+msgid "Workers' cooperative"
+msgstr "Egyéni vállalkozó"
+
+msgctxt "payment method"
+msgid "Payment via:"
+msgstr "Fizetési mód:"
+
+msgctxt "supply date"
+msgid "Delivered:"
+msgstr "Teljesítés:"
+
+msgctxt "issue date"
+msgid "Issued on:"
+msgstr "Keltezés:"
+
+msgctxt "due date"
+msgid "Payment due on:"
+msgstr "Fizetési határidő:"
+
+msgctxt "currency"
+msgid "Currency:"
+msgstr "Pénznem:"
+
+msgctxt "supply period"
+msgid "Supplied in period:"
+msgstr "Teljesítési időszak:"
+
+msgctxt "settlement note"
+msgid "Settlement/payment by the period"
+msgstr "Időszakonkénti elszámolás/fizetés"
+
+msgctxt "item name"
+msgid "Item name"
+msgstr "Tétel neve"
+
+msgctxt "quantity"
+msgid "Quantity"
+msgstr "Mennyiség"
+
+msgctxt "unit"
+msgid "Unit of quantity"
+msgstr "Mennyiségi egység"
+
+msgctxt "unit price"
+msgid "Net unit price / Unit price / Tax base"
+msgstr "Nettó egységár / Egységár / Adóalap"
+
+msgctxt "VAT rate"
+msgid "VAT rate"
+msgstr "Áfakulcs"
+
+msgctxt "VAT value"
+msgid "VAT value"
+msgstr "Áfa összege"
+
+msgctxt "net amount"
+msgid "Net amount of row"
+msgstr "Tételsor nettó érték"
+
+msgctxt "gross amount"
+msgid "Amount / Amount with VAT"
+msgstr "Ellenérték / Ellenérték áfával együtt"
+
+msgctxt "summary"
+msgid "Invoice summary:"
+msgstr "Számla összesítő:"
+
+msgctxt "net total"
+msgid "Net invoice value"
+msgstr "Számla nettó értéke"
+
+msgctxt "VAT groups"
+msgid "VAT rate and VAT value"
+msgstr "Áfa százaléka és értéke"
+
+msgctxt "VAT total"
+msgid "VAT charged in total"
+msgstr "Áthárított áfa összege"
+
+msgctxt "gross total"
+msgid "Gross total of the invoice"
+msgstr "Számla bruttó végösszege"
+
+msgctxt "amount payable"
+msgid "Amount payable:"
+msgstr "Fizetendő összeg:"
+
+msgctxt "billing program"
+msgid "Made with:"
+msgstr "Készült:"
+
+msgctxt "page number"
+msgid "Page number:"
+msgstr "Oldalszám:"
