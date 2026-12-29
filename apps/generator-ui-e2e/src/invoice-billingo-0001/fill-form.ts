@@ -70,7 +70,7 @@ export async function fillForm(page: Page, invoice: SampleInvoice): Promise<void
 
 async function chooseSettings(page: Page, settings: SampleInvoice['settings'] = {}): Promise<void> {
   await page.getByLabel('Kind of document').selectOption(settings.kind ?? 'invoice');
-  await page.getByLabel('Electronic document').setChecked(settings.electronic ?? false);
+  await page.getByLabel('Electronic document, changes the title').setChecked(settings.electronic ?? false);
   await page.getByLabel('Paid, prints a stamp').setChecked(settings.paid ?? false);
   await page.getByLabel('Design').selectOption(settings.design ?? 'newest');
 }

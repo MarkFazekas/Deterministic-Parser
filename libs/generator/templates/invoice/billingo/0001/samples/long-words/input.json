@@ -22,7 +22,7 @@
   "issueDate": "2028-07-18",
   "fulfilmentDate": "2028-07-18",
   "dueDate": "2028-08-07",
-  "paymentMethod": "MonthlyInstalmentMonthlyInstalmentMonthlyInstalmentMonthlyInstalmentMonthlyInstalment",
+  "paymentMethod": "SwapForFirewoodSwapForFirewoodSwapForFirewoodSwapForFirewoodSwapForFirewood",
   "items": [
     {
       "description": "KayakPaddleKayakPaddleKayakPaddleKayakPaddleKayakPaddleKayakPaddleKayakPaddleKayakPaddleKayakPaddle",
@@ -37,7 +37,7 @@
       "quantity": "1",
       "unit": "pcs",
       "unitCost": "7",
-      "vatCode": "ABROAD"
+      "vatCode": "PADDLE"
     }
   ],
   "comment": "PaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloat",

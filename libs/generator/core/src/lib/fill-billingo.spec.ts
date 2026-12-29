@@ -10,7 +10,6 @@ function fillLines(document: object): string[] {
   const html = outcome.ok ? outcome.html : JSON.stringify(outcome.problems);
   return html
     .slice(html.indexOf('<body>'))
-    .replace('<span class="hidden">No.</span>', '')
     .split(/[<\n]/)
     .map((line) => line.slice(line.indexOf('>') + 1).trim())
     .filter((line) => line !== '');

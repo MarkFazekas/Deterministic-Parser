@@ -201,7 +201,7 @@ h2 {
   border-bottom: 0.75pt solid #c5c6c8;
 }
 
-.items th {
+.items thead :is(th, td) {
   padding: 6.9pt 5.4pt 7.35pt;
   color: #000;
   background: rgb(240 241 241);
@@ -224,11 +224,6 @@ h2 {
 
 .items td:is(:nth-child(4), :nth-child(5), :nth-child(6)) {
   color: #868789;
-}
-
-/* Read aloud, but not printed: the original leaves the cell empty. */
-.hidden {
-  display: none;
 }
 
 /* A number stays on one line up to these widths, which together leave some room for the names. */

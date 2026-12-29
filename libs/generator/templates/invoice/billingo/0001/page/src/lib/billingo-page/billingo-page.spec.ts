@@ -73,6 +73,9 @@ it('says why a proforma cannot be electronic', async () => {
   await chooseKind('proforma');
   expect(page.instance.listErrors()).toStrictEqual([['settings', 'electronic']]);
   expect(page.element.textContent).toContain('a proforma cannot be electronic');
+
+  page.instance.focusFirstError();
+  expect(document.activeElement).toBe(page.element.querySelector('input[type="checkbox"]'));
 });
 
 it('leads the shell to the first error', async () => {
