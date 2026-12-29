@@ -1,0 +1,89 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billsoft",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice",
+    "kind": "invoice",
+    "copy_count": 2,
+    "copy_note": "Certified copy, identical to the original in every way",
+    "seller_name": "Tidewater Clock Workshop Ltd.",
+    "seller_address": "00014 Sample City\n14 Example Street",
+    "seller_tax_number": "00000014-0-00",
+    "bank_account": "00000000-00000014-00000000",
+    "bank_name": "Example Bank",
+    "seller_email": "clocks@example.com",
+    "buyer_name": "Northfield Test Museum",
+    "buyer_address": "00200 Test Springs, 240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "invoice_number": "TCW/2027-000588",
+    "issue_date": "2027-06-02",
+    "supply_date": "2027-05-24",
+    "due_date": "2027-06-22",
+    "payment_method": "Cash on collection",
+    "other_document_number": "P-TCW/2027-000063",
+    "closing_note": "Based on proforma P-TCW/2027-000063. This invoice needs no payment!",
+    "items": [
+      {
+        "name": "Long-case clock, repair of the striking train with a new hammer, a new gong and two new cords for the weights, tested on\nthe wall of our workshop for nine days and nights",
+        "classification": "00.14.63",
+        "note": "The clock is more than a hundred years old, so its repair has no tax.\nThe old gong is in the box.",
+        "quantity": "1.50",
+        "unit": "days",
+        "discount_rate": "15",
+        "unit_price": "46800.50",
+        "net": "59671",
+        "vat_code": "NTR",
+        "vat": "0",
+        "gross": "59671"
+      },
+      {
+        "name": "Winding key, brass",
+        "classification": "00.25.72",
+        "quantity": "4.00",
+        "unit": "pcs",
+        "discount_rate": "0",
+        "unit_price": "2365.00",
+        "net": "9460",
+        "vat_rate": "20",
+        "vat": "1892",
+        "gross": "11352"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "net": "9460",
+        "vat": "1892",
+        "gross": "11352"
+      },
+      {
+        "code": "NTR",
+        "name": "No tax on repairs",
+        "net": "59671",
+        "vat": "0",
+        "gross": "59671"
+      }
+    ],
+    "net_total": "69131",
+    "vat_total": "1892",
+    "gross_total": "71023",
+    "total": "71023",
+    "total_in_words": "say Seventy-one thousand twenty-three 00/100"
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "Example Billing - https://billing.example.com"
+    },
+    {
+      "name": "program_note",
+      "text": "Printed by a fictional program"
+    }
+  ]
+}
