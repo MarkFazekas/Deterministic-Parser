@@ -79,7 +79,7 @@ def read_title(reader: Reader, top: Top) -> str | None:
     if kind:
         document.data.derive("kind", kind)
     else:
-        message = f'The title "{title.wording}" does not say for certain what kind of document it is, so it is empty.'
+        message = f'The title "{title.wording}" does not say for certain what kind of document it is, so `kind` is empty; it may be a proforma or a credit note.'
         document.warn("unknown_kind", message, top.title[0])
     return kind
 
@@ -88,7 +88,7 @@ def read_number(reader: Reader, top: Top) -> str:
     """Reads the sentence below the title and the number of the document, and returns the number."""
     for sentence in top.sentence:
         if is_text(sentence):
-            reader.claim(sentence, labels.ELECTRONIC)
+            reader.read_sentence("electronic_note", sentence, labels.ELECTRONIC)
     are_texts = all(map(is_text, top.number))
     entry = reader.split_first(top.number, NUMBER_ENTRY) if are_texts else None
     if entry is None or parse_code(entry.joined) is None:

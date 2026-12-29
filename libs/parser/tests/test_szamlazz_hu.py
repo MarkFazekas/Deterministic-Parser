@@ -46,6 +46,7 @@ def test_every_field_is_read() -> None:
         "due_date": "2031-02-18",
         "payment_method": "bank transfer",
         "order_number": "LA-7031",
+        "signature_note": "The invoice is valid without signature and stamp!",
         "seller": "Lanterns Test Ltd\n31 Invented Way",
         "seller_tax_number": "30000031-3-31",
         "seller_phone": "+31000000031",
@@ -69,7 +70,7 @@ def test_every_field_is_read() -> None:
     ("changes", "missing"),
     [
         ({"logo": ""}, set[str]()),
-        ({"words": {"signature": ""}}, set[str]()),
+        ({"words": {"signature": ""}}, {"signature_note"}),
         ({"seller": ()}, {"seller", "seller_tax_number"}),
         ({"buyer": ()}, {"buyer", "buyer_tax_number"}),
         ({"bank": ()}, {"bank_name", "bank_account"}),
@@ -191,6 +192,13 @@ def test_comment_is_read(comment: str, words: dict[str, str]) -> None:
     fields = read_fields(vary(comment=lines, words=words))
 
     assert fields["comment"] == "\n".join(filter(None, lines))
+
+
+@pytest.mark.parametrize("shift", [-1.1, 0.5])
+def test_comment_below_the_total_has_some_room(shift: float) -> None:
+    changed = vary(comment=("One.",), words={"signature": ""}, comment_shift=shift)
+
+    assert read_fields(changed)["comment"] == "One."
 
 
 def test_comment_goes_on_on_the_next_page() -> None:

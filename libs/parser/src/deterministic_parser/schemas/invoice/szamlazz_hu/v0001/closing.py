@@ -87,7 +87,7 @@ def read_totals(reader: Reader, closing: Closing, kind: str | None) -> None:
 def _find_numbers(items: Sequence[Item], totals: Totals) -> Numbers | None:
     """Collects the numbers, or nothing if one of the totals is not understood."""
     money = totals.money
-    texts = [totals.sums.join(name) for name in AMOUNTS]
+    texts = [totals.sums[name].text for name in AMOUNTS]
     texts += [line.amount.text for line in totals.rates]
     amounts = [amount for amount in map(money.parse, texts) if amount is not None]
     if len(amounts) < len(texts):
@@ -101,12 +101,12 @@ def _find_numbers(items: Sequence[Item], totals: Totals) -> Numbers | None:
 
 def _read_sums(reader: Reader, totals: Totals) -> None:
     sums = totals.sums
-    if not reader.claim(sums.cells[0][NAME], labels.SUMS):
+    if not reader.claim(sums[NAME], labels.SUMS):
         return
     fields = reader.document.data
     for column in AMOUNTS:
-        parts = sums.list_parts(column)
-        fields.read(f"{column}_total", *parts, convert=totals.money.parse)
+        name = f"{column}_total"
+        fields.read(name, sums[column], convert=totals.money.parse)
 
 
 def _read_sentence(reader: Reader, totals: Totals, kind: str | None) -> None:
@@ -117,7 +117,8 @@ def _read_sentence(reader: Reader, totals: Totals, kind: str | None) -> None:
     says_proforma = labels.UNSIGNED_PROFORMA.is_known(sentence.text)
     label = labels.UNSIGNED_PROFORMA if says_proforma else labels.UNSIGNED
     is_proforma = kind == "proforma"
-    is_certain = reader.claim(sentence, label) and not reader.is_foreign
+    is_read = reader.read_sentence("signature_note", sentence, label)
+    is_certain = is_read and not reader.is_foreign
     if kind and is_certain and says_proforma != is_proforma:
         message = f'The title says that this is of the kind "{kind}", but "{sentence.text}" says something else.'
         reader.document.warn(CONTRADICTION, message, sentence)

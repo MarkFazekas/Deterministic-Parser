@@ -39,7 +39,8 @@
         "name": "ABR",
         "vat": "0.00"
       }
-    ]
+    ],
+    "signature_note": "The invoice is valid without signature and stamp!"
   },
   "variable_texts": [
     {

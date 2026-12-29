@@ -113,7 +113,7 @@ def read_seller(reader: Reader, top: Top) -> None:
     if not is_block or not _is_centred(top.seller):
         return
     above, phone = reader.split_last(top.seller, PHONE_ENTRY)
-    lines, tax_number = reader.split_last(above, TAX_ENTRY)
+    lines, tax_number = reader.split_above_last(above, TAX_ENTRY)
     has_other_label = reader.is_foreign and any(map(find_some_label, lines))
     if has_other_label or not read_free_text(document, "seller", lines, clear=CLEAR_LABELS, usual=USUAL):
         return

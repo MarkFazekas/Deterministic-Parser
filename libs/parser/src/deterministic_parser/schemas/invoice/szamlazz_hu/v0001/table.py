@@ -119,9 +119,9 @@ def _add_line(rows: list[Row], header: Text, line: Text) -> bool:
 
 def _has_full_name(row: Row, cells: Cells, header: Text) -> bool:
     """Tells whether the name of a row had no space for the text below it, which is another text otherwise."""
-    name, above = cells.get(NAME), row.list_parts(NAME)
+    name, above = cells.get(NAME), row.names
     _, quantity, *_ = header.cells
-    if not name or not above or quantity.right < USUAL_QUANTITY:
+    if not name or quantity.right < USUAL_QUANTITY:
         return True
     return is_wrapped(above[-1], name, NAME_WIDTH)
 

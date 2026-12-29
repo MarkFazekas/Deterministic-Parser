@@ -42,7 +42,7 @@ class Money(NamedTuple):
 
 
 def parse_number(text: str) -> Decimal | None:
-    """Understands a number, which a line break can divide where it has a gap."""
+    """Understands a number."""
     if NUMBER.fullmatch(text) is None:
         return None
     return Decimal("".join(text.split()).replace(",", "."))

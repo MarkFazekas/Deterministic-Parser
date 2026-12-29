@@ -75,6 +75,12 @@ def test_second_phone_is_a_leftover() -> None:
     assert "+31000000099" in list_leftovers(changed)
 
 
+def test_two_phones_in_a_line_leave_only_that_line() -> None:
+    changed = vary(seller=(*PLAIN.seller, "{phone} +31000000031 or +31000000099"))
+
+    assert list_leftovers(changed) == ["Phone: +31000000031 or +31000000099"]
+
+
 @pytest.mark.parametrize("printed", ["+31000000031", "31 000 0031", "+31 (0) 7000-0031", "+31 1 000 0031"])
 def test_phone_is_read(printed: str) -> None:
     changed = vary(contacts=(f"{{phone}} {printed}",))

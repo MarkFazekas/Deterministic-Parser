@@ -50,15 +50,17 @@ class Row(NamedTuple):
         """The lowest line."""
         return (*self.lines, *self.note)[-1]
 
-    def list_parts(self, name: str) -> Lines:
-        """Lists the texts of a column, or none if they do not follow each other from the first line on."""
-        column = [cells.get(name) for cells in self.cells]
-        parts = list(filter(None, column))
-        return parts if parts == column[: len(parts)] else ()
+    @property
+    def names(self) -> Lines:
+        """The lines of the name."""
+        return [cells[NAME] for cells in self.cells if NAME in cells]
 
-    def join(self, name: str) -> str:
-        """Returns the text of a column."""
-        return "\n".join(part.text for part in self.list_parts(name))
+    @property
+    def numbers(self) -> Cells | None:
+        """The cells of the first line, or nothing if there is more than the name on another one."""
+        first, *others = self.cells
+        has_more = any(set(cells) - {NAME} for cells in others)
+        return None if has_more else first
 
     def add_line(self, line: Text, cells: Cells) -> Row:
         """Adds a line below the others."""

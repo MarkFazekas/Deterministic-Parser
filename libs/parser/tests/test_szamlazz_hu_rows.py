@@ -5,7 +5,7 @@ from enum import IntEnum
 from operator import itemgetter
 
 import pytest
-from made_szamlazz_hu import MadeInvoice, MadeRow
+from made_szamlazz_hu import CODE_ROW, MadeInvoice, MadeRow
 from szamlazz_hu import change_number, is_unknown, list_leftovers, list_warnings, read_fields, vary, vary_row
 
 MISTAKE = "amounts_do_not_add_up"
@@ -102,6 +102,16 @@ def test_number_with_another_text_is_a_leftover(column: Column, texts: tuple[str
         assert "Paper lantern" in list_leftovers(set_number(column, printed)), printed
 
 
+@pytest.mark.parametrize("column", [Column.QUANTITY, Column.PRICE])
+def test_number_below_a_product_of_zero_is_a_leftover(column: Column) -> None:
+    numbers = ["0", "0", "0", "20%", "0", "0"]
+    numbers[column] = "1\n500"
+    rows = (MadeRow(numbers=tuple(numbers)), CODE_ROW)
+    changed = vary(rows=rows, sums=("430", "0", "430"), total="430 Ft")
+
+    assert "500" in " ".join(list_leftovers(changed))
+
+
 @pytest.mark.parametrize("column", Column)
 def test_row_without_a_number_is_no_row(column: Column) -> None:
     assert "Paper lantern" in list_leftovers(set_number(column, ""))
@@ -113,6 +123,8 @@ def test_row_without_a_number_is_no_row(column: Column) -> None:
         (Column.QUANTITY, ("20 pcs", "-2 pcs", "2 093 pcs")),
         (Column.PRICE, ("1 371",)),
         (Column.NET, ("2 741", "-2 740")),
+        # A price without decimals is exact, however many pieces there are.
+        (Column.QUANTITY, ("2,001 pcs",)),
         (Column.VAT, ("542", "0")),
         (Column.GROSS, ("3 289", "3 740")),
     ],

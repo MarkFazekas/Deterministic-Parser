@@ -51,6 +51,10 @@ class SzamlazzHuData(Invoice):
     # The one in the title: of the proforma before an invoice, of the invoice that a credit note cancels, or of the
     # advance invoice before a final one.
     other_document_number: str | None = None
+    # The sentences beside the number of the document and below the total. In a language that the schema does not know,
+    # they can say anything about the worth of the document, such as that it is cancelled.
+    electronic_note: str | None = None
+    signature_note: str | None = None
     supply_date: date | None = None
     payment_method: str | None = None
     order_number: str | None = None

@@ -1,5 +1,6 @@
 {
-  "status": "complete",
+  "comment": "The words are so long that the numbers of the table go on on the next line. No real document has that, and a stray digit below a number would look the same, so the table and all below it are left over.",
+  "status": "incomplete",
   "schema_version": {
     "document_type": "invoice",
     "name": "szamlazz-hu",
@@ -22,47 +23,7 @@
     "supply_date": "2027-07-20",
     "order_number": "204232042320423204232042320423204232042320423",
     "seller_mailing_address": "PostOfficeBoxPostOfficeBoxPostOfficeBoxPostOfficeBoxPostO\nfficeBoxPostOfficeBoxPostOfficeBoxPostOfficeBox",
-    "seller_phone": "+000000000014+000000000014+000000000014+00000000\n0014+000000000014",
-    "items": [
-      {
-        "name": "GardenBenc\nhGardenBen\nchGardenBe\nnchGardenB\nenchGarden\nBenchGarde\nnBenchGard\nenBenchGar\ndenBenchGa\nrdenBench",
-        "note": "OakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAn\ndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOil",
-        "quantity": "-987654.123456",
-        "unit": "bags",
-        "unit_price": "987654321.123456",
-        "net": "-975460862806718",
-        "vat_rate": "20",
-        "vat": "-195092172561344",
-        "gross": "-1170553035368062"
-      },
-      {
-        "name": "A tall vase\nfor dried\ngrasses,\nturned by\nhand, glazed\ntwice in dark\ngreen and\npacked with\nstraw in a\ncrate that\ncan be used\nagain",
-        "quantity": "1",
-        "unit": "pcs",
-        "unit_price": "5",
-        "net": "5",
-        "vat_code": "ARBOUR",
-        "vat": "0",
-        "gross": "5"
-      }
-    ],
-    "net_total": "-975460862806713",
-    "vat_total": "-195092172561344",
-    "gross_total": "-1170553035368057",
-    "total": "-1170553035368057",
-    "currency": "HUF",
-    "currency_symbol": "HUF",
-    "vat_rates": [
-      {
-        "rate": "20",
-        "vat": "-195092172561344"
-      },
-      {
-        "name": "Arbour relief, for every garden that has a roof of leaves",
-        "vat": "0"
-      }
-    ],
-    "comment": "EnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGar\ndenEnjoyYourGardenEnjoyYourGarden"
+    "seller_phone": "+000000000014+000000000014+000000000014+00000000\n0014+000000000014"
   },
   "variable_texts": [
     {
@@ -77,5 +38,293 @@
       "name": "logo",
       "text": "B"
     }
-  ]
+  ],
+  "is_partial": true,
+  "leftovers": [
+    {
+      "text": "Description",
+      "page": 1
+    },
+    {
+      "text": "Qty.",
+      "page": 1
+    },
+    {
+      "text": "Unit price",
+      "page": 1
+    },
+    {
+      "text": "Net price",
+      "page": 1
+    },
+    {
+      "text": "VAT",
+      "page": 1
+    },
+    {
+      "text": "VAT value",
+      "page": 1
+    },
+    {
+      "text": "Gross price",
+      "page": 1
+    },
+    {
+      "text": "GardenBenc",
+      "page": 1
+    },
+    {
+      "text": "-987",
+      "page": 1
+    },
+    {
+      "text": "987 654",
+      "page": 1
+    },
+    {
+      "text": "-975 460 862",
+      "page": 1
+    },
+    {
+      "text": "20%",
+      "page": 1
+    },
+    {
+      "text": "-195 092 172 561",
+      "page": 1
+    },
+    {
+      "text": "-1 170 553 035",
+      "page": 1
+    },
+    {
+      "text": "hGardenBen",
+      "page": 1
+    },
+    {
+      "text": "654,123456",
+      "page": 1
+    },
+    {
+      "text": "321,123456",
+      "page": 1
+    },
+    {
+      "text": "806 718",
+      "page": 1
+    },
+    {
+      "text": "344",
+      "page": 1
+    },
+    {
+      "text": "368 062",
+      "page": 1
+    },
+    {
+      "text": "chGardenBe",
+      "page": 1
+    },
+    {
+      "text": "bags",
+      "page": 1
+    },
+    {
+      "text": "nchGardenB",
+      "page": 1
+    },
+    {
+      "text": "enchGarden",
+      "page": 1
+    },
+    {
+      "text": "BenchGarde",
+      "page": 1
+    },
+    {
+      "text": "nBenchGard",
+      "page": 1
+    },
+    {
+      "text": "enBenchGar",
+      "page": 1
+    },
+    {
+      "text": "denBenchGa",
+      "page": 1
+    },
+    {
+      "text": "rdenBench",
+      "page": 1
+    },
+    {
+      "text": "OakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAn",
+      "page": 1
+    },
+    {
+      "text": "dOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOil",
+      "page": 1
+    },
+    {
+      "text": "Description",
+      "page": 2
+    },
+    {
+      "text": "Qty.",
+      "page": 2
+    },
+    {
+      "text": "Unit price",
+      "page": 2
+    },
+    {
+      "text": "Net price",
+      "page": 2
+    },
+    {
+      "text": "VAT",
+      "page": 2
+    },
+    {
+      "text": "VAT value",
+      "page": 2
+    },
+    {
+      "text": "Gross price",
+      "page": 2
+    },
+    {
+      "text": "A tall vase",
+      "page": 2
+    },
+    {
+      "text": "1 pcs",
+      "page": 2
+    },
+    {
+      "text": "5",
+      "page": 2
+    },
+    {
+      "text": "5 ARBOU",
+      "page": 2
+    },
+    {
+      "text": "0",
+      "page": 2
+    },
+    {
+      "text": "5",
+      "page": 2
+    },
+    {
+      "text": "for dried",
+      "page": 2
+    },
+    {
+      "text": "R",
+      "page": 2
+    },
+    {
+      "text": "grasses,",
+      "page": 2
+    },
+    {
+      "text": "turned by",
+      "page": 2
+    },
+    {
+      "text": "hand, glazed",
+      "page": 2
+    },
+    {
+      "text": "twice in dark",
+      "page": 2
+    },
+    {
+      "text": "green and",
+      "page": 2
+    },
+    {
+      "text": "packed with",
+      "page": 2
+    },
+    {
+      "text": "straw in a",
+      "page": 2
+    },
+    {
+      "text": "crate that",
+      "page": 2
+    },
+    {
+      "text": "can be used",
+      "page": 2
+    },
+    {
+      "text": "again",
+      "page": 2
+    },
+    {
+      "text": "Total:",
+      "page": 2
+    },
+    {
+      "text": "-975 460 862",
+      "page": 2
+    },
+    {
+      "text": "-195 092 172 561",
+      "page": 2
+    },
+    {
+      "text": "-1 170 553 035",
+      "page": 2
+    },
+    {
+      "text": "806 713",
+      "page": 2
+    },
+    {
+      "text": "344",
+      "page": 2
+    },
+    {
+      "text": "368 057",
+      "page": 2
+    },
+    {
+      "text": "VAT 20 %: -195 092 172 561 344",
+      "page": 2
+    },
+    {
+      "text": "Arbour relief, for every garden that has a roof of leaves:",
+      "page": 2
+    },
+    {
+      "text": "0",
+      "page": 2
+    },
+    {
+      "text": "Total:",
+      "page": 2
+    },
+    {
+      "text": "-1 170 553 035 368 057 HUF",
+      "page": 2
+    },
+    {
+      "text": "The invoice is valid without signature and stamp!",
+      "page": 2
+    },
+    {
+      "text": "EnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGar",
+      "page": 2
+    },
+    {
+      "text": "denEnjoyYourGardenEnjoyYourGarden",
+      "page": 2
+    }
+  ],
+  "failure": "The data does not fit the output model: total: Field required; currency_symbol: Field required; net_total: Field required; vat_total: Field required; gross_total: Field required"
 }

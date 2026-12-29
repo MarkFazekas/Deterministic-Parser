@@ -8,8 +8,6 @@ from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.cells import (
     COLUMNS,
     NAME,
     VAT,
-    Row,
-    goes_on,
     split_line,
 )
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.frame import (
@@ -32,6 +30,7 @@ if TYPE_CHECKING:
 
     from deterministic_parser.schema import Text
     from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.amounts import Money
+    from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.cells import Cells
     from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.frame import Lines
     from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.table import Table
 
@@ -76,7 +75,7 @@ class RateLine(NamedTuple):
 class Totals(NamedTuple):
     """All parts below the table."""
 
-    sums: Row
+    sums: Cells
     rates: Sequence[RateLine]
     label: Text
     amount: Text
@@ -86,7 +85,7 @@ class Totals(NamedTuple):
 
     def list_labels(self) -> Iterator[Text]:
         """Lists every text that may be a label."""
-        yield self.sums.cells[0][NAME]
+        yield self.sums[NAME]
         yield from (rate.words for rate in self.rates)
         yield self.label
         if self.sentence:
@@ -98,38 +97,26 @@ def find_totals(table: Table, header: Text) -> Totals | None:
     sums = _find_sums(table, header)
     if sums is None:
         return None
-    lines = table.rest[len(sums.lines) :]
-    rates = _find_rates(sums, lines, header.cells[VAT_COLUMN].right)
-    above = rates[-1].label if rates else sums.last
-    total = _find_total(above, lines[len(rates) :])
+    rates = _find_rates(table.rest, header.cells[VAT_COLUMN].right)
+    above = rates[-1].label if rates else table.rest[0]
+    start = len(rates) + 1
+    total = _find_total(above, table.rest[start:])
     if total is None:
         return None
     label, amount, *below = total
-    sentence = below.pop(0) if _has_sentence(amount, below) else None
     money = parse_total(amount.text)
-    return Totals(sums, rates, label, amount, money, sentence, below) if money else None
+    if money is None:
+        return None
+    sentence = below.pop(0) if _has_sentence(amount, below) else None
+    return Totals(sums, rates, label, amount, money, sentence, below)
 
 
-def _find_sums(table: Table, header: Text) -> Row | None:
-    """Finds the sums, whose amounts can go on on the lines below them."""
+def _find_sums(table: Table, header: Text) -> Cells | None:
+    """Finds the label and the amounts of the sums."""
     if not table.rest or not _is_below(table, table.rest[0]):
         return None
-    first, *others = table.rest
-    cells = split_line(first, header) or {}
-    if set(cells) != {NAME, *AMOUNTS}:
-        return None
-    return _add_lines(Row([first], [cells]), others, header)
-
-
-def _add_lines(sums: Row, others: Lines, header: Text) -> Row:
-    """Adds the lines with the rest of an amount."""
-    for line in others:
-        more = split_line(line, header) or {}
-        has_amounts = bool(more) and set(more) <= set(AMOUNTS)
-        if not has_amounts or not goes_on(sums, line):
-            break
-        sums = sums.add_line(line, more)
-    return sums
+    cells = split_line(table.rest[0], header) or {}
+    return cells if set(cells) == {NAME, *AMOUNTS} else None
 
 
 def _is_below(table: Table, line: Text) -> bool:
@@ -138,9 +125,10 @@ def _is_below(table: Table, line: Text) -> bool:
     return follows(table.above, line, ROW_TO_SUMS if is_below_row else NOTE_TO_SUMS)
 
 
-def _find_rates(sums: Row, lines: Lines, edge: float) -> list[RateLine]:
+def _find_rates(rest: Lines, edge: float) -> list[RateLine]:
+    """Finds the lines below the sums, which are the first line."""
+    above, *lines = rest
     rates: list[RateLine] = []
-    above = sums.last
     distances: Sequence[float] = SUMS_TO_RATE
     for line in lines:
         rate = _split_rate(line)

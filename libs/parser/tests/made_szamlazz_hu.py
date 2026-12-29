@@ -128,6 +128,8 @@ class MadeInvoice:
     gap: float | None = None
     # How much further right than usual the first columns of numbers end.
     shift: float = 0
+    # How much further down than usual the comment starts.
+    comment_shift: float = 0
     # The space left below a comment that goes on on the next page.
     room: float = 0
     extra: tuple[ExtraText, ...] = ()
@@ -341,6 +343,7 @@ def _write_comment(pages: _Pages) -> None:
     """Writes the comment, which goes on on the next page if this one is full."""
     invoice = pages.invoice
     end = 744 - CONTACT_LINE * len(invoice.contacts) - invoice.room
+    pages.top += invoice.comment_shift
     for line in invoice.comment:
         if pages.top + LINE > end:
             pages.start_page()

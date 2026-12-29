@@ -12,7 +12,6 @@ from deterministic_parser.schemas.sums import (
     PERCENT,
     ZERO,
     compare,
-    count_decimals,
     describe_mismatch,
     is_rounding,
 )
@@ -38,30 +37,19 @@ class ItemNumbers(NamedTuple):
     vat: Decimal
     gross: Decimal
 
-    def is_certain(self, decimals: int) -> bool:
-        """Tells whether the numbers prove each other, so that one that needs several lines is complete."""
-        both = self.net + self.vat
-        return both == self.gross and self._is_product(decimals)
-
     def find_mismatches(self, number: int, decimals: int) -> Iterator[Mismatch]:
         """Describes what does not agree in the row with this number."""
-        if not self._is_product(decimals):
-            price = (f"The unit price of item {number} times its quantity is", self.quantity * self.unit_price)
+        product = self.quantity * self.unit_price
+        if not is_rounding(product, self.net, decimals):
+            price = (f"The unit price of item {number} times its quantity is", product)
             yield describe_mismatch(price, ("its net price is", self.net), decimals)
         part = (self.rate or ZERO) * PERCENT
-        product = self.quantity * self.unit_price
         exact = [self.net * part, product * part]
         if not any(is_rounding(vat, self.vat, decimals) for vat in exact):
             vat = (f"The VAT rate of item {number} gives", exact[0])
             yield describe_mismatch(vat, ("its VAT is", self.vat), decimals, ROUNDED_AMOUNTS)
         both = (f"The net price and the VAT of item {number} add up to", self.net + self.vat)
         yield from compare(both, ("its gross price is", self.gross), decimals)
-
-    def _is_product(self, decimals: int) -> bool:
-        """Tells whether the net price is that of all pieces. The unit price is rounded too, at its last decimal."""
-        shift = decimals - count_decimals(self.unit_price)
-        parts = 1 + abs(self.quantity).scaleb(shift)
-        return is_rounding(self.quantity * self.unit_price, self.net, decimals, parts)
 
 
 class RateNumbers(NamedTuple):

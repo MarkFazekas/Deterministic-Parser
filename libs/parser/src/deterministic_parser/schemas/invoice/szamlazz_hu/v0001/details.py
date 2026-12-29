@@ -35,7 +35,7 @@ if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
     from datetime import date
 
-    from deterministic_parser.schema import Label, Text
+    from deterministic_parser.schema import Document, Label, Text
     from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.frame import Lines
     from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.reader import Reader
 
@@ -50,6 +50,7 @@ LONG_VALUE = 1.4
 DATES: Mapping[Label, str] = MappingProxyType(
     {SUPPLY_DATE: "supply_date", ISSUE_DATE: "issue_date", DUE_DATE: "due_date"}
 )
+BY_ORDER = "The labels of the dates are not known, so only their order tells the supply and the issue date apart."
 
 
 class Detail(NamedTuple):
@@ -93,6 +94,16 @@ def read_details(reader: Reader, details: Sequence[Detail]) -> None:
     for detail, label in zip(details, labels, strict=False):
         if label and _read_value(reader, detail, label):
             reader.claim(detail.label, label)
+    if reader.is_foreign and labels:
+        _warn_of_dates(reader.document, details[-3:-1])
+
+
+def _warn_of_dates(document: Document, dates: Sequence[Detail]) -> None:
+    """Warns if only the usual order tells the date of supply from the date of issue."""
+    supply, issue = [detail.label for detail in dates]
+    if SUPPLY_DATE.is_known(supply.text) or ISSUE_DATE.is_known(issue.text):
+        return
+    document.warn("dates_by_order", BY_ORDER, supply)
 
 
 def _split_row(line: Text) -> Detail | None:

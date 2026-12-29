@@ -330,7 +330,8 @@
         "vat": "4961"
       }
     ],
-    "comment": "Please water the plants on the day of the delivery.\nPallets are collected by the driver."
+    "comment": "Please water the plants on the day of the delivery.\nPallets are collected by the driver.",
+    "signature_note": "The invoice is valid without signature and stamp!"
   },
   "variable_texts": [
     {

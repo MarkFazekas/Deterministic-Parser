@@ -68,7 +68,8 @@
         "vat": "25583"
       }
     ],
-    "comment": "The gate squeaks, so please ring twice."
+    "comment": "The gate squeaks, so please ring twice.",
+    "electronic_note": "This is an electronic invoice."
   },
   "variable_texts": [
     {

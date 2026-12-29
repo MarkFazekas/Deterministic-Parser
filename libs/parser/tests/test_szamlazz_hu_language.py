@@ -4,8 +4,9 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING, Any
 
 import pytest
+from checks import only
 from made_szamlazz_hu import ENGLISH, MadeInvoice, MadeRow
-from szamlazz_hu import PLAIN, list_leftovers, list_warnings, read_complete, read_fields, vary
+from szamlazz_hu import PLAIN, list_leftovers, list_warnings, read_complete, read_fields, read_incomplete, vary
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -64,10 +65,37 @@ def test_other_language_is_known_by_its_places() -> None:
     # Nothing says what kind of document this is.
     plain.pop("kind")
 
-    assert read_fields(foreign) == {**plain, "title": "BILL"}
+    printed = {
+        "title": "BILL",
+        "electronic_note": "Sent by wire.",
+        "signature_note": OTHER_LANGUAGE["signature"],
+    }
+    assert read_fields(foreign) == {**plain, **printed}
     warnings = list_warnings(foreign)
+    assert set(warnings) == {"unknown_kind", "dates_by_order", "unknown_label"}
     assert warnings.count("unknown_kind") == 1
-    assert warnings.count("unknown_label") == len(warnings) - 1
+
+
+def test_order_alone_tells_the_dates_apart() -> None:
+    warnings = read_complete(vary_foreign()).warnings
+    message = {warning.code: warning.message for warning in warnings}["dates_by_order"]
+
+    assert message.endswith("only their order tells the supply and the issue date apart.")
+
+
+def test_sentence_that_changes_the_worth_is_printed() -> None:
+    fields = read_fields(vary_foreign({"signature": "paid by a deposit"}, sentence="CANCELLED"))
+
+    assert fields["electronic_note"] == "CANCELLED"
+    assert fields["signature_note"] == "paid by a deposit"
+
+
+def test_two_phones_in_a_line_leave_the_seller() -> None:
+    seller = (*PLAIN.seller, "{phone} +31000000031 or +31000000099")
+    answer = read_incomplete(vary_foreign(seller=seller))
+
+    assert only(answer.leftovers).text == "Call: +31000000031 or +31000000099"
+    assert answer.data["seller_tax_number"] == "30000031-3-31"
 
 
 @pytest.mark.parametrize("name", UNKNOWN)

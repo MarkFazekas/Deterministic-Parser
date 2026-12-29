@@ -4,8 +4,9 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING, Any
 
 import pytest
+from checks import only
 from made_szamlazz_hu import MadeInvoice, MadeRow
-from szamlazz_hu import list_leftovers, list_warnings, read_fields, vary
+from szamlazz_hu import list_leftovers, list_warnings, read_complete, read_fields, vary
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -52,6 +53,22 @@ def test_known_title_says_the_kind(title: tuple[str, ...], kind: str, other: str
     assert not list_warnings(changed)
 
 
+@pytest.mark.parametrize(
+    ("start", "end"), [("D-", "LANTERN-WORKS-731"), ("D-LANTERN-", "WORKS-731"), ("D-LANTERN-WORKS-", "731")]
+)
+def test_other_number_can_be_broken_at_a_hyphen(start: str, end: str) -> None:
+    title = (f"INVOICE BASED ON PROFORMA {start}", end)
+    changed = vary(title=title)
+
+    assert read_kind(changed) == ("invoice", "D-LANTERN-WORKS-731")
+    assert read_fields(changed)["title"] == "\n".join(title)
+    assert not list_warnings(changed)
+
+
+def test_hyphen_between_words_is_no_break() -> None:
+    assert read_kind(vary(title=("INVOICE -", OTHER))) == (None, OTHER)
+
+
 def test_credit_note_has_the_other_number() -> None:
     changed = vary(title=(f"CREDIT NOTE {OTHER}",), **CREDIT)
 
@@ -84,7 +101,8 @@ def test_other_title_leaves_the_kind_empty(title: str, other: str | None) -> Non
 
     assert read_kind(changed) == (None, other)
     assert read_fields(changed)["title"] == title
-    assert list_warnings(changed) == ["unknown_kind"]
+    message = only(read_complete(changed).warnings).message
+    assert message.endswith("so `kind` is empty; it may be a proforma or a credit note.")
 
 
 @pytest.mark.parametrize("number", ["D-LAN-31", "LAN-2031-31"])
@@ -119,9 +137,12 @@ def test_number_with_a_letter_before_it_is_no_proforma() -> None:
 
 
 def test_sentence_of_an_electronic_document_is_known() -> None:
-    electronic = vary(sentence="This is an electronic invoice.")
+    sentence = "This is an electronic invoice."
 
-    assert read_fields(electronic) == read_fields(vary())
+    fields = read_fields(vary(sentence=sentence))
+
+    assert fields.pop("electronic_note") == sentence
+    assert fields == read_fields(vary())
     assert list_leftovers(vary(sentence="Paid")) == ["Paid"]
 
 

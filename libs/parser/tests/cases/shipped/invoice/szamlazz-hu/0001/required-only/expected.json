@@ -14,7 +14,8 @@
     "total": "0",
     "currency": "HUF",
     "currency_symbol": "Ft",
-    "vat_rates": []
+    "vat_rates": [],
+    "signature_note": "The invoice is valid without signature and stamp!"
   },
   "variable_texts": [
     {

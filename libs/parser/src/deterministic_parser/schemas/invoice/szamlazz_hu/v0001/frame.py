@@ -4,6 +4,7 @@ All lengths are in points. The layout has one paper and one scale. The originals
 up to about a point.
 """
 
+import re
 from itertools import pairwise
 from typing import TYPE_CHECKING
 
@@ -33,6 +34,7 @@ WORD_GAP = 0.22
 # How much a line that is broken inside a word can lack, as a part of the font size: a wide letter.
 WIDE_LETTER = 0.9
 FIRST_WORD = r"^\S+"
+HYPHEN_BREAK = re.compile(r"\S-$")
 
 
 def is_near(place: float, other: float, tolerance: float = SAME_EDGE) -> bool:
@@ -108,13 +110,16 @@ def are_wrapped(lines: Iterable[Text], width: float) -> bool:
 
 
 def join_word(lines: Lines, width: float) -> str:
-    """Puts a text together whose long words are broken at the end of a line, with a space at the other line ends."""
+    """Puts a text together, with a space at each line end that is not inside a word.
+
+    A word is broken behind a hyphen, or anywhere if it fills its line.
+    """
     joined = ""
     for line in lines:
         joined += line.text
         is_full = _measure(line) > width - WIDE_LETTER * line.size
         is_broken = is_full and " " not in line.text
-        joined += "" if is_broken else " "
+        joined += "" if is_broken or HYPHEN_BREAK.search(line.text) else " "
     return joined.strip()
 
 

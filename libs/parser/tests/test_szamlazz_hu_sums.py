@@ -29,7 +29,7 @@ def test_wrong_sum_is_a_mistake(place: int) -> None:
     assert set(warnings) == {MISTAKE}
 
 
-@pytest.mark.parametrize("printed", ["3170", "3 170,00", "3 170 7", "3 170\n7", "Paid"])
+@pytest.mark.parametrize("printed", ["3170", "3 170,00", "3 170 7", "3 170\n7", "3\n170", "Paid"])
 def test_sum_with_another_text_is_a_leftover(printed: str) -> None:
     assert list_leftovers(vary(sums=(printed, "548", "3 718")))
 
@@ -46,6 +46,16 @@ def test_sum_with_another_text_is_a_leftover(printed: str) -> None:
 )
 def test_vat_one_off_is_a_rounding(vat: str, gross: str, warnings: list[str]) -> None:
     assert list_warnings(make_single("999", "999", vat, gross)) == warnings
+
+
+def test_net_price_of_many_pieces_is_exact() -> None:
+    sums = ("7 400", "1 480", "8 880")
+    rows = (MadeRow(numbers=("1 000 pcs", "7", "7 400", "20%", "1 480", "8 880")),)
+
+    rates = ((RATE, "1 480"),)
+    changed = vary(rows=rows, sums=sums, rates=rates, total="8 880 Ft")
+
+    assert list_warnings(changed) == [MISTAKE]
 
 
 def test_vat_from_the_exact_price_is_right() -> None:

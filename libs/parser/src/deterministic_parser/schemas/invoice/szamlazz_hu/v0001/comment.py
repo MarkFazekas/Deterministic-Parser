@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 # From the top of one line to the top of the next: between two paragraphs, and with an empty one between them.
 PARAGRAPH = 14.8
 EMPTY_PARAGRAPH = 29.6
-AFTER_TOTAL = 26.4
+AFTER_TOTAL = 25.9
 AFTER_SENTENCE = 19.5
 # Above the footer.
 SPACE_BELOW = 9.8

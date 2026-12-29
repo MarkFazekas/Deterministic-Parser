@@ -64,6 +64,13 @@ class Reader(NamedTuple):
             return self.document.label_by_place(text, label)
         return self.document.label(text, label)
 
+    def read_sentence(self, name: str, sentence: Text, label: Label) -> bool:
+        """Claims a sentence of the layout and stores it as it is printed, because an unknown one can say anything."""
+        is_claimed = self.claim(sentence, label)
+        if is_claimed:
+            self.document.data.derive(name, sentence.text)
+        return is_claimed
+
     def repeat(self, first: Lines, others: Lines) -> None:
         """Claims what a page repeats from the first one, if it is exactly the same."""
         if [line.text for line in first] == [line.text for line in others]:
@@ -81,6 +88,18 @@ class Reader(NamedTuple):
                 entry = self._make_entry(wording, lines[place:], form)
                 return (lines[:place], entry) if entry else (lines, None)
         return lines, None
+
+    def split_above_last(self, lines: Lines, form: Form) -> tuple[Lines, Entry | None]:
+        """Does the same as `split_last`. If the last line has a label but is no such value, it looks above that line.
+
+        So the line is all that stays a leftover.
+        """
+        split = self.split_last(lines, form)
+        last_label = [find_some_label(line) for line in lines[-1:]]
+        if split[1] or not any(last_label):
+            return split
+        above = self.split_last(lines[:-1], form)
+        return above if above[1] else split
 
     def split_first(self, lines: Lines, form: Form) -> Entry | None:
         """Splits a block at the label with which it starts, if all of the rest is the value."""

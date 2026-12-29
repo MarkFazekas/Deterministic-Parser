@@ -55,7 +55,8 @@
         "vat": "-786"
       }
     ],
-    "comment": "The can leaked at the spout.\nWe have repaired it for the shop window."
+    "comment": "The can leaked at the spout.\nWe have repaired it for the shop window.",
+    "electronic_note": "This is an electronic invoice."
   },
   "variable_texts": [
     {
