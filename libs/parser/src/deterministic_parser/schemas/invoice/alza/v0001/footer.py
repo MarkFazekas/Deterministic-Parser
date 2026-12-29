@@ -102,6 +102,13 @@ def read_footers(reader: Reader, footers: Sequence[Footer]) -> None:
             reader.repeat(before, after)
 
 
+def check_last_page(reader: Reader, footers: Sequence[Footer], *, has_terms: bool) -> None:
+    """Warns if nothing shows that the last page is there: neither the number of pages nor the terms, which end it."""
+    if not has_terms and not any(footer.page_count for footer in footers):
+        message = "The number of pages cannot be seen and the terms are missing, so a page may be lost."
+        reader.document.warn("last_page_unknown", message)
+
+
 def _read_page_numbers(reader: Reader, footers: Sequence[Footer]) -> Iterator[Text]:
     """Claims the words around each page number and the number of pages, and returns the numbers that are right."""
     for page, footer in enumerate(footers, start=1):

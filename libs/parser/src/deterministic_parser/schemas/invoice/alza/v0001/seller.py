@@ -28,7 +28,7 @@ if TYPE_CHECKING:
 ADDRESS = codes.convert(f".*{LETTER}.*")
 NAME_LEFT = 75.5
 NAME_TO_PARAGRAPH = (12.8, 13)
-WIDTH = 562
+WIDTH = 554
 # With the comma before it.
 SOME_LABEL = r",\s[^:,0-9]{1,40}:(?=\s|$)"
 BEFORE_LABEL = f"(?s)^.+?(?={SOME_LABEL})"

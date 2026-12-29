@@ -262,3 +262,10 @@ def test_part_moves_only_if_it_has_no_space(moved: str, rows: int, *, is_complet
     answer = parse_pdf(make_invoice(invoice), SHIPPED_LIBRARY)
 
     assert isinstance(answer, Complete) is is_complete
+
+
+@pytest.mark.parametrize("terms", [PLAIN.terms, ()])
+def test_missing_terms_can_be_a_lost_page(terms: tuple[str, ...]) -> None:
+    expected = [] if terms else ["last_page_unknown"]
+
+    assert list_warnings(vary(terms=terms, has_page_count=False)) == expected

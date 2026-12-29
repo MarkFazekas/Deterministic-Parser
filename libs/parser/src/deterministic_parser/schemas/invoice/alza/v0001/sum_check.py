@@ -68,10 +68,10 @@ class Numbers(NamedTuple):
 
     @property
     def has_rates_without_sign(self) -> bool:
-        """Tells whether the VAT summary leaves out the minus of amounts below zero."""
+        """Tells whether the VAT summary has the opposite sign of rows whose sum is below zero."""
         added = add(self.items, "net") + add(self.items, "vat")
-        lowest = [min(line.net, line.vat) for line in self.rates]
-        return added < 0 <= min(lowest, default=ZERO)
+        printed = add(self.rates, "net") + add(self.rates, "vat")
+        return added < 0 < printed
 
 
 def find_mismatches(numbers: Numbers) -> Iterator[Mismatch]:

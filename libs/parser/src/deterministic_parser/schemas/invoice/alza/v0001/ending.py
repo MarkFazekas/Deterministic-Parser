@@ -68,8 +68,8 @@ class Rest(NamedTuple):
         return Rest(last, self.lines[count:])
 
 
-def read_ending(reader: Reader, totals: Totals) -> None:
-    """Reads the parts from top to bottom."""
+def read_ending(reader: Reader, totals: Totals) -> bool:
+    """Reads the parts from top to bottom, and tells whether the terms are there, which are the last one."""
     last = totals.last_line
     below_sum = totals.gross.label.top + SUM_TO_PAYMENT
     payment = Place(last.page, max(below_sum, last.top + RATE_TO_PAYMENT))
@@ -82,8 +82,9 @@ def read_ending(reader: Reader, totals: Totals) -> None:
         places = (payment.moved(PAYMENT_TO_NOTE), payment.moved(PAYMENT_TO_SIGNATURE))
     rest = _read_note(reader, rest, *places)
     rest = Rest(*read_offers(reader, *rest))
-    _read_terms(reader, _read_advertisement(reader, rest))
+    has_terms = _read_terms(reader, _read_advertisement(reader, rest))
     reader.warn_about_messages()
+    return has_terms
 
 
 def _read_payment(reader: Reader, rest: Rest, place: Place) -> Rest:
@@ -147,17 +148,19 @@ def _read_advertisement(reader: Reader, rest: Rest) -> Rest:
     return rest.behind(count)
 
 
-def _read_terms(reader: Reader, rest: Rest) -> None:
+def _read_terms(reader: Reader, rest: Rest) -> bool:
     """Reads the terms, if they are all that is left. They stay on one page."""
     above, lines = rest
     if not lines or not _has_space(above, lines[0]):
-        return
+        return False
     are_terms = are_texts_from(lines, LEFT) and are_following(lines, LINE, PARAGRAPH)
-    if are_terms and not has_label(lines, labels.CLEAR_LABELS):
-        reader.document.variable_text("terms", *lines)
-        if len(lines) == 1:
-            # A single line is no usual text of terms.
-            reader.check_messages(lines, messages.TERMS)
+    if not are_terms or has_label(lines, labels.CLEAR_LABELS):
+        return False
+    reader.document.variable_text("terms", *lines)
+    if len(lines) == 1:
+        # A single line is no usual text of terms.
+        reader.check_messages(lines, messages.TERMS)
+    return True
 
 
 def _has_space(above: Text, first: Text) -> bool:

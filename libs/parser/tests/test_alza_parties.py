@@ -202,3 +202,10 @@ def test_name_that_just_does_not_fit_goes_on_below() -> None:
     fields = read_fields(vary(buyer=names))
 
     assert fields["buyer_name"] == "\n".join(names)
+
+
+def test_seller_goes_on_below_an_almost_full_line() -> None:
+    # With the first word of the next line, this one would be about 557 points wide.
+    address = ADDRESS.replace("Third Floor on the Left", "Third Floor, Left")
+
+    assert read_fields(vary(paragraph=(address, CONTACTS)))["seller_phone"] == "+580000000058"

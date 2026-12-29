@@ -5,7 +5,7 @@ from dataclasses import replace
 import pytest
 from alza import CREDIT, KITE, PLAIN, change_number, list_leftovers, list_warnings, read_complete, vary, vary_row
 from checks import list_sum_warnings
-from made_alza import PRICE_CUT, MadeInvoice
+from made_alza import PRICE_CUT, MadeInvoice, MadeRow
 
 SMALL_NUMBERS = ("1", "-247,50", "-247,50", "-49,50", "20", "-297,00", "")
 SMALL_CUT = replace(PRICE_CUT, numbers=SMALL_NUMBERS)
@@ -143,3 +143,21 @@ def test_wrong_vat_summary_of_a_credit_note() -> None:
     summary = ("20 %", "3 000,00", "601,00")
 
     assert "601.00" in find_messages(replace(CREDIT, rates=(summary,)))
+
+
+def test_rates_can_have_opposite_signs() -> None:
+    fee = MadeRow(numbers=("1", "100,00", "100,00", "5,00", "5", "105,00", ""))
+    invoice = replace(
+        CREDIT,
+        rows=(*CREDIT.rows, fee),
+        rates=(("20 %", "3 000,00", "600,00"), ("5 %", "-100,00", "-5,00")),
+        gross_total="-3 495,00 EUR",
+        rounding="0,00 EUR",
+        total="-3 495,00 EUR",
+        summary_currency="EUR",
+    )
+
+    answer = read_complete(invoice)
+
+    assert answer.data.model_dump()["vat_rates_without_sign"] is True
+    assert answer.warnings == ()

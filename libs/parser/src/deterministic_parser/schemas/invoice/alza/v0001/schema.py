@@ -13,7 +13,7 @@ from deterministic_parser.schemas.invoice.alza.v0001.buyer import read_buyer
 from deterministic_parser.schemas.invoice.alza.v0001.closing import read_closing, understand_closing
 from deterministic_parser.schemas.invoice.alza.v0001.details import read_details
 from deterministic_parser.schemas.invoice.alza.v0001.ending import read_ending
-from deterministic_parser.schemas.invoice.alza.v0001.footer import read_footers
+from deterministic_parser.schemas.invoice.alza.v0001.footer import check_last_page, read_footers
 from deterministic_parser.schemas.invoice.alza.v0001.model import AlzaData
 from deterministic_parser.schemas.invoice.alza.v0001.parts import find_parts
 from deterministic_parser.schemas.invoice.alza.v0001.reader import Reader
@@ -36,19 +36,21 @@ def read(document: Document) -> None:
     read_details(reader, parts.details)
     reader.claim(parts.top.buyer_label, labels.BUYER)
     read_buyer(reader, parts.buyer)
-    _read_table(reader, parts, kind)
+    has_terms = _read_table(reader, parts, kind)
     read_footers(reader, parts.footers)
+    check_last_page(reader, parts.footers, has_terms=has_terms)
 
 
-def _read_table(reader: Reader, parts: Parts, kind: str | None) -> None:
-    """Reads the table with its sums, and all that stands below it. Without the sums, nothing there has a place."""
+def _read_table(reader: Reader, parts: Parts, kind: str | None) -> bool:
+    """Reads the table with its sums and all below it, and tells whether the terms are there. Without the sums, nothing there has a place."""
     totals = parts.totals
     if totals is None:
-        return
+        return False
     read_closing(reader, parts.table, understand_closing(parts.table, totals))
-    read_ending(reader, totals)
+    has_terms = read_ending(reader, totals)
     if kind:
         check_kind(reader, kind, totals.total.money.amount, parts.details)
+    return has_terms
 
 
 SCHEMA = Schema(model=AlzaData, read=read, labels=labels.LABELS)

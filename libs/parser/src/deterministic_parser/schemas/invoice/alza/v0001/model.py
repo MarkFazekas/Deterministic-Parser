@@ -105,8 +105,8 @@ class AlzaData(Invoice):
     # What the rounding to whole tens has added.
     rounding: Decimal
     vat_rates: tuple[VatRate, ...] = ()
-    # Whether the VAT rates are printed without a minus although their items add up to less than zero. The layout does
-    # so on credit notes, so there these amounts have the opposite sign.
+    # Whether the VAT rates have the opposite sign of their items, which add up to less than zero. The layout does so on
+    # credit notes: it prints no minus there, but one for a rate whose items add up to more than zero.
     vat_rates_without_sign: bool | None = None
     # A sentence about the payment, such as that this is one of several parts.
     payment_note: str | None = None
