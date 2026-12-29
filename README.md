@@ -273,6 +273,10 @@ A negative `unitCost` is a credit. With the setting `kind` as `receipt`, the doc
 
 A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The settings are `numberLabel`, "Order Number" by default or "Invoice Number", and `schoolNameOnTop`.
 
+### Billsoft
+
+`invoice/billsoft/0001` copies the invoice and the proforma that an invoicing program makes for its users, on A4, with English labels. An invoice is printed twice in one file, as the original and a copy that says so, each with its own page numbers; the setting `kind` as `proforma` prints one. The `description` of an item stands on a row of its own above the numbers, with its `classification` in brackets, and `note` below it. An item has a `vatRate`, or a `vatCode` with its meaning. The total also stands in English words. `proformaNumber` is for an invoice that a paid proforma has settled. What the program says about itself is a field. [Standard](libs/generator/templates/invoice/billsoft/0001/samples/standard/input.json) is an example.
+
 ### Billzone
 
 `invoice/billzone/0001` copies the electronic invoice that an invoicing service makes for its users, on A4. The original has each label in English and, smaller, in a second language; here a second English wording stands in its place. Every seller can use it, because the logo, the texts of the bank and the name of the service are fields. An item has a `vatRate` with an optional `vatCode`, which prints in brackets, as in "20% (K1)". Amounts have a comma between the thousands and a point before the decimals; forints have two decimals in the items and none in the summary. It has no settings. [Standard](libs/generator/templates/invoice/billzone/0001/samples/standard/input.json) is an example.

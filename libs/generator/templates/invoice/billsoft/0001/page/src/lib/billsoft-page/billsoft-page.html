@@ -1,0 +1,120 @@
+<h1 class="title">Billsoft invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="document-heading">
+    <h2 id="document-heading" class="heading">Document</h2>
+    <div class="fields">
+      <div class="column">
+        <mat-form-field>
+          <mat-label>{{ labels['settings.kind'] }}</mat-label>
+          <select matNativeControl [formField]="form.settings.kind">
+            <option value="invoice">Invoice</option>
+            <option value="proforma">Proforma</option>
+          </select>
+          <mat-hint>
+            {{ isInvoice() ? 'Prints twice in one file: the original and a copy' : 'Prints once, without a copy' }}
+          </mat-hint>
+        </mat-form-field>
+        <gen-input-field important="documents" [label]="labels.documentNumber" [field]="form.documentNumber" />
+        @if (isInvoice()) {
+        <gen-input-field
+          hint="Its number, only if the customer has already paid. The invoice then says that it needs no payment"
+          [label]="labels.proformaNumber"
+          [field]="form.proformaNumber"
+        />
+        }
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          important="documents"
+          kind="date"
+          [label]="labels.issueDate"
+          [field]="form.issueDate"
+          [hint]="describeDate(form.issueDate().value(), form.issueDate().value())"
+        />
+        <gen-input-field
+          kind="date"
+          [label]="labels.fulfilmentDate"
+          [field]="form.fulfilmentDate"
+          [hint]="describeDate(form.fulfilmentDate().value(), form.fulfilmentDate().value())"
+        />
+        <gen-input-field
+          important="documents"
+          kind="date"
+          [label]="labels.dueDate"
+          [field]="form.dueDate"
+          [hint]="describeDate(form.dueDate().value(), form.dueDate().value())"
+        />
+        <gen-input-field [label]="labels.paymentMethod" [field]="form.paymentMethod" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">Seller</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="documents" [label]="labels.sellerName" [field]="form.sellerName" />
+        <gen-input-field kind="lines" [label]="labels.sellerAddress" [field]="form.sellerAddress" />
+      </div>
+      <div class="column">
+        <gen-input-field [label]="labels.sellerTaxNumber" [field]="form.sellerTaxNumber" />
+        <gen-input-field
+          hint="With the name of the bank in brackets"
+          [label]="labels.bankAccount"
+          [field]="form.bankAccount"
+        />
+        <gen-input-field kind="email" [label]="labels.sellerEmail" [field]="form.sellerEmail" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="customer-heading">
+    <h2 id="customer-heading" class="heading">Customer</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="documents" [label]="labels.customerName" [field]="form.customerName" />
+        <gen-input-field kind="lines" [label]="labels.customerAddress" [field]="form.customerAddress" />
+      </div>
+      <div class="column">
+        <gen-input-field [label]="labels.customerTaxNumber" [field]="form.customerTaxNumber" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <gen-items-list [items]="form.items" [currency]="form.currency().value()" />
+  </section>
+
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">Totals</h2>
+    <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+  </section>
+
+  <section class="section" aria-labelledby="program-heading">
+    <h2 id="program-heading" class="heading">Invoicing program</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Prints at the bottom left of every page"
+          [label]="labels.softwareNote"
+          [field]="form.softwareNote"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="Prints at the bottom right of every page"
+          [label]="labels.complianceNote"
+          [field]="form.complianceNote"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="documents" [form]="form" [missing]="missing()" />
+  </section>
+</form>
