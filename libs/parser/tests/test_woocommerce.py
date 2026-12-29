@@ -110,6 +110,7 @@ def test_page_break_at_every_place(count: int) -> None:
         (with_value(0, "MT0000000000000000", "00007"), "invoice_number", "MT0000000000000000\n00007"),
         (with_value(2, "#7031"), "order_number", "#7031"),
         (with_value(1, "December 11, 2030"), "issue_date", "2030-12-11"),
+        # spell-checker:disable-next-line -- the month is in Italian
         (with_value(1, "marzo 9, 2031"), "issue_date", "2031-03-09"),
         (with_value(4, "Credit card (Maple Pay)", "& others"), "payment_method", "Credit card (Maple Pay)\n& others"),
         (vary(logo_height=60), "seller", FIELDS["seller"]),

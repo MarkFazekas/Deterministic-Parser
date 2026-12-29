@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 PLAIN = MadeShop()
 # The subtotal and the total.
 AMOUNT = "1290.50 \N{EURO SIGN}"
+# spell-checker:disable -- the labels are in German
 # The labels of the template and of the totals in another language, and the month too. The first two labels stay.
 MARCH = "M\N{LATIN SMALL LETTER A WITH DIAERESIS}rz"
 MIXED = replace(
@@ -28,6 +29,7 @@ MIXED = replace(
     headers=("Produkt", "Anzahl", "Zeilenpreis"),
     totals=(("Zwischensumme", AMOUNT), ("Gesamtsumme", AMOUNT)),
 )
+# spell-checker:enable
 
 
 def vary(shop: MadeShop = PLAIN, /, **changes: Any) -> MadeShop:  # noqa: ANN401 -- the fields have different types

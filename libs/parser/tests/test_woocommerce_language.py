@@ -21,6 +21,7 @@ from woocommerce import (
 if TYPE_CHECKING:
     from made_shops import MadeShop
 
+# spell-checker:disable -- the labels are in German
 EURO = "\N{EURO SIGN}"
 FOREIGN_DETAILS = (
     ("Rechnungsnummer:", ("MT70031",)),
