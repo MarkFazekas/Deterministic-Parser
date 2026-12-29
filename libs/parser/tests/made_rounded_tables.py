@@ -208,10 +208,12 @@ def _write_totals(pages: _Pages, invoice: MadeRoundedTable, place: float) -> flo
 def _write_footer(pages: _Pages, invoice: MadeRoundedTable, last: float) -> None:
     top = last + 59.2
     if len(pages.drawings) == 1:
-        # The end of the footer is fixed, and it is high enough for four lines. With more, it starts higher.
+        # Up to four lines start at the same place. More lines end at the same place, a little lower than the fourth.
         columns = (invoice.seller, invoice.contact, invoice.numbers)
-        count = max(4, *map(len, columns))
-        top = max(top, PAGE_HEIGHT - 26.15 - count * FOOTER_LINE)
+        count = max(map(len, columns))
+        long_height = 36.3 + (count - 1) * FOOTER_LINE
+        height = 79.55 if count <= 4 else long_height
+        top = max(top, PAGE_HEIGHT - height)
     if invoice.is_footer_on_new_page:
         pages.drawings.append(b"")
         top = invoice.page_start

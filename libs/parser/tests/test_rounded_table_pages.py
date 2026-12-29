@@ -45,6 +45,14 @@ def test_a_footer_can_have_any_number_of_lines(count: int) -> None:
     assert fields["seller"] == "\n".join(lines)
 
 
+@pytest.mark.parametrize("count", range(6, 11))
+def test_a_long_footer_can_follow_the_totals(count: int) -> None:
+    seller = tuple(f"Line {number}" for number in range(8))
+    invoice = replace(sell_many(count), seller=seller)
+
+    assert not list_warnings(invoice)
+
+
 def test_a_missing_footer_is_reported() -> None:
     invoice = vary(seller=(), contact=(), numbers=())
 

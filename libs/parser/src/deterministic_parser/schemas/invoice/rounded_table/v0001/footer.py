@@ -28,8 +28,10 @@ LINE = 13.35
 TOTAL_TO_FOOTER = 59.2
 # From the top of the first line to the end of the paper.
 FOOTER_PLACE = 79.55
-# It is high enough for this many lines. With more, its end stays where it is.
+# Up to this many lines start there. More lines end at the same place, and the first one moves up.
 USUAL_COUNT = 4
+# From the top of the last one of more lines to the end of the paper.
+LAST_LINE_PLACE = 36.3
 # On a new page, the space above the footer moves with it, or a part of it stays on the page before.
 SPACES_ABOVE = (19.6, 33.6)
 # In the numbers of the seller, "Total Bank: 17" and "VAT: 17" are usual, but not a title or an amount of the invoice.
@@ -87,16 +89,16 @@ def _is_in_its_place(document: Document, total: Text, lines: Lines) -> bool:
         return _is_on_new_page(document, total, lines)
     below = total.top + TOTAL_TO_FOOTER
     # Only the first page is filled up to its end.
-    end = first.page_height - FOOTER_PLACE if first.page == 1 else below
+    if first.page > 1:
+        return is_near(first.top, below)
     count = len(lines)
-    if count > USUAL_COUNT:
-        # Measured from the last line, because each distance is rounded.
-        height = LINE * (count - 1)
-        start = lines[-1].top - height
-        end -= LINE * (count - USUAL_COUNT)
-        if end > below:
-            return is_near(start, end)
-    return is_near(first.top, max(below, end))
+    if count <= USUAL_COUNT:
+        return is_near(first.top, max(below, first.page_height - FOOTER_PLACE))
+    last = first.page_height - LAST_LINE_PLACE
+    # Measured at the last line, because each distance is rounded.
+    if last - LINE * (count - 1) > below:
+        return is_near(lines[-1].top, last)
+    return is_near(first.top, below)
 
 
 def _is_on_new_page(document: Document, total: Text, lines: Lines) -> bool:
