@@ -1,0 +1,20 @@
+<section class="section" aria-labelledby="amounts-heading">
+  <h2 id="amounts-heading" class="heading">Amounts</h2>
+  <div class="fields">
+    <div class="column">
+      <gen-input-field kind="number" [label]="labels.salesTax" [field]="form().salesTax" [unit]="currency()" />
+      <gen-input-field kind="number" [label]="labels.shipping" [field]="form().shipping" [unit]="currency()" />
+      <gen-input-field kind="number" [label]="labels.handling" [field]="form().handling" [unit]="currency()" />
+      <gen-input-field kind="number" [label]="labels.insurance" [field]="form().insurance" [unit]="currency()" />
+      <gen-input-field kind="number" [label]="labels.discount" [field]="form().discount" [unit]="currency()" />
+      <gen-input-field
+        hint="Is added to the net amount"
+        kind="number"
+        [label]="labels.fee"
+        [field]="form().fee"
+        [unit]="currency()"
+      />
+    </div>
+    <gen-totals [lines]="lines()" [preliminary]="preliminary()" />
+  </div>
+</section>

@@ -1,0 +1,48 @@
+{
+  "template": "invoice/transaction-details/0002",
+  "currency": "EUR",
+  "providerName": "Example Pay",
+  "title": "Payment sent to Brightwater Art School",
+  "transactionDate": "2027-05-19",
+  "transactionTime": "00:41:57",
+  "timeZone": "PDT",
+  "transactionType": "Checkout",
+  "transactionId": "00EXAMPLE00000022",
+  "transactionStatus": "Completed",
+  "invoiceId": "sample-order-20452-of-the-large-spring-sale",
+  "billingAddress": "Northfield Test Industries Inc. EX000000200\nTest Springs\n200 Sample Avenue\n00000\nEXAMPLELAND",
+  "addressStatus": "Confirmed",
+  "trackingNote": "Add a tracking number for each parcel, so that both sides can follow it on the way.",
+  "items": [
+    {
+      "productNumber": "30551",
+      "description": "Easel, beech wood",
+      "unitCost": "1187.50",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "BRUSH-SET-12",
+      "description": "Brush set with twelve sizes, in a rolled case of canvas",
+      "unitCost": "23.75",
+      "quantity": "3"
+    },
+    {
+      "description": "Paper, sold by weight",
+      "unitCost": "8.336",
+      "quantity": "2.5"
+    }
+  ],
+  "sellerName": "Brightwater Art School",
+  "sellerWebsite": "https://brightwater.example.com",
+  "sellerEmail": "hello@brightwater.example.com",
+  "sellerPhone": "+1 555 0100",
+  "receiverStatus": "Verified",
+  "helpNote": "Visit the Example Pay Help Desk to ask about this payment, or report a problem with the seller.",
+  "helpLink": "Example Pay Help Desk",
+  "salesTax": "31.26",
+  "shipping": "17.65",
+  "handling": "2.35",
+  "insurance": "4.15",
+  "discount": "12.65",
+  "fee": "3.45"
+}
