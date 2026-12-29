@@ -1,0 +1,384 @@
+{
+  "comment": "Every text is as long as it can be, so numbers and a unit are broken inside their cells and in the box of the invoice. No original has that, and a stray number below a cell would look the same. So the items, the sums and the numbers in the boxes are leftovers.",
+  "status": "incomplete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billzone",
+    "version": "0001"
+  },
+  "is_partial": true,
+  "data": {
+    "title": "Invoice / e-Invoice",
+    "kind": "invoice",
+    "seller_name": "SaddleAndSpokeSaddleAndSpokeSaddleAnd\nSpoke",
+    "seller_address": "SampleTownshipSampleTownshipSampleTownshipSampleTownshipSampleTownshipSample\nTownship,\n63 Example Street",
+    "seller_website": "spoke-spoke-spoke-spoke-spoke-spoke-spoke-spoke.example.com",
+    "seller_numbers": "000000000000000000000000000000000000000000000000000000000000",
+    "buyer_name": "NorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfield",
+    "buyer_address": "PlaceholderLanePlaceholderLanePlaceholderLanePlaceholderLanePlaceholderLanePlaceholderLan\nePlaceholderLanePlaceholderLane",
+    "service_provider": "billing.example.com"
+  },
+  "failure": "The data does not fit the output model: total: Field required; net_total: Field required; vat_total: Field required; gross_total: Field required",
+  "leftovers": [
+    {
+      "text": "Payment Information / Details of payment",
+      "page": 1
+    },
+    {
+      "text": "CARD - ExampleBankExampleBankExampleBankExampleBank",
+      "page": 1
+    },
+    {
+      "text": "000000000000000000000000000000000000000000000000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "0000",
+      "page": 1
+    },
+    {
+      "text": "Invoice No. / Document no.",
+      "page": 1
+    },
+    {
+      "text": "SP2027SP2027SP2027SP2027SP2027SP2027SP2027SP2",
+      "page": 1
+    },
+    {
+      "text": "027SP2027",
+      "page": 1
+    },
+    {
+      "text": "Invoice date / Issued on",
+      "page": 1
+    },
+    {
+      "text": "2027. Aug 02.",
+      "page": 1
+    },
+    {
+      "text": "VAT registration No. / Group identification No. /",
+      "page": 1
+    },
+    {
+      "text": "0000000000000000000000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "Tax number / Group number",
+      "page": 1
+    },
+    {
+      "text": "Partner code / Buyer code",
+      "page": 1
+    },
+    {
+      "text": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+      "page": 1
+    },
+    {
+      "text": "P",
+      "page": 1
+    },
+    {
+      "text": "Description",
+      "page": 1
+    },
+    {
+      "text": "Quantity",
+      "page": 1
+    },
+    {
+      "text": "UOM",
+      "page": 1
+    },
+    {
+      "text": "Unit price",
+      "page": 1
+    },
+    {
+      "text": "Amount",
+      "page": 1
+    },
+    {
+      "text": "VAT",
+      "page": 1
+    },
+    {
+      "text": "VAT amount",
+      "page": 1
+    },
+    {
+      "text": "Gross amount",
+      "page": 1
+    },
+    {
+      "text": "Item name",
+      "page": 1
+    },
+    {
+      "text": "How many",
+      "page": 1
+    },
+    {
+      "text": "Quantity unit",
+      "page": 1
+    },
+    {
+      "text": "Net unit price",
+      "page": 1
+    },
+    {
+      "text": "Net value",
+      "page": 1
+    },
+    {
+      "text": "Tax",
+      "page": 1
+    },
+    {
+      "text": "Tax value",
+      "page": 1
+    },
+    {
+      "text": "Gross value",
+      "page": 1
+    },
+    {
+      "text": "(EUR)",
+      "page": 1
+    },
+    {
+      "text": "(EUR)",
+      "page": 1
+    },
+    {
+      "text": "(EUR)",
+      "page": 1
+    },
+    {
+      "text": "(EUR)",
+      "page": 1
+    },
+    {
+      "text": "UnbreakableUnbreakableUnbreakable 999,999.999999",
+      "page": 1
+    },
+    {
+      "text": "KilometreHoursKilometreHo",
+      "page": 1
+    },
+    {
+      "text": "987,654,321.123456 987,654,321,122,468.35",
+      "page": 1
+    },
+    {
+      "text": "999.999999% 9,876,543,201,348,140.25 10,864,197,522,470,608.60",
+      "page": 1
+    },
+    {
+      "text": "UnbreakableUnbreakableUnbreakable",
+      "page": 1
+    },
+    {
+      "text": "urs",
+      "page": 1
+    },
+    {
+      "text": "(K1)",
+      "page": 1
+    },
+    {
+      "text": "UnbreakableUnbreakableUnbreakable",
+      "page": 1
+    },
+    {
+      "text": "UnbreakableUnbreakableUnbreakable",
+      "page": 1
+    },
+    {
+      "text": "Horn",
+      "page": 1
+    },
+    {
+      "text": "1",
+      "page": 1
+    },
+    {
+      "text": "pcs",
+      "page": 1
+    },
+    {
+      "text": "9.35",
+      "page": 1
+    },
+    {
+      "text": "9.35",
+      "page": 1
+    },
+    {
+      "text": "20% (K1)",
+      "page": 1
+    },
+    {
+      "text": "1.87",
+      "page": 1
+    },
+    {
+      "text": "11.22",
+      "page": 1
+    },
+    {
+      "text": "RingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRi",
+      "page": 1
+    },
+    {
+      "text": "ngRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRingRing",
+      "page": 1
+    },
+    {
+      "text": "VAT rate",
+      "page": 1
+    },
+    {
+      "text": "VAT basis",
+      "page": 1
+    },
+    {
+      "text": "VAT amount",
+      "page": 1
+    },
+    {
+      "text": "Gross amount",
+      "page": 1
+    },
+    {
+      "text": "Tax rate",
+      "page": 1
+    },
+    {
+      "text": "Tax basis",
+      "page": 1
+    },
+    {
+      "text": "Tax value",
+      "page": 1
+    },
+    {
+      "text": "Invoice value",
+      "page": 1
+    },
+    {
+      "text": "(EUR)",
+      "page": 1
+    },
+    {
+      "text": "(EUR)",
+      "page": 1
+    },
+    {
+      "text": "(EUR)",
+      "page": 1
+    },
+    {
+      "text": "999.999999%",
+      "page": 1
+    },
+    {
+      "text": "987,654,321,122,468.",
+      "page": 1
+    },
+    {
+      "text": "9,876,543,201,348,1 10,864,197,522,470,6",
+      "page": 1
+    },
+    {
+      "text": "(K1)",
+      "page": 1
+    },
+    {
+      "text": "35",
+      "page": 1
+    },
+    {
+      "text": "40.25",
+      "page": 1
+    },
+    {
+      "text": "08.60",
+      "page": 1
+    },
+    {
+      "text": "20% (K1)",
+      "page": 1
+    },
+    {
+      "text": "9.35",
+      "page": 1
+    },
+    {
+      "text": "1.87",
+      "page": 1
+    },
+    {
+      "text": "11.22",
+      "page": 1
+    },
+    {
+      "text": "Sum",
+      "page": 1
+    },
+    {
+      "text": "987,654,321,122,477.",
+      "page": 1
+    },
+    {
+      "text": "9,876,543,201,348,1 10,864,197,522,470,6",
+      "page": 1
+    },
+    {
+      "text": "/ Altogether",
+      "page": 1
+    },
+    {
+      "text": "70",
+      "page": 1
+    },
+    {
+      "text": "42.12",
+      "page": 1
+    },
+    {
+      "text": "19.82",
+      "page": 1
+    },
+    {
+      "text": "Invoice total / Final amount payable 10,864,197,522,470,619.82 EUR",
+      "page": 1
+    },
+    {
+      "text": "SaddleAndSpokeSaddleAndSpokeSaddleAndSpoke",
+      "page": 1
+    },
+    {
+      "text": "SampleTownshipSampleTownshipSampleTownshipSampleTownshipSampleTownshipSampleTownship, 63 Example",
+      "page": 1
+    },
+    {
+      "text": "Street",
+      "page": 1
+    },
+    {
+      "text": "spoke-spoke-spoke-spoke-spoke-spoke-spoke-spoke.example.com;",
+      "page": 1
+    },
+    {
+      "text": "ExampleBankExampleBankExampleBankExampleBank;",
+      "page": 1
+    },
+    {
+      "text": "0000000000000000000000000000000000000000000000000000000000000000000000;",
+      "page": 1
+    }
+  ]
+}

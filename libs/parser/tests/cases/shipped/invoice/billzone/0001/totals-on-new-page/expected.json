@@ -1,0 +1,353 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billzone",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice / e-Invoice",
+    "kind": "invoice",
+    "invoice_number": "SP-2027-118",
+    "issue_date": "2027-10-12",
+    "supply_date": "2027-10-08",
+    "due_date": "2027-11-09",
+    "seller_name": "Saddle & Spoke Ltd.",
+    "seller_address": "00063 Sample City,\n63 Example Street",
+    "seller_website": "spoke.example.com",
+    "seller_numbers": "00000063-0-00\nEX00000063",
+    "payment_method": "CARD",
+    "bank_name": "Example Bank",
+    "bank_account": "00000000-00000063",
+    "bank_iban": "EX00 0000 0000 0000 0063",
+    "bank_swift_code": "EXAMPLE0",
+    "service_provider": "billing.example.com",
+    "buyer_name": "Northfield Test Industries Inc.",
+    "buyer_address": "00200 Test Springs\n200 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "buyer_vat_id": "EX00000200",
+    "buyer_code": "P-0417",
+    "items": [
+      {
+        "name": "Inner tube, type 1",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "1310.50",
+        "net": "2621.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "524.20",
+        "gross": "3145.20"
+      },
+      {
+        "name": "Brake pads, type 2",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "1455.00",
+        "net": "1455.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "291.00",
+        "gross": "1746.00"
+      },
+      {
+        "name": "Cassette, type 3",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "1600.00",
+        "net": "1600.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "320.00",
+        "gross": "1920.00"
+      },
+      {
+        "name": "Pedal, type 4",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "1745.00",
+        "net": "3490.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "698.00",
+        "gross": "4188.00"
+      },
+      {
+        "name": "Saddle cover, type 5",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "1890.50",
+        "net": "1890.50",
+        "vat_rate": "5",
+        "vat_code": "K2",
+        "vat": "94.53",
+        "gross": "1985.03"
+      },
+      {
+        "name": "Handlebar tape, type 6",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "2035.00",
+        "net": "2035.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "407.00",
+        "gross": "2442.00"
+      },
+      {
+        "name": "Bottle cage, type 7",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "2180.00",
+        "net": "4360.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "872.00",
+        "gross": "5232.00"
+      },
+      {
+        "name": "Mudguard, type 8",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "2325.00",
+        "net": "2325.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "465.00",
+        "gross": "2790.00"
+      },
+      {
+        "name": "Front light, type 9",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "2470.50",
+        "net": "2470.50",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "494.10",
+        "gross": "2964.60"
+      },
+      {
+        "name": "Rear light, type 10",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "2615.00",
+        "net": "5230.00",
+        "vat_rate": "5",
+        "vat_code": "K2",
+        "vat": "261.50",
+        "gross": "5491.50"
+      },
+      {
+        "name": "Inner tube, type 11",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "2760.00",
+        "net": "2760.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "552.00",
+        "gross": "3312.00"
+      },
+      {
+        "name": "Brake pads, type 12",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "2905.00",
+        "net": "2905.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "581.00",
+        "gross": "3486.00"
+      },
+      {
+        "name": "Cassette, type 13",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "3050.50",
+        "net": "6101.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "1220.20",
+        "gross": "7321.20"
+      },
+      {
+        "name": "Pedal, type 14",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "3195.00",
+        "net": "3195.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "639.00",
+        "gross": "3834.00"
+      },
+      {
+        "name": "Saddle cover, type 15",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "3340.00",
+        "net": "3340.00",
+        "vat_rate": "5",
+        "vat_code": "K2",
+        "vat": "167.00",
+        "gross": "3507.00"
+      },
+      {
+        "name": "Handlebar tape, type 16",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "3485.00",
+        "net": "6970.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "1394.00",
+        "gross": "8364.00"
+      },
+      {
+        "name": "Bottle cage, type 17",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "3630.50",
+        "net": "3630.50",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "726.10",
+        "gross": "4356.60"
+      },
+      {
+        "name": "Mudguard, type 18",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "3775.00",
+        "net": "3775.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "755.00",
+        "gross": "4530.00"
+      },
+      {
+        "name": "Front light, type 19",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "3920.00",
+        "net": "7840.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "1568.00",
+        "gross": "9408.00"
+      },
+      {
+        "name": "Rear light, type 20",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "4065.00",
+        "net": "4065.00",
+        "vat_rate": "5",
+        "vat_code": "K2",
+        "vat": "203.25",
+        "gross": "4268.25"
+      },
+      {
+        "name": "Inner tube, type 21",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "4210.50",
+        "net": "4210.50",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "842.10",
+        "gross": "5052.60"
+      },
+      {
+        "name": "Brake pads, type 22",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "4355.00",
+        "net": "8710.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "1742.00",
+        "gross": "10452.00"
+      },
+      {
+        "name": "Cassette, type 23",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "4500.00",
+        "net": "4500.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "900.00",
+        "gross": "5400.00"
+      },
+      {
+        "name": "Pedal, type 24",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "4645.00",
+        "net": "4645.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "929.00",
+        "gross": "5574.00"
+      },
+      {
+        "name": "Saddle cover, type 25",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "4790.50",
+        "net": "9581.00",
+        "vat_rate": "5",
+        "vat_code": "K2",
+        "vat": "479.05",
+        "gross": "10060.05"
+      },
+      {
+        "name": "Handlebar tape, type 26",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "4935.00",
+        "net": "4935.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "987.00",
+        "gross": "5922.00"
+      }
+    ],
+    "comment": "We keep the old parts for a week.",
+    "net_total": "108641",
+    "vat_total": "18112",
+    "gross_total": "126753",
+    "vat_rates": [
+      {
+        "rate": "20",
+        "code": "K1",
+        "net": "84534",
+        "vat": "16907",
+        "gross": "101441"
+      },
+      {
+        "rate": "5",
+        "code": "K2",
+        "net": "24107",
+        "vat": "1205",
+        "gross": "25312"
+      }
+    ],
+    "total": "126753",
+    "currency": "HUF"
+  },
+  "variable_texts": [
+    {
+      "name": "footer_number",
+      "text": "7.0.3"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "rounding_difference",
+      "message": "The net amounts of the items with the VAT rate 20% add up to 84533.5, but their sum is 84534. The VAT amounts of the items with the VAT rate 20% add up to 16906.7, but their sum is 16907. The gross amounts of the items with the VAT rate 20% add up to 101440.2, but their sum is 101441. The net amounts of the items with the VAT rate 5% add up to 24106.5, but their sum is 24107. The VAT amounts of the items with the VAT rate 5% add up to 1205.33, but their sum is 1205. The gross amounts of the items with the VAT rate 5% add up to 25311.83, but their sum is 25312."
+    }
+  ]
+}

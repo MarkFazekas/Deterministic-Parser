@@ -44,6 +44,7 @@ REPEATED = frozenset(("page_numbers", "browser_header", "browser_footer"))
 # layout has no such text, or if a test of its own proves the same.
 UNCHECKED = frozenset(
     (
+        "billzone",
         "card-payment",
         "elopage",
         "exotic-india",

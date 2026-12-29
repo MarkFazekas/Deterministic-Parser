@@ -1,0 +1,117 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billzone",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice / e-Invoice",
+    "kind": "invoice",
+    "invoice_number": "SP-2027-084",
+    "issue_date": "2027-06-15",
+    "supply_date": "2027-06-15",
+    "due_date": "2027-07-06",
+    "seller_name": "Saddle & Spoke Ltd.",
+    "seller_address": "00063 Sample City,\n63 Example Street",
+    "seller_website": "spoke.example.com",
+    "seller_numbers": "00000063-0-00\nEX00000063",
+    "payment_method": "CARD",
+    "bank_name": "Example Bank",
+    "bank_account": "00000000-00000063",
+    "bank_iban": "EX00 0000 0000 0000 0063",
+    "bank_swift_code": "EXAMPLE0",
+    "service_provider": "billing.example.com",
+    "buyer_name": "Northfield Test Industries Inc.",
+    "buyer_address": "00200 Test Springs\n200 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "buyer_vat_id": "EX00000200",
+    "buyer_code": "P-0417",
+    "items": [
+      {
+        "name": "Tandem rental",
+        "quantity": "3",
+        "unit": "Day",
+        "unit_price": "8640.55",
+        "net": "25921.65",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "5184.33",
+        "gross": "31105.98"
+      },
+      {
+        "name": "Route map",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "1475.25",
+        "net": "2950.50",
+        "vat_rate": "5",
+        "vat_code": "K2",
+        "vat": "147.53",
+        "gross": "3098.03"
+      },
+      {
+        "name": "Travel insurance",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "3280.00",
+        "net": "3280.00",
+        "vat_rate": "0",
+        "vat_code": "K3",
+        "vat": "0.00",
+        "gross": "3280.00"
+      },
+      {
+        "name": "Child seat",
+        "quantity": "3",
+        "unit": "Day",
+        "unit_price": "965.35",
+        "net": "2896.05",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "579.21",
+        "gross": "3475.26"
+      }
+    ],
+    "net_total": "35049",
+    "vat_total": "5912",
+    "gross_total": "40961",
+    "vat_rates": [
+      {
+        "rate": "20",
+        "code": "K1",
+        "net": "28818",
+        "vat": "5764",
+        "gross": "34582"
+      },
+      {
+        "rate": "5",
+        "code": "K2",
+        "net": "2951",
+        "vat": "148",
+        "gross": "3099"
+      },
+      {
+        "rate": "0",
+        "code": "K3",
+        "net": "3280",
+        "vat": "0",
+        "gross": "3280"
+      }
+    ],
+    "total": "40961",
+    "currency": "HUF"
+  },
+  "variable_texts": [
+    {
+      "name": "footer_number",
+      "text": "7.0.3"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "rounding_difference",
+      "message": "The net amounts of the items with the VAT rate 20% add up to 28817.7, but their sum is 28818. The VAT amounts of the items with the VAT rate 20% add up to 5763.54, but their sum is 5764. The gross amounts of the items with the VAT rate 20% add up to 34581.24, but their sum is 34582. The net amounts of the items with the VAT rate 5% add up to 2950.5, but their sum is 2951. The VAT amounts of the items with the VAT rate 5% add up to 147.53, but their sum is 148. The gross amounts of the items with the VAT rate 5% add up to 3098.03, but their sum is 3099."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billzone",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice / e-Invoice",
+    "kind": "invoice",
+    "invoice_number": "SP-2027-063",
+    "issue_date": "2027-03-09",
+    "supply_date": "2027-03-12",
+    "due_date": "2027-04-06",
+    "seller_name": "Saddle & Spoke Ltd.",
+    "seller_address": "00063 Sample City,\n63 Example Street",
+    "seller_website": "spoke.example.com",
+    "seller_numbers": "00000063-0-00\nEX00000063",
+    "payment_method": "CARD",
+    "bank_name": "Example Bank",
+    "bank_account": "00000000-00000063",
+    "bank_iban": "EX00 0000 0000 0000 0063",
+    "bank_swift_code": "EXAMPLE0",
+    "service_provider": "billing.example.com",
+    "buyer_name": "Northfield Test Industries Inc.",
+    "buyer_address": "00200 Test Springs\n200 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "buyer_vat_id": "EX00000200",
+    "buyer_code": "P-0417",
+    "items": [
+      {
+        "name": "Bicycle storage in the covered yard, with a numbered rack",
+        "quantity": "2",
+        "unit": "Month",
+        "unit_price": "7350.00",
+        "net": "14700.00",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "2940.00",
+        "gross": "17640.00"
+      }
+    ],
+    "comment": "Please bring your own lock.",
+    "net_total": "14700",
+    "vat_total": "2940",
+    "gross_total": "17640",
+    "vat_rates": [
+      {
+        "rate": "20",
+        "code": "K1",
+        "net": "14700",
+        "vat": "2940",
+        "gross": "17640"
+      }
+    ],
+    "total": "17640",
+    "currency": "HUF"
+  },
+  "variable_texts": [
+    {
+      "name": "footer_number",
+      "text": "7.0.3"
+    }
+  ]
+}
