@@ -1,0 +1,150 @@
+<h1 class="title">Billingo invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="invoice-heading">
+    <h2 id="invoice-heading" class="heading">Document</h2>
+    <div class="fields">
+      <div class="column">
+        <mat-form-field>
+          <mat-label>{{ labels['settings.kind'] }}</mat-label>
+          <select matNativeControl [formField]="form.settings.kind">
+            <option value="invoice">Invoice</option>
+            <option value="proforma">Proforma</option>
+            <option value="corrective-invoice">Corrective invoice</option>
+          </select>
+          @if (isCorrection()) {
+          <mat-hint>List the wrong items with a minus before the quantity, then the right ones.</mat-hint>
+          }
+        </mat-form-field>
+        <div>
+          <mat-checkbox [formField]="form.settings.electronic"
+            >{{ labels['settings.electronic'] }}, changes the title</mat-checkbox
+          >
+          @for (error of form.settings.electronic().errors(); track error) {
+          <p class="check-error" role="alert">{{ error.message }}</p>
+          }
+        </div>
+        <mat-checkbox [formField]="form.settings.paid">{{ labels['settings.paid'] }}, prints a stamp</mat-checkbox>
+        <gen-input-field important="documents" [label]="labels.documentNumber" [field]="form.documentNumber" />
+        <gen-input-field
+          hint="The corrected invoice, or the proforma. Prints as the first line of the comment"
+          [important]="isCorrection() ? 'corrective invoices' : ''"
+          [label]="labels.referenceNumber"
+          [field]="form.referenceNumber"
+        />
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          important="documents"
+          kind="date"
+          [label]="labels.issueDate"
+          [field]="form.issueDate"
+          [hint]="describeDate(form.issueDate().value(), dates().issueDate)"
+        />
+        <gen-input-field
+          kind="date"
+          [label]="labels.fulfilmentDate"
+          [field]="form.fulfilmentDate"
+          [hint]="describeDate(form.fulfilmentDate().value(), dates().fulfilmentDate)"
+        />
+        <gen-input-field
+          important="documents"
+          kind="date"
+          [label]="labels.dueDate"
+          [field]="form.dueDate"
+          [hint]="describeDate(form.dueDate().value(), dates().dueDate)"
+        />
+        <gen-input-field [label]="labels.paymentMethod" [field]="form.paymentMethod" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">Seller</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="documents" [label]="labels.sellerName" [field]="form.sellerName" />
+        <gen-input-field kind="lines" [label]="labels.sellerAddress" [field]="form.sellerAddress" />
+        <gen-input-field [label]="labels.sellerTaxNumber" [field]="form.sellerTaxNumber" />
+        <gen-input-field [label]="labels.sellerCompanyNumber" [field]="form.sellerCompanyNumber" />
+        <gen-input-field [label]="labels.sellerEuVatNumber" [field]="form.sellerEuVatNumber" />
+      </div>
+      <div class="column">
+        <gen-input-field [label]="labels.bankAccount" [field]="form.bankAccount" />
+        <gen-input-field [label]="labels.iban" [field]="form.iban" />
+        <gen-input-field [label]="labels.bankName" [field]="form.bankName" />
+        <gen-input-field [label]="labels.bankCode" [field]="form.bankCode" />
+        <gen-logo-field hint="Prints at the top right of every page." [field]="form.logo" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="buyer-heading">
+    <h2 id="buyer-heading" class="heading">Buyer</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="documents" [label]="labels.customerName" [field]="form.customerName" />
+        <gen-input-field kind="lines" [label]="labels.customerAddress" [field]="form.customerAddress" />
+      </div>
+      <div class="column">
+        <gen-input-field [label]="labels.customerTaxNumber" [field]="form.customerTaxNumber" />
+        <mat-form-field>
+          <mat-label>{{ labels['settings.design'] }}</mat-label>
+          <select matNativeControl [formField]="form.settings.design">
+            <option value="newest">Newest</option>
+            <option value="earlier">Until April 2025</option>
+          </select>
+          <mat-hint>Until April 2025, the VAT ID of the buyer stood below the address without a label.</mat-hint>
+        </mat-form-field>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <gen-items-list [items]="form.items" [currency]="form.currency().value()" />
+  </section>
+
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">Totals</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field kind="lines" [label]="labels.comment" [field]="form.comment" />
+      </div>
+      <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="service-heading">
+    <h2 id="service-heading" class="heading">Invoicing service</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Prints at the bottom left of every page"
+          kind="lines"
+          [label]="labels.legalNote"
+          [field]="form.legalNote"
+        />
+        <gen-input-field
+          hint="What the service says about itself"
+          kind="lines"
+          [label]="labels.serviceNote"
+          [field]="form.serviceNote"
+        />
+      </div>
+      <div class="column">
+        <gen-logo-field
+          hint="Its logo, prints at the bottom right."
+          name="service picture"
+          [field]="form.serviceLogo"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="documents" [form]="form" [missing]="missing()" />
+  </section>
+</form>

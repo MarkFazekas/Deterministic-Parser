@@ -1,3 +1,4 @@
+import { billingo0001 } from '@generator/invoice-billingo-0001-model';
 import { digistore240001 } from '@generator/invoice-digistore24-0001-model';
 import { elopage0001 } from '@generator/invoice-elopage-0001-model';
 import { exoticIndia0001 } from '@generator/invoice-exotic-india-0001-model';
@@ -25,6 +26,7 @@ import { cardPayment0001 } from '@generator/transaction-statement-card-payment-0
 
 /** Every template version the generator can fill, of any document type, in the order in which the CLI lists them. */
 export const templates: readonly Template[] = [
+  billingo0001,
   digistore240001,
   elopage0001,
   exoticIndia0001,

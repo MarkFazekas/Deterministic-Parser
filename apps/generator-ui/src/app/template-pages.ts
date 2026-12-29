@@ -65,6 +65,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-rounded-table-0001-page');
     return library.roundedTableForm;
   },
+  'invoice/billingo/0001': async () => {
+    const library = await import('@generator/invoice-billingo-0001-page');
+    return library.billingoForm;
+  },
   'invoice/szamlazz-hu/0001': async () => {
     const library = await import('@generator/invoice-szamlazz-hu-0001-page');
     return library.szamlazzHuForm;
