@@ -81,6 +81,17 @@
         />
       </div>
       <div class="column">
+        <mat-form-field>
+          <mat-label>{{ labels['settings.design'] }}</mat-label>
+          <select matNativeControl [formField]="form.settings.design">
+            <option value="newest">Newest</option>
+            <option value="earlier">Until March 2024</option>
+          </select>
+          <mat-hint
+            >Until March 2024, the registration number stood beside the tax number, and there was no community VAT
+            number.</mat-hint
+          >
+        </mat-form-field>
         <gen-input-field [label]="labels.sellerTaxNumber" [field]="form.sellerTaxNumber" />
         <gen-input-field [label]="labels.sellerRegistrationNumber" [field]="form.sellerRegistrationNumber" />
         <gen-input-field [label]="labels.sellerCommunityVatNumber" [field]="form.sellerCommunityVatNumber" />
@@ -116,16 +127,6 @@
     <h2 id="service-heading" class="heading">Invoicing tool</h2>
     <div class="fields">
       <div class="column">
-        <mat-form-field>
-          <mat-label>{{ labels['settings.design'] }}</mat-label>
-          <select matNativeControl [formField]="form.settings.design">
-            <option value="newest">Newest</option>
-            <option value="earlier">Until March 2024</option>
-          </select>
-          <mat-hint
-            >Until March 2024, the registration number stood beside the tax number, not in a row of its own.</mat-hint
-          >
-        </mat-form-field>
         <gen-input-field
           hint="Prints at the bottom, such as “Example Billing | billing.example.com”"
           [label]="labels.serviceNote"
