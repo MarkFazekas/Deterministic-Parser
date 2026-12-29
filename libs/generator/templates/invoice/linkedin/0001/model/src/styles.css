@@ -167,7 +167,7 @@ th {
   border-bottom: 1.5pt solid #e5e6e7;
 }
 
-.items tbody tr:first-child td {
+.items tr:first-child td {
   padding-top: 11.25pt;
 }
 

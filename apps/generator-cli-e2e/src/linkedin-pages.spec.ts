@@ -12,7 +12,7 @@ const template = {
 };
 
 const blocks =
-  /^Item Description Rate Quantity Price$|^(\d+)\nItem \1 starts\nsecond line\nthird line\nItem \1 ends\nUSD10\.00 2 USD20\.00$|^Subtotal .*\nVAT .*\nTotal .*\nPayment .*\nBalance .*$|^Prices are .*\nYou may .*\nHave questions .*$/gm;
+  /^Item Description Rate Quantity Price$|^(\d+)\nItem \1 starts\nsecond line\nthird line\nItem \1 ends\nUSD10\.00 2 USD20\.00$|^Subtotal .*\nVAT .*\nTotal .*\nPayment .*\nBalance .*$|^Prices are subject to change\.$/gm;
 
 function expectedBlocks(count: number): string[] {
   return [...Array.from({ length: count }, (_, index) => String(index + 1)), 'Subtotal', 'Prices'];
