@@ -15,7 +15,7 @@ from deterministic_parser.schemas.invoice.elopage.v0001.items import read_table
 from deterministic_parser.schemas.invoice.elopage.v0001.labels import LABELS
 from deterministic_parser.schemas.invoice.elopage.v0001.model import ElopageData
 from deterministic_parser.schemas.invoice.elopage.v0001.parts import find_parts
-from deterministic_parser.schemas.invoice.elopage.v0001.payment import read_payment
+from deterministic_parser.schemas.invoice.elopage.v0001.payment import find_update_date, read_payment
 from deterministic_parser.schemas.invoice.elopage.v0001.reader import Reader
 from deterministic_parser.schemas.invoice.elopage.v0001.reference import read_numbers
 from deterministic_parser.schemas.invoice.elopage.v0001.top import read_top
@@ -34,7 +34,8 @@ def read(document: Document) -> None:
     pages = split_pages(document, frame)
     read_ends(document, pages)
     parts = find_parts(frame, header, pages)
-    reader = Reader(document, frame, is_foreign=parts.is_foreign)
+    updated = find_update_date(frame, parts.payment)
+    reader = Reader(document, frame, is_foreign=parts.is_foreign, updated=updated)
     read_top(reader, parts.top)
     printed = read_numbers(reader, parts.top, parts.confirmed)
     total = parts.totals.total.money
