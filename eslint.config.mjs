@@ -330,6 +330,11 @@ export default defineConfig([
   // JavaScript has its types in JSDoc.
   { files: ['**/*.mjs'], rules: { 'jsdoc/check-tag-names': ['error', { typed: false }], 'jsdoc/no-types': 'off' } },
   { files: ['eslint.config.mjs'], rules: { 'import-x/max-dependencies': 'off' } },
+  // The lists of all templates import each of them, so they grow with every new one.
+  {
+    files: ['libs/generator/core/src/lib/templates.ts', 'apps/generator-ui/src/app/template-pages.ts'],
+    rules: { 'import-x/max-dependencies': 'off' },
+  },
 
   prettier,
 ]);
