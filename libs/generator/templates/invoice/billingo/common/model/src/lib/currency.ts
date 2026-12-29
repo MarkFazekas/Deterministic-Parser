@@ -11,13 +11,13 @@ export const currencyCodes = Object.keys(currencyDecimals) as readonly CurrencyC
 /** The signs behind every amount. That of HUF is the original's; the others are the usual ones. */
 const signs: Partial<Record<CurrencyCode, string>> = { HUF: 'Ft', EUR: '€', GBP: '£', JPY: '¥', USD: '$' };
 
-/** How many decimals the amounts of an item are rounded to. */
+/** How many decimals ISO 4217 gives a currency, two for forints. */
 export function countItemDecimals(code: CurrencyCode): number {
   return currencyDecimals[code];
 }
 
 /** How many decimals a total has, and an item at least. The original prints whole forints without any. */
-function countPrintedDecimals(code: CurrencyCode): number {
+export function countPrintedDecimals(code: CurrencyCode): number {
   return code === 'HUF' ? 0 : currencyDecimals[code];
 }
 

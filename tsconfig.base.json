@@ -31,6 +31,10 @@
       "@generator/form/testing": ["./libs/generator/form/src/testing.ts"],
       "@generator/invoice-billingo-0001-model": ["./libs/generator/templates/invoice/billingo/0001/model/src/index.ts"],
       "@generator/invoice-billingo-0001-page": ["./libs/generator/templates/invoice/billingo/0001/page/src/index.ts"],
+      "@generator/invoice-billingo-0002-model": ["./libs/generator/templates/invoice/billingo/0002/model/src/index.ts"],
+      "@generator/invoice-billingo-0002-page": ["./libs/generator/templates/invoice/billingo/0002/page/src/index.ts"],
+      "@generator/invoice-billingo-model": ["./libs/generator/templates/invoice/billingo/common/model/src/index.ts"],
+      "@generator/invoice-billingo-page": ["./libs/generator/templates/invoice/billingo/common/page/src/index.ts"],
       "@generator/invoice-digistore24-0001-model": [
         "./libs/generator/templates/invoice/digistore24/0001/model/src/index.ts"
       ],

@@ -1,0 +1,54 @@
+{
+  "template": "invoice/billingo/0002",
+  "currency": "HUF",
+  "settings": {
+    "electronic": true,
+    "design": "earlier"
+  },
+  "documentNumber": "RP-2029-22",
+  "referenceNumber": "RP-2028-436",
+  "sellerName": "Riverside Paddles",
+  "sellerAddress": "Sample City\n14 Example Street\n00014\nExampleland",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerCompanyNumber": "00-00-000014",
+  "bankAccount": "00000000-00000014",
+  "iban": "EX00000000000014",
+  "bankName": "Example Bank (fictional)",
+  "bankCode": "EXAMPLE0",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerAddress": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+  "customerTaxNumber": "00000200-0-00",
+  "issueDate": "2029-03-07",
+  "fulfilmentDate": "2029-03-02",
+  "dueDate": "2029-04-03",
+  "paymentMethod": "Bank transfer",
+  "items": [
+    {
+      "description": "Boat built to measure",
+      "note": "Larch on oak frames",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "731319",
+      "vatRate": "20"
+    },
+    {
+      "description": "Launch with a brass band",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "57194",
+      "vatRate": "20"
+    },
+    {
+      "description": "Advance for a boat built to measure",
+      "note": "RP-2028-436",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "-334761.8333",
+      "vatRate": "20"
+    }
+  ],
+  "comment": "She is called Dorothy and pulls to the left.",
+  "legalNote": "Whoever finds a mistake in this document may keep it.",
+  "serviceNote": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers.",
+  "serviceLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATgAAABPAQMAAABF4UvkAAAABlBMVEX///+Kiop1YVfXAAAA6UlEQVR42uWWMRLCIBBFHyQFJYW9jBcRb5aj4U08hoVjLDBOHKPsmu1CleLP4+/uhwAbXKEt8UKUB9gZ8w7GvFP9Po5f191r+jcOZjwPOLJpvZ5kyuuJprwgCKCGF+lF2v14E/GSYHeNv4wz43VAAVfs/DloB3DOW8z99aWrLbTz10M7gApekNyAqvtFpovQDqqClyRyBS9DO6jzAs7uZ04LtIMq91c3y2b1VmUy49XOxP/P0eVdF0S/arm/+DG/dbwk0st5dbLOiAfPrg6tPgv9Tcaykb9uyc2K/k2DjUa8IHsrqt5NG1oPZKaEnCzyXJMAAAAASUVORK5CYII="
+}
