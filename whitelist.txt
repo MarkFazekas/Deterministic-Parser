@@ -241,6 +241,7 @@ xobjmap
 thrivecart
 woocommerce
 billingo
+billzone
 hu
 szamlazz
 billsoft

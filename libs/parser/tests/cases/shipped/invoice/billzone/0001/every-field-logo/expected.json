@@ -1,0 +1,94 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billzone",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice / e-Invoice",
+    "kind": "invoice",
+    "invoice_number": "SP-2027-071",
+    "issue_date": "2027-05-04",
+    "supply_date": "2027-04-28",
+    "due_date": "2027-05-25",
+    "seller_name": "Saddle & Spoke Ltd.",
+    "seller_address": "00063 Sample City,\n63 Example Street",
+    "seller_website": "spoke.example.com",
+    "seller_numbers": "00000063-0-00\nEX00000063",
+    "payment_method": "CARD",
+    "bank_name": "Example Bank",
+    "bank_account": "00000000-00000063",
+    "bank_iban": "EX00 0000 0000 0000 0063",
+    "bank_swift_code": "EXAMPLE0",
+    "service_provider": "billing.example.com",
+    "buyer_name": "Northfield Test Industries Inc.",
+    "buyer_address": "00200 Test Springs\n200 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "buyer_vat_id": "EX00000200",
+    "buyer_code": "P-0417",
+    "items": [
+      {
+        "name": "Wheel truing",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "18.375",
+        "net": "73.50",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "14.70",
+        "gross": "88.20"
+      },
+      {
+        "name": "Repair manual",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "36.40",
+        "net": "36.40",
+        "vat_rate": "5",
+        "vat_code": "K2",
+        "vat": "1.82",
+        "gross": "38.22"
+      },
+      {
+        "name": "Workshop hire by the hour, including the use of all tools",
+        "quantity": "2.5",
+        "unit": "Hour",
+        "unit_price": "42.60",
+        "net": "106.50",
+        "vat_rate": "20",
+        "vat_code": "K1",
+        "vat": "21.30",
+        "gross": "127.80"
+      }
+    ],
+    "comment": "The workshop is closed on Mondays.\nPark in the yard behind the workshop.",
+    "net_total": "216.40",
+    "vat_total": "37.82",
+    "gross_total": "254.22",
+    "vat_rates": [
+      {
+        "rate": "20",
+        "code": "K1",
+        "net": "180.00",
+        "vat": "36.00",
+        "gross": "216.00"
+      },
+      {
+        "rate": "5",
+        "code": "K2",
+        "net": "36.40",
+        "vat": "1.82",
+        "gross": "38.22"
+      }
+    ],
+    "total": "254.22",
+    "currency": "EUR"
+  },
+  "variable_texts": [
+    {
+      "name": "footer_number",
+      "text": "7.0.3"
+    }
+  ]
+}
