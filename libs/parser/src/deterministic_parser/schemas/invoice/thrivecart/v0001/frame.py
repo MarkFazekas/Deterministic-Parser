@@ -23,7 +23,7 @@ WIDTH = 474.2
 # The table and the date are a little narrower than the rest.
 INDENT = 3
 HEADER_CELLS = 2
-# The narrowest gap between two words, as a part of the font size.
+# The narrowest gap between two words, as a part of the font size. It is for two lines that have only one word each.
 WORD_GAP = 0.26
 # A line can also end behind a hyphen.
 FIRST_WORD = r"^(?:[^\s-]+-?|-)"
@@ -102,7 +102,7 @@ class Frame:  # noqa: WPS214 -- every place is measured here
     def is_wrapped(self, before: Text, after: Text, width: float) -> bool:
         """Tells whether a line had no space for the first word of the next one."""
         # Behind a hyphen, there is no gap.
-        gap = 0 if before.text.endswith("-") else WORD_GAP * after.size
+        gap = 0 if before.text.endswith("-") else _measure_gap(before, after)
         return self._needs_more(before, after.search(FIRST_WORD), width, gap)
 
     def are_broken(self, lines: Lines, width: float) -> bool:
@@ -115,7 +115,7 @@ class Frame:  # noqa: WPS214 -- every place is measured here
         if addition is None:
             return False
         needed = _measure(before) + gap + _measure(addition)
-        return needed > width * self.unit
+        return needed > (width - TOLERANCE) * self.unit
 
 
 def find_header(page: Text) -> Text | None:
@@ -137,6 +137,27 @@ def _is_header(line: Text) -> bool:
         return False
     description, amount = cells
     return DESCRIPTION.is_known(description.text) and AMOUNT.is_known(amount.text)
+
+
+def _measure_gap(*lines: Text) -> float:
+    """Measures the usual gap between two words in the first line that has some."""
+    for line in lines:
+        words = _list_words(line)
+        if len(words) > 1:
+            space = _measure(line) - sum(map(_measure, words))
+            return space / (len(words) - 1)
+    return WORD_GAP * lines[0].size
+
+
+def _list_words(line: Text) -> list[Text]:
+    words = []
+    rest = line
+    word = rest.search(r"^\S+")
+    while word:
+        words.append(word)
+        rest = rest.leave_out(word)
+        word = rest.search(r"^\S+")
+    return words
 
 
 def _measure(text: Text) -> float:

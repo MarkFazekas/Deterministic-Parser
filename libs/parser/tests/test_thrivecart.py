@@ -151,6 +151,24 @@ def test_long_description_and_note() -> None:
     assert item["note"] == "\n".join(notes)
 
 
+def test_line_that_ends_close_to_its_edge() -> None:
+    # The next word would have needed only half a point more than there is.
+    names = ("A summer tools winter garden course kiln wheel glaze potter beginner", "colour")
+    row = MadeRow(names=names, amount="$90.00")
+    item = read_fields(vary(rows=(row,)))["items"][0]
+
+    assert item["description"] == "\n".join(names)
+
+
+@pytest.mark.parametrize("name", ["Total Tools Ltd", "Subtotal Books", "Invoice Works", "Description Lab"])
+@pytest.mark.parametrize("field", ["seller", "buyer"])
+def test_name_that_starts_like_a_label(field: str, name: str) -> None:
+    changed = vary(**{field: (name, "Nowhere")})
+
+    assert read_fields(changed)[field] == f"{name}\nNowhere"
+    assert not list_warnings(changed)
+
+
 @pytest.mark.parametrize("printed", ["\N{POUND SIGN} GBP", "CA$ CAD", "$ CAD"])
 def test_currency(printed: str) -> None:
     sign, code = printed.split()

@@ -218,11 +218,22 @@ def test_contact_that_is_not_certain(contact: str) -> None:
         "Invoice 7",
         "Total (USD)",
         "Kim Contact support: 7",
+        "Total $99.00",
+        "Total 7",
+        "TOTAL",
+        "Maple Total $99.00",
+        "Subtotal 90",
+        "Invoice No. 7",
+        "Invoice #7",
+        "Invoice number: 7",
+        "Description: 7",
+        "Sales tax 7",
     ],
 )
 def test_known_label_in_a_free_text(line: str) -> None:
     seller = (*SELLER, line)
-    buyer = (*BUYER, line)
+    # The buyer is so short that the line does not move the table.
+    buyer = (BUYER[0], line)
 
     assert is_left(line, vary(seller=seller))
     assert is_left(line, vary(buyer=buyer))
@@ -287,3 +298,9 @@ def test_page_numbers_that_are_not_certain(wording: str) -> None:
     rows = (COURSE, break_page(EVENINGS), LATER)
 
     assert not is_complete(vary(rows=rows, page_number=wording))
+
+
+def test_line_that_had_space_for_the_next_word() -> None:
+    line = "A glaze clay course oven beginner kiln evening colour lesson winter"
+
+    assert is_left("summer", with_row(names=(line, "summer")))

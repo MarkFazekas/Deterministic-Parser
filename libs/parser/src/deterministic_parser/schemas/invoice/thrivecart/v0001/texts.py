@@ -8,8 +8,11 @@ if TYPE_CHECKING:
     from deterministic_parser.schema import Document, Text
     from deterministic_parser.schemas.invoice.thrivecart.v0001.frame import Lines
 
-# These are normal words, unless the rest of the label or a value follows.
-OTHER_LABELS = r"(?i:(?:^|\s)(?:invoice:?\s[0-9]|total\s\(|paid\svia\s)|^(?:invoice|total|description)$)"
+# These are normal words, so at the start of a line they are labels unless a word follows, as in "Total Tools Ltd".
+AT_THE_START = r"^(?:invoice|total|subtotal|description)(?!\w|\s*[^\W\d_])"
+# Behind other words they are labels if a value follows, such as "7", "$7" or a bracket.
+BEFORE_A_VALUE = r"(?:^|\s)(?:invoice|total|subtotal):?\s*[^\w\s]{0,2}\s?[0-9(]"
+OTHER_LABELS = rf"(?i:{AT_THE_START}|{BEFORE_A_VALUE}|(?:^|\s)paid\svia\s|(?:^|\s)invoice\s(?:no|nr|number)\b)"
 # Such as "VAT ID: 17", and not such as "c/o: Sam".
 UNKNOWN_LABEL = r"^(?![cC]/[oO]:)[^\W\d][^:]*:(?=\s|$)"
 
