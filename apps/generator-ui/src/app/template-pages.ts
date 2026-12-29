@@ -53,6 +53,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-shift-network-0001-page');
     return library.shiftNetworkForm;
   },
+  'invoice/billsoft/0001': async () => {
+    const library = await import('@generator/invoice-billsoft-0001-page');
+    return library.billsoftForm;
+  },
   'invoice/billzone/0001': async () => {
     const library = await import('@generator/invoice-billzone-0001-page');
     return library.billzoneForm;

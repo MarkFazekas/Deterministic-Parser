@@ -1,0 +1,382 @@
+/* All lengths are in pt, measured in originals of 2023 and 2024. */
+
+/* The bottom margin only holds the numbers of the page and of the copy, which the margin boxes below lift to the two
+   lines of the footer. */
+@page {
+  size: a4;
+  margin: 27pt 42pt 6pt; /* Whole pixels, 0.75pt each. With fractions, pages can drift. */
+
+  @bottom-center {
+    height: 9.43pt;
+    margin-top: -29.4pt;
+    font:
+      7.856pt/9.43pt 'DejaVu Sans Condensed',
+      sans-serif;
+    font-kerning: none;
+    vertical-align: top;
+    color: #000;
+    white-space: nowrap;
+  }
+
+  @bottom-right {
+    height: 9.43pt;
+    margin-top: -44.4pt;
+    font:
+      7.856pt/9.43pt 'DejaVu Sans Condensed',
+      sans-serif;
+    font-kerning: none;
+    vertical-align: top;
+    color: #000;
+    white-space: nowrap;
+  }
+}
+
+/* Each copy counts its own pages. Chromium only knows the number of all pages, which are twice as many, because both
+   copies break in the same way. So a list halves it. */
+@counter-style half {
+  system: fixed 1;
+  symbols: '1' '1' '2' '2' '3' '3' '4' '4' '5' '5' '6' '6' '7' '7' '8' '8' '9' '9' '10' '10' '11' '11' '12' '12' '13'
+    '13' '14' '14' '15' '15' '16' '16' '17' '17' '18' '18' '19' '19' '20' '20' '21' '21' '22' '22' '23' '23' '24' '24'
+    '25' '25' '26' '26' '27' '27' '28' '28' '29' '29' '30' '30' '31' '31' '32' '32' '33' '33' '34' '34' '35' '35' '36'
+    '36' '37' '37' '38' '38' '39' '39' '40' '40' '41' '41' '42' '42' '43' '43' '44' '44' '45' '45' '46' '46' '47' '47'
+    '48' '48' '49' '49' '50' '50' '51' '51' '52' '52' '53' '53' '54' '54' '55' '55' '56' '56' '57' '57' '58' '58' '59'
+    '59' '60' '60' '61' '61' '62' '62' '63' '63' '64' '64' '65' '65' '66' '66' '67' '67' '68' '68' '69' '69' '70' '70'
+    '71' '71' '72' '72' '73' '73' '74' '74' '75' '75' '76' '76' '77' '77' '78' '78' '79' '79' '80' '80' '81' '81' '82'
+    '82' '83' '83' '84' '84' '85' '85' '86' '86' '87' '87' '88' '88' '89' '89' '90' '90' '91' '91' '92' '92' '93' '93'
+    '94' '94' '95' '95' '96' '96' '97' '97' '98' '98' '99' '99';
+  fallback: too-many;
+}
+
+@counter-style too-many {
+  system: cyclic;
+  symbols: '99+';
+}
+
+@page original {
+  @bottom-center {
+    content: counter(page) ' / ' counter(pages, half);
+  }
+
+  @bottom-right {
+    content: 'Copy 1, issued in 2 copies';
+  }
+}
+
+@page duplicate {
+  counter-increment: duplicate-page;
+
+  @bottom-center {
+    content: counter(duplicate-page) ' / ' counter(pages, half);
+  }
+
+  @bottom-right {
+    content: 'Copy 2 (duplicate), issued in 2 copies';
+  }
+}
+
+@page single {
+  @bottom-center {
+    content: counter(page) ' / ' counter(pages);
+  }
+
+  @bottom-right {
+    content: 'Copy 1, issued in 1 copy';
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font:
+    7.856pt/9.43pt 'DejaVu Sans Condensed',
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+p,
+dd,
+.items td,
+.summary td {
+  white-space: pre-wrap;
+}
+
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+}
+
+/* The heads and feet of a table are repeated on each page. This one gives every page the top with the parties, and keeps
+   the space of the footer free. */
+.original {
+  page: original;
+}
+
+.duplicate {
+  page: duplicate;
+}
+
+.single {
+  page: single;
+}
+
+.title {
+  min-height: 50.2pt;
+  margin-top: -0.55pt;
+  text-align: center;
+}
+
+h1 {
+  font-size: 14.404pt;
+  font-weight: 700;
+  line-height: 17.3pt;
+}
+
+.title p {
+  padding-top: 1.4pt;
+}
+
+/* Each box is as high as its own text. */
+.parties {
+  display: grid;
+  grid-template-columns: 244pt 244pt;
+  gap: 23.5pt;
+  align-items: start;
+  width: 511.5pt;
+  margin: 0.55pt 0 0 -0.1pt;
+}
+
+.parties > div {
+  padding: 6.05pt 5.7pt 6.3pt;
+  font-size: 6.547pt;
+  line-height: 10pt;
+  border: 1.5pt solid #000;
+}
+
+h2 {
+  font-size: 5.237pt;
+  font-weight: 400;
+  line-height: 6.3pt;
+}
+
+.parties .name {
+  padding-top: 5.57pt;
+  font-size: 9.818pt;
+  font-weight: 700;
+  line-height: 11.78pt;
+}
+
+.parties .address {
+  padding: 4.53pt 0 6.5pt;
+  font-size: 9.163pt;
+  line-height: 11pt;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 114.3pt 92.4pt 92.3pt 92.3pt 119pt;
+  width: 510.3pt;
+  margin: 5.9pt 0 0 0.5pt;
+  text-align: center;
+}
+
+.details > div {
+  padding: 1.2pt 3pt 1.24pt;
+  background: #eee;
+  border: solid #000;
+  border-width: 0.75pt 0 0.75pt 0.75pt;
+}
+
+.details > div:last-child {
+  background: #ccc;
+  border-right-width: 0.75pt;
+}
+
+dt,
+th,
+b {
+  font-weight: 700;
+}
+
+dd {
+  min-height: 9.43pt;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+/* The space below the dates is repeated here and not in the head, because Chromium repeats only the head of a table that
+   is lower than a quarter of the page. */
+main {
+  padding: 14.1pt 0 0 0.5pt;
+  box-decoration-break: clone;
+}
+
+/* The widths of the columns are those of most originals, where they depend a little on the longest texts. */
+.items {
+  width: 510.3pt;
+  text-align: center;
+}
+
+.items th {
+  padding: 3.92pt 2pt 3.75pt;
+  border: solid #000;
+  border-width: 0.75pt 0 0.75pt 0.75pt;
+}
+
+.items th:nth-child(1) {
+  width: 96.15pt;
+}
+
+.items th:nth-child(2) {
+  width: 70.05pt;
+}
+
+.items th:nth-child(3) {
+  width: 88.1pt;
+}
+
+.items th:nth-child(4) {
+  width: 64.2pt;
+}
+
+.items th:nth-child(5) {
+  width: 67.5pt;
+}
+
+.items th:nth-child(6) {
+  width: 51.4pt;
+}
+
+.items th:last-child {
+  background: #eee;
+  border-right-width: 0.75pt;
+}
+
+.items td {
+  padding: 0.77pt 2pt 0.8pt;
+  vertical-align: top;
+}
+
+.items .description td,
+.items .note td {
+  height: 15.97pt;
+  padding: 3.27pt 3.5pt;
+  text-align: left;
+}
+
+.items .description td {
+  font-weight: 700;
+  background: #eee;
+}
+
+/* An item stays with its description, and the totals stay together. Only one taller than a page is split. */
+.items tbody,
+.totals {
+  break-inside: avoid;
+}
+
+/* The totals never stand on a page without an item. */
+.totals {
+  padding-top: 13pt;
+  break-before: avoid;
+}
+
+.summary {
+  width: 331.7pt;
+  margin-left: 178.6pt;
+  text-align: center;
+}
+
+.summary th {
+  padding: 1.92pt 2pt 1.85pt;
+  border: solid #000;
+  border-width: 0.75pt 0 0.75pt 0.75pt;
+}
+
+.summary th:nth-child(1) {
+  width: 155.6pt;
+}
+
+.summary th:nth-child(2) {
+  width: 61.6pt;
+}
+
+.summary th:nth-child(3) {
+  width: 34.5pt;
+}
+
+.summary th:last-child {
+  border-right-width: 0.75pt;
+}
+
+.summary td {
+  padding: 0.5pt 2pt 0.9pt;
+  vertical-align: top;
+}
+
+.summary tfoot td {
+  padding-top: 0.7pt;
+  border-top: 1.5pt solid #000;
+}
+
+.payable,
+.words {
+  text-align: right;
+}
+
+.payable {
+  padding: 12pt 2.6pt 0 0;
+  font-weight: 700;
+}
+
+.words {
+  padding: 3.2pt 4.6pt 0 0;
+  font-size: 8.509pt;
+  line-height: 10.2pt;
+}
+
+.settled {
+  padding-top: 5.1pt;
+}
+
+/* On every page. It comes last, so its text does too. */
+footer {
+  position: fixed;
+  right: 0.5pt;
+  bottom: 0;
+  left: 0.5pt;
+}
+
+.space {
+  visibility: hidden;
+  padding-top: 12pt;
+}
+
+/* The number of the copy stands at the right of the first line. */
+:is(footer, .space) > p {
+  width: 330pt;
+  min-height: 9.43pt;
+}
+
+/* The number of the page stands between the two. */
+.notes {
+  display: grid;
+  grid-template-columns: 230pt 230pt;
+  justify-content: space-between;
+  min-height: 32.55pt;
+  padding-top: 2.42pt;
+  margin-top: 2.4pt;
+  border-top: 0.75pt solid #000;
+}
+
+.notes p + p {
+  text-align: right;
+}
