@@ -17,6 +17,14 @@ function serve(reply: () => Response | Promise<Response>): void {
   );
 }
 
+/** A request that nobody answers, so it ends only when the page gives it up. */
+const neverAnswer: typeof fetch = (_url, options) =>
+  new Promise((_, reject) => {
+    options?.signal?.addEventListener('abort', () => {
+      reject(new DOMException('Given up', 'AbortError'));
+    });
+  });
+
 beforeEach(() => {
   localStorage.clear();
   request.mockReset();
@@ -59,6 +67,13 @@ async function expectText(read: () => string, text: string): Promise<void> {
   await vi.waitFor(() => {
     TestBed.tick();
     expect(read()).toContain(text);
+  });
+}
+
+/** Time for what the page must not do, or for a PDF to get as far as the check that it waits for. */
+async function waitBriefly(): Promise<void> {
+  await new Promise((resolve) => {
+    setTimeout(resolve, 20);
   });
 }
 
@@ -163,9 +178,7 @@ describe('the address', () => {
     await expectText(serverStatus, 'This server cannot be reached.');
 
     late.resolve(Response.json(greeting));
-    await new Promise((resolve) => {
-      setTimeout(resolve, 0);
-    });
+    await waitBriefly();
     TestBed.tick();
 
     expect(serverStatus()).toContain('This server cannot be reached.');
@@ -328,11 +341,34 @@ describe('a PDF', () => {
 
     expect(request.mock.calls[1]![1]!.signal!.aborted).toBe(true);
     slow.resolve(Response.json({ detail: 'Late' }));
-    await new Promise((resolve) => {
-      setTimeout(resolve, 0);
-    });
+    await waitBriefly();
     TestBed.tick();
     expect(report()).toContain('second.pdfUnknown layout');
+  });
+
+  it('that was chosen last counts, although the browser can read an earlier one only later', async () => {
+    const reading = Promise.withResolvers<ArrayBuffer>();
+    const answer = Promise.withResolvers<Response>();
+    await openConnected();
+    serve(() => answer.promise);
+    const slow = createPdf('slow.pdf');
+    const start = new Blob();
+    vi.spyOn(start, 'arrayBuffer').mockReturnValue(reading.promise);
+    vi.spyOn(slow, 'slice').mockReturnValue(start);
+    choose(slow);
+    const second = createPdf('second.pdf');
+    choose(second);
+    await vi.waitFor(() => {
+      expect(countUploads()).toBe(1);
+    });
+
+    reading.resolve(new ArrayBuffer(1));
+    await waitBriefly();
+    expect(countUploads()).toBe(1);
+    expect(request).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({ body: second }));
+    expect(request.mock.lastCall![1]!.signal!.aborted).toBe(false);
+    answer.resolve(Response.json(unknownLayout));
+    await expectText(report, 'second.pdfUnknown layout');
   });
 
   it.each([
@@ -346,13 +382,7 @@ describe('a PDF', () => {
   ])('is given up when the address is $name', async ({ change }) => {
     await openConnected();
     request.mockImplementation((url, options) =>
-      (url as string).endsWith('/parse')
-        ? new Promise((_, reject) => {
-            options?.signal?.addEventListener('abort', () => {
-              reject(new DOMException('Given up', 'AbortError'));
-            });
-          })
-        : Promise.resolve(Response.json(greeting)),
+      (url as string).endsWith('/parse') ? neverAnswer(url, options) : Promise.resolve(Response.json(greeting)),
     );
     choose(createPdf());
     await vi.waitFor(() => {
@@ -363,20 +393,44 @@ describe('a PDF', () => {
     await expectText(report, 'The server was changed before it answered.');
   });
 
-  it('waits for a check, and is given up when the address is removed meanwhile', async () => {
-    const check = Promise.withResolvers<Response>();
-    request.mockReturnValue(check.promise);
+  it.each([
+    {
+      name: 'removed',
+      change: () => removeButton()?.click(),
+      next: 'Enter the address of your server first. Nothing was sent.',
+    },
+    {
+      name: 'changed',
+      change: () => {
+        connect('localhost:4282');
+      },
+      next: 'Reading the PDF',
+    },
+  ])('waits for a check, and is given up at once when the address is $name', async ({ change, next }) => {
+    request.mockImplementation(neverAnswer);
     await openPage();
     connect('localhost:4281');
     choose(createPdf());
-    await new Promise((resolve) => {
-      setTimeout(resolve, 20);
-    });
-    removeButton()?.click();
-    check.resolve(Response.json(greeting));
+    await waitBriefly();
+    change();
 
     await expectText(report, 'The server was changed before it answered.');
+    expect(request.mock.calls[0]![1]!.signal!.aborted).toBe(true);
+    choose(createPdf('next.pdf'));
+    await waitBriefly();
+    await expectText(report, next);
     expect(countUploads()).toBe(0);
+  });
+
+  it('is given up when the address changes while the page finds out why the upload failed', async () => {
+    await openConnected();
+    request.mockRejectedValueOnce(new TypeError('Failed to fetch')).mockImplementation(neverAnswer);
+    choose(createPdf());
+    await expectText(serverStatus, 'Checking whether the server answers');
+    connect('localhost:4282');
+
+    await expectText(report, 'The server was changed before it answered.');
+    expect(countUploads()).toBe(1);
   });
 
   it('can be dropped, but not with others', async () => {
@@ -409,18 +463,15 @@ describe('a PDF', () => {
   });
 
   it('waits for the latest check when the user connects again during a check', async () => {
-    const early = Promise.withResolvers<Response>();
     const latest = Promise.withResolvers<Response>();
     await openPage();
-    request.mockReturnValueOnce(early.promise);
+    request.mockImplementationOnce(neverAnswer);
     connect('localhost:4281');
     choose(createPdf());
+    await waitBriefly();
     request.mockReturnValueOnce(latest.promise);
     connect('localhost:4281');
-    early.reject(new TypeError('Failed to fetch'));
-    await new Promise((resolve) => {
-      setTimeout(resolve, 20);
-    });
+    await waitBriefly();
     TestBed.tick();
     expect(report()).toContain('Reading the PDF');
 

@@ -71,6 +71,8 @@ getcharbox
 getcharorigin
 getmark
 getobject
+getpgid
+getpgrp
 getresponse
 getrlimit
 getsignal
@@ -162,6 +164,7 @@ pytestmark
 readline
 readouterr
 rect
+recv
 redoc
 removeparam
 removeprefix
@@ -184,6 +187,7 @@ setrlimit
 setstate
 settimeout
 sig
+sigcont
 sighup
 sigint
 sigkill
