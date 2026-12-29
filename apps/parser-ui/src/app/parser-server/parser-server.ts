@@ -29,8 +29,8 @@ export class ParserServer {
   /** Ends the parse that is running, if there is one. */
   private running = new AbortController();
 
-  /** Counts the checks and changes, because only the answer to the latest one says how it is now. */
-  private latestCheck = 0;
+  /** Ends the latest check, because its answer says nothing about a server that was changed or asked again since. */
+  private checking = new AbortController();
   private runningCheck = Promise.resolve();
 
   readonly address = this.enteredAddress.asReadonly();
@@ -55,8 +55,7 @@ export class ParserServer {
   /** Forgets the address, also in the browser. */
   remove(): void {
     this.running.abort();
-    this.latestCheck += 1;
-    // The next PDF must not wait for the check of the old address.
+    this.checking.abort();
     this.runningCheck = Promise.resolve();
     forgetAddress();
     this.enteredAddress.set('');
@@ -67,17 +66,17 @@ export class ParserServer {
   check(): Promise<void> {
     const address = this.address();
     if (address !== '') {
-      this.runningCheck = this.checkAddress(address);
+      this.checking.abort();
+      this.checking = new AbortController();
+      this.runningCheck = this.checkAddress(address, this.checking.signal);
     }
     return this.runningCheck;
   }
 
-  private async checkAddress(address: string): Promise<void> {
+  private async checkAddress(address: string, stop: AbortSignal): Promise<void> {
     this.lastStatus.set('checking');
-    this.latestCheck += 1;
-    const thisCheck = this.latestCheck;
-    const isAvailable = await isParserService(address);
-    if (thisCheck === this.latestCheck) {
+    const isAvailable = await isParserService(address, stop);
+    if (!stop.aborted) {
       this.lastStatus.set(isAvailable ? 'available' : 'unreachable');
     }
   }
@@ -92,7 +91,7 @@ export class ParserServer {
     this.running = run;
     // Another program may have taken the place of a server that did not answer, and must not get the PDF.
     if (this.status() !== 'available') {
-      await this.checkUntilCertain();
+      await this.checkUntilCertain(run.signal);
     }
     if (run.signal.aborted) {
       return givenUp;
@@ -107,32 +106,39 @@ export class ParserServer {
     try {
       return await requestParse(this.address(), pdf, stop);
     } catch {
-      return stop.aborted ? givenUp : await this.explainFailure();
+      return stop.aborted ? givenUp : await this.explainFailure(stop);
     }
   }
 
-  /** Waits for the check that is running, or a new one, and for every check that the user starts meanwhile. */
-  private async checkUntilCertain(): Promise<void> {
+  /**
+   * Waits for the check that is running, or a new one, and for every check that the user starts meanwhile. A PDF that is
+   * given up waits for no further one.
+   */
+  private async checkUntilCertain(stop: AbortSignal): Promise<void> {
     let latest = this.status() === 'checking' ? this.runningCheck : this.check();
     await latest;
-    while (latest !== this.runningCheck) {
+    while (!stop.aborted && latest !== this.runningCheck) {
       latest = this.runningCheck;
       await latest;
     }
   }
 
   /** Finds out whether the server is gone or only this connection. */
-  private async explainFailure(): Promise<ParseOutcome> {
-    await this.checkUntilCertain();
+  private async explainFailure(stop: AbortSignal): Promise<ParseOutcome> {
+    await this.checkUntilCertain(stop);
+    if (stop.aborted) {
+      return givenUp;
+    }
     const reason = this.status() === 'available' ? 'The connection to the server broke off. Try again.' : noAnswer;
     return { ok: false, reason };
   }
 }
 
 /** Another program can listen at the same address, so the answer has to name the service. */
-async function isParserService(address: string): Promise<boolean> {
+async function isParserService(address: string, stop: AbortSignal): Promise<boolean> {
+  const end = AbortSignal.any([stop, AbortSignal.timeout(checkTime)]);
   try {
-    const answer = await readJson(fetch(`${address}/`, { ...privateRequest, signal: AbortSignal.timeout(checkTime) }));
+    const answer = await readJson(fetch(`${address}/`, { ...privateRequest, signal: end }));
     return (answer as Partial<ServiceStatus> | null)?.service === serviceName;
   } catch {
     return false;
