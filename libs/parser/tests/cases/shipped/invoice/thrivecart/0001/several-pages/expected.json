@@ -1,0 +1,271 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "thrivecart",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "000020424",
+    "issue_date": "2027-08-02",
+    "currency": "USD",
+    "total": "3263.32",
+    "headline_total": "3263.32",
+    "seller": "Brightwater Art School\n14 Example Street, Third Floor\nSample City\nEX, 00014\nSampleland",
+    "buyer": "Casey Example\nNorthfield Test Industries Inc.\n200 Sample Avenue\nTest Springs\nEX, 00200\nSampleland\n+000000000200",
+    "payment_method": "credit card",
+    "items": [
+      {
+        "description": "Watercolour Basics, Lesson 1",
+        "note": "Recording and worksheet 1",
+        "amount": "11.00"
+      },
+      {
+        "description": "Drawing in Ink, Lesson 2",
+        "amount": "14.15"
+      },
+      {
+        "description": "Pottery at Home, Lesson 3",
+        "note": "Recording and worksheet 3",
+        "amount": "17.30"
+      },
+      {
+        "description": "Colour Mixing, Lesson 4",
+        "amount": "20.45",
+        "later_payments": [
+          {
+            "description": "Monthly payments, starting Thu 2nd Sep '27",
+            "amount": "17.50"
+          }
+        ]
+      },
+      {
+        "description": "Portraits in Charcoal, Lesson 5",
+        "note": "Recording and worksheet 5",
+        "amount": "23.60"
+      },
+      {
+        "description": "Printmaking, Lesson 6",
+        "amount": "26.75"
+      },
+      {
+        "description": "Paper Folding, Lesson 7",
+        "note": "Recording and worksheet 7",
+        "amount": "29.90"
+      },
+      {
+        "description": "Watercolour Basics, Lesson 8",
+        "amount": "32.05"
+      },
+      {
+        "description": "Drawing in Ink, Lesson 9",
+        "note": "Recording and worksheet 9",
+        "amount": "35.20",
+        "later_payments": [
+          {
+            "description": "Monthly payments, starting Thu 2nd Sep '27",
+            "amount": "22.50"
+          }
+        ]
+      },
+      {
+        "description": "Pottery at Home, Lesson 10",
+        "amount": "38.35"
+      },
+      {
+        "description": "Colour Mixing, Lesson 11",
+        "note": "Recording and worksheet 11",
+        "amount": "41.50"
+      },
+      {
+        "description": "Portraits in Charcoal, Lesson 12",
+        "amount": "44.65"
+      },
+      {
+        "description": "Printmaking, Lesson 13",
+        "note": "Recording and worksheet 13",
+        "amount": "47.80"
+      },
+      {
+        "description": "Paper Folding, Lesson 14",
+        "amount": "50.95",
+        "later_payments": [
+          {
+            "description": "Monthly payments, starting Thu 2nd Sep '27",
+            "amount": "27.50"
+          }
+        ]
+      },
+      {
+        "description": "Watercolour Basics, Lesson 15",
+        "note": "Recording and worksheet 15",
+        "amount": "53.10"
+      },
+      {
+        "description": "Drawing in Ink, Lesson 16",
+        "amount": "56.25"
+      },
+      {
+        "description": "Pottery at Home, Lesson 17",
+        "note": "Recording and worksheet 17",
+        "amount": "59.40"
+      },
+      {
+        "description": "Colour Mixing, Lesson 18",
+        "amount": "62.55"
+      },
+      {
+        "description": "Portraits in Charcoal, Lesson 19",
+        "note": "Recording and worksheet 19",
+        "amount": "65.70",
+        "later_payments": [
+          {
+            "description": "Monthly payments, starting Thu 2nd Sep '27",
+            "amount": "32.50"
+          }
+        ]
+      },
+      {
+        "description": "Printmaking, Lesson 20",
+        "amount": "68.85"
+      },
+      {
+        "description": "Paper Folding, Lesson 21",
+        "note": "Recording and worksheet 21",
+        "amount": "71.00"
+      },
+      {
+        "description": "Watercolour Basics, Lesson 22",
+        "amount": "74.15"
+      },
+      {
+        "description": "Drawing in Ink, Lesson 23",
+        "note": "Recording and worksheet 23",
+        "amount": "77.30"
+      },
+      {
+        "description": "Pottery at Home, Lesson 24",
+        "amount": "80.45",
+        "later_payments": [
+          {
+            "description": "Monthly payments, starting Thu 2nd Sep '27",
+            "amount": "37.50"
+          }
+        ]
+      },
+      {
+        "description": "Colour Mixing, Lesson 25",
+        "note": "Recording and worksheet 25",
+        "amount": "83.60"
+      },
+      {
+        "description": "Portraits in Charcoal, Lesson 26",
+        "amount": "86.75"
+      },
+      {
+        "description": "Printmaking, Lesson 27",
+        "note": "Recording and worksheet 27",
+        "amount": "89.90"
+      },
+      {
+        "description": "Paper Folding, Lesson 28",
+        "amount": "92.05"
+      },
+      {
+        "description": "Watercolour Basics, Lesson 29",
+        "note": "Recording and worksheet 29",
+        "amount": "95.20",
+        "later_payments": [
+          {
+            "description": "Monthly payments, starting Thu 2nd Sep '27",
+            "amount": "42.50"
+          }
+        ]
+      },
+      {
+        "description": "Drawing in Ink, Lesson 30",
+        "amount": "98.35"
+      },
+      {
+        "description": "Pottery at Home, Lesson 31",
+        "note": "Recording and worksheet 31",
+        "amount": "101.50"
+      },
+      {
+        "description": "Colour Mixing, Lesson 32",
+        "amount": "104.65"
+      },
+      {
+        "description": "Portraits in Charcoal, Lesson 33",
+        "note": "Recording and worksheet 33",
+        "amount": "107.80"
+      },
+      {
+        "description": "Printmaking, Lesson 34",
+        "amount": "110.95",
+        "later_payments": [
+          {
+            "description": "Monthly payments, starting Thu 2nd Sep '27",
+            "amount": "47.50"
+          }
+        ]
+      },
+      {
+        "description": "Paper Folding, Lesson 35",
+        "note": "Recording and worksheet 35",
+        "amount": "113.10"
+      },
+      {
+        "description": "Watercolour Basics, Lesson 36",
+        "amount": "116.25"
+      },
+      {
+        "description": "Drawing in Ink, Lesson 37",
+        "note": "Recording and worksheet 37",
+        "amount": "119.40"
+      },
+      {
+        "description": "Pottery at Home, Lesson 38",
+        "amount": "122.55"
+      },
+      {
+        "description": "Colour Mixing, Lesson 39",
+        "note": "Recording and worksheet 39",
+        "amount": "125.70",
+        "later_payments": [
+          {
+            "description": "Monthly payments, starting Thu 2nd Sep '27",
+            "amount": "52.50"
+          }
+        ]
+      },
+      {
+        "description": "Portraits in Charcoal, Lesson 40",
+        "amount": "128.85"
+      },
+      {
+        "description": "Printmaking, Lesson 41",
+        "note": "Recording and worksheet 41",
+        "amount": "131.00"
+      },
+      {
+        "description": "Paper Folding, Lesson 42",
+        "amount": "134.15"
+      }
+    ],
+    "subtotal": "3064.15",
+    "tax_rate": "6.5",
+    "tax": "199.17",
+    "support_contact": "https://help.brightwater.example.com/"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 3\nPage 2 of 3\nPage 3 of 3"
+    },
+    {
+      "name": "notice",
+      "text": "Your order was processed by ThriveCart. Copyright © 2023+ All rights reserved."
+    }
+  ]
+}

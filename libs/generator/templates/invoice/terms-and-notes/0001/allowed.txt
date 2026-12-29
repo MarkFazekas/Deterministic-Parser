@@ -1,0 +1,10 @@
+# The fixed texts of invoice/terms-and-notes, also in the order in which they are printed
+Receipt No
+Terms Notes
+ITEM NAME PRICE QTY SUBTOTAL
+Subtotal Total USD Amount Paid USD Terms Notes
+Subtotal Discount Total USD
+Subtotal Amount Paid USD
+
+# Its font
+file bb4df17c67ef3271614ab9cd06232f9b1b0391e3ab9a275a741a341908212c25 Measured Franklin, made from Libre Franklin 3.000, SIL Open Font License

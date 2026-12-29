@@ -1,0 +1,27 @@
+{
+  "template": "invoice/terms-and-notes/0001",
+  "currency": "JPY",
+  "sellerName": "Brightwater School of Drawing, Painting, Pottery and Printmaking for Adults and Children",
+  "sellerPhone": "(555) 010-0142",
+  "sellerAddress": "14 Example Street, Building B\nSample City, EX 00000\nSampleland",
+  "sellerWebsite": "https://brightwater.example.com",
+  "customerName": "Maximilian Alexander Placeholder-Sample the Younger",
+  "customerEmail": "maximilian.alexander.placeholder-sample@mail.example.com",
+  "customerAddress": "Sampleland",
+  "receiptNumber": "RCT-20421",
+  "paidDate": "2027-12-31",
+  "items": [
+    {
+      "description": "A Year of Drawing: Twelve Months of Weekly Online Classes with a Teacher, a Printed Workbook, Feedback on Every Exercise and a Certificate at the End - Early Booking",
+      "unitCost": "86400",
+      "quantity": "1"
+    },
+    {
+      "description": "Sketchbook",
+      "unitCost": "1280.5",
+      "quantity": "3"
+    }
+  ],
+  "discount": "4000",
+  "terms": "The year starts on the first Monday after the payment. A class that you miss can be watched for four weeks, and a second time in the summer. Please bring your own pencils."
+}

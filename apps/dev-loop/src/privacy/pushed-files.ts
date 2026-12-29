@@ -46,7 +46,7 @@ export function readPush(repository: string, base: string): Push {
     listSchemasAlone(files, [...allFiles, ...paths], findSchemas);
   return {
     files: [
-      { file: 'name of the branch', bytes: branch },
+      { file: 'name of the branch', isLabel: true, bytes: branch },
       ...changes
         .flatMap(({ files }) => files)
         .map((file) => ({
@@ -89,8 +89,8 @@ function readCommit(repository: string, commit: string, publicBlobs: ReadonlySet
   return {
     paths: [...fresh, ...moved],
     files: [
-      { file: `message of ${name}`, bytes: runGit(repository, 'log', '-1', '--format=%B', commit) },
-      ...moved.map((file) => ({ file: `name of a file in ${name}`, bytes: Buffer.from(file) })),
+      { file: `message of ${name}`, isLabel: true, bytes: runGit(repository, 'log', '-1', '--format=%B', commit) },
+      ...moved.map((file) => ({ file: `name of a file in ${name}`, isLabel: true, bytes: Buffer.from(file) })),
       ...fresh.map((file) => ({
         file,
         bytes: readFile(repository, commit, file),

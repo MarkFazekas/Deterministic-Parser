@@ -1,0 +1,30 @@
+{
+  "template": "invoice/terms-and-notes/0001",
+  "currency": "GBP",
+  "settings": {
+    "showTotal": false
+  },
+  "sellerName": "Northfield Test Industries Inc.",
+  "sellerAddress": "200 Sample Avenue\nExampleland",
+  "customerName": "Alex Sample",
+  "customerEmail": "alex@example.net",
+  "receiptNumber": "RCT-20420",
+  "paidDate": "2027-02-26",
+  "items": [
+    {
+      "description": "Workbook",
+      "unitCost": "8.35",
+      "quantity": "12"
+    },
+    {
+      "description": "Printed cards",
+      "unitCost": "4.20",
+      "quantity": "2.5"
+    },
+    {
+      "description": "Shipping",
+      "unitCost": "6",
+      "quantity": "1"
+    }
+  ]
+}
