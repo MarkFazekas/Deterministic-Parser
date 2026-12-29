@@ -1,0 +1,42 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "terms-and-notes",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "receipt",
+    "receipt_number": "Serial0001Serial0002Serial0003Serial0004Serial0005Serial0006Serial0007Serial0008Serial00\n09Serial0010Serial0011Serial0012Serial0013Serial0014Serial0015Serial0016Serial0017Serial\n0018Serial0019Serial0020Serial0021Serial0022Serial0023Serial0024",
+    "payment_date": "2027-10-30",
+    "currency": "CHF",
+    "total": "799999999111111999962.51",
+    "amount_paid": "799999999111111999962.51",
+    "seller_name": "Seller0001Seller0002Seller0003Seller0004Seller0005Seller0006Seller00\n07Seller0008Seller0009Seller0010Seller0011Seller0012",
+    "seller_details": "Phone0001Phone0002Phone0003Phone0004Phone0005Phone0006Phone0007Phone0008Phone0009Pho\nne0010Phone0011Phone0012Phone0013Phone0014Phone0015Phone0016Phone0017Phone0018Phone0\n019Phone0020Phone0021Phone0022Phone0023Phone0024Phone0025Phone0026Phone0027Phone0028\nPhone0029Phone0030\nStreet0001Street0002Street0003Street0004Street0005Street0006Street0007Street0008Street0009Stree\nt0010Street0011Street0012Street0013Street0014Street0015Street0016Street0017Street0018Street001\n9Street0020Street0021Street0022Street0023Street0024Street0025Street0026Street0027Street0028Str\neet0029Street0030\nhttps://website0001website0002website0003website0004website0005website0006website0007website0\n008website0009website0010website0011website0012website0013website0014website0015website0016\nwebsite0017website0018website0019website0020website0021website0022website0023website0024web\nsite0025website0026website0027website0028website0029website0030.example.com",
+    "buyer": "Customer0001Customer0002Cu\nstomer0003Customer0004Cust\nomer0005Customer0006Custo\nmer0007Customer0008Custom\ner0009Customer0010Customer\n0011Customer0012\nCall0001Call0002Call0003Call0\n004Call0005Call0006Call0007\nCall0008Call0009Call0010Call0\n011Call0012\ndepartment0001department000\n2department0003department00\n04department0005department0\n006department0007department\n0008@example.com\nAvenue0001Avenue0002Avenue\n0003Avenue0004Avenue0005A\nvenue0006Avenue0007Avenue0\n008Avenue0009Avenue0010Ave\nnue0011Avenue0012",
+    "items": [
+      {
+        "name": "https://shop.example.c\nom/product0001produc\nt0002product0003prod\nuct0004product0005pr\noduct0006product0007\nproduct0008product00\n09product0010product\n0011product0012produ\nct0013product0014pro\nduct0015product0016p\nroduct0017product001\n8product0019product0\n020product0021produc\nt0022product0023prod\nuct0024product0025pr\noduct0026product0027\nproduct0028product00\n29product0030product\n0031product0032produ\nct0033product0034pro\nduct0035product0036p\nroduct0037product003\n8product0039product0\n040product0041produc\nt0042product0043prod\nuct0044product0045pr\noduct0046product0047\nproduct0048product00\n49product0050product\n0051product0052produ\nct0053product0054pro\nduct0055product0056p\nroduct0057product005\n8product0059product0\n060",
+        "price": "95.00",
+        "quantity": "7.5",
+        "subtotal": "712.50"
+      },
+      {
+        "name": "Item taller than a page\nPart 01: lesson\nPart 02: lesson\nPart 03: lesson\nPart 04: lesson\nPart 05: lesson\nPart 06: lesson\nPart 07: lesson\nPart 08: lesson\nPart 09: lesson\nPart 10: lesson\nPart 11: lesson\nPart 12: lesson\nPart 13: lesson\nPart 14: lesson\nPart 15: lesson\nPart 16: lesson\nPart 17: lesson\nPart 18: lesson\nPart 19: lesson\nPart 20: lesson\nPart 21: lesson\nPart 22: lesson\nPart 23: lesson\nPart 24: lesson\nPart 25: lesson\nPart 26: lesson\nPart 27: lesson\nPart 28: lesson\nPart 29: lesson\nPart 30: lesson\nPart 31: lesson\nPart 32: lesson\nPart 33: lesson\nPart 34: lesson\nPart 35: lesson\nPart 36: lesson\nPart 37: lesson\nPart 38: lesson\nPart 39: lesson\nPart 40: lesson\nPart 41: lesson\nPart 42: lesson\nPart 43: lesson\nPart 44: lesson\nPart 45: lesson\nPart 46: lesson\nPart 47: lesson\nPart 48: lesson\nPart 49: lesson\nPart 50: lesson\nPart 51: lesson\nPart 52: lesson\nPart 53: lesson\nPart 54: lesson",
+        "price": "12.50",
+        "quantity": "4",
+        "subtotal": "50.00"
+      },
+      {
+        "name": "Largest numbers",
+        "price": "888888888888.888888",
+        "quantity": "900000000.000001",
+        "subtotal": "800000000000000888088.89"
+      }
+    ],
+    "subtotal": "800000000000000888851.39",
+    "discount": "-888888888888.88",
+    "terms": "Remark0001Remark0002Remark0003Remark0004Remark0005Remark0006Remark0007Remark0008Remark0009Remark0010R\nemark0011Remark0012Remark0013Remark0014Remark0015Remark0016Remark0017Remark0018Remark0019Remark0020Re\nmark0021Remark0022Remark0023Remark0024Remark0025Remark0026Remark0027Remark0028Remark0029Remark0030Re\nmark0031Remark0032Remark0033Remark0034Remark0035Remark0036Remark0037Remark0038Remark0039Remark0040Re\nmark0041Remark0042Remark0043Remark0044Remark0045Remark0046Remark0047Remark0048Remark0049Remark0050Re\nmark0051Remark0052Remark0053Remark0054Remark0055Remark0056Remark0057Remark0058Remark0059Remark0060Re\nmark0061Remark0062Remark0063Remark0064Remark0065Remark0066Remark0067Remark0068Remark0069Remark0070Re\nmark0071Remark0072Remark0073Remark0074Remark0075Remark0076Remark0077Remark0078Remark0079Remark0080Re\nmark0081Remark0082Remark0083Remark0084Remark0085Remark0086Remark0087Remark0088Remark0089Remark0090"
+  }
+}

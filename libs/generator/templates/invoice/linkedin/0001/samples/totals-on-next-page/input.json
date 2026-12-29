@@ -1,0 +1,43 @@
+{
+  "template": "invoice/linkedin/0001",
+  "currency": "EUR",
+  "sellerName": "Brightwater Networks Ltd.",
+  "sellerAddress": "14 Example Street, Sample City, Sampleland",
+  "sellerTaxId": "EX000000014",
+  "effectiveDate": "2027-02-16",
+  "transactionId": "P0000020423",
+  "invoiceNumber": "400000020423",
+  "customerEmail": "casey.example.accounts@example.com",
+  "transactionDate": "2027-02-20",
+  "billingFrequency": "Quarterly",
+  "paymentMethod": "VISA ****0000",
+  "customerName": "Casey Example",
+  "customerLocation": "00200, Exampleland",
+  "customerTaxId": "EX000000200",
+  "customerDetails": "Northfield Test Industries Inc., accounts office, 200 Sample Avenue, Test Springs, tax number EX000000200",
+  "items": [
+    {
+      "description": "Course pack for newcomers\nFebruary 16 to May 15, 2027",
+      "unitCost": "56",
+      "quantity": "1"
+    },
+    {
+      "description": "Extra seats for team 01",
+      "unitCost": "9.50",
+      "quantity": "2"
+    },
+    {
+      "description": "Extra seats for team 02",
+      "unitCost": "10.50",
+      "quantity": "3"
+    },
+    {
+      "description": "Extra seats for team 03",
+      "unitCost": "11.50",
+      "quantity": "1"
+    }
+  ],
+  "discountDescription": "Workshop discount, 30%",
+  "discount": "35.40",
+  "helpNote": "Something looks wrong? Write to [accounts@brightwater.example.com] and name the number of this invoice."
+}

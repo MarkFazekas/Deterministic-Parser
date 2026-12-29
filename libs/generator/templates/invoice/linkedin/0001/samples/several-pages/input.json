@@ -1,0 +1,144 @@
+{
+  "template": "invoice/linkedin/0001",
+  "currency": "EUR",
+  "sellerName": "Brightwater Networks Ltd.",
+  "sellerAddress": "14 Example Street, Sample City, Sampleland",
+  "sellerTaxId": "EX000000014",
+  "effectiveDate": "2027-07-14",
+  "transactionId": "P0000020422",
+  "invoiceNumber": "400000020422",
+  "customerEmail": "casey.example.accounts@example.com",
+  "transactionDate": "2027-07-20",
+  "billingFrequency": "Quarterly",
+  "paymentMethod": "VISA ****0000",
+  "customerName": "Casey Example",
+  "customerLocation": "00200, Exampleland",
+  "customerTaxId": "EX000000200",
+  "customerDetails": "Northfield Test Industries Inc., accounts office, 200 Sample Avenue, Test Springs, tax number EX000000200",
+  "items": [
+    {
+      "description": "Course pack 01\nJuly 14 to October 13, 2027",
+      "unitCost": "12.25",
+      "quantity": "2"
+    },
+    {
+      "description": "Course pack 02\nJuly 14 to October 13, 2027",
+      "unitCost": "13.25",
+      "quantity": "3"
+    },
+    {
+      "description": "Extra seats for team 03",
+      "unitCost": "14.25",
+      "quantity": "4"
+    },
+    {
+      "description": "Course pack 04\nJuly 14 to October 13, 2027",
+      "unitCost": "15.25",
+      "quantity": "1"
+    },
+    {
+      "description": "Course pack 05\nJuly 14 to October 13, 2027",
+      "unitCost": "16.25",
+      "quantity": "2"
+    },
+    {
+      "description": "Extra seats for team 06",
+      "unitCost": "17.25",
+      "quantity": "3"
+    },
+    {
+      "description": "Course pack 07\nJuly 14 to October 13, 2027",
+      "unitCost": "18.25",
+      "quantity": "4"
+    },
+    {
+      "description": "Course pack 08\nJuly 14 to October 13, 2027",
+      "unitCost": "19.25",
+      "quantity": "1"
+    },
+    {
+      "description": "Extra seats for team 09",
+      "unitCost": "20.25",
+      "quantity": "2"
+    },
+    {
+      "description": "Course pack 10\nJuly 14 to October 13, 2027",
+      "unitCost": "21.25",
+      "quantity": "3"
+    },
+    {
+      "description": "Course pack 11\nJuly 14 to October 13, 2027",
+      "unitCost": "22.25",
+      "quantity": "4"
+    },
+    {
+      "description": "Extra seats for team 12",
+      "unitCost": "23.25",
+      "quantity": "1"
+    },
+    {
+      "description": "Course pack 13\nJuly 14 to October 13, 2027",
+      "unitCost": "24.25",
+      "quantity": "2"
+    },
+    {
+      "description": "Course pack 14\nJuly 14 to October 13, 2027",
+      "unitCost": "25.25",
+      "quantity": "3"
+    },
+    {
+      "description": "Extra seats for team 15",
+      "unitCost": "26.25",
+      "quantity": "4"
+    },
+    {
+      "description": "Course pack 16\nJuly 14 to October 13, 2027",
+      "unitCost": "27.25",
+      "quantity": "1"
+    },
+    {
+      "description": "Course pack 17\nJuly 14 to October 13, 2027",
+      "unitCost": "28.25",
+      "quantity": "2"
+    },
+    {
+      "description": "Extra seats for team 18",
+      "unitCost": "29.25",
+      "quantity": "3"
+    },
+    {
+      "description": "Course pack 19\nJuly 14 to October 13, 2027",
+      "unitCost": "30.25",
+      "quantity": "4"
+    },
+    {
+      "description": "Course pack 20\nJuly 14 to October 13, 2027",
+      "unitCost": "31.25",
+      "quantity": "1"
+    },
+    {
+      "description": "Extra seats for team 21",
+      "unitCost": "32.25",
+      "quantity": "2"
+    },
+    {
+      "description": "Course pack 22\nJuly 14 to October 13, 2027",
+      "unitCost": "33.25",
+      "quantity": "3"
+    },
+    {
+      "description": "Course pack 23\nJuly 14 to October 13, 2027",
+      "unitCost": "34.25",
+      "quantity": "4"
+    },
+    {
+      "description": "Extra seats for team 24",
+      "unitCost": "35.25",
+      "quantity": "1"
+    }
+  ],
+  "discountDescription": "Season discount, 10%",
+  "discount": "142.60",
+  "renewalNote": "This plan goes on by itself. On October 14, 2027 we charge EUR1,426.00 without tax to the same card, and then again at the start of every new period. If you no longer need it, open the [billing page] of your account at least one day earlier and turn the automatic payment off. Everything that you saved stays readable for ninety days.",
+  "helpNote": "Something looks wrong? Write to [accounts@brightwater.example.com] and name the number of this invoice."
+}

@@ -49,6 +49,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-shift-network-0001-page');
     return library.shiftNetworkForm;
   },
+  'invoice/linkedin/0001': async () => {
+    const library = await import('@generator/invoice-linkedin-0001-page');
+    return library.linkedinForm;
+  },
   'invoice/purchase-confirmed/0001': async () => {
     const library = await import('@generator/invoice-purchase-confirmed-0001-page');
     return library.purchaseConfirmedForm;
