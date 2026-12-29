@@ -24,6 +24,9 @@ COLON_OUTSIDE_BRACKETS = rf"^\(?(?:{BRACKETS}|(?!{BRACKETS}).)*?{COLON}"
 NO_ADDRESS = r"(?<!@)(?<!\w\.)(?<!//)"
 # A value behind a label, which a part of a web address does not have.
 PRINTED_VALUE = r"[:#]?(?:\s+\S*[0-9]|[0-9]+(?!\S))"
+# What follows a usual word in a name or an address, as in "Total Tools", "Total & Sons", "Total-Tools", "Total's" and
+# "total@hut.example".
+NAME_GOES_ON = rf"\w|\s*&|[@.'\u2019-]{LETTER}|\s*{LETTER}"
 # As a part of the font size.
 SAME_SIZE = 0.05
 
@@ -60,7 +63,7 @@ def read_free_text(
     and `TextFlow` tells whether they go on at the next page.
     """
     start = _match_start(document.labels)
-    refused = rf"{start}(?!\w|\s*{LETTER})|{_match_anywhere(clear)}"
+    refused = rf"{start}(?!{NAME_GOES_ON})|{_match_anywhere(clear)}"
     found = [line.search(refused) for line in lines]
     if any(found) or not _is_even(lines):
         return False
