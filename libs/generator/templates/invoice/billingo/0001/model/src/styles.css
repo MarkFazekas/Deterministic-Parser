@@ -194,7 +194,7 @@ h2 {
   width: 100%;
 }
 
-.items :is(th, td) {
+.cells :is(th, td) {
   padding: 7.6pt 5.4pt 6pt;
   text-align: right;
   white-space: nowrap;
@@ -208,26 +208,26 @@ h2 {
   border-top: 0.75pt solid #000;
 }
 
-.items :is(th, td):first-child {
+.cells :is(th, td):first-child {
   width: 20.4pt;
   color: #e24948;
   text-align: left;
 }
 
-.items :is(th, td):nth-child(2) {
+.cells :is(th, td):nth-child(2) {
   text-align: left;
 }
 
-.items td:nth-child(2) {
+.cells td:nth-child(2) {
   white-space: pre-wrap;
 }
 
-.items td:is(:nth-child(4), :nth-child(5), :nth-child(6)) {
+.cells td:is(:nth-child(4), :nth-child(5), :nth-child(6)) {
   color: #868789;
 }
 
 /* A number stays on one line up to these widths, which together leave some room for the names. */
-.items td span {
+.cells td span {
   display: inline-block;
   width: max-content;
   max-width: 84pt;
@@ -235,16 +235,16 @@ h2 {
   white-space: normal;
 }
 
-.items td:nth-child(3) span {
+.cells td:nth-child(3) span {
   max-width: 64pt;
 }
 
-.items td:nth-child(6) span {
+.cells td:nth-child(6) span {
   max-width: 34pt;
 }
 
 /* An item stays with its note. Only one taller than a page is split. */
-.items tbody {
+.cells {
   break-inside: avoid;
 }
 
@@ -253,7 +253,7 @@ h2 {
 }
 
 /* The note reaches into the space below its item. */
-.items .note td {
+.cells .note td {
   width: auto;
   padding: 0 5.4pt 5.6pt 27pt;
   font:
@@ -268,15 +268,24 @@ h2 {
   margin-top: -5.6pt;
 }
 
-/* The totals stay together, and never stand on a page without an item. */
+/* The totals stay together, and never stand on a page without an item. They are the last row of the table, because
+   Chromium does not keep a block after a table with its last row. */
+.sums {
+  break-before: avoid;
+  break-inside: avoid;
+}
+
+/* Without a width of its own, this row does not change those of the columns. */
+.sums div {
+  contain: inline-size;
+}
+
 .totals {
   width: 100%;
   padding: 2.7pt 0 2.5pt;
   margin-top: 19.65pt;
   border: solid #e24948;
   border-width: 0.75pt 0;
-  break-before: avoid;
-  break-inside: avoid;
 }
 
 .totals :is(th, td) {

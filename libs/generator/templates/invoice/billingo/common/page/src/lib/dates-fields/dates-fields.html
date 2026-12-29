@@ -1,0 +1,21 @@
+<gen-input-field
+  important="documents"
+  kind="date"
+  [label]="labels.issueDate"
+  [field]="form().issueDate"
+  [hint]="describeDate(form().issueDate().value(), dates().issueDate)"
+/>
+<gen-input-field
+  kind="date"
+  [label]="labels.fulfilmentDate"
+  [field]="form().fulfilmentDate"
+  [hint]="describeDate(form().fulfilmentDate().value(), dates().fulfilmentDate)"
+/>
+<gen-input-field
+  important="documents"
+  kind="date"
+  [label]="labels.dueDate"
+  [field]="form().dueDate"
+  [hint]="describeDate(form().dueDate().value(), dates().dueDate)"
+/>
+<gen-input-field [label]="labels.paymentMethod" [field]="form().paymentMethod" />

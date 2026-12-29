@@ -145,3 +145,63 @@ it('names the date of a proforma, and prints the VAT ID of the buyer without a l
 it('prints the heading of the comment above a stamp without a comment', () => {
   expect(fillLines({ ...minimal, settings: { paid: true } }).slice(-2)).toStrictEqual(['COMMENT', 'PAID']);
 });
+
+it('prints the older design in the same order, with a point in the quantity', () => {
+  const document = {
+    ...minimal,
+    template: 'invoice/billingo/0002',
+    settings: { kind: 'advance-invoice', electronic: true, paid: true, design: 'earlier' },
+    documentNumber: 'RP-2028-436',
+    sellerName: 'Riverside Paddles',
+    iban: 'EX00000000000014',
+    customerName: 'Casey Example',
+    customerTaxNumber: '00000200-0-00',
+    issueDate: '2028-10-04',
+    fulfilmentDate: '2028-10-06',
+    dueDate: '2028-10-31',
+    paymentMethod: 'Cash',
+    items: [{ description: 'Oar', note: 'Spruce', quantity: '2.5', unit: 'm', unitCost: '483.5', vatRate: '20' }],
+    comment: 'Wave.',
+    legalNote: 'Printed with care.',
+    serviceNote: 'Example Billing prints it.',
+  };
+
+  expect(fillLines(document)).toStrictEqual([
+    'ELECTRONIC ADVANCE INVOICE',
+    'RP-2028-436',
+    'SELLER',
+    'Riverside Paddles',
+    'IBAN:',
+    'EX00000000000014',
+    'BUYER',
+    'Casey Example',
+    '00000200-0-00',
+    'ISSUE DATE:',
+    '2028. 10. 04.',
+    'FULFILLMENT DATE:',
+    '2028. 10. 06.',
+    'DUE DATE:',
+    '2028. 10. 31.',
+    'PAYMENT METHOD:',
+    'Cash',
+    ...tableHeader,
+    'Oar',
+    '2.5 m',
+    '483,5 Ft',
+    '1 209 Ft',
+    '20%',
+    '1 451 Ft',
+    'Spruce',
+    'NET TOTAL:',
+    '1 209 Ft',
+    '20% VAT:',
+    '242 Ft',
+    'TOTAL DUE:',
+    '1 451 Ft',
+    'COMMENT',
+    'Wave.',
+    'PAID',
+    'Printed with care.',
+    'Example Billing prints it.',
+  ]);
+});
