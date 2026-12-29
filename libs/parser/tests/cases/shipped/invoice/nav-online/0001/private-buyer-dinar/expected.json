@@ -1,0 +1,42 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "nav-online",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "TK-2027-80",
+    "issue_date": "2027-06-11",
+    "currency": "KWD",
+    "total": "8.341",
+    "title": "INVOICE",
+    "kind": "invoice",
+    "seller": "Casey Example\nExampleland 00027 Sample City\n27 Example Street",
+    "seller_registration_number": "00002742",
+    "seller_note": "Hobby maker",
+    "buyer": "Quinn Placeholder\n7 Test Springs",
+    "payment_method": "cash",
+    "items": [
+      {
+        "name": "Kite tail, 6 m",
+        "quantity": "2.00",
+        "unit": "pcs",
+        "unit_price": "3.4755",
+        "vat_rate": "20",
+        "vat": "1.390",
+        "net": "6.951",
+        "gross": "8.341"
+      }
+    ],
+    "net_total": "6.951",
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "1.390"
+      }
+    ],
+    "vat_total": "1.390",
+    "gross_total": "8.341"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "nav-online",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "TK-2027-63",
+    "issue_date": "2027-04-30",
+    "due_date": "2027-05-13",
+    "currency": "HUF",
+    "total": "89982.33",
+    "title": "INVOICE",
+    "kind": "invoice",
+    "seller": "TANDEM KITE WORKS\nExampleland 00027 Sample City, 27 Example Street",
+    "seller_tax_number": "00000027-0-00",
+    "seller_registration_number": "00002742",
+    "seller_vat_number": "EX00000027",
+    "bank_account": "00000000-00000027-00000000",
+    "seller_note": "Workers' cooperative",
+    "buyer": "Harbourside Placeholder Society\nExampleland 00350 Demo Harbour, 35 Placeholder\nLane, second floor",
+    "buyer_tax_number": "00000350-0-00",
+    "payment_method": "card",
+    "supply_date": "2027-04-28",
+    "supply_start": "2027-04-05",
+    "supply_end": "2027-04-27",
+    "period_note": "Settlement/payment by the period",
+    "items": [
+      {
+        "name": "Box kite",
+        "note": "List K: 12-1, With a bag",
+        "quantity": "2.00",
+        "unit": "pcs",
+        "unit_price": "23640.50",
+        "vat_rate": "20",
+        "vat": "9456.20",
+        "net": "47281.00",
+        "gross": "56737.20"
+      },
+      {
+        "name": "Hire of a kite buggy",
+        "quantity": "3.375",
+        "unit": "days",
+        "unit_price": "6930.00",
+        "vat_rate": "5.5",
+        "vat": "1286.38",
+        "net": "23388.75",
+        "gross": "24675.13"
+      },
+      {
+        "name": "Book of wind maps",
+        "note": "Margin scheme, List K: 77-2, Second hand Exemption details: Margin scheme",
+        "quantity": "1.00",
+        "unit": "pcs",
+        "unit_price": "4180.00",
+        "vat_code": "MGN",
+        "vat": "0.00",
+        "net": "4180.00",
+        "gross": "4180.00"
+      },
+      {
+        "name": "Stickers",
+        "quantity": "40.00",
+        "unit": "sheets",
+        "unit_price": "85.00",
+        "vat_rate": "0",
+        "vat": "0.00",
+        "net": "3400.00",
+        "gross": "3400.00"
+      },
+      {
+        "name": "Old reel",
+        "quantity": "1.00",
+        "unit": "pcs",
+        "unit_price": "990.00",
+        "vat_code": "OUT",
+        "vat": "0.00",
+        "net": "990.00",
+        "gross": "990.00"
+      }
+    ],
+    "net_total": "79239.75",
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "9456.20"
+      },
+      {
+        "rate": "5.5",
+        "vat": "1286.38"
+      },
+      {
+        "rate": "0",
+        "vat": "0.00"
+      },
+      {
+        "code": "MGN",
+        "name": "Margin scheme",
+        "vat": "0.00"
+      },
+      {
+        "code": "OUT",
+        "vat": "0.00"
+      }
+    ],
+    "vat_total": "10742.58",
+    "gross_total": "89982.33"
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "Example Billing | billing.example.com"
+    }
+  ]
+}
