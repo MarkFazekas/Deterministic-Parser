@@ -180,6 +180,7 @@ scs
 setenv
 setitem
 setrlimit
+setstate
 settimeout
 sig
 sighup
@@ -213,6 +214,7 @@ undecodable
 unichr
 unicodedata
 unittest
+unpickler
 unprocessable
 untyped
 utils

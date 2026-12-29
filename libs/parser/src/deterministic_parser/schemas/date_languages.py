@@ -1,11 +1,13 @@
 """Knows the names of the months and weekdays of each language, and its patterns for dates, from the data of Babel.
 
-Import it only when it is needed, because loading it takes time. Only the plain data is read: the functions of Babel for
-dates would ask for the language of the machine.
+Import it only when it is needed, because loading it takes time. Only the plain data is read, because the functions of
+Babel for dates look up the language and the time zone of the machine.
 """
 
+import pickle
 from functools import cache
-from typing import TYPE_CHECKING, Any, NamedTuple
+from pathlib import Path
+from typing import TYPE_CHECKING, Any, NamedTuple, override
 from unicodedata import category, normalize
 
 from babel import localedata
@@ -14,19 +16,19 @@ from babel.core import get_global
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
 
-# These call the months of another calendar by the same names, so nobody can tell which day is meant: that of Ethiopia,
-# one that follows the moon, or the Julian one.
+# These call the months of another calendar by the same names, so nobody can tell which day is meant.
 OTHER_CALENDARS = frozenset(
     (
+        # Ethiopia and Eritrea: their own calendar has the same names, and its year is seven or eight less.
         *("aa", "byn", "gez", "om", "ssy", "ti"),
+        # Tibet and Bhutan count the months of the moon in the same words. The last language names them after full moons.
         *("bo", "dz", "si"),
+        # Church Slavonic is the language of churches that use the Julian calendar, which is 13 days behind.
         "cu",
     )
 )
 # The number of a month in another calendar. The name still counts, as another meaning of the same word.
 NO_MONTH = 0
-# A shorter one is often a common word, such as "de" and "no".
-SHORTEST_ABBREVIATION = 3
 ROOT = "root"
 FULL = "wide"
 ABBREVIATED = "abbreviated"
@@ -40,8 +42,23 @@ class Name(NamedTuple):
 
     text: str
     number: int
-    # Whether the name is enough to know the number.
-    is_clear: bool = True
+    # An abbreviation is not enough to know the month, because other programs shorten the names in other ways.
+    is_full: bool
+
+
+class _StoredObject:
+    """Stands for an object of Babel in its data, and keeps what is stored of it."""
+
+    def __setstate__(self, state: Any) -> None:  # noqa: ANN401 -- the data has no types
+        self.state = state
+
+
+class _DataReader(pickle.Unpickler):
+    """Reads the data without the modules of Babel to which its objects belong."""
+
+    @override
+    def find_class(self, module_name: str, global_name: str, /) -> type[_StoredObject]:
+        return _StoredObject
 
 
 class Language(NamedTuple):
@@ -57,7 +74,7 @@ def load_languages() -> Mapping[str, Language]:
     """Loads all languages by their codes. They are the same on every machine."""
     languages: dict[str, Language] = {}
     for identifier in sorted(localedata.locale_identifiers()):
-        stored = localedata.load(identifier, merge_inherited=False)
+        stored = _load_data(identifier)
         code = _find_code(identifier)
         empty = Language(set(), set(), set())
         language = languages.setdefault(code, empty)
@@ -66,8 +83,6 @@ def load_languages() -> Mapping[str, Language]:
             weekdays = _list_names(stored, "days", width)
             language.weekdays.update(weekdays)
         language.patterns.update(_list_patterns(stored))
-    # Babel would take what it has loaded without the inherited parts for everything that it knows.
-    localedata.clear_caches()
     return languages
 
 
@@ -88,6 +103,13 @@ def _simplify_letter(letter: str) -> str:
     return letter if kind == "No" else normalize("NFKD", letter)
 
 
+def _load_data(identifier: str) -> Mapping[str, Any]:
+    path = localedata.resolve_locale_filename(identifier)
+    with Path(path).open("rb") as data_file:
+        stored: Mapping[str, Any] = _DataReader(data_file).load()
+    return stored
+
+
 def _find_code(identifier: str) -> str:
     """Finds the language of a country or script. Both kinds of Norwegian have the months of their parent."""
     parent = get_global("parent_exceptions").get(identifier, ROOT)
@@ -96,17 +118,9 @@ def _find_code(identifier: str) -> str:
 
 
 def _list_months(code: str, stored: Mapping[str, Any]) -> Iterator[Name]:
-    names = set(_list_names(stored, "months", FULL))
-    names.update(map(_check_length, _list_names(stored, "months", ABBREVIATED)))
-    for name in names:
-        yield name._replace(number=NO_MONTH) if code in OTHER_CALENDARS else name
-
-
-def _check_length(name: Name) -> Name:
-    # A digit in the name is the number of the month.
-    has_number = any(map(str.isdecimal, name.text))
-    is_clear = has_number or len(name.text) >= SHORTEST_ABBREVIATION
-    return name._replace(is_clear=is_clear)
+    for width in (FULL, ABBREVIATED):
+        for name in _list_names(stored, "months", width):
+            yield name._replace(number=NO_MONTH) if code in OTHER_CALENDARS else name
 
 
 def _list_names(stored: Mapping[str, Any], kind: str, width: str) -> Iterator[Name]:
@@ -116,7 +130,7 @@ def _list_names(stored: Mapping[str, Any], kind: str, width: str) -> Iterator[Na
         widths = _find_part(contexts, context)
         for number, printed in _find_part(widths, width).items():
             text = simplify_date(printed).strip()
-            yield Name(text.removesuffix("."), number)
+            yield Name(text.removesuffix("."), number, width == FULL)
 
 
 def _find_part(stored: Mapping[Any, Any], key: str) -> Mapping[Any, Any]:
@@ -128,4 +142,4 @@ def _find_part(stored: Mapping[Any, Any], key: str) -> Mapping[Any, Any]:
 def _list_patterns(stored: Mapping[str, Any]) -> Iterator[str]:
     for kind in ("date_formats", "datetime_skeletons"):
         for form in _find_part(stored, kind).values():
-            yield form.pattern
+            yield form.state["pattern"]

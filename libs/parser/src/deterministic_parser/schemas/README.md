@@ -139,10 +139,11 @@ def parse_date(text: str) -> date | None:
     return parse_usual_date(text) or parse_named_date(text, orders=(Order.DAY_MONTH_YEAR,))
 ```
 
-- Try the usual form of the layout first, and call `parse_named_date` only if the labels are in another language too (`document.is_foreign`). Loading the languages takes about half a second for each document that needs them, and nothing for others.
+- Try the usual form of the layout first, and call `parse_named_date` only if the labels are in another language too (`document.is_foreign`). Loading the languages takes about half a second for each document that needs them, several seconds on an overloaded machine, and nothing for others. After that each different date takes a few milliseconds, so a table with thousands of them may reach the time limit.
 - `orders` says in which orders the layout prints the day, the month and the year. Leave it out only if the order follows the language. The parts cannot be confused, because the year must have four digits.
 - The text must be the date and nothing else. The weekday, words such as "de" and signs between the parts are understood if the language of the month writes them there. A comma behind the date is not a part of it.
-- The answer is nothing if the date does not exist, if the weekday is wrong, for a year before 1900 or after 2099, and for the months of another calendar. The same holds for a word that is another month in another language, and for an abbreviation of two letters. Even "mai" and "may" are such words, because one or two other languages shorten another month to them.
+- The answer is nothing if the date does not exist, if the weekday is wrong, for a year before 1900 or after 2099, and for the months of another calendar. The same holds for a word that is another month in another language. Even "mai" and "may" are such words, because one or two other languages shorten another month to them.
+- An abbreviation such as "sep." is never enough, because programs shorten names in different ways. It needs a weekday or `beside`, and it stays unclear if the full names of two months begin with it in that language, such as "jui" in French.
 - A word of the date, such as the weekday, can decide the language. So can another date of the same document: give it as `beside`, as [elopage](invoice/elopage/v0001/reader.py) does.
 
 ## Tables

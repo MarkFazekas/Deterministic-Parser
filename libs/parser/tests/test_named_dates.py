@@ -3,12 +3,14 @@
 One document has many dates, because loading the languages takes half a second. The fourth of March 2031 is a Tuesday.
 """
 
+import hashlib
 from datetime import date
 from typing import TYPE_CHECKING
 
 import pytest
 from babel import Locale, localedata
 from babel.dates import format_date
+from deterministic_parser.schemas.date_languages import load_languages
 from made_diaries import read_days
 
 if TYPE_CHECKING:
@@ -44,9 +46,9 @@ SAMPLES = (
     "Tuesday, March 4, 2031",
     "2031년 3월 4일 화요일",
     "2031 m. kovo 4 d., antradienis",
-    # An abbreviation, with a point and without.
-    "4 févr. 2031",
-    "4 févr 2031",
+    # An abbreviation with a weekday, with a point and without.
+    "mar. 4 févr. 2031",
+    "mardi 4 févr 2031",
     # Capital letters, two of which only Turkish has, and an accent that is a letter of its own.
     "4 MARS 2031",
     "4 NİSAN 2031",
@@ -89,7 +91,15 @@ UNCLEAR = (
     # A letter that has no meaning.
     "\ue000 4 mars",
     "\ue0004 mars 2031",
-    # Too short to be clear.
+    # Alone, an abbreviation is never clear. Other programs write the first two in French and Albanian for July.
+    "4 jui 2031",
+    "4 kor 2031",
+    "4 févr. 2031",
+    "4 sep. 2031",
+    # The weekday is wrong, or an abbreviation begins the names of two months in the language of the weekday.
+    "mercredi 4 févr. 2031",
+    "mercredi 4 jui 2031",
+    "vendredi 4 jui 2031",
     "4 de 2031",
 )
 
@@ -134,6 +144,27 @@ def test_other_date_decides_the_language(other: str, days: list[date | None]) ->
 
 
 @pytest.mark.parametrize(
+    ("printed", "other", "day"),
+    [
+        ("4 févr. 2031", "mardi 8 juillet 2031", date(2031, 2, 4)),
+        ("4 févr. 2031", "8 juillet 2031", date(2031, 2, 4)),
+        # Another abbreviation decides nothing without a weekday.
+        ("4 févr. 2031", "8 juil. 2031", None),
+        ("4 févr. 2031", "mardi 8 juil. 2031", date(2031, 2, 4)),
+        ("4 févr. 2031", "8 lipca 2031", None),
+        # Each begins the names of two months in the language of the other date.
+        ("4 jui 2031", "mardi 8 juillet 2031", None),
+        ("4 juu 2031", "teisipäev, 8. juuli 2031", None),
+        # The data has only one of these for Albanian.
+        ("4 kor 2031", "e martë, 8 korrik 2031", None),
+        ("4 korr 2031", "e martë, 8 korrik 2031", date(2031, 7, 4)),
+    ],
+)
+def test_abbreviation_needs_the_language(printed: str, other: str, day: date | None) -> None:
+    assert read_days(printed, f"Printed on {other}") == [day]
+
+
+@pytest.mark.parametrize(
     ("title", "days"),
     [
         ("Diary dMy", [TUESDAY, None, None, None]),
@@ -162,6 +193,19 @@ def test_no_language_gives_another_date(month: int) -> None:
     assert set(days) == {day, None}
     # The others have the months of another calendar, or a word that is another month elsewhere.
     assert days.count(day) > 0.85 * len(printed)
+
+
+def test_library_has_the_same_names_as_before() -> None:
+    languages = load_languages()
+    digest = hashlib.sha256()
+    for code in sorted(languages):
+        months, weekdays, patterns = languages[code]
+        parts = (code, sorted(months), sorted(weekdays), sorted(patterns))
+        digest.update(repr(parts).encode())
+
+    # After an update of Babel, look at what has changed, and search for other calendars, before you change these.
+    assert len(languages) == 331
+    assert digest.hexdigest()[:16] == "5e85091c57599750"
 
 
 def test_language_of_the_machine_does_not_matter(monkeypatch: pytest.MonkeyPatch) -> None:

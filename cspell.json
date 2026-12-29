@@ -192,6 +192,7 @@
     "uffff",
     "unclaimable",
     "unichr",
+    "unpickler",
     "uvicorn",
     "venv",
     "vitest",

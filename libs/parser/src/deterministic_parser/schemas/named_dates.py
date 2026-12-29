@@ -34,12 +34,12 @@ def parse_named_date(text: str, orders: Collection[Order] = ANY_ORDER, beside: s
     Give the orders that the layout prints, or none if it prints the one of the reader: the parts cannot be confused.
     Everything else in the text must be what the language of the month writes between the parts. The weekday must be
     right. If the text means different dates in different languages, the answer is nothing, unless `beside`, another
-    date of the same document as it is printed, fits only some of them.
+    date of the same document as it is printed, fits only some of them. An abbreviated month needs a weekday or `beside`.
 
-    Loading the languages takes about half a second for each document, so first try the usual language of the layout.
+    Loading the languages takes about half a second or more for each document, so first try the usual language of the layout.
     """
     if SOME_DATE.match(text) is None:
         return None
     readings = import_module("deterministic_parser.schemas.date_readings")
-    found: date | None = readings.find_date(text, orders, beside)
+    found: date | None = readings.find_date(text, tuple(orders), beside)
     return found
