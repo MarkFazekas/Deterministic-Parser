@@ -1,0 +1,177 @@
+<table class="pages" role="presentation">
+  <thead>
+    <tr>
+      <td>
+        <header>
+          <div class="logo">
+            {%- if logo != blank %}
+            <img src="{{ logo }}" alt="Logo">
+            {%- endif %}
+          </div>
+          <h1>Tax Invoice{% if sellerName != blank %} from {{ sellerName }}{% endif %}</h1>
+        </header>
+      </td>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <main>
+          <section class="details">
+            <div>
+              {%- if effectiveDate != blank %}
+              <h2>Effective Date</h2>
+              <p>{{ effectiveDate }}</p>
+              {%- endif %}
+            </div>
+            <div>
+              {%- if transactionId != blank %}
+              <h2>Transaction ID</h2>
+              <p>{{ transactionId }}</p>
+              {%- endif %}
+            </div>
+            <div>
+              {%- if invoiceNumber != blank %}
+              <h2>Invoice Number</h2>
+              <p>{{ invoiceNumber }}</p>
+              {%- endif %}
+            </div>
+            <div>
+              {%- if customerEmail != blank %}
+              <h2>Purchaser Email</h2>
+              <p>{{ customerEmail }}</p>
+              {%- endif %}
+            </div>
+          </section>
+          <section class="details payment">
+            <div>
+              <h2>Amount</h2>
+              <p>{{ total }}</p>
+            </div>
+            <div>
+              {%- if transactionDate != blank %}
+              <h2>Transaction Date</h2>
+              <p>{{ transactionDate }}</p>
+              {%- endif %}
+            </div>
+            <div>
+              {%- if billingFrequency != blank %}
+              <h2>Billing Frequency</h2>
+              <p>{{ billingFrequency }}</p>
+              {%- endif %}
+            </div>
+            <div>
+              {%- if paymentMethod != blank %}
+              <h2>Payment Method</h2>
+              <p>{{ paymentMethod }}</p>
+              {%- endif %}
+            </div>
+          </section>
+          <section class="details buyer">
+            <div>
+              {%- if customerName != blank or customerLocation != blank %}
+              <h2>Billed To</h2>
+              {%- endif %}
+              {%- if customerName != blank %}
+              <p>{{ customerName }}</p>
+              {%- endif %}
+              {%- if customerLocation != blank %}
+              <p>{{ customerLocation }}</p>
+              {%- endif %}
+            </div>
+            <div>
+              {%- if customerTaxId != blank %}
+              <h2>Customer Tax ID</h2>
+              <p>VAT: {{ customerTaxId }}</p>
+              {%- endif %}
+            </div>
+            {%- if customerDetails != blank %}
+            <p class="box">{{ customerDetails }}</p>
+            {%- endif %}
+          </section>
+          <h2 class="summary">Summary</h2>
+          <table class="items">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Description</th>
+                <th scope="col">Rate</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for item in items %}
+              <tr>
+                <td>{{ forloop.index }}</td>
+                <td>
+                  {%- for line in item.lines %}
+                  <p>{{ line }}</p>
+                  {%- endfor %}
+                </td>
+                <td>{{ item.unitCost }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.amount }}</td>
+              </tr>
+              {%- endfor %}
+              {%- if discount != blank %}
+              <tr>
+                <td>{{ items.size | plus: 1 }}</td>
+                <td><p>{{ discountDescription }}</p></td>
+                <td>-</td>
+                <td>-</td>
+                <td>{{ discount }}</td>
+              </tr>
+              {%- endif %}
+            </tbody>
+          </table>
+          <div class="totals">
+            <dl>
+              <div><dt><b>Subtotal</b> :</dt><dd>{{ subtotal }}</dd></div>
+              <div><dt><b>VAT</b> : <b>{{ taxRate }}</b></dt><dd>{{ tax }}</dd></div>
+              <div class="ruled"><dt><b>Total</b> :</dt><dd>{{ total }}</dd></div>
+              <div><dt><b>Payment</b> :</dt><dd>{{ total }}</dd></div>
+              <div><dt><b>Balance</b> :</dt><dd>{{ balance }}</dd></div>
+            </dl>
+          </div>
+          <section class="notes">
+            {%- if renewalNote.size > 0 %}
+            <p class="own">
+              {%- for part in renewalNote -%}
+              {%- if part.isLink %}<span class="link">{{ part.text }}</span>{% else %}{{ part.text }}{% endif -%}
+              {%- endfor -%}
+            </p>
+            {%- endif %}
+            <p>Prices are subject to change.</p>
+            {%- if isReverseCharge %}
+            <p>You may be required to account for VAT under the reverse charge procedure according to the local VAT rules in your country.</p>
+            {%- endif %}
+            {%- if helpNote.size > 0 %}
+            <p class="own">
+              {%- for part in helpNote -%}
+              {%- if part.isLink %}<span class="link">{{ part.text }}</span>{% else %}{{ part.text }}{% endif -%}
+              {%- endfor -%}
+            </p>
+            {%- endif %}
+          </section>
+        </main>
+      </td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td>
+        <div class="imprint" aria-hidden="true">
+          <p><strong>{{ sellerName }},</strong> {{ sellerAddress }}</p>
+          <p>VAT: {{ sellerTaxId }}</p>
+        </div>
+      </td>
+    </tr>
+  </tfoot>
+</table>
+<footer class="imprint">
+  <p>
+    {%- if sellerName != blank %}<strong>{{ sellerName }}{% if sellerAddress != blank %},{% endif %}</strong>{% endif %} {{ sellerAddress -}}
+  </p>
+  <p>{% if sellerTaxId != blank %}VAT: {{ sellerTaxId }}{% endif %}</p>
+</footer>

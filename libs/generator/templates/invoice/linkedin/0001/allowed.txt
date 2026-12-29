@@ -1,0 +1,19 @@
+# The name of the issuing company and the fixed texts of its invoice, also in the order in which they are printed
+LinkedIn
+linkedin
+Page of Tax Invoice from
+Effective Date Transaction ID P Invoice Number Purchaser Email
+Amount EUR Transaction Date Billing Frequency
+Billing Frequency Payment Method
+Billed To
+Customer Tax ID VAT EX
+Summary Item Description Rate Quantity Price
+Subtotal VAT Total Payment Balance
+Subtotal EUR VAT EUR Total EUR Payment EUR Balance EUR
+Subtotal USD VAT USD Total USD Payment USD Balance USD
+Prices are subject to change. You may be required to account for VAT under the reverse charge procedure according to the local VAT rules in your country.
+
+# Its font
+file da1f677a8c8e67e21111a203e61b3b1aa007e4d77d2b67b08f647625e935fb42 Measured Geometric Bold, made from Jost 3.710, SIL Open Font License
+file 69b7705770ebccfca168b53bb3b2aee1dbb4718b8ed1e1ad31a10ce85a8bbe72 Measured Geometric Regular, made from Jost 3.710, SIL Open Font License
+file f835c1a1825f8c993634920dc0bc7637650b05e8d05ce84df46b0e10e3adc798 Measured Geometric Semibold, made from Jost 3.710, SIL Open Font License

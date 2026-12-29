@@ -16,6 +16,7 @@ const otherFields = new Set([
   'orderDate',
   'purchaseDate',
   'dueDate',
+  'effectiveDate',
   'paidDate',
   'date',
   'serviceDate',
