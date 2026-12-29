@@ -6,7 +6,7 @@ from itertools import repeat
 import pytest
 from checks import assert_unreadable
 from deterministic_parser import NoReadableText, SchemaLibrary, UnknownLayout, UnreadableReason, parse_pdf
-from made_pdfs import DRAWING, FORM, HELLO, encrypt, make_pdf, make_stream
+from made_pdfs import DRAWING, FORM, HELLO, draw_lines, encrypt, make_pdf, make_stream
 
 MEGABYTE = 1024 * 1024
 CORRUPT = b"broken%b" % zlib.compress(HELLO)
@@ -43,7 +43,8 @@ def test_unreadable_file(pdf: bytes, reason: UnreadableReason) -> None:
 def test_file_at_the_limits_is_read() -> None:
     size = 10 * MEGABYTE
     filler = make_stream(bytes(size - 100_000))
-    pdf = make_pdf(*repeat(HELLO, 250), extra={1000: filler})
+    pages = [draw_lines(f"Page {number}") for number in range(250)]
+    pdf = make_pdf(*pages, extra={1000: filler})
 
     assert parse_pdf(pdf.ljust(size)) == UnknownLayout()
 
