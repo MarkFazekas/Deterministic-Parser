@@ -346,6 +346,31 @@ describe('a PDF', () => {
     expect(report()).toContain('second.pdfUnknown layout');
   });
 
+  it('that was chosen last counts, although the browser can read an earlier one only later', async () => {
+    const reading = Promise.withResolvers<ArrayBuffer>();
+    const answer = Promise.withResolvers<Response>();
+    await openConnected();
+    serve(() => answer.promise);
+    const slow = createPdf('slow.pdf');
+    const start = new Blob();
+    vi.spyOn(start, 'arrayBuffer').mockReturnValue(reading.promise);
+    vi.spyOn(slow, 'slice').mockReturnValue(start);
+    choose(slow);
+    const second = createPdf('second.pdf');
+    choose(second);
+    await vi.waitFor(() => {
+      expect(countUploads()).toBe(1);
+    });
+
+    reading.resolve(new ArrayBuffer(1));
+    await waitBriefly();
+    expect(countUploads()).toBe(1);
+    expect(request).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({ body: second }));
+    expect(request.mock.lastCall![1]!.signal!.aborted).toBe(false);
+    answer.resolve(Response.json(unknownLayout));
+    await expectText(report, 'second.pdfUnknown layout');
+  });
+
   it.each([
     { name: 'removed', change: () => removeButton()?.click() },
     {

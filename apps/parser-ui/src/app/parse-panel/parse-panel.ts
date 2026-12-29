@@ -95,8 +95,15 @@ export class ParsePanel {
     this.progress = progress;
     this.hasRefusedFiles.set(false);
     this.report.set(progress);
-    const report = await this.makeReport(file);
-    // The user may have chosen another file in the meantime.
+    const canRead = await isReadable(file);
+    // The user may have chosen another file in the meantime, and sending this one would end the upload of that one.
+    if (this.progress !== progress) {
+      return;
+    }
+    const report = canRead
+      ? await this.makeReport(file)
+      : createProblem('The browser cannot read this file. Nothing was sent.');
+    // Also while it was read by the server.
     if (this.progress !== progress) {
       return;
     }
@@ -105,9 +112,6 @@ export class ParsePanel {
   }
 
   private async makeReport(file: File): Promise<Report> {
-    if (!(await isReadable(file))) {
-      return createProblem('The browser cannot read this file. Nothing was sent.');
-    }
     const outcome = await this.server.parse(file);
     if (!outcome.ok) {
       return createProblem(outcome.reason);
