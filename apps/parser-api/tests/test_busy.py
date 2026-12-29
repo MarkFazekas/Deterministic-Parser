@@ -58,7 +58,7 @@ def test_hanging_file_does_not_stop_the_service() -> None:
 @on_linux
 def test_crash_does_not_stop_the_service(single: Service) -> None:
     with hang(single) as crashing:
-        os.kill(find_workers(single)[0], SIGKILL)
+        os.kill(single.find_workers()[0], SIGKILL)
 
         assert read_answer(crashing).outcome == "crashed"
     assert single.parse(HELLO_PDF).outcome == READ
@@ -83,11 +83,11 @@ def test_only_as_many_files_as_cores_are_read_at_once() -> None:
     with run_service(*ALLOW_ENDLESS, env=TWO_CORES) as service, ExitStack() as uploads:
         for _ in range(5):
             uploads.enter_context(upload_endless(service))
-        wait_for(lambda: len(find_workers(service)) >= 2)
+        wait_for(lambda: len(service.find_workers()) >= 2)
         # Time for a third one to start, if the service let it.
         sleep(1)
 
-        assert len(find_workers(service)) == 2
+        assert len(service.find_workers()) == 2
 
 
 @on_linux
@@ -155,7 +155,7 @@ def test_stopping_ends_every_file(stop_signal: Signals) -> None:
         # If a file went on, the service would not end in time.
         with run_service(*ALLOW_ENDLESS, env=SINGLE_CORE, stop_signal=stop_signal, exit_code=exit_code) as service:
             reading = uploads.enter_context(hang(service))
-            worker = find_workers(service)[0]
+            worker = service.find_workers()[0]
             waiting = uploads.enter_context(service.enter_queue(HANGING_PDF, ENDLESS))
             waiting.send(HANGING_PDF)
             sleep(1)
@@ -173,11 +173,17 @@ def test_service_that_does_not_stop_is_killed(monkeypatch: pytest.MonkeyPatch) -
         # This signal stops nothing.
         service = services.enter_context(run_service(*ALLOW_ENDLESS, env=SINGLE_CORE, stop_signal=SIGCONT))
         uploads.enter_context(hang(service))
-        worker = find_workers(service)[0]
+        worker = service.find_workers()[0]
 
         with pytest.raises(TimeoutExpired):
             services.close()
         assert wait_for(lambda: not Path(f"/proc/{worker}").exists())
+
+
+@on_linux
+def test_service_ends_with_the_run_of_the_tests(single: Service) -> None:
+    # Whatever ends the run, such as a closed terminal, reaches only the processes of its group.
+    assert os.getpgid(single.process.pid) == os.getpgrp()
 
 
 @on_linux
@@ -197,26 +203,15 @@ def upload_endless(service: Service) -> AbstractContextManager[HTTPConnection]:
 def hang(service: Service) -> Iterator[HTTPConnection]:
     """Runs the block while the service reads a file that hangs."""
     # The process of an earlier test may still be ending, and would be taken for that of this file.
-    wait_for(lambda: not find_workers(service))
+    wait_for(lambda: not service.find_workers())
     with upload_endless(service) as connection:
-        wait_for(lambda: find_workers(service))
+        wait_for(service.find_workers)
         yield connection
 
 
 def has_answer(connection: HTTPConnection) -> bool:
     """Tells whether the service has written anything, without waiting for it."""
     return bool(select([connection.sock], [], [], 0)[0])
-
-
-def find_workers(service: Service) -> list[int]:
-    # The service starts a worker from any of its threads.
-    children = Path(f"/proc/{service.process.pid}/task").glob("*/children")
-    found: list[int] = []
-    for path in children:
-        # A thread may end meanwhile.
-        with suppress(FileNotFoundError, ProcessLookupError):
-            found += map(int, path.read_text().split())
-    return found
 
 
 def read_memory(service: Service) -> int:

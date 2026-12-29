@@ -71,6 +71,8 @@ getcharbox
 getcharorigin
 getmark
 getobject
+getpgid
+getpgrp
 getresponse
 getrlimit
 getsignal
@@ -106,7 +108,6 @@ isprintable
 isspace
 issubset
 iterdir
-killpg
 linewidth
 ljust
 localedata
