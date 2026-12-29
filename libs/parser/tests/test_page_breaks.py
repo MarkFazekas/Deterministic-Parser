@@ -45,6 +45,7 @@ REPEATED = frozenset(("page_numbers", "browser_header", "browser_footer"))
 UNCHECKED = frozenset(
     (
         "billingo",
+        "billzone",
         "card-payment",
         "elopage",
         "exotic-india",

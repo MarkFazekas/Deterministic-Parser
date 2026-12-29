@@ -1,0 +1,46 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billzone",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice / e-Invoice",
+    "kind": "invoice",
+    "invoice_number": "SP-2027-092",
+    "issue_date": "2027-07-20",
+    "due_date": "2027-07-20",
+    "seller_name": "Saddle & Spoke Ltd.",
+    "seller_address": "00063 Sample City,\n63 Example Street",
+    "seller_numbers": "00000063-0-00",
+    "payment_method": "CASH",
+    "buyer_name": "Casey Example",
+    "buyer_address": "35 Placeholder Lane",
+    "items": [
+      {
+        "name": "Puncture repair",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "2860.00",
+        "net": "2860.00",
+        "vat_rate": "20",
+        "vat": "572.00",
+        "gross": "3432.00"
+      }
+    ],
+    "net_total": "2860",
+    "vat_total": "572",
+    "gross_total": "3432",
+    "vat_rates": [
+      {
+        "rate": "20",
+        "net": "2860",
+        "vat": "572",
+        "gross": "3432"
+      }
+    ],
+    "total": "3432",
+    "currency": "HUF"
+  }
+}
