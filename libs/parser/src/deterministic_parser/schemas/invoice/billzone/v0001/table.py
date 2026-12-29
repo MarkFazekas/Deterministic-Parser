@@ -45,9 +45,9 @@ NAME_TO_QUANTITY = 48.5
 TO_SECOND = (10.8, 11.8)
 TO_CURRENCY = (20.4, 21.6)
 CURRENCY_TO_ROW: Distance = (10.2, 12.2)
-NAME_LINE = (6, 8.2)
+NAME_LINE = (5.8, 8.4)
 NAME_TO_ROW = (11.2, 12.6)
-NAME_TO_COMMENT: Distance = (21.8, 24)
+NAME_TO_COMMENT: Distance = (21.8, 24.6)
 COMMENT_LINE: Distance = (11.3, 12.7)
 COMMENT_GAP = (23.3, 24.7)
 # How much lower the name stands than the numbers.

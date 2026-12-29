@@ -343,11 +343,5 @@
       "name": "footer_number",
       "text": "7.0.3"
     }
-  ],
-  "warnings": [
-    {
-      "code": "rounding_difference",
-      "message": "The net amounts of the items with the VAT rate 20% add up to 84533.5, but their sum is 84534. The VAT amounts of the items with the VAT rate 20% add up to 16906.7, but their sum is 16907. The gross amounts of the items with the VAT rate 20% add up to 101440.2, but their sum is 101441. The net amounts of the items with the VAT rate 5% add up to 24106.5, but their sum is 24107. The VAT amounts of the items with the VAT rate 5% add up to 1205.33, but their sum is 1205. The gross amounts of the items with the VAT rate 5% add up to 25311.83, but their sum is 25312."
-    }
   ]
 }

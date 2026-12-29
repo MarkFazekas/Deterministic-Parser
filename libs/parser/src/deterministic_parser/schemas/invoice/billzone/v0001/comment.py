@@ -3,6 +3,7 @@
 from math import inf
 from typing import TYPE_CHECKING
 
+from deterministic_parser.schemas.invoice.billzone.v0001.doubts import warn_about_comment
 from deterministic_parser.schemas.invoice.billzone.v0001.labels import CLEAR_LABELS, LABELS
 
 if TYPE_CHECKING:
@@ -20,6 +21,7 @@ def read_comment(reader: Reader, lines: Lines) -> None:
     """
     if not any(map(_has_label, lines)):
         reader.document.data.read("comment", *lines)
+        warn_about_comment(reader.document, lines)
 
 
 def _has_label(line: Text) -> bool:

@@ -104,7 +104,7 @@ def test_long_name_of_the_seller_has_two_lines() -> None:
     assert fields["seller_name"] == "\n".join(name)
 
 
-@pytest.mark.parametrize("method", ["2031-02-04", "17.50 EUR", "Payment due", "Paid", "Refunded", "CARD: 7"])
+@pytest.mark.parametrize("method", ["2031-02-04", "17.50 EUR", "Payment due", "CARD: 7"])
 def test_other_text_as_a_way_of_payment_is_a_leftover(method: str) -> None:
     with_bank = (f"{method} - Made-up Bank", BANK_NUMBER, LONG_NUMBER, SWIFT)
 

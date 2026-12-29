@@ -1,10 +1,11 @@
 """Checks whether the numbers of a document agree. A contradiction changes no value.
 
 The amounts of the items have two decimals, and the sums as many as the total, which are often none. So the sums of a
-correct document differ from the items by a rounding, and the total too. That is one `rounding_difference` for the whole
-document, which names the numbers. The samples add the rounded net amount and VAT, but the originals do not prove
-whether the gross amount and the sum of the rates could come from the exact amounts, so either is a rounding. Any
-difference in a row, or between the gross sum and the total, is a mistake.
+rate differ from its items by a rounding in every correct document of that kind, and that gives no warning. If the sums
+do not add up among themselves and a rounding explains it, that is one `rounding_difference` for the whole document, which
+names the numbers. The samples add the rounded net amount and VAT, but the originals do not prove whether the gross
+amount and the sum of the rates could come from the exact amounts, so either is a rounding. Any difference in a row, or
+between the gross sum and the total, is a mistake.
 """
 
 from collections import Counter
@@ -134,7 +135,9 @@ def _check_rate(row: RateNumbers, items: Amounts, decimals: int) -> Iterator[Mis
     numbers = zip(NAMES, items, row.amounts, row.parts, strict=True)
     for name, first, second, rounded in numbers:
         added = (f"The {name} amounts of the items with {label} add up to", first)
-        yield from _compare_rounded(added, ("their sum is", second), decimals, rounded)
+        found = _compare_rounded(added, ("their sum is", second), decimals, rounded)
+        # Every correct document has such a rounding.
+        yield from (mismatch for mismatch in found if mismatch.code != ROUNDING)
     both = (f"The net amount and the VAT of {label} add up to", row.added)
     most = len(NAMES) if _is_rounded(items, row.amounts, decimals) else 0
     yield from _compare_rounded(both, ("the gross amount is", row.amounts.gross), decimals, most)

@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.billzone.v0001 import labels
 from deterministic_parser.schemas.invoice.billzone.v0001.comment import read_comment
+from deterministic_parser.schemas.invoice.billzone.v0001.doubts import warn_about_quantity
 from deterministic_parser.schemas.invoice.billzone.v0001.parsing import (
     parse_amount,
     parse_number,
@@ -102,6 +103,8 @@ def _read_item(reader: Reader, item: Item) -> None:
     fields = reader.document.data.add_row("items")
     fields.read("name", *row.names)
     fields.read(QUANTITY, cells[QUANTITY], convert=parse_number)
+    if not item.numbers.unit_price:
+        warn_about_quantity(reader.document, cells[QUANTITY])
     fields.read(UNIT, cells[UNIT])
     fields.read(UNIT_PRICE, cells[UNIT_PRICE], convert=parse_number)
     _read_percentage(fields, "vat", cells[RATE], item.numbers.rate)

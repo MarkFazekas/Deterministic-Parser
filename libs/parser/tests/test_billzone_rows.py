@@ -1,5 +1,7 @@
 """Tests of the items, the comment and the pages of billzone."""
 
+from dataclasses import replace
+
 import pytest
 from billzone import (
     FOREIGN_WORDS,
@@ -31,7 +33,7 @@ COMMENTS = (
     ("One.",),
     ("One.", "Two."),
     ("One.", "", "Two."),
-    ("Period: 7 - 17", "VAT is paid"),
+    ("Period: 7 - 17", "See you soon"),
 )
 LONG_NAME = ("Garden gnome with a red hat, a lantern in its left hand and a", "fishing rod")
 
@@ -179,3 +181,28 @@ def test_document_without_items_is_read() -> None:
     assert fields["total"] == "0"
     assert fields["items"] == fields["vat_rates"] == []
     assert not list_warnings(changed)
+
+
+@pytest.mark.parametrize("step", [5.9, 6, 6.7, 7.5, 8.2])
+def test_name_can_have_any_step_of_the_browser(step: float) -> None:
+    invoice = replace(vary_row(name=LONG_NAME), name_step=step)
+    items = read_fields(invoice)["items"]
+
+    assert items[0]["name"] == "\n".join(LONG_NAME)
+
+
+@pytest.mark.parametrize("distance", [21.9, 23, 24.1, 24.5])
+def test_comment_can_have_any_distance_of_the_browser(distance: float) -> None:
+    fields = read_fields(vary(comment=("One.",), comment_distance=distance))
+
+    assert fields["comment"] == "One."
+
+
+@pytest.mark.parametrize("step", [5, 9.2])
+def test_name_line_at_another_distance_is_a_leftover(step: float) -> None:
+    assert list_leftovers(replace(vary_row(name=LONG_NAME), name_step=step))
+
+
+@pytest.mark.parametrize("distance", [21.5, 25, 36])
+def test_comment_at_another_distance_is_a_leftover(distance: float) -> None:
+    assert "One." in list_leftovers(vary(comment=("One.",), comment_distance=distance))

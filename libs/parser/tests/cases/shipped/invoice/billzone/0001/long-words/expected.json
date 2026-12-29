@@ -380,5 +380,13 @@
       "text": "0000000000000000000000000000000000000000000000000000000000000000000000;",
       "page": 1
     }
+  ],
+  "warnings": [
+    {
+      "code": "unusual_number",
+      "message": "\"000000000000000000000000000000000000000000000000000000000000\" does not have the usual form of a number of a company, so check that nothing touches it.",
+      "page": 1,
+      "text": "000000000000000000000000000000000000000000000000000000000000"
+    }
   ]
 }

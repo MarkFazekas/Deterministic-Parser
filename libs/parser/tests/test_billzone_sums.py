@@ -24,25 +24,27 @@ def test_sums_without_a_rounding_have_no_warning() -> None:
     assert not list_warnings(changed)
 
 
-def test_rounding_is_one_warning_with_the_numbers() -> None:
-    message = (
-        "The net amounts of the items with the VAT rate 5% add up to 436.5, but their sum is 437. "
-        "The VAT amounts of the items with the VAT rate 5% add up to 21.83, but their sum is 22. "
-        "The gross amounts of the items with the VAT rate 5% add up to 458.33, but their sum is 459."
-    )
+def test_rounded_sums_of_a_rate_have_no_warning() -> None:
+    # The items add up to 436.50, 21.83 and 458.33, and the page shows 437, 22 and 459.
+    assert not list_warnings(PLAIN)
 
-    assert list_messages(PLAIN) == [message]
+
+def test_mistake_names_both_numbers() -> None:
+    changed = vary(rates=(FIRST_RATE, change(SECOND_RATE, 1, "438")))
+
+    message = "The net amounts of the items with the VAT rate 5% add up to 436.5, but their sum is 438."
+    assert message in list_messages(changed)
 
 
 @pytest.mark.parametrize(
     ("rate", "warnings"),
     [
         # The exact amounts are 10.40, 2.08 and 12.48.
-        (("20%", "10", "2", "12"), [ROUNDING]),
-        (("20%", "11", "2", "13"), [MISTAKE, ROUNDING]),
-        (("20%", "10", "3", "13"), [MISTAKE, ROUNDING]),
-        (("20%", "10", "2", "13"), [MISTAKE, ROUNDING]),
-        (("20%", "10", "2", "11"), [MISTAKE, ROUNDING]),
+        (("20%", "10", "2", "12"), []),
+        (("20%", "11", "2", "13"), [MISTAKE]),
+        (("20%", "10", "3", "13"), [MISTAKE]),
+        (("20%", "10", "2", "13"), [MISTAKE]),
+        (("20%", "10", "2", "11"), [MISTAKE]),
     ],
 )
 def test_one_more_than_a_rounding_is_a_mistake(rate: tuple[str, ...], warnings: list[str]) -> None:
@@ -56,7 +58,8 @@ def test_gross_sum_can_come_from_either_amount(gross: str) -> None:
     numbers = ("1", "pcs", "10.42", "10.42", "20%", "2.08", "12.50")
     changed = make_single(numbers, ("20%", "10", "2", gross))
 
-    assert list_warnings(changed) == [ROUNDING]
+    # The first is that of the sums, and the second that of the exact amounts.
+    assert list_warnings(changed) == {"12": [], "13": [ROUNDING]}[gross]
 
 
 def test_sums_with_decimals_are_not_rounded() -> None:

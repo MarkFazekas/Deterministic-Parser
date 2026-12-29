@@ -126,6 +126,10 @@ class MadeInvoice:
     sums: Lines = ("3,177", "570", "3,747")
     total: str = "3,747 HUF"
     currency: str = "HUF"
+    # From one baseline to the next. The browser rounds both, so they differ from document to document.
+    name_step: float = 6.7
+    # From the top of the last name to that of the comment.
+    comment_distance: float = 22.3
     # How far long amounts move the columns beside the names to the left.
     shift: float = 0
     # How much further down than usual the sums start.
@@ -282,7 +286,8 @@ def _write_table(pages: _Pages) -> None:
         else:
             # The place of the sums at the top of a page is measured from here.
             pages.baseline = 13.5
-    distance = 23
+    # The letters of the comment are larger, so its baseline is lower.
+    distance = pages.invoice.comment_distance + 0.7
     for line in pages.invoice.comment:
         pages.baseline += distance
         pages.write(21.5, pages.baseline, line)
@@ -299,7 +304,7 @@ def _write_row(pages: _Pages, row: MadeRow) -> None:
     for line in row.name:
         pages.write(21.7, baseline, line, TABLE)
         pages.baseline = baseline
-        baseline += 6.7
+        baseline += pages.invoice.name_step
 
 
 def _write_sums(pages: _Pages) -> None:

@@ -17,7 +17,6 @@ from billzone import (
 from made_billzone import FOREIGN, PAGE_BREAK, STAKE, TABLE, WORDS, MadeInvoice, Words
 
 UNKNOWN = "unknown_second_wordings"
-ROUNDING = "rounding_difference"
 IN_FOREIGN = vary(words=FOREIGN_WORDS)
 NAMES = tuple(WORDS)
 
@@ -135,5 +134,14 @@ def test_text_behind_the_title_is_a_leftover(size: float, text: str) -> None:
     list_leftovers(vary(extra=((1, 157, 62, text, size),)))
 
 
-def test_plain_document_has_only_the_rounding() -> None:
-    assert list_warnings(PLAIN) == [ROUNDING]
+def test_plain_document_has_no_warning() -> None:
+    assert not list_warnings(PLAIN)
+
+
+@pytest.mark.parametrize(
+    "word", ["forma", "offer", "quotation", "receipt", "settled", "withdrawn", "expired", "amended"]
+)
+def test_word_about_the_state_is_a_leftover(word: str) -> None:
+    second = f"Mock {word}"
+
+    assert has_leftover(replace_second("title", second, FOREIGN_WORDS), second)
