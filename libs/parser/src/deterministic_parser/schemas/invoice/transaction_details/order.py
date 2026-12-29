@@ -54,11 +54,13 @@ def read_order(sheet: Sheet, section: Section, currency: Currency) -> Order:
     table = cells.find_table(sheet.document, section.lines, labels.ORDER_COLUMNS)
     if table is None:
         return Order([], None)
-    sheet.document.label(section.heading, labels.ORDER)
     edges = _find_edges(table.header)
     reader = _OrderReader(sheet, edges, currency)
     pages = [[_split(edges, line) for line in page] for page in table.pages]
     total = reader.read_total(pages[-1])
+    # Without it, some items can be missing, such as those of a lost page.
+    if total is not None:
+        sheet.document.label(section.heading, labels.ORDER)
     rows = map(reader.read_rows, pages)
     return Order([row for page in rows for row in page], total)
 

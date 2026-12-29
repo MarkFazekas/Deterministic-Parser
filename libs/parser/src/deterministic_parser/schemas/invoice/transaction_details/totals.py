@@ -1,6 +1,7 @@
 """Reads the details of the amount, in which a row can be missing."""
 
 import re
+from functools import partial
 from itertools import pairwise
 from types import MappingProxyType
 from typing import TYPE_CHECKING
@@ -23,8 +24,8 @@ if TYPE_CHECKING:
 SERVICE = "service_amount"
 FEE = "transaction_fee"
 NET = "net_amount"
-# The name of the payment provider stands in front of it.
-FEE_LABEL = r"(?:^|(?<=\s))Transaction Fee$"
+# The name of the payment provider stands in front of it, which has only letters and a few signs.
+FEE_LABEL = re.compile(r"(?:[^\W\d_](?:[^\W\d_]|[ .&'-])*\s)?Transaction Fee")
 ROWS: Mapping[Label, str] = MappingProxyType(
     {
         labels.PURCHASE_TOTAL: "purchase_total",
@@ -99,7 +100,7 @@ class Totals:
         is_label = cells.is_cell(self._frame, [label], edges.left)
         if len(amounts) != 1 or not is_label:
             return
-        name = self._find_name(label.text)
+        name = self._find_name(label)
         parse = self._parse_others.get(name, self._parse_paid)
         amount = parse(amounts[0].text)
         is_amount = cells.is_amount(self._frame, amounts[0], edges.right)
@@ -114,15 +115,16 @@ class Totals:
         self._document.data.read(name, amounts[0], convert=parse)
         self.amounts[name] = amount
 
-    def _find_name(self, label: str) -> str:
+    def _find_name(self, label: Text) -> str:
         """Returns the field of a row, or nothing for an unknown one."""
         for row, name in ROWS.items():
-            if row.is_known(label):
+            if row.is_known(label.text):
                 return name
-        if re.search(FEE_LABEL, label) and not labels.tells_of_return(label):
+        if _is_fee(label):
             return FEE
-        is_service = bool(self._service) and squash(label) == self._service
-        return SERVICE if is_service else ""
+        if self._service and squash(label.text) == self._service:
+            return SERVICE
+        return ""
 
     def _can_follow(self, name: str) -> bool:
         """Tells whether a row is known and can stand below those that are read already."""
@@ -135,3 +137,12 @@ class Totals:
         for label in ROWS:
             if label.is_known(text.text):
                 self._document.label(text, label)
+
+
+def _is_fee(label: Text) -> bool:
+    """Tells whether a row is the fee, and has nothing but a name in front of it."""
+    text = label.text
+    if FEE_LABEL.fullmatch(text) is None or labels.tells_of_return(text):
+        return False
+    has_known = partial(label.find_words, any_case=True)
+    return not any(map(has_known, labels.LABELS))

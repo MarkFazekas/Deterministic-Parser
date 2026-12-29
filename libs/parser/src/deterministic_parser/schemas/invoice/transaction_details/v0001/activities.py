@@ -124,10 +124,11 @@ class _ActivityReader:
             cells.is_cell(frame, kind, edges.kind),
             cells.is_cell(frame, details, edges.details) or not details,
         ]
-        is_clear = not any(map(_has_other_meaning, (*kind, *details)))
+        is_clear = not any(map(_has_other_meaning, (kind, details)))
         is_date = parse_short_date(middle.day.text) is not None
         return is_date and is_clear and all(are_columns) and blocks.are_full(frame, kind, width)
 
 
-def _has_other_meaning(line: Text) -> bool:
-    return has_label(line) or labels.tells_of_return(line.text)
+def _has_other_meaning(lines: Lines) -> bool:
+    text = "\n".join(line.text for line in lines)
+    return any(map(has_label, lines)) or labels.tells_of_return(text)

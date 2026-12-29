@@ -34,8 +34,8 @@ OTHER_VALUES = (
     re.compile(r"(?i).*(?:@|://|\bwww[.]).*"),
 )
 WORDS = re.compile("[^0-9:$€£¥]+")
-# The page says "Completed" for a payment that went through.
-STATUS = re.compile(rf"Completed(?:{WORDS.pattern})?")
+# The page says so for a payment that went through. Every other wording could mean that it did not.
+COMPLETED = "Completed"
 
 
 class _Usual(NamedTuple):
@@ -108,25 +108,22 @@ def _is_code(pattern: re.Pattern[str], text: str) -> bool:
     return pattern.fullmatch(text) is not None and not _is_other_value(text)
 
 
-def _is_words(pattern: re.Pattern[str], text: str) -> bool:
-    is_other = _is_other_value(text) or labels.tells_of_return(text)
-    return pattern.fullmatch(text) is not None and not is_other
+def _is_words(text: str) -> bool:
+    return WORDS.fullmatch(text) is not None and not _is_other_value(text)
 
 
 def _is_other_value(text: str) -> bool:
     return any(other.fullmatch(text) for other in OTHER_VALUES)
 
 
-_is_status = partial(_is_words, STATUS)
-STATUS_VALUE = _Usual("transaction_status", _is_status, is_word=False)
 SINGLE_VALUES: Mapping[Label, _Usual] = MappingProxyType(
     {
-        labels.TYPE: _Usual("transaction_type", partial(_is_words, WORDS), is_word=False),
+        labels.TYPE: _Usual("transaction_type", _is_words, is_word=False),
         labels.TRANSACTION_ID: _Usual("transaction_id", partial(_is_code, TRANSACTION_ID), is_word=True),
-        labels.STATUS: STATUS_VALUE,
+        labels.STATUS: _Usual("transaction_status", COMPLETED.__eq__, is_word=False),
         labels.INVOICE_ID: _Usual("invoice_number", partial(_is_code, INVOICE_ID), is_word=True),
         labels.AGREEMENT_ID: _Usual("billing_agreement_id", partial(_is_code, AGREEMENT_ID), is_word=True),
-        labels.REASON: _Usual("reason", partial(_is_words, WORDS), is_word=False),
+        labels.REASON: _Usual("reason", _is_words, is_word=False),
     },
 )
 
@@ -142,6 +139,9 @@ def _read_value(sheet: Sheet, field: Field, role: Label) -> None:
     are_full = blocks.are_broken if usual.is_word else blocks.are_full
     is_text = are_full(sheet.frame, field.lines, field.width)
     if not is_text or any(map(_has_any_label, field.lines)):
+        return
+    lines = "\n".join(line.text for line in field.lines)
+    if not usual.is_word and labels.tells_of_return(lines):
         return
     sheet.document.label(field.wording, field.label)
     sheet.document.data.read(usual.name, *field.lines)

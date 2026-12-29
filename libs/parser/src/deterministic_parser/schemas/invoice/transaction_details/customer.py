@@ -20,7 +20,8 @@ TO_STATUS = (9.5, 12.8)
 FIRST_HELP_LINE = (11.2, 14.5)
 # The label and the name.
 LEAST_LINES = 2
-VERIFIED = re.compile("(?:[A-Z][A-Za-z-]* - )?(?:Unverified|Verified)")
+# Such as "Non-US - Verified". Another word in front of it could turn the meaning around.
+VERIFIED = re.compile("(?:(?:Non-)?[A-Z]{2} - )?(?:Unverified|Verified)")
 
 
 class _Next(NamedTuple):

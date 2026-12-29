@@ -76,6 +76,8 @@ def test_every_combination_of_optional_parts(missing: tuple[str, ...]) -> None:
     empty = [field for name in missing for field in EMPTY_FIELDS[name]]
 
     assert read_fields(made) == without(*empty)
+    # The page has a total of the purchase in any case.
+    assert bool(list_warnings(made)) == ("items" in missing)
 
 
 @pytest.mark.parametrize("missing", FIELD_COMBINATIONS, ids=" ".join)

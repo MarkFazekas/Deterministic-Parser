@@ -7,6 +7,7 @@ from deterministic_parser.schemas.free_text import read_free_text
 from deterministic_parser.schemas.invoice.transaction_details import blocks, labels
 
 if TYPE_CHECKING:
+    from deterministic_parser.schema import Text
     from deterministic_parser.schemas.invoice.transaction_details.parts import Section, Sheet
 
 # What the payment provider says about the address, below its last line.
@@ -26,11 +27,17 @@ def read_address(sheet: Sheet, section: Section) -> None:
     states = []
     if lines[-1].text in ADDRESS_STATES:
         states.append(lines.pop())
-    if not lines or any(line.search(STATE_WORD) for line in lines):
+    if not lines or any(map(_has_state, lines)):
         return
     if read_free_text(sheet.document, "billing_address", lines, clear=labels.CLEAR_LABELS):
         sheet.document.label(section.heading, labels.BILLING_ADDRESS)
         sheet.document.data.read("billing_address_status", *states)
+
+
+def _has_state(line: Text) -> bool:
+    """Tells whether a line of the address says something about it or about the payment."""
+    is_state = labels.STATE.fullmatch(line.text) is not None
+    return is_state or line.search(STATE_WORD) is not None
 
 
 def read_tracking(sheet: Sheet, section: Section) -> None:

@@ -86,6 +86,9 @@ def _check_order(amounts: Amounts) -> Iterator[str]:
     for number, item in enumerate(order.rows, start=1):
         if not is_product(item):
             yield f"The subtotal of item {number} is not its price times its quantity."
+    purchase = amounts.details.get("purchase_total", ZERO)
+    if order == NO_ORDER and purchase:
+        yield "The page has a total of the purchase but no items."
     if order.total is None:
         return
     if sum((row.subtotal for row in order.rows), ZERO) != order.total:

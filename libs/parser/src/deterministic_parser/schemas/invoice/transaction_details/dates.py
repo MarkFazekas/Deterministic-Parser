@@ -6,7 +6,8 @@ from datetime import date, time
 from deterministic_parser.schemas.dates import MONTHS, make_date
 
 MONTH = "|".join(MONTHS)
-# A line can end inside the date and inside the time. The page prints the whole name of the month beside the time, and its first three letters in the activity.
+# A line can end inside the date and inside the time. The page prints the whole name of the month beside the time, and
+# its first three letters in the activity.
 FULL_DATE = re.compile(rf"(?P<day>[0-9]{{2}})\s(?P<month>{MONTH})\s(?P<year>[0-9]{{4}})")
 SHORT_DATE = re.compile("(?P<day>[0-9]{2}) (?P<month>[A-Z][a-z]{2}) (?P<year>[0-9]{4})")
 TIME = re.compile(r"(?P<hour>[1-9]|1[0-2]):(?P<minute>[0-5][0-9]):(?P<second>[0-5][0-9])\s(?P<half>[AP])M")
