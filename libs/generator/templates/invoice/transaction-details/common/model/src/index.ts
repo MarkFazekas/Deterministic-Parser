@@ -1,4 +1,4 @@
-export { type AmountRow, presentAmounts, type PrintedAmounts } from './lib/amounts';
+export { type AmountRow, presentAmounts } from './lib/amounts';
 export { calculateAmounts } from './lib/calculation';
 export { type CurrencyCode, currencyCodes, formatMoney, formatPlainMoney } from './lib/currency';
 export { formatShortDate } from './lib/format';
