@@ -51,8 +51,7 @@
       "description": "Price cut for a scratch on the roof",
       "quantity": "1",
       "unitPrice": "-1470",
-      "vatRate": "20",
-      "warranty": ""
+      "vatRate": "20"
     }
   ],
   "paymentNote": "Settled at the counter.",

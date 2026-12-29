@@ -456,7 +456,6 @@ h2 {
 /* The blocks of the products have less width than the table. */
 .products {
   width: 564.1pt;
-  min-height: 14.9pt;
   margin-top: 15.5pt;
 }
 
@@ -492,6 +491,11 @@ h3 {
   padding: 0 10pt 0 1.5pt;
   margin-top: 43.35pt;
   line-height: 14.2pt;
+}
+
+/* Without the blocks of the products, some of their space stays, but never on a page of its own. */
+.items + .notes {
+  margin-top: 73.75pt;
 }
 
 .offers {
@@ -543,6 +547,10 @@ h3 {
   width: 209.8pt;
   margin-top: 95.2pt;
   border-top: 0.75pt dashed #000;
+}
+
+.items + .signature {
+  margin-top: 125.6pt;
 }
 
 .signature p {

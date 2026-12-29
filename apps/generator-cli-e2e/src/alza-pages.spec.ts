@@ -11,7 +11,7 @@ const template = {
 };
 
 const blocks =
-  /^Code Description Qty\. Unit price Excl\. VAT VAT VAT% Price Warr\. \(m\)$|^Item (\d+) starts 2 .*\nsecond line\nthird line\nItem \1 ends$|^Total: \d[^]*?\nSettled at the counter\.$/gm;
+  /^Code Description Qty\. Unit price Excl\. VAT VAT VAT% Price Warr\. \(m\)$|^Item (\d+) starts\nsecond line\nthird line\nItem \1 ends\n2 10,00 20,00 .*$|^Total: \d[^]*?\nSettled at the counter\.$/gm;
 
 // The first page holds fewer than 14 of these items, so every block meets the end of a page.
 for (const firstCount of [1, 8]) {
@@ -33,7 +33,7 @@ for (const firstCount of [1, 8]) {
 }
 
 test('offers and terms that do not fit below the rest start a new page', async ({}, testInfo) => {
-  const offers = Array.from({ length: 14 }, (_, index) => ({ service: `visit ${String(index + 1)}` }));
+  const offers = Array.from({ length: 24 }, (_, index) => ({ service: `visit ${String(index + 1)}` }));
   const terms = Array.from({ length: 50 }, (_, index) => `Rule ${String(index + 1)}.`).join('\n');
   const document = { ...template, items: makeItems(3).map(() => ({ unitPrice: '10' })), note: 'x', offers, terms };
   const [first = '', second = '', third = '', ...others] = await renderPages(document, testInfo.outputPath('offers'));
@@ -41,7 +41,7 @@ test('offers and terms that do not fit below the rest start a new page', async (
   expect(others).toEqual([]);
   expect(first).toContain('Settled at the counter.');
   expect(first).not.toContain('Services that you forgot to buy');
-  expect(second.match(/- visit \d+/g)).toHaveLength(14);
+  expect(second.match(/- visit \d+/g)).toHaveLength(24);
   expect(second).not.toContain('Rule');
   expect(third.match(/Rule \d+\./g)).toHaveLength(50);
 });

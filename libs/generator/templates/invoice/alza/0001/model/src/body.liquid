@@ -140,6 +140,7 @@
               </tr>
             </tbody>
           </table>
+          {%- if erasureCodes.size > 0 or productIdentifiers.size > 0 %}
           <div class="products">
             {%- if erasureCodes.size > 0 %}
             <div class="product">
@@ -158,6 +159,7 @@
             </div>
             {%- endif %}
           </div>
+          {%- endif %}
           {%- if note != blank or legalNote != blank %}
           <div class="notes">
             {%- if note != blank %}

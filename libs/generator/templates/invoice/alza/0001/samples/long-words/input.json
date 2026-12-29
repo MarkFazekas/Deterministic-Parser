@@ -46,8 +46,7 @@
       "description": "Price cut",
       "quantity": "1",
       "unitPrice": "-876543215.55",
-      "vatRate": "12.125",
-      "warranty": ""
+      "vatRate": "12.125"
     }
   ],
   "paymentNote": "LarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPineLarchPine",
