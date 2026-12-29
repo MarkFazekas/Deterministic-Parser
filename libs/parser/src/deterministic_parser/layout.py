@@ -14,7 +14,8 @@ if TYPE_CHECKING:
 
 # In units of the font size.
 SAME_LINE = 0.4
-WORD_GAP = 0.15
+# Letters that are spaced out inside a word are up to 0.138 apart in real documents, and words can be only 0.141 apart.
+WORD_GAP = 0.14
 # A wider gap is one between two texts; three spaces are narrower.
 CELL_GAP = 1.0
 SAME_HEIGHT = 0.1
