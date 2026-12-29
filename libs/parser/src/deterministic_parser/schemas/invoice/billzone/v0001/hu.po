@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "title of an invoice, second wording"
+msgid "/ e-Invoice"
+msgstr "/ e-Számla"
+
+msgctxt "issuer, second wording"
+msgid "/ Seller"
+msgstr "/ Kiállító"
+
+msgctxt "payment information, second wording"
+msgid "/ Details of payment"
+msgstr "/ Fizetési információk"
+
+msgctxt "customer, second wording"
+msgid "/ Buyer"
+msgstr "/ Vevő"
+
+msgctxt "tax number of the customer, second wording"
+msgid "/ Tax number / Group number"
+msgstr "/ Adószám / Csoportazonosító"
+
+msgctxt "EU VAT number of the customer, second wording"
+msgid "/ Community tax ID"
+msgstr "/ Közösségi adószám"
+
+msgctxt "code of the customer, second wording"
+msgid "/ Buyer code"
+msgstr "/ Vevőszám"
+
+msgctxt "invoice number, second wording"
+msgid "/ Document no."
+msgstr "/ Számlaszám"
+
+msgctxt "invoice date, second wording"
+msgid "/ Issued on"
+msgstr "/ Számla kelte"
+
+msgctxt "delivery date, second wording"
+msgid "/ Date of fulfilment"
+msgstr "/ Teljesítés időpontja"
+
+msgctxt "due date, second wording"
+msgid "/ Payment deadline"
+msgstr "/ Fizetési határidő"
+
+msgctxt "description, second wording"
+msgid "Item name"
+msgstr "Megnevezés"
+
+msgctxt "quantity, second wording"
+msgid "How many"
+msgstr "Mennyiség"
+
+msgctxt "unit, second wording"
+msgid "Quantity unit"
+msgstr "Menny. egység"
+
+msgctxt "unit price, second wording"
+msgid "Net unit price"
+msgstr "Nettó egységár"
+
+msgctxt "net amount, second wording"
+msgid "Net value"
+msgstr "Nettó érték"
+
+msgctxt "VAT of an item, second wording"
+msgid "Tax"
+msgstr "ÁFA"
+
+msgctxt "VAT amount, second wording"
+msgid "Tax value"
+msgstr "ÁFA érték"
+
+msgctxt "gross amount, second wording"
+msgid "Gross value"
+msgstr "Bruttó érték"
+
+msgctxt "VAT rate, second wording"
+msgid "Tax rate"
+msgstr "ÁFA kulcs"
+
+msgctxt "VAT basis, second wording"
+msgid "Tax basis"
+msgstr "Adóalap"
+
+msgctxt "gross amount of a rate, second wording"
+msgid "Invoice value"
+msgstr "Számla érték"
+
+msgctxt "sums, second wording"
+msgid "/ Altogether"
+msgstr "/ Összesen"
+
+msgctxt "total, second wording"
+msgid "/ Final amount payable"
+msgstr "/ Fizetendő végösszeg"
+
+msgctxt "service provider, second wording"
+msgid "/ Contractor"
+msgstr "/ Szolgáltató"

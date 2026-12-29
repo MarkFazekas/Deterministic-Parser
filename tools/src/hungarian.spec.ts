@@ -9,6 +9,9 @@ const smallU = '\u{171}';
 const largeU = '\u{170}';
 // Not a word of any language.
 const made = `x${smallO}x`;
+const escaped = [String.raw`\u0151`, String.raw`\u{151}`, String.raw`\u{0151}`, '&#337;', '&#x151;', '&#x0151;'].map(
+  (letter) => `x${letter}x`,
+);
 
 describe('check-hungarian', () => {
   let folder = '';
@@ -33,7 +36,7 @@ describe('check-hungarian', () => {
     rmSync(folder, { recursive: true });
   });
 
-  it.each([made, made.toUpperCase(), made.normalize('NFD'), `x${smallU}`, `${largeU}x`])(
+  it.each([made, made.toUpperCase(), made.normalize('NFD'), `x${smallU}`, `${largeU}x`, ...escaped])(
     'names the line with %s',
     async (word) => {
       const messages = await check('notes.md', `First\nA ${word} line\n`);
@@ -52,6 +55,7 @@ describe('check-hungarian', () => {
     ['hu.po', made],
     ['letters.ts', `the letters ${smallO} and "${smallU}", and other accents as in café`],
     ['picture.png', made],
+    ['outlines.json', String.raw`"\u0151": "abc", "\u00e9x", &#233;x`],
   ])('accepts %s', async (name, text) => {
     await expect(check(name, text)).resolves.toStrictEqual([]);
     expect(process.exitCode).toBeUndefined();

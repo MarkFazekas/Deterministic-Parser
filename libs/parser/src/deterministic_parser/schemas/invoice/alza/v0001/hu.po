@@ -1,0 +1,236 @@
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "title of an invoice"
+msgid "Invoice"
+msgstr "Számla"
+
+msgctxt "title of a credit note"
+msgid "Credit note"
+msgstr "Jóváírási dokumentum"
+
+msgctxt "other uses of the document"
+msgid "Warranty card and receipt"
+msgstr "Jótállási jegy és bizonylat"
+
+msgctxt "seller"
+msgid "Seller:"
+msgstr "Eladó:"
+
+msgctxt "registration number of the seller"
+msgid "Reg. no.:"
+msgstr "Reg. szám:"
+
+msgctxt "tax number of the seller"
+msgid "Tax no.:"
+msgstr "Adó szám:"
+
+msgctxt "VAT number of the seller"
+msgid "Community VAT no.:"
+msgstr "Közösségi adószám:"
+
+msgctxt "website"
+msgid "Web:"
+msgstr "Web:"
+
+msgctxt "contact"
+msgid "Contact:"
+msgstr "Kapcsolat:"
+
+msgctxt "phone of the seller"
+msgid "Phone:"
+msgstr "Telefonszám:"
+
+msgctxt "kind of the document"
+msgid "VAT invoice:"
+msgstr "ÁFÁ-s számla:"
+
+msgctxt "date of issue"
+msgid "Date of issue:"
+msgstr "Kiállítás dátuma:"
+
+msgctxt "date of supply"
+msgid "Transaction:"
+msgstr "Tranzakció:"
+
+msgctxt "due date"
+msgid "Payment due:"
+msgstr "Fizetési határidő:"
+
+msgctxt "date of receipt"
+msgid "Goods received on"
+msgstr "Áru átvételének időpontja"
+
+msgctxt "payment method"
+msgid "Payment method:"
+msgstr "Fizetés módja:"
+
+msgctxt "heading of the bank account"
+msgid "Bank account:"
+msgstr "Bankszámla:"
+
+msgctxt "bank name"
+msgid "Bank:"
+msgstr "Bank:"
+
+msgctxt "IBAN"
+msgid "IBAN:"
+msgstr "IBAN:"
+
+msgctxt "currency of the bank account"
+msgid "Currency:"
+msgstr "Pénznem:"
+
+msgctxt "BIC"
+msgid "BIC/SWIFT code:"
+msgstr "BIC/SWIFT kód:"
+
+msgctxt "account number"
+msgid "Account number:"
+msgstr "Bankszámlaszám:"
+
+msgctxt "number of the original invoice"
+msgid "Invoice:"
+msgstr "Számla:"
+
+msgctxt "date of the original invoice"
+msgid "Original invoice date:"
+msgstr "Eredeti számla dátuma:"
+
+msgctxt "reference number"
+msgid "Reference no.:"
+msgstr "Hivatkozási szám:"
+
+msgctxt "buyer"
+msgid "Customer:"
+msgstr "Vásárló:"
+
+msgctxt "registration number of the buyer"
+msgid "Reg. no.:"
+msgstr "Reg. szám:"
+
+msgctxt "tax number of the buyer"
+msgid "Tax no.:"
+msgstr "Adó szám:"
+
+msgctxt "VAT number of the buyer"
+msgid "VAT reg. no.:"
+msgstr "ÁFA reg. szám:"
+
+msgctxt "e-mail"
+msgid "E-mail:"
+msgstr "E-mail:"
+
+msgctxt "phone"
+msgid "Phone:"
+msgstr "Telefonszám:"
+
+msgctxt "code"
+msgid "Code"
+msgstr "Kód"
+
+msgctxt "description"
+msgid "Description"
+msgstr "Leírás"
+
+msgctxt "quantity"
+msgid "Qty."
+msgstr "Db"
+
+msgctxt "unit price"
+msgid "Unit price"
+msgstr "Darabár"
+
+msgctxt "net price"
+msgid "Excl. VAT"
+msgstr "ÁFA nélkül"
+
+msgctxt "VAT"
+msgid "VAT"
+msgstr "ÁFA"
+
+msgctxt "VAT rate"
+msgid "VAT%"
+msgstr "ÁFA%"
+
+msgctxt "gross price"
+msgid "Price"
+msgstr "Ár"
+
+msgctxt "warranty"
+msgid "Warr. (m)"
+msgstr "Jótállás (h)"
+
+msgctxt "sum of the items"
+msgid "Total:"
+msgstr "Végösszeg:"
+
+msgctxt "rounding"
+msgid "Rounding:"
+msgstr "Kerekítés:"
+
+msgctxt "amount to pay"
+msgid "Total:"
+msgstr "Végösszeg:"
+
+msgctxt "heading of the VAT summary"
+msgid "VAT summary:"
+msgstr "ÁFA összefoglaló:"
+
+msgctxt "rate in the VAT summary"
+msgid "VAT rate"
+msgstr "Adókulcs"
+
+msgctxt "tax base in the VAT summary"
+msgid "Tax base"
+msgstr "Adóalap"
+
+msgctxt "VAT in the VAT summary"
+msgid "VAT"
+msgstr "ÁFA"
+
+msgctxt "heading of the erasure codes"
+msgid "Erasure code(s):"
+msgstr "Adattörlő kód(ok):"
+
+msgctxt "heading of the product identifiers"
+msgid "Product identifier:"
+msgstr "Termékazonosító:"
+
+msgctxt "signature of the customer"
+msgid "Customer signature"
+msgstr "Vásárló aláírása"
+
+msgctxt "offered service"
+msgid "Type of service:"
+msgstr "Szolgáltatás típusa:"
+
+msgctxt "last day of an offer"
+msgid "Available until"
+msgstr "Megvásárolható"
+
+msgctxt "security mark"
+msgid "Security mark"
+msgstr "Védjel"
+
+msgctxt "page number"
+msgid "page"
+msgstr "oldal"
+
+msgctxt "word behind the page number"
+msgid "of"
+msgstr "az"
+
+msgctxt "number of pages"
+msgid "total:"
+msgstr "total:"
+
+msgctxt "printing program"
+msgid "Printed by:"
+msgstr "Nyomtatás:"
+
+msgctxt "sentence about the payment"
+msgid "First of two parts."
+msgstr "Kártyával fizetve."
