@@ -4,9 +4,10 @@ Each column has its place, also if another one is empty. In an unknown language 
 four are there.
 """
 
+from functools import partial
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.billingo.entries import Entry, Field, parse_date, read_entries
+from deterministic_parser.schemas.invoice.billingo.entries import Entry, Field, parse_date, parse_words, read_entries
 from deterministic_parser.schemas.invoice.billingo.geometry import (
     are_different,
     follows,
@@ -18,7 +19,6 @@ from deterministic_parser.schemas.invoice.billingo.geometry import (
 from deterministic_parser.schemas.invoice.billingo.titles import CONTRADICTION
 from deterministic_parser.schemas.invoice.billingo.v0003 import labels
 from deterministic_parser.schemas.invoice.billingo.v0003.frame import LINE, TINY, USUAL
-from deterministic_parser.schemas.invoice.billingo.v0003.parties import PARSE_WORDS
 from deterministic_parser.schemas.invoice.billingo.v0003.title import PROFORMA
 
 if TYPE_CHECKING:
@@ -37,7 +37,7 @@ ISSUE_DATE = Field("issue_date", labels.ISSUE_DATE, parse_date)
 PROFORMA_DATE = Field("issue_date", labels.PROFORMA_DATE, parse_date)
 SUPPLY_DATE = Field("supply_date", labels.SUPPLY_DATE, parse_date)
 DUE_DATE = Field("due_date", labels.DUE_DATE, parse_date)
-METHOD = Field("payment_method", labels.PAYMENT_METHOD, PARSE_WORDS)
+METHOD = Field("payment_method", labels.PAYMENT_METHOD, partial(parse_words, labels.SEPARATE_LABELS))
 
 
 class Details(NamedTuple):

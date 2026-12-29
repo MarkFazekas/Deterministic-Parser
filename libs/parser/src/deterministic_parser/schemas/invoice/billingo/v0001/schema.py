@@ -21,7 +21,7 @@ from deterministic_parser.schemas.invoice.billingo.v0001.title import check_kind
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Document
-    from deterministic_parser.schemas.invoice.billingo.v0001.comment import Comment
+    from deterministic_parser.schemas.invoice.billingo.comment import Comment
     from deterministic_parser.schemas.invoice.billingo.v0001.table import Table
 
 

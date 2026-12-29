@@ -3,13 +3,17 @@
 The samples are in `cases`.
 """
 
-from typing import Any
+from dataclasses import replace
+from typing import TYPE_CHECKING, Any
 
 import pytest
 from billingo_blue import LANTERN, PLAIN, list_leftovers, list_warnings, read_complete, read_fields, vary
-from made_billingo_blue import CODE_ROW, PAGE_BREAK, MadeRow
+from made_billingo_blue import CODE_ROW, PAGE_BREAK
 
-NOTED = MadeRow(note=("Green", "With a glass door"))
+if TYPE_CHECKING:
+    from made_billingo import MadeRow
+
+NOTED = replace(LANTERN, note=("Green", "With a glass door"))
 TWO_PAGES = (LANTERN, PAGE_BREAK, CODE_ROW)
 ISSUE, SUPPLY, DUE, METHOD = PLAIN.details
 
@@ -162,7 +166,7 @@ def test_document_without_items_is_read() -> None:
     [
         TWO_PAGES,
         (NOTED, PAGE_BREAK, CODE_ROW),
-        (LANTERN, PAGE_BREAK, MadeRow(name="Wrapping\nand a bow", numbers=CODE_ROW.numbers)),
+        (LANTERN, PAGE_BREAK, replace(CODE_ROW, name="Wrapping\nand a bow")),
         # Only the totals are on the next page.
         (LANTERN, CODE_ROW, PAGE_BREAK),
     ],
@@ -219,7 +223,7 @@ def test_text_between_the_parts_is_a_leftover(left: float, top: float, size: flo
 
 
 def test_words_with_a_colon_are_usual_in_items() -> None:
-    row = MadeRow(name="Lantern: green", note=("Size: 7",))
+    row = replace(LANTERN, name="Lantern: green", note=("Size: 7",))
     changed = vary(rows=(row, CODE_ROW))
     first, _ = read_fields(changed)["items"]
 

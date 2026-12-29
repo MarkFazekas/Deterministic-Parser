@@ -4,12 +4,13 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import SchemaError
 from deterministic_parser.schemas.invoice.billingo.closing import split_rate
+from deterministic_parser.schemas.invoice.billingo.parties import Party, find_parties
 from deterministic_parser.schemas.invoice.billingo.v0002.check import find_headings
-from deterministic_parser.schemas.invoice.billingo.v0002.comment import Comment, find_comment
+from deterministic_parser.schemas.invoice.billingo.v0002.comment import find_comment
 from deterministic_parser.schemas.invoice.billingo.v0002.details import Detail, find_details, find_details_top
-from deterministic_parser.schemas.invoice.billingo.v0002.labels import ACCOUNT, WITHOUT_LANGUAGE
+from deterministic_parser.schemas.invoice.billingo.v0002.labels import PARTY_LABELS
 from deterministic_parser.schemas.invoice.billingo.v0002.pages import Page, split_page
-from deterministic_parser.schemas.invoice.billingo.v0002.parties import Party, find_parties
+from deterministic_parser.schemas.invoice.billingo.v0002.parties import measure_parties
 from deterministic_parser.schemas.invoice.billingo.v0002.rows import find_header
 from deterministic_parser.schemas.invoice.billingo.v0002.table import Table, find_table
 
@@ -17,7 +18,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
 
     from deterministic_parser.schema import Document, Text
-    from deterministic_parser.schemas.invoice.billingo.entries import RowStyle
+    from deterministic_parser.schemas.invoice.billingo.comment import Comment
 
 
 class Parts(NamedTuple):
@@ -34,9 +35,7 @@ class Parts(NamedTuple):
         """Lists every text that may be a label. The word beside the page number tells no language."""
         yield self.pages[0].title
         for party in (self.seller, self.buyer):
-            yield party.heading
-            yield from (*party.name, *party.address)
-            yield from (line for line in party.numbers if _tells_language(line, party.rows))
+            yield from party.list_texts(PARTY_LABELS)
         for detail in self.details:
             yield detail.entry.label
         if self.table:
@@ -63,7 +62,8 @@ def find_parts(document: Document) -> Parts:
         raise SchemaError(message)
     table = find_table(pages)
     block, details = _split_details(first.within(top=headings.bottom))
-    seller, buyer = find_parties(headings, block, pages[0].design)
+    style = measure_parties(pages[0].design)
+    seller, buyer = find_parties(headings, block, style)
     return Parts(
         pages=pages,
         seller=seller,
@@ -83,13 +83,3 @@ def _split_details(below: Text) -> tuple[Text, Sequence[Detail]]:
         return head, ()
     details = find_details(head.within(top=top))
     return head.within(bottom=top), details
-
-
-def _tells_language(line: Text, rows: RowStyle) -> bool:
-    """Tells whether a line can show that the language is known. Many languages have the word "bank" in their labels."""
-    label = rows.find_label(line)
-    if label is None:
-        return True
-    if any(known.is_known(label.text) for known in WITHOUT_LANGUAGE):
-        return False
-    return label.search(r"^BANK\s") is None or ACCOUNT.is_known(label.text)

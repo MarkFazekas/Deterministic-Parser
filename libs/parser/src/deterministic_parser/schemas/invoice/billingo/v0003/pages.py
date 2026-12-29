@@ -10,7 +10,7 @@ from deterministic_parser.schema import SchemaError
 from deterministic_parser.schemas.invoice.billingo.geometry import follows, is_block, is_near, is_text_from, is_text_to
 from deterministic_parser.schemas.invoice.billingo.v0003.check import is_title
 from deterministic_parser.schemas.invoice.billingo.v0003.frame import LEFT, TINY, TITLE_SIZE
-from deterministic_parser.schemas.invoice.billingo.v0003.labels import CLEAR_LABELS, PAGE
+from deterministic_parser.schemas.invoice.billingo.v0003.labels import CLEAR_IN_COMMENT, PAGE
 from deterministic_parser.schemas.text_flow import Body, TextFlow
 
 if TYPE_CHECKING:
@@ -151,4 +151,4 @@ def _read_page_number(reader: Reader, number: Text, pages: int) -> Text | None:
 
 
 def _has_label(line: Text) -> bool:
-    return any(line.find_words(label) for label in CLEAR_LABELS)
+    return any(line.find_words(label) for label in CLEAR_IN_COMMENT)

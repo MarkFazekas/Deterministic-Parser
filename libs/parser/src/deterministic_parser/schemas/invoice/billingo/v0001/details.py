@@ -4,6 +4,7 @@ The date of issue and that of the supply are at the left, the due date and the p
 unknown language the order tells them apart, if all four are there.
 """
 
+from functools import partial
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
@@ -11,6 +12,7 @@ from deterministic_parser.schemas.invoice.billingo.entries import (
     Field,
     name_by_wording,
     parse_date,
+    parse_words,
     read_entries,
     split_entries,
 )
@@ -18,7 +20,7 @@ from deterministic_parser.schemas.invoice.billingo.geometry import are_different
 from deterministic_parser.schemas.invoice.billingo.titles import CONTRADICTION
 from deterministic_parser.schemas.invoice.billingo.v0001 import labels
 from deterministic_parser.schemas.invoice.billingo.v0001.frame import LEFT, SECOND_LEFT
-from deterministic_parser.schemas.invoice.billingo.v0001.parties import BUYER_WIDTH, PARSE_WORDS, ROWS, SELLER_WIDTH
+from deterministic_parser.schemas.invoice.billingo.v0001.parties import BUYER_WIDTH, SELLER_WIDTH, STYLE
 from deterministic_parser.schemas.invoice.billingo.v0001.title import PROFORMA
 
 if TYPE_CHECKING:
@@ -38,7 +40,7 @@ ISSUE_DATE = Field("issue_date", labels.ISSUE_DATE, parse_date)
 PROFORMA_DATE = Field("issue_date", labels.PROFORMA_DATE, parse_date)
 SUPPLY_DATE = Field("supply_date", labels.SUPPLY_DATE, parse_date)
 DUE_DATE = Field("due_date", labels.DUE_DATE, parse_date)
-METHOD = Field("payment_method", labels.PAYMENT_METHOD, PARSE_WORDS)
+METHOD = Field("payment_method", labels.PAYMENT_METHOD, partial(parse_words, labels.SEPARATE_LABELS))
 
 
 class Details(NamedTuple):
@@ -106,7 +108,7 @@ def _warn_about_order(reader: Reader, details: Details) -> None:
 
 def _split_column(column: Text, left: float, width: float) -> Sequence[Entry]:
     lines = [line for line in column.lines if is_near(line.left, left)]
-    return split_entries(lines, ROWS, width)
+    return split_entries(lines, STYLE.rows, width)
 
 
 def _is_certain(details: Details) -> bool:

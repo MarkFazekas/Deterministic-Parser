@@ -27,6 +27,7 @@ INDEX = 41.4
 NAME = 61.8
 NOTE = 63
 STAMP = 47.6
+STAMP_SIZE = 10.2
 LARGE_RIGHT = 558.6
 LABEL_RIGHT = 413
 TOTALS_RIGHT = 558
@@ -115,9 +116,9 @@ class MadeInvoice:
         ("{registration}", "31-30-000031"),
         ("{eu_tax_number}", "EX30000031"),
         ("{account}", "30000031-31000003"),
-        ("{iban}", "EX31300000313100000300000031"),
+        ("{iban}", "EX33300000313100000300000031"),
         ("{bank}", "Made-up Bank"),
-        ("{swift}", "BANK3131"),
+        ("{swift}", "KITEEX31"),
     )
     buyer_name: Lines = ("Kim Placeholder",)
     buyer_address: Lines = ("Test Springs", "9 Made-up Road", "00039")
@@ -343,15 +344,15 @@ def _write_comment(pages: _Pages) -> None:
         middle = pages.top + 26.4
         pages.top += LINE
     if invoice.stamp:
-        pages.drawings[-1] += _draw_stamp(invoice.stamp, middle)
+        pages.drawings[-1] += draw_stamp(invoice.stamp, middle)
 
 
-def _draw_stamp(word: str, middle: float) -> bytes:
+def draw_stamp(word: str, middle: float) -> bytes:
     """Draws a slanted word around the middle of its height."""
     angle = radians(SLANT)
     across, up = cos(angle), sin(angle)
-    height = measure(word, USUAL) * up + USUAL * across
-    baseline = middle + height / 2 - 0.207 * USUAL
-    left = STAMP + ASCENT * USUAL * up
+    height = measure(word, STAMP_SIZE) * up + STAMP_SIZE * across
+    baseline = middle + height / 2 - 0.207 * STAMP_SIZE
+    left = STAMP + ASCENT * STAMP_SIZE * up
     place = (across, up, -up, across, left, PAGE_HEIGHT - baseline)
-    return b"BT /F1 %g Tf %g %g %g %g %g %g Tm (%b) Tj ET " % (USUAL, *place, word.encode("cp1252"))
+    return b"BT /F1 %g Tf %g %g %g %g %g %g Tm (%b) Tj ET " % (STAMP_SIZE, *place, word.encode("cp1252"))

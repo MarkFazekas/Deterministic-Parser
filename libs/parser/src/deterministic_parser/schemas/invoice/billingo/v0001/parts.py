@@ -4,18 +4,20 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import SchemaError
 from deterministic_parser.schemas.invoice.billingo.closing import split_rate
+from deterministic_parser.schemas.invoice.billingo.parties import Party, find_parties
 from deterministic_parser.schemas.invoice.billingo.v0001.check import find_headings
-from deterministic_parser.schemas.invoice.billingo.v0001.comment import Comment, find_comment
+from deterministic_parser.schemas.invoice.billingo.v0001.comment import find_comment
 from deterministic_parser.schemas.invoice.billingo.v0001.details import Details, find_details, find_details_top
-from deterministic_parser.schemas.invoice.billingo.v0001.labels import ACCOUNT, WITHOUT_LANGUAGE
+from deterministic_parser.schemas.invoice.billingo.v0001.labels import PARTY_LABELS
 from deterministic_parser.schemas.invoice.billingo.v0001.pages import Page, measure_flow, split_page
-from deterministic_parser.schemas.invoice.billingo.v0001.parties import ROWS, Party, find_parties
+from deterministic_parser.schemas.invoice.billingo.v0001.parties import STYLE
 from deterministic_parser.schemas.invoice.billingo.v0001.table import Table, find_table
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
 
     from deterministic_parser.schema import Document, Text
+    from deterministic_parser.schemas.invoice.billingo.comment import Comment
 
 
 class Parts(NamedTuple):
@@ -32,9 +34,7 @@ class Parts(NamedTuple):
         """Lists every text that may be a label. The word beside the page number tells no language."""
         yield self.pages[0].title
         for party in (self.seller, self.buyer):
-            yield party.heading
-            yield from (*party.name, *party.address)
-            yield from filter(_tells_language, party.numbers)
+            yield from party.list_texts(PARTY_LABELS)
         for entry in (*self.details.left, *self.details.right):
             yield entry.label
         if self.table:
@@ -69,7 +69,7 @@ def find_parts(document: Document) -> Parts:
     if details_top is not None:
         details = find_details(head.within(top=details_top))
         head = head.within(bottom=details_top)
-    seller, buyer = find_parties(headings, head)
+    seller, buyer = find_parties(headings, head, STYLE)
     return Parts(
         pages=pages,
         seller=seller,
@@ -78,13 +78,3 @@ def find_parts(document: Document) -> Parts:
         table=table,
         comment=find_comment(table, measure_flow(pages)) if table else None,
     )
-
-
-def _tells_language(line: Text) -> bool:
-    """Tells whether a line can show that the language is known. Many languages have the word "bank" in their labels."""
-    label = ROWS.find_label(line)
-    if label is None:
-        return True
-    if any(known.is_known(label.text) for known in WITHOUT_LANGUAGE):
-        return False
-    return label.search(r"^BANK\s") is None or ACCOUNT.is_known(label.text)
