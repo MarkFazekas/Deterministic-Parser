@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "transaction-details",
+    "version": "0001"
+  },
+  "data": {
+    "currency": "KWD",
+    "title": "Invoice from Brightwater Art School",
+    "transaction_date": "2027-10-04",
+    "transaction_time": "09:08:07",
+    "time_zone": "PDT",
+    "transaction_type": "Goods and Services",
+    "transaction_id": "00EXAMPLE00000003",
+    "gross_amount": "-1435.275",
+    "transaction_status": "Completed",
+    "note": "Art lessons",
+    "billing_address": "Northfield Test Industries Inc. EX000000200\nTest Springs\n200 Sample Avenue\n00000\nEXAMPLELAND",
+    "service": "Art lessons",
+    "service_amount": "-1435.275",
+    "fee_name": "Example Pay Transaction Fee",
+    "transaction_fee": "-2.125",
+    "net_amount": "-1437.400",
+    "receiver": "Brightwater Art School",
+    "receiver_contact": "hello@brightwater.example.com\n+1 555 0100",
+    "receiver_status": "Non-US - Unverified"
+  },
+  "variable_texts": [
+    {
+      "name": "help",
+      "text": "Ask Example Pay about this payment on its help page, or report a problem with the seller."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "transaction_id_as_invoice_id",
+      "message": "\"00EXAMPLE00000003\" is printed as the invoice ID, but it stands where the transaction ID is missing. It is returned as the transaction ID.",
+      "page": 1,
+      "text": "00EXAMPLE00000003"
+    }
+  ]
+}

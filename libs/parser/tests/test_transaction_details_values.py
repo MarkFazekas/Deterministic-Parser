@@ -1,0 +1,164 @@
+"""Tests of the numbers of Invoice / Transaction Details: the IDs, the amounts and what does not add up."""
+
+from dataclasses import replace
+from typing import TYPE_CHECKING, Any
+
+import pytest
+from transaction_details import (
+    NOTE,
+    PLAIN,
+    SHORT,
+    is_left,
+    list_warnings,
+    read_fields,
+    vary,
+    vary_activity,
+    vary_row,
+    without,
+)
+
+if TYPE_CHECKING:
+    from made_transactions import MadeField, MadeTransaction
+
+DATE, TYPE, TRANSACTION, *BELOW = PLAIN.fields
+STATUS, PRINTED_ID = BELOW
+MOVED = ("Invoice ID", ("TEST0TRANSACTION1",))
+OTHER = ("Invoice ID", ("TEST0TRANSACTION2",))
+
+
+def _make_beads(quantity: str, price: str, subtotal: str) -> MadeTransaction:
+    price_text, subtotal_text = f"{price} USD", f"{subtotal} USD"
+    beads = (("-",), ("Beads",), quantity, price_text, subtotal_text)
+    return vary(items=(beads,))
+
+
+def test_transaction_id_with_the_other_label() -> None:
+    made = vary(fields=(DATE, TYPE, MOVED, STATUS))
+    message = (
+        '"TEST0TRANSACTION1" is printed as the invoice ID, but it stands where the transaction ID is missing. It is '
+        "returned as the transaction ID."
+    )
+
+    assert read_fields(made) == without("invoice_number")
+    assert list_warnings(made) == [message]
+
+
+@pytest.mark.parametrize(
+    ("fields", "unclear"),
+    [
+        # It does not have the form of a transaction ID.
+        ((DATE, TYPE, PRINTED_ID, STATUS), "T-501"),
+        # It stands behind the status, where the seller's is, but there is no transaction ID.
+        ((DATE, TYPE, STATUS, MOVED), "TEST0TRANSACTION1"),
+        ((DATE, TYPE, STATUS, PRINTED_ID), "T-501"),
+        # Without a status, nothing tells whose it is.
+        ((DATE, TYPE, MOVED), "TEST0TRANSACTION1"),
+        # It could be the ID of another transaction.
+        ((DATE, TYPE, TRANSACTION, STATUS, OTHER), "TEST0TRANSACTION2"),
+    ],
+)
+def test_unclear_invoice_id_is_left(fields: tuple[MadeField, ...], unclear: str) -> None:
+    assert is_left(unclear, vary(fields=fields))
+
+
+@pytest.mark.parametrize("sign", ["-", ""])
+def test_total_of_the_purchase_keeps_its_sign(sign: str) -> None:
+    made = vary_row("Purchase Total", f"{sign}$49,05 USD")
+
+    assert read_fields(made)["purchase_total"] == f"{sign}49.05"
+    assert not list_warnings(made)
+
+
+def test_thousands() -> None:
+    price = "$12 500,50 USD"
+    made = vary(
+        gross=f"-{price}",
+        items=((("-",), ("Kiln",), "1", price, price),),
+        order_total=("Purchase Total", price),
+        rows=(
+            ("Purchase Total", "$12500,50 USD"),
+            ("Gross Amount", f"-{price}"),
+            ("Transaction Fee", "$0,00 USD"),
+            ("Net Amount", f"-{price}"),
+        ),
+    )
+    fields = read_fields(made)
+
+    assert fields["gross_amount"] == "-12500.50"
+    assert fields["purchase_total"] == "12500.50"
+    assert fields["fee_name"] == "Transaction Fee"
+    assert not list_warnings(made)
+
+
+@pytest.mark.parametrize(
+    ("printed", "quantity", "subtotal"),
+    [
+        ("1 000", "1000", "$100,00"),
+        ("1000", "1000", "$100,00"),
+        ("12 345,5", "12345.5", "$1 234,55"),
+        ("1 234 567", "1234567", "$123 456,70"),
+    ],
+)
+def test_thousands_of_an_item(printed: str, quantity: str, subtotal: str) -> None:
+    items: Any = read_fields(_make_beads(printed, "$0,10", subtotal))["items"]
+
+    assert [item["quantity"] for item in items] == [quantity]
+
+
+@pytest.mark.parametrize(
+    ("printed", "price", "subtotal"),
+    [
+        # Two numbers beside each other: the first one fits the subtotal.
+        ("2 150", "$0,07", "$0,14"),
+        ("1 000", "$49,05", "$49,05"),
+        # Nothing tells whether it is one number.
+        ("1 000", "$0,00", "$0,00"),
+        ("10 00", "$0,10", "$100,00"),
+        ("1 0000", "$0,10", "$1 000,00"),
+        ("1234 567", "$0,10", "$123 456,70"),
+        ("0 100", "$0,10", "$10,00"),
+    ],
+)
+def test_numbers_that_are_not_one_quantity(printed: str, price: str, subtotal: str) -> None:
+    assert is_left("Beads", _make_beads(printed, price, subtotal))
+
+
+def test_page_without_an_order() -> None:
+    fee, net = PLAIN.rows[-2:]
+    service = ("Please ring twice.", "-$55,10 USD")
+    with_note = replace(SHORT, fields=(*PLAIN.fields, NOTE))
+    fields = read_fields(replace(with_note, rows=(service, fee, net)))
+
+    assert fields["service"] == "Please ring twice."
+    assert fields["service_amount"] == "-55.10"
+    assert "gross_amount_in_details" not in fields
+
+
+def test_price_with_more_decimals_than_printed() -> None:
+    assert not list_warnings(_make_beads("30", "$1,64", "$49,05"))
+
+
+@pytest.mark.parametrize(
+    ("made", "message"),
+    [
+        (vary_row("Gross Amount", "-$55,20 USD"), "The gross amount in the details is not the one at the top."),
+        (vary_row("Sales Tax", "-$3,20 USD"), "The rows of the details do not add up to the gross amount."),
+        (vary_row("Net Amount", "-$55,20 USD"), "The net amount is not the gross amount with the fee."),
+        (vary_row("Purchase Total", "-$49,15 USD"), "The total of the purchase is not that of the order."),
+        (vary(order_total=("Purchase Total", "$49,15 USD")), "The items do not add up to the total of the order."),
+        (
+            vary(items=((("-",), ("Tile",), "3", "$2,00 USD", "$49,05 USD"),)),
+            "The subtotal of item 1 is not its price times its quantity.",
+        ),
+        (
+            vary_activity(3, ("-$55,10 USD", "$0,00 USD", "-$55,00 USD")),
+            "The net amount of activity 1 is not its gross amount with the fee.",
+        ),
+        (
+            vary_activity(3, ("-$55,00 USD", "$0,00 USD", "-$55,00 USD")),
+            "No line of the transaction activity has the gross amount of the page.",
+        ),
+    ],
+)
+def test_contradiction_is_a_warning(made: MadeTransaction, message: str) -> None:
+    assert message in list_warnings(made)
