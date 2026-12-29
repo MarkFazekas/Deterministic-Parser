@@ -9,6 +9,7 @@ import {
 } from '@generator/form';
 import {
   defaultSettings,
+  type Design,
   type PageName,
   type PurchaseTotal,
   templateId,
@@ -55,6 +56,7 @@ export type TransactionData = Readonly<typeof emptyTexts> &
     /** Every row is printed, so a new form has none. */
     readonly activities: readonly ActivityData[];
     readonly settings: {
+      readonly design: Design;
       readonly pageName: PageName;
       readonly purchaseTotal: PurchaseTotal;
       readonly showZeroRows: boolean;

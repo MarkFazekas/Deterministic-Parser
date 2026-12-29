@@ -5,6 +5,7 @@ import type { FieldLabels } from '@generator/shared';
 export const labels = {
   ...paymentLabels,
   settings: 'Settings',
+  'settings.design': 'Design',
   'settings.pageName': 'Text above the title',
   'settings.purchaseTotal': 'Second purchase total',
   'settings.showZeroRows': 'Print tax, shipping, handling and insurance of 0',

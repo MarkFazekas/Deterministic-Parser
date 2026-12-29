@@ -67,6 +67,10 @@ describe('input', () => {
       problem: 'settings: Must be settings in curly brackets, such as { "showZeroRows": false }',
     },
     {
+      fields: { settings: { design: 'old' } },
+      problem: 'settings.design: Must be "newest" or "earlier"',
+    },
+    {
       fields: { settings: { pageName: 'Receipt' } },
       problem: 'settings.pageName: Must be "Transaction details" or "Invoice"',
     },

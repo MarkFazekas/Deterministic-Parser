@@ -144,6 +144,14 @@
     <div class="fields">
       <div class="column">
         <mat-form-field>
+          <mat-label>{{ labels['settings.design'] }}</mat-label>
+          <select matNativeControl [formField]="form.settings.design">
+            <option value="newest">Newest</option>
+            <option value="earlier">Until 2026</option>
+          </select>
+          <mat-hint>Until 2026, the headings, the tables and the texts of the provider were in Arial.</mat-hint>
+        </mat-form-field>
+        <mat-form-field>
           <mat-label>{{ labels['settings.pageName'] }}</mat-label>
           <select matNativeControl [formField]="form.settings.pageName">
             @for (name of pageNames; track name) {

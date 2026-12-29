@@ -1,5 +1,7 @@
 import * as z from 'zod';
 
+const designSchema = z.enum(['newest', 'earlier'], { error: 'Must be "newest" or "earlier"' });
+
 const pageNameSchema = z.enum(['Transaction details', 'Invoice'], {
   error: 'Must be "Transaction details" or "Invoice"',
 });
@@ -11,6 +13,11 @@ const purchaseTotalSchema = z.enum(['negative', 'plain', 'hidden'], {
 /** The settings of this template version; one that is left out starts as in most originals. */
 export const settingsSchema = z.strictObject(
   {
+    design: designSchema.default('newest').meta({
+      description:
+        'State of the design. "earlier" is how the page looked until 2026: the same, but with the text above the title, ' +
+        'the headings, the tables, trackingNote, agreementNote and helpNote in Arial.',
+    }),
     pageName: pageNameSchema.default('Transaction details').meta({
       description:
         'Small text above the title. The original prints "Invoice" when the payment answers an invoice that the ' +
@@ -34,6 +41,9 @@ export const settingsSchema = z.strictObject(
   },
   { error: 'Must be settings in curly brackets, such as { "showZeroRows": false }' },
 );
+
+/** The state of the design. */
+export type Design = z.output<typeof designSchema>;
 
 /** The small text above the title. */
 export type PageName = z.output<typeof pageNameSchema>;

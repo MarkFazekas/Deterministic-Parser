@@ -30,7 +30,7 @@ for (const file of samples) {
 }
 
 // Together they have every field and other settings than a new form.
-for (const name of ['every-field', 'kwd-no-items-note-fee', 'jpy-recurring-hidden-rows']) {
+for (const name of ['every-field', 'kwd-no-items-note-fee', 'jpy-recurring-hidden-rows', 'earlier-design']) {
   test(`prints ${name}, typed by hand, exactly as the core fills it`, async ({ page }) => {
     const file = samples.find((sample) => path.basename(path.dirname(sample)) === name) ?? name;
     await page.goto('./#/invoice/transaction-details/0001');
