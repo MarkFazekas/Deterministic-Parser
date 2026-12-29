@@ -54,6 +54,8 @@ LABELS = (
 )
 # These are the same in many languages, so they do not tell which one it is.
 WITHOUT_LANGUAGE = (IBAN, SWIFT, BANK_NAME)
+# Many languages have a word that starts like these.
+SHARED_WORDS = (PROFORMA, COMMENT)
 # The name of a bank and a payment method have none of these in them, with or without a colon.
 SEPARATE_LABELS = (
     *(SELLER, BUYER, TOTAL, NET_TOTAL, COMMENT),

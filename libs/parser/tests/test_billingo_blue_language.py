@@ -39,7 +39,7 @@ OTHER_LANGUAGE: Mapping[str, str] = MappingProxyType(
 )
 OTHERS = sorted(OTHER_LANGUAGE)
 # Other languages have these words too.
-TELLING = sorted(OTHER_LANGUAGE.keys() - {"page", "bank", "description"})
+TELLING = sorted(OTHER_LANGUAGE.keys() - {"page", "bank", "description", "comment"})
 # The two that every language has.
 SHARED = ("iban", "swift")
 TAX_ROW, COMPANY_ROW, _, ACCOUNT_ROW = PLAIN.seller[:4]
@@ -87,6 +87,31 @@ def test_one_unknown_label_means_something_else(name: str) -> None:
 @pytest.mark.parametrize("name", TELLING)
 def test_one_known_label_makes_the_others_unknown(name: str) -> None:
     assert list_leftovers(vary_foreign({name: ENGLISH[name]}))
+
+
+@pytest.mark.parametrize(
+    ("title", "kind"),
+    [
+        ("PROFORMA", "proforma"),
+        ("PROFORMA BILL", None),
+    ],
+)
+def test_title_of_a_proforma_tells_no_language(title: str, kind: str | None) -> None:
+    """Many languages have this word, so the other labels stay unknown."""
+    fields = read_fields(vary_foreign(title=title, number=("LAN / 000017",)))
+
+    assert fields["title"] == title
+    assert fields.get("kind") == kind
+
+
+def test_heading_of_the_comment_tells_no_language() -> None:
+    fields = read_fields(vary_foreign({"comment": "COMMENT"}))
+
+    assert fields["comment"] == "Keep the glass dry."
+
+
+def test_known_date_of_a_proforma_tells_the_language() -> None:
+    assert list_leftovers(vary_foreign({"issue": "PROFORMA DATE:"}))
 
 
 def test_person_with_a_business_has_another_number() -> None:

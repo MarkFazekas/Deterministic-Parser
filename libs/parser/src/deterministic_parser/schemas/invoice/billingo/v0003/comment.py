@@ -26,8 +26,9 @@ if TYPE_CHECKING:
 TOTAL_TO_LABEL = 43.1
 LABEL_TO_TEXT = 11
 LINES = (10.8, 21.5)
-# From the top of the last line to the middle of the stamp.
-TO_STAMP = 25.2
+# From the top of the last line, or of the label if there is none, to the middle of the stamp.
+TEXT_TO_STAMP = 25.2
+LABEL_TO_STAMP = 24.4
 STAMP_SIZE = 10.2
 STAMP_LEFT = 47.6
 STAMP_TOLERANCE = 1.2
@@ -64,7 +65,8 @@ def find_comment(table: Table, flow: TextFlow) -> Comment:
             break
         lines.append(line)
         above, distances = line, LINES
-    return Comment(label, lines, _find_stamp(table, above))
+    distance = TEXT_TO_STAMP if lines else LABEL_TO_STAMP
+    return Comment(label, lines, _find_stamp(table, above, distance))
 
 
 def read_comment(reader: Reader, comment: Comment) -> None:
@@ -91,11 +93,13 @@ def _take_start(rest: Lines) -> Lines:
     return rest if len(rest) <= SHORT_COMMENT else rest[:2]
 
 
-def _find_stamp(table: Table, above: Text) -> Text | None:
+def _find_stamp(table: Table, above: Text, distance: float) -> Text | None:
     stamps = [line for line in table.rest if _is_slanted(line)]
-    if len(stamps) == 1 and _is_below(above, stamps[0]):
-        return stamps[0]
-    return None
+    # A second one is no stamp of the layout.
+    if len(stamps) != 1:
+        return None
+    stamp = stamps[0]
+    return stamp if _is_below(above, stamp, distance) else None
 
 
 def _is_slanted(line: Text) -> bool:
@@ -118,12 +122,12 @@ def _is_next(above: Text, line: Text, distances: Sequence[float], flow: TextFlow
     return flow.goes_on(above, line, max(distances))
 
 
-def _is_below(above: Text, stamp: Text) -> bool:
+def _is_below(above: Text, stamp: Text, distance: float) -> bool:
     """Tells whether a word is where the stamp must be. Its middle stays, whatever its length is."""
     if stamp.page != above.page or not is_near(stamp.left, STAMP_LEFT):
         return False
     middle = (stamp.top + stamp.bottom) / 2
-    if not is_near(middle, above.top + TO_STAMP, STAMP_TOLERANCE):
+    if not is_near(middle, above.top + distance, STAMP_TOLERANCE):
         return False
     return is_text(stamp, STAMP_SIZE) and stamp.search(STAMP_WORD) is not None
 

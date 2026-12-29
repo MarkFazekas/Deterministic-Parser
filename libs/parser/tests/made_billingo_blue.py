@@ -130,6 +130,8 @@ class MadeInvoice:
     # Whether its label has no space below the total.
     is_comment_moved: bool = False
     stamp: str = "PAID"
+    # How much lower than usual the stamp is.
+    stamp_shift: float = 0
     legal: Lines = ("Keep this with the lantern.",)
     service: Lines = ("Lantern Billing printed this.",)
     page_number: str = "{page}/{count} {word}"
@@ -345,6 +347,7 @@ def _write_comment(pages: _Pages) -> None:
         middle = pages.top + 25.2
         pages.top += 10.7
     if invoice.stamp:
+        middle += invoice.stamp_shift
         pages.drawings[-1].append(_draw_stamp(invoice.stamp, middle))
 
 

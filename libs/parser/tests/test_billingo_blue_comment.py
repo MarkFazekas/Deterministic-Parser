@@ -77,6 +77,20 @@ def test_other_stamp_is_a_leftover(stamp: str) -> None:
     assert list_leftovers(vary(stamp=stamp)) == [stamp]
 
 
+@pytest.mark.parametrize("shift", [-1.1, -0.6, 0, 0.6, 1])
+def test_stamp_without_a_comment_is_read(shift: float) -> None:
+    """The browser moves it a little, so its distance from the label differs from one height to the next."""
+    fields = read_fields(vary(comment=(), stamp_shift=shift))
+
+    assert fields["stamp"] == "PAID"
+    assert "comment" not in fields
+
+
+@pytest.mark.parametrize("shift", [-2, 2])
+def test_stamp_out_of_its_place_is_a_leftover(shift: float) -> None:
+    assert "PAID" in list_leftovers(vary(comment=(), stamp_shift=shift))
+
+
 def test_straight_word_is_no_stamp() -> None:
     straight = (1, 47.6, 597, "PAID", 10.2)
 

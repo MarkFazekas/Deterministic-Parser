@@ -1,5 +1,6 @@
 """Finds the parts of a document before anything is read, because only all labels together tell the language."""
 
+import re
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import SchemaError
@@ -8,7 +9,12 @@ from deterministic_parser.schemas.invoice.billingo.v0003.closing import split_ra
 from deterministic_parser.schemas.invoice.billingo.v0003.comment import Comment, find_comment
 from deterministic_parser.schemas.invoice.billingo.v0003.details import Details, find_details, find_details_labels
 from deterministic_parser.schemas.invoice.billingo.v0003.entries import find_label
-from deterministic_parser.schemas.invoice.billingo.v0003.labels import ACCOUNT, WITHOUT_LANGUAGE
+from deterministic_parser.schemas.invoice.billingo.v0003.labels import (
+    ACCOUNT,
+    PROFORMA_DATE,
+    SHARED_WORDS,
+    WITHOUT_LANGUAGE,
+)
 from deterministic_parser.schemas.invoice.billingo.v0003.pages import Page, measure_flow, split_page
 from deterministic_parser.schemas.invoice.billingo.v0003.parties import Party, find_parties
 from deterministic_parser.schemas.invoice.billingo.v0003.rows import find_header
@@ -31,6 +37,12 @@ class Parts(NamedTuple):
     comment: Comment | None
 
     def list_labels(self) -> Iterator[Text]:
+        """Lists every text that may be a label and can show that the language is known."""
+        for text in self._list_texts():
+            if not _is_shared(text):
+                yield text
+
+    def _list_texts(self) -> Iterator[Text]:
         """Lists every text that may be a label. The word beside the page number tells no language."""
         yield self.pages[0].title
         for party in (self.seller, self.buyer):
@@ -84,6 +96,14 @@ def _split_head(head: Text) -> tuple[Text, Details]:
         return head, Details(())
     details = find_details(line, head.within(top=line.bottom))
     return head.within(bottom=line.top), details
+
+
+def _is_shared(text: Text) -> bool:
+    """Tells whether a text starts with a word that many languages have, and is no longer label that is known."""
+    wordings = [re.escape(wording) for label in SHARED_WORDS for wording in label.wordings]
+    starts = "|".join(wordings)
+    has_start = text.search(rf"^(?:{starts})(?!\w)") is not None
+    return has_start and not PROFORMA_DATE.is_known(text.text)
 
 
 def _tells_language(line: Text) -> bool:

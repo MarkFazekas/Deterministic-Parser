@@ -18,6 +18,10 @@ ISSUE, SUPPLY, DUE, _ = PLAIN.details
         "FRX1200000255",
         "IE2000002EX",
         "NL200000255B25",
+        "RO20",
+        "RO200025",
+        "RO2000002525",
+        "CY20000025X",
     ],
 )
 def test_tax_number_of_the_buyer_is_known_by_its_form(number: str) -> None:
@@ -43,6 +47,8 @@ def test_tax_number_of_the_buyer_is_known_by_its_form(number: str) -> None:
         "20000025-2-25 VOID",
         "EXX-200.000.025 EX",
         "20000025 2 25",
+        "EX200025",
+        "EX20002",
     ],
 )
 def test_other_number_below_an_address_is_a_warning(number: str) -> None:
@@ -53,7 +59,7 @@ def test_other_number_below_an_address_is_a_warning(number: str) -> None:
     assert "buyer_tax_number" not in read_fields(changed)
 
 
-@pytest.mark.parametrize("last", ["200025", "17 Invented Quay 25/2", "Sampleland"])
+@pytest.mark.parametrize("last", ["200025", "17 Invented Quay 25/2", "Sampleland", "EX2000"])
 def test_usual_end_of_an_address_is_no_warning(last: str) -> None:
     changed = vary(buyer_address=("Test Harbour", last))
 
@@ -66,6 +72,12 @@ def test_usual_end_of_an_address_is_no_warning(last: str) -> None:
 )
 def test_tax_number_inside_an_address_is_a_leftover(address: tuple[str, ...]) -> None:
     assert list_leftovers(vary(buyer_address=address))
+
+
+def test_short_code_inside_an_address_is_no_warning() -> None:
+    """Only the last line can be the tax number, and a postal code can have letters too."""
+    assert not list_warnings(vary(buyer_address=("EX20002", "Test Harbour")))
+    assert not list_warnings(vary(buyer_address=("Test Harbour", "EX20002", TAX_NUMBER)))
 
 
 def test_tax_number_of_the_seller_needs_its_label() -> None:
