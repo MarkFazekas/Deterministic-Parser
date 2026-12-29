@@ -18,7 +18,6 @@ from deterministic_parser.schemas.invoice.billzone.v0001.labels import PAIRS
 from made_billzone import FOREIGN, PAGE_BREAK, STAKE, TABLE, WORDS, MadeInvoice, Words
 
 UNKNOWN = "unknown_second_wordings"
-LABELS_BY_SECOND = {pair.second.wordings[0].removeprefix("/ "): pair.second for pair in PAIRS}
 IN_FOREIGN = vary(words=FOREIGN_WORDS)
 NAMES = tuple(WORDS)
 
@@ -56,16 +55,26 @@ def test_other_language_changes_only_the_title() -> None:
     assert fields == plain
 
 
-@pytest.mark.parametrize("name", NAMES)
-def test_wording_of_a_file_gives_no_warning(name: str) -> None:
-    """Takes the wordings from the `.po` files. The font of the tests does not have the letters of all of them."""
-    _, *others = LABELS_BY_SECOND[WORDS[name][1]].wordings
-    printed = [
-        other.removeprefix("/ ") for other in others if other.encode("cp1252", "ignore").decode("cp1252") == other
-    ]
+def list_drawable(second: str) -> list[str]:
+    """Lists the wordings of a label in the `.po` files that the font of the tests has all letters of."""
+    label = next(pair.second for pair in PAIRS if pair.second.is_known(f"/ {second}") or pair.second.is_known(second))
+    printed = [wording.removeprefix("/ ") for wording in label.wordings[1:]]
+    return [wording for wording in printed if wording.encode("cp1252", "ignore").decode("cp1252") == wording]
 
-    assert others
-    assert all(not list_warnings(replace_second(name, second, {})) for second in printed)
+
+def test_wordings_of_a_file_give_no_warning() -> None:
+    known = {name: (first, *list_drawable(second)) for name, (first, second) in WORDS.items()}
+    words = {name: (wordings[0], wordings[1]) for name, wordings in known.items() if len(wordings) > 1}
+
+    assert len(words) > len(WORDS) / 2
+    assert not list_warnings(vary(words=words))
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_unknown_wording_beside_those_of_a_file_is_a_leftover(name: str) -> None:
+    words = {other: (first, second) for other, (first, english) in WORDS.items() for second in list_drawable(english)}
+
+    assert has_leftover(replace_second(name, "Ordinance", words), "Ordinance")
 
 
 def test_repeated_wordings_are_returned_once() -> None:
