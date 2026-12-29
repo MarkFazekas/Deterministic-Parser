@@ -1,0 +1,160 @@
+{
+  "template": "invoice/szamlazz-hu/0001",
+  "currency": "HUF",
+  "settings": {
+    "electronic": true
+  },
+  "sellerName": "Brightwater Garden Goods",
+  "sellerAddress": "00014 Sample City\n14 Example Street",
+  "sellerTaxNumber": "00000014-0-00, EX00000014",
+  "sellerMailingAddress": "00014 Sample City, Mailbox 14",
+  "sellerPhone": "+000000000014",
+  "bankName": "Example Bank (fictional)",
+  "bankAccount": "00000000-00000014-00000000",
+  "documentNumber": "BW-2027-475",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerAddress": "00200 Test Springs\n240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "paymentMethod": "bank transfer",
+  "fulfilmentDate": "2027-06-22",
+  "issueDate": "2027-06-23",
+  "dueDate": "2027-07-14",
+  "items": [
+    {
+      "description": "Dwarf cherry",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "6817",
+      "vatRate": "20"
+    },
+    {
+      "description": "Ivy",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "6971",
+      "vatRate": "20"
+    },
+    {
+      "description": "Lavender in a clay pot",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "7125",
+      "vatRate": "20"
+    },
+    {
+      "description": "Dwarf cherry",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "7279",
+      "vatRate": "20"
+    },
+    {
+      "description": "Ivy",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "7433",
+      "vatRate": "20"
+    },
+    {
+      "description": "Lavender in a clay pot",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "7587",
+      "vatRate": "20"
+    },
+    {
+      "description": "Dwarf cherry",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "7741",
+      "vatRate": "20"
+    },
+    {
+      "description": "Ivy",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "7895",
+      "vatRate": "20"
+    },
+    {
+      "description": "Lavender in a clay pot",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "8049",
+      "vatRate": "20"
+    },
+    {
+      "description": "Dwarf cherry",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "8203",
+      "vatRate": "20"
+    },
+    {
+      "description": "Ivy",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "8357",
+      "vatRate": "20"
+    },
+    {
+      "description": "Lavender in a clay pot",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "8511",
+      "vatRate": "20"
+    },
+    {
+      "description": "Dwarf cherry",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "8665",
+      "vatRate": "20"
+    },
+    {
+      "description": "Ivy",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "8819",
+      "vatRate": "20"
+    },
+    {
+      "description": "Lavender in a clay pot",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "8973",
+      "vatRate": "20"
+    },
+    {
+      "description": "Dwarf cherry",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "9127",
+      "vatRate": "20"
+    },
+    {
+      "description": "Ivy",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "9281",
+      "vatRate": "20"
+    },
+    {
+      "description": "Lavender in a clay pot",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "9435",
+      "vatRate": "20"
+    },
+    {
+      "description": "Dwarf cherry",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "9589",
+      "vatRate": "20"
+    }
+  ],
+  "comment": "We hope that you enjoy your garden.",
+  "serviceNote": "Made by the service Example Billing.",
+  "serviceLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAAyAgMAAAAM6aljAAAACVBMVEX///8LenXgcCqmc5HeAAABHklEQVR42u1Wuw6CMBS9YEmIE4PujH5GP8FBdz+FzzHBgcmZz3B014GJkNBYB163t2Uwliaa3gF6hnO4nLanBfDlqgKI9t1IXixLh5CMH7EuzYchty09NZvYlmbjkFk3ZLHy0u6kGQDkAABb7g1x4LVSiud5F1wHBMIzIdQnwmuLSfqIQ1aZzX0BALDBYEd7WVNeNGMIMyCOQab9eEZ53CydkIMCBXkwMzcp5SXOVwjXIcMg1iViymN/kCH90v3VjV7qUGDQ6BIN5QnnXVcKkuNjeL90iTvlVeYMEQqrQyVHIMuMG13optKupWJ2l2FPDG5Uuaa8dgiG4TZp/z7pDzAv7aU/kxYz8WFBWs6E3ve1gkfaD6/Wva5wHPtasN64GDlrDFdvXAAAAABJRU5ErkJggg=="
+}

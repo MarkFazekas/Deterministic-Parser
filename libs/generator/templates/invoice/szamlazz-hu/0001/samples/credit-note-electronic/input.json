@@ -1,0 +1,42 @@
+{
+  "template": "invoice/szamlazz-hu/0001",
+  "currency": "HUF",
+  "settings": {
+    "kind": "credit-note",
+    "electronic": true
+  },
+  "accentColor": "#7a3b0b",
+  "sellerName": "Brightwater Garden Goods",
+  "sellerAddress": "00014 Sample City\n14 Example Street",
+  "sellerTaxNumber": "00000014-0-00, EX00000014",
+  "sellerMailingAddress": "00014 Sample City, Mailbox 14",
+  "sellerPhone": "+000000000014",
+  "bankAccount": "00000000-00000014-00000000",
+  "documentNumber": "BW-2027-446",
+  "referenceNumber": "BW-2027-417",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerAddress": "00200 Test Springs\n240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "paymentMethod": "bank transfer",
+  "fulfilmentDate": "2027-03-09",
+  "issueDate": "2027-04-26",
+  "dueDate": "2027-04-26",
+  "items": [
+    {
+      "description": "Watering can",
+      "quantity": "-1",
+      "unit": "pcs",
+      "unitCost": "4871.6667",
+      "vatRate": "20"
+    },
+    {
+      "description": "Discount",
+      "quantity": "-1",
+      "unit": "pcs",
+      "unitCost": "-940",
+      "vatRate": "20"
+    }
+  ],
+  "comment": "No payment is needed.\nThe goods came back undamaged.",
+  "serviceNote": "Made by the service Example Billing."
+}

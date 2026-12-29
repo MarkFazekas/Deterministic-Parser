@@ -1,0 +1,68 @@
+{
+  "template": "invoice/szamlazz-hu/0001",
+  "currency": "HUF",
+  "settings": {
+    "kind": "invoice",
+    "electronic": false,
+    "currencySign": "code",
+    "commentWidth": "half",
+    "design": "older"
+  },
+  "accentColor": "#0b7a75",
+  "logo": "data:image/png;base64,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",
+  "sellerName": "Brightwater Garden Goods",
+  "sellerAddress": "00014 Sample City\n14 Example Street",
+  "sellerTaxNumber": "00000014-0-00, EX00000014",
+  "sellerMailingAddress": "00014 Sample City, Mailbox 14",
+  "sellerPhone": "+000000000014",
+  "bankName": "Example Bank (fictional)",
+  "bankAccount": "00000000-00000014-00000000",
+  "documentNumber": "BW-2027-431",
+  "referenceNumber": "P-BW-88",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerAddress": "00200 Test Springs\n240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "paymentMethod": "card",
+  "orderNumber": "W-20455",
+  "fulfilmentDate": "2027-04-06",
+  "issueDate": "2027-04-07",
+  "dueDate": "2027-04-21",
+  "items": [
+    {
+      "description": "Planting plan for a small front garden",
+      "note": "Drawn to scale\nWith a list of plants",
+      "quantity": "1.5",
+      "unit": "days",
+      "unitCost": "83640",
+      "vatRate": "20"
+    },
+    {
+      "description": "Handbook of herbs",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "3317.4603",
+      "vatRate": "5",
+      "vat": "664"
+    },
+    {
+      "description": "Seeds",
+      "quantity": "12",
+      "unit": "bags",
+      "unitCost": "735",
+      "vatRate": "0"
+    },
+    {
+      "description": "Insurance of the parcel",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "2180",
+      "vatCode": "EXM",
+      "vatCodeName": "Exempt from tax"
+    }
+  ],
+  "comment": "Please water the young plants every evening during the first two weeks after they were planted.\n\nPaid by card.",
+  "serviceNote": "Made by the service Example Billing.",
+  "serviceLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACgAQMAAADU7AcRAAAABlBMVEX///+WlpaSKwzRAAAAcElEQVR42mNgoDJg/o8CHjAwMDBhUTZwYn8ZkYACwyBzHwsaX/4/w8PBFX6o4CGjAt3s5Yclqh+DKwyoEecfGYe+P6gTvw3Dzm+j8TsqNio2KjZSxVgYmP+jtBkGm/v+MjIw/2QZ1PUHehAOJvdRAgA2wiptm2mrxwAAAABJRU5ErkJggg==",
+  "serviceName": "EXAMPLE BILL",
+  "serviceSlogan": "SWIFT AND SIMPLE"
+}

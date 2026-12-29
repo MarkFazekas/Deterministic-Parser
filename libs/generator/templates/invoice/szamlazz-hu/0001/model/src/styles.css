@@ -1,0 +1,514 @@
+/* All lengths are in pt, measured in originals of 2023 to 2026. */
+
+/* The bottom margin only holds the page number, which the margin boxes below lift to the last line of the footer. The
+   right one ends beside the logo of the service, which reaches further than the rest. */
+@page {
+  size: a4;
+  margin: 30pt 24pt 6pt 35.25pt; /* Whole pixels, 0.75pt each. With fractions, pages can drift. */
+
+  @bottom-center {
+    height: 9.56pt;
+    padding-right: 1pt;
+    margin-top: -55.4pt;
+    font:
+      7.97pt/9.56pt 'Exo 2',
+      sans-serif;
+    vertical-align: top;
+    color: #000;
+    white-space: nowrap;
+    content: 'Page ' counter(page) '/' counter(pages);
+  }
+}
+
+@page tall {
+  @bottom-center {
+    margin-top: -46.65pt;
+  }
+}
+
+@page older {
+  @bottom-center {
+    margin-top: -50.95pt;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font:
+    9.963pt/11.955pt 'Exo 2',
+    sans-serif;
+  font-variant-ligatures: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+p,
+dd {
+  white-space: pre-wrap;
+}
+
+b,
+h1,
+th,
+dd {
+  font-weight: 700;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The heads and feet of a table are repeated on each page. This one gives every page the top with the seller, and keeps
+   the space of the footer free. */
+table {
+  border-spacing: 0;
+}
+
+/* The original has a wider space after a label in bold. */
+p b {
+  margin-right: 0.74pt;
+}
+
+.pages {
+  width: 527.15pt;
+  table-layout: fixed;
+}
+
+.tall {
+  page: tall;
+}
+
+.older {
+  page: older;
+}
+
+header {
+  padding-bottom: 44.15pt;
+}
+
+/* A short block ends at the same place as a long one. */
+.seller {
+  display: grid;
+  grid-template-columns: 125.25pt 232.75pt 1fr;
+  align-content: end;
+  align-items: start;
+  min-height: 78.5pt;
+}
+
+.seller > div:nth-child(2) {
+  padding: 0 4pt 1.4pt 0;
+}
+
+/* Without a bank name, its line stays empty. */
+.bank p {
+  min-height: 11.955pt;
+}
+
+/* A number moves to the next line as a whole, although it has hyphens. */
+.word {
+  display: inline-block;
+}
+
+header img {
+  width: 90.7pt;
+  height: 56.7pt;
+  margin-top: 1.5pt;
+  object-fit: contain;
+}
+
+/* A shape and the letters on it share one cell of a grid, so that the shape is painted first. */
+.initial,
+.payment .due,
+.due dt {
+  display: grid;
+}
+
+.initial > *,
+.due > *,
+.due dt > * {
+  grid-area: 1 / 1;
+}
+
+.initial {
+  width: max-content;
+  height: 57pt;
+  margin-top: 2.95pt;
+  font-size: 56.69pt;
+  font-weight: 700;
+  line-height: 51pt;
+  color: #fff;
+}
+
+.initial span {
+  padding: 0 8.5pt;
+}
+
+/* With `contain`, the size of the picture does not count. */
+.initial svg,
+.due svg {
+  contain: size;
+}
+
+h1 {
+  margin-top: 12.1pt;
+  font-size: 20.66pt;
+  line-height: 24.8pt;
+  text-align: right;
+}
+
+.rule {
+  height: 2.83pt;
+  margin-top: 4.9pt;
+}
+
+.number {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 12pt;
+  min-height: 14pt;
+  padding-top: 2.6pt;
+}
+
+.number p + p {
+  text-align: right;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+/* Both blocks stand in the middle of the higher one. */
+.details {
+  display: grid;
+  grid-template-columns: 1fr 217.15pt;
+  gap: 14pt;
+  align-items: center;
+  min-height: 77.9pt;
+  margin: -2.5pt 0 36.2pt;
+}
+
+.buyer {
+  line-height: 14.19pt;
+}
+
+h2 {
+  font-size: 14.35pt;
+  font-weight: 400;
+  line-height: 17.22pt;
+  break-after: avoid; /* A heading stays with its text. */
+}
+
+.payment div {
+  display: grid;
+  grid-template-columns: 86.75pt 1fr;
+  min-height: 14.19pt;
+  padding-top: 1.12pt;
+}
+
+.payment dd {
+  text-align: right;
+}
+
+.payment .due {
+  grid-template-columns: 1fr;
+  height: 18.43pt;
+  padding: 0;
+  margin-top: 2.7pt;
+  color: #fff;
+}
+
+.due span {
+  padding: 2.65pt 0 0 4.4pt;
+}
+
+.payment .due dd {
+  padding: 0.2pt 5.2pt 0 0;
+  font-size: 11.96pt;
+  line-height: 14.35pt;
+}
+
+/* The columns have the widths of the original. A longer number takes its space from the names. */
+.items {
+  width: 525.9pt;
+}
+
+.items :is(th, td) {
+  padding: 2.65pt 5.98pt 2.3pt 0;
+  vertical-align: top;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.items th {
+  padding: 0 5.98pt 3.9pt 0;
+}
+
+.items :is(th, td):first-child {
+  text-align: left;
+}
+
+.items .item td:first-child {
+  padding-left: 5.98pt;
+  white-space: pre-wrap;
+}
+
+/* A number stays on one line up to these widths, which together leave some room for the names. */
+.items td span {
+  display: inline-block;
+  width: max-content;
+  max-width: 78pt;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.items td:nth-child(2) span {
+  max-width: 74pt;
+}
+
+.items .item td:nth-child(5) span {
+  max-width: 34pt;
+}
+
+th:nth-child(1) {
+  width: 153.69pt;
+}
+
+th:nth-child(2) {
+  width: 60.14pt;
+}
+
+th:nth-child(3),
+th:nth-child(4) {
+  width: 68.65pt;
+}
+
+th:nth-child(5) {
+  width: 37.46pt;
+}
+
+th:nth-child(6) {
+  width: 65.82pt;
+}
+
+th:nth-child(7) {
+  width: 71.48pt;
+}
+
+.items .line td {
+  height: 1.42pt;
+  padding: 0;
+}
+
+.line svg {
+  height: 1.42pt;
+}
+
+/* An item stays with its note, and the totals stay together. Only one taller than a page is split. */
+.item,
+.sums {
+  break-inside: avoid;
+}
+
+/* The totals never stand on a page without an item. */
+.sums {
+  break-before: avoid;
+}
+
+.item:nth-of-type(odd) {
+  background: #e6e6e6;
+}
+
+.items .note td {
+  padding-top: 2.65pt;
+  padding-bottom: 9.65pt;
+  font-size: 6.97pt;
+  line-height: 7.97pt;
+}
+
+.sums tr:first-child :is(th, td) {
+  padding: 9.35pt 5.98pt 0 0;
+  font-weight: 700;
+}
+
+.items .sums td[colspan] {
+  padding: 0;
+  text-align: right;
+}
+
+/* The names end where the longest amount begins. */
+.groups {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) max-content;
+  column-gap: 6pt;
+  justify-content: end;
+  padding: 2.65pt 6.25pt 1.5pt 0;
+  font-size: 8.97pt;
+  line-height: 10.96pt;
+  color: #5a5a5a;
+}
+
+.several {
+  padding: 0.4pt 6.25pt 0 0;
+}
+
+.groups div {
+  display: contents;
+}
+
+.groups dt {
+  white-space: pre-wrap;
+}
+
+.groups dd {
+  font-weight: 400;
+}
+
+.total {
+  padding: 25.8pt 1.85pt 0 0;
+  font-size: 14.35pt;
+  line-height: 17.22pt;
+}
+
+.total svg {
+  height: 17.22pt;
+  margin-top: 2.2pt;
+  overflow: visible;
+  font-weight: 700;
+}
+
+.total .valid {
+  padding-top: 3.96pt;
+  margin-right: -1.65pt;
+  font-size: 6.97pt;
+  line-height: 8.36pt;
+}
+
+.comment {
+  padding-top: 10.5pt;
+  text-align: justify;
+  orphans: 1;
+  widows: 1;
+}
+
+.half {
+  width: 255.1pt;
+}
+
+.comment p {
+  min-height: 11.955pt;
+}
+
+.comment p + p {
+  margin-top: 2.83pt;
+}
+
+.space,
+.contact {
+  width: 227pt;
+  font-size: 7.97pt;
+  line-height: 9.46pt;
+}
+
+.space {
+  visibility: hidden;
+  min-height: 92pt;
+  padding: 15pt 0 69.2pt;
+}
+
+/* On every page. It comes last, so its text does too. */
+footer {
+  --end: 45.2pt;
+
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding-bottom: var(--end);
+  font-size: 7.97pt;
+  line-height: 9.56pt;
+}
+
+footer.tall {
+  --end: 36.45pt;
+}
+
+footer.older {
+  --end: 40.85pt;
+}
+
+.service {
+  padding-top: 10.9pt;
+}
+
+.service > p {
+  width: 235pt;
+  min-height: 9.56pt;
+}
+
+/* A line of 0.28pt, thinner than a border can be. The shadow leaves the box by 1pt on each side, or a viewer would show
+   a hair of it there. The white one moves the line down a little, to its place in the original. */
+.service::before {
+  display: block;
+  width: 93.55pt;
+  height: 2.3pt;
+  content: '';
+  box-shadow:
+    inset 0 1.08pt 0 -1pt #fff,
+    inset 0 1.36pt 0 -1pt #000;
+}
+
+.service img {
+  position: absolute;
+  right: 2pt;
+  bottom: calc(var(--end) + 1.6pt);
+  width: 113.4pt;
+  height: 15.8pt;
+  object-fit: contain;
+  object-position: right bottom;
+}
+
+.older .service {
+  position: absolute;
+  bottom: 40.4pt;
+  left: 395.85pt;
+  width: 139.5pt;
+  padding: 0;
+  font-size: 6.97pt;
+  line-height: 9.45pt;
+}
+
+.older .service::before {
+  display: none;
+}
+
+.older .service img {
+  right: auto;
+  bottom: -4.1pt;
+  left: -38.05pt;
+  width: 36.3pt;
+  height: 38.7pt;
+  object-position: center;
+}
+
+.older .service p {
+  padding-right: 2pt;
+  text-align-last: justify;
+}
+
+.older .service .name {
+  padding: 0;
+  margin-bottom: -2.2pt;
+  font-size: 20.66pt;
+  font-weight: 700;
+  line-height: 24.8pt;
+}
+
+.slogan {
+  letter-spacing: 1.4pt;
+}

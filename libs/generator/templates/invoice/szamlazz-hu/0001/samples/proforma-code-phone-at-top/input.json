@@ -1,0 +1,33 @@
+{
+  "template": "invoice/szamlazz-hu/0001",
+  "currency": "HUF",
+  "settings": {
+    "kind": "proforma",
+    "currencySign": "code"
+  },
+  "sellerName": "Brightwater Garden Goods",
+  "sellerAddress": "00014 Sample City\n14 Example Street",
+  "sellerTaxNumber": "00000014-0-00, EX00000014",
+  "sellerPhone": "+000000000014",
+  "bankName": "Example Bank (fictional)",
+  "bankAccount": "00000000-00000014-00000000",
+  "documentNumber": "P-BW-93",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerAddress": "00200 Test Springs\n240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "paymentMethod": "bank transfer",
+  "issueDate": "2027-05-04",
+  "fulfilmentDate": "2027-05-04",
+  "dueDate": "2027-05-18",
+  "items": [
+    {
+      "description": "Greenhouse, small",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "312700",
+      "vatRate": "20"
+    }
+  ],
+  "serviceNote": "Made by the service Example Billing.",
+  "serviceLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAAyAgMAAAAM6aljAAAACVBMVEX///8LenXgcCqmc5HeAAABHklEQVR42u1Wuw6CMBS9YEmIE4PujH5GP8FBdz+FzzHBgcmZz3B014GJkNBYB163t2Uwliaa3gF6hnO4nLanBfDlqgKI9t1IXixLh5CMH7EuzYchty09NZvYlmbjkFk3ZLHy0u6kGQDkAABb7g1x4LVSiud5F1wHBMIzIdQnwmuLSfqIQ1aZzX0BALDBYEd7WVNeNGMIMyCOQab9eEZ53CydkIMCBXkwMzcp5SXOVwjXIcMg1iViymN/kCH90v3VjV7qUGDQ6BIN5QnnXVcKkuNjeL90iTvlVeYMEQqrQyVHIMuMG13optKupWJ2l2FPDG5Uuaa8dgiG4TZp/z7pDzAv7aU/kxYz8WFBWs6E3ve1gkfaD6/Wva5wHPtasN64GDlrDFdvXAAAAABJRU5ErkJggg=="
+}
