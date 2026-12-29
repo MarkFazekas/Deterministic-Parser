@@ -1,0 +1,52 @@
+{
+  "template": "invoice/billsoft/0001",
+  "currency": "EUR",
+  "documentNumber": "TCW/2027-000731",
+  "sellerName": "Tidewater Clock Workshop Ltd.",
+  "sellerAddress": "00014 Sample City, 14 Example Street",
+  "sellerTaxNumber": "00000014-0-00",
+  "bankAccount": "00000000-00000014-00000000 (Example Bank)",
+  "sellerEmail": "clocks@example.com",
+  "customerName": "Northfield Test Museum",
+  "customerAddress": "00200 Test Springs, 240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "paymentMethod": "Card",
+  "issueDate": "2027-08-19",
+  "fulfilmentDate": "2027-08-11",
+  "dueDate": "2027-09-09",
+  "items": [
+    {
+      "description": "Wall clock, oak case",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "148.75",
+      "vatRate": "20"
+    },
+    {
+      "description": "Book: How to Wind a Clock",
+      "quantity": "6",
+      "unit": "pcs",
+      "unitCost": "17.35",
+      "vatRate": "5.5"
+    },
+    {
+      "description": "Pocket watch, new glass",
+      "note": "The clock is more than a hundred years old, so its repair has no tax.",
+      "quantity": "1",
+      "unit": "job",
+      "unitCost": "38.4",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Oil for clocks, 20 ml",
+      "quantity": "3",
+      "unit": "bottles",
+      "discountRate": "7.5",
+      "unitCost": "8.95",
+      "vatRate": "20"
+    }
+  ],
+  "softwareNote": "Example Billing - https://billing.example.com",
+  "complianceNote": "Printed by a fictional program"
+}

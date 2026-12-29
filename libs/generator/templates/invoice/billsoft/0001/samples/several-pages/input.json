@@ -1,0 +1,376 @@
+{
+  "template": "invoice/billsoft/0001",
+  "currency": "HUF",
+  "documentNumber": "TCW/2027-000846",
+  "sellerName": "Tidewater Clock Workshop Ltd.",
+  "sellerAddress": "00014 Sample City, 14 Example Street",
+  "sellerTaxNumber": "00000014-0-00",
+  "bankAccount": "00000000-00000014-00000000 (Example Bank)",
+  "sellerEmail": "clocks@example.com",
+  "customerName": "Northfield Test Museum",
+  "customerAddress": "00200 Test Springs, 240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "paymentMethod": "Bank transfer",
+  "issueDate": "2027-10-20",
+  "fulfilmentDate": "2027-10-05",
+  "dueDate": "2027-11-16",
+  "items": [
+    {
+      "description": "Alarm clock, new hands",
+      "classification": "00.14.63",
+      "note": "The clock is more than a hundred years old, so its repair has no tax.",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "3150",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Travel clock, polished case",
+      "classification": "00.14.63",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "3585",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Skeleton clock, new dial",
+      "classification": "00.14.63",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "4020",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Station clock, balance wheel adjusted",
+      "classification": "00.14.63",
+      "note": "The clock is more than a hundred years old, so its repair has no tax.",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "4455",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Ship clock, repainted numerals",
+      "classification": "00.14.63",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "4890",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Desk clock, silent night gear",
+      "classification": "00.14.63",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "5325",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Kitchen clock, new hands",
+      "classification": "00.14.63",
+      "note": "The clock is more than a hundred years old, so its repair has no tax.",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "5760",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Chess clock, polished case",
+      "classification": "00.14.63",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "6195",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Banjo clock, new dial",
+      "classification": "00.14.63",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "6630",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Lantern clock, balance wheel adjusted",
+      "classification": "00.14.63",
+      "note": "The clock is more than a hundred years old, so its repair has no tax.",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "7065",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Alarm clock, repainted numerals",
+      "classification": "00.14.63",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "7500",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Travel clock, silent night gear",
+      "classification": "00.14.63",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "7935",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Skeleton clock, new hands",
+      "classification": "00.14.63",
+      "note": "The clock is more than a hundred years old, so its repair has no tax.",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "8370",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Station clock, polished case",
+      "classification": "00.14.63",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "8805",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Ship clock, new dial",
+      "classification": "00.14.63",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "9240",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Desk clock, balance wheel adjusted",
+      "classification": "00.14.63",
+      "note": "The clock is more than a hundred years old, so its repair has no tax.",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "9675",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Kitchen clock, repainted numerals",
+      "classification": "00.14.63",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "10110",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Chess clock, silent night gear",
+      "classification": "00.14.63",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "10545",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Banjo clock, new hands",
+      "classification": "00.14.63",
+      "note": "The clock is more than a hundred years old, so its repair has no tax.",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "10980",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Lantern clock, polished case",
+      "classification": "00.14.63",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "11415",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Alarm clock, new dial",
+      "classification": "00.14.63",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "11850",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Travel clock, balance wheel adjusted",
+      "classification": "00.14.63",
+      "note": "The clock is more than a hundred years old, so its repair has no tax.",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "12285",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Skeleton clock, repainted numerals",
+      "classification": "00.14.63",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "12720",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Station clock, silent night gear",
+      "classification": "00.14.63",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "13155",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Ship clock, new hands",
+      "classification": "00.14.63",
+      "note": "The clock is more than a hundred years old, so its repair has no tax.",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "13590",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Desk clock, polished case",
+      "classification": "00.14.63",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "14025",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Kitchen clock, new dial",
+      "classification": "00.14.63",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "14460",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Chess clock, balance wheel adjusted",
+      "classification": "00.14.63",
+      "note": "The clock is more than a hundred years old, so its repair has no tax.",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "14895",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Banjo clock, repainted numerals",
+      "classification": "00.14.63",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "15330",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Lantern clock, silent night gear",
+      "classification": "00.14.63",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "15765",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Alarm clock, new hands",
+      "classification": "00.14.63",
+      "note": "The clock is more than a hundred years old, so its repair has no tax.",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "16200",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Travel clock, polished case",
+      "classification": "00.14.63",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "16635",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Skeleton clock, new dial",
+      "classification": "00.14.63",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "17070",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Station clock, balance wheel adjusted",
+      "classification": "00.14.63",
+      "note": "The clock is more than a hundred years old, so its repair has no tax.",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "17505",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Ship clock, repainted numerals",
+      "classification": "00.14.63",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "17940",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Desk clock, silent night gear",
+      "classification": "00.14.63",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "18375",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Kitchen clock, new hands",
+      "classification": "00.14.63",
+      "note": "The clock is more than a hundred years old, so its repair has no tax.",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "18810",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    },
+    {
+      "description": "Chess clock, polished case",
+      "classification": "00.14.63",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "19245",
+      "vatCode": "NTR",
+      "vatCodeName": "No tax on repairs"
+    }
+  ],
+  "softwareNote": "Example Billing - https://billing.example.com",
+  "complianceNote": "Printed by a fictional program"
+}

@@ -1,0 +1,39 @@
+{
+  "template": "invoice/billsoft/0001",
+  "currency": "HUF",
+  "documentNumber": "TCW/2027-001400140014001400140014001400140014001400140014",
+  "proformaNumber": "P-TCW/2027-0063006300630063006300630063006300630063006300630063006300630063006300630063006300630063",
+  "sellerName": "ClockworkMaintenanceClockworkMaintenanceClockworkMaintenance",
+  "sellerAddress": "ClockworkMaintenanceClockworkMaintenanceClockworkMaintenance",
+  "sellerTaxNumber": "00000014-0000000000000000000000000000000000000000000000000000000000000000000000",
+  "bankAccount": "00000000-00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "sellerEmail": "clocks@ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample.com",
+  "customerName": "ClockworkMaintenanceClockworkMaintenanceClockworkMaintenance",
+  "customerAddress": "ClockworkMaintenanceClockworkMaintenanceClockworkMaintenance",
+  "customerTaxNumber": "00000200-0000000000000000000000000000000000000000000000000000000000000000000000",
+  "paymentMethod": "ClockworkMaintenanceClockworkMaintenance",
+  "issueDate": "2027-03-18",
+  "fulfilmentDate": "2027-03-09",
+  "dueDate": "2027-04-08",
+  "items": [
+    {
+      "description": "ClockworkMaintenanceClockworkMaintenanceClockworkMaintenanceClockworkMaintenanceClockworkMaintenanceClockworkMaintenanceClockworkMaintenanceClockworkMaintenance",
+      "classification": "000000000000000000000000000000000000000000000000000000000000",
+      "note": "ClockworkMaintenanceClockworkMaintenanceClockworkMaintenanceClockworkMaintenanceClockworkMaintenanceClockworkMaintenanceClockworkMaintenanceClockworkMaintenance",
+      "quantity": "654321.654321",
+      "unit": "ClockworkMaintenance",
+      "discountRate": "14.654321",
+      "unitCost": "876543219.654321",
+      "vatRate": "20.654321"
+    },
+    {
+      "description": "Tick",
+      "quantity": "1",
+      "unitCost": "1",
+      "vatCode": "ClockworkMaintenance",
+      "vatCodeName": "ClockworkMaintenanceClockworkMaintenanceClockworkMaintenance"
+    }
+  ],
+  "softwareNote": "ClockworkMaintenanceClockworkMaintenanceClockworkMaintenanceClockworkMaintenanceClockworkMaintenance",
+  "complianceNote": "ClockworkMaintenanceClockworkMaintenanceClockworkMaintenanceClockworkMaintenanceClockworkMaintenance"
+}
