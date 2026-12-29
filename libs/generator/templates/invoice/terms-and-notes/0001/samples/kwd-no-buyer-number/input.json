@@ -1,0 +1,15 @@
+{
+  "template": "invoice/terms-and-notes/0001",
+  "currency": "KWD",
+  "sellerName": "Brightwater Art School",
+  "sellerWebsite": "https://brightwater.example.com",
+  "paidDate": "2027-02-10",
+  "items": [
+    {
+      "description": "Glass Painting",
+      "unitCost": "18.625",
+      "quantity": "1"
+    }
+  ],
+  "terms": "Paid in cash."
+}

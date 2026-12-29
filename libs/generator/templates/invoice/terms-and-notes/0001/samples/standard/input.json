@@ -1,0 +1,21 @@
+{
+  "template": "invoice/terms-and-notes/0001",
+  "currency": "USD",
+  "sellerName": "Brightwater Art School",
+  "sellerPhone": "(555) 010-0142",
+  "sellerAddress": "14 Example Street, Building B\nSample City, EX 00000\nSampleland",
+  "sellerWebsite": "https://brightwater.example.com",
+  "customerName": "Casey Example",
+  "customerEmail": "casey@example.com",
+  "customerAddress": "Sampleland",
+  "receiptNumber": "RCT-20417",
+  "paidDate": "2027-06-09",
+  "items": [
+    {
+      "description": "Watercolour Basics, live online class with homework and feedback",
+      "unitCost": "64",
+      "quantity": "1"
+    }
+  ],
+  "terms": "Classes can be moved until the day before."
+}

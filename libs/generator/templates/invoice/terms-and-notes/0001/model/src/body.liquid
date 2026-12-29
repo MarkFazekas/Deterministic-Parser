@@ -1,0 +1,89 @@
+<main>
+  <h1>RECEIPT</h1>
+  <header>
+    <div class="logo">
+      {%- if logo != blank %}
+      <img src="{{ logo }}" alt="Logo">
+      {%- endif %}
+    </div>
+    <div class="seller">
+      {%- if sellerName != blank %}
+      <p class="name">{{ sellerName }}</p>
+      {%- endif %}
+      {%- if sellerPhone != blank %}
+      <p>{{ sellerPhone }}</p>
+      {%- endif %}
+      {%- if sellerAddress != blank %}
+      <p>{{ sellerAddress }}</p>
+      {%- endif %}
+      {%- if sellerWebsite != blank %}
+      <p>{{ sellerWebsite }}</p>
+      {%- endif %}
+    </div>
+  </header>
+  <section class="details">
+    <div class="buyer">
+      {%- if customerName != blank or customerPhone != blank or customerEmail != blank or customerAddress != blank %}
+      <h2>Billed to</h2>
+      {%- endif %}
+      {%- if customerName != blank %}
+      <p>{{ customerName }}</p>
+      {%- endif %}
+      {%- if customerPhone != blank %}
+      <p>{{ customerPhone }}</p>
+      {%- endif %}
+      {%- if customerEmail != blank %}
+      <p>{{ customerEmail }}</p>
+      {%- endif %}
+      {%- if customerAddress != blank %}
+      <p>{{ customerAddress }}</p>
+      {%- endif %}
+    </div>
+    <div class="receipt">
+      {%- if receiptNumber != blank %}
+      <div>
+        <h2>Receipt No</h2>
+        <p>{{ receiptNumber }}</p>
+      </div>
+      {%- endif %}
+      {%- if paidDate != blank %}
+      <div>
+        <h2>Date Paid</h2>
+        <p>{{ paidDate }}</p>
+      </div>
+      {%- endif %}
+    </div>
+  </section>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col"><div class="item">ITEM NAME</div></th>
+        <th scope="col">PRICE</th>
+        <th scope="col">QTY</th>
+        <th scope="col">SUBTOTAL</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for item in items %}
+      <tr>
+        <td><div class="item">{{ item.description }}</div></td>
+        <td>{{ item.unitCost }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.amount }}</td>
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  <dl>
+    {%- for line in totals %}
+    <div{% if line.hasRule %} class="ruled"{% endif %}><dt>{{ line.name }}</dt><dd>{{ line.value }}</dd></div>
+    {%- endfor %}
+    <div class="paid"><dt>Amount Paid ({{ currency }})</dt><dd>{{ total }}</dd></div>
+  </dl>
+  {%- if terms != blank %}
+  <section class="terms">
+    <h2>Terms &amp; Notes</h2>
+    <p>{{ terms }}</p>
+  </section>
+  {%- endif %}
+</main>

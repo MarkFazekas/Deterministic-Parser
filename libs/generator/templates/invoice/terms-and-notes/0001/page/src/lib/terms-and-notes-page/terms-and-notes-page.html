@@ -1,0 +1,86 @@
+<h1 class="title">Terms and Notes receipt</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="receipt-heading">
+    <h2 id="receipt-heading" class="heading">Receipt</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="receipts" [label]="labels.receiptNumber" [field]="form.receiptNumber" />
+        <gen-input-field
+          important="receipts"
+          kind="date"
+          [label]="labels.paidDate"
+          [field]="form.paidDate"
+          [hint]="describeDate(form.paidDate().value(), paidDate())"
+        />
+      </div>
+      <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">Seller</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="receipts" [label]="labels.sellerName" [field]="form.sellerName" />
+        <gen-input-field [label]="labels.sellerPhone" [field]="form.sellerPhone" />
+        <gen-input-field kind="lines" [label]="labels.sellerAddress" [field]="form.sellerAddress" />
+      </div>
+      <div class="column">
+        <gen-input-field kind="url" [label]="labels.sellerWebsite" [field]="form.sellerWebsite" />
+        <gen-logo-field hint="Prints at the top left." [field]="form.logo" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="buyer-heading">
+    <h2 id="buyer-heading" class="heading">Buyer</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="receipts" [label]="labels.customerName" [field]="form.customerName" />
+        <gen-input-field [label]="labels.customerPhone" [field]="form.customerPhone" />
+      </div>
+      <div class="column">
+        <gen-input-field kind="email" [label]="labels.customerEmail" [field]="form.customerEmail" />
+        <gen-input-field
+          hint="The original prints only the country"
+          kind="lines"
+          [label]="labels.customerAddress"
+          [field]="form.customerAddress"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <gen-items-editor [items]="form.items" [labels]="itemLabels" [printed]="amounts().items" />
+  </section>
+
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">Totals</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Without a minus sign"
+          kind="number"
+          [label]="labels.discount"
+          [field]="form.discount"
+          [unit]="form.currency().value()"
+        />
+        <mat-checkbox [formField]="form.settings.showTotal">{{ labels['settings.showTotal'] }}</mat-checkbox>
+      </div>
+      <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="terms-heading">
+    <h2 id="terms-heading" class="heading">Below the totals</h2>
+    <gen-input-field hint="Prints under “Terms & Notes”" kind="lines" [label]="labels.terms" [field]="form.terms" />
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="receipts" [form]="form" [missing]="missing()" />
+  </section>
+</form>
