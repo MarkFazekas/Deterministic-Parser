@@ -5,7 +5,7 @@ import { joinPages, makeItems, renderPages } from './page-breaks.ts';
 const template = { template: 'invoice/terms-and-notes/0001', currency: 'USD', discount: '5', terms: 'Paid by card.' };
 
 const blocks =
-  /^ITEM NAME PRICE QTY SUBTOTAL$|^Item (\d+) starts \$10\.00 2 \$20\.00\nsecond line\nthird line\nItem \1 ends$|^Subtotal .*\nDiscount .*\nTotal .*\nAmount Paid .*$|^Terms & Notes\nPaid by card\.$/gm;
+  /^ITEM NAME PRICE QTY SUBTOTAL$|^Item (\d+) starts\nsecond line\nthird line\nItem \1 ends\n\$10\.00 2 \$20\.00$|^Subtotal .*\nDiscount .*\nTotal .*\nAmount Paid .*$|^Terms & Notes\nPaid by card\.$/gm;
 
 function expectedBlocks(count: number): string[] {
   return [...Array.from({ length: count }, (_, index) => String(index + 1)), 'Subtotal', 'Terms'];
