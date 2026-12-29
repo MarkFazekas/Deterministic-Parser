@@ -1,0 +1,94 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "transaction-details",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "sample-order-20418-of-the-large-\nspring-sale",
+    "currency": "EUR",
+    "title": "Invoice from Brightwater Art School",
+    "transaction_date": "2027-05-19",
+    "transaction_time": "00:41:57",
+    "time_zone": "PDT",
+    "transaction_type": "Checkout",
+    "transaction_id": "00EXAMPLE00000002",
+    "gross_amount": "-1322.35",
+    "transaction_status": "Completed",
+    "billing_agreement_id": "B-00EXAMPLE0000002",
+    "reason": "Billing Agreement",
+    "note": "Please send both parcels together.\nThank you!",
+    "billing_address": "Northfield Test Industries Inc. EX000000200\nTest Springs\n200 Sample Avenue\n00000\nEXAMPLELAND",
+    "billing_address_status": "Confirmed",
+    "activities": [
+      {
+        "day": "2027-05-18",
+        "kind": "Authorization to Brightwater Art School",
+        "details": "Held",
+        "gross_amount": "-1322.35",
+        "fee_amount": "0.00",
+        "net_amount": "-1322.35"
+      },
+      {
+        "day": "2027-05-19",
+        "kind": "Payment to Brightwater Art School",
+        "gross_amount": "-1322.35",
+        "fee_amount": "-3.45",
+        "net_amount": "-1325.80"
+      }
+    ],
+    "items": [
+      {
+        "item_id": "30551",
+        "name": "Easel, beech wood",
+        "quantity": "1",
+        "price": "1187.50",
+        "subtotal": "1187.50"
+      },
+      {
+        "item_id": "BRUSH-\nSET-12",
+        "name": "Brush set with twelve sizes, in a rolled case of\ncanvas",
+        "quantity": "3",
+        "price": "23.75",
+        "subtotal": "71.25"
+      },
+      {
+        "name": "Paper, sold by weight",
+        "quantity": "2.5",
+        "price": "8.34",
+        "subtotal": "20.84"
+      }
+    ],
+    "order_total": "1279.59",
+    "purchase_total": "-1279.59",
+    "sales_tax": "-31.26",
+    "shipping_amount": "-17.65",
+    "handling_amount": "-2.35",
+    "insurance_amount": "-4.15",
+    "discount": "12.65",
+    "gross_amount_in_details": "-1322.35",
+    "fee_name": "Example Pay Transaction Fee",
+    "transaction_fee": "-3.45",
+    "net_amount": "-1325.80",
+    "card_details": "Card check: passed\nAddress check: not done",
+    "receiver": "Brightwater Art School",
+    "receiver_contact": "https://brightwater.example.com\nhello@brightwater.example.com\n+1 555 0100",
+    "receiver_status": "Verified",
+    "memo": "Easel, brush set and paper for the spring course"
+  },
+  "variable_texts": [
+    {
+      "name": "tracking",
+      "text": "Add a tracking number for each parcel, so that both sides can follow it on the way."
+    },
+    {
+      "name": "agreement_terms",
+      "text": "View the terms of this agreement"
+    },
+    {
+      "name": "help",
+      "text": "Ask Example Pay about this payment on its help page, or report a problem with the seller."
+    }
+  ]
+}

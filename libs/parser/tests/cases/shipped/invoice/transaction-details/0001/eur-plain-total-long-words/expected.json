@@ -1,0 +1,74 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "transaction-details",
+    "version": "0001"
+  },
+  "data": {
+    "invoice_number": "rExampleExampleExampleExa\nmpleExampleExample",
+    "currency": "EUR",
+    "title": "Payment sent to\nTheBrightwaterSchoolOfDrawingPaintingPrintingAndPotteryForChildrenAndA\ndults Limited",
+    "transaction_date": "2027-10-28",
+    "transaction_time": "23:59:59",
+    "time_zone": "Example Standard Time",
+    "transaction_type": "CheckoutWithAnUnusuallyLong\nNameOfItsKind",
+    "transaction_id": "00EXAMPLE0000000500EXAM\nPLE00000005",
+    "gross_amount": "-1109586180368.78",
+    "transaction_status": "CompletedAfterAnAddit\nionalCheck",
+    "billing_address": "NorthfieldTestIndustriesAndPartnersWorldwideIncorporatedWithAnExceptionallyLongNameThatDoesNotFitOnOneLineOfThisPageAtAll\nTest Springs",
+    "billing_address_status": "Confirmed",
+    "activities": [
+      {
+        "day": "2027-10-28",
+        "kind": "Authorizatio\nnToTheBrigh\ntwaterSchoo\nlOfDrawingA\nndPainting",
+        "details": "Waiting\nForConf\nirmation",
+        "gross_amount": "-987654321098.76",
+        "fee_amount": "-987654321098.76",
+        "net_amount": "-1975308642197.52"
+      }
+    ],
+    "items": [
+      {
+        "item_id": "EXAMPLE-\nART-\nSUPPLIES-\n0001-BLUE",
+        "name": "UltramarineBlueAcrylicPaintInARese\nalableAluminiumTubeWithAWideCa\np and a second, quite long\ndescription that needs several lines\nof its column",
+        "quantity": "3",
+        "price": "2468.15",
+        "subtotal": "7404.45"
+      },
+      {
+        "item_id": "2",
+        "name": "The largest numbers",
+        "quantity": "1.123456",
+        "price": "987654321098.76",
+        "subtotal": "1109586172964.33"
+      }
+    ],
+    "order_total": "1109586180368.78",
+    "purchase_total": "1109586180368.78",
+    "sales_tax": "0.00",
+    "shipping_amount": "0.00",
+    "handling_amount": "0.00",
+    "insurance_amount": "0.00",
+    "gross_amount_in_details": "-1109586180368.78",
+    "fee_name": "ExamplePayWithAVeryLongNameThatHasNoSpaces Transaction Fee",
+    "transaction_fee": "0.00",
+    "net_amount": "-1109586180368.78",
+    "receiver": "TheBrightwaterSchoolOfDrawingPaintingPrintingAndPotteryForChildrenAndAdults Limited",
+    "receiver_contact": "https://brightwater.example.com/a-very-long-address-a-very-long-address-a-very-long-address-a-very-long-address-a-very-long-address-a-very-long-\naddress-a-very-long-address-\nthe.office.of.the.school.of.drawing.and.painting@brightwater.example.com",
+    "receiver_status": "Non-US - Verified",
+    "memo": "WatercolourWatercolourWatercolourWatercolourWatercolourWatercolourWatercolourWatercolourWatercolourWatercolourWatercolourWatercolourWaterco\nlourWatercolour"
+  },
+  "variable_texts": [
+    {
+      "name": "help",
+      "text": "Ask Example Pay about this payment on its help page, or report a problem with the seller. Ask Example Pay about this payment on its\nhelp page, or report a problem with the seller. Ask Example Pay about this payment on its help page, or report a problem with the\nseller. Thank you."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "amounts_do_not_add_up",
+      "message": "No line of the transaction activity has the gross amount of the page."
+    }
+  ]
+}
