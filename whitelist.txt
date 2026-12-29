@@ -106,6 +106,7 @@ isprintable
 isspace
 issubset
 iterdir
+killpg
 linewidth
 ljust
 localedata
@@ -162,6 +163,7 @@ pytestmark
 readline
 readouterr
 rect
+recv
 redoc
 removeparam
 removeprefix
@@ -184,6 +186,7 @@ setrlimit
 setstate
 settimeout
 sig
+sigcont
 sighup
 sigint
 sigkill

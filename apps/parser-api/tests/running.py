@@ -1,6 +1,7 @@
 """Starts the real command and talks to it over HTTP."""
 
 import json
+import os
 import re
 import signal
 import subprocess
@@ -20,6 +21,9 @@ type Headers = Mapping[str, str]
 
 NO_HEADERS: Headers = MappingProxyType({})
 PDF_TYPE: Headers = MappingProxyType({"Content-Type": "application/pdf"})
+# Longer than any service needs to end.
+STOP_SECONDS = 60
+ASK_FIRST: Headers = MappingProxyType({"Expect": "100-continue"})
 
 
 @dataclass(frozen=True)
@@ -83,6 +87,17 @@ class Service:
             connection.send(start)
             yield connection
 
+    @contextmanager
+    def enter_queue(self, pdf: bytes, query: str = "") -> Iterator[HTTPConnection]:
+        """Runs the block when the service has taken a file into its queue and waits for the content."""
+        headers = {**announce(len(pdf)), **ASK_FIRST}
+        with self.start_upload(headers, query=query) as connection:
+            assert connection.sock is not None
+            # The service asks for the content only then.
+            request = connection.sock.recv(1024)
+            assert request.startswith(b"HTTP/1.1 100 "), request
+            yield connection
+
     def get(self, path: str, headers: Headers = NO_HEADERS) -> Answer:
         """Asks for something."""
         return self.request("GET", path, headers=headers)
@@ -131,6 +146,8 @@ def run_service(
         stderr=subprocess.PIPE,
         encoding="utf-8",
         env=env,
+        # A group of its own, so that the processes in which it reads the files can be ended with it.
+        start_new_session=True,
     )
     with process:
         assert process.stdout is not None
@@ -145,8 +162,15 @@ def run_service(
 
 def _wait_for_the_end(process: subprocess.Popen[str]) -> tuple[str, str]:
     try:
-        return process.communicate(timeout=60)
+        return process.communicate(timeout=STOP_SECONDS)
     except subprocess.TimeoutExpired:
-        # Otherwise the tests would wait for it forever.
-        process.kill()
+        # Otherwise the tests would wait for it forever, and the files that hang would go on without it.
+        _kill_group(process)
         raise
+
+
+def _kill_group(process: subprocess.Popen[str]) -> None:
+    if sys.platform == "win32":
+        process.kill()
+    else:
+        os.killpg(process.pid, signal.SIGKILL)
