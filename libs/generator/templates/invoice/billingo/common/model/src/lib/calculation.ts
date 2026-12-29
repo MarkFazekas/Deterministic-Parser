@@ -63,12 +63,9 @@ function groupVat(rows: readonly { readonly item: PricedItem; readonly amounts: 
     const key = group.rate ?? `code ${group.code}`;
     groups.set(key, { ...group, vat: amounts.vat.plus(groups.get(key)?.vat ?? 0) });
   }
-  const isRate = ({ rate }: VatGroup): boolean => rate !== undefined;
-  const all = [...groups].map(([, group]) => group);
-  return [
-    ...all.filter((group) => isRate(group)).toSorted((left, right) => new Big(right.rate ?? 0).cmp(left.rate ?? 0)),
-    ...all.filter((group) => !isRate(group)),
-  ];
+  // A code comes after every rate, also after 0.
+  const order = ({ rate }: VatGroup): Big => new Big(rate ?? -1);
+  return [...groups].map(([, group]) => group).toSorted((left, right) => order(right).cmp(order(left)));
 }
 
 function nameGroup({ vatRate = '0', vatCode }: PricedItem): Omit<VatGroup, 'vat'> {

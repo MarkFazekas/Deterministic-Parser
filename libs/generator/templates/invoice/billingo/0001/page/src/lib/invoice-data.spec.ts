@@ -1,7 +1,8 @@
 import { billingo0001 } from '@generator/invoice-billingo-0001-model';
+import { createItem } from '@generator/invoice-billingo-page';
 import { expect, it } from 'vitest';
 
-import { createInvoice, createItem, fromDocument, toDocument } from './invoice-data';
+import { createInvoice, fromDocument, toDocument } from './invoice-data';
 
 const start = createInvoice(new Date(2028, 1, 9, 23, 59));
 

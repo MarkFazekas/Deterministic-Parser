@@ -5,7 +5,7 @@ import { MatButton, MatIconButton } from '@angular/material/button';
 import { InputField } from '@generator/form';
 
 import { createItem, type ItemData } from '../invoice-data';
-import { labels } from '../labels';
+import { sharedLabels } from '../labels';
 
 /** The items, each with its price and its VAT. Every item here is printed. */
 @Component({
@@ -23,7 +23,7 @@ export class ItemsList {
   /** The code of the currency. */
   readonly currency = input.required<string>();
 
-  protected readonly labels = labels;
+  protected readonly labels = sharedLabels;
 
   protected add(): void {
     this.items()().value.update((items) => [...items, createItem()]);

@@ -1,0 +1,54 @@
+<h1 class="title">Billingo invoice, older design</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="invoice-heading">
+    <h2 id="invoice-heading" class="heading">Document</h2>
+    <div class="fields">
+      <div class="column">
+        <mat-form-field>
+          <mat-label>{{ labels['settings.kind'] }}</mat-label>
+          <select matNativeControl [formField]="form.settings.kind">
+            <option value="invoice">Invoice</option>
+            <option value="advance-invoice">Advance invoice</option>
+          </select>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>{{ labels['settings.design'] }}</mat-label>
+          <select matNativeControl [formField]="form.settings.design">
+            <option value="newest">Newest</option>
+            <option value="earlier">Until April 2025</option>
+            <option value="serif">With serifs, as in 2020 and 2021</option>
+          </select>
+          <mat-hint
+            >Until April 2025, the VAT ID of the buyer stood below the address without a label, also in the design with
+            serifs.</mat-hint
+          >
+        </mat-form-field>
+        <mat-checkbox [formField]="form.settings.electronic"
+          >{{ labels['settings.electronic'] }}, changes the title</mat-checkbox
+        >
+        <mat-checkbox [formField]="form.settings.paid">{{ labels['settings.paid'] }}, prints a stamp</mat-checkbox>
+        <gen-input-field important="documents" [label]="labels.documentNumber" [field]="form.documentNumber" />
+        <gen-input-field
+          hint="The advance invoice that this one settles. Prints as the first line of the comment"
+          [label]="labels.referenceNumber"
+          [field]="form.referenceNumber"
+        />
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+        <mat-form-field>
+          <mat-label>{{ labels['settings.rounding'] }}</mat-label>
+          <select matNativeControl [formField]="form.settings.rounding">
+            <option value="whole">Whole forints</option>
+            <option value="two-decimals">Two decimals</option>
+          </select>
+          <mat-hint>Only for amounts in forints. The totals are always whole.</mat-hint>
+        </mat-form-field>
+      </div>
+      <div class="column">
+        <gen-dates-fields [form]="form" [dates]="review().dates" />
+      </div>
+    </div>
+  </section>
+
+  <gen-invoice-sections [amounts]="review().amounts" [form]="form" />
+</form>
