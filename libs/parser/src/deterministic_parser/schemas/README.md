@@ -171,7 +171,7 @@ DUE_DATE = LANGUAGES.label("due date", "Due date", "Due date:", "Payable by")
 
 The context of an entry is the role of the label, and the message is its first English wording. If the language has several wordings, write each on a line of its own, with `\n` between them:
 
-<!-- cspell:ignore fällig -->
+<!-- cspell:ignore fällig -- a German wording as an example -->
 
 ```po
 msgid ""
