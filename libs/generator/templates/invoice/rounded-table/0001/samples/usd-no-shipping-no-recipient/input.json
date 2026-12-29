@@ -1,0 +1,31 @@
+{
+  "template": "invoice/rounded-table/0001",
+  "currency": "USD",
+  "customerName": "Casey Example",
+  "customerAddress": "240 Sample Avenue\n00200 Test Springs\nSampleland",
+  "customerEmail": "casey@example.com",
+  "customerPhone": "+000000000200",
+  "orderNumber": "W-20420",
+  "invoiceNumber": "BW-270420",
+  "issueDate": "2027-04-16",
+  "orderDate": "2027-04-14",
+  "paymentMethod": "gift card",
+  "items": [
+    {
+      "description": "Bird Bath",
+      "quantity": "2",
+      "unitCost": "83.65"
+    },
+    {
+      "description": "Pruning Shears",
+      "quantity": "1",
+      "unitCost": "24.35"
+    }
+  ],
+  "taxRate": "8.25",
+  "sellerName": "Brightwater Garden Goods",
+  "sellerAddress": "14 Example Street\n00014 Sample City\nSampleland",
+  "sellerWebsite": "www.brightwater.example.com",
+  "sellerEmail": "info@brightwater.example.com",
+  "sellerNumbers": "IBAN: EX00 0000 0000 0014\nBIC/swift: TESTGB00\nVAT no. EX000000014\nCompany no. 00000014"
+}

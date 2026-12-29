@@ -4,6 +4,7 @@ import { exoticIndia0001 } from '@generator/invoice-exotic-india-0001-model';
 import { hotmart0001 } from '@generator/invoice-hotmart-0001-model';
 import { linkedin0001 } from '@generator/invoice-linkedin-0001-model';
 import { purchaseConfirmed0001 } from '@generator/invoice-purchase-confirmed-0001-model';
+import { roundedTable0001 } from '@generator/invoice-rounded-table-0001-model';
 import { shiftNetwork0001 } from '@generator/invoice-shift-network-0001-model';
 import { stripe0001 } from '@generator/invoice-stripe-0001-model';
 import { stripe0002 } from '@generator/invoice-stripe-0002-model';
@@ -27,6 +28,7 @@ export const templates: readonly Template[] = [
   hotmart0001,
   linkedin0001,
   purchaseConfirmed0001,
+  roundedTable0001,
   shiftNetwork0001,
   stripe0001,
   stripe0002,
