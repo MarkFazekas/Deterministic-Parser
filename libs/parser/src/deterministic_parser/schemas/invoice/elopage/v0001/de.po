@@ -1,0 +1,222 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "tax number of the seller"
+msgid "Tax number:"
+msgstr "Steuernummer:"
+
+msgctxt "VAT ID"
+msgid "VAT ID"
+msgstr ""
+"Umsatzsteuer-IdNr.\n"
+"Umsatzsteuer-IdNr.:"
+
+msgctxt "shop"
+msgid "Payment provider and licensed reseller of"
+msgstr "Zahlungsanbieter und lizenzierter Händler von"
+
+msgctxt "title"
+msgid "Invoice"
+msgstr "Rechnung"
+
+msgctxt "title of a cancellation"
+msgid "Cancellation invoice"
+msgstr "Stornorechnung"
+
+msgctxt "invoice number"
+msgid "Invoice No:"
+msgstr ""
+"Rechnungsnr.:\n"
+"Rechnungsnummer:"
+
+msgctxt "invoice date"
+msgid "Invoice Date:"
+msgstr "Rechnungsdatum:"
+
+msgctxt "number of the cancelled invoice"
+msgid "Cancellation invoice for invoice no."
+msgstr "Stornorechnung für Rechnung Nr."
+
+msgctxt "date of the cancelled invoice"
+msgid "dated"
+msgstr "vom"
+
+msgctxt "customer ID"
+msgid "Customer ID:"
+msgstr "Kunden-ID:"
+
+msgctxt "customer email"
+msgid "Customer email:"
+msgstr ""
+"Kunden-E-Mail:\n"
+"Kunden E-Mail:"
+
+msgctxt "position"
+msgid "Pos"
+msgstr "Pos"
+
+msgctxt "description"
+msgid "Description"
+msgstr "Bezeichnung"
+
+msgctxt "quantity"
+msgid "Qty"
+msgstr "Anz."
+
+msgctxt "net price"
+msgid "Net unit price"
+msgstr "Stückpreis Netto"
+
+msgctxt "VAT rate"
+msgid "Vat %"
+msgstr "USt. %"
+
+msgctxt "gross price"
+msgid "Gross unit price"
+msgstr "Stückpreis Brutto"
+
+msgctxt "row total"
+msgid "Total gross"
+msgstr ""
+"Bruttopreis\n"
+"Gesamt Brutto"
+
+msgctxt "total"
+msgid "Total"
+msgstr "Gesamt"
+
+msgctxt "net sum"
+msgid "Subtotal Net"
+msgstr "Nettosumme"
+
+msgctxt "VAT"
+msgid "VAT"
+msgstr "USt."
+
+msgctxt "VAT total"
+msgid "Vat total"
+msgstr "USt. Gesamt"
+
+msgctxt "payment details"
+msgid "Payment details"
+msgstr "Details der Zahlung"
+
+msgctxt "last change of the payment"
+msgid "time updated"
+msgstr "Zuletzt geändert"
+
+msgctxt "date of the payment"
+msgid "Received payment:"
+msgstr "Zahlungseingang:"
+
+msgctxt "transaction ID"
+msgid "Transaction ID:"
+msgstr "Transaktions-ID:"
+
+msgctxt "payment method"
+msgid "Payment method:"
+msgstr ""
+"Zahlungsart\n"
+"Zahlungsart:"
+
+msgctxt "bank details"
+msgid "Bank Details:"
+msgstr "Bankverbindung:"
+
+msgctxt "recipient"
+msgid "Recipient:"
+msgstr "Empfänger:"
+
+msgctxt "IBAN"
+msgid "IBAN"
+msgstr "IBAN"
+
+msgctxt "BIC"
+msgid "BIC"
+msgstr "BIC"
+
+msgctxt "payment status"
+msgid "Payment status:"
+msgstr "Zahlungsstatus:"
+
+msgctxt "month"
+msgid "January"
+msgstr "Januar"
+
+msgctxt "month"
+msgid "February"
+msgstr "Februar"
+
+msgctxt "month"
+msgid "March"
+msgstr "März"
+
+msgctxt "month"
+msgid "April"
+msgstr "April"
+
+msgctxt "month"
+msgid "May"
+msgstr "Mai"
+
+msgctxt "month"
+msgid "June"
+msgstr "Juni"
+
+msgctxt "month"
+msgid "July"
+msgstr "Juli"
+
+msgctxt "month"
+msgid "August"
+msgstr "August"
+
+msgctxt "month"
+msgid "September"
+msgstr "September"
+
+msgctxt "month"
+msgid "October"
+msgstr "Oktober"
+
+msgctxt "month"
+msgid "November"
+msgstr "November"
+
+msgctxt "month"
+msgid "December"
+msgstr "Dezember"
+
+msgctxt "weekday"
+msgid "Monday"
+msgstr "Montag"
+
+msgctxt "weekday"
+msgid "Tuesday"
+msgstr "Dienstag"
+
+msgctxt "weekday"
+msgid "Wednesday"
+msgstr "Mittwoch"
+
+msgctxt "weekday"
+msgid "Thursday"
+msgstr "Donnerstag"
+
+msgctxt "weekday"
+msgid "Friday"
+msgstr "Freitag"
+
+msgctxt "weekday"
+msgid "Saturday"
+msgstr "Samstag"
+
+msgctxt "weekday"
+msgid "Sunday"
+msgstr "Sonntag"
+
+msgctxt "word behind a time"
+msgid "o'clock"
+msgstr "Uhr"

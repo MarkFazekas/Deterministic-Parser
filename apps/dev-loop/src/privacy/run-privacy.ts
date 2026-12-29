@@ -5,14 +5,13 @@ import { parseArgs } from 'node:util';
 import type { Context } from '../command.ts';
 import { hasNoText } from '../inventory/document-record.ts';
 import { type Originals, readOriginals } from '../inventory/originals.ts';
+import { groupOf, readAllLayouts } from './branch-layout.ts';
 import { checkPrivacy, type Leak, type PushedFile } from './check-privacy.ts';
 import { checkValues, findFilesWithValues } from './check-values.ts';
-import { type Choice, chooseLayouts, type ChosenLayout } from './choose-layouts.ts';
-import { shareFixedTexts } from './compare-texts.ts';
+import { type Choice, chooseLayouts, type ChosenLayout, type Places } from './choose-layouts.ts';
+import { judgeLayout, readFixedTexts } from './compare-texts.ts';
 import { type Push, readPush } from './pushed-files.ts';
 
-/** A template has fewer of its fixed texts in a layout that it does not copy. The right ones had 35% to 78%. */
-const smallestShare = 0.3;
 /** In full, because a local branch can be called `origin/main` too. */
 const publicBranch = 'refs/remotes/origin/main';
 
@@ -39,7 +38,7 @@ export async function runPrivacy(args: readonly string[], context: Context): Pro
   const places = { workspace: context.workspace, devLoopFolder, originals: originals.records };
   const choice = chooseLayouts(places, push, values.layout);
   const files = [...push.files, ...positionals.map((argument) => readArgument(argument))];
-  await printChoice(choice, push.schemas, context);
+  await printChoice(choice, push.schemas, places, context.print);
   printAll(
     context.print,
     'NOT compared with a layout of their own: the amounts and dates in these files. Read them yourself',
@@ -58,15 +57,21 @@ export async function runPrivacy(args: readonly string[], context: Context): Pro
 async function printChoice(
   { layouts, withoutOriginals, unknown }: Choice,
   schemas: readonly string[],
-  context: Context,
+  places: Places,
+  print: Context['print'],
 ): Promise<void> {
-  const lines = await Promise.all(layouts.map(async (layout) => describeLayout(layout, context.workspace)));
-  printAll(context.print, 'Amounts and dates are compared with these layouts. Confirm each', [
+  const lines = await Promise.all(
+    layouts.map(async (layout) => {
+      const noted = layouts.filter(({ owner }) => owner === layout.owner).map(({ id }) => groupOf(id));
+      return describeLayout(layout, noted, places);
+    }),
+  );
+  printAll(print, 'Amounts and dates are compared with these layouts. Confirm each', [
     ...lines,
     ...withoutOriginals.map((owner) => `${owner}: nothing, because it was noted that it has no originals`),
   ]);
   printAll(
-    context.print,
+    print,
     [
       'Name the layout of each once, for all branches: npm run -s dev-loop -- privacy --layout <name>=<id>.',
       'The id is in layouts.md of the batch; write =none only if there are no originals. No amount was compared for',
@@ -93,17 +98,21 @@ async function listNotCompared(files: readonly PushedFile[], { layouts }: Choice
   return [...new Set(lines)];
 }
 
-async function describeLayout({ owner, id, documents }: ChosenLayout, workspace: string): Promise<string> {
+async function describeLayout(
+  { owner, id, documents }: ChosenLayout,
+  noted: readonly string[],
+  { workspace, devLoopFolder, originals }: Places,
+): Promise<string> {
   const line = `${owner ?? 'this branch'}: ${id}, ${String(documents.length)} files`;
   if (owner === undefined) {
     return line;
   }
-  const share = await shareFixedTexts(workspace, owner, documents);
-  if (share === undefined) {
+  const fixed = await readFixedTexts(workspace, owner);
+  if (fixed.size === 0) {
     return `${line}. Too few samples to tell whether it is the right one`;
   }
-  const found = `${line}, with ${String(Math.round(share * 100))}% of its fixed texts`;
-  return share < smallestShare ? `${found}. WARNING: this looks like the wrong layout` : found;
+  const others = [...readAllLayouts(devLoopFolder, originals)].filter(([other]) => !noted.includes(other));
+  return `${line}, ${judgeLayout(fixed, documents, others)}`;
 }
 
 /** Prints everything that the push has in common with the originals, and returns whether there is nothing. */
