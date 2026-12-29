@@ -1,11 +1,12 @@
 """Starts the real command and talks to it over HTTP."""
 
 import json
+import os
 import re
 import signal
 import subprocess
 import sys
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from dataclasses import dataclass, field
 from http.client import HTTPConnection
 from pathlib import Path
@@ -20,6 +21,9 @@ type Headers = Mapping[str, str]
 
 NO_HEADERS: Headers = MappingProxyType({})
 PDF_TYPE: Headers = MappingProxyType({"Content-Type": "application/pdf"})
+# Longer than any service needs to end.
+STOP_SECONDS = 60
+ASK_FIRST: Headers = MappingProxyType({"Expect": "100-continue"})
 
 
 @dataclass(frozen=True)
@@ -63,6 +67,17 @@ class Service:
         assert found, self.greeting
         return int(found[1])
 
+    def find_workers(self) -> list[int]:
+        """Lists the processes in which it reads files, on Linux only."""
+        # The service starts a worker from any of its threads.
+        children = Path(f"/proc/{self.process.pid}/task").glob("*/children")
+        found: list[int] = []
+        for path in children:
+            # A thread may end meanwhile.
+            with suppress(FileNotFoundError, ProcessLookupError):
+                found += map(int, path.read_text().split())
+        return found
+
     @contextmanager
     def connect(self) -> Iterator[HTTPConnection]:
         """Opens a connection."""
@@ -81,6 +96,17 @@ class Service:
                 connection.putheader(name, text)
             connection.endheaders()
             connection.send(start)
+            yield connection
+
+    @contextmanager
+    def enter_queue(self, pdf: bytes, query: str = "") -> Iterator[HTTPConnection]:
+        """Runs the block when the service has taken a file into its queue and waits for the content."""
+        headers = {**announce(len(pdf)), **ASK_FIRST}
+        with self.start_upload(headers, query=query) as connection:
+            assert connection.sock is not None
+            # The service asks for the content only then.
+            request = connection.sock.recv(1024)
+            assert request.startswith(b"HTTP/1.1 100 "), request
             yield connection
 
     def get(self, path: str, headers: Headers = NO_HEADERS) -> Answer:
@@ -139,14 +165,24 @@ def run_service(
             yield service
         finally:
             process.send_signal(stop_signal)
-            service.log += _wait_for_the_end(process)
+            service.log += _wait_for_the_end(service)
     assert process.returncode == exit_code, service.log
 
 
-def _wait_for_the_end(process: subprocess.Popen[str]) -> tuple[str, str]:
+def _wait_for_the_end(service: Service) -> tuple[str, str]:
     try:
-        return process.communicate(timeout=60)
+        return service.process.communicate(timeout=STOP_SECONDS)
     except subprocess.TimeoutExpired:
-        # Otherwise the tests would wait for it forever.
-        process.kill()
+        # Otherwise the tests would wait for it forever, and the files that hang would go on without it.
+        _kill(service)
         raise
+
+
+def _kill(service: Service) -> None:
+    # Nothing finds them any more when the service is gone.
+    workers = service.find_workers()
+    # First, because it would start the next file when a worker ends.
+    service.process.kill()
+    for worker in workers:
+        with suppress(ProcessLookupError):
+            os.kill(worker, signal.SIGKILL)

@@ -128,6 +128,33 @@ test('answers at once after the server was removed during its check', async ({ p
   check.release();
 });
 
+test('gives up a PDF that waits for the check of a server at once when the server is changed or removed', async ({
+  page,
+  preparedService,
+  service,
+}) => {
+  const oldCheck = await holdRequests(page, preparedService.address, 'GET');
+  const newCheck = await holdRequests(page, service.address, 'GET');
+  await connect(page, preparedService.address);
+  await oldCheck.arrived;
+  await choosePdf(page, 'march.pdf', 'complete');
+  await expect(outcome(page)).toHaveText(/march\.pdf.*Reading the PDF/);
+
+  await addressField(page).fill(service.address);
+  await page.keyboard.press('Enter');
+  await expect(outcome(page)).toHaveText(/march\.pdf.*Not parsed.*The server was changed before it answered\./);
+  await newCheck.arrived;
+  await choosePdf(page, 'april.pdf', makePdf('Hello'));
+  await expect(outcome(page)).toHaveText(/april\.pdf.*Reading the PDF/);
+
+  await page.getByRole('button', { name: 'Remove' }).press('Enter');
+  await expect(outcome(page)).toHaveText(/april\.pdf.*Not parsed.*The server was changed before it answered\./);
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations).toStrictEqual([]);
+  oldCheck.release();
+  newCheck.release();
+});
+
 test('sends nothing without a server', async ({ page }) => {
   await page.goto('./');
   await choosePdf(page, 'march.pdf', makePdf('Hello'));
