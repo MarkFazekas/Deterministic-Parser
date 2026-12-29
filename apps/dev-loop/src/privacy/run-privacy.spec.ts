@@ -84,6 +84,19 @@ it('fails when an original was added after the inventory', async () => {
   expect(await run(runPrivacy)).toStrictEqual([false, expect.stringContaining('two.pdf: new, changed') as string]);
 });
 
+it('tells how many originals have no text to compare, without stopping the push', async () => {
+  const { originals, run } = prepare();
+  writeFileSync(path.join(originals, 'scan.pdf'), makePdf({ pages: [''] }));
+  writeFileSync(path.join(originals, 'stamp.pdf'), makePdf({ pages: [write([10, 80, 'Page 1'])] }));
+  await run(runInventory, originals);
+
+  const [isGood, output] = await run(runPrivacy);
+
+  expect(isGood).toBe(true);
+  expect(output).toMatch(/^2 originals hold no readable text and were NOT compared; .*dev-loop\/\*\/layouts\.md$/m);
+  expect(output).toContain('with 3 originals, 2 of which have no readable text');
+});
+
 it('shows what a push newly allows, and its pictures', async () => {
   const { workspace, originals, writeText, run } = prepare();
   await run(runInventory, originals);

@@ -6,8 +6,15 @@ const tags: ReadonlySet<string> = new Set(
   ).split(' '),
 );
 
+/** What a text needs for any of the replacements in `cleanText`. Most texts have none of it, and searching once is fast. */
+const unclean = /[^\t -~]|[<\\&%]|sha\d/;
+
 /** Takes back how a text is written in HTML, JSON, TypeScript or a URL, and drops tags, accents and checksums. */
 export function cleanText(text: string): string {
+  return unclean.test(text) ? replaceAll(text) : text;
+}
+
+function replaceAll(text: string): string {
   return text
     .replaceAll(/<\/?([a-z][a-z\d]*)(?=[\s/>])/gi, (written, name: string) =>
       tags.has(name.toLowerCase()) ? ' ' : written,
