@@ -39,6 +39,8 @@ class DrawingReader:
         self._limit: Rect | None = None
         self._clip: Area | None = None
         self._scales: dict[object, GlyphScale] = {}
+        # Whether the last character was one.
+        self._is_space = False
 
     def read(self, page: LTContainer[Any]) -> None:
         """Adds what is in a page."""
@@ -52,8 +54,10 @@ class DrawingReader:
         """Adds an object of the page."""
         position = len(self.drawing.characters)
         if isinstance(part, LTChar):
-            if not _is_blank(part.get_text()):
+            is_space = _is_blank(part.get_text())
+            if not is_space:
                 self.drawing.characters.append(self._read_character(part))
+            self._is_space = is_space
             return
         area = self._frame.place(part.bbox)
         if isinstance(part, LTImage):
@@ -77,6 +81,7 @@ class DrawingReader:
             baseline=baseline,
             start=start,
             end=start + abs(part.adv) * direction.stretch,
+            follows_space=self._is_space,
         )
         if string.rise:
             # The letters of an exponent start above the line.

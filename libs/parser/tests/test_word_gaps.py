@@ -16,6 +16,10 @@ def draw(shown: bytes, spacing: bytes = b"") -> bytes:
     return b"BT /F1 10 Tf 50 742 Td %b [%b] TJ ET" % (spacing, shown)
 
 
+# The space stands at the end of another text, and the letter after it is on the line above.
+DRAWN_APART = draw(b"(Due:)") + b" BT /F1 10 Tf 50 700 Td (Next ) Tj 21.72 42 Td (5) Tj ET"
+
+
 @pytest.mark.parametrize(
     ("drawing", "expected"),
     [
@@ -28,6 +32,12 @@ def draw(shown: bytes, spacing: bytes = b"") -> bytes:
         # A space of Helvetica is 0.278 of the font size wide, so 0.148 is left of it.
         (draw(b"(a tight line of text)", b"-1.3 Tw"), "a tight line of text"),
         (draw(b"(a) -147 (w) 15 (ide) -147 (l) -30 (ine)", b"0.2 Tc"), "a wide line"),
+        # The space is moved back until only a part of its width is left.
+        (draw(b"(Due: ) 218 (5)"), "Due: 5"),
+        (draw(b"(Due:) -60 (5)"), "Due:5"),
+        (draw(b"(12 ) 238 (34)"), "1234"),
+        (draw(b"(12 ) 300 (34)"), "1234"),
+        (DRAWN_APART, "Due:5\nNext"),
     ],
     ids=[
         "narrow",
@@ -38,6 +48,11 @@ def draw(shown: bytes, spacing: bytes = b"") -> bytes:
         "justified and stretched",
         "justified and squeezed",
         "kerning",
+        "narrow space",
+        "the same gap without a space",
+        "space over nearly the whole gap",
+        "space under the next letter",
+        "space that belongs to another text",
     ],
 )
 def test_words_are_apart_and_letters_are_not(make_library: MakeLibrary, drawing: bytes, expected: str) -> None:
