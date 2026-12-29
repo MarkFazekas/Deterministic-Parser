@@ -1,0 +1,48 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "rounded-table",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "order_number": "W-20420",
+    "invoice_number": "BW-270420",
+    "issue_date": "2027-04-16",
+    "order_date": "2027-04-14",
+    "payment_method": "gift card",
+    "currency_symbol": "$",
+    "buyer": "Casey Example\n240 Sample Avenue\n00200 Test Springs\nSampleland\ncasey@example.com\n+000000000200",
+    "items": [
+      {
+        "description": "Bird Bath",
+        "quantity": "2",
+        "unit_price": "83.65",
+        "tax": "13.80",
+        "total": "181.10"
+      },
+      {
+        "description": "Pruning Shears",
+        "quantity": "1",
+        "unit_price": "24.35",
+        "tax": "2.01",
+        "total": "26.36"
+      }
+    ],
+    "total_excluding_tax": "191.65",
+    "tax_rate": "8.25",
+    "tax": "15.81",
+    "total": "207.46",
+    "seller": "Brightwater Garden Goods\n14 Example Street\n00014 Sample City\nSampleland",
+    "seller_contact": "www.brightwater.example.com\ninfo@brightwater.example.com",
+    "seller_details": "Company no. 00000014\nTax ID: EX000000014\nAccount: EX00 0000 0000 0014\nBank code: TESTGB00"
+  },
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"$\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 1
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "rounded-table",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "credit note",
+    "invoice_number": "BW-270431",
+    "issue_date": "2027-05-18",
+    "payment_method": "PayPal",
+    "shipping_method": "parcel service",
+    "original_invoice_number": "BW-270406",
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "buyer": "Northfield Ltd.\nCasey Example\n240 Sample Avenue\n00200 Test Springs\nSampleland\ncasey@example.com\n+000000000200",
+    "buyer_tax_number": "EX000000200",
+    "ship_to": "Jamie Example\n7 Placeholder Lane\n00300 Demo Harbour\nSampleland\njamie@example.com\n+000000000300",
+    "items": [
+      {
+        "description": "Oak Bench, Large",
+        "quantity": "1",
+        "unit_price": "-312.45",
+        "tax": "-1935.55",
+        "total": "-2248.00"
+      },
+      {
+        "description": "Zinc Watering Can",
+        "quantity": "1",
+        "unit_price": "-33.28",
+        "tax": "-12.80",
+        "total": "-46.08"
+      },
+      {
+        "description": "Shipping & packaging",
+        "quantity": "1",
+        "unit_price": "-118.60",
+        "tax": "-23.72",
+        "total": "-142.32"
+      }
+    ],
+    "total_excluding_tax": "-2030.33",
+    "tax_rate": "20",
+    "tax": "-406.07",
+    "total": "-2436.40",
+    "seller": "Brightwater Garden Goods\n14 Example Street\n00014 Sample City\nSampleland",
+    "seller_contact": "www.brightwater.example.com\ninfo@brightwater.example.com",
+    "seller_details": "Company no. 00000014\nTax ID: EX000000014\nAccount: EX00 0000 0000 0014\nBank code: TESTGB00"
+  },
+  "warnings": [
+    {
+      "code": "amounts_do_not_add_up",
+      "message": "The VAT of item 1 is not the VAT rate of its price."
+    },
+    {
+      "code": "amounts_do_not_add_up",
+      "message": "The VAT of item 2 is not the VAT rate of its price."
+    },
+    {
+      "code": "amounts_do_not_add_up",
+      "message": "The VAT of the items does not add up to the VAT of the totals."
+    }
+  ]
+}

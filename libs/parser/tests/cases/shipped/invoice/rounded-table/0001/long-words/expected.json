@@ -1,0 +1,51 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "rounded-table",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "order_number": "OOOOOOOOOOOOOOOOOOOOOOOOOO\nOOOOOOOOOOOOOOOOOOOOOOOOOO\nOOOOOOOO",
+    "invoice_number": "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "issue_date": "2027-05-14",
+    "order_date": "2027-04-28",
+    "payment_method": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+    "shipping_method": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS\nSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+    "currency": "CHF",
+    "currency_symbol": "CHF",
+    "buyer": "NNNNNNNNNNNNNNNNNNNNNNNNN\nNNNNNNNNNNNNNNNNNNNNNNNNN\nNNNNNNNNNNN\nWWWWWWWWWWWWWWWWWWW\nWWWWWWWWWWWWWWWWWWW\nWWWWWWWWWWWWWWWWWWW\nWWWWWWWWWWWWW\ncccccccccccccccccccccccccccccccccccc\ncccccccccccccc@example.com\n00000000000000000000000000000000\n000000000000000000",
+    "ship_to": "RRRRRRRRRRRRRRRRRRRR\nRRRRRRRRRRRRRRRRRRRR\nRRRRRRRRRRRRRRRRRRRR\nR\nWWWWWWWWWWWWWWW\nWWWWWWWWWWWWWWW\nWWWWWWWWWWWWWWW\nWWWWWWWWWWWWWWW\nWWWWWWWWWW\nrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\nrrrrrrr@example.com\n00000000000000000000000000\n000000000000000000000000",
+    "items": [
+      {
+        "description": "WWWWWWWW\nWWWWWWWW\nWWWWWWWW\nWWWWWWWW\nWWWWWWWW\nWWWWWWWW\nWWWWWWWW\nWWWWWWWW\nWWWWWWWW\nWWWWWWWW\nWWWWWWWW\nWWWWWWWW\nWWWWWWWW\nWWWWWWWW\nWWWWWWWW\nWWWWWWWW\nWWWWWWWW\nWWWW",
+        "quantity": "1",
+        "unit_price": "888888888888.89",
+        "tax": "7901234560000.00",
+        "total": "8790123448888.89"
+      },
+      {
+        "description": "Seed Tray",
+        "quantity": "888888888.888888",
+        "unit_price": "7.85",
+        "tax": "62024691296.00",
+        "total": "69002469073.78"
+      },
+      {
+        "description": "Shipping &\npackaging",
+        "quantity": "1",
+        "unit_price": "888888888888.00",
+        "tax": "7901234559992.10",
+        "total": "8790123448880.10"
+      }
+    ],
+    "total_excluding_tax": "1784755555554.67",
+    "tax_rate": "888.888888",
+    "tax": "15864493811288.10",
+    "total": "17649249366842.77",
+    "seller": "BBBBBBBBBBBBBBBBBBBBBBBBBBB\nBBBBBBBBBBBBBBBBBBBBBBBBBBB\nBBBBBB\nWWWWWWWWWWWWWWWWWWWW\nWWWWWWWWWWWWWWWWWWWW\nWWWWWWWWWWWWWWWWWWWW\nWWWWWWWWWW",
+    "seller_contact": "www.bbbbbbbbbbbbbbbbbbbbbb\nbbbbbbbbbbbbbbbbbbbbbbbbbbb\nb.example.com\nbbbbbbbbbbbbbbbbbbbbbbbbbbb\nbbbbbbbbbbbbbbbbbbbbbbb@ex\nample.com",
+    "seller_details": "NNNNNNNNNNNNNNNNNNNNNNNN\nNNNNNNNNNNNNNNNNNNNNNNNN\nNNNNNNNNNNNN"
+  }
+}

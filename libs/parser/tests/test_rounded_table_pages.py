@@ -1,0 +1,55 @@
+"""Checks invoices with the layout Rounded Table that have several pages."""
+
+from dataclasses import replace
+
+import pytest
+from made_rounded_tables import MadeItem
+from rounded_table import PLAIN, is_left, list_leftovers, list_warnings, read_fields, sell_many, vary
+
+ON_PAGE = 13
+
+
+@pytest.mark.parametrize("count", range(ON_PAGE + 1))
+def test_each_number_of_items_on_one_page_is_read(count: int) -> None:
+    invoice = sell_many(count)
+
+    assert not list_warnings(invoice)
+    assert len(read_fields(invoice)["items"]) == count
+
+
+@pytest.mark.parametrize("count", range(19, 41, 3))
+def test_a_table_goes_on_below_a_repeated_header(count: int) -> None:
+    invoice = sell_many(count, page_break=18)
+
+    names = [item["description"] for item in read_fields(invoice)["items"]]
+    assert names == [f"Lantern {number}" for number in range(count)]
+
+
+def test_a_footer_can_start_a_new_page() -> None:
+    invoice = replace(sell_many(ON_PAGE), is_footer_on_new_page=True)
+
+    assert read_fields(invoice)["seller"] == "\n".join(PLAIN.seller)
+
+
+BROKEN = sell_many(2, page_break=1)
+NO_NUMBERS = MadeItem(quantity="", price="", tax="", total="")
+ONLY_A_NAME = replace(NO_NUMBERS, name="\fLantern")
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        (48, 20, "Terms apply", 9.375),
+        (48, 62, "Terms apply", 9.375),
+        (200, 47.4, "Fee", 11.25),
+        (500, 800, "2 / 3", 9.375),
+    ],
+)
+def test_a_text_on_a_later_page_is_left(extra: tuple[float, float, str, float]) -> None:
+    assert list_leftovers(replace(BROKEN, late_extra=(extra,)))
+
+
+def test_a_name_does_not_go_on_at_the_next_page() -> None:
+    invoice = vary(items=(MadeItem(), ONLY_A_NAME))
+
+    assert is_left("Lantern", invoice)

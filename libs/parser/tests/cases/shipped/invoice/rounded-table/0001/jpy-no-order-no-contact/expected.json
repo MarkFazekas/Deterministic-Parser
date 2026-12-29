@@ -1,0 +1,55 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "rounded-table",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "invoice_number": "BW-270421",
+    "issue_date": "2027-10-04",
+    "currency_symbol": "¥",
+    "buyer": "Casey Example",
+    "ship_to": "Jamie Example\n7 Placeholder Lane",
+    "items": [
+      {
+        "description": "Garden Twine",
+        "quantity": "12",
+        "unit_price": "640",
+        "tax": "768",
+        "total": "8448"
+      },
+      {
+        "description": "Zinc Watering Can",
+        "quantity": "1",
+        "unit_price": "8400",
+        "tax": "840",
+        "total": "9240"
+      },
+      {
+        "description": "Shipping & packaging",
+        "quantity": "1",
+        "unit_price": "0",
+        "tax": "0",
+        "total": "0"
+      }
+    ],
+    "total_excluding_tax": "16080",
+    "tax_rate": "10",
+    "tax": "1608",
+    "total": "17688",
+    "seller": "Brightwater Garden Goods\n14 Example Street\n00014 Sample City\nSampleland"
+  },
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"¥\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 1
+    },
+    {
+      "code": "whole_amounts",
+      "message": "The amounts have no decimals, so each point in them is taken for a sign between thousands."
+    }
+  ]
+}

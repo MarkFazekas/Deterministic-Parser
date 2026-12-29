@@ -1,0 +1,71 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "rounded-table",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "credit note",
+    "order_number": "W-20419",
+    "invoice_number": "BW-270432",
+    "issue_date": "2027-06-07",
+    "order_date": "2027-04-13",
+    "payment_method": "PayPal",
+    "shipping_method": "parcel service",
+    "original_invoice_number": "BW-270398",
+    "currency_symbol": "$",
+    "buyer": "Northfield Ltd.\nCasey Example\n240 Sample Avenue\n00200 Test Springs\nSampleland\ncasey@example.com\n+000000000200",
+    "buyer_tax_number": "EX000000200",
+    "ship_to": "Jamie Example\n7 Placeholder Lane\n00300 Demo Harbour\nSampleland\njamie@example.com\n+000000000300",
+    "items": [
+      {
+        "description": "Garden Twine",
+        "quantity": "2",
+        "unit_price": "-4.35",
+        "tax": "-0.95",
+        "total": "-9.65"
+      },
+      {
+        "description": "Seed Tray",
+        "quantity": "4",
+        "unit_price": "-7.85",
+        "tax": "-2.59",
+        "total": "-33.99"
+      },
+      {
+        "description": "Shipping & packaging",
+        "quantity": "1",
+        "unit_price": "-6.40",
+        "tax": "-0.53",
+        "total": "-6.93"
+      }
+    ],
+    "total_excluding_tax": "-46.71",
+    "tax_rate": "8.25",
+    "tax": "-3.85",
+    "total": "-50.57",
+    "seller": "Brightwater Garden Goods\n14 Example Street\n00014 Sample City\nSampleland",
+    "seller_contact": "www.brightwater.example.com\ninfo@brightwater.example.com",
+    "seller_details": "Company no. 00000014\nTax ID: EX000000014\nAccount: EX00 0000 0000 0014\nBank code: TESTGB00"
+  },
+  "warnings": [
+    {
+      "code": "ambiguous_currency",
+      "message": "\"$\" does not say for certain which currency it is, so the currency is empty.",
+      "page": 1
+    },
+    {
+      "code": "amounts_do_not_add_up",
+      "message": "The VAT of item 1 is not the VAT rate of its price."
+    },
+    {
+      "code": "amounts_do_not_add_up",
+      "message": "The VAT of the items does not add up to the VAT of the totals."
+    },
+    {
+      "code": "amounts_do_not_add_up",
+      "message": "The total excluding VAT and the VAT do not add up to the total including VAT."
+    }
+  ]
+}
