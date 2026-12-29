@@ -1,0 +1,29 @@
+{
+  "template": "invoice/linkedin/0001",
+  "currency": "EUR",
+  "sellerName": "Brightwater Networks Ltd.",
+  "sellerAddress": "14 Example Street, Sample City, Sampleland",
+  "sellerTaxId": "EX000000014",
+  "effectiveDate": "2027-03-09",
+  "transactionId": "P0000020417",
+  "invoiceNumber": "400000020417",
+  "customerEmail": "casey.example.accounts@example.com",
+  "transactionDate": "2027-03-17",
+  "billingFrequency": "Quarterly",
+  "paymentMethod": "VISA ****0000",
+  "customerName": "Casey Example",
+  "customerLocation": "00200, Exampleland",
+  "customerTaxId": "EX000000200",
+  "customerDetails": "Northfield Test Industries Inc., accounts office, 200 Sample Avenue, Test Springs, tax number EX000000200",
+  "items": [
+    {
+      "description": "Design Library\nMarch 9 to June 8, 2027",
+      "unitCost": "64",
+      "quantity": "1"
+    }
+  ],
+  "discountDescription": "Welcome discount, 20%",
+  "discount": "12.80",
+  "renewalNote": "This plan goes on by itself. On June 9, 2027 we charge EUR64.00 without tax to the same card, and then again at the start of every new period. If you no longer need it, open the [billing page] of your account at least one day earlier and turn the automatic payment off. Everything that you saved stays readable for ninety days.",
+  "helpNote": "Something looks wrong? Write to [accounts@brightwater.example.com] and name the number of this invoice."
+}

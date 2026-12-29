@@ -1,0 +1,25 @@
+{
+  "template": "invoice/linkedin/0001",
+  "currency": "JPY",
+  "sellerName": "Brightwater Networks Ltd.",
+  "sellerAddress": "14 Example Street, Sample City, Sampleland",
+  "sellerTaxId": "EX000000014",
+  "effectiveDate": "2027-09-18",
+  "transactionId": "P0000020420",
+  "invoiceNumber": "400000020420",
+  "customerEmail": "sample@example.com",
+  "transactionDate": "2027-09-24",
+  "billingFrequency": "Yearly",
+  "paymentMethod": "AMEX ****0000",
+  "customerName": "Casey Sample",
+  "customerLocation": "00300, Sampleland",
+  "items": [
+    {
+      "description": "Recipe Archive\nSeptember 18, 2027 to September 17, 2028",
+      "unitCost": "46800",
+      "quantity": "1"
+    }
+  ],
+  "discountDescription": "Early booking discount, 10%",
+  "discount": "4680"
+}
