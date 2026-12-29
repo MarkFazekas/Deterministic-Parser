@@ -1,0 +1,294 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "terms-and-notes",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "receipt",
+    "receipt_number": "RCT-20422",
+    "payment_date": "2027-06-18",
+    "currency": "USD",
+    "total": "3777.60",
+    "amount_paid": "3777.60",
+    "seller_name": "Brightwater Art School",
+    "seller_details": "(555) 010-0142\n14 Example Street, Building B\nSample City, EX 00000\nSampleland\nhttps://brightwater.example.com",
+    "buyer": "Casey Example\ncasey@example.com\nSampleland",
+    "items": [
+      {
+        "name": "Lesson 01",
+        "price": "12.25",
+        "quantity": "2",
+        "subtotal": "24.50"
+      },
+      {
+        "name": "Lesson 02",
+        "price": "13.25",
+        "quantity": "3",
+        "subtotal": "39.75"
+      },
+      {
+        "name": "Lesson 03, live online class with homework, feedback and a\nprinted workbook",
+        "price": "14.25",
+        "quantity": "4",
+        "subtotal": "57.00"
+      },
+      {
+        "name": "Lesson 04",
+        "price": "15.25",
+        "quantity": "1",
+        "subtotal": "15.25"
+      },
+      {
+        "name": "Lesson 05",
+        "price": "16.25",
+        "quantity": "2",
+        "subtotal": "32.50"
+      },
+      {
+        "name": "Lesson 06, live online class with homework, feedback and a\nprinted workbook",
+        "price": "17.25",
+        "quantity": "3",
+        "subtotal": "51.75"
+      },
+      {
+        "name": "Lesson 07",
+        "price": "18.25",
+        "quantity": "4",
+        "subtotal": "73.00"
+      },
+      {
+        "name": "Lesson 08",
+        "price": "19.25",
+        "quantity": "1",
+        "subtotal": "19.25"
+      },
+      {
+        "name": "Lesson 09, live online class with homework, feedback and a\nprinted workbook",
+        "price": "20.25",
+        "quantity": "2",
+        "subtotal": "40.50"
+      },
+      {
+        "name": "Lesson 10",
+        "price": "21.25",
+        "quantity": "3",
+        "subtotal": "63.75"
+      },
+      {
+        "name": "Lesson 11",
+        "price": "22.25",
+        "quantity": "4",
+        "subtotal": "89.00"
+      },
+      {
+        "name": "Lesson 12, live online class with homework, feedback and a\nprinted workbook",
+        "price": "23.25",
+        "quantity": "1",
+        "subtotal": "23.25"
+      },
+      {
+        "name": "Lesson 13",
+        "price": "24.25",
+        "quantity": "2",
+        "subtotal": "48.50"
+      },
+      {
+        "name": "Lesson 14",
+        "price": "25.25",
+        "quantity": "3",
+        "subtotal": "75.75"
+      },
+      {
+        "name": "Lesson 15, live online class with homework, feedback and a\nprinted workbook",
+        "price": "26.25",
+        "quantity": "4",
+        "subtotal": "105.00"
+      },
+      {
+        "name": "Lesson 16",
+        "price": "27.25",
+        "quantity": "1",
+        "subtotal": "27.25"
+      },
+      {
+        "name": "Lesson 17",
+        "price": "28.25",
+        "quantity": "2",
+        "subtotal": "56.50"
+      },
+      {
+        "name": "Lesson 18, live online class with homework, feedback and a\nprinted workbook",
+        "price": "29.25",
+        "quantity": "3",
+        "subtotal": "87.75"
+      },
+      {
+        "name": "Lesson 19",
+        "price": "30.25",
+        "quantity": "4",
+        "subtotal": "121.00"
+      },
+      {
+        "name": "Lesson 20",
+        "price": "31.25",
+        "quantity": "1",
+        "subtotal": "31.25"
+      },
+      {
+        "name": "Lesson 21, live online class with homework, feedback and a\nprinted workbook",
+        "price": "32.25",
+        "quantity": "2",
+        "subtotal": "64.50"
+      },
+      {
+        "name": "Lesson 22",
+        "price": "33.25",
+        "quantity": "3",
+        "subtotal": "99.75"
+      },
+      {
+        "name": "Lesson 23",
+        "price": "34.25",
+        "quantity": "4",
+        "subtotal": "137.00"
+      },
+      {
+        "name": "Lesson 24, live online class with homework, feedback and a\nprinted workbook",
+        "price": "35.25",
+        "quantity": "1",
+        "subtotal": "35.25"
+      },
+      {
+        "name": "Lesson 25",
+        "price": "36.25",
+        "quantity": "2",
+        "subtotal": "72.50"
+      },
+      {
+        "name": "Lesson 26",
+        "price": "37.25",
+        "quantity": "3",
+        "subtotal": "111.75"
+      },
+      {
+        "name": "Lesson 27, live online class with homework, feedback and a\nprinted workbook",
+        "price": "38.25",
+        "quantity": "4",
+        "subtotal": "153.00"
+      },
+      {
+        "name": "Lesson 28",
+        "price": "39.25",
+        "quantity": "1",
+        "subtotal": "39.25"
+      },
+      {
+        "name": "Lesson 29",
+        "price": "40.25",
+        "quantity": "2",
+        "subtotal": "80.50"
+      },
+      {
+        "name": "Lesson 30, live online class with homework, feedback and a\nprinted workbook",
+        "price": "41.25",
+        "quantity": "3",
+        "subtotal": "123.75"
+      },
+      {
+        "name": "Lesson 31",
+        "price": "42.25",
+        "quantity": "4",
+        "subtotal": "169.00"
+      },
+      {
+        "name": "Lesson 32",
+        "price": "43.25",
+        "quantity": "1",
+        "subtotal": "43.25"
+      },
+      {
+        "name": "Lesson 33, live online class with homework, feedback and a\nprinted workbook",
+        "price": "44.25",
+        "quantity": "2",
+        "subtotal": "88.50"
+      },
+      {
+        "name": "Lesson 34",
+        "price": "45.25",
+        "quantity": "3",
+        "subtotal": "135.75"
+      },
+      {
+        "name": "Lesson 35",
+        "price": "46.25",
+        "quantity": "4",
+        "subtotal": "185.00"
+      },
+      {
+        "name": "Lesson 36, live online class with homework, feedback and a\nprinted workbook",
+        "price": "47.25",
+        "quantity": "1",
+        "subtotal": "47.25"
+      },
+      {
+        "name": "Lesson 37",
+        "price": "48.25",
+        "quantity": "2",
+        "subtotal": "96.50"
+      },
+      {
+        "name": "Lesson 38",
+        "price": "49.25",
+        "quantity": "3",
+        "subtotal": "147.75"
+      },
+      {
+        "name": "Lesson 39, live online class with homework, feedback and a\nprinted workbook",
+        "price": "50.25",
+        "quantity": "4",
+        "subtotal": "201.00"
+      },
+      {
+        "name": "Lesson 40",
+        "price": "51.25",
+        "quantity": "1",
+        "subtotal": "51.25"
+      },
+      {
+        "name": "Lesson 41",
+        "price": "52.25",
+        "quantity": "2",
+        "subtotal": "104.50"
+      },
+      {
+        "name": "Lesson 42, live online class with homework, feedback and a\nprinted workbook",
+        "price": "53.25",
+        "quantity": "3",
+        "subtotal": "159.75"
+      },
+      {
+        "name": "Lesson 43",
+        "price": "54.25",
+        "quantity": "4",
+        "subtotal": "217.00"
+      },
+      {
+        "name": "Lesson 44",
+        "price": "55.25",
+        "quantity": "1",
+        "subtotal": "55.25"
+      },
+      {
+        "name": "Lesson 45, live online class with homework, feedback and a\nprinted workbook",
+        "price": "56.25",
+        "quantity": "2",
+        "subtotal": "112.50"
+      }
+    ],
+    "subtotal": "3814.00",
+    "discount": "-36.40",
+    "terms": "Rule 01 of the school\nRule 02 of the school\nRule 03 of the school\nRule 04 of the school\nRule 05 of the school\nRule 06 of the school\nRule 07 of the school\nRule 08 of the school\nRule 09 of the school\nRule 10 of the school\nRule 11 of the school\nRule 12 of the school\nRule 13 of the school\nRule 14 of the school\nRule 15 of the school\nRule 16 of the school\nRule 17 of the school\nRule 18 of the school\nRule 19 of the school\nRule 20 of the school\nRule 21 of the school\nRule 22 of the school\nRule 23 of the school\nRule 24 of the school\nRule 25 of the school\nRule 26 of the school\nRule 27 of the school\nRule 28 of the school\nRule 29 of the school\nRule 30 of the school\nRule 31 of the school\nRule 32 of the school\nRule 33 of the school\nRule 34 of the school\nRule 35 of the school\nRule 36 of the school\nRule 37 of the school\nRule 38 of the school\nRule 39 of the school\nRule 40 of the school"
+  }
+}

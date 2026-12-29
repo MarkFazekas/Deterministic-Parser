@@ -8,6 +8,7 @@ it('lists every template version', () => {
     { documentType: 'invoice', name: 'elopage', version: '0001' },
     { documentType: 'invoice', name: 'exotic-india', version: '0001' },
     { documentType: 'invoice', name: 'hotmart', version: '0001' },
+    { documentType: 'invoice', name: 'linkedin', version: '0001' },
     { documentType: 'invoice', name: 'purchase-confirmed', version: '0001' },
     { documentType: 'invoice', name: 'shift-network', version: '0001' },
     { documentType: 'invoice', name: 'stripe', version: '0001' },
