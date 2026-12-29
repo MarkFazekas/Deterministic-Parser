@@ -237,3 +237,5 @@ xobjmap
 thrivecart
 woocommerce
 billzone
+hu
+szamlazz

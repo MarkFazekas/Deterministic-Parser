@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "szamlazz-hu",
+    "version": "0001"
+  },
+  "data": {
+    "title": "INVOICE",
+    "kind": "invoice",
+    "net_total": "0",
+    "vat_total": "0",
+    "gross_total": "0",
+    "total": "0",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "vat_rates": [],
+    "signature_note": "The invoice is valid without signature and stamp!"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/1"
+    }
+  ]
+}

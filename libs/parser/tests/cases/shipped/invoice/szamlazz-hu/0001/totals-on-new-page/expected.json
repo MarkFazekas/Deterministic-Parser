@@ -1,0 +1,245 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "szamlazz-hu",
+    "version": "0001"
+  },
+  "data": {
+    "title": "ELECTRONIC INVOICE",
+    "kind": "invoice",
+    "invoice_number": "BW-2027-475",
+    "seller": "Brightwater Garden Goods\n00014 Sample City\n14 Example Street",
+    "seller_tax_number": "00000014-0-00, EX00000014",
+    "bank_name": "Example Bank (fictional)",
+    "bank_account": "00000000-00000014-00000000",
+    "seller_mailing_address": "00014 Sample City, Mailbox 14",
+    "seller_phone": "+000000000014",
+    "buyer": "Northfield Test Industries Inc.\n00200 Test Springs\n240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "payment_method": "bank transfer",
+    "issue_date": "2027-06-23",
+    "due_date": "2027-07-14",
+    "supply_date": "2027-06-22",
+    "items": [
+      {
+        "name": "Dwarf cherry",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "6817",
+        "net": "6817",
+        "vat_rate": "20",
+        "vat": "1363",
+        "gross": "8180"
+      },
+      {
+        "name": "Ivy",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "6971",
+        "net": "13942",
+        "vat_rate": "20",
+        "vat": "2788",
+        "gross": "16730"
+      },
+      {
+        "name": "Lavender in a clay pot",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "7125",
+        "net": "21375",
+        "vat_rate": "20",
+        "vat": "4275",
+        "gross": "25650"
+      },
+      {
+        "name": "Dwarf cherry",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "7279",
+        "net": "29116",
+        "vat_rate": "20",
+        "vat": "5823",
+        "gross": "34939"
+      },
+      {
+        "name": "Ivy",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "7433",
+        "net": "7433",
+        "vat_rate": "20",
+        "vat": "1487",
+        "gross": "8920"
+      },
+      {
+        "name": "Lavender in a clay pot",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "7587",
+        "net": "15174",
+        "vat_rate": "20",
+        "vat": "3035",
+        "gross": "18209"
+      },
+      {
+        "name": "Dwarf cherry",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "7741",
+        "net": "23223",
+        "vat_rate": "20",
+        "vat": "4645",
+        "gross": "27868"
+      },
+      {
+        "name": "Ivy",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "7895",
+        "net": "31580",
+        "vat_rate": "20",
+        "vat": "6316",
+        "gross": "37896"
+      },
+      {
+        "name": "Lavender in a clay pot",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "8049",
+        "net": "8049",
+        "vat_rate": "20",
+        "vat": "1610",
+        "gross": "9659"
+      },
+      {
+        "name": "Dwarf cherry",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "8203",
+        "net": "16406",
+        "vat_rate": "20",
+        "vat": "3281",
+        "gross": "19687"
+      },
+      {
+        "name": "Ivy",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "8357",
+        "net": "25071",
+        "vat_rate": "20",
+        "vat": "5014",
+        "gross": "30085"
+      },
+      {
+        "name": "Lavender in a clay pot",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "8511",
+        "net": "34044",
+        "vat_rate": "20",
+        "vat": "6809",
+        "gross": "40853"
+      },
+      {
+        "name": "Dwarf cherry",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "8665",
+        "net": "8665",
+        "vat_rate": "20",
+        "vat": "1733",
+        "gross": "10398"
+      },
+      {
+        "name": "Ivy",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "8819",
+        "net": "17638",
+        "vat_rate": "20",
+        "vat": "3528",
+        "gross": "21166"
+      },
+      {
+        "name": "Lavender in a clay pot",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "8973",
+        "net": "26919",
+        "vat_rate": "20",
+        "vat": "5384",
+        "gross": "32303"
+      },
+      {
+        "name": "Dwarf cherry",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "9127",
+        "net": "36508",
+        "vat_rate": "20",
+        "vat": "7302",
+        "gross": "43810"
+      },
+      {
+        "name": "Ivy",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "9281",
+        "net": "9281",
+        "vat_rate": "20",
+        "vat": "1856",
+        "gross": "11137"
+      },
+      {
+        "name": "Lavender in a clay pot",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "9435",
+        "net": "18870",
+        "vat_rate": "20",
+        "vat": "3774",
+        "gross": "22644"
+      },
+      {
+        "name": "Dwarf cherry",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "9589",
+        "net": "28767",
+        "vat_rate": "20",
+        "vat": "5753",
+        "gross": "34520"
+      }
+    ],
+    "net_total": "378878",
+    "vat_total": "75776",
+    "gross_total": "454654",
+    "total": "454654",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "75776"
+      }
+    ],
+    "comment": "The gate squeaks, so please ring twice.",
+    "electronic_note": "This is an electronic invoice."
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/2\n2/2"
+    },
+    {
+      "name": "service_note",
+      "text": "Example Billing lives in Sample City."
+    },
+    {
+      "name": "logo",
+      "text": "B"
+    }
+  ]
+}
