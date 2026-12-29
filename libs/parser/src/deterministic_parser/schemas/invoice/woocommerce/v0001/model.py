@@ -12,8 +12,9 @@ class Item(BaseModel):
     """A row of the table."""
 
     description: str
+    # Only as it is printed: nothing else on the page depends on it, so nothing checks it.
     quantity: Decimal
-    # For the whole row, and not for one piece. The label on the page is "Price".
+    # For the whole row, and not for one piece, because the rows add up to the subtotal. The label on the page is "Price".
     amount: Decimal
 
 

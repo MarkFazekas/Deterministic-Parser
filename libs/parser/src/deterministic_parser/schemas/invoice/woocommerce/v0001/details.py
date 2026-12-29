@@ -72,13 +72,11 @@ def _is_in_order(labels: Sequence[Label]) -> bool:
 
 def _find_by_place(details: Details, language: Language) -> list[Label]:
     """Finds what unknown labels mean by their order, which says it only if all three of the order are there."""
-    if language.invoice:
-        return list(ALL_LABELS) if len(details) == len(ALL_LABELS) else []
     known = _find_known(details)
     # They are those of the invoice, because the language would be known if one of the order were.
     are_first = known == _find_known(details[: len(known)])
     has_all = len(details) == len(known) + len(ORDER_LABELS)
-    is_clear = language.template and known and has_all
+    is_clear = language.template and has_all
     if is_clear and are_first and _is_in_order(known):
         return [*known, *ORDER_LABELS]
     return []

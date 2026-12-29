@@ -10,7 +10,8 @@ from deterministic_parser.schemas.sums import count_decimals
 # Thousands are never separated, so "12 500 Ft", "12,500 Ft" and "12.500 Ft" are no amounts.
 NUMBER = "(?:0|[1-9][0-9]*)(?:[.][0-9]+)?"
 AMOUNT = re.compile(rf"(?P<number>{NUMBER}) (?P<symbol>\S+)")
-QUANTITY = re.compile(NUMBER)
+# "1.000" is 1 or 1000, so three decimals have two meanings.
+QUANTITY = re.compile(rf"(?!.*[.][0-9]{{3}}$){NUMBER}")
 
 
 class Currency(NamedTuple):
@@ -42,5 +43,5 @@ def find_currency_of(total: str) -> Currency | None:
 
 
 def parse_quantity(text: str) -> Decimal | None:
-    """Understands a quantity such as `2.5`."""
+    """Understands a quantity such as `2.5`, but not `1.000`, which has two meanings."""
     return Decimal(text) if QUANTITY.fullmatch(text) else None

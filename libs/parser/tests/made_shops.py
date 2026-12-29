@@ -140,7 +140,11 @@ def _write_items(pages: _Pages, shop: MadeShop, header: float) -> float:
         if item.amount:
             pages.write(PRICE, place, item.amount)
         place = last + 27
-    return place + 15 if shop.items else header + 35.2
+    if shop.items:
+        return place + 15
+    # A browser rounds the place of the table, which the columns above it move.
+    has_columns = shop.buyer or shop.details
+    return header + 36 if has_columns else header + 35.2
 
 
 def _write_totals(pages: _Pages, shop: MadeShop, top: float) -> float:

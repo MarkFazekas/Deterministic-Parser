@@ -14,7 +14,8 @@ if TYPE_CHECKING:
 # From the top of one line to the top of the next.
 HEADER_TO_ROW = 21
 ROW = 27
-HEADER_TO_TOTALS = 35.25
+# It is 0.75 less if nothing is between the title and the table.
+HEADER_TO_TOTALS = 36
 ROW_TO_TOTALS = 42
 SUBTOTAL_TO_TOTAL = 21.75
 # From the top of a page to a repeated header or to a total.

@@ -59,6 +59,8 @@ WITHOUT: Mapping[str, tuple[str, ...]] = MappingProxyType(
 PARTS = tuple(WITHOUT)
 PAIRS = tuple(combinations(PARTS, 2))
 COMBINATIONS = (*combinations(PARTS, 1), *PAIRS, PARTS)
+# What can be missing above the table, which moves it.
+NO_COLUMNS = ((), ("buyer",), ("details",), ("buyer", "details"))
 LONG_CODE = "EX" + "0" * 30
 WITH_LONG_CODE = vary(buyer=("Sam", "Tax Number:", LONG_CODE, "0007", "Testland"))
 # As many items as move each part to the next page: a row, the totals, and the footer.
@@ -145,6 +147,21 @@ def test_amounts(printed: str, amount: str, currency: str | None) -> None:
     assert fields["total"] == fields["subtotal"] == amount
     assert only(fields["items"])["amount"] == amount
     assert fields.get("currency") == currency
+
+
+@pytest.mark.parametrize("quantity", ["1", "1000", "2.5", "0.25", "1.0000"])
+def test_quantities(quantity: str) -> None:
+    fields = read_fields(with_item("Clay", quantity=quantity))
+
+    assert only(fields["items"])["quantity"] == quantity
+
+
+@pytest.mark.parametrize("missing", NO_COLUMNS, ids=" ".join)
+def test_no_items(missing: tuple[str, ...]) -> None:
+    empty = with_items((), f"0.00 {EURO}")
+    changes: dict[str, tuple[str, ...]] = dict.fromkeys(missing, ())
+
+    assert read_fields(vary(empty, **changes))["items"] == []
 
 
 def test_shared_sign_is_a_warning() -> None:

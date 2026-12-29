@@ -125,6 +125,8 @@ def test_amount_of_another_form(amount: str) -> None:
         with_item("Clay", quantity="2 5"),
         with_item("Clay", quantity="two"),
         with_item("Clay", quantity="-2"),
+        with_item("Clay", quantity="1.000"),
+        with_item("Clay", quantity="12.500"),
         with_item("Clay", "7"),
         with_item("Clay      Paid"),
         vary(headers=("Product", "Price", "Quantity")),

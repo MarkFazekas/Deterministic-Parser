@@ -28,8 +28,17 @@ FOREIGN_DETAILS = (
     ("Rechnungsdatum:", (f"{MARCH} 3, 2031",)),
     *MIXED.details[2:],
 )
-# Without the tax number of the buyer, no label is known.
-FOREIGN = vary(MIXED, details=FOREIGN_DETAILS, buyer=("Sam Placeholder", "Testland"))
+FOREIGN = vary(MIXED, details=FOREIGN_DETAILS)
+OTHER_TITLES = (
+    "CREDIT NOTE",
+    "QUOTATION",
+    "RECEIPT",
+    "PROFORMA",
+    "Pro Forma Invoice",
+    "PRO-FORMA",
+    "Payment Reminder",
+    "Order Confirmation",
+)
 FOREIGN_DATE = with_values(PLAIN, "MT70031", f"{MARCH} 3, 2031")
 ONLY_TOTALS = vary(FOREIGN_DATE, totals=MIXED.totals)
 OTHER_AMOUNT = f"1200.00 {EURO}"
@@ -60,9 +69,29 @@ def test_only_the_totals_in_another_language() -> None:
     assert list_read_by_place(ONLY_TOTALS) == ["Zwischensumme", "Gesamtsumme"]
 
 
-def test_no_known_label() -> None:
-    assert read_fields(FOREIGN)["invoice_number"] == "MT70031"
-    assert "Rechnungsnummer:" in list_read_by_place(FOREIGN)
+def test_unknown_title_needs_a_label_of_the_invoice() -> None:
+    assert is_left(FOREIGN.title, FOREIGN)
+    assert is_left("Rechnungsnummer:", FOREIGN)
+
+
+@pytest.mark.parametrize("place", [0, 1])
+def test_one_label_of_the_invoice_is_enough(place: int) -> None:
+    changed = drop_detail(MIXED, place)
+
+    assert MIXED.title in list_read_by_place(changed)
+
+
+@pytest.mark.parametrize("title", OTHER_TITLES)
+def test_english_title_of_another_document(title: str) -> None:
+    assert is_left(title, vary(MIXED, title=title))
+    assert is_left(title, vary(title=title))
+
+
+@pytest.mark.parametrize("wording", ["Gesamtsumme", "GESAMTSUMME:"])
+def test_totals_with_the_same_unknown_label(wording: str) -> None:
+    changed = vary(MIXED, totals=(("Gesamtsumme", AMOUNT), (wording, AMOUNT)))
+
+    assert is_left("Gesamtsumme", changed)
 
 
 def test_months_alone_in_another_language() -> None:
@@ -99,7 +128,6 @@ def test_unknown_label_in_an_english_document(changed: MadeShop, left: str) -> N
         (with_detail(0, "Kundennummer:", "7031", shop=MIXED), "Kundennummer:"),
         (with_detail(1, "Lieferdatum:", "May 3, 2031", shop=MIXED), "Lieferdatum:"),
         (with_detail(4, "Total", "Nachnahme", shop=MIXED), "Total"),
-        (vary(FOREIGN, buyer=PLAIN.buyer), "Rechnungsnummer:"),
         (vary(ONLY_TOTALS, title="RECHNUNG"), "RECHNUNG"),
     ],
 )
@@ -114,11 +142,6 @@ def test_two_unknown_details_do_not_say_which_they_are(place: int) -> None:
 
     assert is_left(first, changed)
     assert is_left(second, changed)
-
-
-@pytest.mark.parametrize("place", range(5))
-def test_details_without_a_known_label_need_all_five(place: int) -> None:
-    assert not is_complete(drop_detail(FOREIGN, place))
 
 
 def test_unknown_labels_need_a_foreign_month() -> None:
