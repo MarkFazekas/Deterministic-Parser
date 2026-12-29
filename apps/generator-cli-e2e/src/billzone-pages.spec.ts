@@ -10,7 +10,7 @@ const template = {
 };
 
 const blocks =
-  /^Description [\s\S]*?\(HUF\).*$|^Item (\d+) starts[\s\S]*?Item \1 ends.*$|^VAT rate [\s\S]*?Invoice total .* HUF$/gm;
+  /^Description\n[\s\S]*?\(HUF\)$|^Item (\d+) starts[\s\S]*?Item \1 ends\n2 .*$|^VAT rate\n[\s\S]*?Invoice total [\s\S]*? HUF$/gm;
 
 /** What every page has: the bottom with the seller and the service. */
 function expectFrames(pages: readonly string[]): void {
