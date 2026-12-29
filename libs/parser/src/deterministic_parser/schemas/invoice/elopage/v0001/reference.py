@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from deterministic_parser.schemas.invoice.elopage.v0001 import labels
 from deterministic_parser.schemas.invoice.elopage.v0001.cancelled import read_cancelled
 from deterministic_parser.schemas.invoice.elopage.v0001.customer import read_customer
-from deterministic_parser.schemas.invoice.elopage.v0001.dates import parse_date
 from deterministic_parser.schemas.invoice.elopage.v0001.frame import (
     RIGHT,
     USUAL,
@@ -71,7 +70,7 @@ def _read_date(reader: Reader, cell: Text, printed: dict[str, str]) -> None:
     zone = DATE if entry.rest else EMPTY_DATE
     is_in_place = bool(reader.frame.take([cell], zone))
     if is_in_place and reader.claim(entry.label, labels.INVOICE_DATE):
-        reader.document.data.read(DAY, entry.rest, convert=parse_date)
+        reader.document.data.read(DAY, entry.rest, convert=reader.parse_date)
         printed[DAY] = entry.rest.text
 
 

@@ -104,9 +104,11 @@ isgenerated
 islice
 isprintable
 isspace
+issubset
 iterdir
 linewidth
 ljust
+localedata
 loopback
 lru
 lzw
@@ -163,6 +165,7 @@ rect
 redoc
 removeparam
 removeprefix
+removesuffix
 resolve1
 rglob
 rindex
@@ -175,8 +178,10 @@ scaleb
 scn
 scolor
 scs
+setenv
 setitem
 setrlimit
+setstate
 settimeout
 sig
 sighup
@@ -199,6 +204,7 @@ textstate
 tj
 tmp
 tobytes
+tokenize
 tol
 tt
 tw
@@ -209,6 +215,7 @@ undecodable
 unichr
 unicodedata
 unittest
+unpickler
 unprocessable
 untyped
 utils

@@ -14,7 +14,7 @@ schemas/
         schema.py           output model and `read`
 ```
 
-`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code goes into a shared module only when a second schema needs exactly the same, and the results of no other schema may change. It stands beside the document types, not in a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code and the number of its decimals, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the amounts of an invoice add up, [`spacing.py`](spacing.py) measures the distances between lines, [`text_flow.py`](text_flow.py) tells whether a text [goes on at the next page](#texts-over-several-pages), and [`free_text.py`](free_text.py) reads [names and addresses](#names-and-addresses). A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
+`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code goes into a shared module only when a second schema needs exactly the same, and the results of no other schema may change. It stands beside the document types, not in a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code and the number of its decimals, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`named_dates.py`](named_dates.py) reads dates with the name of a month [in any language](#dates-in-any-language), [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the amounts of an invoice add up, [`spacing.py`](spacing.py) measures the distances between lines, [`text_flow.py`](text_flow.py) tells whether a text [goes on at the next page](#texts-over-several-pages), and [`free_text.py`](free_text.py) reads [names and addresses](#names-and-addresses). A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
 
 Import from `deterministic_parser.schema` and Pydantic only. Never import pdfplumber.
 
@@ -157,6 +157,22 @@ It reads all lines or none, and the answer tells which:
 - Take the lines first, as the layout has them: their edge, their distance, and with [`TextFlow`](#texts-over-several-pages) whether they go on at the next page.
 - If samples or originals have clear labels in such a text, give them as `tolerated` instead of `clear`, as [Stripe](invoice/stripe/v0001/parties.py) does. Then they only cause the warning.
 - For a text with other rules for known labels, `warn_about_labels(document, lines)` gives only the warnings. State the reason in the code. In [Wise Web](invoice/wise_web/v0001/top.py), for example, the user types nearly always such a line, so a warning would say nothing.
+
+## Dates in any language
+
+`parse_named_date` reads a date with the name of a month in every language of the pinned library Babel, so no month of another language has to be in a schema. Use it only for a layout that prints dates in the language of the reader. If a layout is always in English, use `make_date`, because there a month of another language means that the document is not what the schema expects.
+
+```python
+def parse_date(text: str) -> date | None:
+    return parse_usual_date(text) or parse_named_date(text, orders=(Order.DAY_MONTH_YEAR,))
+```
+
+- Try the usual form of the layout first, and call `parse_named_date` only if the labels are in another language too (`document.is_foreign`). Loading the languages takes about half a second for each document that needs them, several seconds on an overloaded machine, and nothing for others. After that each different date takes a few milliseconds, so a table with thousands of them may reach the time limit.
+- `orders` says in which orders the layout prints the day, the month and the year. Leave it out only if the order follows the language. The parts cannot be confused, because the year must have four digits.
+- The text must be the date and nothing else. The weekday, words such as "de" and signs between the parts are understood if the language of the month writes them there. A comma behind the date is not a part of it.
+- The answer is nothing if the date does not exist, if the weekday is wrong, for a year before 1900 or after 2099, and for the months of another calendar. The same holds for a word that is another month in another language. Even "mai" and "may" are such words, because one or two other languages shorten another month to them.
+- An abbreviation such as "sep." is never enough, because programs shorten names in different ways. It needs a weekday or `beside`, and it stays unclear if the full names of two months begin with it in that language, such as "jui" in French.
+- A word of the date, such as the weekday, can decide the language. So can another date of the same document: give it as `beside`, as [elopage](invoice/elopage/v0001/reader.py) does.
 
 ## Tables
 

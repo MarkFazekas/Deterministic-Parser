@@ -1,8 +1,8 @@
 import type { Template } from '@generator/shared';
+import { dejaVuSans } from '@generator/shared/dejavu-sans';
 
 import body from '../body.liquid';
 import styles from '../styles.css';
-import { dejaVuSans } from './fonts';
 import { type InvoiceInput, invoiceInputSchema, templateId } from './input';
 import { presentInvoice } from './presentation';
 

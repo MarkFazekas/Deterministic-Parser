@@ -1,6 +1,6 @@
 # DejaVu Sans
 
-The font of the original. Version 2.37 from [dejavu-fonts](https://github.com/dejavu-fonts/dejavu-fonts), under the free licence in [LICENSE.txt](LICENSE.txt). It allows changed files as long as they do not carry the names Bitstream, Vera, Tavmjong Bah or Arev, and selling them as part of a larger program, but not by themselves.
+The font of Digistore24 and ThriveCart. Version 2.37 from [dejavu-fonts](https://github.com/dejavu-fonts/dejavu-fonts), under the free licence in [LICENSE.txt](LICENSE.txt). It allows changed files as long as they do not carry the names Bitstream, Vera, Tavmjong Bah or Arev, and selling them as part of a larger program, but not by themselves.
 
 The files are the regular and the bold style. They hold Latin, Greek, Cyrillic, punctuation, currency signs and common symbols, without hinting and kerning. That is 66 kB each instead of 760 kB and 709 kB. To make them again from the TTF files with [fonttools](https://github.com/fonttools/fonttools) and brotli:
 

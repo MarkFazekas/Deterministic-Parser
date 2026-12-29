@@ -2,9 +2,13 @@
 
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.invoice.elopage.v0001.dates import parse_date, parse_update_date
 from deterministic_parser.schemas.invoice.elopage.v0001.labels import INLINE_LABELS, PAYMENT_LABELS
+from deterministic_parser.schemas.named_dates import parse_named_date
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from deterministic_parser.schema import Document, Label, Text
     from deterministic_parser.schemas.invoice.elopage.v0001.frame import Block, Frame
 
@@ -37,6 +41,8 @@ class Reader(NamedTuple):
     frame: Frame
     # Then a label is accepted by its place. Otherwise an unknown wording means something else, so it stays a leftover.
     is_foreign: bool
+    # The date of the last change as it is printed. It has the weekday, so it helps to find out the language.
+    updated: str = ""
 
     def claim(self, text: Text, label: Label) -> bool:
         """Claims a label. One with digits is more than a label, unless it is known."""
@@ -49,6 +55,20 @@ class Reader(NamedTuple):
         if not is_value(*parts):
             return None
         return self.document.data.read(name, *parts)
+
+    def parse_date(self, text: str) -> date | None:
+        """Understands a date, also one in the form of another language if the labels are in one."""
+        day = parse_date(text)
+        if day or not self.is_foreign:
+            return day
+        return parse_named_date(text, beside=self.updated)
+
+    def parse_update_date(self, text: str) -> date | None:
+        """Understands the date of the last change in the same way."""
+        day = parse_update_date(text)
+        if day or not self.is_foreign:
+            return day
+        return parse_named_date(text.removesuffix(","))
 
     def split(self, line: Text) -> Entry | None:
         """Splits a line after its label, if that is in another language and ends with a colon."""

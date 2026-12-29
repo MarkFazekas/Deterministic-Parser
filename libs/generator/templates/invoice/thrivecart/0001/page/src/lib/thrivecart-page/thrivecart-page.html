@@ -1,0 +1,87 @@
+<h1 class="title">ThriveCart invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="invoice-heading">
+    <h2 id="invoice-heading" class="heading">Invoice</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="invoices" [label]="labels.invoiceNumber" [field]="form.invoiceNumber" />
+        <gen-input-field
+          important="invoices"
+          kind="date"
+          [label]="labels.issueDate"
+          [field]="form.issueDate"
+          [hint]="describeDate(form.issueDate().value(), issueDate())"
+        />
+      </div>
+      <div class="column">
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+        <gen-input-field
+          hint="Such as “credit card”, after “Paid via”"
+          [label]="labels.paymentMethod"
+          [field]="form.paymentMethod"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">Seller</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="invoices" [label]="labels.sellerName" [field]="form.sellerName" />
+        <gen-input-field kind="lines" [label]="labels.sellerAddress" [field]="form.sellerAddress" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="An email address or a website, printed at the end"
+          [label]="labels.supportContact"
+          [field]="form.supportContact"
+        />
+        <gen-logo-field hint="Prints at the top left." [field]="form.logo" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="buyer-heading">
+    <h2 id="buyer-heading" class="heading">Buyer</h2>
+    <div class="fields">
+      <gen-input-field
+        hint="With the tax number, if there is one"
+        important="invoices"
+        [label]="labels.customerName"
+        [field]="form.customerName"
+      />
+      <gen-input-field
+        hint="With the company and the phone number"
+        kind="lines"
+        [label]="labels.customerAddress"
+        [field]="form.customerAddress"
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <gen-items-list [items]="form.items" [currency]="form.currency().value()" />
+  </section>
+
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">Totals</h2>
+    <div class="fields">
+      <gen-input-field
+        hint="Without it there are no lines for the subtotal and the tax."
+        kind="number"
+        unit="%"
+        [label]="labels.taxRate"
+        [field]="form.taxRate"
+      />
+      <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="invoices" [form]="form" [missing]="missing()" />
+  </section>
+</form>
