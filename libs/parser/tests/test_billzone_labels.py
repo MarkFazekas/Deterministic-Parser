@@ -8,6 +8,7 @@ from billzone import (
     GNOME,
     PLAIN,
     has_leftover,
+    list_known,
     list_leftovers,
     list_warnings,
     read_complete,
@@ -52,6 +53,29 @@ def test_other_language_changes_only_the_title() -> None:
     assert fields.pop("title") == f"Invoice / {FOREIGN['title']}"
     assert plain.pop("title") == "Invoice / e-Invoice"
     assert fields == plain
+
+
+def vary_seconds(seconds: dict[str, str]) -> MadeInvoice:
+    """Changes the second wordings of some labels."""
+    words = {}
+    for name, second in seconds.items():
+        first, _ = WORDS[name]
+        words[name] = (first, second)
+    return vary(words=words)
+
+
+def test_wordings_of_a_file_give_no_warning() -> None:
+    known = list_known()
+
+    assert len(known) > len(NAMES) / 2
+    assert not list_warnings(vary_seconds(known))
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_unknown_wording_beside_known_ones(name: str) -> None:
+    seconds = {**list_known(), name: "Ordinance"}
+
+    assert has_leftover(vary_seconds(seconds), "Ordinance")
 
 
 def test_repeated_wordings_are_returned_once() -> None:
