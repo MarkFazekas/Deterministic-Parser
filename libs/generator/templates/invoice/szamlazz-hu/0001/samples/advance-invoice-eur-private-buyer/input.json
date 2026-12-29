@@ -14,13 +14,13 @@
   "customerAddress": "00300 Demo Harbour\n7 Placeholder Lane",
   "paymentMethod": "cash",
   "issueDate": "2027-06-02",
-  "dueDate": "2027-06-02",
+  "dueDate": "2027-06-19",
   "items": [
     {
       "description": "Part payment for a garden shed",
       "quantity": "1",
       "unitCost": "1463.75",
-      "vatCode": "EXM"
+      "vatCode": "ABR"
     }
   ]
 }

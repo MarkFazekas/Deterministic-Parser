@@ -22,7 +22,7 @@
   "customerName": "Northfield Test Industries Inc.",
   "customerAddress": "00200 Test Springs\n240 Sample Avenue",
   "customerTaxNumber": "00000200-0-00",
-  "paymentMethod": "card",
+  "paymentMethod": "on account",
   "orderNumber": "W-20455",
   "fulfilmentDate": "2027-04-06",
   "issueDate": "2027-04-07",
@@ -37,7 +37,7 @@
       "vatRate": "20"
     },
     {
-      "description": "Handbook of herbs",
+      "description": "Wicker basket",
       "quantity": "4",
       "unit": "pcs",
       "unitCost": "3317.4603",
@@ -56,13 +56,13 @@
       "quantity": "1",
       "unit": "pcs",
       "unitCost": "2180",
-      "vatCode": "EXM",
-      "vatCodeName": "Exempt from tax"
+      "vatCode": "ABR",
+      "vatCodeName": "Taxed abroad"
     }
   ],
-  "comment": "Please water the young plants every evening during the first two weeks after they were planted.\n\nPaid by card.",
-  "serviceNote": "Made by the service Example Billing.",
-  "serviceLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACgAQMAAADU7AcRAAAABlBMVEX///+WlpaSKwzRAAAAcElEQVR42mNgoDJg/o8CHjAwMDBhUTZwYn8ZkYACwyBzHwsaX/4/w8PBFX6o4CGjAt3s5Yclqh+DKwyoEecfGYe+P6gTvw3Dzm+j8TsqNio2KjZSxVgYmP+jtBkGm/v+MjIw/2QZ1PUHehAOJvdRAgA2wiptm2mrxwAAAABJRU5ErkJggg==",
+  "comment": "Please water the young plants every evening during the first two weeks after they were planted.\n\nPlease ring twice.",
+  "serviceNote": "Example Billing lives in Sample City.",
+  "serviceLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACgAgMAAACTTH3BAAAACVBMVEX///96OwvmqjwD8A2aAAACFklEQVR42u1XO47CMBCdMV4JUc3egBKJS8wxVtpm+5yHfkuOwSVWouQUiCpsAXE8408MtrRoFRfgJC/vvfnEcQDm8czA9CWzh/PXMM+hYPU9CdsAAKymRM0eAGCQNVkyR7dIwXb3/+0hx+bOr7Oim2Gyyoru3Gx7SLN5p9f5vKVu88dSTROwtSJaTEVwi6HKm9EGqtiW+qCKba0hdVV4EraYLALA9vA33mZYUbF+2D/qXiqEk3/Q17Jd9EEVW6+NVlVBlKFLs52UgQTsoqZ1xeqVfur1McbQ5USPw+Sc7ZBexpx8UQ6qXb7fjr5mmu16o/uc6t6jR5aB9R8w7kP+77BljfTedA1hbsiGQA3ZrM5IFRvpPWcVGwNwMzYEUImrYbNBK9WwUbBZr2Fj9xPAsIzNsvpwoSlRGz5cDkZU9EDyVeRDmX0wIejdzeJPwKzusMn0orAoYaQ7LM7GY9A2sio9FilGPGEIs0FPRNnIo2GVvzJv6MF4DA1VbS07GGY6kyiyZPtn7Ng6xr/EUWvoYBTGK01MRnprHeOr6SSz6wnjs2P8mbURUZSLxL3YRj43MkPW+TAiOIquOkChKEkD9yoaEZzNNRIGtzuvQ7FN0VuajZRiDLsDAMhI1xRbECM1lUG8+SFwesfgwXw7SEmYjZl5eoNBZTBu+cmDZTDb9DuLymDcUhTLYBZailIZjJuKzrAZ9nrjFxMZOij4IzKaAAAAAElFTkSuQmCC",
   "serviceName": "EXAMPLE BILL",
-  "serviceSlogan": "SWIFT AND SIMPLE"
+  "serviceSlogan": "UPHILL ALL THE WAY"
 }

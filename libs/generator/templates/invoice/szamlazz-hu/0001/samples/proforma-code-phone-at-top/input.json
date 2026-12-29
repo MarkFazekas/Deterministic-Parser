@@ -17,7 +17,7 @@
   "customerTaxNumber": "00000200-0-00",
   "paymentMethod": "bank transfer",
   "issueDate": "2027-05-04",
-  "fulfilmentDate": "2027-05-04",
+  "fulfilmentDate": "2027-05-13",
   "dueDate": "2027-05-18",
   "items": [
     {
@@ -28,6 +28,6 @@
       "vatRate": "20"
     }
   ],
-  "serviceNote": "Made by the service Example Billing.",
-  "serviceLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAAyAgMAAAAM6aljAAAACVBMVEX///8LenXgcCqmc5HeAAABHklEQVR42u1Wuw6CMBS9YEmIE4PujH5GP8FBdz+FzzHBgcmZz3B014GJkNBYB163t2Uwliaa3gF6hnO4nLanBfDlqgKI9t1IXixLh5CMH7EuzYchty09NZvYlmbjkFk3ZLHy0u6kGQDkAABb7g1x4LVSiud5F1wHBMIzIdQnwmuLSfqIQ1aZzX0BALDBYEd7WVNeNGMIMyCOQab9eEZ53CydkIMCBXkwMzcp5SXOVwjXIcMg1iViymN/kCH90v3VjV7qUGDQ6BIN5QnnXVcKkuNjeL90iTvlVeYMEQqrQyVHIMuMG13optKupWJ2l2FPDG5Uuaa8dgiG4TZp/z7pDzAv7aU/kxYz8WFBWs6E3ve1gkfaD6/Wva5wHPtasN64GDlrDFdvXAAAAABJRU5ErkJggg=="
+  "serviceNote": "Example Billing lives in Sample City.",
+  "serviceLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAAyAgMAAAAM6aljAAAACVBMVEX///96OwvmqjwD8A2aAAAB9klEQVR42u2XMW7jMBBFHwkGMLZSivSqcwoeIUWycJmj6Cgpg6wLH8GnSO1+G1WGAAvWFiOOxrGA7Bh2sQtPQY+eAOpzOOKX4Ra3+D7Cy4vm8ePjbA6Q9AYAz/BcyDu8l9zLAe6Ppr4DQhbwA4iN5F5+HBGg0gFqHfwcgJzN1CLgTq6bIsXPZ1SPhc8AC8kbzuDy3LIc4rS0yiyt5gw+ozrDr9UopoGfy1GMl4+9l46a7zfDutz75PBaci8HKsI0dYAN9AS5bKCT3XXymYIkBmCADAsOwAEaP9fNzaYgPcBGQGc23MtPVFe0AC0V1GwBttR+PvaedlBUAb3p0E5yLx97PtkOuUpErTokU7SFn+t7FCbVA+h4MKOXz518F4ysw5VrfVEnnA6uS0+dzPjvFKQyZYmaBfOoaMjf81PVm5L35hXo/HxqO/m5dq2zMdPGvLZergZTjVO35bui1dOxZuvn5qMsqepkyrQwR7uXnxREXE4cT1xOHM/LJxOQwsTicuJ44nLieF4+/8o8EJ4KeSS+ldzLs00C8CBkvwYeZWW71zM4Qb+M92tR3cplKwaK/nj5TEF6Y6ad6VYvn/4QkIqBbQD2YkUNwE4sysnntrE1y9ya9Xl5dWQJsQgYxlNnp1L8fK75VrAqZAnLkjt5/mK/t/gP4g98bP6Yd3KSDwAAAABJRU5ErkJggg=="
 }

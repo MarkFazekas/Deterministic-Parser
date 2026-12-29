@@ -1,1 +1,4 @@
-{ "template": "invoice/szamlazz-hu/0001", "currency": "HUF" }
+{
+  "template": "invoice/szamlazz-hu/0001",
+  "currency": "HUF"
+}

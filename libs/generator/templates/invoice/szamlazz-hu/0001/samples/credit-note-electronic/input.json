@@ -20,7 +20,7 @@
   "paymentMethod": "bank transfer",
   "fulfilmentDate": "2027-03-09",
   "issueDate": "2027-04-26",
-  "dueDate": "2027-04-26",
+  "dueDate": "2027-05-20",
   "items": [
     {
       "description": "Watering can",
@@ -30,13 +30,13 @@
       "vatRate": "20"
     },
     {
-      "description": "Discount",
+      "description": "Price cut",
       "quantity": "-1",
       "unit": "pcs",
       "unitCost": "-940",
       "vatRate": "20"
     }
   ],
-  "comment": "No payment is needed.\nThe goods came back undamaged.",
-  "serviceNote": "Made by the service Example Billing."
+  "comment": "The can leaked at the spout.\nWe have repaired it for the shop window.",
+  "serviceNote": "Example Billing lives in Sample City."
 }

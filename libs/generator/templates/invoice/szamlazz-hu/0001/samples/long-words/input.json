@@ -17,7 +17,7 @@
   "customerName": "SamplelandSamplelandSamplelandSamplelandSamplelandSamplelandSamplelandSamplelandSampleland",
   "customerAddress": "SampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenue\nTest Springs",
   "customerTaxNumber": "EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000",
-  "paymentMethod": "BrightwaterVoucherBrightwaterVoucherBrightwaterVoucherBrightwaterVoucher",
+  "paymentMethod": "WeeklyInstalmentWeeklyInstalmentWeeklyInstalmentWeeklyInstalment",
   "orderNumber": "204232042320423204232042320423204232042320423",
   "fulfilmentDate": "2027-07-20",
   "issueDate": "2027-07-20",
@@ -36,10 +36,10 @@
       "quantity": "1",
       "unit": "pcs",
       "unitCost": "5",
-      "vatCode": "EXEMPT",
-      "vatCodeName": "Exempt from the value added tax as a small business"
+      "vatCode": "ABROAD",
+      "vatCodeName": "Taxed in another country, where the goods are handed over"
     }
   ],
   "comment": "EnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGarden",
-  "serviceNote": "MadeWithExampleBillingMadeWithExampleBillingMadeWithExampleBillingMadeWithExampleBillingMadeWithExampleBilling"
+  "serviceNote": "ExampleBillingLivesHereExampleBillingLivesHereExampleBillingLivesHereExampleBillingLivesHereExampleBillingLivesHere"
 }

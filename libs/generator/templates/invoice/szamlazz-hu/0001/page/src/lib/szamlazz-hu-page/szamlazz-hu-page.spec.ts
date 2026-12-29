@@ -100,8 +100,8 @@ it('fills in every field from a document', async () => {
     logo: `data:image/png;base64,${pixel}`,
     referenceNumber: 'BW-2027-398',
     fulfilmentDate: '2027-03-09',
-    items: [{ description: 'Garden bench', quantity: '-2', unitCost: '735.5', vatCode: 'EXM' }],
-    comment: 'Thank you.',
+    items: [{ description: 'Garden bench', quantity: '-2', unitCost: '735.5', vatCode: 'ABR' }],
+    comment: 'The gate squeaks.',
     serviceLogo: `data:image/png;base64,${pixel}`,
     serviceName: 'EXAMPLE BILL',
   };

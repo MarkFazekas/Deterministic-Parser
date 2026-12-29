@@ -70,7 +70,7 @@ describe('input', () => {
   });
 
   it('takes the name and the slogan of the service only in the earlier design', () => {
-    const service = { serviceName: 'EXAMPLE BILL', serviceSlogan: 'SWIFT AND SIMPLE' };
+    const service = { serviceName: 'EXAMPLE BILL', serviceSlogan: 'UPHILL ALL THE WAY' };
 
     expect(problems(service)).toStrictEqual([
       'serviceName: Must be left out unless the setting design is "earlier"',
@@ -80,7 +80,7 @@ describe('input', () => {
   });
 
   it('refuses a rate or a tax beside a code, and the meaning of a missing code', () => {
-    const items = [{ vatCode: 'EXM', vatRate: '20', vat: '5' }, { vatCodeName: 'Exempt from tax' }];
+    const items = [{ vatCode: 'ABR', vatRate: '20', vat: '5' }, { vatCodeName: 'Taxed abroad' }];
 
     expect(problems({ items })).toStrictEqual([
       'items.0.vatRate: Must be left out when the item has a vatCode',
@@ -140,13 +140,13 @@ describe('amounts', () => {
 
   it('adds the tax up by rate, from high to low, and then by the meaning of the code', () => {
     const items = [
-      { unitCost: '100', vatCode: 'EXM', vatCodeName: 'Exempt from tax' },
+      { unitCost: '100', vatCode: 'ABR', vatCodeName: 'Taxed abroad' },
       { unitCost: '100', vatRate: '5' },
       { unitCost: '100', vatCode: 'OUT' },
       { unitCost: '100', vatRate: '20' },
       { unitCost: '100', vatRate: '5.0' },
       { unitCost: '100' },
-      { unitCost: '100', vatCode: 'EX', vatCodeName: 'Exempt from tax' },
+      { unitCost: '100', vatCode: 'AB', vatCodeName: 'Taxed abroad' },
     ];
 
     expect(present({ items })).toMatchObject({
@@ -155,7 +155,7 @@ describe('amounts', () => {
           { name: 'VAT 20 %:', vat: '20' },
           { name: 'VAT   5 %:', vat: '10' },
           { name: 'VAT   0 %:', vat: '0' },
-          { name: 'Exempt from tax:', vat: '0' },
+          { name: 'Taxed abroad:', vat: '0' },
           { name: 'OUT:', vat: '0' },
         ],
       },
@@ -201,8 +201,8 @@ describe('texts', () => {
   });
 
   it('splits the comment into paragraphs and keeps the empty lines between them', () => {
-    expect(present({ comment: 'Thank you.\r\n\nPaid.\n' })).toMatchObject({
-      values: { comment: ['Thank you.', '', 'Paid.'] },
+    expect(present({ comment: 'Ring twice.\r\n\nWait.\n' })).toMatchObject({
+      values: { comment: ['Ring twice.', '', 'Wait.'] },
     });
     expect(present({ comment: ' \n' })).toMatchObject({ values: { comment: [] } });
   });

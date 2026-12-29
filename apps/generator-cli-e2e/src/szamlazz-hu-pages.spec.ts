@@ -8,7 +8,7 @@ const template = {
   sellerName: 'Brightwater',
   sellerMailingAddress: 'Mailbox 14',
   documentNumber: 'BW-2027-417',
-  serviceNote: 'Made by Example Billing.',
+  serviceNote: 'Example Billing lives in Sample City.',
 };
 
 const blocks =
@@ -19,7 +19,7 @@ function expectFrames(pages: readonly string[]): void {
   for (const [index, page] of pages.entries()) {
     expect(page).toContain(`Page ${String(index + 1)}/${String(pages.length)}`);
     expect(page).toContain('B Brightwater\nINVOICE\nNumber: BW-2027-417\n');
-    expect(page.trimEnd()).toMatch(/\nMail to: Mailbox 14\nMade by Example Billing\.$/);
+    expect(page.trimEnd()).toMatch(/\nMail to: Mailbox 14\nExample Billing lives in Sample City\.$/);
   }
 }
 
@@ -41,6 +41,15 @@ for (const firstCount of [1, 8]) {
     }
   });
 }
+
+test('every page repeats the top, also with a title of three lines', async ({}, testInfo) => {
+  const document = { ...template, referenceNumber: 'BW20423'.repeat(10), items: makeItems(20) };
+  const pages = await renderPages(document, testInfo.outputPath('title'));
+
+  expect(pages.length).toBeGreaterThan(2);
+  expect(pages.filter((page) => !page.includes('INVOICE BASED ON PROFORMA'))).toEqual([]);
+  expect(pages.filter((page) => !page.includes('\nNumber: BW-2027-417\n'))).toEqual([]);
+});
 
 for (const field of ['customerAddress', 'comment']) {
   test(`a ${field} of several pages loses no line`, async ({}, testInfo) => {

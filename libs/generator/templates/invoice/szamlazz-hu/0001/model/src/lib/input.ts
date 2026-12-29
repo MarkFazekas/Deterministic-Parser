@@ -67,12 +67,12 @@ const itemSchema = z.strictObject(
       }),
     vatCode: textSchema.default('').meta({
       description:
-        'Short code printed instead of a rate for an item without value added tax, such as "EXM". Keep it to three or ' +
+        'Short code printed instead of a rate for an item without value added tax, such as "ABR". Keep it to three or ' +
         'four letters. Without it the rate is printed.',
     }),
     vatCodeName: textSchema.default('').meta({
       description:
-        'What vatCode means, such as "Exempt small business", printed below the totals. Items with the same meaning ' +
+        'What vatCode means, such as "Taxed abroad", printed below the totals. Items with the same meaning ' +
         `share a line there. Without it the code is printed there too. ${alsoChecked}it needs a vatCode.`,
     }),
     vat: signedSchema(12)
@@ -133,7 +133,7 @@ export const fieldsSchema = z.strictObject({
   sellerMailingAddress: textSchema.default('').meta({
     description:
       'Address for letters, such as "00014 Sample City, Mailbox 14", printed at the bottom of every page after "Mail ' +
-      'to:". Without it the line is not printed.',
+      'to:". Keep it to ten lines: a longer one covers the items. Without it the line is not printed.',
   }),
   sellerPhone: textSchema.default('').meta({
     description:
@@ -208,12 +208,12 @@ export const fieldsSchema = z.strictObject({
     }),
   comment: textSchema.default('').meta({
     description:
-      'Text below the total, such as "We hope that you enjoy your garden.\\nPaid by card.". A line break (\\n) starts a new ' +
+      'Text below the total, such as "The gate squeaks.\\nPlease ring twice.". A line break (\\n) starts a new ' +
       'paragraph, and an empty line stays empty. Without it nothing is printed.',
   }),
   serviceNote: textSchema.default('').meta({
     description:
-      'What the invoicing service says about itself at the bottom of every page, such as "Made with Example Billing.". ' +
+      'What the invoicing service says about itself at the bottom of every page, such as "Example Billing lives in Sample City.". ' +
       'Without it the line is not printed.',
   }),
   serviceLogo: logoSchema.optional().meta({
@@ -228,7 +228,7 @@ export const fieldsSchema = z.strictObject({
   }),
   serviceSlogan: textSchema.default('').meta({
     description:
-      'Slogan of the invoicing service, such as "SWIFT AND SIMPLE", printed below serviceName with wide gaps. Without ' +
+      'Slogan of the invoicing service, such as "UPHILL ALL THE WAY", printed below serviceName with wide gaps. Without ' +
       `it the line is not printed. ${alsoChecked}only the setting design "earlier" has it.`,
   }),
 });
@@ -250,8 +250,9 @@ export const invoiceInputSchema = fieldsSchema
       'Input document of the invoice, proforma, credit note or advance invoice that an invoicing service makes for its ' +
       'users, as of 2026, printed on A4 with English labels. Everything that identifies the seller or the service is a ' +
       'field. The net amount and the value added tax of a row are rounded half away from zero to the decimals of the ' +
-      'currency, and all totals are sums of rounded amounts. Every page repeats the top with the seller and the title, ' +
-      'and the bottom. Numbers are strings, so that they stay exact. Also checked, but not expressed in this JSON ' +
+      'currency, and all totals are sums of rounded amounts. Every page repeats the bottom, and the top with the seller, the title ' +
+      'and the number. Only a top higher than a quarter of the page, as with a title of four lines or ten lines of ' +
+      'address, stands on the first page alone. Numbers are strings, so that they stay exact. Also checked, but not expressed in this JSON ' +
       'Schema: no text contains control characters other than tabs and line breaks, or broken Unicode (half of a ' +
       'surrogate pair), and the fields whose descriptions say so have rules that need more than one field. Those are ' +
       'checked only once all fields are valid by themselves. Not reported: of a key that is written twice in one ' +

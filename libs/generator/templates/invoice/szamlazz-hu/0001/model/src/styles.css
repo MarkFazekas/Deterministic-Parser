@@ -94,8 +94,11 @@ p b {
   page: earlier;
 }
 
-header {
-  padding-bottom: 44.15pt;
+/* The space below the header is repeated here and not in the header, because Chromium repeats only the head of a table
+   that is lower than a quarter of the page. */
+main {
+  padding-top: 44.15pt;
+  box-decoration-break: clone;
 }
 
 /* A short block ends at the same place as a long one. */

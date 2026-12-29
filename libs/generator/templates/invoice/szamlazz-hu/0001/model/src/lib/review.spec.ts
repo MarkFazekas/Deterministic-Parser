@@ -12,7 +12,7 @@ it('calculates with the valid numbers and names all problems at once', () => {
     serviceName: 'EXAMPLE BILL',
     items: [
       { unitCost: '735', quantity: '2', vatRate: '20' },
-      { unitCost: 'x', vatCodeName: 'Exempt from tax' },
+      { unitCost: 'x', vatCodeName: 'Taxed abroad' },
     ],
   });
 

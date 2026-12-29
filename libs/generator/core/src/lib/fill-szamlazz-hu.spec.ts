@@ -37,8 +37,8 @@ it('prints every label and value in reading order', () => {
     issueDate: '2027-03-11',
     dueDate: '2027-03-30',
     items: [{ description: 'Garden bench', note: 'Oiled', quantity: '2', unit: 'pcs', unitCost: '735', vatRate: '20' }],
-    comment: 'Thank you.\nPaid by card.',
-    serviceNote: 'Made with Example Billing.',
+    comment: 'The gate squeaks.\nPlease ring twice.',
+    serviceNote: 'Example Billing lives in Sample City.',
   };
 
   expect(fillLines(document)).toStrictEqual([
@@ -93,11 +93,11 @@ it('prints every label and value in reading order', () => {
     '294',
     'Total:',
     '1 764 Ft',
-    'Thank you.',
-    'Paid by card.',
+    'The gate squeaks.',
+    'Please ring twice.',
     'Mail to: Mailbox 14',
     'Phone: +000000000014',
-    'Made with Example Billing.',
+    'Example Billing lives in Sample City.',
   ]);
 });
 
@@ -130,14 +130,14 @@ it('prints the block of the service in the earlier design', () => {
     ...minimal,
     settings: { kind: 'proforma', design: 'earlier' },
     serviceName: 'EXAMPLE BILL',
-    serviceSlogan: 'SWIFT AND SIMPLE',
-    serviceNote: 'Made with Example Billing.',
+    serviceSlogan: 'UPHILL ALL THE WAY',
+    serviceNote: 'Example Billing lives in Sample City.',
   };
 
   expect(fillLines(document).slice(-4)).toStrictEqual([
     'The proforma is valid without signature and stamp!',
     'EXAMPLE BILL',
-    'SWIFT AND SIMPLE',
-    'Made with Example Billing.',
+    'UPHILL ALL THE WAY',
+    'Example Billing lives in Sample City.',
   ]);
 });
