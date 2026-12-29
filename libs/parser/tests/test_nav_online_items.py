@@ -189,3 +189,21 @@ def test_currency_without_decimals() -> None:
 
     assert read_fields(invoice)["total"] == "46"
     assert not list_warnings(invoice)
+
+
+def make_free(invoice: MadeInvoice) -> MadeInvoice:
+    """Makes all amounts zero, so that every sum agrees."""
+    free = dict.fromkeys((2, 4, 5, 6), "0,00")
+    jug, vase = invoice.items
+    jugs = jug._replace(cells=change(jug.cells, free))
+    vases = vase._replace(cells=change(vase.cells, free))
+    zero = "0,00 HUF"
+    groups = (("20%", zero), ("MGN", zero, "Margin scheme"))
+    changed = vary_from(invoice, items=(jugs, vases), groups=groups)
+    return with_totals(changed, zero, zero, zero, zero)
+
+
+def test_product_of_zero_proves_nothing() -> None:
+    # In an unknown language, only the amounts tell the columns apart.
+    assert not list_warnings(make_free(PLAIN))
+    assert "3,00" in list_leftovers(make_free(FOREIGN))

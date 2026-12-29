@@ -311,6 +311,8 @@ Two numbers that should be the same but differ are a warning, and no value chang
 
 For the second one, tell `describe_mismatch` how many rounded amounts are in the two numbers. Each explains half a unit of the last decimal, and a larger difference stays a mistake. Count only amounts that the layout rounds: one too many can hide a wrong cent. Test that a lost row, a doubled row and a wrong digit are still mistakes.
 
+If each row has a quantity, a unit price, a net amount, a VAT and a gross amount, `check_row` compares them, as in [Billsoft](invoice/billsoft/v0001/mistakes.py). The schema gives the number of decimals, and in `Allowed` how many rounded amounts explain a wrong VAT or gross amount. Its totals stay a matter of the schema. A quantity or a price of zero agrees with every amount of zero, so in an unknown language such a row proves nothing.
+
 An amount that is not read is no zero. A message such as "The amounts add up to 90.04, but the total is 0.00" states a number that nobody printed. So check a sum only if every amount in it is read, as [LinkedIn](invoice/linkedin/v0001/items.py) does; the leftover already says what is missing. An optional row that is not printed counts as zero.
 
 If the layout always loses something in one place, such as the rounding of a single product, allow it without a warning. A warning that most correct documents cause is not read.

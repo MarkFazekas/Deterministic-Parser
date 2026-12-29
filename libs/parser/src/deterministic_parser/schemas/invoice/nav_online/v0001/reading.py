@@ -50,7 +50,9 @@ def read_body(claims: Claims, body: Body, notation: Notation) -> Decimal | None:
     if totals is None:
         return None
     mistakes = list(find_mistakes(items, totals, notation.decimals))
-    if claims.is_foreign and (mistakes or not items):
+    # A product of zero agrees with everything.
+    products = [item.row.product for item in items or ()]
+    if claims.is_foreign and (mistakes or not any(products)):
         return None
     for mistake in mistakes:
         claims.document.warn(*mistake, body.summary.title.page)

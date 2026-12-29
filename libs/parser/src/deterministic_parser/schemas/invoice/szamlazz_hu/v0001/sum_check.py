@@ -8,13 +8,7 @@ any other difference is a mistake.
 from collections import Counter
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.sums import (
-    PERCENT,
-    ZERO,
-    compare,
-    describe_mismatch,
-    is_rounding,
-)
+from deterministic_parser.schemas.sums import ZERO, Allowed, TaxedRow, check_row, compare
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
@@ -23,7 +17,7 @@ if TYPE_CHECKING:
     from deterministic_parser.schemas.sums import Mismatch
 
 # The VAT and the net price, or the VAT and the gross price.
-ROUNDED_AMOUNTS = 2
+ALLOWED = Allowed(vat=2)
 
 
 class ItemNumbers(NamedTuple):
@@ -37,19 +31,11 @@ class ItemNumbers(NamedTuple):
     vat: Decimal
     gross: Decimal
 
-    def find_mismatches(self, number: int, decimals: int) -> Iterator[Mismatch]:
-        """Describes what does not agree in the row with this number."""
-        product = self.quantity * self.unit_price
-        if not is_rounding(product, self.net, decimals):
-            price = (f"The unit price of item {number} times its quantity is", product)
-            yield describe_mismatch(price, ("its net price is", self.net), decimals)
-        part = (self.rate or ZERO) * PERCENT
-        exact = [self.net * part, product * part]
-        if not any(is_rounding(vat, self.vat, decimals) for vat in exact):
-            vat = (f"The VAT rate of item {number} gives", exact[0])
-            yield describe_mismatch(vat, ("its VAT is", self.vat), decimals, ROUNDED_AMOUNTS)
-        both = (f"The net price and the VAT of item {number} add up to", self.net + self.vat)
-        yield from compare(both, ("its gross price is", self.gross), decimals)
+    @property
+    def row(self) -> TaxedRow:
+        """The numbers that are checked together."""
+        amounts = (self.net, self.vat, self.gross)
+        return TaxedRow(self.quantity, self.unit_price, self.rate, *amounts)
 
 
 class RateNumbers(NamedTuple):
@@ -74,7 +60,7 @@ def find_mismatches(numbers: Numbers, decimals: int) -> Iterator[Mismatch]:
     """Describes everything that does not agree."""
     items = numbers.items
     for number, item in enumerate(items, start=1):
-        yield from item.find_mismatches(number, decimals)
+        yield from check_row(item.row, number, decimals, ALLOWED)
     net = ("The net prices of the items add up to", _add(row.net for row in items))
     yield from compare(net, ("their sum is", numbers.net), decimals)
     vat = ("The VAT of the items adds up to", _add(row.vat for row in items))

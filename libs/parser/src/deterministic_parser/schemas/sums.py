@@ -1,6 +1,6 @@
 """Checks whether the amounts add up. It allows the differences that the ways of rounding of the layout produce.
 
-`describe_mismatch` makes the warning about two numbers that differ, and tells a rounding from a mistake.
+`check_row` compares the numbers of an item with a VAT. `describe_mismatch` makes the warning about two numbers that differ, and tells a rounding from a mistake.
 """
 
 from decimal import Decimal
@@ -55,6 +55,77 @@ def compare(first: Named, second: Named, decimals: int) -> Iterator[Mismatch]:
     """Describes two numbers if they are not exactly the same."""
     if first[1] != second[1]:
         yield describe_mismatch(first, second, decimals)
+
+
+class Allowed(NamedTuple):
+    """How many rounded amounts can explain a difference in a row, which then is a rounding and no mistake.
+
+    Without them, every difference is a mistake. None grows with the quantity.
+    """
+
+    # If the VAT is not the rounded one of the net amount.
+    vat: Count = 0
+    # If the gross amount is not the net amount and the VAT together, but the rounded one of the exact product.
+    gross: Count = 0
+
+
+EXACT = Allowed()
+
+
+class TaxedRow(NamedTuple):
+    """The numbers of an item with a VAT. The gross amount is the net amount and the VAT together."""
+
+    quantity: Decimal
+    unit_price: Decimal
+    # The rate of the VAT, and the discount below. Both are in percent. A code such as one for an exemption has no rate.
+    rate: Decimal | None
+    net: Decimal
+    vat: Decimal
+    gross: Decimal
+    discount: Decimal = ZERO
+
+    @property
+    def product(self) -> Decimal:
+        """The net amount before any rounding. A product of zero agrees with everything, so it proves nothing."""
+        return self.quantity * self.unit_price * (1 - self.discount * PERCENT)
+
+    @property
+    def part(self) -> Decimal:
+        """The rate as a part of the net amount."""
+        return (self.rate or ZERO) * PERCENT
+
+    @property
+    def possible_vats(self) -> Sequence[Decimal]:
+        """The VAT of the printed net amount and that of the exact one. Nothing tells which one the issuer rounds."""
+        return (self.net * self.part, self.product * self.part)
+
+
+def check_row(row: TaxedRow, number: int, decimals: int, allowed: Allowed = EXACT) -> Iterator[Mismatch]:
+    """Describes what does not agree in the item with this number."""
+    net, product = row.net, row.product
+    if not is_rounding(product, net, decimals):
+        discount = ", less the discount," if row.discount else ""
+        words = f"The unit price of item {number} times its quantity{discount} is"
+        yield describe_mismatch((words, product), ("its net amount is", net), decimals)
+    yield from check_vat(row, number, decimals, row.possible_vats, allowed)
+
+
+def check_vat(
+    row: TaxedRow, number: int, decimals: int, possible: Sequence[Decimal], allowed: Allowed = EXACT
+) -> Iterator[Mismatch]:
+    """Describes a VAT that is none of the possible ones, and a gross amount that is not the sum."""
+    vat, gross, part = row.vat, row.gross, row.part
+    if not any(is_rounding(exact, vat, decimals) for exact in possible):
+        expected = (f"The VAT rate of item {number} gives", possible[0])
+        rounded = allowed.vat if part else 0
+        yield describe_mismatch(expected, ("its VAT is", vat), decimals, rounded)
+    added = row.net + vat
+    if added != gross:
+        both = (f"The net amount and the VAT of item {number} add up to", added)
+        from_product = row.product + row.product * part
+        is_exact = bool(part) and is_rounding(from_product, gross, decimals)
+        rounded = allowed.gross if is_exact else 0
+        yield describe_mismatch(both, ("its gross amount is", gross), decimals, rounded)
 
 
 class ItemAmounts(NamedTuple):

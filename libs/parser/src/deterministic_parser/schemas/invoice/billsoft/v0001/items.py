@@ -93,7 +93,7 @@ def read_item(claims: Claims, item: Item, name: Name, money: Money) -> None:
     fields.read("discount_rate", cells.discount, convert=parse_rate)
     fields.read("unit_price", cells.unit_price, convert=parse_exact)
     _read_amounts(fields, cells, item.numbers.rate, money)
-    if not item.numbers.product:
+    if not item.numbers.row.product:
         _warn_about_thousands(claims, (item.quantity, cells.unit_price))
 
 
