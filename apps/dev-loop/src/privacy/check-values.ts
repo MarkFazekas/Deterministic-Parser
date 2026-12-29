@@ -60,13 +60,14 @@ function compareValues(file: PushedFile, values: Values, originals: Values, allo
 }
 
 /** The texts of a file that none of its versions before has. */
-async function readNewTexts({ before = [], ...source }: PushedFile): Promise<string[]> {
+async function readNewTexts(source: PushedFile): Promise<string[]> {
+  const { file, isLabel = false, before = [] } = source;
   const { texts, isReadable } = await readPart(source);
   // The bytes of a font are no text.
-  if (!isReadable && !/\.pdf$/i.test(source.file)) {
+  if (!isReadable && !/\.pdf$/i.test(file)) {
     return [];
   }
-  const known = await Promise.all(before.map(async (version) => readPart({ ...source, bytes: version })));
+  const known = await Promise.all(before.map(async (version) => readPart({ file, isLabel, bytes: version })));
   const knownTexts = new Set(known.flatMap((part) => part.texts));
   return texts.filter((text) => !knownTexts.has(text));
 }

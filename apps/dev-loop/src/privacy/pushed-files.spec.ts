@@ -4,7 +4,7 @@ import path from 'node:path';
 import { expect, it } from 'vitest';
 
 import { findPrivateFolder } from '../private-folder.ts';
-import { runGit } from '../run-git.ts';
+import { readBlobs, runGit } from '../run-git.ts';
 import { commitAll, initRepository, makeFolder } from '../testing/make-folder.ts';
 import { readPush } from './pushed-files.ts';
 
@@ -40,6 +40,19 @@ it('reads every version of the new files, every message and the public texts', (
     'new é.txt: secret',
   ]);
   expect(readPush(repository, 'main').publicTexts).toStrictEqual(['old.pdf', 'public.txt', 'one', 'two']);
+});
+
+it('reads several files at once byte by byte, and fails when one is missing', () => {
+  const { repository, commit } = makeRepository();
+  const texts = ['', '\n', 'é\n\nblob 3\n', 'no line break'];
+  const blobs = texts.map((text, index) => {
+    commit(`add ${String(index)}`, 'a.txt', text);
+    return [`${String(index)}.txt`, runGit(repository, 'rev-parse', 'HEAD:a.txt').toString('utf8').trim()] as const;
+  });
+
+  expect(readBlobs(repository, blobs).values().map(String).toArray()).toStrictEqual(texts);
+  expect(() => readBlobs(repository, [...blobs, ['lost.txt', 'f'.repeat(40)]])).toThrow('Git cannot read lost.txt');
+  expect(readBlobs(repository, [])).toStrictEqual(new Map());
 });
 
 it('takes only committed lines of the allow lists, and tells the new ones', () => {

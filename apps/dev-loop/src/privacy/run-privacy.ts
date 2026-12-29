@@ -25,7 +25,7 @@ const publicBranch = 'refs/remotes/origin/main';
  */
 export async function runPrivacy(args: readonly string[], context: Context): Promise<boolean> {
   const devLoopFolder = path.join(context.privateFolder, 'dev-loop');
-  const originals = readOriginals(devLoopFolder);
+  const originals = await readOriginals(devLoopFolder);
   if (originals.records.length === 0) {
     throw new Error('No originals to compare with. Take the inventory of their folder first.');
   }
