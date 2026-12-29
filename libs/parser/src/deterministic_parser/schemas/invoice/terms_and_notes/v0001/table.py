@@ -81,14 +81,26 @@ class RowFinder:
         self._last = self._headers[0]
         self._flow = TextFlow.between(self._headers, frame.margins, headers=self._headers)
 
-    def find(self, lines: Lines, subtotal: Text) -> Sequence[Row]:
-        """Finds the items above the subtotal. If anything is not where it must be, there are none."""
+    def find(self, lines: Lines) -> Sequence[Row]:
+        """Finds the items in the lines above the subtotal. If anything is not where it must be, there are none."""
         for line in lines:
             part = self._parts.get(line.page)
             if part and line.top > part.headers.line.top:
                 part.add(self._frame, line)
         are_placed = all(map(self._add, self._parts.values()))
-        return self._rows if are_placed and self._ends_above(subtotal) else ()
+        return self._rows if are_placed else ()
+
+    def ends_above(self, subtotal: Text) -> bool:
+        """Tells whether the subtotal stands at its place below the last item, or below the headers without one.
+
+        The place depends on the form, so without items this alone tells a mixture of the two.
+        """
+        space = OLD_SPACE if self._is_old else 0
+        is_row = self._last not in self._headers
+        distance = ROW_TO_ROW if is_row else HEADER_TO_ROW
+        if self._frame.is_below(self._last, subtotal, distance + space):
+            return True
+        return self._frame.is_first(self._last, subtotal, LOWEST_START + space)
 
     def _add(self, part: PagePart) -> bool:
         """Adds the items of a page, and tells whether each of them is at its place."""
@@ -110,15 +122,6 @@ class RowFinder:
             self._last = names[-1]
             distance = ROW_TO_ROW
         return True
-
-    def _ends_above(self, subtotal: Text) -> bool:
-        """Tells whether the subtotal stands at its place below the last item."""
-        space = OLD_SPACE if self._is_old else 0
-        is_row = self._last not in self._headers
-        distance = ROW_TO_ROW if is_row else HEADER_TO_ROW
-        if self._frame.is_below(self._last, subtotal, distance + space):
-            return True
-        return self._frame.is_first(self._last, subtotal, LOWEST_START + space)
 
     def _goes_on(self, part: PagePart, names: Lines) -> bool:
         """Tells whether the first lines of a page are the rest of the name before them, which has filled its page."""

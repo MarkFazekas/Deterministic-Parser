@@ -32,5 +32,13 @@
     "subtotal": "2556.05",
     "discount": "-125.50",
     "terms": "Recordings stay online for a year.\nQuestions: hello@brightwater.example.com"
-  }
+  },
+  "warnings": [
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"Questions: hello@brightwater.example.com\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "Questions: hello@brightwater.example.com"
+    }
+  ]
 }

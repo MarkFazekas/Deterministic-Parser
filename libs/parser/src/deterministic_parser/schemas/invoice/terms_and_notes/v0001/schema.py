@@ -51,12 +51,14 @@ def _read_table(document: Document, frame: Frame, headers: Sequence[Headers], li
     """Reads the totals, the items and the terms."""
     subtotal = _find_subtotal(headers[-1], lines)
     totals = find_totals(frame, lines[subtotal:])
+    finder = RowFinder(frame, headers, is_old=totals.is_old)
+    rows = finder.find(lines[:subtotal])
+    if not finder.ends_above(totals.first_line):
+        return
     currency, amounts = read_totals(document, totals)
     if currency is None:
         return
     claim_headers(document, frame, headers)
-    finder = RowFinder(frame, headers, is_old=totals.is_old)
-    rows = finder.find(lines[:subtotal], totals.first_line)
     items = read_items(document, rows, currency)
     if len(amounts) == len(totals.rows):
         for mistake in find_mistakes(items, amounts, currency.decimals):

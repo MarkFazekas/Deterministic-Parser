@@ -5,7 +5,7 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 import pytest
-from terms_and_notes import DISCOUNT, OLD, PLAIN, SUBTOTAL, TOTAL, list_warnings, read_fields, vary
+from terms_and_notes import DISCOUNT, EMPTY, OLD, OLD_EMPTY, PLAIN, SUBTOTAL, TOTAL, list_warnings, read_fields, vary
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -100,14 +100,18 @@ def test_seller_can_be_missing() -> None:
     assert read_fields(changed) == without("seller_name", "seller_details")
 
 
-def test_receipt_without_items() -> None:
-    rows = (("Subtotal", "$0.00"),)
-    changed = vary(items=(), rows=rows, last=("Amount Paid (USD)", "$0.00"))
-
-    fields = read_fields(changed)
+@pytest.mark.parametrize(
+    ("receipt", "last"),
+    [
+        (EMPTY, "amount_paid"),
+        (OLD_EMPTY, "total"),
+    ],
+)
+def test_receipt_without_items(receipt: MadeReceipt, last: str) -> None:
+    fields = read_fields(receipt)
 
     assert not fields["items"]
-    assert fields["amount_paid"] == "0.00"
+    assert fields[last] == "0.00"
 
 
 @pytest.mark.parametrize("scale", [0.5, 0.8, 1.1])

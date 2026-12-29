@@ -16,7 +16,19 @@ from made_terms_receipts import (
     MadeReceipt,
     make_receipt,
 )
-from terms_and_notes import DISCOUNT, OLD, PLAIN, SUBTOTAL, TOTAL, list_leftovers, list_warnings, read_fields, vary
+from terms_and_notes import (
+    DISCOUNT,
+    EMPTY,
+    OLD,
+    OLD_EMPTY,
+    PLAIN,
+    SUBTOTAL,
+    TOTAL,
+    list_leftovers,
+    list_warnings,
+    read_fields,
+    vary,
+)
 
 POTTERY, CLAY = PLAIN.items
 PAID = PLAIN.last
@@ -72,6 +84,8 @@ def test_label_with_another_meaning(changed: MadeReceipt, left: str) -> None:
         vary(number_move=6),
         vary(OLD, totals_space=0),
         vary(OLD, number_move=0),
+        vary(EMPTY, totals_space=30),
+        vary(OLD_EMPTY, totals_space=0),
     ],
 )
 def test_mixture_of_the_two_forms(changed: MadeReceipt) -> None:
@@ -143,9 +157,18 @@ def test_known_label_inside_a_free_text(changed: MadeReceipt) -> None:
     assert not is_complete(changed)
 
 
-@pytest.mark.parametrize("name", ["seller_details", "buyer"])
-@pytest.mark.parametrize("line", ["VAT ID: 17", "Total USD 17"])
-def test_unknown_label_in_an_address(name: str, line: str) -> None:
+@pytest.mark.parametrize(
+    ("name", "line"),
+    [
+        ("seller_details", "VAT ID: 17"),
+        ("seller_details", "Total USD 17"),
+        ("buyer", "VAT ID: 17"),
+        ("terms", "Refunded: $79.25"),
+        ("terms", "Balance due: $79.25"),
+        ("terms", "Due Date: June 1, 2031"),
+    ],
+)
+def test_unknown_label_in_a_free_text(name: str, line: str) -> None:
     lines = (*getattr(PLAIN, name), line)
     changed = vary(**{name: lines})
 

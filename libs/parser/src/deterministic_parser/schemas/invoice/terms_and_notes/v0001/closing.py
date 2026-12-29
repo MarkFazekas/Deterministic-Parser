@@ -2,6 +2,7 @@
 
 from typing import TYPE_CHECKING
 
+from deterministic_parser.schemas.free_text import warn_about_labels
 from deterministic_parser.schemas.invoice.terms_and_notes.v0001.frame import LINE
 from deterministic_parser.schemas.invoice.terms_and_notes.v0001.labels import TERMS, has_label
 from deterministic_parser.schemas.text_flow import TextFlow
@@ -24,7 +25,7 @@ def read_terms(document: Document, frame: Frame, above: Text, lines: Sequence[Te
     The terms are free text, so another heading does not change what they are. On the page of the total its place is
     certain, but at the top of the next page only the wording tells it from another text.
 
-    A line such as "Questions: sam@example.com" causes no warning, because sellers write such sentences here.
+    An empty line ends them, because no document shows one, and a stray text could stand below it.
     """
     if not lines:
         return
@@ -39,6 +40,7 @@ def read_terms(document: Document, frame: Frame, above: Text, lines: Sequence[Te
         return
     if document.label_by_place(heading, TERMS):
         document.data.read("terms", *terms)
+        warn_about_labels(document, terms)
 
 
 def _is_line(frame: Frame, line: Text) -> bool:

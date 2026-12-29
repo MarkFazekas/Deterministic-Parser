@@ -18,6 +18,12 @@ def vary(plain: MadeReceipt = PLAIN, /, **changes: Any) -> MadeReceipt:  # noqa:
     return replace(plain, **changes)
 
 
+FREE = "$0.00"
+FREE_ROWS = (("Subtotal", FREE),)
+EMPTY = vary(items=(), rows=FREE_ROWS, last=("Amount Paid (USD)", FREE))
+OLD_EMPTY = vary(EMPTY, is_old=True, last=("Total (USD)", FREE))
+
+
 def read_complete(receipt: MadeReceipt) -> Complete:
     return parse_as(Complete, make_receipt(receipt), SHIPPED_LIBRARY)
 
