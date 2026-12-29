@@ -1,0 +1,210 @@
+{
+  "template": "invoice/netfone/0001",
+  "currency": "HUF",
+  "customerNumber": "700168",
+  "invoiceNumber": "LFI-27-0790",
+  "supplyDate": "2027-02-09",
+  "issueDate": "2027-02-18",
+  "dueDate": "2027-03-20",
+  "paymentMethod": "Standing order",
+  "barcode": "170016820270218",
+  "sellerName": "Lamplight Interpreters Ltd.",
+  "sellerAddress": "00014 Sample City, 14 Example Street",
+  "sellerBank": "Example Bank",
+  "sellerAccount": "00000000-00000014-00000000",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerPhone": "+000 000 0014",
+  "sellerEmail": "desk@example.com",
+  "sellerWebsite": "www.example.com",
+  "customerName": "Northfield Test Museum",
+  "customerAddress": "00200 Test Springs\n240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "mailingAddress": "Northfield Test Museum\nTicket office\n240 Sample Avenue\nTest Springs 00200",
+  "sections": [
+    {
+      "contractNumber": "LF-340",
+      "contractName": "Harbour tours",
+      "phoneNumber": "000000340",
+      "name": "Equipment",
+      "items": [
+        {
+          "description": "Rental of a headset",
+          "vatRate": "20",
+          "quantity": "2",
+          "unit": "pcs",
+          "unitCost": "1385.4"
+        },
+        {
+          "description": "Phrase book in Basque",
+          "vatRate": "8",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "2655"
+        }
+      ]
+    },
+    {
+      "name": "Interpreters",
+      "items": [
+        {
+          "description": "Basque interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "3:00",
+          "unitCost": "120"
+        },
+        {
+          "description": "Dutch interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "7:15",
+          "unitCost": "140"
+        },
+        {
+          "description": "Greek interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "11:30",
+          "unitCost": "160"
+        },
+        {
+          "description": "Manx interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "15:45",
+          "unitCost": "180"
+        },
+        {
+          "description": "Slovene interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "19:00",
+          "unitCost": "200"
+        }
+      ]
+    },
+    {
+      "name": "Goodwill",
+      "items": [
+        {
+          "description": "Rental of a headset, a present for a new branch",
+          "vatRate": "20",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "-1385.4"
+        }
+      ]
+    },
+    {
+      "contractNumber": "LF-341",
+      "contractName": "Castle tours",
+      "phoneNumber": "000000341",
+      "name": "Equipment",
+      "items": [
+        {
+          "description": "Rental of a headset",
+          "vatRate": "20",
+          "quantity": "3",
+          "unit": "pcs",
+          "unitCost": "1385.4"
+        },
+        {
+          "description": "Phrase book in Dutch",
+          "vatRate": "8",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "2655"
+        }
+      ]
+    },
+    {
+      "name": "Interpreters",
+      "items": [
+        {
+          "description": "Frisian interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "4:15",
+          "unitCost": "140"
+        },
+        {
+          "description": "Latvian interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "8:30",
+          "unitCost": "160"
+        },
+        {
+          "description": "Romansh interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "12:45",
+          "unitCost": "180"
+        },
+        {
+          "description": "Swedish interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "16:00",
+          "unitCost": "200"
+        },
+        {
+          "description": "Corsican interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "20:15",
+          "unitCost": "120"
+        }
+      ]
+    },
+    {
+      "name": "Goodwill",
+      "items": [
+        {
+          "description": "Rental of a headset, a present for a new branch",
+          "vatRate": "20",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "-1385.4"
+        }
+      ]
+    },
+    {
+      "contractNumber": "LF-355",
+      "contractName": "Attic tours",
+      "phoneNumber": "000000355",
+      "name": "Equipment",
+      "items": [
+        {
+          "description": "Rental of a headset, week 1",
+          "vatRate": "20",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "1385.4"
+        },
+        {
+          "description": "Rental of a headset, week 2",
+          "vatRate": "20",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "1385.4"
+        },
+        {
+          "description": "Rental of a headset, week 3",
+          "vatRate": "20",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "1385.4"
+        },
+        {
+          "description": "Rental of a headset, week 4",
+          "vatRate": "20",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "1385.4"
+        }
+      ]
+    }
+  ],
+  "legalNotes": "Lamplight Interpreters is a fictional company, and nobody has to pay this.\nPrinted by Example Ledger for a test."
+}

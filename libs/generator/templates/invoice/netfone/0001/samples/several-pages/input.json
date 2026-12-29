@@ -1,0 +1,471 @@
+{
+  "template": "invoice/netfone/0001",
+  "currency": "HUF",
+  "customerNumber": "700147",
+  "invoiceNumber": "LFI-27-0745",
+  "supplyDate": "2027-07-28",
+  "issueDate": "2027-08-06",
+  "dueDate": "2027-09-06",
+  "paymentMethod": "Standing order",
+  "barcode": "170014720270806",
+  "sellerName": "Lamplight Interpreters Ltd.",
+  "sellerAddress": "00014 Sample City, 14 Example Street",
+  "sellerBank": "Example Bank",
+  "sellerAccount": "00000000-00000014-00000000",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerPhone": "+000 000 0014",
+  "sellerEmail": "desk@example.com",
+  "sellerWebsite": "www.example.com",
+  "customerName": "Northfield Test Museum",
+  "customerAddress": "00200 Test Springs\n240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "mailingAddress": "Northfield Test Museum\nTicket office\n240 Sample Avenue\nTest Springs 00200",
+  "sections": [
+    {
+      "contractNumber": "LF-320",
+      "contractName": "Harbour tours",
+      "phoneNumber": "000000320",
+      "name": "Equipment",
+      "items": [
+        {
+          "description": "Rental of a headset",
+          "vatRate": "20",
+          "quantity": "2",
+          "unit": "pcs",
+          "unitCost": "1385.4"
+        },
+        {
+          "description": "Phrase book in Basque",
+          "vatRate": "8",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "2655"
+        }
+      ]
+    },
+    {
+      "name": "Interpreters",
+      "items": [
+        {
+          "description": "Basque interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "3:00",
+          "unitCost": "120"
+        },
+        {
+          "description": "Dutch interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "7:15",
+          "unitCost": "140"
+        },
+        {
+          "description": "Greek interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "11:30",
+          "unitCost": "160"
+        },
+        {
+          "description": "Manx interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "15:45",
+          "unitCost": "180"
+        },
+        {
+          "description": "Slovene interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "19:00",
+          "unitCost": "200"
+        }
+      ]
+    },
+    {
+      "name": "Goodwill",
+      "items": [
+        {
+          "description": "Rental of a headset, a present for a new branch",
+          "vatRate": "20",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "-1385.4"
+        }
+      ]
+    },
+    {
+      "contractNumber": "LF-321",
+      "contractName": "Castle tours",
+      "phoneNumber": "000000321",
+      "name": "Equipment",
+      "items": [
+        {
+          "description": "Rental of a headset",
+          "vatRate": "20",
+          "quantity": "3",
+          "unit": "pcs",
+          "unitCost": "1385.4"
+        },
+        {
+          "description": "Phrase book in Dutch",
+          "vatRate": "8",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "2655"
+        }
+      ]
+    },
+    {
+      "name": "Interpreters",
+      "items": [
+        {
+          "description": "Frisian interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "4:15",
+          "unitCost": "140"
+        },
+        {
+          "description": "Latvian interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "8:30",
+          "unitCost": "160"
+        },
+        {
+          "description": "Romansh interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "12:45",
+          "unitCost": "180"
+        },
+        {
+          "description": "Swedish interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "16:00",
+          "unitCost": "200"
+        },
+        {
+          "description": "Corsican interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "20:15",
+          "unitCost": "120"
+        }
+      ]
+    },
+    {
+      "name": "Goodwill",
+      "items": [
+        {
+          "description": "Rental of a headset, a present for a new branch",
+          "vatRate": "20",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "-1385.4"
+        }
+      ]
+    },
+    {
+      "contractNumber": "LF-322",
+      "contractName": "Cave tours",
+      "phoneNumber": "000000322",
+      "name": "Equipment",
+      "items": [
+        {
+          "description": "Rental of a headset",
+          "vatRate": "20",
+          "quantity": "4",
+          "unit": "pcs",
+          "unitCost": "1385.4"
+        },
+        {
+          "description": "Phrase book in Greek",
+          "vatRate": "8",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "2655"
+        }
+      ]
+    },
+    {
+      "name": "Interpreters",
+      "items": [
+        {
+          "description": "Maltese interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "5:30",
+          "unitCost": "160"
+        },
+        {
+          "description": "Scots interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "9:45",
+          "unitCost": "180"
+        },
+        {
+          "description": "Basque interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "13:00",
+          "unitCost": "200"
+        },
+        {
+          "description": "Dutch interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "17:15",
+          "unitCost": "120"
+        },
+        {
+          "description": "Greek interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "21:30",
+          "unitCost": "140"
+        }
+      ]
+    },
+    {
+      "name": "Goodwill",
+      "items": [
+        {
+          "description": "Rental of a headset, a present for a new branch",
+          "vatRate": "20",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "-1385.4"
+        }
+      ]
+    },
+    {
+      "contractNumber": "LF-323",
+      "contractName": "Garden tours",
+      "phoneNumber": "000000323",
+      "name": "Equipment",
+      "items": [
+        {
+          "description": "Rental of a headset",
+          "vatRate": "20",
+          "quantity": "5",
+          "unit": "pcs",
+          "unitCost": "1385.4"
+        },
+        {
+          "description": "Phrase book in Manx",
+          "vatRate": "8",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "2655"
+        }
+      ]
+    },
+    {
+      "name": "Interpreters",
+      "items": [
+        {
+          "description": "Sorbian interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "6:45",
+          "unitCost": "180"
+        },
+        {
+          "description": "Catalan interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "10:00",
+          "unitCost": "200"
+        },
+        {
+          "description": "Frisian interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "14:15",
+          "unitCost": "120"
+        },
+        {
+          "description": "Latvian interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "18:30",
+          "unitCost": "140"
+        },
+        {
+          "description": "Romansh interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "22:45",
+          "unitCost": "160"
+        }
+      ]
+    },
+    {
+      "name": "Goodwill",
+      "items": [
+        {
+          "description": "Rental of a headset, a present for a new branch",
+          "vatRate": "20",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "-1385.4"
+        }
+      ]
+    },
+    {
+      "contractNumber": "LF-324",
+      "contractName": "Night tours",
+      "phoneNumber": "000000324",
+      "name": "Equipment",
+      "items": [
+        {
+          "description": "Rental of a headset",
+          "vatRate": "20",
+          "quantity": "6",
+          "unit": "pcs",
+          "unitCost": "1385.4"
+        },
+        {
+          "description": "Phrase book in Slovene",
+          "vatRate": "8",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "2655"
+        }
+      ]
+    },
+    {
+      "name": "Interpreters",
+      "items": [
+        {
+          "description": "Danish interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "7:00",
+          "unitCost": "200"
+        },
+        {
+          "description": "Georgian interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "11:15",
+          "unitCost": "120"
+        },
+        {
+          "description": "Maltese interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "15:30",
+          "unitCost": "140"
+        },
+        {
+          "description": "Scots interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "19:45",
+          "unitCost": "160"
+        },
+        {
+          "description": "Basque interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "23:00",
+          "unitCost": "180"
+        }
+      ]
+    },
+    {
+      "name": "Goodwill",
+      "items": [
+        {
+          "description": "Rental of a headset, a present for a new branch",
+          "vatRate": "20",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "-1385.4"
+        }
+      ]
+    },
+    {
+      "contractNumber": "LF-325",
+      "contractName": "Harbour tours",
+      "phoneNumber": "000000325",
+      "name": "Equipment",
+      "items": [
+        {
+          "description": "Rental of a headset",
+          "vatRate": "20",
+          "quantity": "7",
+          "unit": "pcs",
+          "unitCost": "1385.4"
+        },
+        {
+          "description": "Phrase book in Breton",
+          "vatRate": "8",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "2655"
+        }
+      ]
+    },
+    {
+      "name": "Interpreters",
+      "items": [
+        {
+          "description": "Irish interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "8:15",
+          "unitCost": "120"
+        },
+        {
+          "description": "Norwegian interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "12:30",
+          "unitCost": "140"
+        },
+        {
+          "description": "Sorbian interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "16:45",
+          "unitCost": "160"
+        },
+        {
+          "description": "Catalan interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "20:00",
+          "unitCost": "180"
+        },
+        {
+          "description": "Frisian interpreter on the line, for a group of visitors who booked their tour by phone",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "24:15",
+          "unitCost": "200"
+        }
+      ]
+    },
+    {
+      "name": "Goodwill",
+      "items": [
+        {
+          "description": "Rental of a headset, a present for a new branch",
+          "vatRate": "20",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "-1385.4"
+        }
+      ]
+    }
+  ],
+  "notice": "The line for new contracts is now open on Saturdays too.",
+  "legalNotes": "Lamplight Interpreters is a fictional company, and nobody has to pay this.\nPrinted by Example Ledger for a test."
+}

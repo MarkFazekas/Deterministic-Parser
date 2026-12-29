@@ -118,6 +118,7 @@
     "mypy",
     "napi",
     "ncolor",
+    "netfone",
     "nfkc",
     "ngsrc",
     "nohup",

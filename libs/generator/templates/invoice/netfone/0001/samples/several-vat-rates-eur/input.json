@@ -1,0 +1,62 @@
+{
+  "template": "invoice/netfone/0001",
+  "currency": "EUR",
+  "customerNumber": "700091",
+  "invoiceNumber": "LFI-27-0633",
+  "supplyDate": "2027-03-15",
+  "issueDate": "2027-03-22",
+  "dueDate": "2027-04-12",
+  "paymentMethod": "Standing order",
+  "barcode": "170009120270322",
+  "sellerName": "Lamplight Interpreters Ltd.",
+  "sellerAddress": "00014 Sample City, 14 Example Street",
+  "sellerBank": "Example Bank",
+  "sellerAccount": "00000000-00000014-00000000",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerEmail": "desk@example.com",
+  "sellerWebsite": "www.example.com",
+  "customerName": "Casey Example",
+  "customerAddress": "35 Placeholder Lane, 00350 Demo Town",
+  "sections": [
+    {
+      "contractNumber": "LF-291",
+      "phoneNumber": "000000291",
+      "name": "Interpreters",
+      "items": [
+        {
+          "description": "Estonian interpreter on the line",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "38:20",
+          "unitCost": "1.85"
+        },
+        {
+          "description": "Written summary of a call",
+          "vatRate": "12",
+          "quantity": "1.5",
+          "unit": "pages",
+          "unitCost": "23.4"
+        }
+      ]
+    },
+    {
+      "name": "Books",
+      "items": [
+        {
+          "description": "Pocket dictionary",
+          "vatRate": "8",
+          "quantity": "3",
+          "unit": "pcs",
+          "unitCost": "14.65"
+        },
+        {
+          "description": "Postage",
+          "vatRate": "0",
+          "quantity": "1",
+          "unit": "pc",
+          "unitCost": "6.2"
+        }
+      ]
+    }
+  ]
+}

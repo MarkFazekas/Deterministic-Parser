@@ -1,0 +1,103 @@
+{
+  "template": "invoice/netfone/0001",
+  "currency": "HUF",
+  "settings": {
+    "resoldServices": true
+  },
+  "customerNumber": "700063",
+  "invoiceNumber": "LFI-27-0588",
+  "supplyDate": "2027-09-03",
+  "issueDate": "2027-09-14",
+  "dueDate": "2027-10-14",
+  "paymentMethod": "Card",
+  "barcode": "170006320270914",
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXYAAABmAgMAAACikVLZAAAADFBMVEX////ZpEEzaR56Sx6avWQsAAACUElEQVR42u2YMU7DMBSGX5wgVahSWNgZEZMPwNAjMAAzR8lRmIGBI5hLIEZ2lrCgSEQ1A5A+59n1i/ETRSRD0v5tP7mf/zhNAeZtRzYjSi9bUXzdZwYq55kuRd1YK2mntrYXlKMBJO1Ya62RVC8pv7Y2t3zlqpeUb62k/PoT3wvJ0V8TLOpGyk75jW9F5CzJg6x4PXwNUfUy8usNvheQo9Eki7qRsFNifJtdjtPGZXa8dr6KqPr88msX32eWo0cTLeombGf/pmGnm9GT0erAu6/hhJsiPGlioJrHAHDNTBGeDDYgvwGABTNFeMP7oa/oj95gil7zjNUrfzEMNp4i/KnnRPC9+QjtYynCG+ZtUINGG0s3eO886rSyj1IVauGS1lrhNkRShPdOY5lU9nGqgnebJqXs41QFTyFNar1AjFi6+fBpYI1OKDtJVfhO3EwvO0lVeG3X08tO0gqWAHBJ2CdNlgu6gteiKGj+UBQVrfX4IhdNlew/LFPwnWN4e8rFL7yf5qY7JGftHLanuzf6L6cdK03AP6N9LPXhDy8YzWxYqQe/t4LzbWVfD3MYTz34A4AiKr9jpgRfrADgbBv+CQCumCnBV8MuVOv1FTxyUxjTDgBidt4u+SmvmFPKTlKMX6F9WtlJivAFUpRY9s5zKecsZOvEVPFWmi4xVaRE1U/KPk4Zox9qnZBWjIVyStlH6S5dTv4xvncOsxwHbz8PrdToTfjfhD/gvkWKBPB99l46eGsA4F6umG1uNy7+3cCd5Gn1cjuvmDN+xs/4eful7QNNHyFxBHSqdwAAAABJRU5ErkJggg==",
+  "sellerName": "Lamplight Interpreters Ltd.",
+  "sellerAddress": "00014 Sample City, 14 Example Street",
+  "sellerBank": "Example Bank",
+  "sellerAccount": "00000000-00000014-00000000",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerPhone": "+000 000 0014",
+  "sellerEmail": "desk@example.com",
+  "sellerWebsite": "www.example.com",
+  "customerName": "Northfield Test Museum",
+  "customerAddress": "00200 Test Springs\n240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "mailingAddress": "Northfield Test Museum\nTicket office\n240 Sample Avenue\nTest Springs 00200",
+  "sections": [
+    {
+      "contractNumber": "LF-263",
+      "contractName": "Night guide",
+      "items": [
+        {
+          "description": "Deposit for the loan of a guide system",
+          "vatRate": "0",
+          "quantity": "1",
+          "unit": "set",
+          "unitCost": "36500"
+        }
+      ]
+    },
+    {
+      "phoneNumber": "000000263",
+      "name": "Equipment",
+      "items": [
+        {
+          "description": "Loan of a guide system, September",
+          "vatRate": "20",
+          "quantity": "2",
+          "unit": "weeks",
+          "unitCost": "6840.25"
+        }
+      ]
+    },
+    {
+      "name": "Interpreters",
+      "items": [
+        {
+          "description": "Welsh interpreter on the line",
+          "vatRate": "20",
+          "quantity": "26.41",
+          "unit": "min",
+          "duration": "26:23",
+          "unitCost": "149.5"
+        }
+      ]
+    },
+    {
+      "phoneNumber": "000000264",
+      "name": "Interpreters",
+      "items": [
+        {
+          "description": "Icelandic interpreter on the line",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "4:12",
+          "unitCost": "163"
+        },
+        {
+          "description": "Goodwill for an echo on the line",
+          "vatRate": "20",
+          "unitCost": "-210.4"
+        }
+      ]
+    },
+    {
+      "contractNumber": "LF-270",
+      "contractName": "Reading room",
+      "phoneNumber": "000000270",
+      "name": "Books",
+      "items": [
+        {
+          "description": "Dictionary of museum words, on loan",
+          "vatRate": "8",
+          "quantity": "4",
+          "unit": "pcs",
+          "unitCost": "965"
+        }
+      ]
+    }
+  ],
+  "notice": "Our interpreters have a day off on 6 October. On that day the line answers in English only, and a call costs half of its usual price.",
+  "legalNotes": "Lamplight Interpreters is a fictional company, and nobody has to pay this.\nPrinted by Example Ledger for a test."
+}
