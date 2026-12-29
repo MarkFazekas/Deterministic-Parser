@@ -1,0 +1,447 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "transaction-details",
+    "version": "0002"
+  },
+  "data": {
+    "invoice_number": "WEB-90411",
+    "currency": "USD",
+    "title": "Payment sent to Brightwater Art School",
+    "transaction_date": "2027-03-02",
+    "transaction_time": "14:26:31",
+    "time_zone": "PST",
+    "transaction_type": "Checkout",
+    "transaction_id": "00EXAMPLE00000025",
+    "gross_amount": "-3381.07",
+    "transaction_status": "Completed",
+    "billing_address": "Northfield Test Industries Inc. EX000000200\nTest Springs\n200 Sample Avenue\n00000\nEXAMPLELAND",
+    "billing_address_status": "Confirmed",
+    "items": [
+      {
+        "name": "Watercolour paper,\ncold pressed",
+        "quantity": "1",
+        "price": "7.37",
+        "subtotal": "7.37"
+      },
+      {
+        "item_id": "ART-102",
+        "name": "Sketchbook with a\nhard cover",
+        "quantity": "2",
+        "price": "11.04",
+        "subtotal": "22.08"
+      },
+      {
+        "item_id": "ART-103",
+        "name": "Set of soft pastels in\na wooden box, with a\nsheet of paper that\nexplains how to\nblend them",
+        "quantity": "3",
+        "price": "14.71",
+        "subtotal": "44.13"
+      },
+      {
+        "name": "Charcoal sticks",
+        "quantity": "4",
+        "price": "18.38",
+        "subtotal": "73.52"
+      },
+      {
+        "item_id": "ART-105",
+        "name": "Palette knife",
+        "quantity": "1",
+        "price": "22.05",
+        "subtotal": "22.05"
+      },
+      {
+        "item_id": "ART-106",
+        "name": "Gouache, titanium\nwhite",
+        "quantity": "2",
+        "price": "25.72",
+        "subtotal": "51.44"
+      },
+      {
+        "name": "Kneaded eraser",
+        "quantity": "3",
+        "price": "29.39",
+        "subtotal": "88.17"
+      },
+      {
+        "item_id": "ART-108",
+        "name": "Fixative spray for\ndrawings in pencil,\nchalk, charcoal and\npastel",
+        "quantity": "4",
+        "price": "33.06",
+        "subtotal": "132.24"
+      },
+      {
+        "item_id": "ART-109",
+        "name": "Watercolour paper,\ncold pressed",
+        "quantity": "1",
+        "price": "36.73",
+        "subtotal": "36.73"
+      },
+      {
+        "name": "Sketchbook with a\nhard cover",
+        "quantity": "2",
+        "price": "40.40",
+        "subtotal": "80.80"
+      },
+      {
+        "item_id": "ART-111",
+        "name": "Set of soft pastels in\na wooden box, with a\nsheet of paper that\nexplains how to\nblend them",
+        "quantity": "3",
+        "price": "4.40",
+        "subtotal": "13.20"
+      },
+      {
+        "item_id": "ART-112",
+        "name": "Charcoal sticks",
+        "quantity": "4",
+        "price": "8.07",
+        "subtotal": "32.28"
+      },
+      {
+        "name": "Palette knife",
+        "quantity": "1",
+        "price": "11.74",
+        "subtotal": "11.74"
+      },
+      {
+        "item_id": "ART-114",
+        "name": "Gouache, titanium\nwhite",
+        "quantity": "2",
+        "price": "15.41",
+        "subtotal": "30.82"
+      },
+      {
+        "item_id": "ART-115",
+        "name": "Kneaded eraser",
+        "quantity": "3",
+        "price": "19.08",
+        "subtotal": "57.24"
+      },
+      {
+        "name": "Fixative spray for\ndrawings in pencil,\nchalk, charcoal and\npastel",
+        "quantity": "4",
+        "price": "22.75",
+        "subtotal": "91.00"
+      },
+      {
+        "item_id": "ART-117",
+        "name": "Watercolour paper,\ncold pressed",
+        "quantity": "1",
+        "price": "26.42",
+        "subtotal": "26.42"
+      },
+      {
+        "item_id": "ART-118",
+        "name": "Sketchbook with a\nhard cover",
+        "quantity": "2",
+        "price": "30.09",
+        "subtotal": "60.18"
+      },
+      {
+        "name": "Set of soft pastels in\na wooden box, with a\nsheet of paper that\nexplains how to\nblend them",
+        "quantity": "3",
+        "price": "33.76",
+        "subtotal": "101.28"
+      },
+      {
+        "item_id": "ART-120",
+        "name": "Charcoal sticks",
+        "quantity": "4",
+        "price": "37.43",
+        "subtotal": "149.72"
+      },
+      {
+        "item_id": "ART-121",
+        "name": "Palette knife",
+        "quantity": "1",
+        "price": "41.10",
+        "subtotal": "41.10"
+      },
+      {
+        "name": "Gouache, titanium\nwhite",
+        "quantity": "2",
+        "price": "5.10",
+        "subtotal": "10.20"
+      },
+      {
+        "item_id": "ART-123",
+        "name": "Kneaded eraser",
+        "quantity": "3",
+        "price": "8.77",
+        "subtotal": "26.31"
+      },
+      {
+        "item_id": "ART-124",
+        "name": "Fixative spray for\ndrawings in pencil,\nchalk, charcoal and\npastel",
+        "quantity": "4",
+        "price": "12.44",
+        "subtotal": "49.76"
+      },
+      {
+        "name": "Watercolour paper,\ncold pressed",
+        "quantity": "1",
+        "price": "16.11",
+        "subtotal": "16.11"
+      },
+      {
+        "item_id": "ART-126",
+        "name": "Sketchbook with a\nhard cover",
+        "quantity": "2",
+        "price": "19.78",
+        "subtotal": "39.56"
+      },
+      {
+        "item_id": "ART-127",
+        "name": "Set of soft pastels in\na wooden box, with a\nsheet of paper that\nexplains how to\nblend them",
+        "quantity": "3",
+        "price": "23.45",
+        "subtotal": "70.35"
+      },
+      {
+        "name": "Charcoal sticks",
+        "quantity": "4",
+        "price": "27.12",
+        "subtotal": "108.48"
+      },
+      {
+        "item_id": "ART-129",
+        "name": "Palette knife",
+        "quantity": "1",
+        "price": "30.79",
+        "subtotal": "30.79"
+      },
+      {
+        "item_id": "ART-130",
+        "name": "Gouache, titanium\nwhite",
+        "quantity": "2",
+        "price": "34.46",
+        "subtotal": "68.92"
+      },
+      {
+        "name": "Kneaded eraser",
+        "quantity": "3",
+        "price": "38.13",
+        "subtotal": "114.39"
+      },
+      {
+        "item_id": "ART-132",
+        "name": "Fixative spray for\ndrawings in pencil,\nchalk, charcoal and\npastel",
+        "quantity": "4",
+        "price": "41.80",
+        "subtotal": "167.20"
+      },
+      {
+        "item_id": "ART-133",
+        "name": "Watercolour paper,\ncold pressed",
+        "quantity": "1",
+        "price": "5.80",
+        "subtotal": "5.80"
+      },
+      {
+        "name": "Sketchbook with a\nhard cover",
+        "quantity": "2",
+        "price": "9.86",
+        "subtotal": "19.72"
+      },
+      {
+        "item_id": "ART-135",
+        "name": "Set of soft pastels in\na wooden box, with a\nsheet of paper that\nexplains how to\nblend them",
+        "quantity": "3",
+        "price": "13.14",
+        "subtotal": "39.42"
+      },
+      {
+        "item_id": "ART-136",
+        "name": "Charcoal sticks",
+        "quantity": "4",
+        "price": "16.81",
+        "subtotal": "67.24"
+      },
+      {
+        "name": "Palette knife",
+        "quantity": "1",
+        "price": "20.48",
+        "subtotal": "20.48"
+      },
+      {
+        "item_id": "ART-138",
+        "name": "Gouache, titanium\nwhite",
+        "quantity": "2",
+        "price": "24.15",
+        "subtotal": "48.30"
+      },
+      {
+        "item_id": "ART-139",
+        "name": "Kneaded eraser",
+        "quantity": "3",
+        "price": "27.82",
+        "subtotal": "83.46"
+      },
+      {
+        "name": "Fixative spray for\ndrawings in pencil,\nchalk, charcoal and\npastel",
+        "quantity": "4",
+        "price": "31.49",
+        "subtotal": "125.96"
+      },
+      {
+        "item_id": "ART-141",
+        "name": "Watercolour paper,\ncold pressed",
+        "quantity": "1",
+        "price": "35.16",
+        "subtotal": "35.16"
+      },
+      {
+        "item_id": "ART-142",
+        "name": "Sketchbook with a\nhard cover",
+        "quantity": "2",
+        "price": "38.83",
+        "subtotal": "77.66"
+      },
+      {
+        "name": "Set of soft pastels in\na wooden box, with a\nsheet of paper that\nexplains how to\nblend them",
+        "quantity": "3",
+        "price": "42.50",
+        "subtotal": "127.50"
+      },
+      {
+        "item_id": "ART-144",
+        "name": "Charcoal sticks",
+        "quantity": "4",
+        "price": "6.83",
+        "subtotal": "27.32"
+      },
+      {
+        "item_id": "ART-145",
+        "name": "Palette knife",
+        "quantity": "1",
+        "price": "10.17",
+        "subtotal": "10.17"
+      },
+      {
+        "name": "Gouache, titanium\nwhite",
+        "quantity": "2",
+        "price": "13.84",
+        "subtotal": "27.68"
+      },
+      {
+        "item_id": "ART-147",
+        "name": "Kneaded eraser",
+        "quantity": "3",
+        "price": "17.51",
+        "subtotal": "52.53"
+      },
+      {
+        "item_id": "ART-148",
+        "name": "Fixative spray for\ndrawings in pencil,\nchalk, charcoal and\npastel",
+        "quantity": "4",
+        "price": "21.18",
+        "subtotal": "84.72"
+      },
+      {
+        "name": "Watercolour paper,\ncold pressed",
+        "quantity": "1",
+        "price": "24.85",
+        "subtotal": "24.85"
+      },
+      {
+        "item_id": "ART-150",
+        "name": "Sketchbook with a\nhard cover",
+        "quantity": "2",
+        "price": "28.52",
+        "subtotal": "57.04"
+      },
+      {
+        "item_id": "ART-151",
+        "name": "Set of soft pastels in\na wooden box, with a\nsheet of paper that\nexplains how to\nblend them",
+        "quantity": "3",
+        "price": "32.19",
+        "subtotal": "96.57"
+      },
+      {
+        "name": "Charcoal sticks",
+        "quantity": "4",
+        "price": "35.86",
+        "subtotal": "143.44"
+      },
+      {
+        "item_id": "ART-153",
+        "name": "Palette knife",
+        "quantity": "1",
+        "price": "39.53",
+        "subtotal": "39.53"
+      },
+      {
+        "item_id": "ART-154",
+        "name": "Gouache, titanium\nwhite",
+        "quantity": "2",
+        "price": "3.53",
+        "subtotal": "7.06"
+      },
+      {
+        "name": "Kneaded eraser",
+        "quantity": "3",
+        "price": "7.20",
+        "subtotal": "21.60"
+      },
+      {
+        "item_id": "ART-156",
+        "name": "Fixative spray for\ndrawings in pencil,\nchalk, charcoal and\npastel",
+        "quantity": "4",
+        "price": "10.87",
+        "subtotal": "43.48"
+      },
+      {
+        "item_id": "ART-157",
+        "name": "Watercolour paper,\ncold pressed",
+        "quantity": "1",
+        "price": "14.54",
+        "subtotal": "14.54"
+      },
+      {
+        "name": "Sketchbook with a\nhard cover",
+        "quantity": "2",
+        "price": "18.21",
+        "subtotal": "36.42"
+      },
+      {
+        "item_id": "ART-159",
+        "name": "Set of soft pastels in\na wooden box, with a\nsheet of paper that\nexplains how to\nblend them",
+        "quantity": "3",
+        "price": "21.88",
+        "subtotal": "65.64"
+      },
+      {
+        "item_id": "ART-160",
+        "name": "Charcoal sticks",
+        "quantity": "4",
+        "price": "25.55",
+        "subtotal": "102.20"
+      }
+    ],
+    "order_total": "3381.07",
+    "purchase_total": "-3381.07",
+    "sales_tax": "0.00",
+    "shipping_amount": "0.00",
+    "handling_amount": "0.00",
+    "insurance_amount": "0.00",
+    "gross_amount_in_details": "-3381.07",
+    "fee_name": "Example Pay Transaction Fee",
+    "transaction_fee": "0.00",
+    "net_amount": "-3381.07",
+    "receiver": "Brightwater Art School",
+    "receiver_contact": "https://brightwater.example.com\nhello@brightwater.example.com",
+    "receiver_status": "Verified"
+  },
+  "variable_texts": [
+    {
+      "name": "tracking",
+      "text": "Add a tracking number for each parcel, so that both sides can follow it on the way."
+    },
+    {
+      "name": "help",
+      "text": "Visit the Example Pay Help Desk to ask about this payment, or report a problem with the seller."
+    }
+  ]
+}

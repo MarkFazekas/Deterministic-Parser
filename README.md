@@ -39,7 +39,7 @@ The command prints the result as JSON. The schema library reads these layouts, a
 - Invoice / Teachable
 - Invoice / Terms and Notes
 - Invoice / ThriveCart
-- Invoice / Transaction Details
+- Invoice / Transaction Details, in its present and its older design
 - Invoice / Wise Classic
 - Invoice / Wise Web
 - Invoice / WooCommerce
@@ -304,6 +304,8 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 `invoice/transaction-details/0001` copies the page on which a payment provider shows the buyer one payment, as a browser prints it on A4. The name and the texts of the provider are fields, and so is the seller, so the samples use invented ones. It covers payments that were sent, not refunds. All amounts are written without a sign; those that were paid print with a minus, and with a comma before the decimals. A payment without `items` has an `amount`, and `paidFor` says what it was for. The settings are `pageName`, `purchaseTotal` and `showZeroRows`; `schema` describes them. [Standard](libs/generator/templates/invoice/transaction-details/0001/samples/standard/input.json) is an example.
 
 `invoice/transaction-details/0002` is the design before that, in Arial and with boxed tables. It has the fields that its originals show, so it has no steps, no payment without `items`, no memo and no settings. A `sellerWebsite` underlines itself and the name of the seller like links, and `helpLink` names the words of `helpNote` that are underlined. [Standard](libs/generator/templates/invoice/transaction-details/0002/samples/standard/input.json) is an example.
+
+`invoice/transaction-details/0003` is the oldest design, with grey bands and dotted lines. Its address is the `shippingAddress`, and it adds `discountName`, `paidTo` and `memo` to the fields; it has no phone number of the seller. `helpLink` names the words of `helpNote` that are printed darker. The only setting is `addressHeading`, which is `bold` or `plain`. [Standard](libs/generator/templates/invoice/transaction-details/0003/samples/standard/input.json) is an example.
 
 ### WooCommerce
 

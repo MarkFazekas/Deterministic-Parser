@@ -1,0 +1,78 @@
+{
+  "template": "invoice/transaction-details/0003",
+  "currency": "CAD",
+  "providerName": "Example Pay",
+  "title": "Payment sent to Brightwater Art School",
+  "transactionDate": "2027-03-05",
+  "transactionTime": "19:48:16",
+  "timeZone": "PST",
+  "transactionId": "00EXAMPLE00000038",
+  "transactionStatus": "Completed",
+  "transactionType": "Checkout",
+  "shippingAddress": "Northfield Test Industries Inc.\nTest Springs\n200 Sample Avenue\n00000\nEXAMPLELAND",
+  "addressStatus": "Confirmed",
+  "trackingNote": "Add a tracking number for each parcel, so that both sides can follow it on the way.",
+  "items": [
+    {
+      "description": "Watercolour paper, cold pressed",
+      "unitCost": "7.19",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "SET-202",
+      "description": "Sketchbook with a hard cover",
+      "unitCost": "10.77",
+      "quantity": "2"
+    },
+    {
+      "productNumber": "SET-203",
+      "description": "Set of soft pastels in a wooden box, with a sheet of paper that explains how to blend them",
+      "unitCost": "14.35",
+      "quantity": "3"
+    },
+    {
+      "description": "Charcoal sticks",
+      "unitCost": "17.93",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "SET-205",
+      "description": "Palette knife",
+      "unitCost": "21.51",
+      "quantity": "1"
+    },
+    {
+      "productNumber": "SET-206",
+      "description": "Gouache, titanium white",
+      "unitCost": "25.09",
+      "quantity": "2"
+    },
+    {
+      "description": "Kneaded eraser",
+      "unitCost": "28.67",
+      "quantity": "3"
+    },
+    {
+      "productNumber": "SET-208",
+      "description": "Fixative spray for drawings in pencil, chalk, charcoal and pastel",
+      "unitCost": "32.25",
+      "quantity": "4"
+    },
+    {
+      "productNumber": "SET-209",
+      "description": "Watercolour paper, cold pressed",
+      "unitCost": "35.83",
+      "quantity": "1"
+    }
+  ],
+  "invoiceId": "WEB-20468",
+  "sellerName": "Brightwater Art School",
+  "receiverStatus": "Verified",
+  "sellerWebsite": "https://brightwater.example.com",
+  "sellerEmail": "hello@brightwater.example.com",
+  "paidTo": "pay@brightwater.example.com",
+  "helpNote": "Ask the Example Pay Help Desk about this payment, or report a problem with the seller.",
+  "helpLink": "Example Pay Help Desk",
+  "discount": "6.85",
+  "memo": "Second set for the evening class"
+}

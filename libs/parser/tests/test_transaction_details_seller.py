@@ -66,3 +66,11 @@ def test_unknown_contact(line: str) -> None:
 )
 def test_date_or_amount_is_no_contact(line: str) -> None:
     assert is_left(line, vary(receiver=("Maple Test Goods", line)))
+
+
+def test_name_that_wraps_is_no_contact() -> None:
+    name = ("MapleTestGoods" * 9, "MapleTestGoods")
+    fields = read_fields(vary(title="", receiver=(*name, "hello@maple.example")))
+
+    assert fields["receiver"] == "\n".join(name)
+    assert fields["receiver_contact"] == "hello@maple.example"

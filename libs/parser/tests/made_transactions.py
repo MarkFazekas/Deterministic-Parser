@@ -35,6 +35,8 @@ TITLE = 14
 ASCENT = 0.718
 PAGE_BREAK = "\f"
 PAGE_TOP = 31.5
+# From the top of a line of a small text to that of the next one.
+SMALL_LINE = 12
 ORDER_HEADER = ("Item ID", "Item name", "Quantity", "Price", "Subtotal")
 ACTIVITY_HEADER = ("Date", "Type", "Details", "Gross amount", "Fee amount", "Net amount")
 STATUS = "Transaction status"
@@ -106,10 +108,11 @@ class MadeTransaction:
     late_extra: tuple[ExtraText, ...] = ()
 
 
-class _Pages:
+class Pages:
     """The drawings of the pages so far, and the top of the last line."""
 
     def __init__(self) -> None:
+        """Starts at the top of the first page."""
         self.drawings = [b""]
         self.top: float = 0
 
@@ -118,6 +121,7 @@ class _Pages:
         self.write_at(-1, (left, self.top, text, size))
 
     def write_at(self, page: int, extra: ExtraText) -> None:
+        """Writes a text at any place of a page."""
         left, top, text, size = extra
         baseline = top + ASCENT * size
         self.drawings[page] += draw_text(left, baseline, text, size)
@@ -141,15 +145,16 @@ class _Pages:
             self.top += distance
         return text.removeprefix(PAGE_BREAK)
 
-    def write_heading(self, text: str, distance: float) -> None:
-        self.write(LEFT, self.go_on(text, distance), HEADING)
+    def write_heading(self, text: str, distance: float, *, left: float = LEFT, size: float = HEADING) -> None:
+        """Writes a heading below the last line."""
+        self.write(left, self.go_on(text, distance), size)
 
-    def write_block(self, lines: Lines, first: float) -> None:
+    def write_block(self, lines: Lines, first: float, *, left: float = LEFT, size: float = SMALL) -> None:
         """Writes the lines of a small text."""
         distance = first
         for line in lines:
-            self.write(LEFT, self.go_on(line, distance), SMALL)
-            distance = 12
+            self.write(left, self.go_on(line, distance), size)
+            distance = SMALL_LINE
 
     def write_cell(self, left: float, lines: Lines) -> None:
         """Writes the lines of a cell around the middle of its row."""
@@ -163,7 +168,7 @@ class _Pages:
 
 def make_transaction(made: MadeTransaction) -> bytes:
     """Draws a page."""
-    pages = _Pages()
+    pages = Pages()
     space = _write_top(pages, made)
     texts = {made.address_heading: made.address, "Tracking Information": made.tracking}
     for heading, lines in texts.items():
@@ -183,7 +188,7 @@ def make_transaction(made: MadeTransaction) -> bytes:
     return make_pdf(*(matrix + drawing for drawing in pages.drawings))
 
 
-def _write_top(pages: _Pages, made: MadeTransaction) -> float:
+def _write_top(pages: Pages, made: MadeTransaction) -> float:
     """Returns the distance to the first heading."""
     pages.top = 42.4
     pages.write(LEFT, made.page_title)
@@ -207,7 +212,7 @@ def _write_top(pages: _Pages, made: MadeTransaction) -> float:
     return space
 
 
-def _write_fields(pages: _Pages, row: tuple[MadeField, ...], lowest: float) -> float:
+def _write_fields(pages: Pages, row: tuple[MadeField, ...], lowest: float) -> float:
     """Writes a row, goes to its lowest line, and returns the distance from there to a heading."""
     start = pages.top
     for left, (label, lines) in zip(FIELD_COLUMNS, row, strict=False):
@@ -225,7 +230,7 @@ def _write_fields(pages: _Pages, row: tuple[MadeField, ...], lowest: float) -> f
     return BELOW_STATUS if has_status else ABOVE_HEADING
 
 
-def _write_tables(pages: _Pages, made: MadeTransaction, space: float) -> None:
+def _write_tables(pages: Pages, made: MadeTransaction, space: float) -> None:
     if made.activities:
         pages.write_heading("Transaction Activity", space)
         _write_activities(pages, made)
@@ -245,7 +250,7 @@ def _write_tables(pages: _Pages, made: MadeTransaction, space: float) -> None:
         distance = 16
 
 
-def _write_activities(pages: _Pages, made: MadeTransaction) -> None:
+def _write_activities(pages: Pages, made: MadeTransaction) -> None:
     pages.top += TO_HEADER
     pages.write_starts(ACTIVITY_COLUMNS, made.activity_header[:3])
     pages.write_ends(ACTIVITY_ENDS, made.activity_header[3:])
@@ -259,7 +264,7 @@ def _write_activities(pages: _Pages, made: MadeTransaction) -> None:
     pages.top -= 16
 
 
-def _write_order(pages: _Pages, made: MadeTransaction) -> None:
+def _write_order(pages: Pages, made: MadeTransaction) -> None:
     pages.top += TO_HEADER
     _write_order_header(pages, made.order_header)
     label, total = made.order_total
@@ -279,7 +284,7 @@ def _write_order(pages: _Pages, made: MadeTransaction) -> None:
         _write_item(pages, printed, name, tuple(numbers))
 
 
-def _write_item(pages: _Pages, item_id: Lines, name: Lines, numbers: Lines) -> None:
+def _write_item(pages: Pages, item_id: Lines, name: Lines, numbers: Lines) -> None:
     quantity, price, subtotal = numbers
     cells = (item_id, name, (quantity,), (price,))
     for left, lines in zip(ORDER_COLUMNS, cells, strict=True):
@@ -287,12 +292,12 @@ def _write_item(pages: _Pages, item_id: Lines, name: Lines, numbers: Lines) -> N
     pages.write_ends((RIGHT,), (subtotal,))
 
 
-def _write_order_header(pages: _Pages, header: Lines) -> None:
+def _write_order_header(pages: Pages, header: Lines) -> None:
     pages.write_starts(ORDER_COLUMNS, header[:-1])
     pages.write_ends((RIGHT,), header[-1:])
 
 
-def _write_below(pages: _Pages, made: MadeTransaction) -> None:
+def _write_below(pages: Pages, made: MadeTransaction) -> None:
     space = 23.1
     if made.link:
         pages.write_block((made.link,), 33.6)

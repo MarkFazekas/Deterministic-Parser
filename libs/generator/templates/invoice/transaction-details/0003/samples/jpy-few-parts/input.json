@@ -1,0 +1,18 @@
+{
+  "template": "invoice/transaction-details/0003",
+  "currency": "JPY",
+  "title": "Payment sent to Harbour Pottery",
+  "transactionDate": "2027-07-02",
+  "transactionId": "00EXAMPLE00000034",
+  "transactionStatus": "Pending",
+  "shippingAddress": "Northfield Test Industries Inc.\nTest Springs\n200 Sample Avenue\n00000\nEXAMPLELAND",
+  "items": [
+    {
+      "description": "Modelling clay",
+      "unitCost": "2350",
+      "quantity": "4"
+    }
+  ],
+  "discount": "400",
+  "sellerEmail": "pottery@example.com"
+}

@@ -109,3 +109,27 @@ export const paymentFields = {
       'printed in bold after "The receiver of this payment is". Without it the line is not printed.',
   }),
 };
+
+/** What was paid on top of the items, for the versions that print each part although it is 0. */
+export const extraAmountFields = {
+  salesTax: amountSchema.meta({
+    description:
+      `Tax that was paid on top of the items, such as "9.60". Written without a minus sign. ${decimalsRule} Without it ` +
+      'the row prints 0.',
+  }),
+  shipping: amountSchema.meta({
+    description:
+      `What was paid for shipping, such as "14.80". Written without a minus sign. ${decimalsRule} Without it the row ` +
+      'prints 0.',
+  }),
+  handling: amountSchema.meta({
+    description:
+      `What was paid for handling, such as "2". Written without a minus sign. ${decimalsRule} Without it the row ` +
+      'prints 0.',
+  }),
+  insurance: amountSchema.meta({
+    description:
+      `What was paid for insurance, such as "3". Written without a minus sign. ${decimalsRule} Without it the row ` +
+      'prints 0.',
+  }),
+};

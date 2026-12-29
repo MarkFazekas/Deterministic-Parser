@@ -101,6 +101,12 @@
       "@generator/invoice-transaction-details-0002-page": [
         "./libs/generator/templates/invoice/transaction-details/0002/page/src/index.ts"
       ],
+      "@generator/invoice-transaction-details-0003-model": [
+        "./libs/generator/templates/invoice/transaction-details/0003/model/src/index.ts"
+      ],
+      "@generator/invoice-transaction-details-0003-page": [
+        "./libs/generator/templates/invoice/transaction-details/0003/page/src/index.ts"
+      ],
       "@generator/invoice-transaction-details-model": [
         "./libs/generator/templates/invoice/transaction-details/common/model/src/index.ts"
       ],

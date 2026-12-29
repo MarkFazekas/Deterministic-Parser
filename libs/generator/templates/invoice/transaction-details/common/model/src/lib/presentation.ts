@@ -14,7 +14,7 @@ export interface PrintedItem {
 }
 
 /** An item of an input document. */
-interface Item {
+export interface Item {
   readonly productNumber: string;
   readonly description: string;
   readonly unitCost: string;

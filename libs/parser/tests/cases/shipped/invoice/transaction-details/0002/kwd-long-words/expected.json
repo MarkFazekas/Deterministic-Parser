@@ -1,0 +1,67 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "transaction-details",
+    "version": "0002"
+  },
+  "data": {
+    "invoice_number": "WEB-\n0123456789012345678901\n2345678901234567890123\n4567890123456789",
+    "currency": "KWD",
+    "title": "Payment sent to\nBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwater",
+    "transaction_date": "2027-03-09",
+    "transaction_time": "14:05:09",
+    "time_zone": "PST",
+    "transaction_type": "Checkout",
+    "transaction_id": "00EXAMPLE00000024",
+    "gross_amount": "-2472.905",
+    "transaction_status": "Completed",
+    "billing_address": "NorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfield\nNorthfield\nTest Springs\nEXAMPLELAND",
+    "billing_address_status": "Confirmed",
+    "items": [
+      {
+        "item_id": "ITEM-\n01234567890123456\n78901234567890123\n456789",
+        "name": "NorthfieldNorthfieldN\northfieldNorthfieldNor\nthfield",
+        "quantity": "2",
+        "price": "1234.565",
+        "subtotal": "2469.130"
+      },
+      {
+        "name": "Frame\nNorthfieldNorthfieldN\northfieldNorthfieldNor\nthfield",
+        "quantity": "1",
+        "price": "8.125",
+        "subtotal": "8.125"
+      }
+    ],
+    "order_total": "2477.255",
+    "purchase_total": "-2477.255",
+    "sales_tax": "0.000",
+    "shipping_amount": "0.000",
+    "handling_amount": "0.000",
+    "insurance_amount": "0.000",
+    "gross_amount_in_details": "-2472.905",
+    "fee_name": "Example Pay Transaction Fee",
+    "transaction_fee": "0.000",
+    "net_amount": "-2472.905",
+    "discount": "4.350",
+    "receiver": "BrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwater\nBrightwater",
+    "receiver_contact": "https://brightwater.example.com/gallerygallerygallerygallerygallerygallerygallerygallerygallerygallerygallerygallerygallerygallery\ngallerygallerygallerygallerygallerygallery\nhellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohello@brightwat\ner.example.com",
+    "receiver_status": "Verified"
+  },
+  "variable_texts": [
+    {
+      "name": "tracking",
+      "text": "Add a tracking number for each parcel, so that both sides can follow it on the way."
+    },
+    {
+      "name": "help",
+      "text": "Visit the Example Pay Help Desk to ask about this payment, or report a problem with the seller."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "names_differ",
+      "message": "The name in the title is not that of the receiver."
+    }
+  ]
+}

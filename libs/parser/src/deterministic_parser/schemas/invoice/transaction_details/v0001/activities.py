@@ -2,26 +2,17 @@
 
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.transaction_details.v0001 import blocks, cells, labels
-from deterministic_parser.schemas.invoice.transaction_details.v0001.amounts import AMOUNT
-from deterministic_parser.schemas.invoice.transaction_details.v0001.dates import parse_short_date
-from deterministic_parser.schemas.invoice.transaction_details.v0001.texts import has_label
+from deterministic_parser.schemas.invoice.transaction_details import blocks, cells, labels
+from deterministic_parser.schemas.invoice.transaction_details.amounts import AMOUNT
+from deterministic_parser.schemas.invoice.transaction_details.dates import parse_short_date
+from deterministic_parser.schemas.invoice.transaction_details.sums import ActivityRow
+from deterministic_parser.schemas.invoice.transaction_details.texts import has_label
 
 if TYPE_CHECKING:
-    from decimal import Decimal
-
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.amounts import Currency
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import Lines
-    from deterministic_parser.schemas.invoice.transaction_details.v0001.parts import Section, Sheet
-
-
-class ActivityRow(NamedTuple):
-    """The amounts of a row."""
-
-    gross: Decimal
-    fee: Decimal
-    net: Decimal
+    from deterministic_parser.schemas.invoice.transaction_details.amounts import Currency
+    from deterministic_parser.schemas.invoice.transaction_details.frame import Lines
+    from deterministic_parser.schemas.invoice.transaction_details.parts import Section, Sheet
 
 
 class _Edges(NamedTuple):
@@ -133,10 +124,11 @@ class _ActivityReader:
             cells.is_cell(frame, kind, edges.kind),
             cells.is_cell(frame, details, edges.details) or not details,
         ]
-        is_clear = not any(map(_has_other_meaning, (*kind, *details)))
+        is_clear = not any(map(_has_other_meaning, (kind, details)))
         is_date = parse_short_date(middle.day.text) is not None
         return is_date and is_clear and all(are_columns) and blocks.are_full(frame, kind, width)
 
 
-def _has_other_meaning(line: Text) -> bool:
-    return has_label(line) or labels.tells_of_return(line.text)
+def _has_other_meaning(lines: Lines) -> bool:
+    text = "\n".join(line.text for line in lines)
+    return any(map(has_label, lines)) or labels.tells_of_return(text)
