@@ -1,0 +1,8 @@
+# The name of the template, which is that of the service
+Szamlazz Hu
+# A generic title, the translation of a fixed text of the design
+ELECTRONIC INVOICE
+
+# Its font
+file 57d150734aa6a74d2fe222ff80258a3c05c1a320cf66c48cb2eb18e50f8987a7 Exo 2 2.010 Bold, SIL Open Font License
+file 2e3afd0d7e604c49eef3a55d70e3df924b7d241241e00a84a5aa7769a154b8f6 Exo 2 2.010 Regular, SIL Open Font License

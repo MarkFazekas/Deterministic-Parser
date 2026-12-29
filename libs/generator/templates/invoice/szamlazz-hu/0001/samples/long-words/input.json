@@ -1,0 +1,45 @@
+{
+  "template": "invoice/szamlazz-hu/0001",
+  "currency": "HUF",
+  "settings": {
+    "kind": "credit-note",
+    "currencySign": "code"
+  },
+  "sellerName": "BrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwater",
+  "sellerAddress": "ExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreet\nSample City",
+  "sellerTaxNumber": "EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000",
+  "sellerMailingAddress": "PostOfficeBoxPostOfficeBoxPostOfficeBoxPostOfficeBoxPostOfficeBoxPostOfficeBoxPostOfficeBoxPostOfficeBox",
+  "sellerPhone": "+000000000014+000000000014+000000000014+000000000014+000000000014",
+  "bankName": "ExampleBankExampleBankExampleBankExampleBankExampleBankExampleBankExampleBank",
+  "bankAccount": "EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00",
+  "documentNumber": "BW2042320423BW2042320423BW2042320423BW2042320423BW2042320423BW2042320423BW2042320423BW2042320423",
+  "referenceNumber": "BW20423BW20423BW20423BW20423BW20423BW20423BW20423BW20423BW20423",
+  "customerName": "SamplelandSamplelandSamplelandSamplelandSamplelandSamplelandSamplelandSamplelandSampleland",
+  "customerAddress": "SampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenue\nTest Springs",
+  "customerTaxNumber": "EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000",
+  "paymentMethod": "WeeklyInstalmentWeeklyInstalmentWeeklyInstalmentWeeklyInstalment",
+  "orderNumber": "204232042320423204232042320423204232042320423",
+  "fulfilmentDate": "2027-07-20",
+  "issueDate": "2027-07-20",
+  "dueDate": "2027-08-03",
+  "items": [
+    {
+      "description": "GardenBenchGardenBenchGardenBenchGardenBenchGardenBenchGardenBenchGardenBenchGardenBenchGardenBench",
+      "note": "OakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOilOakAndOil",
+      "quantity": "-987654.123456",
+      "unit": "bags",
+      "unitCost": "987654321.123456",
+      "vatRate": "20"
+    },
+    {
+      "description": "A tall vase for dried grasses, turned by hand, glazed twice in dark green and packed with straw in a crate that can be used again",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "5",
+      "vatCode": "ABROAD",
+      "vatCodeName": "Taxed in another country, where the goods are handed over"
+    }
+  ],
+  "comment": "EnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGardenEnjoyYourGarden",
+  "serviceNote": "ExampleBillingLivesHereExampleBillingLivesHereExampleBillingLivesHereExampleBillingLivesHereExampleBillingLivesHere"
+}

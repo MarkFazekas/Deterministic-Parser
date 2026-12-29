@@ -15,6 +15,7 @@ it('lists every template version', () => {
     { documentType: 'invoice', name: 'stripe', version: '0001' },
     { documentType: 'invoice', name: 'stripe', version: '0002' },
     { documentType: 'invoice', name: 'stripe', version: '0003' },
+    { documentType: 'invoice', name: 'szamlazz-hu', version: '0001' },
     { documentType: 'invoice', name: 'teachable', version: '0001' },
     { documentType: 'invoice', name: 'terms-and-notes', version: '0001' },
     { documentType: 'invoice', name: 'thrivecart', version: '0001' },

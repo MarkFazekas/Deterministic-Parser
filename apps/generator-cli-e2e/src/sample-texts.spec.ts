@@ -52,6 +52,10 @@ const otherFields = new Set([
   'handling',
   'insurance',
   'fee',
+  'serviceLogo',
+  'fulfilmentDate',
+  'vatRate',
+  'vat',
 ]);
 
 /** Collects the texts of an input document. */

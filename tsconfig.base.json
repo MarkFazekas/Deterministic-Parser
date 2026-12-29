@@ -73,6 +73,12 @@
       "@generator/invoice-stripe-0003-page": ["./libs/generator/templates/invoice/stripe/0003/page/src/index.ts"],
       "@generator/invoice-stripe-model": ["./libs/generator/templates/invoice/stripe/common/model/src/index.ts"],
       "@generator/invoice-stripe-page": ["./libs/generator/templates/invoice/stripe/common/page/src/index.ts"],
+      "@generator/invoice-szamlazz-hu-0001-model": [
+        "./libs/generator/templates/invoice/szamlazz-hu/0001/model/src/index.ts"
+      ],
+      "@generator/invoice-szamlazz-hu-0001-page": [
+        "./libs/generator/templates/invoice/szamlazz-hu/0001/page/src/index.ts"
+      ],
       "@generator/invoice-teachable-0001-model": [
         "./libs/generator/templates/invoice/teachable/0001/model/src/index.ts"
       ],

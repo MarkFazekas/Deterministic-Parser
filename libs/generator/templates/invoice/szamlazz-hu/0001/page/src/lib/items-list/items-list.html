@@ -1,0 +1,74 @@
+<ol class="items">
+  @for (item of items(); track item) {
+  <li>
+    <div class="item" role="group" [attr.aria-label]="`Item ${$index + 1}`">
+      <gen-input-field
+        class="wide"
+        important="invoices"
+        kind="lines"
+        [compact]="true"
+        [label]="labels['items[].description']"
+        [field]="item.description"
+      />
+      <gen-input-field
+        class="wide"
+        hint="Prints small below the item"
+        kind="lines"
+        [compact]="true"
+        [label]="labels['items[].note']"
+        [field]="item.note"
+      />
+      <gen-input-field
+        hint="1 if it is empty, negative in a credit note"
+        kind="number"
+        [label]="labels['items[].quantity']"
+        [field]="item.quantity"
+      />
+      <gen-input-field hint="Such as “pcs”" [label]="labels['items[].unit']" [field]="item.unit" />
+      <gen-input-field
+        hint="Net, negative for a discount"
+        kind="number"
+        [label]="labels['items[].unitCost']"
+        [field]="item.unitCost"
+        [unit]="currency()"
+      />
+      <gen-input-field
+        hint="0 if it is empty"
+        kind="number"
+        unit="%"
+        [label]="labels['items[].vatRate']"
+        [field]="item.vatRate"
+      />
+      <gen-input-field
+        hint="Such as “ABR”, instead of a rate"
+        [label]="labels['items[].vatCode']"
+        [field]="item.vatCode"
+      />
+      <gen-input-field
+        hint="Prints below the totals"
+        [label]="labels['items[].vatCodeName']"
+        [field]="item.vatCodeName"
+      />
+      <gen-input-field
+        hint="Of the whole row; calculated if it is empty"
+        kind="number"
+        [label]="labels['items[].vat']"
+        [field]="item.vat"
+        [unit]="currency()"
+      />
+      <button
+        matIconButton
+        class="remove"
+        type="button"
+        [attr.aria-label]="`Remove item ${$index + 1}`"
+        (click)="remove($index, lastButton)"
+      >
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5" />
+        </svg>
+      </button>
+    </div>
+  </li>
+  }
+</ol>
+<button #lastButton="matButton" matButton="tonal" type="button" (click)="add()">Add item</button>

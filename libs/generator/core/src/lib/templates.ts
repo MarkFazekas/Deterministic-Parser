@@ -9,6 +9,7 @@ import { shiftNetwork0001 } from '@generator/invoice-shift-network-0001-model';
 import { stripe0001 } from '@generator/invoice-stripe-0001-model';
 import { stripe0002 } from '@generator/invoice-stripe-0002-model';
 import { stripe0003 } from '@generator/invoice-stripe-0003-model';
+import { szamlazzHu0001 } from '@generator/invoice-szamlazz-hu-0001-model';
 import { teachable0001 } from '@generator/invoice-teachable-0001-model';
 import { termsAndNotes0001 } from '@generator/invoice-terms-and-notes-0001-model';
 import { thrivecart0001 } from '@generator/invoice-thrivecart-0001-model';
@@ -34,6 +35,7 @@ export const templates: readonly Template[] = [
   stripe0001,
   stripe0002,
   stripe0003,
+  szamlazzHu0001,
   teachable0001,
   termsAndNotes0001,
   thrivecart0001,

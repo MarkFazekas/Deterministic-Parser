@@ -1,0 +1,160 @@
+{
+  "template": "invoice/szamlazz-hu/0001",
+  "currency": "HUF",
+  "settings": {
+    "electronic": true
+  },
+  "sellerName": "Brightwater Garden Goods",
+  "sellerAddress": "00014 Sample City\n14 Example Street",
+  "sellerTaxNumber": "00000014-0-00, EX00000014",
+  "sellerMailingAddress": "00014 Sample City, Mailbox 14",
+  "sellerPhone": "+000000000014",
+  "bankName": "Example Bank (fictional)",
+  "bankAccount": "00000000-00000014-00000000",
+  "documentNumber": "BW-2027-475",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerAddress": "00200 Test Springs\n240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "paymentMethod": "bank transfer",
+  "fulfilmentDate": "2027-06-22",
+  "issueDate": "2027-06-23",
+  "dueDate": "2027-07-14",
+  "items": [
+    {
+      "description": "Dwarf cherry",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "6817",
+      "vatRate": "20"
+    },
+    {
+      "description": "Ivy",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "6971",
+      "vatRate": "20"
+    },
+    {
+      "description": "Lavender in a clay pot",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "7125",
+      "vatRate": "20"
+    },
+    {
+      "description": "Dwarf cherry",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "7279",
+      "vatRate": "20"
+    },
+    {
+      "description": "Ivy",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "7433",
+      "vatRate": "20"
+    },
+    {
+      "description": "Lavender in a clay pot",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "7587",
+      "vatRate": "20"
+    },
+    {
+      "description": "Dwarf cherry",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "7741",
+      "vatRate": "20"
+    },
+    {
+      "description": "Ivy",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "7895",
+      "vatRate": "20"
+    },
+    {
+      "description": "Lavender in a clay pot",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "8049",
+      "vatRate": "20"
+    },
+    {
+      "description": "Dwarf cherry",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "8203",
+      "vatRate": "20"
+    },
+    {
+      "description": "Ivy",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "8357",
+      "vatRate": "20"
+    },
+    {
+      "description": "Lavender in a clay pot",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "8511",
+      "vatRate": "20"
+    },
+    {
+      "description": "Dwarf cherry",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "8665",
+      "vatRate": "20"
+    },
+    {
+      "description": "Ivy",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "8819",
+      "vatRate": "20"
+    },
+    {
+      "description": "Lavender in a clay pot",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "8973",
+      "vatRate": "20"
+    },
+    {
+      "description": "Dwarf cherry",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "9127",
+      "vatRate": "20"
+    },
+    {
+      "description": "Ivy",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "9281",
+      "vatRate": "20"
+    },
+    {
+      "description": "Lavender in a clay pot",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "9435",
+      "vatRate": "20"
+    },
+    {
+      "description": "Dwarf cherry",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "9589",
+      "vatRate": "20"
+    }
+  ],
+  "comment": "The gate squeaks, so please ring twice.",
+  "serviceNote": "Example Billing lives in Sample City.",
+  "serviceLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAAyAgMAAAAM6aljAAAACVBMVEX///96OwvmqjwD8A2aAAAB9klEQVR42u2XMW7jMBBFHwkGMLZSivSqcwoeIUWycJmj6Cgpg6wLH8GnSO1+G1WGAAvWFiOOxrGA7Bh2sQtPQY+eAOpzOOKX4Ra3+D7Cy4vm8ePjbA6Q9AYAz/BcyDu8l9zLAe6Ppr4DQhbwA4iN5F5+HBGg0gFqHfwcgJzN1CLgTq6bIsXPZ1SPhc8AC8kbzuDy3LIc4rS0yiyt5gw+ozrDr9UopoGfy1GMl4+9l46a7zfDutz75PBaci8HKsI0dYAN9AS5bKCT3XXymYIkBmCADAsOwAEaP9fNzaYgPcBGQGc23MtPVFe0AC0V1GwBttR+PvaedlBUAb3p0E5yLx97PtkOuUpErTokU7SFn+t7FCbVA+h4MKOXz518F4ysw5VrfVEnnA6uS0+dzPjvFKQyZYmaBfOoaMjf81PVm5L35hXo/HxqO/m5dq2zMdPGvLZergZTjVO35bui1dOxZuvn5qMsqepkyrQwR7uXnxREXE4cT1xOHM/LJxOQwsTicuJ44nLieF4+/8o8EJ4KeSS+ldzLs00C8CBkvwYeZWW71zM4Qb+M92tR3cplKwaK/nj5TEF6Y6ad6VYvn/4QkIqBbQD2YkUNwE4sysnntrE1y9ya9Xl5dWQJsQgYxlNnp1L8fK75VrAqZAnLkjt5/mK/t/gP4g98bP6Yd3KSDwAAAABJRU5ErkJggg=="
+}

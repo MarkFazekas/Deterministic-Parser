@@ -1,0 +1,26 @@
+{
+  "template": "invoice/szamlazz-hu/0001",
+  "currency": "EUR",
+  "settings": {
+    "kind": "advance-invoice"
+  },
+  "sellerName": "Brightwater Garden Goods",
+  "sellerAddress": "00014 Sample City\n14 Example Street",
+  "sellerTaxNumber": "00000014-0-00, EX00000014",
+  "bankName": "Example Bank (fictional)",
+  "bankAccount": "00000000-00000014-00000000",
+  "documentNumber": "BW-2027-452",
+  "customerName": "Casey Example",
+  "customerAddress": "00300 Demo Harbour\n7 Placeholder Lane",
+  "paymentMethod": "cash",
+  "issueDate": "2027-06-02",
+  "dueDate": "2027-06-19",
+  "items": [
+    {
+      "description": "Part payment for a garden shed",
+      "quantity": "1",
+      "unitCost": "1463.75",
+      "vatCode": "ABR"
+    }
+  ]
+}
