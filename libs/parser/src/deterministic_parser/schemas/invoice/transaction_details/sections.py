@@ -11,8 +11,8 @@ if TYPE_CHECKING:
 
 # What the payment provider says about the address, below its last line.
 ADDRESS_STATES = frozenset(("Confirmed", "Unconfirmed"))
-# Nobody writes this into an address, so it is another state, such as "Not confirmed", or one at a wrong place.
-STATE_WORD = r"(?i:\b(?:un)?confirmed\b)"
+# Nobody writes this into an address, so it is another state, such as "Not confirmed", one at a wrong place, or one with another text on it.
+STATE_WORD = "(?i:confirmed)"
 # The provider's sentence about tracking numbers has neither digits nor labels, unlike data.
 SENTENCE = re.compile(r"[^0-9:]+[.]")
 
@@ -37,7 +37,7 @@ def read_tracking(sheet: Sheet, section: Section) -> None:
     text = "\n".join(line.text for line in section.lines)
     frame, form = sheet.frame, sheet.frame.design.tracking
     is_whole = blocks.is_between(frame, section, form)
-    if not is_whole or not SENTENCE.fullmatch(text):
+    if not is_whole or not SENTENCE.fullmatch(text) or labels.tells_of_return(text):
         return
     width = frame.width - form.indent - form.space
     if blocks.are_full(frame, section.lines, width):

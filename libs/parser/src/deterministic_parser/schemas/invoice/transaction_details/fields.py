@@ -6,6 +6,7 @@ from itertools import pairwise
 from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.dates import MONTHS
 from deterministic_parser.schemas.invoice.transaction_details import blocks, labels
 from deterministic_parser.schemas.invoice.transaction_details.grid import are_at_place
 from deterministic_parser.schemas.invoice.transaction_details.moment import read_moment
@@ -18,16 +19,23 @@ if TYPE_CHECKING:
     from deterministic_parser.schemas.invoice.transaction_details.grid import Field
     from deterministic_parser.schemas.invoice.transaction_details.parts import Sheet
 
+MONTH_START = "|".join(month[:3] for month in MONTHS)
 TRANSACTION_ID = re.compile("(?=.*[0-9])[0-9A-Z]{10,}")
 # The usual form. Without its own label, an ID needs it to be a transaction ID, and with it, to be none of the seller.
 USUAL_ID = re.compile("(?=.*[0-9])[0-9A-Z]{17}")
 AGREEMENT_ID = re.compile("B-(?=.*[0-9])[0-9A-Z]{10,}")
 # The seller chooses its form. A random one is long enough to be told from a word if it happens to have no digit.
 INVOICE_ID = re.compile(r"(?=.*[0-9]|.{20})\S+")
-DATE_FORM = re.compile(r"[0-9]{1,4}([./-])[0-9]{1,2}\1[0-9]{1,4}[.]?")
-WORDS = re.compile("[^0-9:]+")
+# What no ID, type or status is: a date, an amount, and an email or web address.
+OTHER_VALUES = (
+    re.compile(r"[0-9]{1,4}([./-])[0-9]{1,2}\1[0-9]{1,4}[.]?"),
+    re.compile(rf"[0-9]{{1,2}}([./-])(?i:{MONTH_START})[a-z]*\1[0-9]{{2,4}}"),
+    re.compile(r"\W{0,3}[A-Z]{0,3}\W?[0-9]+(?:[.,][0-9]{3})*[.,][0-9]{2,3}[A-Z]{0,3}"),
+    re.compile(r"(?i).*(?:@|://|\bwww[.]).*"),
+)
+WORDS = re.compile("[^0-9:$€£¥]+")
 # The page says "Completed" for a payment that went through.
-STATUS = re.compile("Completed[^0-9:]*")
+STATUS = re.compile(rf"Completed(?:{WORDS.pattern})?")
 
 
 class _Usual(NamedTuple):
@@ -97,12 +105,16 @@ def _warn_about_moved_id(document: Document, line: Text) -> None:
 
 
 def _is_code(pattern: re.Pattern[str], text: str) -> bool:
-    is_date = DATE_FORM.fullmatch(text) is not None
-    return pattern.fullmatch(text) is not None and not is_date
+    return pattern.fullmatch(text) is not None and not _is_other_value(text)
 
 
 def _is_words(pattern: re.Pattern[str], text: str) -> bool:
-    return pattern.fullmatch(text) is not None and not labels.tells_of_return(text)
+    is_other = _is_other_value(text) or labels.tells_of_return(text)
+    return pattern.fullmatch(text) is not None and not is_other
+
+
+def _is_other_value(text: str) -> bool:
+    return any(other.fullmatch(text) for other in OTHER_VALUES)
 
 
 _is_status = partial(_is_words, STATUS)
@@ -138,6 +150,8 @@ def _read_value(sheet: Sheet, field: Field, role: Label) -> None:
 
 
 def _has_any_label(line: Text) -> bool:
-    """Tells whether a value has a label anywhere, so that nobody knows where it ends."""
+    """Tells whether a value has a label anywhere, so that nobody knows where it ends, or is the header of a column."""
+    if any(label.is_known(line.text) for label in labels.TABLE_LABELS):
+        return True
     known = (*labels.CLEAR_LABELS, *labels.USUAL_LABELS)
     return any(line.find_words(label, any_case=True) for label in known)

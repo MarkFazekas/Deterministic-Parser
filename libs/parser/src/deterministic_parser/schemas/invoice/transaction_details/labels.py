@@ -107,16 +107,9 @@ CLEAR_LABELS = (
     HELP,
 )
 USUAL_LABELS = (NOTE, DATE, REASON, MEMO, QUANTITY, PRICE, SUBTOTAL, DISCOUNT_ROW)
-LABELS = (
-    PAGE_TITLE,
-    *CLEAR_LABELS,
-    *USUAL_LABELS,
-    ACTIVITY_TYPE,
-    DETAILS_COLUMN,
-    AMOUNT_NAME,
-    GROSS_ROW,
-    NET_ROW,
-)
+# Single words that count as labels only if nothing else stands beside them, and the rest of the rows.
+TABLE_LABELS = (ACTIVITY_TYPE, DETAILS_COLUMN, AMOUNT_NAME, GROSS_ROW, NET_ROW)
+LABELS = (PAGE_TITLE, *CLEAR_LABELS, *USUAL_LABELS, *TABLE_LABELS)
 # What happened to a payment. No page that proves how a refund is printed is known, so it must not look like a payment.
 RETURNED = re.compile(
     r"(?i)refund|revers|return|charge\s?back|dispute|cancel|denied|decline|fail|pending|unpaid|\bpaid\b|"
