@@ -1,4 +1,4 @@
-"""Claims labels, and knows the rule for those in other languages than English and German."""
+"""Claims labels, and knows the rule for those in a language that the schema does not know."""
 
 from typing import TYPE_CHECKING, NamedTuple
 
