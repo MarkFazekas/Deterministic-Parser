@@ -109,6 +109,7 @@ isspace
 issubset
 iterdir
 linewidth
+linkedin
 ljust
 localedata
 loopback

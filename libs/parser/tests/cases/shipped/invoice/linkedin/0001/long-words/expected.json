@@ -1,0 +1,72 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "linkedin",
+    "version": "0001"
+  },
+  "data": {
+    "effective_date": "2027-10-30",
+    "transaction_id": "Payment0001Payment0002Payment0003Payment0004Payment0005Payment0006Payment0007Payment0008Payment0009Payment0010Payment0011Payment0012",
+    "invoice_number": "Serial0001Serial0002Serial0003Serial0004Serial0005Serial0006Serial0007Serial0008Serial0009Serial0010Serial0011Serial0012",
+    "buyer_email": "department0001department0002department0003department0004department0005department0006department0007department0008@example.com",
+    "currency": "CHF",
+    "amount": "8799999982222232008476.49",
+    "transaction_date": "2027-10-31",
+    "billing_frequency": "Period0001Period0002Period0003Period0004Period0005Period0006Period0007Period0008",
+    "payment_method": "Card0001Card0002Card00\n03Card0004Card0005Card\n0006Card0007Card0008C\nard0009Card0010Card0011\nCard0012",
+    "seller_name": "Seller0001Seller0002Seller0003Seller0004Seller0005Seller0006Seller0007Seller0008S\neller0009Seller0010Seller0011Seller0012Seller0013Seller0014",
+    "seller_address": "Street0001Street0002Street0003Street0004Street0005Street0006Street0007Street0008Street0009Street0010Street0\n011Street0012Street0013Street0014Street0015Street0016Street0017Street0018Street0019Street0020Street0021Street0\n022Street0023Street0024",
+    "seller_vat_number": "Tax0001Tax0002Tax0003Tax0004Tax0005Tax0006Tax0007Tax0008Tax0009Tax0010Tax0011Tax0012Tax0013Tax0014Tax0015Tax0016Tax0017Tax0018Tax0019Tax0020Tax0021Tax0022Tax0023Tax0024Tax0025Tax0026Tax0027Tax0028Tax0029Tax0030",
+    "buyer": "Customer0001Customer000\n2Customer0003Customer00\n04Customer0005Customer0\n006Customer0007Customer\n0008Customer0009Custom\ner0010\nCountry0001Country0002C\nountry0003Country0004Cou\nntry0005Country0006Countr\ny0007Country0008Country0\n009Country0010",
+    "buyer_vat_number": "Number0001Number0002Number0003Number0004Number0005Number0006Number0007Number0008Number0009Number0010",
+    "buyer_details": "Company0001Company0002Company0003Compan\ny0004Company0005Company0006Company0007C\nompany0008Company0009Company0010Company\n0011Company0012Company0013Company0014Com\npany0015Company0016Company0017Company0018\nCompany0019Company0020Company0021Compan\ny0022Company0023Company0024Company0025Co\nmpany0026Company0027Company0028Company0\n029Company0030",
+    "items": [
+      {
+        "name": "https://shop.e\nxample.com/\nproduct0001\nproduct0002\nproduct0003\nproduct0004\nproduct0005\nproduct0006\nproduct0007\nproduct0008\nproduct0009\nproduct0010\nproduct0011p\nroduct0012pr\noduct0013pr\noduct0014pr\noduct0015pr\noduct0016pr\noduct0017pro\nduct0018pro\nduct0019pro\nduct0020",
+        "rate": "95.00",
+        "quantity": "7.5",
+        "price": "712.50"
+      },
+      {
+        "name": "Item taller\nthan a page",
+        "details": "Part 01: lesson\nPart 02:\nlesson\nPart 03:\nlesson\nPart 04:\nlesson\nPart 05:\nlesson\nPart 06:\nlesson\nPart 07:\nlesson\nPart 08:\nlesson\nPart 09:\nlesson\nPart 10: lesson\nPart 11: lesson\nPart 12: lesson\nPart 13: lesson\nPart 14: lesson\nPart 15: lesson\nPart 16: lesson\nPart 17: lesson\nPart 18: lesson\nPart 19: lesson\nPart 20:\nlesson\nPart 21: lesson\nPart 22:\nlesson\nPart 23:\nlesson\nPart 24:\nlesson\nPart 25:\nlesson\nPart 26:\nlesson\nPart 27:\nlesson\nPart 28:\nlesson\nPart 29:\nlesson\nPart 30:\nlesson\nPart 31: lesson\nPart 32:\nlesson\nPart 33:\nlesson\nPart 34:\nlesson\nPart 35:\nlesson\nPart 36:\nlesson\nPart 37:\nlesson\nPart 38:\nlesson\nPart 39:\nlesson\nPart 40:\nlesson",
+        "rate": "12.50",
+        "quantity": "4",
+        "price": "50.00"
+      },
+      {
+        "name": "Largest\nnumbers",
+        "rate": "888888888888.888888",
+        "quantity": "900000000.000001",
+        "price": "800000000000000888088.89"
+      }
+    ],
+    "discount_name": "Discount0001\nDiscount0002\nDiscount0003\nDiscount0004\nDiscount0005\nDiscount0006\nDiscount0007\nDiscount000\n8Discount00\n09Discount00\n10Discount00\n11Discount00\n12Discount00\n13Discount00\n14Discount00\n15Discount00\n16Discount00\n17Discount00\n18Discount00\n19Discount00\n20",
+    "discount": "-888888888888.88",
+    "subtotal": "799999999111111999962.51",
+    "tax_rate": "999.999999",
+    "tax": "7999999983111120008513.98",
+    "total": "8799999982222232008476.49",
+    "amount_paid": "8799999982222232008476.49",
+    "balance": "0.00"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 7\nPage 2 of 7\nPage 3 of 7\nPage 4 of 7\nPage 5 of 7\nPage 6 of 7\nPage 7 of 7"
+    },
+    {
+      "name": "note",
+      "text": "Remark0001Remark0002Remark0003Remark0004Remark0005Remark0006Remark0007Remark0008Remark0009Remark0010Remark0011\nRemark0012Remark0013Remark0014Remark0015Remark0016Remark0017Remark0018Remark0019Remark0020Remark0021Remark0022R\nemark0023Remark0024Remark0025Remark0026Remark0027Remark0028Remark0029Remark0030\nhttps://help.example.com/answer0001answer0002answer0003answer0004answer0005answer0006answer0007answer0008answer0009ans\nwer0010answer0011answer0012answer0013answer0014answer0015answer0016answer0017answer0018answer0019answer0020"
+    },
+    {
+      "name": "note",
+      "text": "Prices are subject to change."
+    },
+    {
+      "name": "note",
+      "text": "Support0001Support0002Support0003Support0004Support0005Support0006Support0007Support0008Support0009Support0010Support001\n1Support0012Support0013Support0014Support0015Support0016Support0017Support0018Support0019Support0020"
+    }
+  ]
+}

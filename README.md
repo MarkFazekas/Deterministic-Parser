@@ -32,6 +32,7 @@ The command prints the result as JSON. The schema library reads these layouts, a
 - Invoice / elopage
 - Invoice / Exotic India
 - Invoice / Hotmart
+- Invoice / LinkedIn
 - Invoice / Purchase Confirmed
 - Invoice / Shift Network
 - Invoice / Stripe

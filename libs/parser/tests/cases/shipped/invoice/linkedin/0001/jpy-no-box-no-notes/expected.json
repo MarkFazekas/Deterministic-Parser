@@ -1,0 +1,54 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "linkedin",
+    "version": "0001"
+  },
+  "data": {
+    "effective_date": "2027-09-18",
+    "transaction_id": "P0000020420",
+    "invoice_number": "400000020420",
+    "buyer_email": "sample@example.com",
+    "currency": "JPY",
+    "amount": "42120",
+    "transaction_date": "2027-09-24",
+    "billing_frequency": "Yearly",
+    "payment_method": "AMEX ****0000",
+    "seller_name": "Brightwater Networks Ltd.",
+    "seller_address": "14 Example Street, Sample City, Sampleland",
+    "seller_vat_number": "EX000000014",
+    "buyer": "Casey Sample\n00300, Sampleland",
+    "items": [
+      {
+        "name": "Recipe Archive",
+        "details": "September 18, 2027 to September 17, 2028",
+        "rate": "46800",
+        "quantity": "1",
+        "price": "46800"
+      }
+    ],
+    "discount_name": "Early booking discount, 10%",
+    "discount": "-4680",
+    "subtotal": "42120",
+    "tax_rate": "0",
+    "tax": "0",
+    "total": "42120",
+    "amount_paid": "42120",
+    "balance": "0"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "Page 1 of 2\nPage 2 of 2"
+    },
+    {
+      "name": "note",
+      "text": "Prices are subject to change."
+    },
+    {
+      "name": "note",
+      "text": "You may be required to account for VAT under the reverse charge procedure according to the local VAT rules in your country."
+    }
+  ]
+}
