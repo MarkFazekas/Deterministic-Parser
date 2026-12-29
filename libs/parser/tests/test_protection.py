@@ -24,6 +24,8 @@ from made_pdfs import HELLO, make_hanging_pdf, make_pdf
 if TYPE_CHECKING:
     from collections.abc import Callable
 
+pytestmark = pytest.mark.own_process
+
 MEGABYTE = 1024 * 1024
 HELLO_PDF = make_pdf(HELLO)
 HANGING_CALLER = """

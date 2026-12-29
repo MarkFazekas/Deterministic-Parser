@@ -373,3 +373,5 @@ cases/shipped/invoice/acme/0001/two-pages/
 Write `expected.json` from what the page shows, never from the output of the parser. It has the fields of a [result](../../../../../README.md#run-the-parser). Empty fields may be left out, images and links are compared only if you state them, and boxes are never compared. If a result is incomplete, say why in a `comment`. The [tiny cases](../../../tests/cases/tiny) are examples, and their schemas are in [`tiny_schemas`](../../../tests/tiny_schemas).
 
 Use made-up documents without personal data. Then run `npx nx test parser`, or one case with `uv run pytest libs/parser/tests -k two-pages`. While you work on a schema, `uv run deterministic-parser parse file.pdf` shows the data so far, the leftovers with their places, and the error.
+
+Tests that ask the shipped library with the default limits read in the process of pytest, without the limits of time and memory; a test that is about those limits, or about the process, needs the mark `own_process`.
