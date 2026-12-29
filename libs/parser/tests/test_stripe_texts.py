@@ -132,6 +132,7 @@ def test_numbers(receipt: MadeReceipt, leftovers: list[str]) -> None:
         (vary(seller=("Maple", "Ship to"), seller_tax_ids=()), ["Maple", "Ship to"]),
         (vary(seller_tax_ids=("DATE DUE:",)), [*PLAIN.seller, "DATE DUE:"]),
         (vary(buyer=("Sam", "DATE DUE")), ["Sam", "DATE DUE"]),
+        (vary(buyer=("Sam", "(Total)")), ["Sam", "(Total)"]),
         (vary(buyer=("Sam", "DATE DUE: 5")), ["Sam", "DATE DUE: 5"]),
         (vary(delivery=("Back door", "Reference")), ["Back door", "Reference"]),
         (vary(delivery_label="Deliver to", buyer=("Sam",)), ["Deliver to", "Sam", "Back door"]),

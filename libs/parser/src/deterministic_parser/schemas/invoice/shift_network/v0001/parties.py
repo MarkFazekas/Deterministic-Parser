@@ -3,7 +3,7 @@
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.free_text import read_free_text
+from deterministic_parser.schemas.free_text import Usual, read_free_text
 from deterministic_parser.schemas.invoice.shift_network.v0001.frame import BLOCK, LABELS, LINE
 from deterministic_parser.schemas.invoice.shift_network.v0001.labels import BUYER, CLEAR, Labels
 
@@ -19,6 +19,8 @@ TITLE_TO_SELLER = 13.38
 SELLER_TO_LABEL = (3.167, 3.244)
 LABEL_TO_BUYER = 1.417
 BUYER_TO_TABLE = 3.634
+# The tax number stands in brackets behind the name.
+USUAL = Usual(has_brackets=True)
 
 
 def read_parties(document: Document, labels: Labels, heading: Heading, lines: Sequence[Text]) -> None:
@@ -57,7 +59,7 @@ class _Party(NamedTuple):
         last = self.lines[-1]
         is_below = frame.follows(above, first, self.distance_above)
         if is_below and frame.follows(last, below, *self.distances_below):
-            read_free_text(document, self.name, self.lines, clear=CLEAR)
+            read_free_text(document, self.name, self.lines, clear=CLEAR, usual=USUAL)
 
     def _is_block(self, frame: Frame) -> bool:
         """Tells whether the lines stand right below each other."""

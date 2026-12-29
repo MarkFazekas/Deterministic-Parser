@@ -99,11 +99,15 @@ class Document:  # noqa: WPS214 -- it has everything that a schema can do with a
 
     def __init__(self, laid_out: LaidOutDocument, progress: Progress, labels: Sequence[Label]) -> None:
         """Is called by the engine only."""
-        # All labels of the schema.
-        self.labels = labels
+        self._labels = labels
         self.data = Fields(progress, progress.fields)
         self._laid_out = laid_out
         self._progress = progress
+
+    @property
+    def labels(self) -> Sequence[Label]:
+        """All labels of the schema."""
+        return self._labels
 
     @cached_property
     def pages(self) -> tuple[Text, ...]:

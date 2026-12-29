@@ -146,17 +146,19 @@ if read_free_text(document, "buyer", lines, clear=CLEAR_LABELS):
 
 It reads all lines or none, and the answer tells which:
 
-| Line                                                          | What happens                                              |
-| ------------------------------------------------------------- | --------------------------------------------------------- |
-| `VAT ID: 17`, `2nd Tax ID: 5`, `8 Lane, Fax: 23`              | It is read, with the warning `labelled_line_in_text`      |
-| `c/o: Sam`, `Open 10:30`, `Maple Ltd. (Tax number: 5)`        | It is read                                                |
-| `DUE DATE 17`, `8 Lane, due date 17`, with a clear label      | The block stays a leftover                                |
-| `Total`, `Total: 17`, with any label of the schema            | The block stays a leftover, but `Total Tools Ltd` is read |
-| Small print, a wide gap, a line too close to the one above it | The block stays a leftover                                |
+| Line                                                          | What happens                                         |
+| ------------------------------------------------------------- | ---------------------------------------------------- |
+| `VAT ID: 17`, `2nd Tax ID: 5`, `8 Lane, Fax: 23`              | It is read, with the warning `labelled_line_in_text` |
+| `Total USD 17`, with any label, a word and a digit            | It is read, with the same warning                    |
+| `c/o: Sam`, `Open 10:30`, `Total Tools Ltd`                   | It is read                                           |
+| `DUE DATE 17`, `8 Lane, due date 17`, with a clear label      | The block stays a leftover                           |
+| `Total`, `(Total)`, `Total: 17`, with any label of the schema | The block stays a leftover                           |
+| Small print, a wide gap, a line too close to the one above it | The block stays a leftover                           |
 
 - Take the lines first, as the layout has them: their edge, their distance, and with [`TextFlow`](#texts-over-several-pages) whether they go on at the next page.
-- If samples or originals have clear labels in such a text, give them as `tolerated` instead of `clear`, as [Stripe](invoice/stripe/v0001/parties.py) does. Then they only cause the warning.
-- For a text with other rules for known labels, `warn_about_labels(document, lines)` gives only the warnings. State the reason in the code. In [Wise Web](invoice/wise_web/v0001/top.py), for example, the user types nearly always such a line, so a warning would say nothing.
+- If samples or originals have clear labels in such a text, give them as `usual=Usual(labels=...)` instead of `clear`, as [Stripe](invoice/stripe/v0001/labels.py) does. Then a line such as `8 Lane, date due 17` is read with the warning. `Date due 17` still makes the block a leftover, as with any label at the start of a line.
+- `Maple Ltd. (Tax number: 5)` causes the warning too. If the originals have such brackets, `Usual(has_brackets=True)` leaves it out, as [Shift Network](invoice/shift_network/v0001/parties.py) does.
+- For a text with other rules for known labels, `warn_about_labels(document, lines)` gives only the warnings. State the reason in the code. In [Wise Web](invoice/wise_web/v0001/top.py), for example, the user often types such a line, so a warning would say little.
 
 ## Dates in any language
 
@@ -170,7 +172,7 @@ def parse_date(text: str) -> date | None:
 - Try the usual form of the layout first, and call `parse_named_date` only if the labels are in another language too (`document.is_foreign`). Loading the languages takes about half a second for each document that needs them, several seconds on an overloaded machine, and nothing for others. After that each different date takes a few milliseconds, so a table with thousands of them may reach the time limit.
 - `orders` says in which orders the layout prints the day, the month and the year. Leave it out only if the order follows the language. The parts cannot be confused, because the year must have four digits.
 - The text must be the date and nothing else. The weekday, words such as "de" and signs between the parts are understood if the language of the month writes them there. A comma behind the date is not a part of it.
-- The answer is nothing if the date does not exist, if the weekday is wrong, for a year before 1900 or after 2099, and for the months of another calendar. The same holds for a word that is another month in another language. Even "mai" and "may" are such words, because one or two other languages shorten another month to them.
+- The answer is nothing if the date does not exist, if the weekday is wrong, for a year before 1900 or after 2099, and for the months of another calendar. The same holds for a word that is another month in another language. Even "mai" and "may" are such words, because one or two other languages shorten another month to them. A full name that Babel knows only from another language is read as the month of that language.
 - An abbreviation such as "sep." is never enough, because programs shorten names in different ways. It needs a weekday or `beside`, and it stays unclear if the full names of two months begin with it in that language, such as "jui" in French.
 - A word of the date, such as the weekday, can decide the language. So can another date of the same document: give it as `beside`, as [elopage](invoice/elopage/v0001/reader.py) does.
 

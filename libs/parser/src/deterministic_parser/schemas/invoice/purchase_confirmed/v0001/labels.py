@@ -39,10 +39,8 @@ UNKNOWN_LABEL = r"(?<![0-9])(?<![cC]/[oO]):(?=\s|$)"
 
 def has_label(line: Text) -> bool:
     """Tells whether a line of a free text has a known label of the layout, so that it may not be a part of the text."""
-    # A stray digit in front of a label, as in "5Tax #:", does not hide it.
-    text = line.text
-    has_wording = any(wording in text for wording in CLEAR_WORDINGS)
-    return has_wording or any(_starts_with(line, label) for label in LABELS)
+    starts = any(_starts_with(line, label) for label in LABELS)
+    return starts or _has_wording(line)
 
 
 def read_block(document: Document, name: str, lines: Sequence[Text]) -> bool:
@@ -51,7 +49,8 @@ def read_block(document: Document, name: str, lines: Sequence[Text]) -> bool:
     The columns stand close to each other, so the label of the next one may have come into a line, as in "Sam Date 5".
     Therefore a usual word with a digit counts in the middle of a line too, which it does not in `read_free_text`.
     """
-    if any(line.search(WORD_LABEL) for line in lines):
+    has_word = any(line.search(WORD_LABEL) for line in lines)
+    if has_word or any(map(_has_wording, lines)):
         return False
     return read_free_text(document, name, lines, clear=BLOCK_LABELS)
 
@@ -67,6 +66,11 @@ def is_number(lines: Sequence[Text]) -> bool:
     text = "".join(line.text for line in lines)
     has_digit = any(map(str.isdigit, text))
     return has_digit and " " not in text and not any(map(has_any_label, lines))
+
+
+def _has_wording(line: Text) -> bool:
+    """Tells whether a line has a clear label, also behind a stray digit or word, as in "5Tax #:" and "HutTax #:"."""
+    return any(wording in line.text for wording in CLEAR_WORDINGS)
 
 
 def _starts_with(line: Text, label: Label) -> bool:

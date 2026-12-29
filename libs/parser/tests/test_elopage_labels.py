@@ -48,6 +48,7 @@ def test_missing_cancelled_invoice_is_a_warning() -> None:
         ({"seller": ("Kites Test Ltd", "Tax number: 31 VAT ID XX31")}, "31 VAT ID XX31"),
         ({"seller": ("Kites Test Ltd", "VAT ID XX31 Phone: 77")}, "XX31 Phone: 77"),
         ({"buyer": ("Kim", "VAT ID: ZZ31 Phone: 77")}, "ZZ31 Phone: 77"),
+        ({"buyer": ("Kim", "Hut.VAT ID 17")}, "Hut.VAT ID 17"),
         ({"number": "KITE-0031 Offer: 77"}, "KITE-0031 Offer: 77"),
         ({"number": "KITE-0031 Customer ID: 77"}, "KITE-0031 Customer ID: 77"),
         ({"customer": ("Customer ID: 5 Phone: 77",)}, "5 Phone: 77"),

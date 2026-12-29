@@ -16,7 +16,17 @@ def test_known_label_in_a_free_text(name: str, line: str) -> None:
 
 @pytest.mark.parametrize(
     "line",
-    ["Sam total paid 5", "Sam Subtotal five", "Sam sales tax", "Sam Date 5", "Sam coupon: 5", "Sam invoice # five"],
+    [
+        "Sam total paid 5",
+        "Sam Subtotal five",
+        "Sam sales tax",
+        "Sam Date 5",
+        "Sam coupon: 5",
+        "Sam invoice # five",
+        "Hut.Invoice # 17",
+        "Hut.Subtotal 17",
+        "HutInvoice # 17",
+    ],
 )
 @pytest.mark.parametrize("name", ["seller", "address", "buyer"])
 def test_known_label_in_the_middle_of_a_line(name: str, line: str) -> None:

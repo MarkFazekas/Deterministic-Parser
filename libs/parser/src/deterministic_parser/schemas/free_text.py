@@ -2,7 +2,7 @@
 
 import re
 from itertools import pairwise
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.spacing import SHORTEST_DISTANCE, measure_distance
 
@@ -12,15 +12,32 @@ if TYPE_CHECKING:
     from deterministic_parser.schema import Document, Label, Text
 
 LETTER = r"[^\W\d_]"
-# The colon of a label, as in "Fax: 23", "Fax:23" and "Phone 2: 23", but not in "c/o: Sam", "10:30", "mailto:" or "https://".
-COLON = r"(?:(?<![0-9])(?<![cC]/[oO])(?<!mailto):(?!//)|(?<=[0-9]):(?![0-9]))"
-# What stands before a word is not that of a web address, in which a label has no gaps.
-NO_ADDRESS = r"(?<!@)(?<!\w\.)(?<!//)"
-# Brackets behind other text belong to it, as in "Maple Ltd. (Tax number: 5)".
+# Not that of "10:30", "c/o: Sam", "mailto:" and "https://".
+WORD_COLON = r"(?<![0-9])(?<![cC]/[oO])(?<!mailto):(?!//)"
+NUMBER_COLON = "(?<=[0-9]):(?![0-9]{2}(?![0-9]))|(?<=[0-9]{3}):"
+# The colon of a label, as in "Fax: 23", "Fax:23" and "Phone 2: 23".
+COLON = f"(?:{WORD_COLON}|{NUMBER_COLON})"
+# Brackets behind other text, as in "Maple Ltd. (Tax number: 5)".
 BRACKETS = r"\([^()]*\)"
-UNKNOWN_LABEL = rf"^\(?(?:{BRACKETS}|(?!{BRACKETS}).)*?{COLON}"
+COLON_OUTSIDE_BRACKETS = rf"^\(?(?:{BRACKETS}|(?!{BRACKETS}).)*?{COLON}"
+# What stands before a word that is not in a web address.
+NO_ADDRESS = r"(?<!@)(?<!\w\.)(?<!//)"
+# A value behind a label, which a part of a web address does not have.
+PRINTED_VALUE = r"[:#]?(?:\s+\S*[0-9]|[0-9]+(?!\S))"
 # As a part of the font size.
 SAME_SIZE = 0.05
+
+
+class Usual(NamedTuple):
+    """What the names and addresses of a layout have, so that it is no reason to leave them."""
+
+    # Known labels that are read with a warning.
+    labels: Iterable[Label] = ()
+    # Whether a colon in brackets behind other text causes no warning, as in "Maple Ltd. (Tax number: 5)".
+    has_brackets: bool = False
+
+
+NOTHING_KNOWN = Usual()
 
 
 def read_free_text(
@@ -29,36 +46,36 @@ def read_free_text(
     lines: Sequence[Text],
     *,
     clear: Iterable[Label],
-    tolerated: Iterable[Label] = (),
+    usual: Usual = NOTHING_KNOWN,
 ) -> bool:
     """Reads a block into a field of the document, or leaves all of it, and tells whether it is read.
 
     A block with a known label may be more than one text, so it stays a leftover. Any label of the schema counts at the
-    start of a line if no word follows, as in "Total" and "Total: 17", but not in "Total Tools Ltd". The `clear` ones,
-    which nobody writes into a name or an address, count anywhere. If a layout has them there all the same, they are
-    `tolerated`: the line is read with a warning. So is one with a label that nobody knows, such as "Fax: 23".
+    start of a line if no word follows, as in "Total" and "Total: 17". If a word and a digit follow, as in
+    "Total USD 17", the line is read with a warning, and "Total Tools Ltd" is a name. The `clear` ones, which nobody
+    writes into a name or an address, count anywhere, unless they are `usual` in this layout: then they cause a
+    warning. So does a label that nobody knows, such as "Fax: 23".
 
     The lines have to be those that follow each other at the usual distance. Which these are depends on the layout,
     and `TextFlow` tells whether they go on at the next page.
     """
-    refused = f"{_match_start(document.labels)}|{_match_anywhere(clear)}"
+    start = _match_start(document.labels)
+    refused = rf"{start}(?!\w|\s*{LETTER})|{_match_anywhere(clear)}"
     found = [line.search(refused) for line in lines]
     if any(found) or not _is_even(lines):
         return False
     document.data.read(name, *lines)
-    warn_about_labels(document, lines, tolerated)
+    before_digit = rf"{start}(?!\w).*[0-9]"
+    _warn_about(document, lines, f"{before_digit}|{_match_doubt(usual)}")
     return True
 
 
-def warn_about_labels(document: Document, lines: Iterable[Text], tolerated: Iterable[Label] = ()) -> None:
-    """Warns about each line of a text that has something like "Fax: 23" in it, or one of the tolerated labels.
+def warn_about_labels(document: Document, lines: Iterable[Text], usual: Usual = NOTHING_KNOWN) -> None:
+    """Warns about each line of a text that has something like "Fax: 23" in it, or one of the usual labels.
 
     `read_free_text` does it itself. This is for a text with other rules for known labels.
     """
-    doubtful = f"{UNKNOWN_LABEL}|{_match_anywhere(tolerated)}"
-    for line in lines:
-        if line.search(doubtful):
-            warn_about_line(document, line)
+    _warn_about(document, lines, _match_doubt(usual))
 
 
 def warn_about_line(document: Document, line: Text) -> None:
@@ -77,27 +94,40 @@ def _is_even(lines: Sequence[Text]) -> bool:
     return is_same_size and not is_crowded and all(line.is_single for line in lines)
 
 
+def _warn_about(document: Document, lines: Iterable[Text], doubtful: str) -> None:
+    for line in lines:
+        if line.search(doubtful):
+            warn_about_line(document, line)
+
+
+def _match_doubt(usual: Usual) -> str:
+    colon = COLON_OUTSIDE_BRACKETS if usual.has_brackets else COLON
+    return f"{colon}|{_match_anywhere(usual.labels)}"
+
+
 def _match_start(labels: Iterable[Label]) -> str:
-    """Returns a pattern for a line that starts with a label, or is one. Its last signs may be missing."""
+    """Returns a pattern for a label at the start of a line. Signs may stand before it, and its last ones be missing."""
     beginnings = [re.sub(r"[\W_]+$", "", wording) for wording in _list_wordings(labels)]
-    return rf"(?i:^(?:{_join(beginnings)})(?!\w|\s*{LETTER}))"
+    return rf"^[\W_]*(?i:{_join(beginnings)})"
 
 
 def _match_anywhere(labels: Iterable[Label]) -> str:
     """Returns a pattern for a label that is no part of a longer word or a web address.
 
-    A digit that touches it does not hide it.
+    A digit that touches it does not hide it. In a web address it has no gaps, and no value behind it.
     """
-    wordings = _join(_list_wordings(labels))
-    return rf"(?i:(?<!{LETTER}){NO_ADDRESS}(?:{wordings})(?!(?<=\w){LETTER}))"
+    wordings = _list_wordings(labels)
+    in_address = rf"(?:{_join(wordings, gap='')})(?!{PRINTED_VALUE})"
+    before = rf"(?<!{LETTER})(?:{NO_ADDRESS}|(?!{in_address}))"
+    return rf"(?i:{before}(?:{_join(wordings)})(?!(?<=\w){LETTER}))"
 
 
 def _list_wordings(labels: Iterable[Label]) -> list[str]:
     return [wording for label in labels for wording in label.wordings]
 
 
-def _join(wordings: Iterable[str]) -> str:
-    """Returns a pattern for one of some wordings, in which gaps do not count. Without any, nothing matches it."""
+def _join(wordings: Iterable[str], gap: str = r"\s*") -> str:
+    """Returns a pattern for one of some wordings, with any gaps or those given. Without a wording, nothing matches."""
     squashed = ["".join(wording.split()) for wording in wordings]
-    patterns = [r"\s*".join(map(re.escape, wording)) for wording in squashed]
+    patterns = [gap.join(map(re.escape, wording)) for wording in squashed]
     return "|".join(filter(None, patterns)) or r"(?!)"

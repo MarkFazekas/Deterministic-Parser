@@ -7,7 +7,7 @@ from deterministic_parser.schema import SchemaError
 from deterministic_parser.schemas.free_text import read_free_text
 from deterministic_parser.schemas.invoice.stripe.v0001.columns import split_columns
 from deterministic_parser.schemas.invoice.stripe.v0001.frame import LINE, USUAL
-from deterministic_parser.schemas.invoice.stripe.v0001.labels import BILL_TO, SHIP_TO, TOLERATED
+from deterministic_parser.schemas.invoice.stripe.v0001.labels import BILL_TO, SHIP_TO, USUAL_IN_TEXTS
 from deterministic_parser.schemas.invoice.stripe.v0001.seller import SellerFinder, read_seller
 
 if TYPE_CHECKING:
@@ -54,7 +54,7 @@ def read_parties(document: Document, top: Top, area: Text, label: Text, brand: s
         read_seller(document, finder, brand)
     for name, column in zip(("buyer", "ship_to"), others, strict=False):
         if _is_below(frame, label, column) and column.is_block(frame):
-            read_free_text(document, name, column.lines, clear=(), tolerated=TOLERATED)
+            read_free_text(document, name, column.lines, clear=(), usual=USUAL_IN_TEXTS)
 
 
 def _ends_above(top: Top, label: Text, columns: Sequence[Column]) -> bool:

@@ -16,9 +16,9 @@ def is_label(line: Text) -> bool:
     return any(label.resembles(line.text) for label in LABELS)
 
 
-def starts_with_label(line: Text) -> bool:
+def starts_with_label(line: Text, labels: Iterable[Label] = LABELS) -> bool:
     """Tells whether a line starts with a known label, in upper or lower case."""
-    return any(_starts_with(line, label) for label in LABELS)
+    return any(_starts_with(line, label) for label in labels)
 
 
 def warn_about(document: Document, lines: Iterable[Text]) -> None:

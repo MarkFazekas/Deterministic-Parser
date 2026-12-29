@@ -4,6 +4,7 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import Label
+from deterministic_parser.schemas.free_text import Usual
 from deterministic_parser.schemas.invoice.stripe.v0001.dates import parse_date
 from deterministic_parser.schemas.invoice.stripe.v0001.forms import read_code, read_name, read_number
 
@@ -90,16 +91,18 @@ LABELS = (
 )
 # These are no usual words. The layout has examples of names and addresses with them, so they are only a reason for a
 # warning there.
-TOLERATED = (
-    *(label for _, label in NUMBERS),
-    BILL_TO,
-    SHIP_TO,
-    UNIT_PRICE,
-    TOTAL_WITHOUT_TAX,
-    AMOUNT_DUE,
-    AMOUNT_PAID,
-    *(label for name, label in BANK_DETAILS if name != "bank_reference"),
-    PAYMENT_HISTORY,
+USUAL_IN_TEXTS = Usual(
+    labels=(
+        *(label for _, label in NUMBERS),
+        BILL_TO,
+        SHIP_TO,
+        UNIT_PRICE,
+        TOTAL_WITHOUT_TAX,
+        AMOUNT_DUE,
+        AMOUNT_PAID,
+        *(label for name, label in BANK_DETAILS if name != "bank_reference"),
+        PAYMENT_HISTORY,
+    )
 )
 
 

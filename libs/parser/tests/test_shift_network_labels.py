@@ -63,6 +63,11 @@ def test_clear_label_inside_a_line(name: str, label: str) -> None:
 
 
 @pytest.mark.parametrize("name", ["seller", "buyer"])
+def test_clear_label_behind_a_full_stop(name: str) -> None:
+    assert "Hut.due date 17" in list_leftovers(with_text(name, "Hut.due date 17"))
+
+
+@pytest.mark.parametrize("name", ["seller", "buyer"])
 @pytest.mark.parametrize("line", UNKNOWN_LABELS)
 def test_unknown_label_in_a_party_is_a_warning(name: str, line: str) -> None:
     changed = with_text(name, line)
