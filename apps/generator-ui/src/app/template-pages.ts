@@ -5,6 +5,10 @@ import type { TemplatePages } from './offered-template';
  * the form brings the model of its template, which nobody else should download.
  */
 export const templatePages: TemplatePages = {
+  'invoice/billingo/0001': async () => {
+    const library = await import('@generator/invoice-billingo-0001-page');
+    return library.billingoForm;
+  },
   'invoice/wise-web/0001': async () => {
     const library = await import('@generator/invoice-wise-web-0001-page');
     return library.wiseWebForm;

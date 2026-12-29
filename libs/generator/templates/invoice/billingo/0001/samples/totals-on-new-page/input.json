@@ -1,0 +1,105 @@
+{
+  "template": "invoice/billingo/0001",
+  "currency": "HUF",
+  "settings": {
+    "electronic": true
+  },
+  "documentNumber": "RP-2028-394",
+  "sellerName": "Riverside Paddles",
+  "sellerAddress": "Sample City\n14 Example Street\n00014\nExampleland",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerCompanyNumber": "00-00-000014",
+  "bankAccount": "00000000-00000014",
+  "iban": "EX00000000000014",
+  "bankName": "Example Bank (fictional)",
+  "bankCode": "EXAMPLE0",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerAddress": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+  "customerTaxNumber": "00000200-0-00",
+  "issueDate": "2028-09-20",
+  "fulfilmentDate": "2028-09-21",
+  "dueDate": "2028-10-12",
+  "paymentMethod": "Bank transfer",
+  "items": [
+    {
+      "description": "Repair tape",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "1579",
+      "vatRate": "20"
+    },
+    {
+      "description": "Throw rope",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "3419",
+      "vatRate": "20"
+    },
+    {
+      "description": "Knee pads",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "5568",
+      "vatRate": "20"
+    },
+    {
+      "description": "Boat sponge",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "7173",
+      "vatRate": "20"
+    },
+    {
+      "description": "Whistle",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "9050",
+      "vatRate": "5"
+    },
+    {
+      "description": "Hand pump",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "2214",
+      "vatRate": "20"
+    },
+    {
+      "description": "Compass",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "5570",
+      "vatRate": "20"
+    },
+    {
+      "description": "Helmet",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "5968",
+      "vatRate": "20"
+    },
+    {
+      "description": "Seat cushion",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "7845",
+      "vatRate": "20"
+    },
+    {
+      "description": "Kayak paddle",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "10679",
+      "vatRate": "20"
+    },
+    {
+      "description": "Bilge pump",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "2886",
+      "vatRate": "5"
+    }
+  ],
+  "comment": "The compass points at the fridge.",
+  "legalNote": "Whoever finds a mistake in this document may keep it.",
+  "serviceNote": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers."
+}

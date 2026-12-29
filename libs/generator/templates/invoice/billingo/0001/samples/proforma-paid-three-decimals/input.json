@@ -1,0 +1,25 @@
+{
+  "template": "invoice/billingo/0001",
+  "currency": "KWD",
+  "settings": {
+    "kind": "proforma",
+    "paid": true
+  },
+  "documentNumber": "RP-P-71",
+  "sellerName": "Riverside Paddles",
+  "sellerAddress": "Sample City\n14 Example Street\n00014\nExampleland",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerAddress": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+  "customerTaxNumber": "00000200-0-00",
+  "issueDate": "2028-06-13",
+  "dueDate": "2028-07-04",
+  "items": [
+    {
+      "description": "Boat varnish",
+      "quantity": "3",
+      "unit": "tins",
+      "unitCost": "4.1275",
+      "vatRate": "5"
+    }
+  ]
+}

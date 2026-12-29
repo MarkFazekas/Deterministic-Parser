@@ -1,0 +1,53 @@
+{
+  "template": "invoice/billingo/0001",
+  "currency": "HUF",
+  "settings": {
+    "electronic": true,
+    "paid": true
+  },
+  "documentNumber": "RP-2028-316",
+  "referenceNumber": "RP-P-57",
+  "sellerName": "Riverside Paddles",
+  "sellerAddress": "Sample City\n14 Example Street\n00014\nExampleland",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerCompanyNumber": "00-00-000014",
+  "bankAccount": "00000000-00000014",
+  "iban": "EX00000000000014",
+  "bankName": "Example Bank (fictional)",
+  "bankCode": "EXAMPLE0",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerAddress": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+  "customerTaxNumber": "00000200-0-00",
+  "issueDate": "2028-02-09",
+  "fulfilmentDate": "2028-02-11",
+  "dueDate": "2028-03-01",
+  "paymentMethod": "Bank transfer",
+  "items": [
+    {
+      "description": "Kayak paddle, ash wood",
+      "note": "Two parts, 220 cm",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "40330",
+      "vatRate": "20"
+    },
+    {
+      "description": "Drip ring",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "613.7795",
+      "vatRate": "20"
+    },
+    {
+      "description": "Price cut for a dent",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "-2716",
+      "vatRate": "20"
+    }
+  ],
+  "comment": "The dent is on the left blade.",
+  "legalNote": "Whoever finds a mistake in this document may keep it.",
+  "serviceNote": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers.",
+  "serviceLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATgAAABPAQMAAABF4UvkAAAABlBMVEX///+Kiop1YVfXAAAA6UlEQVR42uWWMRLCIBBFHyQFJYW9jBcRb5aj4U08hoVjLDBOHKPsmu1CleLP4+/uhwAbXKEt8UKUB9gZ8w7GvFP9Po5f191r+jcOZjwPOLJpvZ5kyuuJprwgCKCGF+lF2v14E/GSYHeNv4wz43VAAVfs/DloB3DOW8z99aWrLbTz10M7gApekNyAqvtFpovQDqqClyRyBS9DO6jzAs7uZ04LtIMq91c3y2b1VmUy49XOxP/P0eVdF0S/arm/+DG/dbwk0st5dbLOiAfPrg6tPgv9Tcaykb9uyc2K/k2DjUa8IHsrqt5NG1oPZKaEnCzyXJMAAAAASUVORK5CYII="
+}

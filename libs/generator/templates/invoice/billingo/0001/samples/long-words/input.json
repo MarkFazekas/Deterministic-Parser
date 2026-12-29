@@ -1,0 +1,46 @@
+{
+  "template": "invoice/billingo/0001",
+  "currency": "HUF",
+  "settings": {
+    "kind": "corrective-invoice",
+    "paid": true
+  },
+  "documentNumber": "RP316RP316RP316RP316RP316RP316RP316RP316RP316RP316RP316RP316RP316RP316",
+  "referenceNumber": "RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204",
+  "sellerName": "RiversideRiversideRiversideRiversideRiversideRiversideRiversideRiversideRiverside",
+  "sellerAddress": "ExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreet\nSample City",
+  "sellerTaxNumber": "EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000",
+  "sellerCompanyNumber": "000000000000000000000000000000000000000000000000000000000000000000000000",
+  "sellerEuVatNumber": "EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000",
+  "bankAccount": "00000014000000140000001400000014000000140000001400000014000000140000001400000014",
+  "iban": "EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00",
+  "bankName": "ExampleBankExampleBankExampleBankExampleBankExampleBankExampleBankExampleBankExampleBank",
+  "bankCode": "EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0",
+  "customerName": "SamplelandSamplelandSamplelandSamplelandSamplelandSamplelandSamplelandSamplelandSampleland",
+  "customerAddress": "SampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenue\nTest Springs",
+  "customerTaxNumber": "EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000",
+  "issueDate": "2028-07-18",
+  "fulfilmentDate": "2028-07-18",
+  "dueDate": "2028-08-07",
+  "paymentMethod": "MonthlyInstalmentMonthlyInstalmentMonthlyInstalmentMonthlyInstalmentMonthlyInstalment",
+  "items": [
+    {
+      "description": "KayakPaddleKayakPaddleKayakPaddleKayakPaddleKayakPaddleKayakPaddleKayakPaddleKayakPaddleKayakPaddle",
+      "note": "AshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOil",
+      "quantity": "-987654.123457",
+      "unit": "barrels",
+      "unitCost": "987653217.765432",
+      "vatRate": "20"
+    },
+    {
+      "description": "A drying rack for wet suits, welded from old bicycle frames, painted twice in dark blue and folded so that it fits under a bed",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "7",
+      "vatCode": "ABROAD"
+    }
+  ],
+  "comment": "PaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloat",
+  "legalNote": "WithCareWithCareWithCareWithCareWithCareWithCareWithCareWithCareWithCareWithCareWithCareWithCare",
+  "serviceNote": "ExampleBillingExampleBillingExampleBillingExampleBillingExampleBillingExampleBillingExampleBillingExampleBillingExampleBillingExampleBilling"
+}
