@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.free_text import LETTER, read_free_text
 from deterministic_parser.schemas.invoice.alza.v0001.codes import fits
-from deterministic_parser.schemas.invoice.alza.v0001.labels import CLEAR_LABELS
+from deterministic_parser.schemas.invoice.alza.v0001.labels import CLEAR_LABELS, STATUS
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Sequence
@@ -76,6 +76,11 @@ class Reader(NamedTuple):
         """Reads a free text, if every line has a letter and none has a label of the layout."""
         has_letters = all(line.search(LETTER) for line in lines)
         return has_letters and read_free_text(self.document, name, lines, clear=CLEAR_LABELS)
+
+    def read_name(self, name: str, lines: Sequence[Text]) -> None:
+        """Reads the lines of a name or an address."""
+        if self.read_text(name, lines):
+            STATUS.warn_about_lines(self.document, lines)
 
     def read_message(self, name: str, lines: Sequence[Text], known: Label) -> None:
         """Reads sentences without a label, and warns about those that are not known."""

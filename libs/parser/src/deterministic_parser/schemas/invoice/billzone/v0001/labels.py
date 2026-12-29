@@ -7,6 +7,9 @@ document it is in another language, and `reader.py` decides what happens to it.
 from typing import NamedTuple
 
 from deterministic_parser.schema import Label
+from deterministic_parser.schemas.status_words import StatusWords
+
+STATUS = StatusWords()
 
 
 class Pair(NamedTuple):

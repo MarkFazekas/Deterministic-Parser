@@ -7,6 +7,7 @@ from deterministic_parser.schemas.invoice.nav_online.v0001.labels import (
     GROSS_TOTAL,
     NET_TOTAL,
     PAYABLE,
+    STATUS,
     SUMMARY,
     VAT_GROUPS,
     VAT_TOTAL,
@@ -70,6 +71,7 @@ def _read_items(claims: Claims, body: Body, notation: Notation) -> None:
         lines = (*row.names, *row.details)
         if all(are_clear) and not any(map(has_label, lines)):
             _read_item(claims.document.data.add_row("items"), row, notation)
+            STATUS.warn_about_sentences(claims.document, [*row.details, row.cells.unit])
 
 
 def _read_item(fields: Fields, row: Row, notation: Notation) -> None:

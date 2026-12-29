@@ -106,6 +106,7 @@ def _read_item(reader: Reader, item: Item) -> None:
     if not item.numbers.unit_price:
         warn_about_quantity(reader.document, cells[QUANTITY])
     fields.read(UNIT, cells[UNIT])
+    labels.STATUS.warn_about_sentences(reader.document, [cells[UNIT]])
     fields.read(UNIT_PRICE, cells[UNIT_PRICE], convert=parse_number)
     _read_percentage(fields, "vat", cells[RATE], item.numbers.rate)
     for name in AMOUNTS:

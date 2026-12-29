@@ -31,6 +31,7 @@ from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.labels import (
     BANK_NAME,
     CLEAR_LABELS,
     PHONE,
+    STATUS,
     TAX_NUMBER,
 )
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.reader import Form, find_some_label
@@ -117,6 +118,7 @@ def read_seller(reader: Reader, top: Top) -> None:
     has_other_label = reader.is_foreign and any(map(find_some_label, lines))
     if has_other_label or not read_free_text(document, "seller", lines, clear=CLEAR_LABELS, usual=USUAL):
         return
+    STATUS.warn_about_lines(document, lines)
     reader.read_entry("seller_tax_number", tax_number, TAX_NUMBER)
     if phone and reader.claim(phone.wording, PHONE):
         document.data.read("seller_phone", *phone.parts)
@@ -132,6 +134,7 @@ def read_bank(reader: Reader, top: Top) -> None:
         return
     if name and reader.claim(name.wording, BANK_NAME):
         reader.document.data.read("bank_name", *name.parts)
+        STATUS.warn_about_lines(reader.document, name.parts)
     if account and reader.claim(account.wording, ACCOUNT):
         reader.document.data.read("bank_account", *account.parts)
 

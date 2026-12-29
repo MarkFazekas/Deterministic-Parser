@@ -2,6 +2,8 @@
 
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.invoice.billsoft.v0001.labels import STATUS
+
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
@@ -59,6 +61,9 @@ class Claims:
         self.document.warn("unknown_message", message, sentence)
 
     def warn_about_stamp(self, text: Text | None) -> None:
-        """Warns about a free text in capitals only, such as VOID, because it can be meant as a stamp."""
-        if text and text.text.isupper() and not text.search("[0-9]"):
+        """Warns about a free text in capitals only, or that is only a word such as "Void", which can be meant as a stamp."""
+        if text is None:
+            return
+        is_in_capitals = text.text.isupper() and not text.search("[0-9]")
+        if is_in_capitals or STATUS.is_alone(text.text):
             self.warn_about_sentence(text)

@@ -15,7 +15,7 @@ import re
 from collections import defaultdict
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.billzone.v0001.labels import CLEAR_LABELS, TITLE
+from deterministic_parser.schemas.invoice.billzone.v0001.labels import CLEAR_LABELS, STATUS, TITLE
 from deterministic_parser.schemas.invoice.billzone.v0001.places import is_near
 
 if TYPE_CHECKING:
@@ -31,16 +31,6 @@ SAME_BOTTOM = 1.5
 MOST_LETTERS = 60
 # No label of the layout has a digit, a colon or brackets.
 WORDING = re.compile(rf"/?\s?[^\W\d_][^\d_:;()]{{0,{MOST_LETTERS}}}")
-# They say something about the document and are no translation of a label.
-STATUS_WORDS = frozenset(
-    (
-        *("cancel", "canceled", "cancelled", "cancellation", "void", "voided", "invalid", "reversed", "reversal"),
-        *("paid", "unpaid", "overdue", "refund", "refunded", "credit", "debit", "correction", "corrected"),
-        *("copy", "duplicate", "draft", "sample", "specimen", "test", "proforma", "estimate", "quote", "reminder"),
-        *("advance", "deposit", "final", "not", "forma", "offer", "quotation", "receipt"),
-        *("settled", "withdrawn", "expired", "amended"),
-    )
-)
 
 
 class Second(NamedTuple):
@@ -154,20 +144,10 @@ def _find_translations(seconds: Sequence[Second]) -> list[Second]:
         if len(wordings[second.pair]) == 1
         and len(pairs[second.text.text]) == 1
         and not has_clear_label(second.text)
-        and not find_status_words(second.text.text)
+        and not STATUS.find_in(second.text.text)
     ]
 
 
 def has_clear_label(text: Text) -> bool:
     """Tells whether a text has a label that nobody writes into another text."""
     return any(text.find_words(label, any_case=True) for label in CLEAR_LABELS)
-
-
-def list_words(text: str) -> list[str]:
-    """Lists the words of a text in small letters."""
-    return re.findall(r"[^\W\d_]+", text.casefold())
-
-
-def find_status_words(text: str) -> frozenset[str]:
-    """Finds the words about the state of the document."""
-    return STATUS_WORDS.intersection(list_words(text))

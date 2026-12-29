@@ -87,9 +87,10 @@ def find_seller(area: Text) -> Seller:
 def read_seller(reader: Reader, seller: Seller) -> None:
     """Reads the seller."""
     if seller.label and reader.claim(seller.label, labels.SELLER) and seller.name:
-        reader.read_text("seller_name", [seller.name])
+        reader.read_name("seller_name", [seller.name])
     if seller.address and not has_label([seller.address], labels.CLEAR_LABELS):
         reader.document.data.read("seller_address", seller.address, convert=ADDRESS)
+        labels.STATUS.warn_about_lines(reader.document, seller.address.lines)
     for field, entry in zip(FIELDS, seller.details, strict=False):
         label = _drop_comma(entry.label)
         if reader.read_entry(Entry(label, entry.printed), field):

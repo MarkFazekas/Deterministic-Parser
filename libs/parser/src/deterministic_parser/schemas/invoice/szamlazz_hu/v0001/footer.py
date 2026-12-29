@@ -17,7 +17,7 @@ from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.frame import (
     is_text,
     starts_at,
 )
-from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.labels import CLEAR_LABELS, PAGE
+from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.labels import CLEAR_LABELS, PAGE, STATUS
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -65,6 +65,7 @@ def read_notes(reader: Reader, pages: Sequence[Page]) -> None:
     reader.document.variable_text("page_numbers", *filter(None, digits))
     if not any(map(_has_label, first.note)):
         reader.document.variable_text("service_note", *first.note)
+        STATUS.warn_about_prose(reader.document, first.note)
     for other in others:
         reader.repeat(first.note, other.note)
 

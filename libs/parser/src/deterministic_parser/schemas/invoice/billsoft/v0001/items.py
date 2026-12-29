@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.free_text import warn_about_line
-from deterministic_parser.schemas.invoice.billsoft.v0001.labels import CLASSIFICATION, has_label
+from deterministic_parser.schemas.invoice.billsoft.v0001.labels import CLASSIFICATION, STATUS, has_label
 from deterministic_parser.schemas.invoice.billsoft.v0001.values import leave_out_brackets, parse_exact, parse_rate
 
 if TYPE_CHECKING:
@@ -88,6 +88,8 @@ def read_item(claims: Claims, item: Item, name: Name, money: Money) -> None:
     _read_texts(claims, fields, row, name)
     fields.read("quantity", item.quantity, convert=parse_exact)
     fields.read("unit", item.unit)
+    if item.unit:
+        STATUS.warn_about_sentences(claims.document, [item.unit])
     fields.read("discount_rate", cells.discount, convert=parse_rate)
     fields.read("unit_price", cells.unit_price, convert=parse_exact)
     _read_amounts(fields, cells, item.numbers.rate, money)
@@ -110,8 +112,10 @@ def _read_texts(claims: Claims, fields: Fields, row: Row, name: Name) -> None:
         fields.read("name", *row.names)
         _warn_about_brackets(claims, row.names)
     fields.read("note", *row.notes)
+    STATUS.warn_about_sentences(claims.document, row.notes)
     for note in row.notes:
-        claims.warn_about_stamp(note)
+        if not STATUS.is_in_sentence(note.text):
+            claims.warn_about_stamp(note)
 
 
 def _warn_about_brackets(claims: Claims, lines: Sequence[Text]) -> None:

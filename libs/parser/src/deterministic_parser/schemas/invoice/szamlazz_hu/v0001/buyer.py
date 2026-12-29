@@ -12,7 +12,7 @@ from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.frame import (
     is_text,
     starts_at,
 )
-from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.labels import BUYER, CLEAR_LABELS, TAX_NUMBER
+from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.labels import BUYER, CLEAR_LABELS, STATUS, TAX_NUMBER
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.reader import Form, find_some_label
 
 if TYPE_CHECKING:
@@ -43,4 +43,5 @@ def read_buyer(reader: Reader, lines: Lines) -> None:
     if has_other_label or not reader.claim(heading, BUYER):
         return
     if read_free_text(reader.document, "buyer", address, clear=CLEAR_LABELS, usual=USUAL):
+        STATUS.warn_about_lines(reader.document, address)
         reader.read_entry("buyer_tax_number", tax_number, TAX_NUMBER)

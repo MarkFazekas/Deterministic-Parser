@@ -145,6 +145,7 @@ def _read_advertisement(reader: Reader, rest: Rest) -> Rest:
     if count == 1:
         return rest
     reader.document.variable_text("advertisement", *lines[:count])
+    labels.STATUS.warn_about_prose(reader.document, lines[:count])
     return rest.behind(count)
 
 
@@ -160,6 +161,8 @@ def _read_terms(reader: Reader, rest: Rest) -> bool:
     if len(lines) == 1:
         # A single line is no usual text of terms.
         reader.check_messages(lines, messages.TERMS)
+    else:
+        labels.STATUS.warn_about_prose(reader.document, lines)
     return True
 
 

@@ -14,7 +14,7 @@ from deterministic_parser.schemas.invoice.alza.v0001.reader import Entry, Field
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
 
-    from deterministic_parser.schema import Text
+    from deterministic_parser.schema import Label, Text
     from deterministic_parser.schemas.invoice.alza.v0001.reader import Reader
 
     # By how far the row stands below the one of the kind. A row without a field is a heading.
@@ -95,11 +95,19 @@ def read_details(reader: Reader, details: Details) -> None:
         if field is None:
             reader.claim(entry.label, labels.BANK)
             continue
-        has_value = reader.read_entry(entry, field)
-        if has_value and field.convert is codes.parse_date:
-            dates.append(entry.printed)
+        if reader.read_entry(entry, field):
+            _warn_about_state(reader, field.label, entry.printed)
+            dates += [entry.printed] if field.convert is codes.parse_date else []
     if reader.is_foreign and dates:
         reader.document.warn("dates_by_order", DATES_BY_ORDER, dates[0])
+
+
+def _warn_about_state(reader: Reader, label: Label, printed: Text) -> None:
+    """Warns about a word such as "cancelled" in the two free texts."""
+    if label is labels.PAYMENT_METHOD:
+        labels.STATUS.warn_about_method(reader.document, printed)
+    elif label is labels.BANK_NAME:
+        labels.STATUS.warn_about_lines(reader.document, [printed])
 
 
 def _find_row(column: Text, top: float) -> Entry | None:
