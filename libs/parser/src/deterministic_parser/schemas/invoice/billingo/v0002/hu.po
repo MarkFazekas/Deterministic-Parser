@@ -1,0 +1,146 @@
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "title of an invoice"
+msgid "INVOICE"
+msgstr ""
+"SZÁMLA\n"
+"ELEKTRONIKUS SZÁMLA"
+
+msgctxt "title of an advance invoice"
+msgid "ADVANCE INVOICE"
+msgstr ""
+"ELEKTRONIKUS ELŐLEG SZÁMLA"
+
+msgctxt "seller"
+msgid "SELLER"
+msgstr ""
+"ELADÓ"
+
+msgctxt "buyer"
+msgid "BUYER"
+msgstr ""
+"VEVŐ"
+
+msgctxt "tax number"
+msgid "VAT ID:"
+msgstr ""
+"ADÓSZÁM:"
+
+msgctxt "registration number"
+msgid "COMPANY REGISTRATION NUMBER:"
+msgstr ""
+"CÉGJEGYZÉKSZÁM:\n"
+"NYILVÁNTARTÁSI SZÁM:"
+
+msgctxt "EU tax number"
+msgid "EU VAT ID:"
+msgstr ""
+"KÖZÖSSÉGI ADÓSZÁM:"
+
+msgctxt "account number"
+msgid "BANK ACCOUNT NO.:"
+msgstr ""
+"BANKSZÁMLASZÁM:"
+
+msgctxt "IBAN"
+msgid "IBAN:"
+msgstr ""
+"IBAN:"
+
+msgctxt "bank name"
+msgid "BANK:"
+msgstr ""
+"BANK NEVE:"
+
+msgctxt "SWIFT code"
+msgid "SWIFT/BIC:"
+msgstr ""
+"SWIFT/BIC:"
+
+msgctxt "date of issue"
+msgid "ISSUE DATE:"
+msgstr ""
+"SZÁMLA KELTE :"
+
+msgctxt "date of supply"
+msgid "FULFILLMENT DATE:"
+msgstr ""
+"TELJESÍTÉS KELTE:"
+
+msgctxt "due date"
+msgid "DUE DATE:"
+msgstr ""
+"FIZETÉSI HATÁRIDŐ:"
+
+msgctxt "payment method"
+msgid "PAYMENT METHOD:"
+msgstr ""
+"FIZETÉSI MÓD:"
+
+msgctxt "description"
+msgid "DESCRIPTION"
+msgstr ""
+"MEGNEVEZÉS"
+
+msgctxt "quantity"
+msgid "QUANTITY"
+msgstr ""
+"MENNYISÉG"
+
+msgctxt "unit price"
+msgid "NET UNIT PRICE"
+msgstr ""
+"NETTÓ EGYSÉGÁR"
+
+msgctxt "net price"
+msgid "NET LINE TOTAL"
+msgstr ""
+"NETTÓ ÁR"
+
+msgctxt "VAT rate"
+msgid "VAT"
+msgstr ""
+"ÁFA"
+
+msgctxt "gross price"
+msgid "GROSS LINE TOTAL"
+msgstr ""
+"BRUTTÓ ÁR"
+
+msgctxt "net total"
+msgid "NET TOTAL:"
+msgstr ""
+"NETTÓ ÖSSZEG:"
+
+msgctxt "VAT of a rate"
+msgid "VAT:"
+msgstr ""
+"ÁFA:"
+
+msgctxt "total"
+msgid "TOTAL DUE:"
+msgstr ""
+"FIZETENDŐ BRUTTÓ VÉGÖSSZEG:"
+
+msgctxt "comment"
+msgid "COMMENT"
+msgstr ""
+"MEGJEGYZÉS"
+
+msgctxt "number of the settled advance invoice"
+msgid "Reference invoice number:"
+msgstr ""
+"Hivatkozási számlaszám:"
+
+msgctxt "stamp of a paid invoice"
+msgid "PAID"
+msgstr ""
+"FIZETVE"
+
+msgctxt "page number"
+msgid "PAGE"
+msgstr ""
+"OLDAL"

@@ -1,0 +1,112 @@
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "title of an invoice"
+msgid "Invoice"
+msgstr "Számla"
+
+msgctxt "title of a proforma"
+msgid "Proforma"
+msgstr "Proforma"
+
+msgctxt "certified copy"
+msgid "Certified copy, identical to the original in every way"
+msgstr "Az eredetivel mindenben megegyező hiteles másolat"
+
+msgctxt "seller"
+msgid "Document issuer"
+msgstr "Bizonylat kibocsátó"
+
+msgctxt "buyer"
+msgid "Customer"
+msgstr "Vevő"
+
+msgctxt "tax number"
+msgid "Tax number:"
+msgstr "Adószám:"
+
+msgctxt "bank account"
+msgid "Bank account number:"
+msgstr "Bankszámlaszám:"
+
+msgctxt "e-mail address"
+msgid "E-mail:"
+msgstr "E-mail:"
+
+msgctxt "payment method"
+msgid "Payment method"
+msgstr "Fizetési mód"
+
+msgctxt "issue date"
+msgid "Issued"
+msgstr "Kelt"
+
+msgctxt "supply date"
+msgid "Supplied"
+msgstr "Teljesítés"
+
+msgctxt "due date"
+msgid "Due date"
+msgstr "Határidő"
+
+msgctxt "invoice number"
+msgid "NUMBER"
+msgstr "SORSZÁM"
+
+msgctxt "quantity"
+msgid "Quantity"
+msgstr "Mennyiség"
+
+msgctxt "discount"
+msgid "Disc. %"
+msgstr "Eng. %"
+
+msgctxt "unit price"
+msgid "Unit price"
+msgstr "Egységár"
+
+msgctxt "net amount"
+msgid "Net"
+msgstr "Nettó"
+
+msgctxt "VAT rate"
+msgid "VAT %"
+msgstr "ÁFA %"
+
+msgctxt "VAT amount"
+msgid "VAT"
+msgstr "ÁFA"
+
+msgctxt "gross amount"
+msgid "Gross"
+msgstr "Bruttó"
+
+msgctxt "classification"
+msgid "Goods / service:"
+msgstr "VTSZ / SZJ:"
+
+msgctxt "total"
+msgid "Total"
+msgstr "Összesen"
+
+msgctxt "amount payable"
+msgid "Total amount payable:"
+msgstr "Fizetendő végösszeg:"
+
+msgctxt "total in words"
+msgid "say"
+msgstr "azaz"
+
+msgctxt "proforma of an invoice"
+msgid "Based on proforma. This invoice needs no payment!"
+msgstr "A(z) sorszámú díjbekérő (proforma) alapján. A számla pénzügyi rendezést nem igényel!"
+
+msgctxt "first copy"
+msgid "Copy, issued in copies"
+msgstr ".példány, példányban készült"
+
+msgctxt "other copy"
+msgid "Copy (duplicate), issued in copies"
+msgstr ".példány (másolat), példányban készült"

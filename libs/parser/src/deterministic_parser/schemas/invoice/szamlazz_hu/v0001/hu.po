@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "title of an invoice"
+msgid "INVOICE"
+msgstr ""
+"SZÁMLA\n"
+"ELEKTRONIKUS SZÁMLA"
+
+msgctxt "title of an invoice after a proforma"
+msgid "INVOICE BASED ON PROFORMA"
+msgstr ""
+"SZÁMLA A DÍJBEKÉRŐ ALAPJÁN"
+
+msgctxt "title of a proforma"
+msgid "PROFORMA"
+msgstr ""
+"DÍJBEKÉRŐ"
+
+msgctxt "title of a credit note"
+msgid "CREDIT NOTE"
+msgstr ""
+"SZTORNÓ SZÁMLÁJA"
+
+msgctxt "title of an advance invoice"
+msgid "ADVANCE INVOICE"
+msgstr ""
+"ELŐLEGSZÁMLA"
+
+msgctxt "title of a final invoice"
+msgid "FINAL INVOICE"
+msgstr ""
+"VÉGSZÁMLÁJA"
+
+msgctxt "sentence of an electronic document"
+msgid "This is an electronic invoice."
+msgstr ""
+"Ez egy elektronikus számla."
+
+msgctxt "number of the document"
+msgid "Number:"
+msgstr ""
+"Sorszám:"
+
+msgctxt "tax number"
+msgid "Tax number:"
+msgstr ""
+"Adószám:"
+
+msgctxt "phone"
+msgid "Phone:"
+msgstr ""
+"Telefon:"
+
+msgctxt "mailing address"
+msgid "Mail to:"
+msgstr ""
+"Levelezés:"
+
+msgctxt "bank name"
+msgid "Bank name:"
+msgstr ""
+"Bank neve:"
+
+msgctxt "account number"
+msgid "Account number:"
+msgstr ""
+"Bankszámlaszám:"
+
+msgctxt "buyer"
+msgid "BUYER:"
+msgstr ""
+"VEVŐ:"
+
+msgctxt "payment method"
+msgid "Payment method:"
+msgstr ""
+"Fizetési mód:"
+
+msgctxt "order number"
+msgid "Order number:"
+msgstr ""
+"Rendelésszám:"
+
+msgctxt "date of supply"
+msgid "Date of supply:"
+msgstr ""
+"Teljesítés dátuma:"
+
+msgctxt "date of issue"
+msgid "Date of issue:"
+msgstr ""
+"Kiállítás dátuma:"
+
+msgctxt "due date"
+msgid "Payment due:"
+msgstr ""
+"Fizetési határidő:"
+
+msgctxt "description"
+msgid "Description"
+msgstr ""
+"Megnevezés"
+
+msgctxt "quantity"
+msgid "Qty."
+msgstr ""
+"Menny."
+
+msgctxt "unit price"
+msgid "Unit price"
+msgstr ""
+"Egységár"
+
+msgctxt "net price"
+msgid "Net price"
+msgstr ""
+"Nettó ár"
+
+msgctxt "VAT rate"
+msgid "VAT"
+msgstr ""
+"Áfa\n"
+"ÁFA"
+
+msgctxt "VAT value"
+msgid "VAT value"
+msgstr ""
+"Áfaérték"
+
+msgctxt "gross price"
+msgid "Gross price"
+msgstr ""
+"Bruttó ár"
+
+msgctxt "sentence below a table that goes on"
+msgid "(continued on the next page)"
+msgstr ""
+"(folytatás a következő oldalon)"
+
+msgctxt "sums"
+msgid "Total:"
+msgstr ""
+"Összesen:"
+
+msgctxt "VAT of a rate"
+msgid "VAT:"
+msgstr ""
+"áfa:"
+
+msgctxt "total"
+msgid "Total:"
+msgstr ""
+"Összesen:"
+
+msgctxt "sentence about the signature"
+msgid "The invoice is valid without signature and stamp!"
+msgstr ""
+"A számla aláírás és bélyegző nélkül is érvényes!"
+
+msgctxt "sentence about the signature of a proforma"
+msgid "The proforma is valid without signature and stamp!"
+msgstr ""
+"A díjbekérő aláírás és bélyegző nélkül is érvényes!"
+
+msgctxt "page number"
+msgid "Page"
+msgstr ""
+"Oldal"

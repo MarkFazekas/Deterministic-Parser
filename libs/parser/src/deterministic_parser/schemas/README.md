@@ -89,7 +89,7 @@ Decide for each label how strict to be with a wording that you do not know:
 - If only one thing can stand at the place, the wording does not matter. Take any with `label_by_place`.
 - If another wording there would mean something else, such as "Booking date" for "Value date" or a row of the totals, ask for a known one with `label`.
 
-Do not fit a schema to texts more than necessary. Look first at the place, the form of the value and the structure, and list only the wordings that you need. No Hungarian text enters the repository, also not as a wording or the name of a month to recognise; a Hungarian document is read by the other signals, or stays incomplete.
+Do not fit a schema to texts more than necessary. Look first at the place, the form of the value and the structure, and list only the wordings that you need. Hungarian wordings stand in a `.po` file, as [below](#wordings-in-other-languages), and Hungarian text nowhere else, also not in a comment, a test or a case.
 
 A strict label can still allow other languages. Where an unknown wording would change the meaning, accept it only if the document is in a language that the schema does not know. `document.is_foreign(texts)` tells this for the whole document, so ask once and use the answer everywhere. Give it all texts that may be a label, from the title to the last block: one text anywhere that starts with a known label, such as "VAT ID: 17", means that the language is known, and an unknown wording beside it means something else. In another case, a wording counts only if no word follows it: "BILL TO: 17" starts with the label "Bill to", but "BILL TO Sample Ltd" does not, just as "Tax document" is something else than "TAX". So list a wording in upper case too if the layout may print it, or give `is_foreign` the label alone, such as `found.wording` of `split_label`. Leave out only a part that has the same labels in every language, such as a payment page that is always in English. Never decide it for one block, because all labels of a block can have another meaning while the rest is as usual. Words that other languages have too, such as "Description" and "Total", are no evidence; they are in [`label.py`](../label.py). So a schema with few labels needs more evidence, because an English page on which only such words are known counts as foreign too. In an unknown language, the place or the sums must still say what a text is.
 
@@ -190,7 +190,18 @@ To add a language:
 
 1. Copy a file of the version to the name of the new language, or start with the header above. Change `Language`.
 2. Give each label of the schema its wordings as the layout prints them. If the layout prints no such label in this language, or the same one as in English, repeat the English wording; it adds nothing.
-3. Add a case in this language, and run the tests. [`test_languages.py`](../../../tests/test_languages.py) finds every `.po` file, and refuses an entry that is missing, unknown, empty, fuzzy or there twice, and a wording without `\n` before the next one.
+3. Add a case in this language, except for Hungarian, and run the tests. [`test_languages.py`](../../../tests/test_languages.py) finds every `.po` file, and refuses an entry that is missing, unknown, empty, fuzzy or there twice, and a wording without `\n` before the next one.
+
+For Hungarian there is no case, because a sample document would be Hungarian text outside of a `.po` file. Check `hu.po` with real documents on the owner's machine instead: read all originals of the layout without and with the file.
+
+- Every value must stay the same. Only `kind` and the fields that need a known title or label may change, and no document may become incomplete.
+- Every `kind` must agree with the title on the page.
+- Count each warning before and after. `unknown_label` that is left shows a wording that is missing.
+- Take only labels, titles and fixed sentences that the program prints itself. Most stand in documents of more than one issuer; a wording of a single one is fine if it is clearly a text of the program. A text that an issuer or buyer wrote never belongs into the file.
+- The privacy check allows a `hu.po` only by the checksum of its content, so a changed file needs a new `file` line in `apps/dev-loop/allowed.txt`, and all its wordings are read again for that.
+- Report only counts and general reasons, and nothing of what the originals say.
+
+These hold for the files of every language:
 
 - `document.is_foreign` counts these wordings as known, so a document in this language is read as strictly as an English one.
 - Other words of the layout, such as the weekdays, can stand in the file too. Make them with `LANGUAGES.label` in the module that needs them, and leave them out of `Schema(labels=...)`.
@@ -362,3 +373,5 @@ cases/shipped/invoice/acme/0001/two-pages/
 Write `expected.json` from what the page shows, never from the output of the parser. It has the fields of a [result](../../../../../README.md#run-the-parser). Empty fields may be left out, images and links are compared only if you state them, and boxes are never compared. If a result is incomplete, say why in a `comment`. The [tiny cases](../../../tests/cases/tiny) are examples, and their schemas are in [`tiny_schemas`](../../../tests/tiny_schemas).
 
 Use made-up documents without personal data. Then run `npx nx test parser`, or one case with `uv run pytest libs/parser/tests -k two-pages`. While you work on a schema, `uv run deterministic-parser parse file.pdf` shows the data so far, the leftovers with their places, and the error.
+
+Tests that ask the shipped library with the default limits read in the process of pytest, without the limits of time and memory; a test that is about those limits, or about the process, needs the mark `own_process`.

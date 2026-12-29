@@ -51,6 +51,11 @@ filterwarnings = ["error"]
 # Two tests at a time leave the machine usable; CI asks for one on each core.
 addopts = ["--numprocesses=2"]
 strict = true
+# A test that hangs ends with its name in the log, and not with the time limit of the whole job.
+faulthandler_timeout = 120
+faulthandler_exit_on_timeout = true
+# cspell:ignore faulthandler -- a module of Python
+markers = ["own_process: reads each PDF in a process of its own, as the product does"]
 # The tests of the service use the PDFs that the tests of the parser make.
 pythonpath = ["libs/parser/tests"]
 

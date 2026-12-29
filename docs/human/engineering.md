@@ -12,7 +12,7 @@ The owner's rules for how the project is built, condensed from the kickoff brief
 
 - Code, documentation, issues and commits are in English.
 - Wordings in other languages stand in `.po` files; the code has only English.
-- No Hungarian text enters the repository, including sample data and templates.
+- Hungarian text stands only in these files, and there only labels, titles and fixed sentences that the program behind a layout prints. It stands nowhere else, neither in sample data and templates nor in tests, documentation and commits.
 - Conversation with the owner is in Hungarian.
 
 ## Architecture
