@@ -94,7 +94,7 @@ it('fills in every field from a document', async () => {
       electronic: true,
       currencySign: 'code',
       commentWidth: 'half',
-      design: 'older',
+      design: 'earlier',
     },
     accentColor: '#0b7a75',
     logo: `data:image/png;base64,${pixel}`,

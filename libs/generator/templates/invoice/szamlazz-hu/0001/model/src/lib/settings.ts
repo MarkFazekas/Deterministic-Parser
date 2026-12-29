@@ -12,7 +12,7 @@ const currencySignSchema = z.enum(['symbol', 'code'], { error: 'Must be "symbol"
 const commentWidthSchema = z.enum(['full', 'half'], { error: 'Must be "full" or "half"' });
 
 /** The states of the design, which differ only in the bottom of the page. */
-const designSchema = z.enum(['present', 'older'], { error: 'Must be "present" or "older"' });
+const designSchema = z.enum(['newest', 'earlier'], { error: 'Must be "newest" or "earlier"' });
 
 /** The settings of this template version. */
 export const settingsSchema = z.strictObject(
@@ -41,10 +41,10 @@ export const settingsSchema = z.strictObject(
     commentWidth: commentWidthSchema.default('full').meta({
       description: 'How wide the comment is: "full" as the page, or "half" of it. The originals have both.',
     }),
-    design: designSchema.default('present').meta({
+    design: designSchema.default('newest').meta({
       description:
-        'How the bottom of the page looks. "present" has a short line with serviceNote below it, and serviceLogo at the ' +
-        'right. "older", as until 2023, has a larger block at the right: serviceLogo beside serviceName, ' +
+        'How the bottom of the page looks. "newest" has a short line with serviceNote below it, and serviceLogo at the ' +
+        'right. "earlier", as until 2023, has a larger block at the right: serviceLogo beside serviceName, ' +
         'serviceSlogan and serviceNote.',
     }),
   },

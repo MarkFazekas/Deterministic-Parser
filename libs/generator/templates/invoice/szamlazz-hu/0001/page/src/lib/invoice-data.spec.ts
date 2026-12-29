@@ -16,7 +16,7 @@ it('makes a valid document of a new invoice, with the local date and without emp
       electronic: false,
       currencySign: 'symbol',
       commentWidth: 'full',
-      design: 'present',
+      design: 'newest',
     },
     issueDate: '2027-03-09',
     items: [{}],

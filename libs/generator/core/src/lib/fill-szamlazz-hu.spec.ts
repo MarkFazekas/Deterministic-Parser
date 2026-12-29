@@ -126,10 +126,10 @@ it('drops the labels of blank fields, and prints the phone number at the top wit
   ]);
 });
 
-it('prints the block of the service in the older design', () => {
+it('prints the block of the service in the earlier design', () => {
   const document = {
     ...minimal,
-    settings: { kind: 'proforma', design: 'older' },
+    settings: { kind: 'proforma', design: 'earlier' },
     serviceName: 'EXAMPLE BILL',
     serviceSlogan: 'SWIFT AND SIMPLE',
     serviceNote: 'Made with Example Billing.',

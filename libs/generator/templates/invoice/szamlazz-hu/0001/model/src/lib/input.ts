@@ -219,17 +219,17 @@ export const fieldsSchema = z.strictObject({
   serviceLogo: logoSchema.optional().meta({
     description:
       'Logo of the invoicing service, printed at the bottom right of every page, at most 113.4 points wide and 15.8 ' +
-      `high, or 36.3 wide and 38.7 high with the setting design "older": ${imageRule} Without it the space stays empty.`,
+      `high, or 36.3 wide and 38.7 high with the setting design "earlier": ${imageRule} Without it the space stays empty.`,
   }),
   serviceName: textSchema.default('').meta({
     description:
       'Name of the invoicing service, such as "EXAMPLE BILLING", printed in large letters at the bottom right of every ' +
-      `page. Without it the line is not printed. ${alsoChecked}only the setting design "older" has it.`,
+      `page. Without it the line is not printed. ${alsoChecked}only the setting design "earlier" has it.`,
   }),
   serviceSlogan: textSchema.default('').meta({
     description:
       'Slogan of the invoicing service, such as "SWIFT AND SIMPLE", printed below serviceName with wide gaps. Without ' +
-      `it the line is not printed. ${alsoChecked}only the setting design "older" has it.`,
+      `it the line is not printed. ${alsoChecked}only the setting design "earlier" has it.`,
   }),
 });
 
@@ -265,7 +265,7 @@ export type InvoiceInput = z.output<typeof invoiceInputSchema>;
 export function findProblems({ settings, items, ...fields }: InvoiceInput): FieldProblem[] {
   const canFollow = settings.kind === 'invoice' || settings.kind === 'credit-note';
   const kindMessage = 'only an invoice or a credit note can have it';
-  const olderMessage = 'Must be left out unless the setting design is "older"';
+  const earlierMessage = 'Must be left out unless the setting design is "earlier"';
   const problems: [boolean, FieldProblem][] = [
     [
       settings.electronic && !canFollow,
@@ -276,8 +276,8 @@ export function findProblems({ settings, items, ...fields }: InvoiceInput): Fiel
       { path: ['referenceNumber'], message: `Must be left out: ${kindMessage}` },
     ],
     ...(['serviceName', 'serviceSlogan'] as const).map((field): [boolean, FieldProblem] => [
-      isFilled(fields[field]) && settings.design !== 'older',
-      { path: [field], message: olderMessage },
+      isFilled(fields[field]) && settings.design !== 'earlier',
+      { path: [field], message: earlierMessage },
     ]),
     ...items.flatMap((item, index) => findItemProblems(item, ['items', index])),
   ];

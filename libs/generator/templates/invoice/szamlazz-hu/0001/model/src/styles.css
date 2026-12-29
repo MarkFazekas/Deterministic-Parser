@@ -26,7 +26,7 @@
   }
 }
 
-@page older {
+@page earlier {
   @bottom-center {
     margin-top: -50.95pt;
   }
@@ -86,8 +86,8 @@ p b {
   page: tall;
 }
 
-.older {
-  page: older;
+.earlier {
+  page: earlier;
 }
 
 header {
@@ -438,7 +438,7 @@ footer.tall {
   --end: 36.45pt;
 }
 
-footer.older {
+footer.earlier {
   --end: 40.85pt;
 }
 
@@ -473,7 +473,7 @@ footer.older {
   object-position: right bottom;
 }
 
-.older .service {
+.earlier .service {
   position: absolute;
   bottom: 40.4pt;
   left: 395.85pt;
@@ -483,11 +483,11 @@ footer.older {
   line-height: 9.45pt;
 }
 
-.older .service::before {
+.earlier .service::before {
   display: none;
 }
 
-.older .service img {
+.earlier .service img {
   right: auto;
   bottom: -4.1pt;
   left: -38.05pt;
@@ -496,12 +496,12 @@ footer.older {
   object-position: center;
 }
 
-.older .service p {
+.earlier .service p {
   padding-right: 2pt;
   text-align-last: justify;
 }
 
-.older .service .name {
+.earlier .service .name {
   padding: 0;
   margin-bottom: -2.2pt;
   font-size: 20.66pt;

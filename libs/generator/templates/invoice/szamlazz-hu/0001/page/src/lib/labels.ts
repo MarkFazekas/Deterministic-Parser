@@ -9,7 +9,7 @@ export const labels = {
   'settings.electronic': 'Electronic document',
   'settings.currencySign': 'Currency behind the total',
   'settings.commentWidth': 'Width of the comment',
-  'settings.design': 'Bottom of the page',
+  'settings.design': 'Design',
   accentColor: 'Colour',
   logo: 'Logo',
   sellerName: 'Seller name',

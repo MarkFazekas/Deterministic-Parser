@@ -57,7 +57,7 @@ export function presentInvoice(input: InvoiceInput): Presentation {
       serviceLogo: input.serviceLogo ?? '',
       isElectronic: settings.electronic,
       validName: settings.kind === 'proforma' ? 'proforma' : 'invoice',
-      isOlder: settings.design === 'older',
+      isEarlier: settings.design === 'earlier',
       bottom: placeBottom(input),
       comment: isBlank(input.comment) ? [] : input.comment.trimEnd().split(/\r\n|\r|\n/),
       isHalfComment: settings.commentWidth === 'half',
@@ -70,9 +70,9 @@ function isBlank(text: string): boolean {
 }
 
 /** The last line of a page is lower where two lines about the seller stand above it. */
-function placeBottom({ settings, sellerMailingAddress, sellerPhone }: InvoiceInput): 'older' | 'tall' | 'low' {
-  if (settings.design === 'older') {
-    return 'older';
+function placeBottom({ settings, sellerMailingAddress, sellerPhone }: InvoiceInput): 'earlier' | 'tall' | 'low' {
+  if (settings.design === 'earlier') {
+    return 'earlier';
   }
   return isBlank(sellerMailingAddress) || isBlank(sellerPhone) ? 'low' : 'tall';
 }

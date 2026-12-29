@@ -77,7 +77,7 @@ async function chooseSettings(page: Page, settings: SampleInvoice['settings'] = 
   await page.getByLabel('Electronic document').setChecked(settings.electronic ?? false);
   await page.getByLabel('Currency behind the total').selectOption(settings.currencySign ?? 'symbol');
   await page.getByLabel('Width of the comment').selectOption(settings.commentWidth ?? 'full');
-  await page.getByLabel('Bottom of the page').selectOption(settings.design ?? 'present');
+  await page.getByLabel('Design').selectOption(settings.design ?? 'newest');
 }
 
 async function fillItems(page: Page, items: NonNullable<SampleInvoice['items']>): Promise<void> {

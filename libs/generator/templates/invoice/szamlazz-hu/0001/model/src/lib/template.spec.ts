@@ -38,7 +38,7 @@ describe('input', () => {
     },
     { fields: { settings: { currencySign: 'Ft' } }, problem: 'settings.currencySign: Must be "symbol" or "code"' },
     { fields: { settings: { commentWidth: '1' } }, problem: 'settings.commentWidth: Must be "full" or "half"' },
-    { fields: { settings: { design: 'new' } }, problem: 'settings.design: Must be "present" or "older"' },
+    { fields: { settings: { design: 'new' } }, problem: 'settings.design: Must be "newest" or "earlier"' },
     {
       fields: { settings: { electronic: 'yes' } },
       problem: 'settings.electronic: Must be true or false, without quotes',
@@ -69,14 +69,14 @@ describe('input', () => {
     ]);
   });
 
-  it('takes the name and the slogan of the service only in the older design', () => {
+  it('takes the name and the slogan of the service only in the earlier design', () => {
     const service = { serviceName: 'EXAMPLE BILL', serviceSlogan: 'SWIFT AND SIMPLE' };
 
     expect(problems(service)).toStrictEqual([
-      'serviceName: Must be left out unless the setting design is "older"',
-      'serviceSlogan: Must be left out unless the setting design is "older"',
+      'serviceName: Must be left out unless the setting design is "earlier"',
+      'serviceSlogan: Must be left out unless the setting design is "earlier"',
     ]);
-    expect(problems({ ...service, settings: { design: 'older' } })).toStrictEqual([]);
+    expect(problems({ ...service, settings: { design: 'earlier' } })).toStrictEqual([]);
   });
 
   it('refuses a rate or a tax beside a code, and the meaning of a missing code', () => {
@@ -200,7 +200,7 @@ describe('texts', () => {
     { fields: { sellerPhone: '+000000000014' }, bottom: 'low' },
     { fields: { sellerMailingAddress: 'Sample City' }, bottom: 'low' },
     { fields: { sellerMailingAddress: 'Sample City', sellerPhone: '+000000000014' }, bottom: 'tall' },
-    { fields: { settings: { design: 'older' }, sellerMailingAddress: 'Sample City' }, bottom: 'older' },
+    { fields: { settings: { design: 'earlier' }, sellerMailingAddress: 'Sample City' }, bottom: 'earlier' },
   ])('gives the bottom of the page the place "$bottom"', ({ fields, bottom }) => {
     expect(present(fields)).toMatchObject({ values: { bottom } });
   });

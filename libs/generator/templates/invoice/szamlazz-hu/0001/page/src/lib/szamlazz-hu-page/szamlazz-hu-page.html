@@ -136,9 +136,12 @@
         <mat-form-field>
           <mat-label>{{ labels['settings.design'] }}</mat-label>
           <select matNativeControl [formField]="form.settings.design">
-            <option value="present">Present, with a small logo</option>
-            <option value="older">Older, with a name and a slogan</option>
+            <option value="newest">Newest</option>
+            <option value="earlier">Until 2023</option>
           </select>
+          <mat-hint
+            >Until 2023, the service had a larger logo at the bottom right, with its name and a slogan.</mat-hint
+          >
         </mat-form-field>
         <gen-input-field
           hint="Such as “Made with Example Billing.”"
@@ -147,8 +150,12 @@
         />
       </div>
       <div class="column">
-        <gen-input-field hint="Only in the older design" [label]="labels.serviceName" [field]="form.serviceName" />
-        <gen-input-field hint="Only in the older design" [label]="labels.serviceSlogan" [field]="form.serviceSlogan" />
+        <gen-input-field hint="Only in the design until 2023" [label]="labels.serviceName" [field]="form.serviceName" />
+        <gen-input-field
+          hint="Only in the design until 2023"
+          [label]="labels.serviceSlogan"
+          [field]="form.serviceSlogan"
+        />
         <gen-logo-field hint="Prints at the bottom right." name="service logo" [field]="form.serviceLogo" />
       </div>
     </div>
