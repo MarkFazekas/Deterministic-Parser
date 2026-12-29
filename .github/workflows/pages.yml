@@ -25,31 +25,66 @@ concurrency:
   group: pages
 
 jobs:
+  # The only build. The tests below run on its artifact, so that what is published is exactly what was tested.
   build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      test-parts: ${{ steps.scope.outputs.test-parts }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/install-packages
+      # Prints the same test parts as in `ci.yml`.
+      - id: scope
+        # Named, because only then a failure of the script is not hidden by `tee`.
+        shell: bash
+        run: node tools/src/print-ci-scope.ts | tee -a "$GITHUB_OUTPUT"
+      - run: npx nx build site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist/apps/site
+
+  ui-e2e:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.build.outputs.test-parts) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: ./.github/actions/install-packages
+      - uses: ./.github/actions/install-chromium
+      - uses: ./.github/actions/download-site
+      # The tests compare the page with the CLI, which is not published.
+      - run: npx nx build generator-cli
+      # Without the tasks that it depends on, because they would build the site again.
+      - run: npx nx e2e generator-ui-e2e --excludeTaskDependencies --shard=${{ matrix.part }}
+
+  # The page of the parser with the real service.
+  parser-ui-e2e:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version-file: .nvmrc
-          cache: npm
-      # For the tests of the parser page, which run the parser service.
+          persist-credentials: false
+      - uses: ./.github/actions/install-packages
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: 0.14.0
-      - run: npm ci
       - uses: ./.github/actions/install-chromium
-      # Builds the site too, so that what is published is exactly what was tested.
-      - run: npx nx run-many -t e2e --projects=generator-ui-e2e,parser-ui-e2e
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        with:
-          path: dist/apps/site
+      - uses: ./.github/actions/download-site
+      - run: npx nx e2e parser-ui-e2e --excludeTaskDependencies
 
   deploy:
-    needs: build
+    needs: [ui-e2e, parser-ui-e2e]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
