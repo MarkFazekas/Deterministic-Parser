@@ -89,7 +89,7 @@ class MadeRow:
 
 CODE_ROW = MadeRow(
     name=("Handling",),
-    numbers=("1 pcs", "430", "430", "ABR", "0", "430"),
+    numbers=("1 pcs", "430", "430", "TRL", "0", "430"),
 )
 
 
@@ -116,7 +116,7 @@ class MadeInvoice:
     # A page break continues the table on the next page, or puts the totals there.
     rows: tuple[MadeRow | str, ...] = (MadeRow(), CODE_ROW)
     sums: Lines = ("3 170", "548", "3 718")
-    rates: tuple[tuple[str, str], ...] = (("{rate_line} 20 %:", "548"), ("Taxed abroad:", "0"))
+    rates: tuple[tuple[str, str], ...] = (("{rate_line} 20 %:", "548"), ("Trellis relief:", "0"))
     total: str = "3 718 Ft"
     # An empty line is an empty paragraph.
     comment: Lines = ()

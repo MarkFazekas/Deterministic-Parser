@@ -92,7 +92,7 @@ def test_number_is_read(column: Column, printed: str, name: str, number: str) ->
         (Column.QUANTITY, ("2\npcs", "2 pcs\n7", "2\n7 pcs")),
         (Column.PRICE, ("1370", "1 37", "1.370", "1 3700", "1 370 Ft", "1 370\n7")),
         (Column.NET, ("2740", "2 740,00", "27 40", "2 740 7", "2 740\n7", "2 5")),
-        (Column.RATE, ("20", "abr", "A1", "ABR 7", "200%", "AB\nR")),
+        (Column.RATE, ("20", "trl", "A1", "TRL 7", "200%", "TR\nL")),
         (Column.VAT, ("548 7", "5 48", "548\n7")),
         (Column.GROSS, ("3288", "3 288 Ft", "3 288\n7", "Paid")),
     ],

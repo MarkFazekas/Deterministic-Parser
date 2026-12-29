@@ -65,7 +65,7 @@ def test_total_with_other_decimals_is_no_total() -> None:
 
 
 def test_discount_is_an_item() -> None:
-    discount = MadeRow(numbers=("-1 pcs", "430", "-430", "ABR", "0", "-430"))
+    discount = MadeRow(numbers=("-1 pcs", "430", "-430", "TRL", "0", "-430"))
     rows = (LANTERN, CODE_ROW, discount)
     changed = vary(rows=rows, sums=("2 740", "548", "3 288"), total="3 288 Ft")
 
@@ -105,7 +105,7 @@ def test_unknown_currency_is_a_warning(symbol: str) -> None:
         (("Handling 20 %:", "548"), CODE_LINE),
         (VAT_LINE, CODE_LINE, ("Late fee:", "0")),
         (VAT_LINE, ("Paid", "0")),
-        (VAT_LINE, ("Abroad: Paid:", "0")),
+        (VAT_LINE, ("Trellis: Paid:", "0")),
         (VAT_LINE, ("{total}", "0")),
     ],
 )

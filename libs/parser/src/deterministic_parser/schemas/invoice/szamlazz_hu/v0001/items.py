@@ -127,7 +127,7 @@ def _split_quantity(parts: Lines) -> Quantity:
 
 
 def _parse_code(text: str) -> str | None:
-    """Understands a code such as `ABR`, which can be broken if it is long."""
+    """Understands a code such as `TRL`, which can be broken if it is long."""
     first, *others = text.split("\n")
     code = "".join((first, *others))
     is_broken_rightly = not others or len(first) >= LONG_CODE

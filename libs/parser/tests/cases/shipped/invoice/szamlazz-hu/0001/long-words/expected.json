@@ -41,7 +41,7 @@
         "unit": "pcs",
         "unit_price": "5",
         "net": "5",
-        "vat_code": "ABROAD",
+        "vat_code": "ARBOUR",
         "vat": "0",
         "gross": "5"
       }
@@ -58,7 +58,7 @@
         "vat": "-195092172561344"
       },
       {
-        "name": "Taxed in another country, where the goods are handed over",
+        "name": "Arbour relief, for every garden that has a roof of leaves",
         "vat": "0"
       }
     ],
