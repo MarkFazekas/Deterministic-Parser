@@ -11,7 +11,8 @@ if TYPE_CHECKING:
 
 # What the payment provider says about the address, below its last line.
 ADDRESS_STATES = frozenset(("Confirmed", "Unconfirmed"))
-# Nobody writes this into an address, so it is another state, such as "Not confirmed", one at a wrong place, or one with another text on it.
+# Nobody writes this into an address, so it is another state, such as "Not confirmed", or one at a wrong place or with
+# another text on it.
 STATE_WORD = "(?i:confirmed)"
 # The provider's sentence about tracking numbers has neither digits nor labels, unlike data.
 SENTENCE = re.compile(r"[^0-9:]+[.]")

@@ -1,0 +1,173 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "transaction-details",
+    "version": "0002"
+  },
+  "data": {
+    "invoice_number": "WEB-90412",
+    "currency": "AUD",
+    "title": "Payment sent to Brightwater Art School",
+    "transaction_date": "2027-03-05",
+    "transaction_time": "15:16:44",
+    "time_zone": "PST",
+    "transaction_type": "Checkout",
+    "transaction_id": "00EXAMPLE00000026",
+    "gross_amount": "-982.69",
+    "transaction_status": "Completed",
+    "billing_address": "Northfield Test Industries Inc. EX000000200\nTest Springs\n200 Sample Avenue\n00000\nEXAMPLELAND",
+    "billing_address_status": "Confirmed",
+    "items": [
+      {
+        "name": "Watercolour paper,\ncold pressed",
+        "quantity": "1",
+        "price": "7.37",
+        "subtotal": "7.37"
+      },
+      {
+        "item_id": "ART-102",
+        "name": "Sketchbook with a\nhard cover",
+        "quantity": "2",
+        "price": "11.04",
+        "subtotal": "22.08"
+      },
+      {
+        "item_id": "ART-103",
+        "name": "Set of soft pastels in\na wooden box, with a\nsheet of paper that\nexplains how to\nblend them",
+        "quantity": "3",
+        "price": "14.71",
+        "subtotal": "44.13"
+      },
+      {
+        "name": "Charcoal sticks",
+        "quantity": "4",
+        "price": "18.38",
+        "subtotal": "73.52"
+      },
+      {
+        "item_id": "ART-105",
+        "name": "Palette knife",
+        "quantity": "1",
+        "price": "22.05",
+        "subtotal": "22.05"
+      },
+      {
+        "item_id": "ART-106",
+        "name": "Gouache, titanium\nwhite",
+        "quantity": "2",
+        "price": "25.72",
+        "subtotal": "51.44"
+      },
+      {
+        "name": "Kneaded eraser",
+        "quantity": "3",
+        "price": "29.39",
+        "subtotal": "88.17"
+      },
+      {
+        "item_id": "ART-108",
+        "name": "Fixative spray for\ndrawings in pencil,\nchalk, charcoal and\npastel",
+        "quantity": "4",
+        "price": "33.06",
+        "subtotal": "132.24"
+      },
+      {
+        "item_id": "ART-109",
+        "name": "Watercolour paper,\ncold pressed",
+        "quantity": "1",
+        "price": "36.73",
+        "subtotal": "36.73"
+      },
+      {
+        "name": "Sketchbook with a\nhard cover",
+        "quantity": "2",
+        "price": "40.40",
+        "subtotal": "80.80"
+      },
+      {
+        "item_id": "ART-111",
+        "name": "Set of soft pastels in\na wooden box, with a\nsheet of paper that\nexplains how to\nblend them",
+        "quantity": "3",
+        "price": "4.40",
+        "subtotal": "13.20"
+      },
+      {
+        "item_id": "ART-112",
+        "name": "Charcoal sticks",
+        "quantity": "4",
+        "price": "8.07",
+        "subtotal": "32.28"
+      },
+      {
+        "name": "Palette knife",
+        "quantity": "1",
+        "price": "11.74",
+        "subtotal": "11.74"
+      },
+      {
+        "item_id": "ART-114",
+        "name": "Gouache, titanium\nwhite",
+        "quantity": "2",
+        "price": "15.41",
+        "subtotal": "30.82"
+      },
+      {
+        "item_id": "ART-115",
+        "name": "Kneaded eraser",
+        "quantity": "3",
+        "price": "19.08",
+        "subtotal": "57.24"
+      },
+      {
+        "name": "Fixative spray for\ndrawings in pencil,\nchalk, charcoal and\npastel",
+        "quantity": "4",
+        "price": "22.75",
+        "subtotal": "91.00"
+      },
+      {
+        "item_id": "ART-117",
+        "name": "Watercolour paper,\ncold pressed",
+        "quantity": "1",
+        "price": "26.42",
+        "subtotal": "26.42"
+      },
+      {
+        "item_id": "ART-118",
+        "name": "Sketchbook with a\nhard cover",
+        "quantity": "2",
+        "price": "30.09",
+        "subtotal": "60.18"
+      },
+      {
+        "name": "Set of soft pastels in\na wooden box, with a\nsheet of paper that\nexplains how to\nblend them",
+        "quantity": "3",
+        "price": "33.76",
+        "subtotal": "101.28"
+      }
+    ],
+    "order_total": "982.69",
+    "purchase_total": "-982.69",
+    "sales_tax": "0.00",
+    "shipping_amount": "0.00",
+    "handling_amount": "0.00",
+    "insurance_amount": "0.00",
+    "gross_amount_in_details": "-982.69",
+    "fee_name": "Example Pay Transaction Fee",
+    "transaction_fee": "0.00",
+    "net_amount": "-982.69",
+    "receiver": "Brightwater Art School",
+    "receiver_contact": "https://brightwater.example.com\nhello@brightwater.example.com\n+1 555 0100",
+    "receiver_status": "Verified"
+  },
+  "variable_texts": [
+    {
+      "name": "tracking",
+      "text": "Add a tracking number for each parcel, so that both sides can follow it on the way."
+    },
+    {
+      "name": "help",
+      "text": "Visit the Example Pay Help Desk to ask about this payment, or report a problem with the seller."
+    }
+  ]
+}

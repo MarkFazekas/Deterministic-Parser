@@ -38,7 +38,7 @@ The command prints the result as JSON. The schema library reads these layouts, a
 - Invoice / Teachable
 - Invoice / Terms and Notes
 - Invoice / ThriveCart
-- Invoice / Transaction Details
+- Invoice / Transaction Details, in its present and its older design
 - Invoice / Wise Classic
 - Invoice / Wise Web
 - Invoice / WooCommerce
