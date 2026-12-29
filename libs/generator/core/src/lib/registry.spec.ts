@@ -4,6 +4,7 @@ import { listTemplates } from '../index';
 
 it('lists every template version', () => {
   expect(listTemplates()).toStrictEqual([
+    { documentType: 'invoice', name: 'alza', version: '0001' },
     { documentType: 'invoice', name: 'billingo', version: '0001' },
     { documentType: 'invoice', name: 'billingo', version: '0002' },
     { documentType: 'invoice', name: 'billzone', version: '0001' },

@@ -236,6 +236,10 @@ A PDF from `render` uses the bundled free font even where the original, such as 
 
 A negative `unitCost` is a credit. With the setting `kind` as `receipt`, the document confirms a payment with `receiptNumber`, `paidDate`, `paymentMethod` and `closingNote`. An invoice has either a `taxRate`, which adds the lines of the tax to the totals, or `reverseCharge`, which prints 0% beside each item with a note. The settings are `rounding`, as in Wise Classic; `payOnline` and `footerReference`, which switch off a line that some originals do not have; `pricesExcludeTax`, which prints "(excl. tax)" above the prices; `reverseChargeNote`, which moves the note about the tax into the `totals`; and `bankInstructions`, `ach` for a bank in the USA.
 
+### Alza
+
+`invoice/alza/0001` copies the invoice and the credit note that the web shop of this name sends for its goods, on A4, with English labels. Everything that identifies the shop is a field, also its stamp, its terms and its advertisement, so any shop can use it. `unitPrice` includes the VAT, and the net amounts are calculated from it. A discount is an item with a negative price. In forints, the amount to pay is rounded to whole tens, and "Rounding:" prints the difference. The setting `kind` makes a credit note: its prices are negative, and it has the original invoice instead of the bank account, and a line for a signature. The notes, offers, erasure codes and the advertisement are only for an invoice. `documentNumber` also prints as a barcode of the type Code 39, so it can have only capital letters, digits and a few signs. `offers` and `erasureCodes` are lists of their own. [Standard](libs/generator/templates/invoice/alza/0001/samples/standard/input.json) is an example.
+
 ### elopage
 
 `invoice/elopage/0001` copies the invoice of the sales platform elopage, on A4, with labels in English or German. An item can have a period and a discount, the VAT can be left to the customer (reverse charge), and an invoice can be cancelled. With any field about the payment, a page with the payment details follows. [Standard](libs/generator/templates/invoice/elopage/0001/samples/standard/input.json) is an example.
