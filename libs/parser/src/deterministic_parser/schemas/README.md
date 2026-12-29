@@ -243,7 +243,7 @@ The engine warns with `repeated_page` if two pages have the same text at the sam
 
 In a layout without page numbers, some changes cannot be noticed, because no other page shows them:
 
-- The last page is missing, and it has only optional parts, such as terms, bank details, a footer or the details of the payment.
+- The last page is missing, and it has only optional parts, such as terms, bank details, contacts, a footer or the details of the payment.
 - A page is missing that has only lines of one free text, such as a long address.
 - Two pages that have only whole items are swapped. All items are there, but in the wrong order.
 

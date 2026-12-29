@@ -33,7 +33,7 @@ FOLDER = CASES / "shipped"
 SHIPPED = tuple(path for path in PDFS if path.is_relative_to(FOLDER))
 
 # The reasons why nothing on the other pages shows the change. Each of them is in the guide too.
-OPTIONAL_END = "The last page has only optional parts, such as terms, and nothing before it announces them."
+OPTIONAL_END = "The last page has only optional parts, such as terms or contacts, and nothing before it announces them."
 FREE_TEXT = "The page has only lines of one free text, which goes on at the next page."
 SAME_SUMS = "The two pages have only whole items, which add up to the same sum in any order."
 # By the case and the change, such as "without 2" or "2 and 3 swapped".
@@ -43,6 +43,8 @@ UNNOTICED: Mapping[str, Mapping[str, str]] = MappingProxyType(
         "invoice/purchase-confirmed/0001/several-pages": {"without 2": FREE_TEXT},
         "invoice/teachable/0001/several-pages": {"without 2": FREE_TEXT},
         "invoice/terms-and-notes/0001/several-pages": {"without 5": OPTIONAL_END, "2 and 3 swapped": SAME_SUMS},
+        "invoice/transaction-details/0001/every-field": {"without 2": OPTIONAL_END},
+        "invoice/transaction-details/0002/cad-contact-on-second-page": {"without 2": OPTIONAL_END},
         "invoice/wise-classic/0001/labels-in-texts-sek": {"without 2": OPTIONAL_END},
         "invoice/wise-classic/0001/long-words": {"without 6": OPTIONAL_END},
         "invoice/wise-classic/0001/several-pages": {"2 and 3 swapped": SAME_SUMS},
