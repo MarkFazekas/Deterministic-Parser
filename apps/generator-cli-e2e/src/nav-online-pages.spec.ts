@@ -11,7 +11,7 @@ const template = {
 };
 
 const blocks =
-  /^Item name Quantity .*$|^Item (\d+) starts .*\nsecond line\nthird line\nItem \1 ends\nnote of \1$|^Invoice summary:\nNet invoice value .* HUF\n(?:.*\n)*?Amount payable:\n.* HUF$/gm;
+  /^Item name [\s\S]*?with VAT$|^Item (\d+) starts\nsecond line\nthird line\nItem \1 ends\n2,00 .*\nnote of \1$|^Invoice summary:\n[\s\S]*?Amount payable:\n.* HUF$/gm;
 
 /** What every page has: the top with the title, and the bottom with the number of the page. */
 function expectFrames(pages: readonly string[]): void {
