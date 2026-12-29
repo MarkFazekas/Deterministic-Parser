@@ -1,12 +1,10 @@
 import {
-  amountSchema,
-  decimalsRule,
-  findDecimalProblems,
-  findDiscountProblems,
+  extraAmountFields,
+  findPaymentProblems,
   itemSchema,
   paymentFields,
 } from '@generator/invoice-transaction-details-model';
-import { type FieldProblem, formatTemplateId, type TemplateId } from '@generator/shared';
+import { formatTemplateId, type TemplateId } from '@generator/shared';
 import { textSchema } from '@generator/shared/model';
 import * as z from 'zod';
 
@@ -28,26 +26,7 @@ export const fieldsSchema = z.strictObject({
         'quantity, rounded to the currency. Without items the part Order details is not printed, and the purchase ' +
         'total is 0.',
     }),
-  salesTax: amountSchema.meta({
-    description:
-      `Tax that was paid on top of the items, such as "9.60". Written without a minus sign. ${decimalsRule} Without it ` +
-      'the row prints 0.',
-  }),
-  shipping: amountSchema.meta({
-    description:
-      `What was paid for shipping, such as "14.80". Written without a minus sign. ${decimalsRule} Without it the row ` +
-      'prints 0.',
-  }),
-  handling: amountSchema.meta({
-    description:
-      `What was paid for handling, such as "2". Written without a minus sign. ${decimalsRule} Without it the row ` +
-      'prints 0.',
-  }),
-  insurance: amountSchema.meta({
-    description:
-      `What was paid for insurance, such as "3". Written without a minus sign. ${decimalsRule} Without it the row ` +
-      'prints 0.',
-  }),
+  ...extraAmountFields,
   sellerWebsite: textSchema.default('').meta({
     description:
       'Web address of the seller, such as "https://brightwater.example.com". It and the sellerName are printed ' +
@@ -74,7 +53,7 @@ export const transactionInputSchema = fieldsSchema
     if (context.issues.length > 0) {
       return;
     }
-    for (const { path, message } of findProblems(input)) {
+    for (const { path, message } of findPaymentProblems(input)) {
       context.addIssue({ code: 'custom', path: [...path], message });
     }
   })
@@ -94,18 +73,3 @@ export const transactionInputSchema = fieldsSchema
 
 /** A validated input document, with a default for everything that was left out. */
 export type TransactionInput = z.output<typeof transactionInputSchema>;
-
-/** The fields with an amount that must fit the currency. */
-const amountFields = ['salesTax', 'shipping', 'handling', 'insurance', 'discount', 'fee'] as const;
-
-/** Finds the problems that need more than one field. */
-export function findProblems(input: TransactionInput): FieldProblem[] {
-  const amounts = amountFields.map((field) => ({ path: [field], amount: input[field] }));
-  return [
-    ...findDecimalProblems(input.currency, amounts),
-    ...findDiscountProblems(input),
-    ...(input.helpNote.includes(input.helpLink)
-      ? []
-      : [{ path: ['helpLink'], message: 'Must be words of the text about help' }]),
-  ];
-}
