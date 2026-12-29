@@ -57,6 +57,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-terms-and-notes-0001-page');
     return library.termsAndNotesForm;
   },
+  'invoice/thrivecart/0001': async () => {
+    const library = await import('@generator/invoice-thrivecart-0001-page');
+    return library.thrivecartForm;
+  },
   'invoice/transaction-details/0001': async () => {
     const library = await import('@generator/invoice-transaction-details-0001-page');
     return library.transactionDetailsForm;
