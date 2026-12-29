@@ -3,7 +3,7 @@
 Only a known English wording says what a label means, so an unknown one is always a leftover. The second wording is one
 of these:
 
-- All of them are those of the samples. Then they are claimed like any label.
+- All of them are known, from the samples or a `.po` file. Then they are claimed like any label.
 - None of them is. Then the document is in a second language that the schema does not know. They are returned together
   as one variable text, with one warning for the whole document that repeats them, because a warning for each label
   would hide all others. A wording that is not a translation stays a leftover: one with a word such as "cancelled" or
@@ -41,7 +41,7 @@ class Second(NamedTuple):
 
     @property
     def is_known(self) -> bool:
-        """Tells whether it is the one of the samples."""
+        """Tells whether it is the one of the samples or of a `.po` file."""
         return self.pair.second.is_known(self.text.text)
 
     @property

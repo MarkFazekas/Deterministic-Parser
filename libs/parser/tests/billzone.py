@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any
 
 from checks import parse_as
 from deterministic_parser import SHIPPED_LIBRARY, Complete, Incomplete
+from deterministic_parser.schemas.invoice.billzone.v0001.labels import PAIRS
 from made_billzone import FOREIGN, STAKE, WORDS, MadeInvoice, MadeRow, make_invoice
 
 if TYPE_CHECKING:
@@ -78,3 +79,16 @@ def change_cell(place: int, text: str) -> MadeInvoice:
 def has_leftover(invoice: MadeInvoice, text: str) -> bool:
     """Tells whether a text is a leftover, or a part of one."""
     return any(text in leftover for leftover in list_leftovers(invoice))
+
+
+def list_known() -> dict[str, str]:
+    """Lists a second wording from the `.po` files for each label, if the font of the tests has all its letters."""
+    labels = [pair.second for pair in PAIRS]
+    known = {}
+    for name, (_, second) in WORDS.items():
+        label = next(label for label in labels if label.resembles(second))
+        last = label.wordings[-1].removeprefix("/ ")
+        encoded = last.encode("cp1252", "ignore")
+        if encoded.decode("cp1252") == last:
+            known[name] = last
+    return known
