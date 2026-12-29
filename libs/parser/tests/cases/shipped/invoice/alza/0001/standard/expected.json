@@ -1,0 +1,115 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "alza",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice",
+    "kind": "invoice",
+    "subtitle": "Warranty card and receipt",
+    "invoice_number": "BIRD-27-0417",
+    "seller_name": "Brightwater Birdhouses",
+    "seller_address": "14 Example Street, 00014 Sample City",
+    "seller_registration_number": "0000000014",
+    "seller_tax_number": "00000014-0-00",
+    "seller_vat_number": "EX00000014",
+    "seller_website": "birds.example.com",
+    "seller_contact": "birds.example.com/ask",
+    "seller_phone": "+000000000014",
+    "issue_date": "2027-03-09",
+    "supply_date": "2027-03-05",
+    "due_date": "2027-03-24",
+    "received_date": "2027-03-17",
+    "payment_method": "Cash at the counter",
+    "bank_name": "Example Bank (fictional)",
+    "iban": "EX00000000000000000000000014",
+    "account_currency": "HUF",
+    "bic": "EXAMPLE0",
+    "bank_account": "00000000-00000000-00000014",
+    "reference_number": "20417",
+    "buyer_name": "Northfield Test Industries Inc.",
+    "buyer_address": "240 Sample Avenue",
+    "buyer_postal_code": "00200",
+    "buyer_city": "Test Springs",
+    "buyer_registration_number": "00-00-000200",
+    "buyer_tax_number": "00000200-0-00",
+    "buyer_vat_number": "EX00000200",
+    "buyer_email": "orders@example.com",
+    "buyer_phone": "+000000000200",
+    "items": [
+      {
+        "code": "BT204",
+        "name": "Birdhouse, larch, with a hole of 32 mm",
+        "quantity": "3",
+        "unit_price": "7200.00",
+        "net": "21600.00",
+        "vat": "4320.00",
+        "vat_rate": "20",
+        "gross": "25920.00",
+        "warranty": "18"
+      },
+      {
+        "code": "BT310K",
+        "name": "Seed mix for the winter, 5 kg",
+        "quantity": "2",
+        "unit_price": "2976.19",
+        "net": "5952.38",
+        "vat": "297.62",
+        "vat_rate": "5",
+        "gross": "6250.00",
+        "warranty": "6"
+      },
+      {
+        "code": "CUT3",
+        "name": "Price cut for a scratch on the roof",
+        "quantity": "1",
+        "unit_price": "-1225.00",
+        "net": "-1225.00",
+        "vat": "-245.00",
+        "vat_rate": "20",
+        "gross": "-1470.00"
+      }
+    ],
+    "gross_total": "30700.00",
+    "rounding": "0.00",
+    "total": "30700.00",
+    "currency": "HUF",
+    "vat_rates_without_sign": false,
+    "vat_rates": [
+      {
+        "rate": "20",
+        "net": "20375.00",
+        "vat": "4075.00"
+      },
+      {
+        "rate": "5",
+        "net": "5952.38",
+        "vat": "297.62"
+      }
+    ],
+    "payment_note": "Second of three parts.",
+    "product_identifiers": "BT204: ring 000014, Example Carpentry",
+    "note": "The hook is in the bag with the seeds.",
+    "security_mark": "SAMPLE0MARK0014"
+  },
+  "variable_texts": [
+    {
+      "name": "terms",
+      "text": "Hang the birdhouse at least two metres above the ground, where no cat can reach it, and let the hole look to the east. Rain mostly comes\nfrom the other side in Sample City, and a wet nest is a cold one.\nWhen the leaves fall, take out the old nest and brush the floor with hot water, without soap. Mice like an empty nest too, so close the hole\nwith a cork until the first warm week of the year.\nOur wood is larch from the hills around Test Springs. It turns grey in its second summer, which harms neither the wood nor the birds. Do not\npaint it inside.\nLarks sing first, owls sing last."
+    },
+    {
+      "name": "page_numbers",
+      "text": "1"
+    },
+    {
+      "name": "boxed_letter",
+      "text": "E"
+    },
+    {
+      "name": "printed_by",
+      "text": "Nest Printer 3 9.3.2027 14:05:33"
+    }
+  ]
+}

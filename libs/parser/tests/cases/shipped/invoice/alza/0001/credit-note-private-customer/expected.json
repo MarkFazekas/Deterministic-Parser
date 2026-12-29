@@ -1,0 +1,67 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "alza",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Credit note",
+    "kind": "credit note",
+    "invoice_number": "BACK-27-0033",
+    "seller_name": "Brightwater Birdhouses",
+    "seller_address": "14 Example Street, 00014 Sample City",
+    "seller_registration_number": "0000000014",
+    "seller_tax_number": "00000014-0-00",
+    "seller_vat_number": "EX00000014",
+    "seller_website": "birds.example.com",
+    "seller_contact": "birds.example.com/ask",
+    "seller_phone": "+000000000014",
+    "issue_date": "2027-03-09",
+    "supply_date": "2027-03-05",
+    "due_date": "2027-03-30",
+    "payment_method": "Cash at the counter",
+    "original_invoice_number": "BIRD-27-0377",
+    "original_invoice_date": "2027-02-11",
+    "reference_number": "20377",
+    "buyer_name": "Casey Example",
+    "buyer_address": "7 Sample Lane\nBack door",
+    "buyer_postal_code": "00300",
+    "buyer_city": "Example Village",
+    "items": [
+      {
+        "code": "BT310K",
+        "name": "Seed mix for the winter, 5 kg",
+        "quantity": "1",
+        "unit_price": "-2976.19",
+        "net": "-2976.19",
+        "vat": "-148.81",
+        "vat_rate": "5",
+        "gross": "-3125.00"
+      }
+    ],
+    "gross_total": "-3125.00",
+    "rounding": "-5.00",
+    "total": "-3130.00",
+    "currency": "HUF",
+    "vat_rates_without_sign": true,
+    "vat_rates": [
+      {
+        "rate": "5",
+        "net": "2976.19",
+        "vat": "148.81"
+      }
+    ],
+    "security_mark": "SAMPLE0MARK0033"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1"
+    },
+    {
+      "name": "boxed_letter",
+      "text": "E"
+    }
+  ]
+}
