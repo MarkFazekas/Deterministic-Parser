@@ -148,6 +148,7 @@ pdfplumber
 pdfs
 pdftypes
 pil
+pofile
 popen
 prctl
 prepend

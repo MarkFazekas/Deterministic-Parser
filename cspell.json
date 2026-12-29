@@ -10,7 +10,8 @@
     "package-lock.json",
     "uv.lock",
     "whitelist.txt",
-    "libs/parser/tests/cases/**/expected.json"
+    "libs/parser/tests/cases/**/expected.json",
+    "libs/parser/src/**/*.po"
   ],
   "words": [
     "acro",
@@ -105,6 +106,7 @@
     "mediabox",
     "merriweather",
     "mlllh",
+    "msgctxt",
     "msgpackr",
     "mult",
     "mypy",
@@ -144,6 +146,7 @@
     "pdftypes",
     "peppol",
     "pnum",
+    "pofile",
     "prctl",
     "prefault",
     "prlimit",
