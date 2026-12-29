@@ -57,6 +57,18 @@ def test_table_may_start_behind_a_line_break(library: SchemaLibrary) -> None:
     assert read_text(parse_as(Complete, pdf, library)) == "Total 5"
 
 
+def test_object_at_the_stated_place_is_no_table(library: SchemaLibrary) -> None:
+    body, _, end = PDF.rpartition(b"startxref")
+    # A file for the web has its table before most of the objects, with an end of its own.
+    body += b"startxref\n0000000000\n%%EOF\n"
+    table = PDF.rindex(b"xref\n0 1")
+    # Counted from the header, the place of the table is the one of the last object.
+    before = b"x" * (len(body) - table)
+    pdf = b"%b99 0 obj\nnull\nendobj\nstartxref%b" % (body, end)
+
+    assert read_text(parse_as(Complete, count_from_file_start(before, pdf), library)) == "Total 5"
+
+
 def test_last_version_of_a_changed_file_is_read(library: SchemaLibrary) -> None:
     changed = update_pdf(PDF, draw_lines("Total 7"))
     pdf = b"x" * 100 + changed

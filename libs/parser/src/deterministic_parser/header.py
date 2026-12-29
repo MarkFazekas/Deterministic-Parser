@@ -9,9 +9,11 @@ SEARCHED = HEADER_AREA + len(HEADER) - 1
 WHITESPACE = b"\0\t\n\f\r "
 END = b"startxref"
 TABLE_PLACE = re.compile(rb"startxref\s+(\d{1,10})")
-# The table of the objects is written out or is an object itself. Behind a digit it is only the rest of a number. Some
-# programs state the place of the line break before it.
-TABLE_START = re.compile(rb"(?<!\d)\s*(?:xref|\d+\s+\d+\s+obj)\b")
+# The table of the objects is written out or is an object itself, which says so before its content. Behind a digit it is
+# only the rest of a number. Some programs state the place of the line break before it.
+TABLE_START = re.compile(
+    rb"(?s)(?:\s+|(?<!\w))(?:xref\b|\d+\s+\d+\s+obj\b(?:(?!stream|endobj).){0,5000}?/Type\s*/XRef\b)"
+)
 
 
 def find_header(pdf: bytes) -> int | None:
