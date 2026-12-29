@@ -20,6 +20,9 @@ TITLE_SIZE = 14
 BELOW_HEADING = (22, 25.5)
 ABOVE_HEADING = (14, 18)
 TEXT = Block(SMALL_SIZE, first=BELOW_HEADING, end=ABOVE_HEADING)
+# An earlier design prints it in the font of the headings, whose top is nearer to them. The browser also rounds the
+# distance to half a point, so it is 21.94 or 22.44 there, and more in the other font.
+TRACKING = TEXT._replace(first=(21.9, 25.5))
 
 STATUS_INDENT = 1.5
 STATUS_LINE = 16.5
@@ -60,7 +63,7 @@ DESIGN = Design(
     title=TITLE,
     fields=FIELDS,
     text=TEXT,
-    tracking=TEXT,
+    tracking=TRACKING,
     tables=TABLES,
     help_box=HELP,
 )
