@@ -1,0 +1,10 @@
+# The name of the template
+Nav Online
+# A generic label
+Registration Number
+
+# Its font, with the text of the licence
+file 38751245389e1e23f73e6f5384b5cbe7fa972cc4410c5adc9c04b082a0b9561a Apache License 2.0, as it is in the source of the font
+file af0dedb76b8055a8db798fa825afe21cc3d6d2dd02d30535d1991fd1e2ceeb1b Roboto 1.00000 Bold, Apache License 2.0
+file 14c84e6245524ec147b74fbc6ae7ea6d53b432072d556e20a84ed2d5524bbbfb Roboto 1.00000 Italic, Apache License 2.0
+file bc49ef346bfc41c112da8c1bf5780e416250c689ac9ec90c7529b1feda60f394 Roboto 1.00000 Regular, Apache License 2.0

@@ -1,0 +1,38 @@
+{
+  "template": "invoice/nav-online/0001",
+  "currency": "HUF",
+  "settings": {
+    "design": "earlier",
+    "electronic": true
+  },
+  "serviceLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVAAAACcAgMAAABU2xsxAAAACVBMVEX////gexpbKobS6v+WAAADXklEQVR42u2au43cMBBARwQNCI4UuAA6s7tgCS7BpbAUp86uBJbhkAVcsJFB4ATuBbe3K1HDGX7mAhuaZPV9Eh/F0XB3Ac4445+NeehshW/++hF3+tvK36mCRR46g5aHGpjkoQ7ASkMVwJBUVXpKtTTUAAxJVQWlQ1JVcdsiC30b+FoWagDGpKqS0hGpqrxpER5Rg6HKCVpLQs3tc5KEuvcFKwd9bFnkoI93npaDmvvSJAd1j0UrBd1uWKSg2zJCS0HNZnmSgrrtipWB7tcXGei+MtMyULNbm2Sgbr9qJaD5NRYJaF7sagmoyXZPElCX77fj0GN6aZM6Y5jj/KFNqsGg5nBYk1TlMKg7HmjbW7+HYkVAi9RfGAebkumOTle00iap31Coww6tl+owKF5XLe2PvGJnubq59TuoQY+dmlsvWEp+xj06/GjbNEQzaOmml6YhmpFK30awPaXzsxXXTxU9tQAARBzqSicxUicLAJAc98Q2Sb3pCRh05s4qxY+3j78Y1JTbR7eeevhd+TxS6pf3hT9MDmyRer9iOkJnvis4N8fUZ+pOLLd+035VoZSUutmVcqjixwwan7YrPzPYXPN8c5eLGTSS0JUeovf2Z8VEIqGXUuWQNSG0dJQvJeWsCTGDBoJ5LSblqyffq7FR6VwW84CmRqW3uumFrgBck1JF6VbAS71SlcMzCY1NSh3ZicBLvZBTBU/udQ1KH3UT1n4FrNQrWTdhuxWwUleybgJ4oqCpXqmhL1pRoHmybsKGamspqZHke6GgoaKfFsT+SkEj30/Huomb8Ca+nzSfJ6umPJ6um1ho4JROVe+JPTRySpG6iYUmTqmtSekVU3PP1E08NNBKsbqJh0ZaqeUTBQJNpFK0bur5CslzdVMFNBBK8bqpAhoJpRoA2PSDQROhdAWobD/zVacnk3EtNBC59NILjUT6femFJurefCd0LzWjPPdCA1FGXHuhkXqj+U5oorr7uRO6leqhr/1HaKAQT53QSFVmayc0USOobqhSP3H6yolKDTRQvbJ2QmOTv0roeCDQ1Jrpqu7UteWkOmhoyh6V0DjYTyg0DSol/tzihaFhTCkOjWNKcWgaU1r+E5YXh4YhpQVoHFJagKYhpaX4/hHJa4YzzjjjjDPOOOO/i1ethro28HrEkAAAAABJRU5ErkJggg==",
+  "serviceNote": "Example Billing | billing.example.com",
+  "documentNumber": "TK-2023-19",
+  "sellerName": "TANDEM KITE WORKS",
+  "sellerAddress": "Exampleland 00027 Sample City, 27 Example Street",
+  "sellerTaxNumber": "00000027-0-00",
+  "sellerRegistrationNumber": "00002742",
+  "bankAccount": "00000000-00000027-00000000",
+  "sellerStatus": "Workers' cooperative",
+  "customerName": "Harbourside Placeholder Society",
+  "customerAddress": "Exampleland 00350 Demo Harbour, 35 Placeholder Lane, second floor",
+  "customerTaxNumber": "00000350-0-00",
+  "paymentMethod": "bank transfer",
+  "fulfilmentDate": "2023-07-26",
+  "issueDate": "2023-07-13",
+  "dueDate": "2023-08-03",
+  "periodStart": "2023-06-12",
+  "periodEnd": "2023-07-09",
+  "items": [
+    {
+      "description": "Banner towing",
+      "classification": "List K: 51-3",
+      "note": "Along the pier",
+      "quantity": "5.5",
+      "unit": "flights",
+      "unitCost": "17340",
+      "vatCode": "MGN",
+      "vatCodeName": "Margin scheme"
+    }
+  ]
+}

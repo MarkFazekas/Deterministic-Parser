@@ -1,0 +1,346 @@
+{
+  "template": "invoice/nav-online/0001",
+  "currency": "HUF",
+  "serviceLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVAAAACcAgMAAABU2xsxAAAACVBMVEX////gexpbKobS6v+WAAADXklEQVR42u2au43cMBBARwQNCI4UuAA6s7tgCS7BpbAUp86uBJbhkAVcsJFB4ATuBbe3K1HDGX7mAhuaZPV9Eh/F0XB3Ac4445+NeehshW/++hF3+tvK36mCRR46g5aHGpjkoQ7ASkMVwJBUVXpKtTTUAAxJVQWlQ1JVcdsiC30b+FoWagDGpKqS0hGpqrxpER5Rg6HKCVpLQs3tc5KEuvcFKwd9bFnkoI93npaDmvvSJAd1j0UrBd1uWKSg2zJCS0HNZnmSgrrtipWB7tcXGei+MtMyULNbm2Sgbr9qJaD5NRYJaF7sagmoyXZPElCX77fj0GN6aZM6Y5jj/KFNqsGg5nBYk1TlMKg7HmjbW7+HYkVAi9RfGAebkumOTle00iap31Coww6tl+owKF5XLe2PvGJnubq59TuoQY+dmlsvWEp+xj06/GjbNEQzaOmml6YhmpFK30awPaXzsxXXTxU9tQAARBzqSicxUicLAJAc98Q2Sb3pCRh05s4qxY+3j78Y1JTbR7eeevhd+TxS6pf3hT9MDmyRer9iOkJnvis4N8fUZ+pOLLd+035VoZSUutmVcqjixwwan7YrPzPYXPN8c5eLGTSS0JUeovf2Z8VEIqGXUuWQNSG0dJQvJeWsCTGDBoJ5LSblqyffq7FR6VwW84CmRqW3uumFrgBck1JF6VbAS71SlcMzCY1NSh3ZicBLvZBTBU/udQ1KH3UT1n4FrNQrWTdhuxWwUleybgJ4oqCpXqmhL1pRoHmybsKGamspqZHke6GgoaKfFsT+SkEj30/Huomb8Ca+nzSfJ6umPJ6um1ho4JROVe+JPTRySpG6iYUmTqmtSekVU3PP1E08NNBKsbqJh0ZaqeUTBQJNpFK0bur5CslzdVMFNBBK8bqpAhoJpRoA2PSDQROhdAWobD/zVacnk3EtNBC59NILjUT6femFJurefCd0LzWjPPdCA1FGXHuhkXqj+U5oorr7uRO6leqhr/1HaKAQT53QSFVmayc0USOobqhSP3H6yolKDTRQvbJ2QmOTv0roeCDQ1Jrpqu7UteWkOmhoyh6V0DjYTyg0DSol/tzihaFhTCkOjWNKcWgaU1r+E5YXh4YhpQVoHFJagKYhpaX4/hHJa4YzzjjjjDPOOOO/i1ethro28HrEkAAAAABJRU5ErkJggg==",
+  "serviceNote": "Example Billing | billing.example.com",
+  "documentNumber": "TK-2027-93",
+  "sellerName": "TANDEM KITE WORKS",
+  "sellerAddress": "Exampleland 00027 Sample City, 27 Example Street",
+  "sellerTaxNumber": "00000027-0-00",
+  "sellerRegistrationNumber": "00002742",
+  "bankAccount": "00000000-00000027-00000000",
+  "sellerStatus": "Workers' cooperative",
+  "customerName": "Harbourside Placeholder Society",
+  "customerAddress": "Exampleland 00350 Demo Harbour, 35 Placeholder Lane, second floor",
+  "customerTaxNumber": "00000350-0-00",
+  "paymentMethod": "bank transfer",
+  "fulfilmentDate": "2027-08-18",
+  "issueDate": "2027-08-19",
+  "dueDate": "2027-09-07",
+  "items": [
+    {
+      "description": "Diamond kite",
+      "note": "Shelf 1",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "11830",
+      "vatRate": "5"
+    },
+    {
+      "description": "Parafoil",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "7310",
+      "vatRate": "20"
+    },
+    {
+      "description": "Swivel, brass",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "415",
+      "vatRate": "5"
+    },
+    {
+      "description": "Kite line, dyed twice and wound on a wooden reel",
+      "note": "Shelf 4",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "2930",
+      "vatRate": "20"
+    },
+    {
+      "description": "Tail ribbon",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "1765",
+      "vatCode": "MGN",
+      "vatCodeName": "Margin scheme"
+    },
+    {
+      "description": "Diamond kite",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "11830",
+      "vatRate": "20"
+    },
+    {
+      "description": "Parafoil",
+      "note": "Shelf 7",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "7310",
+      "vatRate": "5"
+    },
+    {
+      "description": "Swivel, brass",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "415",
+      "vatRate": "20"
+    },
+    {
+      "description": "Kite line, dyed twice and wound on a wooden reel",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "2930",
+      "vatRate": "5"
+    },
+    {
+      "description": "Tail ribbon",
+      "note": "Shelf 10",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "1765",
+      "vatCode": "MGN",
+      "vatCodeName": "Margin scheme"
+    },
+    {
+      "description": "Diamond kite",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "11830",
+      "vatRate": "5"
+    },
+    {
+      "description": "Parafoil",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "7310",
+      "vatRate": "20"
+    },
+    {
+      "description": "Swivel, brass",
+      "note": "Shelf 13",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "415",
+      "vatRate": "5"
+    },
+    {
+      "description": "Kite line, dyed twice and wound on a wooden reel",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "2930",
+      "vatRate": "20"
+    },
+    {
+      "description": "Tail ribbon",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "1765",
+      "vatCode": "MGN",
+      "vatCodeName": "Margin scheme"
+    },
+    {
+      "description": "Diamond kite",
+      "note": "Shelf 16",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "11830",
+      "vatRate": "20"
+    },
+    {
+      "description": "Parafoil",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "7310",
+      "vatRate": "5"
+    },
+    {
+      "description": "Swivel, brass",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "415",
+      "vatRate": "20"
+    },
+    {
+      "description": "Kite line, dyed twice and wound on a wooden reel",
+      "note": "Shelf 19",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "2930",
+      "vatRate": "5"
+    },
+    {
+      "description": "Tail ribbon",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "1765",
+      "vatCode": "MGN",
+      "vatCodeName": "Margin scheme"
+    },
+    {
+      "description": "Diamond kite",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "11830",
+      "vatRate": "5"
+    },
+    {
+      "description": "Parafoil",
+      "note": "Shelf 22",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "7310",
+      "vatRate": "20"
+    },
+    {
+      "description": "Swivel, brass",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "415",
+      "vatRate": "5"
+    },
+    {
+      "description": "Kite line, dyed twice and wound on a wooden reel",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "2930",
+      "vatRate": "20"
+    },
+    {
+      "description": "Tail ribbon",
+      "note": "Shelf 25",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "1765",
+      "vatCode": "MGN",
+      "vatCodeName": "Margin scheme"
+    },
+    {
+      "description": "Diamond kite",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "11830",
+      "vatRate": "20"
+    },
+    {
+      "description": "Parafoil",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "7310",
+      "vatRate": "5"
+    },
+    {
+      "description": "Swivel, brass",
+      "note": "Shelf 28",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "415",
+      "vatRate": "20"
+    },
+    {
+      "description": "Kite line, dyed twice and wound on a wooden reel",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "2930",
+      "vatRate": "5"
+    },
+    {
+      "description": "Tail ribbon",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "1765",
+      "vatCode": "MGN",
+      "vatCodeName": "Margin scheme"
+    },
+    {
+      "description": "Diamond kite",
+      "note": "Shelf 31",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "11830",
+      "vatRate": "5"
+    },
+    {
+      "description": "Parafoil",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "7310",
+      "vatRate": "20"
+    },
+    {
+      "description": "Swivel, brass",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "415",
+      "vatRate": "5"
+    },
+    {
+      "description": "Kite line, dyed twice and wound on a wooden reel",
+      "note": "Shelf 34",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "2930",
+      "vatRate": "20"
+    },
+    {
+      "description": "Tail ribbon",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "1765",
+      "vatCode": "MGN",
+      "vatCodeName": "Margin scheme"
+    },
+    {
+      "description": "Diamond kite",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "11830",
+      "vatRate": "20"
+    },
+    {
+      "description": "Parafoil",
+      "note": "Shelf 37",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "7310",
+      "vatRate": "5"
+    },
+    {
+      "description": "Swivel, brass",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "415",
+      "vatRate": "20"
+    },
+    {
+      "description": "Kite line, dyed twice and wound on a wooden reel",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "2930",
+      "vatRate": "5"
+    },
+    {
+      "description": "Tail ribbon",
+      "note": "Shelf 40",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "1765",
+      "vatCode": "MGN",
+      "vatCodeName": "Margin scheme"
+    },
+    {
+      "description": "Diamond kite",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "11830",
+      "vatRate": "5"
+    },
+    {
+      "description": "Parafoil",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "7310",
+      "vatRate": "20"
+    },
+    {
+      "description": "Swivel, brass",
+      "note": "Shelf 43",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "415",
+      "vatRate": "5"
+    }
+  ]
+}

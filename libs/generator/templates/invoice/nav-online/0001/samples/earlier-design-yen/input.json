@@ -1,0 +1,26 @@
+{
+  "template": "invoice/nav-online/0001",
+  "currency": "JPY",
+  "settings": {
+    "design": "earlier"
+  },
+  "serviceNote": "Example Billing | billing.example.com",
+  "documentNumber": "TK-2023-22",
+  "sellerName": "TANDEM KITE WORKS",
+  "sellerAddress": "Exampleland 00027 Sample City, 27 Example Street",
+  "sellerTaxNumber": "00000027-0-00",
+  "bankAccount": "00000000-00000027-00000000",
+  "customerName": "Harbourside Placeholder Society",
+  "customerAddress": "Exampleland 00350 Demo Harbour, 35 Placeholder Lane, second floor",
+  "customerTaxNumber": "00000350-0-00",
+  "issueDate": "2023-08-22",
+  "items": [
+    {
+      "description": "Paper kite",
+      "quantity": "12",
+      "unit": "pcs",
+      "unitCost": "735.5",
+      "vatRate": "20"
+    }
+  ]
+}

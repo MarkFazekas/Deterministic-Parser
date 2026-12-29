@@ -1,0 +1,22 @@
+{
+  "template": "invoice/nav-online/0001",
+  "currency": "KWD",
+  "documentNumber": "TK-2027-80",
+  "sellerName": "Casey Example",
+  "sellerAddress": "Exampleland 00027 Sample City\n27 Example Street",
+  "sellerRegistrationNumber": "00002742",
+  "sellerStatus": "Hobby maker",
+  "customerName": "Quinn Placeholder",
+  "customerAddress": "7 Test Springs",
+  "paymentMethod": "cash",
+  "issueDate": "2027-06-11",
+  "items": [
+    {
+      "description": "Kite tail, 6 m",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "3.4755",
+      "vatRate": "20"
+    }
+  ]
+}
