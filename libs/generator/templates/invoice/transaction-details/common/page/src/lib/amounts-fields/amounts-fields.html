@@ -14,6 +14,8 @@
         [field]="form().fee"
         [unit]="currency()"
       />
+      <!-- The fields that only this version has -->
+      <ng-content />
     </div>
     <gen-totals [lines]="lines()" [preliminary]="preliminary()" />
   </div>

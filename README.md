@@ -305,6 +305,8 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 
 `invoice/transaction-details/0002` is the design before that, in Arial and with boxed tables. It has the fields that its originals show, so it has no steps, no payment without `items`, no memo and no settings. A `sellerWebsite` underlines itself and the name of the seller like links, and `helpLink` names the words of `helpNote` that are underlined. [Standard](libs/generator/templates/invoice/transaction-details/0002/samples/standard/input.json) is an example.
 
+`invoice/transaction-details/0003` is the oldest design, with grey bands and dotted lines. Its address is the `shippingAddress`, and it adds `discountName`, `paidTo` and `memo` to the fields; it has no phone number of the seller. `helpLink` names the words of `helpNote` that are printed darker. The only setting is `addressHeading`, which is `bold` or `plain`. [Standard](libs/generator/templates/invoice/transaction-details/0003/samples/standard/input.json) is an example.
+
 ### WooCommerce
 
 `invoice/woocommerce/0001` copies the PDF invoice that web shops on WooCommerce send, on A4. The seller is a field like the buyer, so any shop can use it. An item has a `price` for the whole row; the `quantity` is only printed. The subtotal and the total are the sum of the prices, because the originals have neither a tax nor a discount. Amounts print as in the original, without a separator between the thousands, and forints without decimals. `footerHeading` and `footerText` stand at the bottom of the page. It has no settings. [Standard](libs/generator/templates/invoice/woocommerce/0001/samples/standard/input.json) is an example.

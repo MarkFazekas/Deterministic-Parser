@@ -1,0 +1,328 @@
+/* All lengths are in pt, measured from originals of 2023, which a browser printed: 1 px of the page is 0.75pt. */
+
+@page {
+  size: a4;
+
+  /* Whole pixels, 0.75pt each: with fractions, pages can drift. */
+  margin: 8.25pt 38.25pt 28.5pt 39.75pt;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font:
+    8.625pt/12pt 'Measured Humanist',
+    Arial,
+    Arimo,
+    sans-serif;
+  font-variant-ligatures: none;
+  color: #2c2e2f;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+p,
+dd,
+td {
+  white-space: pre-wrap;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+h2 {
+  font-size: inherit;
+  font-weight: 400;
+  break-after: avoid;
+}
+
+main {
+  width: 516.75pt;
+  padding-bottom: 1.5pt;
+  border: 0.75pt dotted #ccc;
+  border-radius: 3.75pt;
+}
+
+.black {
+  color: #000;
+}
+
+header {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 18pt;
+  align-items: start;
+  padding: 18.15pt 10.5pt 0 15.5pt;
+  border-bottom: 0.75pt dotted #ccc;
+}
+
+h1 {
+  height: 25.35pt;
+  font:
+    400 13.5pt/18pt 'Measured Humanist Title',
+    'Measured Humanist',
+    Arial,
+    Arimo,
+    sans-serif;
+}
+
+header p {
+  padding: 2.35pt 0 6pt;
+  text-align: right;
+}
+
+.divider {
+  margin: 0 4.25pt;
+  color: #b7bcbf;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr max-content;
+  column-gap: 18pt;
+  align-items: start;
+  padding: 5.15pt 0 4.65pt;
+  margin: 0 18pt 0 17.75pt;
+  line-height: 17.25pt;
+  border-bottom: 0.75pt dotted #ccc;
+}
+
+.gross {
+  max-width: 340pt;
+  text-align: right;
+}
+
+.large {
+  font-size: 12.9375pt;
+}
+
+.address,
+.tracking {
+  width: 271.5pt;
+  margin: 0 0 8.6pt 17.75pt;
+}
+
+/* A padding, which stays at the start of a page, where the original keeps the space too. */
+.plain {
+  padding-top: 6.25pt;
+}
+
+.bold {
+  padding-top: 16pt;
+}
+
+.address + .tracking {
+  padding-top: 19.7pt;
+}
+
+.bold h2 {
+  padding-bottom: 15.4pt;
+  margin-bottom: 7.6pt;
+  font-weight: 700;
+  border-bottom: 0.75pt dotted #ccc;
+}
+
+.tracking h2 {
+  margin-bottom: 11.5pt;
+}
+
+.plain h2 {
+  margin-bottom: 2.9pt;
+}
+
+.address p {
+  line-height: 12.375pt;
+}
+
+/* The name of the buyer stands a little apart. */
+.buyer {
+  margin-bottom: 4.1pt;
+}
+
+.status {
+  color: #117f65;
+}
+
+table {
+  table-layout: fixed;
+  border-spacing: 0;
+}
+
+/* Rows move to the next page as a whole; only a row taller than a page is split. */
+tr,
+dd,
+.row dl,
+.help {
+  break-inside: avoid;
+}
+
+.items {
+  width: 496.5pt;
+  margin: 0 0 1.6pt 9.75pt;
+}
+
+/* A band never touches the line above it. */
+.summary + .items,
+.summary + .payment {
+  margin-top: 8.6pt;
+}
+
+.number {
+  width: 99pt;
+}
+
+.description {
+  width: 174pt;
+}
+
+.quantity,
+.price {
+  width: 74.25pt;
+}
+
+/* One cell for the whole band, because a viewer shows light seams between the fills of cells. */
+th {
+  font-weight: 400;
+}
+
+.band {
+  display: grid;
+  grid-template-columns: 1fr 74.25pt 74.25pt 66pt;
+  height: 22.5pt;
+  padding: 0.25pt 9pt 0 8pt;
+  text-align: right;
+  background: #ccc;
+}
+
+.band span:first-child {
+  padding-top: 4.5pt;
+  text-align: left;
+}
+
+.items td {
+  padding: 2.6pt 0 2.8pt 3pt;
+  vertical-align: top;
+  text-align: right;
+}
+
+.items .text {
+  padding-right: 1.5pt;
+  padding-left: 2.25pt;
+  text-align: left;
+}
+
+.items .text:first-child {
+  padding-left: 8pt;
+}
+
+.items tr:first-child td {
+  padding-top: 4.2pt;
+}
+
+.items td:last-child {
+  padding-right: 9pt;
+}
+
+/* The sum stays with the row above it. */
+.items .total {
+  break-before: avoid;
+}
+
+.items .total td {
+  padding-top: 2.4pt;
+  border-top: 0.75pt dotted #ccc;
+}
+
+/* The amounts stay together, as a sum without its parts says little. */
+.payment {
+  margin-bottom: 4.1pt;
+  break-inside: avoid;
+}
+
+.payment h2 {
+  height: 22.5pt;
+  padding: 6.25pt 8pt 0;
+  margin: 0 9pt 2.35pt 9.75pt;
+  background: #ccc;
+}
+
+.payment table {
+  width: 479.5pt;
+  margin-left: 17.75pt;
+  line-height: 13.75pt;
+}
+
+.payment table + table {
+  margin-top: 1.4pt;
+}
+
+.payment table:last-child {
+  margin-top: 5.4pt;
+}
+
+.payment td {
+  width: 94pt;
+  vertical-align: top;
+}
+
+.payment td:first-child {
+  width: 122pt;
+}
+
+.payment td:nth-child(2) {
+  text-align: right;
+}
+
+/* As in the original, where the amount of a discount ends a little earlier than the others. */
+.payment .noted td:nth-child(2) {
+  padding-right: 1.3pt;
+}
+
+.payment td:last-child {
+  width: auto;
+  padding-left: 20.8pt;
+}
+
+.payment .ruled td:not(:last-child) {
+  border-top: 0.75pt dotted #ccc;
+}
+
+.row {
+  padding: 7pt 0 6.5pt;
+  margin: 0 18pt 0 17.75pt;
+  border-top: 0.75pt dotted #ccc;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 158pt 1fr;
+  column-gap: 9.3pt;
+}
+
+dd {
+  grid-column: 2;
+}
+
+dl + dl {
+  margin-top: 4.5pt;
+}
+
+.receiver {
+  font-size: 8.025pt;
+  color: #999;
+}
+
+strong {
+  color: #000;
+}
+
+.help {
+  padding-bottom: 12.5pt;
+}
+
+.help h2 {
+  margin-bottom: 9pt;
+}

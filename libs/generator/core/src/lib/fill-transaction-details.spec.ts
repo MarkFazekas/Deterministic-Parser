@@ -160,3 +160,44 @@ it('prints the older version in the same order, without the parts that only the 
     '.',
   ]);
 });
+
+it('prints the oldest version with its number at the top, and what only it has', () => {
+  const lines = fillLines({
+    template: 'invoice/transaction-details/0003',
+    currency: 'USD',
+    title: 'Payment sent to Brightwater Art School',
+    transactionDate: '2027-03-09',
+    transactionId: '00EXAMPLE00000001',
+    invoiceId: 'WEB-20417',
+    shippingAddress: 'Northfield Test Industries Inc.\n200 Sample Avenue',
+    items: [{ description: 'Course', unitCost: '32', quantity: '2' }],
+    discount: '4',
+    discountName: 'Spring sale',
+    sellerName: 'Brightwater Art School',
+    paidTo: 'pay@example.com',
+    memo: 'Spring course',
+  });
+
+  expect(lines.slice(0, 9)).toStrictEqual([
+    'Transaction details',
+    '09 March 2027',
+    '|',
+    'Transaction ID: 00EXAMPLE00000001',
+    'Payment sent to Brightwater Art School',
+    'Gross amount',
+    '-$60,00 USD',
+    'Shipping address',
+    'Northfield Test Industries Inc.',
+  ]);
+  expect(lines).toContain('(Spring sale)');
+  expect(lines.slice(-8)).toStrictEqual([
+    'Invoice ID',
+    'WEB-20417',
+    'Contact information',
+    'Brightwater Art School',
+    'Payment Sent to',
+    'pay@example.com',
+    'Memo',
+    'Spring course',
+  ]);
+});

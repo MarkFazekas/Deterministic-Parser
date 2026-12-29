@@ -1,0 +1,41 @@
+{
+  "template": "invoice/transaction-details/0003",
+  "currency": "KWD",
+  "providerName": "Example Payment Services of the Northern Lakes",
+  "title": "Payment sent to BrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwater",
+  "transactionDate": "2027-06-23",
+  "transactionTime": "23:59:59",
+  "timeZone": "PDT",
+  "transactionId": "00EXAMPLE0000000000000000000000000000000000000000000000000035",
+  "transactionStatus": "Completed",
+  "transactionType": "Checkout",
+  "shippingAddress": "NorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfield\nAvenueAvenueAvenueAvenueAvenueAvenueAvenueAvenueAvenueAvenueAvenueAvenue\nEXAMPLELAND",
+  "addressStatus": "Confirmed",
+  "trackingNote": "ParcelParcelParcelParcelParcelParcelParcelParcelParcelParcelParcelParcelParcelParcelParcelParcelParcelParcelParcelParcel",
+  "items": [
+    {
+      "productNumber": "NUMBER0000000000000000000000000000000000000000",
+      "description": "Frame NorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfieldNorthfield",
+      "unitCost": "1234567.565",
+      "quantity": "3"
+    },
+    {
+      "description": "Clay",
+      "unitCost": "0.125",
+      "quantity": "3"
+    }
+  ],
+  "invoiceId": "ORDER000000000000000000000000000000000000000000000000000000000000000000000020465",
+  "sellerName": "BrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwaterBrightwater",
+  "receiverStatus": "Non-US - Unverified",
+  "sellerWebsite": "https://example.com/gallerygallerygallerygallerygallerygallerygallerygallerygallerygallerygallerygallery",
+  "sellerEmail": "hellohellohellohellohellohellohellohellohellohellohellohellohellohello@brightwater.example.com",
+  "paidTo": "hellohellohellohellohellohellohellohellohellohellohellohellohellohellohello@brightwater.example.com",
+  "helpNote": "Ask the HelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDesk about this payment.",
+  "helpLink": "HelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDeskHelpDesk",
+  "memo": "MemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemoMemo",
+  "salesTax": "1.005",
+  "discount": "1000.5",
+  "discountName": "DiscountDiscountDiscountDiscountDiscountDiscountDiscountDiscount",
+  "fee": "0.75"
+}

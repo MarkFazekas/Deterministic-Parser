@@ -1,0 +1,35 @@
+{
+  "template": "invoice/transaction-details/0003",
+  "currency": "CHF",
+  "settings": {
+    "addressHeading": "plain"
+  },
+  "providerName": "Example Pay",
+  "title": "Payment sent to Brightwater Art School",
+  "transactionDate": "2027-06-14",
+  "transactionTime": "12:20:31",
+  "timeZone": "PDT",
+  "transactionId": "00EXAMPLE00000033",
+  "transactionStatus": "Completed",
+  "transactionType": "Checkout",
+  "shippingAddress": "Northfield Test Industries Inc.\nTest Springs\n200 Sample Avenue\n00000\nEXAMPLELAND",
+  "addressStatus": "Confirmed",
+  "items": [
+    {
+      "description": "Desk lamp\nWarm light, with a clamp",
+      "unitCost": "72.40",
+      "quantity": "1"
+    }
+  ],
+  "invoiceId": "WEB-20463",
+  "sellerName": "Brightwater Art School",
+  "receiverStatus": "Non-US - Verified",
+  "sellerEmail": "hello@brightwater.example.com",
+  "paidTo": "pay@brightwater.example.com",
+  "helpNote": "Ask the Example Pay Help Desk about this payment, or report a problem with the seller.",
+  "helpLink": "Example Pay Help Desk",
+  "shipping": "6.15",
+  "discount": "9.05",
+  "discountName": "Voucher",
+  "memo": "Collected at the workshop on a weekday"
+}

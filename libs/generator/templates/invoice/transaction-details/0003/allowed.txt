@@ -1,0 +1,12 @@
+# Labels of the page in the order in which they are printed
+at AM PST Transaction ID
+at PM PST Transaction ID
+at AM PDT Transaction ID
+at PM PDT Transaction ID
+Payment Status Completed Payment Type Checkout Gross amount
+Order details Quantity Price Subtotal
+Your Payment
+
+# Its font
+file 24cfb0953b5da3518d429b47ab3ae8808384ea33dcce2fbd319e8977f45b2c75 Measured Humanist Regular, made from Merriweather Sans 2.001, SIL Open Font License
+file 6d9cc9ad7e66da6719cfab64ba49e82e39eef65f3887c905885c773bad6bd843 Measured Humanist Title, made from Merriweather Sans 2.001, SIL Open Font License

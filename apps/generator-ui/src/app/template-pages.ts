@@ -77,6 +77,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-transaction-details-0002-page');
     return library.transactionDetails0002Form;
   },
+  'invoice/transaction-details/0003': async () => {
+    const library = await import('@generator/invoice-transaction-details-0003-page');
+    return library.transactionDetails0003Form;
+  },
   'invoice/woocommerce/0001': async () => {
     const library = await import('@generator/invoice-woocommerce-0001-page');
     return library.woocommerceForm;
