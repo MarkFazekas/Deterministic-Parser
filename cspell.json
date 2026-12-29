@@ -27,6 +27,7 @@
     "begincidrange",
     "begincmap",
     "begincodespacerange",
+    "billzone",
     "capsys",
     "CLDR",
     "cmap",
