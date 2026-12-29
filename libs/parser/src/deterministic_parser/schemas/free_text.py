@@ -84,7 +84,7 @@ def _match_start(labels: Iterable[Label]) -> str:
 
 
 def _match_anywhere(labels: Iterable[Label]) -> str:
-    """Returns a pattern for a label that is no part of a longer word or a web address, as in "@billto.example".
+    """Returns a pattern for a label that is no part of a longer word or a web address.
 
     A digit that touches it does not hide it.
     """

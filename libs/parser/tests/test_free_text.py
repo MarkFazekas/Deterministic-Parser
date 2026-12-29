@@ -87,11 +87,13 @@ def test_unknown_label_is_read_with_a_warning(library: SchemaLibrary, line: str)
         "Total Tools Ltd",
         "The total 5",
         "#5 Lane",
+        # spell-checker:disable -- a longer word and web addresses that have a label in them
         "Akiln days",
         "(mailto:sam@maple.example)",
         "sam@kilnday.example",
         "www.kilnday.example",
         "https://kilnday.example",
+        # spell-checker:enable
     ],
 )
 def test_usual_line_causes_no_warning(library: SchemaLibrary, line: str) -> None:
