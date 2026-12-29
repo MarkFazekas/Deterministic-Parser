@@ -1,0 +1,44 @@
+{
+  "template": "invoice/linkedin/0001",
+  "currency": "EUR",
+  "sellerName": "Brightwater Networks Ltd.",
+  "sellerAddress": "14 Example Street, Sample City, Sampleland",
+  "sellerTaxId": "EX000000014",
+  "effectiveDate": "2027-02-16",
+  "transactionId": "P0000020423",
+  "invoiceNumber": "700000020423",
+  "customerEmail": "casey.example.accounts@example.com",
+  "transactionDate": "2027-02-19",
+  "billingFrequency": "Monthly",
+  "paymentMethod": "VISA ****0000",
+  "customerName": "Casey Example",
+  "customerLocation": "00200, Exampleland",
+  "customerTaxId": "EX000000200",
+  "customerDetails": "Northfield Test Industries Inc. 200 Sample Avenue 00200 Test Springs EX000000200",
+  "items": [
+    {
+      "description": "Premium Plan\nFrom February 16, 2027 to March 16, 2027",
+      "unitCost": "56",
+      "quantity": "1"
+    },
+    {
+      "description": "Extra seats for team 01",
+      "unitCost": "9.50",
+      "quantity": "2"
+    },
+    {
+      "description": "Extra seats for team 02",
+      "unitCost": "10.50",
+      "quantity": "3"
+    },
+    {
+      "description": "Extra seats for team 03",
+      "unitCost": "11.50",
+      "quantity": "1"
+    }
+  ],
+  "discountDescription": "Promotion (30% off for 3 months)",
+  "discount": "35.40",
+  "renewalPrice": "118.00",
+  "offerEndDate": "2027-05-16"
+}

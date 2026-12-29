@@ -1,0 +1,29 @@
+{
+  "template": "invoice/linkedin/0001",
+  "currency": "EUR",
+  "sellerName": "Brightwater Networks Ltd.",
+  "sellerAddress": "14 Example Street, Sample City, Sampleland",
+  "sellerTaxId": "EX000000014",
+  "effectiveDate": "2027-03-09",
+  "transactionId": "P0000020417",
+  "invoiceNumber": "700000020417",
+  "customerEmail": "casey.example.accounts@example.com",
+  "transactionDate": "2027-03-12",
+  "billingFrequency": "Monthly",
+  "paymentMethod": "VISA ****0000",
+  "customerName": "Casey Example",
+  "customerLocation": "00200, Exampleland",
+  "customerTaxId": "EX000000200",
+  "customerDetails": "Northfield Test Industries Inc. 200 Sample Avenue 00200 Test Springs EX000000200",
+  "items": [
+    {
+      "description": "Premium Plan\nFrom March 9, 2027 to April 9, 2027",
+      "unitCost": "64",
+      "quantity": "1"
+    }
+  ],
+  "discountDescription": "Promotion (20% off for 3 months)",
+  "discount": "12.80",
+  "renewalPrice": "64",
+  "offerEndDate": "2027-06-09"
+}

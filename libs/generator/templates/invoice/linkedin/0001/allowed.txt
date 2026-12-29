@@ -1,0 +1,22 @@
+# The name of the issuing company and the fixed texts of its invoice, also in the order in which they are printed
+LinkedIn
+linkedin
+Page of Tax Invoice from
+Effective Date Transaction ID P Invoice Number Purchaser Email
+Amount EUR Transaction Date Billing Frequency Monthly Payment Method
+Amount USD Transaction Date Billing Frequency
+Billed To
+Customer Tax ID VAT EX
+Summary Item Description Rate Quantity Price Premium Plan
+Promotion off for months
+Subtotal VAT Total Payment Balance
+Subtotal EUR VAT EUR Total EUR Payment EUR Balance EUR
+Subtotal USD VAT USD Total USD Payment USD Balance USD
+When your offer ends on
+you‘ll pay EUR plus applicable taxes each month until you cancel. Cancel anytime by clicking the "me" icon on the homepage → click Settings & Privacy → select Manage Premium Account → go to Admin Center → select your subscription → Cancel. See here for detailed instructions on how to cancel. Prices are subject to change. You may be required to account for VAT under the reverse charge procedure according to the local VAT rules in your country. Have questions or need help? Please visit our Help Center
+Prices are subject to change. Have questions or need help?
+
+# Its font
+file 26ccc49eb3542ff5398ab0478dc9e99f9161d0b3ac36cf21595ce41d7d01d422 Measured Geometric Bold, made from Jost 3.710, SIL Open Font License
+file dbba67dc3b29ad78bb9750c807c05ddde3000d10b636271be3fc169a6d06606d Measured Geometric Regular, made from Jost 3.710, SIL Open Font License
+file 507936f7849e040773202398392c4f9a55f8819537be83ee069ac426c6647aea Measured Geometric Semibold, made from Jost 3.710, SIL Open Font License

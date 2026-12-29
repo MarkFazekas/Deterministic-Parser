@@ -1,0 +1,40 @@
+{
+  "template": "invoice/linkedin/0001",
+  "currency": "CHF",
+  "sellerName": "Seller0001Seller0002Seller0003Seller0004Seller0005Seller0006Seller0007Seller0008Seller0009Seller0010Seller0011Seller0012Seller0013Seller0014",
+  "sellerAddress": "Street0001Street0002Street0003Street0004Street0005Street0006Street0007Street0008Street0009Street0010Street0011Street0012Street0013Street0014Street0015Street0016Street0017Street0018Street0019Street0020Street0021Street0022Street0023Street0024",
+  "sellerTaxId": "Tax0001Tax0002Tax0003Tax0004Tax0005Tax0006Tax0007Tax0008Tax0009Tax0010Tax0011Tax0012Tax0013Tax0014Tax0015Tax0016Tax0017Tax0018Tax0019Tax0020Tax0021Tax0022Tax0023Tax0024Tax0025Tax0026Tax0027Tax0028Tax0029Tax0030",
+  "effectiveDate": "2027-10-30",
+  "transactionId": "Payment0001Payment0002Payment0003Payment0004Payment0005Payment0006Payment0007Payment0008Payment0009Payment0010Payment0011Payment0012",
+  "invoiceNumber": "Serial0001Serial0002Serial0003Serial0004Serial0005Serial0006Serial0007Serial0008Serial0009Serial0010Serial0011Serial0012",
+  "customerEmail": "department0001department0002department0003department0004department0005department0006department0007department0008@example.com",
+  "transactionDate": "2027-10-31",
+  "billingFrequency": "Period0001Period0002Period0003Period0004Period0005Period0006Period0007Period0008",
+  "paymentMethod": "Card0001Card0002Card0003Card0004Card0005Card0006Card0007Card0008Card0009Card0010Card0011Card0012",
+  "customerName": "Customer0001Customer0002Customer0003Customer0004Customer0005Customer0006Customer0007Customer0008Customer0009Customer0010",
+  "customerLocation": "Country0001Country0002Country0003Country0004Country0005Country0006Country0007Country0008Country0009Country0010",
+  "customerTaxId": "Number0001Number0002Number0003Number0004Number0005Number0006Number0007Number0008Number0009Number0010",
+  "customerDetails": "Company0001Company0002Company0003Company0004Company0005Company0006Company0007Company0008Company0009Company0010Company0011Company0012Company0013Company0014Company0015Company0016Company0017Company0018Company0019Company0020Company0021Company0022Company0023Company0024Company0025Company0026Company0027Company0028Company0029Company0030",
+  "items": [
+    {
+      "description": "https://shop.example.com/product0001product0002product0003product0004product0005product0006product0007product0008product0009product0010product0011product0012product0013product0014product0015product0016product0017product0018product0019product0020product0021product0022product0023product0024product0025product0026product0027product0028product0029product0030",
+      "unitCost": "95",
+      "quantity": "7.5"
+    },
+    {
+      "description": "Item taller than a page\nPart 01: lesson\nPart 02: lesson\nPart 03: lesson\nPart 04: lesson\nPart 05: lesson\nPart 06: lesson\nPart 07: lesson\nPart 08: lesson\nPart 09: lesson\nPart 10: lesson\nPart 11: lesson\nPart 12: lesson\nPart 13: lesson\nPart 14: lesson\nPart 15: lesson\nPart 16: lesson\nPart 17: lesson\nPart 18: lesson\nPart 19: lesson\nPart 20: lesson\nPart 21: lesson\nPart 22: lesson\nPart 23: lesson\nPart 24: lesson\nPart 25: lesson\nPart 26: lesson\nPart 27: lesson\nPart 28: lesson\nPart 29: lesson\nPart 30: lesson\nPart 31: lesson\nPart 32: lesson\nPart 33: lesson\nPart 34: lesson\nPart 35: lesson\nPart 36: lesson\nPart 37: lesson\nPart 38: lesson\nPart 39: lesson\nPart 40: lesson",
+      "unitCost": "12.5",
+      "quantity": "4"
+    },
+    {
+      "description": "Largest numbers",
+      "unitCost": "888888888888.888888",
+      "quantity": "900000000.000001"
+    }
+  ],
+  "discountDescription": "Promotion0001Promotion0002Promotion0003Promotion0004Promotion0005Promotion0006Promotion0007Promotion0008Promotion0009Promotion0010Promotion0011Promotion0012Promotion0013Promotion0014Promotion0015Promotion0016Promotion0017Promotion0018Promotion0019Promotion0020",
+  "discount": "888888888888.88",
+  "taxRate": "999.999999",
+  "renewalPrice": "888888888888.88",
+  "offerEndDate": "2027-12-31"
+}

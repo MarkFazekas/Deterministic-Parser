@@ -1,0 +1,144 @@
+{
+  "template": "invoice/linkedin/0001",
+  "currency": "EUR",
+  "sellerName": "Brightwater Networks Ltd.",
+  "sellerAddress": "14 Example Street, Sample City, Sampleland",
+  "sellerTaxId": "EX000000014",
+  "effectiveDate": "2027-07-14",
+  "transactionId": "P0000020422",
+  "invoiceNumber": "700000020422",
+  "customerEmail": "casey.example.accounts@example.com",
+  "transactionDate": "2027-07-15",
+  "billingFrequency": "Monthly",
+  "paymentMethod": "VISA ****0000",
+  "customerName": "Casey Example",
+  "customerLocation": "00200, Exampleland",
+  "customerTaxId": "EX000000200",
+  "customerDetails": "Northfield Test Industries Inc. 200 Sample Avenue 00200 Test Springs EX000000200",
+  "items": [
+    {
+      "description": "Learning Plan 01\nFrom July 14, 2027 to August 14, 2027",
+      "unitCost": "12.25",
+      "quantity": "2"
+    },
+    {
+      "description": "Learning Plan 02\nFrom July 14, 2027 to August 14, 2027",
+      "unitCost": "13.25",
+      "quantity": "3"
+    },
+    {
+      "description": "Extra seats for team 03",
+      "unitCost": "14.25",
+      "quantity": "4"
+    },
+    {
+      "description": "Learning Plan 04\nFrom July 14, 2027 to August 14, 2027",
+      "unitCost": "15.25",
+      "quantity": "1"
+    },
+    {
+      "description": "Learning Plan 05\nFrom July 14, 2027 to August 14, 2027",
+      "unitCost": "16.25",
+      "quantity": "2"
+    },
+    {
+      "description": "Extra seats for team 06",
+      "unitCost": "17.25",
+      "quantity": "3"
+    },
+    {
+      "description": "Learning Plan 07\nFrom July 14, 2027 to August 14, 2027",
+      "unitCost": "18.25",
+      "quantity": "4"
+    },
+    {
+      "description": "Learning Plan 08\nFrom July 14, 2027 to August 14, 2027",
+      "unitCost": "19.25",
+      "quantity": "1"
+    },
+    {
+      "description": "Extra seats for team 09",
+      "unitCost": "20.25",
+      "quantity": "2"
+    },
+    {
+      "description": "Learning Plan 10\nFrom July 14, 2027 to August 14, 2027",
+      "unitCost": "21.25",
+      "quantity": "3"
+    },
+    {
+      "description": "Learning Plan 11\nFrom July 14, 2027 to August 14, 2027",
+      "unitCost": "22.25",
+      "quantity": "4"
+    },
+    {
+      "description": "Extra seats for team 12",
+      "unitCost": "23.25",
+      "quantity": "1"
+    },
+    {
+      "description": "Learning Plan 13\nFrom July 14, 2027 to August 14, 2027",
+      "unitCost": "24.25",
+      "quantity": "2"
+    },
+    {
+      "description": "Learning Plan 14\nFrom July 14, 2027 to August 14, 2027",
+      "unitCost": "25.25",
+      "quantity": "3"
+    },
+    {
+      "description": "Extra seats for team 15",
+      "unitCost": "26.25",
+      "quantity": "4"
+    },
+    {
+      "description": "Learning Plan 16\nFrom July 14, 2027 to August 14, 2027",
+      "unitCost": "27.25",
+      "quantity": "1"
+    },
+    {
+      "description": "Learning Plan 17\nFrom July 14, 2027 to August 14, 2027",
+      "unitCost": "28.25",
+      "quantity": "2"
+    },
+    {
+      "description": "Extra seats for team 18",
+      "unitCost": "29.25",
+      "quantity": "3"
+    },
+    {
+      "description": "Learning Plan 19\nFrom July 14, 2027 to August 14, 2027",
+      "unitCost": "30.25",
+      "quantity": "4"
+    },
+    {
+      "description": "Learning Plan 20\nFrom July 14, 2027 to August 14, 2027",
+      "unitCost": "31.25",
+      "quantity": "1"
+    },
+    {
+      "description": "Extra seats for team 21",
+      "unitCost": "32.25",
+      "quantity": "2"
+    },
+    {
+      "description": "Learning Plan 22\nFrom July 14, 2027 to August 14, 2027",
+      "unitCost": "33.25",
+      "quantity": "3"
+    },
+    {
+      "description": "Learning Plan 23\nFrom July 14, 2027 to August 14, 2027",
+      "unitCost": "34.25",
+      "quantity": "4"
+    },
+    {
+      "description": "Extra seats for team 24",
+      "unitCost": "35.25",
+      "quantity": "1"
+    }
+  ],
+  "discountDescription": "Promotion (10% off for 2 months)",
+  "discount": "142.60",
+  "renewalPrice": "1426",
+  "offerEndDate": "2027-09-14"
+}

@@ -1,0 +1,29 @@
+{
+  "template": "invoice/linkedin/0001",
+  "currency": "KWD",
+  "sellerName": "Brightwater Professional Networks and Learning Services Holding Company Limited",
+  "sellerAddress": "Building B, Floor 12, 14 Example Street, Northern Quarter, Sample City, 00014, Sampleland",
+  "sellerTaxId": "EX000000014",
+  "effectiveDate": "2027-08-02",
+  "transactionId": "P0000020421",
+  "invoiceNumber": "700000020421",
+  "customerEmail": "alexandra.featherstone.accounts.payable@northfield.example.com",
+  "transactionDate": "2027-08-04",
+  "billingFrequency": "Monthly",
+  "paymentMethod": "AMEX ****0000",
+  "customerName": "Alexandra Featherstone-Example of Test Springs",
+  "customerLocation": "00200, Federated Islands of Exampleland",
+  "customerTaxId": "EX000000200",
+  "customerDetails": "Northfield Test Industries and Sample Trading Company Inc. Accounts Payable Department, Building C, 200 Sample Avenue 00200 Test Springs, Federated Islands of Exampleland EX000000200",
+  "items": [
+    {
+      "description": "Premium Plan for Recruiters with Unlimited Search, Messages and Learning Courses\nFrom August 2, 2027 to September 2, 2027",
+      "unitCost": "21.375",
+      "quantity": "12"
+    }
+  ],
+  "discountDescription": "Promotion for new teams (25% off for the first 4 months, then the regular price)",
+  "discount": "64.125",
+  "renewalPrice": "256.5",
+  "offerEndDate": "2027-12-02"
+}
