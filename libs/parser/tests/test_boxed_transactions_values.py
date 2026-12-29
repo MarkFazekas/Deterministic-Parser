@@ -116,10 +116,10 @@ def test_fee_keeps_its_sign() -> None:
 def test_rows_that_do_not_add_up_are_a_warning() -> None:
     warnings = list_warnings(vary_row("Sales Tax", "-$3,20 USD"))
 
-    assert warnings == ["The rows of the details do not add up to the gross amount."]
+    assert warnings == ["The gross amount at the top is -55.10, but the rows of the details add up to -55.20."]
 
 
 def test_item_that_is_not_its_product_is_a_warning() -> None:
     warnings = list_warnings(vary_item(2, "3"))
 
-    assert warnings == ["The subtotal of item 1 is not its price times its quantity."]
+    assert warnings == ["The price of item 1 times its quantity is 63.90, but its subtotal is 42.60."]

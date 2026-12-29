@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     from deterministic_parser.schemas.invoice.shift_network.v0001.frame import Frame
     from deterministic_parser.schemas.invoice.shift_network.v0001.labels import Labels
     from deterministic_parser.schemas.invoice.shift_network.v0001.sections import Section
-    from deterministic_parser.schemas.sums import ItemAmounts
+    from deterministic_parser.schemas.sums import ItemAmounts, Mismatch
 
 
 class Tables(NamedTuple):
@@ -30,7 +30,7 @@ class Tables(NamedTuple):
     totals: Totals
 
     @property
-    def mistakes(self) -> list[str]:
+    def mistakes(self) -> list[Mismatch]:
         """What does not add up."""
         paid = payments.add_up(self.payments)
         due = payments.add_up(self.dues)

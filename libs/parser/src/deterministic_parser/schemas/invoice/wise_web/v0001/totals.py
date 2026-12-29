@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 
     from deterministic_parser.schema import Document, Text
     from deterministic_parser.schemas.invoice.wise_web.v0001.table import Table
-    from deterministic_parser.schemas.sums import ItemAmounts
+    from deterministic_parser.schemas.sums import ItemAmounts, Mismatch
 
 TOTAL = Label("total", "INVOICE TOTAL")
 TAX_RATE = "tax_rate"
@@ -37,6 +37,7 @@ ROWS: Mapping[str, Label] = MappingProxyType(
     }
 )
 ORDER = tuple(ROWS)
+REQUIRED = ROWS.keys() - {"discount"}
 MONEY_ROWS = ("subtotal", "discount", "tax", "shipping")
 TOTAL_LABELS = (*ROWS.values(), TOTAL)
 # Amounts with these signs can be whole numbers too.
@@ -165,10 +166,29 @@ def read_totals(
             _read_number(document, name, row.amount, row.number)
     mistakes = list(sums.find_mistakes(amounts))
     # An unknown label can also be that of another amount, such as a deposit.
-    if not mistakes or TOTAL.is_known(total.label.text):
+    has_total = not mistakes or TOTAL.is_known(total.label.text)
+    if has_total:
         _read_total(document, total)
-    for mistake in (*sums.find_item_mistakes(), *mistakes):
-        document.warn("amounts_do_not_add_up", mistake)
+    are_read = has_total and _are_read(closing, total, amounts)
+    _warn(document, sums, mistakes, are_read=are_read)
+
+
+def _warn(document: Document, sums: Sums, mistakes: Iterable[Mismatch], *, are_read: bool) -> None:
+    for item_mistake in sums.find_item_mistakes():
+        document.warn(*item_mistake)
+    # An amount that is not read is no zero, so nothing is said about the sums then.
+    if are_read and sums.are_items_read:
+        for mistake in mistakes:
+            document.warn(*mistake)
+
+
+def _are_read(closing: Closing, total: Total, amounts: Mapping[str, Decimal]) -> bool:
+    """Tells whether all rows above the total are read, and none is missing but the discount."""
+    sides = map(closing.take_right_side, closing.lines[: total.line_count])
+    # The label of the total is one of them.
+    *printed, _ = filter(None, sides)
+    is_missing = REQUIRED - amounts.keys()
+    return len(printed) == len(amounts) and not is_missing
 
 
 def _find_rows(closing: Closing, total: Total) -> list[Row]:

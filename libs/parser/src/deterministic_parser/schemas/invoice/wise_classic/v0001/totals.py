@@ -9,13 +9,13 @@ from deterministic_parser.schemas.money import parse_percentage
 from deterministic_parser.schemas.sums import Sums
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping, Sequence
+    from collections.abc import Iterable, Mapping, Sequence
     from decimal import Decimal
 
     from deterministic_parser.schema import Document, Text
     from deterministic_parser.schemas.invoice.wise_classic.v0001.amounts import Style
     from deterministic_parser.schemas.invoice.wise_classic.v0001.rows import Closing, Total
-    from deterministic_parser.schemas.sums import ItemAmounts
+    from deterministic_parser.schemas.sums import ItemAmounts, Mismatch
 
 DISCOUNT = "discount"
 TAX_RATE = "tax_rate"
@@ -28,6 +28,7 @@ ROWS: Mapping[str, Label] = MappingProxyType(
         "tax": Label("tax", "TAX"),
     }
 )
+REQUIRED = ROWS.keys() - {DISCOUNT}
 TOTAL = Label("total", "INVOICE TOTAL")
 TOTAL_LABELS = (*ROWS.values(), TOTAL)
 
@@ -44,18 +45,34 @@ def read_totals(
     names = _guess_names(closing) if is_foreign else _find_names(closing)
     amounts = _understand(closing, names)
     sums = Sums(items, total.money.amount, closing.style.decimals)
-    mistakes = [*sums.find_item_mistakes(), *sums.find_mistakes(amounts)]
-    is_certain = not mistakes and len(amounts) == len(closing.rows)
+    mistakes = list(sums.find_mistakes(amounts))
+    are_sums_right = not mistakes and not any(sums.find_item_mistakes())
+    is_certain = are_sums_right and len(amounts) == len(closing.rows)
     # Without known labels, only the sum says for certain what the amounts are.
     if is_foreign and not is_certain:
         return
     _read_rows(document, closing, names, amounts)
     # The same holds for a total in two lines.
     has_label = is_foreign or TOTAL.is_known(total.label.text)
-    if has_label and (is_certain or len(total.lines) == 1):
+    has_total = has_label and (is_certain or len(total.lines) == 1)
+    if has_total:
         _read_total(document, total)
-    for mistake in mistakes:
-        document.warn("amounts_do_not_add_up", mistake)
+    _warn(document, sums, mistakes, are_read=has_total and _are_read(closing, amounts))
+
+
+def _warn(document: Document, sums: Sums, mistakes: Iterable[Mismatch], *, are_read: bool) -> None:
+    for item_mistake in sums.find_item_mistakes():
+        document.warn(*item_mistake)
+    # An amount that is not read is no zero, so nothing is said about the sums then.
+    if are_read and sums.are_items_read:
+        for mistake in mistakes:
+            document.warn(*mistake)
+
+
+def _are_read(closing: Closing, amounts: Mapping[str, Decimal]) -> bool:
+    """Tells whether all rows are read, and none is missing but the discount."""
+    is_missing = REQUIRED - amounts.keys()
+    return len(amounts) == len(closing.rows) and not is_missing
 
 
 def _find_names(closing: Closing) -> list[str]:

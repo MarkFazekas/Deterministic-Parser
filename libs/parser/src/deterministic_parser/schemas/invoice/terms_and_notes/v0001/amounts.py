@@ -6,12 +6,12 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.currencies import CODES, can_stand_for, list_possible_decimals
 from deterministic_parser.schemas.money import SIGN
-from deterministic_parser.schemas.sums import ZERO, Sums, count_decimals
+from deterministic_parser.schemas.sums import ZERO, Sums, compare, count_decimals
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping, Sequence
 
-    from deterministic_parser.schemas.sums import ItemAmounts
+    from deterministic_parser.schemas.sums import ItemAmounts, Mismatch
 
     Amounts = Mapping[str, Decimal]
 
@@ -79,12 +79,12 @@ def find_currency(code: str | None, amount: str) -> Currency | None:
     return Currency(code, printed, len(fraction))
 
 
-def find_mistakes(items: Sequence[ItemAmounts], amounts: Amounts, decimals: int) -> Iterator[str]:
+def find_mistakes(items: Sequence[ItemAmounts], amounts: Amounts, decimals: int) -> Iterator[Mismatch]:
     """Describes what does not add up. Each receipt has a total, a paid amount or both."""
     paid = amounts.get("amount_paid", ZERO)
     total = amounts.get("total", paid)
     sums = Sums(items, total, decimals)
     yield from sums.find_item_mistakes()
     yield from sums.find_mistakes(amounts)
-    if amounts.get("amount_paid", total) != total:
-        yield "The paid amount is not the total."
+    amount_paid = amounts.get("amount_paid", total)
+    yield from compare(("The total is", total), ("the paid amount is", amount_paid), decimals)

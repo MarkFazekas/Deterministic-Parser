@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from deterministic_parser.schemas.invoice.elopage.v0001.check import Header
     from deterministic_parser.schemas.invoice.elopage.v0001.footer import Page
     from deterministic_parser.schemas.invoice.elopage.v0001.frame import Frame
+    from deterministic_parser.schemas.sums import Mismatch
 
 
 class Parts(NamedTuple):
@@ -31,7 +32,7 @@ class Parts(NamedTuple):
     # What stands at the known labels of that page.
     confirmed: Mapping[str, str]
     # What does not add up, or nothing if not all amounts are understood.
-    mistakes: Sequence[str] | None
+    mistakes: Sequence[Mismatch] | None
     # None of the labels is known, and the amounts agree. Then the places say for certain what the labels are.
     is_foreign: bool
 

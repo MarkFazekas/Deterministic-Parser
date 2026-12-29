@@ -4,11 +4,16 @@ from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.currencies import count_usual_decimals
 from deterministic_parser.schemas.money import parse_money
-from deterministic_parser.schemas.sums import HALF, PERCENT, ZERO, count_decimals
+from deterministic_parser.schemas.sums import HALF, PERCENT, ZERO, compare, count_decimals, describe_mismatch
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
     from decimal import Decimal
+
+    from deterministic_parser.schemas.sums import Mismatch
+
+# Only the discount can be missing.
+REQUIRED = frozenset(("price", "subtotal", "tax", "total"))
 
 
 def parse_amount(text: str, symbol: str, currency: str) -> Decimal | None:
@@ -32,18 +37,27 @@ def parse_discount(text: str, symbol: str, currency: str) -> Decimal | None:
     return None if amount is None else -amount
 
 
-def find_mistakes(numbers: Mapping[str, Decimal | None]) -> Iterator[str]:
-    """Describes what does not add up. A missing row counts as zero."""
-    subtotal = numbers.get("subtotal") or ZERO
-    tax = numbers.get("tax") or ZERO
-    price = numbers.get("price") or ZERO
-    if price + (numbers.get("discount") or ZERO) != subtotal:
-        yield "The price and the discount do not add up to the subtotal."
-    if subtotal + tax != numbers.get("total"):
-        yield "The subtotal and the tax do not add up to the total."
+def find_mistakes(numbers: Mapping[str, Decimal | None]) -> Iterator[Mismatch]:
+    """Describes what does not add up. An amount that is not read is no zero, so nothing is said about the sums then."""
+    pairs = numbers.items()
+    clear = {name: number for name, number in pairs if number is not None}
+    unread = numbers.keys() - clear.keys()
+    if unread <= {"tax_rate"} and clear.keys() >= REQUIRED:
+        yield from _check_sums(clear)
+
+
+def _check_sums(numbers: Mapping[str, Decimal]) -> Iterator[Mismatch]:
+    subtotal, total = numbers["subtotal"], numbers["total"]
+    tax = numbers["tax"]
+    reduced = numbers["price"] + numbers.get("discount", ZERO)
+    # Each amount has all decimals of the currency or none.
+    decimals = max(map(count_decimals, (reduced, subtotal, tax, total)))
+    yield from compare(("The price and the discount add up to", reduced), ("the subtotal is", subtotal), decimals)
+    yield from compare(("The subtotal and the tax add up to", subtotal + tax), ("the total is", total), decimals)
     rate = numbers.get("tax_rate")
     if rate is not None and not _agrees(tax, subtotal, rate):
-        yield "The tax is not the tax rate of the subtotal."
+        exact = ("The tax rate of the subtotal gives", subtotal * rate * PERCENT)
+        yield describe_mismatch(exact, ("the tax is", tax), decimals)
 
 
 def _agrees(tax: Decimal, subtotal: Decimal, rate: Decimal) -> bool:

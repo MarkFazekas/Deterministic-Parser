@@ -27,7 +27,7 @@ def read_table(document: Document, finder: RowFinder, currency: Currency, amount
     if not are_read or len(amounts) != AMOUNT_COUNT:
         return
     for mistake in find_mistakes(items, amounts, currency.decimals):
-        document.warn("amounts_do_not_add_up", mistake)
+        document.warn(*mistake)
 
 
 def _read_rows(document: Document, rows: Sequence[Row], currency: Currency) -> list[ItemAmounts]:

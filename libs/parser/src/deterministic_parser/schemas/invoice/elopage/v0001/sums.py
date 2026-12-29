@@ -12,6 +12,7 @@ from deterministic_parser.schemas.invoice.elopage.v0001.amounts import (
 )
 from deterministic_parser.schemas.invoice.elopage.v0001.table import AMOUNT, GROSS_PRICE, NET_PRICE, QUANTITY, VAT_RATE
 from deterministic_parser.schemas.invoice.elopage.v0001.totals import NET, RATE, VAT
+from deterministic_parser.schemas.sums import HALF, PERCENT, ZERO, compare, describe_mismatch
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
@@ -20,10 +21,7 @@ if TYPE_CHECKING:
     from deterministic_parser.schemas.invoice.elopage.v0001.rows import Cells
     from deterministic_parser.schemas.invoice.elopage.v0001.table import Row
     from deterministic_parser.schemas.invoice.elopage.v0001.totals import Totals
-
-ZERO = Decimal(0)
-HALF = Decimal("0.5")
-PERCENT = Decimal("0.01")
+    from deterministic_parser.schemas.sums import Mismatch
 
 
 class NotUnderstoodError(ValueError):
@@ -39,19 +37,22 @@ class RowAmounts(NamedTuple):
     gross: Decimal
     amount: Decimal
 
-    def find_mistakes(self, half: Decimal) -> Iterator[str]:
-        """Describes what does not agree. `half` is half of the smallest amount of the currency."""
+    def find_mistakes(self, number: int, decimals: int) -> Iterator[Mismatch]:
+        """Describes what does not agree in the row with this number."""
+        half = HALF.scaleb(-decimals)
         exact = self.net.amount * self.factor
         # The net price may be rounded too, at its last decimal.
         last_digit = Decimal(1).scaleb(-self.net.decimals)
         doubt = last_digit * HALF * self.factor
         if abs(exact - self.gross) > half + doubt:
-            yield "The gross price of row {number} is not its net price with the VAT."
+            with_vat = (f"The net price of row {number} with the VAT is", exact)
+            yield describe_mismatch(with_vat, ("its gross price is", self.gross), decimals)
         from_gross = abs(self.gross * self.quantity - self.amount)
         from_net = abs(exact * self.quantity - self.amount)
         largest = half + doubt * abs(self.quantity)
         if from_gross > half and from_net > largest:
-            yield "The amount of row {number} is not its gross price times its quantity."
+            product = (f"The gross price of row {number} times its quantity is", self.gross * self.quantity)
+            yield describe_mismatch(product, ("its amount is", self.amount), decimals)
 
 
 class RateAmounts(NamedTuple):
@@ -71,7 +72,7 @@ class Sums(NamedTuple):
     total: Money
 
 
-def find_mistakes(rows: Sequence[Row], totals: Totals) -> list[str] | None:
+def find_mistakes(rows: Sequence[Row], totals: Totals) -> list[Mismatch] | None:
     """Describes what does not agree, or returns nothing if an amount is missing or not understood."""
     if not totals.sums:
         return None
@@ -87,30 +88,34 @@ def find_mistakes(rows: Sequence[Row], totals: Totals) -> list[str] | None:
     return [*_check_rows(sums), *_check_totals(sums)]
 
 
-def _check_rows(sums: Sums) -> Iterator[str]:
-    half = _get_unit(sums) * HALF
+def _check_rows(sums: Sums) -> Iterator[Mismatch]:
     for number, row in enumerate(sums.rows, start=1):
-        for mistake in row.find_mistakes(half):
-            yield mistake.format(number=number)
+        yield from row.find_mistakes(number, sums.total.unit)
 
 
-def _check_totals(sums: Sums) -> Iterator[str]:
-    total = sums.total.amount
-    if sum((row.amount for row in sums.rows), ZERO) != total:
-        yield "The rows do not add up to the total."
-    if sums.both.net + sums.both.vat != total:
-        yield "The net sum and the VAT do not add up to the total."
+def _check_totals(sums: Sums) -> Iterator[Mismatch]:
+    decimals = sums.total.unit
+    total = ("the total is", sums.total.amount)
+    rows = ("The rows add up to", sum((row.amount for row in sums.rows), ZERO))
+    yield from compare(rows, total, decimals)
+    with_vat = sums.both.net + sums.both.vat
+    yield from compare(("The net sum and the VAT add up to", with_vat), total, decimals)
     net_sum = sum((row.net for row in sums.rates), ZERO)
-    vat_sum = sum((row.vat for row in sums.rates), ZERO)
-    if net_sum != sums.both.net:
-        yield "The net sums of the VAT rates do not add up to their total."
-    if vat_sum != sums.both.vat:
-        yield "The VAT of the VAT rates does not add up to its total."
+    net = ("The net sums of the VAT rates add up to", net_sum)
+    yield from compare(net, ("their total is", sums.both.net), decimals)
+    vat = ("The VAT of the VAT rates adds up to", sum((row.vat for row in sums.rates), ZERO))
+    yield from compare(vat, ("its total is", sums.both.vat), decimals)
+    yield from _check_rates(sums)
+
+
+def _check_rates(sums: Sums) -> Iterator[Mismatch]:
     # Each row can be rounded before the VAT is added up.
     tolerance = _get_unit(sums) * (len(sums.rows) + 1)
-    for rate, net, vat in sums.rates:
-        if abs(net * rate * PERCENT - vat) > tolerance:
-            yield f"The VAT is not {rate} % of its net sum."
+    for row in sums.rates:
+        exact = row.net * row.rate * PERCENT
+        if abs(exact - row.vat) > tolerance:
+            part = (f"{row.rate} % of the net sum is", exact)
+            yield describe_mismatch(part, ("its VAT is", row.vat), sums.total.unit)
 
 
 def _get_unit(sums: Sums) -> Decimal:

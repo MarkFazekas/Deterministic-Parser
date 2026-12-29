@@ -61,6 +61,7 @@ def read_table(document: Document, rows: Sequence[Row], total: Total, heading: S
         parts = _split_label(join(document, row.label))
         name = _find_name(parts, waiting)
         if parts is None or name is None:
+            numbers["unknown"] = None
             continue
         waiting = waiting[waiting.index(name) + 1 :]
         document.label(parts.label, ROWS[name])
@@ -69,7 +70,7 @@ def read_table(document: Document, rows: Sequence[Row], total: Total, heading: S
     _read_total(document, total)
     numbers["total"] = document.data.read("total", total.amount, convert=parse)
     for mistake in find_mistakes(numbers):
-        document.warn("amounts_do_not_add_up", mistake)
+        document.warn(*mistake)
 
 
 def _find_name(parts: LabelParts | None, waiting: Sequence[str]) -> str | None:

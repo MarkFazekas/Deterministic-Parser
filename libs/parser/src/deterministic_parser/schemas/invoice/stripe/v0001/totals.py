@@ -81,6 +81,11 @@ class Totals(NamedTuple):
     currency: Currency
 
     @property
+    def amount_count(self) -> int:
+        """The number of rows with an amount."""
+        return sum(row.amount is not None for row in self.rows)
+
+    @property
     def last_line(self) -> Text:
         """The line at the bottom."""
         return self.rows[-1].lines[-1]

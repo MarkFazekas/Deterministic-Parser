@@ -5,7 +5,8 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 import pytest
-from deterministic_parser import SHIPPED_LIBRARY, UnknownLayout, parse_pdf
+from checks import list_sum_warnings, parse_as
+from deterministic_parser import SHIPPED_LIBRARY, Incomplete, UnknownLayout, parse_pdf
 from made_receipts import NARROW, PAGE_BREAK, MadeReceipt, Row, make_receipt
 from teachable import PLAIN, read_complete, read_fields, vary
 
@@ -244,3 +245,13 @@ def test_another_layout_is_unknown() -> None:
     )
 
     assert isinstance(parse_pdf(make_receipt(changed), SHIPPED_LIBRARY), UnknownLayout)
+
+
+@pytest.mark.parametrize("place", range(4))
+def test_an_unclear_amount_is_no_zero(place: int) -> None:
+    amounts = [amount for _, amount in PLAIN.rows]
+    amounts[place] += " 5"
+    receipt = vary(rows=make_rows(*amounts))
+    answer = parse_as(Incomplete, make_receipt(receipt), SHIPPED_LIBRARY)
+
+    assert not list_sum_warnings(answer)

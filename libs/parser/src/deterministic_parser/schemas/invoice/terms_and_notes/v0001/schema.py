@@ -62,7 +62,7 @@ def _read_table(document: Document, frame: Frame, headers: Sequence[Headers], li
     items = read_items(document, rows, currency)
     if len(amounts) == len(totals.rows):
         for mistake in find_mistakes(items, amounts, currency.decimals):
-            document.warn("amounts_do_not_add_up", mistake)
+            document.warn(*mistake)
     end = subtotal + len(totals.rows)
     read_terms(document, frame, totals.last_line, lines[end:])
 

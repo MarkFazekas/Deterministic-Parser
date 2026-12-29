@@ -56,7 +56,7 @@ class Below:
         rows = [sheet.leave_out(self._rest) for sheet in self._sheets]
         found = find_items(self._table, rows)
         amounts = read_items(self._document, found, totals.currency, number)
-        read_totals(self._document, totals, kind, amounts)
+        read_totals(self._document, totals, kind, amounts, item_count=len(found))
         printed = [parse_mark(mark.text) for mark in self._marks]
         numbers = [page.number for page in self._pages]
         closing.read(numbers, top, has_mark=number in printed)

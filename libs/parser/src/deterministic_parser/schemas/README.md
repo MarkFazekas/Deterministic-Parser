@@ -14,7 +14,7 @@ schemas/
         schema.py           output model and `read`
 ```
 
-`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that the versions of one schema share stands beside their folders, as in [Transaction Details](invoice/transaction_details), where each version states its measures as a `Design`. Code goes into a shared module only when a second schema needs exactly the same, and the results of no other schema may change. It stands beside the document types, not in a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code and the number of its decimals, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`named_dates.py`](named_dates.py) reads dates with the name of a month [in any language](#dates-in-any-language), [`languages.py`](languages.py) reads the wordings of labels [in other languages](#wordings-in-other-languages), [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the amounts of an invoice add up, [`spacing.py`](spacing.py) measures the distances between lines, [`text_flow.py`](text_flow.py) tells whether a text [goes on at the next page](#texts-over-several-pages), and [`free_text.py`](free_text.py) reads [names and addresses](#names-and-addresses). A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
+`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that the versions of one schema share stands beside their folders, as in [Transaction Details](invoice/transaction_details), where each version states its measures as a `Design`. Code goes into a shared module only when a second schema needs exactly the same, and the results of no other schema may change. It stands beside the document types, not in a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code and the number of its decimals, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`named_dates.py`](named_dates.py) reads dates with the name of a month [in any language](#dates-in-any-language), [`languages.py`](languages.py) reads the wordings of labels [in other languages](#wordings-in-other-languages), [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the [amounts](#amounts-that-do-not-add-up) of an invoice add up, [`spacing.py`](spacing.py) measures the distances between lines, [`text_flow.py`](text_flow.py) tells whether a text [goes on at the next page](#texts-over-several-pages), and [`free_text.py`](free_text.py) reads [names and addresses](#names-and-addresses). A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
 
 Import from `deterministic_parser.schema` and Pydantic only. Never import pdfplumber.
 
@@ -267,6 +267,19 @@ terms = flow.take_connected(terms, distance=1.35 * size)
 - a text that starts on the next page, so test each such text yourself;
 - a field that goes on at the next page in no case. Give each schema a case with such a text; one without any has to be listed in the test;
 - margins that are too large, as long as the opened page still has more room.
+
+## Amounts that do not add up
+
+Two numbers that should be the same but differ are a warning, and no value changes. [`sums.py`](sums.py) makes it: `compare` for numbers that must be exactly the same, and `describe_mismatch` after a check of your own. The message names both numbers, so that a user can tell a cent from a lost row. The code says what the difference can be:
+
+- `amounts_do_not_add_up`: a mistake, such as a lost row or a wrong digit. Use it unless the next point applies.
+- `rounding_difference`: rounding alone can explain it. Use it only if correct originals of the layout have such differences, as those of [Rounded Table](invoice/rounded_table/v0001/sum_check.py) do. A simulation is not enough, because it does not know how the issuer calculates.
+
+For the second one, tell `describe_mismatch` how many rounded amounts are in the two numbers. Each explains half a unit of the last decimal, and a larger difference stays a mistake. Count only amounts that the layout rounds: one too many can hide a wrong cent. Test that a lost row, a doubled row and a wrong digit are still mistakes.
+
+An amount that is not read is no zero. A message such as "The amounts add up to 90.04, but the total is 0.00" states a number that nobody printed. So check a sum only if every amount in it is read, as [LinkedIn](invoice/linkedin/v0001/items.py) does; the leftover already says what is missing. An optional row that is not printed counts as zero.
+
+If the layout always loses something in one place, such as the rounding of a single product, allow it without a warning. A warning that most correct documents cause is not read.
 
 ## Missing and repeated pages
 

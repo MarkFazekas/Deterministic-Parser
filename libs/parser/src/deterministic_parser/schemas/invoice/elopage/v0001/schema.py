@@ -44,7 +44,7 @@ def read(document: Document) -> None:
     if parts.payment:
         read_payment(reader, parts.payment, printed, total)
     for mistake in parts.mistakes or ():
-        document.warn("amounts_do_not_add_up", mistake)
+        document.warn(*mistake)
 
 
 SCHEMA = Schema(model=ElopageData, read=read, labels=LABELS)

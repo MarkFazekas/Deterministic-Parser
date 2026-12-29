@@ -36,7 +36,7 @@ def read(document: Document) -> None:
     derive_currency(document, tables.totals.currency.symbol, total.label.page)
     read_closing(document, heading.frame, balance.label, parts.closing)
     for mistake in tables.mistakes:
-        document.warn("amounts_do_not_add_up", mistake)
+        document.warn(*mistake)
 
 
 def _read_top(document: Document, labels: Labels, parts: Parts) -> None:

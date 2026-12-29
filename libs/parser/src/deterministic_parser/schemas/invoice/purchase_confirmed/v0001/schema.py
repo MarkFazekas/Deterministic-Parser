@@ -45,7 +45,7 @@ def read(document: Document) -> None:
     if amounts.keys() >= REQUIRED:
         decimals = count_usual_decimals(paid.currency.code)
         for mistake in find_mistakes(amounts, totals.coupon, decimals):
-            document.warn("amounts_do_not_add_up", mistake)
+            document.warn(*mistake)
 
 
 SCHEMA = Schema(model=PurchaseConfirmedData, read=read, labels=LABELS)

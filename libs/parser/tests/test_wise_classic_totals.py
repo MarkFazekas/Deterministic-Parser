@@ -4,7 +4,8 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from wise_classic import FOREIGN, PLAIN, list_leftovers, read_complete, read_fields, read_incomplete
+from checks import list_sum_warnings
+from wise_classic import FOREIGN, PLAIN, change_chair, list_leftovers, read_complete, read_fields, read_incomplete
 
 if TYPE_CHECKING:
     from made_classic_invoices import ClassicInvoice
@@ -118,7 +119,7 @@ def test_wrong_total_causes_a_warning() -> None:
     answer = read_complete(replace(PLAIN, total=("INVOICE TOTAL", "$91.75")))
 
     assert answer.data.model_dump(mode="json")["total"] == "91.75"
-    assert answer.warnings[-1].message == "The amounts do not add up to the total."
+    assert answer.warnings[-1].message == "The amounts add up to 90.75, but the total is 91.75."
 
 
 @pytest.mark.parametrize("line", [".75", "1.75", "0"])
@@ -153,3 +154,20 @@ def test_unknown_labels_without_a_certain_sum(changed: ClassicInvoice) -> None:
     printed = [text for row in changed.rows for text in row]
 
     assert list_leftovers(changed) == [*printed, *changed.total]
+
+
+@pytest.mark.parametrize("place", range(4))
+def test_an_unclear_amount_is_no_zero(place: int) -> None:
+    rows = list(PLAIN.rows)
+    label, amount = rows[place]
+    rows[place] = (label, f"{amount}7x")
+
+    assert not list_sum_warnings(read_incomplete(replace(PLAIN, rows=tuple(rows))))
+
+
+def test_an_unclear_item_is_not_missing_in_the_sum() -> None:
+    invoice = change_chair("$40.00", "2", "$80.0")
+    answer = read_incomplete(invoice)
+
+    assert not answer.failure
+    assert not list_sum_warnings(answer)

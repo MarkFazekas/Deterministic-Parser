@@ -63,7 +63,8 @@ def test_unclear_quantity_is_a_leftover(quantity: str) -> None:
 def test_wrong_amount_causes_a_warning() -> None:
     answer = read_complete(change_chair("$40.00", "3", "$80.00"))
 
-    assert "The amount of item 1 is not" in answer.warnings[-1].message
+    message = "The unit cost of item 1 times its quantity is 120.00, but its amount is 80.00."
+    assert answer.warnings[-1].message == message
 
 
 @pytest.mark.parametrize(

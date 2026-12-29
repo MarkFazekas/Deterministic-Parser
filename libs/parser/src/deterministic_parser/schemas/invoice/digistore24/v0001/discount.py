@@ -10,7 +10,7 @@ from deterministic_parser.schemas.invoice.digistore24.v0001.amounts import (
 )
 from deterministic_parser.schemas.invoice.digistore24.v0001.labels import DISCOUNT
 from deterministic_parser.schemas.invoice.digistore24.v0001.table import QUANTITY, TOTAL_PRICE
-from deterministic_parser.schemas.sums import HALF, PERCENT, ZERO, count_decimals
+from deterministic_parser.schemas.sums import HALF, PERCENT, ZERO, count_decimals, describe_mismatch
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -41,7 +41,9 @@ def read_discount(document: Document, rows: Sequence[Row], items: Sequence[ItemA
     rate = document.data.read("discount_rate", percentage, convert=parse_percentage)
     decimals = count_usual_decimals(currency)
     if rate and amount and not _has_rate(items, amount, rate, decimals):
-        document.warn("amounts_do_not_add_up", "The discount is not its rate of the items.")
+        item_sum = sum((item.printed for item in items), ZERO)
+        exact = ("The discount rate of the items gives", item_sum * rate * PERCENT)
+        document.warn(*describe_mismatch(exact, ("the discount is", amount), decimals))
     return amount or ZERO
 
 

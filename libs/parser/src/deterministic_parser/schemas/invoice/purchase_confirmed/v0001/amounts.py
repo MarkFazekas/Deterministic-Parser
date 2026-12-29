@@ -8,13 +8,23 @@ from typing import TYPE_CHECKING, NamedTuple
 from deterministic_parser.schemas.currencies import CODES, can_stand_for, count_usual_decimals
 from deterministic_parser.schemas.invoice.purchase_confirmed.v0001.wrapping import is_broken, is_wrapped
 from deterministic_parser.schemas.money import SIGN
-from deterministic_parser.schemas.sums import HALF, PERCENT, ZERO, ItemAmounts, Sums, count_decimals
+from deterministic_parser.schemas.sums import (
+    PERCENT,
+    ZERO,
+    ItemAmounts,
+    Sums,
+    compare,
+    count_decimals,
+    describe_mismatch,
+    is_rounding,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
 
     from deterministic_parser.schema import Text
     from deterministic_parser.schemas.invoice.purchase_confirmed.v0001.frame import Frame, Lines
+    from deterministic_parser.schemas.sums import Mismatch
 
     Amounts = Mapping[str, Decimal]
 
@@ -97,20 +107,24 @@ class Coupon(NamedTuple):
     discount: Decimal
 
 
-def find_mistakes(amounts: Amounts, coupon: Coupon | None, decimals: int) -> Iterator[str]:
+def find_mistakes(amounts: Amounts, coupon: Coupon | None, decimals: int) -> Iterator[Mismatch]:
     """Describes what does not add up."""
     item = ItemAmounts(None, None, amounts["price"])
     yield from Sums([item], amounts["total"], decimals).find_mistakes(amounts)
-    if amounts["amount_paid"] != amounts["total"]:
-        yield "The paid amount at the top is not the total."
-    if coupon and not _is_kept(coupon, amounts["subtotal"], decimals):
-        yield "The discount is not what the coupon promises."
+    paid, total = amounts["amount_paid"], amounts["total"]
+    yield from compare(("The paid amount at the top is", paid), ("the total is", total), decimals)
+    if coupon:
+        yield from _check_coupon(coupon, amounts["subtotal"], decimals)
 
 
-def _is_kept(coupon: Coupon, subtotal: Decimal, decimals: int) -> bool:
-    if coupon.amount is not None:
+def _check_coupon(coupon: Coupon, subtotal: Decimal, decimals: int) -> Iterator[Mismatch]:
+    if coupon.amount is None:
+        promised = subtotal * PERCENT * (coupon.rate or ZERO)
+        is_kept = is_rounding(promised, -coupon.discount, decimals)
+    else:
         # Nobody gets more than the price.
-        return -coupon.discount == min(coupon.amount, subtotal)
-    exact = subtotal * PERCENT * (coupon.rate or ZERO)
-    difference = abs(exact + coupon.discount)
-    return difference.scaleb(decimals) <= HALF
+        promised = min(coupon.amount, subtotal)
+        is_kept = promised == -coupon.discount
+    if not is_kept:
+        discount = ("the discount is", coupon.discount)
+        yield describe_mismatch(("The coupon promises", -promised), discount, decimals)

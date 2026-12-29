@@ -141,22 +141,37 @@ def test_price_with_more_decimals_than_printed() -> None:
 @pytest.mark.parametrize(
     ("made", "message"),
     [
-        (vary_row("Gross Amount", "-$55,20 USD"), "The gross amount in the details is not the one at the top."),
-        (vary_row("Sales Tax", "-$3,20 USD"), "The rows of the details do not add up to the gross amount."),
-        (vary_row("Net Amount", "-$55,20 USD"), "The net amount is not the gross amount with the fee."),
-        (vary_row("Purchase Total", "-$49,15 USD"), "The total of the purchase is not that of the order."),
-        (vary(order_total=("Purchase Total", "$49,15 USD")), "The items do not add up to the total of the order."),
+        (
+            vary_row("Gross Amount", "-$55,20 USD"),
+            "The gross amount at the top is -55.10, but the one in the details is -55.20.",
+        ),
+        (
+            vary_row("Sales Tax", "-$3,20 USD"),
+            "The gross amount at the top is -55.10, but the rows of the details add up to -55.20.",
+        ),
+        (
+            vary_row("Net Amount", "-$55,20 USD"),
+            "The gross amount with the fee is -55.10, but the net amount is -55.20.",
+        ),
+        (
+            vary_row("Purchase Total", "-$49,15 USD"),
+            "The total of the order is 49.05, but the total of the purchase is 49.15.",
+        ),
+        (
+            vary(order_total=("Purchase Total", "$49,15 USD")),
+            "The items add up to 49.05, but the total of the order is 49.15.",
+        ),
         (
             vary(items=((("-",), ("Tile",), "3", "$2,00 USD", "$49,05 USD"),)),
-            "The subtotal of item 1 is not its price times its quantity.",
+            "The price of item 1 times its quantity is 6.00, but its subtotal is 49.05.",
         ),
         (
-            vary_activity(3, ("-$55,10 USD", "$0,00 USD", "-$55,00 USD")),
-            "The net amount of activity 1 is not its gross amount with the fee.",
+            vary_activity(3, ("-$55,10 USD", "$0,00 USD", "-$55,30 USD")),
+            "The gross amount of activity 1 with the fee is -55.10, but its net amount is -55.30.",
         ),
         (
-            vary_activity(3, ("-$55,00 USD", "$0,00 USD", "-$55,00 USD")),
-            "No line of the transaction activity has the gross amount of the page.",
+            vary_activity(3, ("-$55,30 USD", "$0,00 USD", "-$55,30 USD")),
+            "The gross amount at the top is -55.10, but the nearest one in the transaction activity is -55.30.",
         ),
     ],
 )

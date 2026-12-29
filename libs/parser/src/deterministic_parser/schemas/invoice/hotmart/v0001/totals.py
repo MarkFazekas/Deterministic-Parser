@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from deterministic_parser.schemas.invoice.hotmart.v0001.amounts import Style
     from deterministic_parser.schemas.invoice.hotmart.v0001.frame import Frame
     from deterministic_parser.schemas.invoice.hotmart.v0001.total_rows import Row
-    from deterministic_parser.schemas.sums import ItemAmounts
+    from deterministic_parser.schemas.sums import ItemAmounts, Mismatch
 
 FEE = "fee"
 ROW_NAMES = ("subtotal", "tax", FEE, "total")
@@ -70,7 +70,7 @@ class Totals(NamedTuple):
         """The mark that refers to the note."""
         return self.tax_label.search(ASTERISK)
 
-    def find_mistakes(self, items: Sequence[ItemAmounts]) -> list[str]:
+    def find_mistakes(self, items: Sequence[ItemAmounts]) -> list[Mismatch]:
         """Describes the amounts that do not add up."""
         sums = Sums(items, self.amounts["total"], self.style.decimals)
         amounts = {**self.amounts, "tax_rate": self.rate, "shipping": self.amounts[FEE]}
@@ -101,7 +101,7 @@ def read_totals(document: Document, totals: Totals, items: Sequence[ItemAmounts]
     _read_rate(document, totals.tax_label)
     derive_currency(document, totals.style.symbol, totals.last_line.page)
     for mistake in mistakes:
-        document.warn("amounts_do_not_add_up", mistake)
+        document.warn(*mistake)
 
 
 def _understand(frame: Frame, rows: Sequence[Row]) -> Totals | None:

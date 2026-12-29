@@ -12,7 +12,7 @@ from deterministic_parser.schemas.invoice.digistore24.v0001.amounts import (
 )
 from deterministic_parser.schemas.invoice.digistore24.v0001.frame import LINE, is_row_place
 from deterministic_parser.schemas.invoice.digistore24.v0001.labels import KINDS, NET_SUM, TAX, TOTAL, TOTAL_LABELS
-from deterministic_parser.schemas.sums import Sums
+from deterministic_parser.schemas.sums import ItemAmounts, Sums
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -22,7 +22,6 @@ if TYPE_CHECKING:
     from deterministic_parser.schemas.invoice.digistore24.v0001.amounts import Money
     from deterministic_parser.schemas.invoice.digistore24.v0001.frame import Frame
     from deterministic_parser.schemas.invoice.digistore24.v0001.labels import Kind
-    from deterministic_parser.schemas.sums import ItemAmounts
 
 ROWS: Mapping[str, Label] = MappingProxyType({"net_sum": NET_SUM, "total": TOTAL})
 AMOUNT = rf"(?<=\s)[A-Z]{{3}} {NUMBER}$"
@@ -130,10 +129,11 @@ def read_totals(document: Document, rows: TotalRows, items: Sequence[ItemAmounts
     number = parse_percentage(rate.text) if rate else None
     if rate is None or number is None:
         return
-    sums = Sums(items, rows.total.number, rows.total.money.usual_decimals)
+    # The net sum is printed below the discount, so the discount is one of the amounts that are added up to it.
+    added = [*items, ItemAmounts(None, None, discount)]
+    sums = Sums(added, rows.total.number, rows.total.money.usual_decimals)
     amounts = {
-        "subtotal": rows.net.number - discount,
-        "discount": discount,
+        "subtotal": rows.net.number,
         "tax_rate": number,
         "tax": rows.tax.number,
     }
@@ -146,7 +146,7 @@ def read_totals(document: Document, rows: TotalRows, items: Sequence[ItemAmounts
     if _read_tax_label(document, tax_label, rate, is_foreign=is_foreign):
         _read_amount(document, "tax", rows.tax)
     for mistake in mistakes:
-        document.warn("amounts_do_not_add_up", mistake)
+        document.warn(*mistake)
 
 
 def warn_about_kind(document: Document, kind: Kind | None, rows: TotalRows) -> None:
