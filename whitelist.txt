@@ -123,6 +123,7 @@ mediabox
 metavar
 mult
 name2unicode
+namelist
 ncolor
 ncs
 nohup

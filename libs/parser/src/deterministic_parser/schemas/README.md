@@ -189,13 +189,13 @@ msgstr ""
 To add a language:
 
 1. Copy a file of the version to the name of the new language, or start with the header above. Change `Language`.
-2. Give each label of the schema its wordings as the layout prints them. If a label is the same as in English, repeat it.
-3. Add a case in this language, and run the tests. [`test_languages.py`](../../../tests/test_languages.py) finds every `.po` file, and refuses an entry that is missing, unknown, empty, fuzzy or there twice.
+2. Give each label of the schema its wordings as the layout prints them. If the layout prints no such label in this language, or the same one as in English, repeat the English wording; it adds nothing.
+3. Add a case in this language, and run the tests. [`test_languages.py`](../../../tests/test_languages.py) finds every `.po` file, and refuses an entry that is missing, unknown, empty, fuzzy or there twice, and a wording without `\n` before the next one.
 
 - `document.is_foreign` counts these wordings as known, so a document in this language is read as strictly as an English one.
 - Other words of the layout, such as the weekdays, can stand in the file too. Make them with `LANGUAGES.label` in the module that needs them, and leave them out of `Schema(labels=...)`.
 - A regular expression stays in the code. Build it from the wordings, with `re.escape`, as the [dates of elopage](invoice/elopage/v0001/dates.py) do.
-- Loading Babel takes about 0.05 seconds for each document of such a schema, so import `languages.py` only if there is a file.
+- Loading Babel takes about 0.05 seconds for each document of such a schema, so import `languages.py` only if there is a file. Never use these wordings in `check.py`, because the check of every schema can run for every document.
 
 ## Dates in any language
 
