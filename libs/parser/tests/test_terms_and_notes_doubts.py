@@ -30,7 +30,7 @@ def is_complete(receipt: MadeReceipt) -> bool:
     return isinstance(parse_pdf(make_receipt(receipt), SHIPPED_LIBRARY), Complete)
 
 
-@pytest.mark.parametrize("title", ["INVOICE", "CREDIT NOTE", "RECEIPT COPY", "Receipt"])
+@pytest.mark.parametrize("title", ["INVOICE", "CREDIT NOTE", "RECEIPT COPY", "RECEIPT Refunded", "Receipt"])
 def test_another_title(title: str) -> None:
     assert isinstance(parse_pdf(make_receipt(vary(title=title)), SHIPPED_LIBRARY), UnknownLayout)
 

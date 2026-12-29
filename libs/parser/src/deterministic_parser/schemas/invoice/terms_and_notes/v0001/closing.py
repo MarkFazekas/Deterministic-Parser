@@ -23,6 +23,8 @@ def read_terms(document: Document, frame: Frame, above: Text, lines: Sequence[Te
 
     The terms are free text, so another heading does not change what they are. On the page of the total its place is
     certain, but at the top of the next page only the wording tells it from another text.
+
+    A line such as "Questions: sam@example.com" causes no warning, because sellers write such sentences here.
     """
     if not lines:
         return

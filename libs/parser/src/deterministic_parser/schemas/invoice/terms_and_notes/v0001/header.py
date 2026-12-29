@@ -4,6 +4,7 @@ import re
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.dates import MONTHS, make_date
+from deterministic_parser.schemas.free_text import read_free_text
 from deterministic_parser.schemas.invoice.terms_and_notes.v0001.frame import (
     DETAILS_LEFT,
     LINE,
@@ -12,11 +13,11 @@ from deterministic_parser.schemas.invoice.terms_and_notes.v0001.frame import (
 )
 from deterministic_parser.schemas.invoice.terms_and_notes.v0001.labels import (
     BUYER,
+    CLEAR_LABELS,
     PAYMENT_DATE,
     RECEIPT_NUMBER,
     TITLE,
 )
-from deterministic_parser.schemas.invoice.terms_and_notes.v0001.names import read_name
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -87,17 +88,21 @@ def read_header(document: Document, frame: Frame, title: Text, header: Header) -
     """Reads the parts."""
     if document.label(title, TITLE):
         document.data.derive("kind", "receipt")
-    read_name(document, "seller_name", header.seller_name)
-    read_name(document, "seller_details", header.seller_details)
+    _read_text(document, "seller_name", header.seller_name)
+    _read_text(document, "seller_details", header.seller_details)
     label, *buyer = header.buyer or (None,)
-    if buyer and document.label(label, BUYER):
-        read_name(document, "buyer", buyer)
+    if _read_text(document, "buyer", buyer):
+        document.label(label, BUYER)
     label, *number = header.number or (None,)
     if _is_number(frame, number) and document.label(label, RECEIPT_NUMBER):
         document.data.read("receipt_number", *number)
     label, *day = header.date or (None,)
     if len(day) == 1 and document.label(label, PAYMENT_DATE):
         document.data.read("payment_date", *day, convert=_parse_date)
+
+
+def _read_text(document: Document, name: str, lines: Lines) -> bool:
+    return bool(lines) and read_free_text(document, name, lines, clear=CLEAR_LABELS)
 
 
 def _find_top(frame: Frame, title: Text, name: Lines, details: Lines) -> float:
