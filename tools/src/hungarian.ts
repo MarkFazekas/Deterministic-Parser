@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 
-/** `o` and `u` with a double acute, which only Hungarian has, beside another letter: alone they can be test data. */
-const word = /\p{L}[\u{150}\u{151}\u{170}\u{171}]|[\u{150}\u{151}\u{170}\u{171}]\p{L}/u;
+/** `o` or `u` with a double acute, which only Hungarian has, beside another letter: alone they can be test data. */
+const word = /[\p{L}\p{M}][OoUu]\u{30B}|[OoUu]\u{30B}\p{L}/u;
 const binaryFile = /\.(?:pdf|woff2|png|jpe?g)$/i;
 
 /** Lists the lines with a word that can only be Hungarian, as `file:line`, or the file if its name has one. */
@@ -16,5 +16,19 @@ export function findHungarian(files: readonly string[]): string[] {
 }
 
 function hasHungarian(text: string): boolean {
-  return word.test(text.normalize('NFC'));
+  return word.test(decodeEscapes(text).normalize('NFD'));
+}
+
+/** Takes back letters that are written as in JSON, Python, TypeScript or HTML, such as `\u00e9` and `&#233;`. */
+function decodeEscapes(text: string): string {
+  return text
+    .replaceAll(/\\u(?:\{0*([\da-f]{1,4})\}|([\da-f]{4}))/gi, (_, short: string | undefined, long: string) =>
+      toLetter(short ?? long, 16),
+    )
+    .replaceAll(/&#x0*([\da-f]{1,4});/gi, (_, code: string) => toLetter(code, 16))
+    .replaceAll(/&#0*(\d{1,4});/g, (_, code: string) => toLetter(code, 10));
+}
+
+function toLetter(code: string, radix: number): string {
+  return String.fromCodePoint(Number.parseInt(code, radix));
 }
