@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { renderPages } from './page-breaks.ts';
 
 /** An item with its later payments. */
-const wholeItem = /^Item (\d+) starts\nsecond line\nthird line\nItem \1 ends\nNote \1 .*\nLater \1 .*$/gm;
+const wholeItem = /^Item (\d+) starts\nsecond line\nthird line\nItem \1 ends\nNote \1\n.*\nLater \1 .*$/gm;
 const totals = /^Subtotal: .*\nSales tax .*\nTotal: .*$/m;
 const lastLines = /^Contact support: .*\nClick here .*\nYour order was .*$/m;
 
