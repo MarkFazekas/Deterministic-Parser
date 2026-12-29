@@ -95,11 +95,15 @@ function formatDate(isoDate = ''): string {
   return isoDate === '' ? '' : `${isoDate.replaceAll('-', '. ')}.`;
 }
 
-/** Calculates and formats the items, whose amounts are rounded to the given decimals, and the totals. */
+/**
+ * Calculates and formats the items, whose amounts are rounded to the given decimals, and the totals. The items print all
+ * their decimals unless `formatRowAmount` says otherwise.
+ */
 export function presentAmounts(
   { currency, items }: AmountsInput,
   itemDecimals: number,
   formatQuantity: (quantity: Big) => string,
+  formatRowAmount = formatItemAmount,
 ): PrintedAmounts {
   const { items: rows, vatGroups, total } = calculateAmounts(items, itemDecimals);
   return {
@@ -107,10 +111,10 @@ export function presentAmounts(
       description: item.description,
       note: item.note,
       quantity: `${formatQuantity(new Big(item.quantity))} ${item.unit}`.trim(),
-      unitCost: formatItemAmount(new Big(item.unitCost), currency),
-      net: formatItemAmount(amounts.net, currency),
+      unitCost: formatRowAmount(new Big(item.unitCost), currency),
+      net: formatRowAmount(amounts.net, currency),
       vatRate: isBlank(item.vatCode) ? `${formatDecimal(new Big(item.vatRate ?? 0))}%` : item.vatCode,
-      gross: formatItemAmount(amounts.gross, currency),
+      gross: formatRowAmount(amounts.gross, currency),
     })),
     vatGroups: vatGroups.map((group) => ({ name: nameVatGroup(group), vat: formatTotal(group.vat, currency) })),
     net: formatTotal(total.net, currency),

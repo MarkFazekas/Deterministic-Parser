@@ -56,7 +56,7 @@ export const invoiceInputSchema = fieldsSchema
     description:
       'Input document of the invoice or advance invoice that an invoicing service makes for its users in its older ' +
       'design with grey lines, used from 2020 to 2025, printed on A4 with English labels. Everything that identifies ' +
-      'the seller or the service is a field. The net amount and the value added tax of a row are rounded half away ' +
+      'the seller or the service is a field. A unit price prints with all its decimals. The net amount and the value added tax of a row are rounded half away ' +
       'from zero as the setting rounding says. All totals are sums of rounded amounts; with the rounding ' +
       '"two-decimals" each total in forints is rounded once more to a whole number, so the net total and the tax can ' +
       'differ from the total by 1. Every page repeats the title, the number, the logo and the bottom. Numbers are ' +

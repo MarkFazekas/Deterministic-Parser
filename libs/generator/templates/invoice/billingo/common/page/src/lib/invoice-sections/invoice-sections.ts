@@ -28,6 +28,8 @@ type SharedForm = ReadonlyFieldTree<unknown> &
 export class InvoiceSections {
   readonly form = input.required<SharedForm>();
   readonly amounts = input.required<PrintedAmounts>();
+  /** Says where the logo of the seller prints. */
+  readonly logoHint = input('Prints at the top right of every page.');
   /** Whether the document needs the number of an earlier one, which is empty. */
   readonly isReferenceMissing = input(false);
 

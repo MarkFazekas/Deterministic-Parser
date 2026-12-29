@@ -1,0 +1,30 @@
+<h1 class="title">Billingo invoice, blue design</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="invoice-heading">
+    <h2 id="invoice-heading" class="heading">Document</h2>
+    <div class="fields">
+      <div class="column">
+        <mat-form-field>
+          <mat-label>{{ labels['settings.kind'] }}</mat-label>
+          <select matNativeControl [formField]="form.settings.kind">
+            <option value="invoice">Electronic invoice</option>
+            <option value="proforma">Proforma</option>
+          </select>
+        </mat-form-field>
+        <mat-checkbox [formField]="form.settings.paid">{{ labels['settings.paid'] }}, prints a stamp</mat-checkbox>
+        <gen-input-field important="documents" [label]="labels.documentNumber" [field]="form.documentNumber" />
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+      </div>
+      <div class="column">
+        <gen-dates-fields [form]="form" [dates]="review().dates" />
+      </div>
+    </div>
+  </section>
+
+  <gen-invoice-sections
+    logoHint="Prints at the top left of every page, and moves the title to the right."
+    [amounts]="review().amounts"
+    [form]="form"
+  />
+</form>

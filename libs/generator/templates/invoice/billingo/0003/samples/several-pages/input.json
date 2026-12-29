@@ -1,0 +1,240 @@
+{
+  "template": "invoice/billingo/0003",
+  "currency": "HUF",
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAADwAgMAAABQyRbcAAAADFBMVEX///86m7AvfU96Sh0VNVIgAAADz0lEQVR42u2avU4bQRSFP9/FkoWQIBJQbxVFpEGKlAolfgQXAVG6z0vso1AihBBlSkfKA6QiSGncQ2EUZFkCPCl2/bN/BO/cISyeKYCzoLOXe87cM/Ya/PLLr9e3ojQUPWbZiVxRw86RI+oWrB65oQ6B1WNHDQFkxt3QYz1Jvh+oVy3ZW4gDf59EytStORNGutRh1uDibt+LmwnS16QWh1W7o265ow5zja9DQyJn1MIzOWSsSd1yV3VIHbdM2iAjRWqhjg1puaPOGKRfj4ZEzqiFZ3OI4mGh5a7qkDpumahgXOtQC3VsSMsdddYgo1o0JHJGLTyfQ/oArNgTrY2dVf0ndEUdLPyLJ69P3e3spa86VQc948rXa+62zID77KWhDnUAg2JbW1PvFZzbIxXqoAe9zLVLnV6vgSkp2pZ6kL800nHIOuQM0tWh3s0XPtTxddArG6jW1HuQNcg40qHukTPIpc5GXy/fLrbUA3IGGemMp6DA2V0d6oLxMVQaqj1yBunrUMcimjIRbajjJt+WOM+GOsizpYuuTh2L+NAtcZ4FdTI+fpQ5z+JglgR5+6TEeRZVxyLeSJnzqlMn42OjXMTK1LuxiPOvYi6zf1PtCUcQD6XvbaYPp8aHOqenxHntuVpH6FQdb++bDWbPpg50znzzIg6LnVeVeiIiAIeFzqtInd6J46jIeRWpZyICcFHkvIrLGGOMmSXX6smxEvN6TD13Jf10VLFovfdDkgz4mXvXxn59NsYYc+/g9XcQ96PngDovotrKi/gfihab8eFFfBkiLipjLUV0Nz5eiohOi17AIQUZ8PJFXJLxIV5EnwEaDvEZsHwZsIBDajk+lknEp8joM2BJM+CJDvEZUIvxIV5EnwFVHeIzYLkz4F8OqeX4WFIRS2X0GeAz4BGH+Ayo3fgQL6LPgIUc4jPAZ8AjDvFv6NV1fIjPgFeRARupVj9spH7ZsIErzRS+TMNNLGBj35wmvR7AsMsEAjQ7NlBotOOfb4EuUwjQsYICW1N4AfNwyw5KfD/gYfLxts5Eh7YdFKCZ/B/Jpx8n8IsllJm2H9NSN22hnAONDtAIATODHVsod5O7bAJcK0LhNO5Nsw3c9RRhAFchNLY/AJyhCAWupo68mn7RgAKcT2ZfPKu1YACMr0IAkgmgBQXgGoC7iTeVYJy1v9+BOZsOAB0o07tcz6aWDkxOCL/ePnybG+OKEN6gDxXD8PFstArDDFxppwKtjR4UxTB8LBu3HGWjfRhmYPAegu0+APvJuVIJimIYlmdjx2ejz0afjT4bK0K/nmH9BXC4F489kYvCAAAAAElFTkSuQmCC",
+  "documentNumber": "RP-2029-79",
+  "sellerName": "Riverside Paddles",
+  "sellerAddress": "Sample City\n14 Example Street\n00014\nExampleland",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerCompanyNumber": "00-00-000014",
+  "sellerEuVatNumber": "EX00000014",
+  "bankAccount": "00000000-00000014",
+  "iban": "EX00000000000014",
+  "bankName": "Example Bank (fictional)",
+  "customerName": "Northfield Test Industries Inc.",
+  "customerAddress": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+  "customerTaxNumber": "00000200-0-00",
+  "issueDate": "2029-09-18",
+  "fulfilmentDate": "2029-09-20",
+  "dueDate": "2029-10-11",
+  "paymentMethod": "Bank transfer",
+  "items": [
+    {
+      "description": "Wheelbarrow",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "1808.33",
+      "vatRate": "20"
+    },
+    {
+      "description": "Watering can",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "4368.5",
+      "vatRate": "20"
+    },
+    {
+      "description": "Garden gloves",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "7547.67",
+      "vatRate": "20"
+    },
+    {
+      "description": "Doormat",
+      "note": "Frost does it no harm",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "6788",
+      "vatRate": "20"
+    },
+    {
+      "description": "Bird bath",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "3529.33",
+      "vatRate": "10"
+    },
+    {
+      "description": "Hose reel",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "2864.5",
+      "vatRate": "20"
+    },
+    {
+      "description": "Clay pot",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "5367.67",
+      "vatRate": "20"
+    },
+    {
+      "description": "Seed tray",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "2863",
+      "vatRate": "20"
+    },
+    {
+      "description": "Nesting box",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "1474.33",
+      "vatRate": "20"
+    },
+    {
+      "description": "Trellis",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "4403.5",
+      "vatRate": "20"
+    },
+    {
+      "description": "Bamboo canes",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "2259.67",
+      "vatRate": "20"
+    },
+    {
+      "description": "Rake",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "2965",
+      "vatRate": "10"
+    },
+    {
+      "description": "Wheelbarrow, spare",
+      "note": "Frost does it no harm",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "8564.33",
+      "vatRate": "20"
+    },
+    {
+      "description": "Watering can, spare",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "2307.5",
+      "vatRate": "20"
+    },
+    {
+      "description": "Garden gloves, spare",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "2713.67",
+      "vatRate": "20"
+    },
+    {
+      "description": "Doormat, spare",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "7890",
+      "vatRate": "20"
+    },
+    {
+      "description": "Bird bath, spare",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "1375.33",
+      "vatRate": "20"
+    },
+    {
+      "description": "Hose reel, spare",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "2727.5",
+      "vatRate": "20"
+    },
+    {
+      "description": "Clay pot, spare",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "8033.67",
+      "vatRate": "10"
+    },
+    {
+      "description": "Seed tray, spare",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "3697",
+      "vatRate": "20"
+    },
+    {
+      "description": "Nesting box, spare",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "2864.33",
+      "vatRate": "20"
+    },
+    {
+      "description": "Trellis, spare",
+      "note": "Frost does it no harm",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "4496.5",
+      "vatRate": "20"
+    },
+    {
+      "description": "Bamboo canes, spare",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "3369.67",
+      "vatRate": "20"
+    },
+    {
+      "description": "Rake, spare",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "9182",
+      "vatRate": "20"
+    },
+    {
+      "description": "Wheelbarrow, spare",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "2814.33",
+      "vatRate": "20"
+    },
+    {
+      "description": "Watering can, spare",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "1213.5",
+      "vatRate": "10"
+    },
+    {
+      "description": "Garden gloves, spare",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "9622.67",
+      "vatRate": "20"
+    },
+    {
+      "description": "Doormat, spare",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "8967",
+      "vatRate": "20"
+    },
+    {
+      "description": "Bird bath, spare",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "4106.33",
+      "vatRate": "20"
+    },
+    {
+      "description": "Hose reel, spare",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "2599.5",
+      "vatRate": "20"
+    }
+  ],
+  "comment": "The wheelbarrow comes with its wheel taken off.",
+  "legalNote": "Whoever finds a mistake in this document may keep it.",
+  "serviceNote": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers.",
+  "serviceLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATgAAABPAQMAAABF4UvkAAAABlBMVEX///+Kiop1YVfXAAAA6UlEQVR42uWWMRLCIBBFHyQFJYW9jBcRb5aj4U08hoVjLDBOHKPsmu1CleLP4+/uhwAbXKEt8UKUB9gZ8w7GvFP9Po5f191r+jcOZjwPOLJpvZ5kyuuJprwgCKCGF+lF2v14E/GSYHeNv4wz43VAAVfs/DloB3DOW8z99aWrLbTz10M7gApekNyAqvtFpovQDqqClyRyBS9DO6jzAs7uZ04LtIMq91c3y2b1VmUy49XOxP/P0eVdF0S/arm/+DG/dbwk0st5dbLOiAfPrg6tPgv9Tcaykb9uyc2K/k2DjUa8IHsrqt5NG1oPZKaEnCzyXJMAAAAASUVORK5CYII="
+}

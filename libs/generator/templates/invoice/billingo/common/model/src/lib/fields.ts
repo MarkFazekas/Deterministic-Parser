@@ -55,9 +55,9 @@ export const itemSchema = z.strictObject(
       .default('0')
       .meta({
         description:
-          'Net price of one unit, such as "6237.795", or "-450" for a discount. Printed with all its decimals. The net ' +
-          'amount of the row is this price times the quantity, rounded as the description of the document says. ' +
-          'Without it the price is 0.',
+          'Net price of one unit, such as "6237.795", or "-450" for a discount. The net amount of ' +
+          'the row is this price times the quantity. The description of the document says how both are rounded and ' +
+          'printed. Without it the price is 0.',
       }),
     vatRate: decimalSchema(3)
       .optional()
