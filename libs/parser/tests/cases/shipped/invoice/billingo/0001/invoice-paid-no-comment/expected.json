@@ -1,0 +1,48 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billingo",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice",
+    "kind": "invoice",
+    "invoice_number": "RP-2028-379",
+    "seller_name": "Riverside Paddles",
+    "seller_address": "Sample City\n14 Example Street\n00014\nExampleland",
+    "buyer_name": "Northfield Test Industries Inc.",
+    "buyer_address": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+    "buyer_tax_number": "00000200-0-00",
+    "issue_date": "2028-06-13",
+    "due_date": "2028-07-04",
+    "net_total": "8536",
+    "total": "8963",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "stamp": "PAID",
+    "items": [
+      {
+        "name": "Boat varnish",
+        "quantity": "3",
+        "unit": "tins",
+        "unit_price": "2845.2756",
+        "net": "8535.83",
+        "vat_rate": "5",
+        "gross": "8962.62"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "5",
+        "vat": "427"
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/1"
+    }
+  ]
+}

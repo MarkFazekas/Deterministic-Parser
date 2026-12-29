@@ -1,0 +1,338 @@
+{
+  "comment": "Numbers of the first row go on on a second line, which no document of the layout is known to do. A second line in such a cell could also be a stray number, so the table and what stands below it are leftovers.",
+  "status": "incomplete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billingo",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Corrective invoice",
+    "kind": "correction",
+    "invoice_number": "RP316RP316RP316RP316RP316RP316RP316RP316RP316RP316RP316RP316RP316RP316",
+    "seller_name": "RiversideRiversideRiversideRiversideRi\nversideRiversideRiversideRiversideRive\nrside",
+    "seller_address": "ExampleStreetExampleStreetExampleStreetExampleStreet\nExampleStreetExampleStreetExampleStreetExampleStreet\nSample City",
+    "seller_tax_number": "EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000",
+    "seller_registration_number": "000000000000000000000000000000000000000000000000000000000000000000000000",
+    "seller_eu_tax_number": "EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000",
+    "bank_account": "00000014000000140000001400000014000000140000001400000014000000140000001400000014",
+    "iban": "EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00EX00",
+    "bank_name": "ExampleBankExampleBankExampleBankExampleBankExa\nmpleBankExampleBankExampleBankExampleBank",
+    "swift": "EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0",
+    "buyer_name": "SamplelandSamplelandSamplelandS\namplelandSamplelandSamplelandSa\nmplelandSamplelandSampleland",
+    "buyer_address": "SampleAvenueSampleAvenueSampleAvenueSampleAve\nnueSampleAvenueSampleAvenueSampleAvenueSample\nAvenue\nTest Springs",
+    "buyer_tax_number": "EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000",
+    "issue_date": "2028-07-18",
+    "supply_date": "2028-07-18",
+    "due_date": "2028-08-07",
+    "payment_method": "SwapForFirewoodSwapForFirewoodSwapForFirewoo\ndSwapForFirewoodSwapForFirewood"
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/2\n2/2"
+    },
+    {
+      "name": "legal_note",
+      "text": "WithCareWithCareWithCareWithCareWithCareWithCareWithC\nareWithCareWithCareWithCareWithCareWithCare"
+    },
+    {
+      "name": "service_note",
+      "text": "ExampleBillingExampleBillingExampleBillingExampleBillingExampleBillingExa\nmpleBillingExampleBillingExampleBillingExampleBillingExampleBilling"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "unusual_number",
+      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number: tax number.",
+      "page": 1,
+      "character_count": null,
+      "label": null,
+      "text": "EX000000EX000000EX000000EX000000EX000000EX000000E",
+      "box": {
+        "left": 38.39062340039062,
+        "top": 283.5845879658749,
+        "right": 289.7979640581844,
+        "bottom": 293.7845878408749
+      }
+    },
+    {
+      "code": "unusual_number",
+      "message": "\"000000000000000000000000000000000000000000000000000000000000000000000000\" does not have the usual form of this number: registration number.",
+      "page": 1,
+      "character_count": null,
+      "label": null,
+      "text": "00000000000000000000000000000000000000000000000000",
+      "box": {
+        "left": 38.39062340039062,
+        "top": 323.3345863096249,
+        "right": 291.7451224430529,
+        "bottom": 333.5345861846249
+      }
+    },
+    {
+      "code": "unusual_number",
+      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number: EU tax number.",
+      "page": 1,
+      "character_count": null,
+      "label": null,
+      "text": "EX000000EX000000EX000000EX000000EX000000EX000000E",
+      "box": {
+        "left": 38.39062340039062,
+        "top": 363.084584653375,
+        "right": 289.7979640581844,
+        "bottom": 373.2845845283749
+      }
+    },
+    {
+      "code": "unusual_number",
+      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number: tax number.",
+      "page": 1,
+      "character_count": null,
+      "label": null,
+      "text": "EX000000EX000000EX000000EX000000EX000000EX00000",
+      "box": {
+        "left": 305.4843622714844,
+        "top": 295.58458746587496,
+        "right": 546.4516167302818,
+        "bottom": 305.78458734087496
+      }
+    }
+  ],
+  "is_partial": true,
+  "failure": "The data does not fit the output model: total: Field required; currency_symbol: Field required; net_total: Field required",
+  "leftovers": [
+    {
+      "text": "TOTAL DUE: -1 170 551 727 685 917 Ft",
+      "page": 2
+    },
+    {
+      "text": "DESCRIPTION",
+      "page": 2
+    },
+    {
+      "text": "QUANTITY",
+      "page": 2
+    },
+    {
+      "text": "NET UNIT PRICE",
+      "page": 2
+    },
+    {
+      "text": "NET LINE TOTAL",
+      "page": 2
+    },
+    {
+      "text": "VAT",
+      "page": 2
+    },
+    {
+      "text": "GROSS LINE TOTAL",
+      "page": 2
+    },
+    {
+      "text": "KayakPaddleKayak",
+      "page": 2
+    },
+    {
+      "text": "PaddleKayakPaddl",
+      "page": 2
+    },
+    {
+      "text": "eKayakPaddleKaya",
+      "page": 2
+    },
+    {
+      "text": "-987",
+      "page": 2
+    },
+    {
+      "text": "987 653 217,765432",
+      "page": 2
+    },
+    {
+      "text": "-975 459 773 071",
+      "page": 2
+    },
+    {
+      "text": "-1 170 551 727 685",
+      "page": 2
+    },
+    {
+      "text": "1",
+      "page": 2
+    },
+    {
+      "text": "kPaddleKayakPad",
+      "page": 2
+    },
+    {
+      "text": "654,123457",
+      "page": 2
+    },
+    {
+      "text": "20%",
+      "page": 2
+    },
+    {
+      "text": "Ft",
+      "page": 2
+    },
+    {
+      "text": "603,28 Ft",
+      "page": 2
+    },
+    {
+      "text": "923,94 Ft",
+      "page": 2
+    },
+    {
+      "text": "dleKayakPaddleKa",
+      "page": 2
+    },
+    {
+      "text": "barrels",
+      "page": 2
+    },
+    {
+      "text": "yakPaddleKayakPa",
+      "page": 2
+    },
+    {
+      "text": "ddle",
+      "page": 2
+    },
+    {
+      "text": "AshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilA",
+      "page": 2
+    },
+    {
+      "text": "shAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAshAndOilAs",
+      "page": 2
+    },
+    {
+      "text": "hAndOilAshAndOilAshAndOilAshAndOil",
+      "page": 2
+    },
+    {
+      "text": "A drying rack for",
+      "page": 2
+    },
+    {
+      "text": "wet suits, welded",
+      "page": 2
+    },
+    {
+      "text": "from old bicycle",
+      "page": 2
+    },
+    {
+      "text": "PADDL",
+      "page": 2
+    },
+    {
+      "text": "2",
+      "page": 2
+    },
+    {
+      "text": "frames, painted",
+      "page": 2
+    },
+    {
+      "text": "1 pcs",
+      "page": 2
+    },
+    {
+      "text": "7 Ft",
+      "page": 2
+    },
+    {
+      "text": "7 Ft",
+      "page": 2
+    },
+    {
+      "text": "7 Ft",
+      "page": 2
+    },
+    {
+      "text": "E",
+      "page": 2
+    },
+    {
+      "text": "twice in dark blue",
+      "page": 2
+    },
+    {
+      "text": "and folded so that",
+      "page": 2
+    },
+    {
+      "text": "it fits under a bed",
+      "page": 2
+    },
+    {
+      "text": "NET TOTAL:",
+      "page": 2
+    },
+    {
+      "text": "-975 459 773 071 596 Ft",
+      "page": 2
+    },
+    {
+      "text": "20% VAT:",
+      "page": 2
+    },
+    {
+      "text": "-195 091 954 614 321 Ft",
+      "page": 2
+    },
+    {
+      "text": "PADDLE VAT:",
+      "page": 2
+    },
+    {
+      "text": "0 Ft",
+      "page": 2
+    },
+    {
+      "text": "TOTAL DUE:",
+      "page": 2
+    },
+    {
+      "text": "-1 170 551 727 685 917 Ft",
+      "page": 2
+    },
+    {
+      "text": "COMMENT",
+      "page": 2
+    },
+    {
+      "text": "Reference invoice number:",
+      "page": 2
+    },
+    {
+      "text": "RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP204RP",
+      "page": 2
+    },
+    {
+      "text": "204RP204RP204RP204RP204RP204RP204RP204",
+      "page": 2
+    },
+    {
+      "text": "PaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddles",
+      "page": 2
+    },
+    {
+      "text": "FloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPa",
+      "page": 2
+    },
+    {
+      "text": "ddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloatPaddlesFloat",
+      "page": 2
+    },
+    {
+      "text": "PAID",
+      "page": 2
+    }
+  ]
+}

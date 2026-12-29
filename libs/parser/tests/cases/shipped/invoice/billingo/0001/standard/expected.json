@@ -1,0 +1,85 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billingo",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Electronic invoice",
+    "kind": "invoice",
+    "invoice_number": "RP-2028-316",
+    "seller_name": "Riverside Paddles",
+    "seller_address": "Sample City\n14 Example Street\n00014\nExampleland",
+    "seller_tax_number": "00000014-0-00",
+    "seller_registration_number": "00-00-000014",
+    "bank_account": "00000000-00000014",
+    "iban": "EX00000000000014",
+    "bank_name": "Example Bank (fictional)",
+    "swift": "EXAMPLE0",
+    "buyer_name": "Northfield Test Industries Inc.",
+    "buyer_address": "Test Springs\n240 Sample Avenue\n00200\nExampleland",
+    "buyer_tax_number": "00000200-0-00",
+    "issue_date": "2028-02-09",
+    "supply_date": "2028-02-11",
+    "due_date": "2028-03-01",
+    "payment_method": "Bank transfer",
+    "net_total": "80399",
+    "total": "96479",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "other_document_number": "RP-P-57",
+    "comment": "The dent is on the left blade.",
+    "stamp": "PAID",
+    "items": [
+      {
+        "name": "Kayak paddle, ash wood",
+        "note": "Two parts, 220 cm",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "40330",
+        "net": "80660",
+        "vat_rate": "20",
+        "gross": "96792"
+      },
+      {
+        "name": "Drip ring",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "613.7795",
+        "net": "2455.12",
+        "vat_rate": "20",
+        "gross": "2946.14"
+      },
+      {
+        "name": "Price cut for a dent",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "-2716",
+        "net": "-2716",
+        "vat_rate": "20",
+        "gross": "-3259.2"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "16080"
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/1"
+    },
+    {
+      "name": "legal_note",
+      "text": "Whoever finds a mistake in this document may keep it."
+    },
+    {
+      "name": "service_note",
+      "text": "Example Billing printed these lines.\nIt lives in Sample City and likes round numbers."
+    }
+  ]
+}
