@@ -190,24 +190,49 @@ it('wants the name of the template when a branch touches several', async () => {
   expect(output).toContain('a.ts: amount: 47.35');
 });
 
-it('shows how many files a layout has, and warns when the texts of the template are not in it', async () => {
+/** Commits two samples of the template, so that these texts are fixed. */
+function addSamples(change: (file: string, text: string) => void, ...texts: string[]): void {
+  const page = write(...texts.map((text, index): [number, number, string] => [10, 80 - index * 15, text]));
+  for (const sample of ['one', 'two']) {
+    change(`${acme}/samples/${sample}/output.pdf`, makePdf({ pages: [page] }).toString('latin1'));
+  }
+}
+
+it('shows how many files a layout has, and how many of the fixed texts, without a warning for few', async () => {
   const { run, change, layout } = await prepareLayout();
-  const addSamples = (text: string): void => {
-    for (const sample of ['one', 'two']) {
-      change(`${acme}/samples/${sample}/output.pdf`, makePdf({ pages: [write([10, 80, text])] }).toString('latin1'));
-    }
-  };
   change(`${acme}/a.ts`, 'new');
 
   const [, withoutSamples] = await run(runPrivacy, '--layout', layout);
-  addSamples('Brightwater');
-  const [, wrong] = await run(runPrivacy);
-  addSamples('Repair for Alex Sample');
+  addSamples(change, 'Repair for Alex Sample', 'Delivery', 'Warranty', 'Opening hours');
   const [, right] = await run(runPrivacy);
 
   expect(withoutSamples).toContain(`invoice/acme/0001: ${layout}, 1 files. Too few samples`);
-  expect(wrong).toContain('with 0% of its fixed texts. WARNING: this looks like the wrong layout');
-  expect(right).toContain('with 100% of its fixed texts\n');
+  expect(right).toContain('with 25% of its fixed texts\n');
+});
+
+it('warns when a layout that is not noted has more of the fixed texts, and names it', async () => {
+  const { workspace, originals, run, change, layout } = await prepareLayout();
+  writeFileSync(
+    path.join(originals, 'two.pdf'),
+    makePdf({
+      pages: [write([90, 90, 'Brightwater'], [90, 70, 'Harbour fee'], [90, 50, 'Paid by card at the office'])],
+    }),
+  );
+  await run(runInventory, originals);
+  const files = globSync('private/dev-loop/originals/layouts/*.md', { cwd: path.dirname(workspace) });
+  const other = files.map((file) => path.parse(file).name).find((name) => name !== layout) ?? '';
+
+  addSamples(change, 'Brightwater', 'Harbour fee', 'Repair for Alex Sample');
+  const [, wrong] = await run(runPrivacy, '--layout', layout);
+  const [, both] = await run(runPrivacy, '--layout', `${layout},${other}`);
+  addSamples(change, 'Brightwater', 'Delivery');
+  const [, unclear] = await run(runPrivacy, '--layout', layout);
+
+  expect(wrong).toContain(`with 33% of its fixed texts. WARNING: ${other} has 67%, so this is the wrong layout`);
+  expect(both).not.toContain('WARNING');
+  expect(unclear).toContain(
+    `with 0% of its fixed texts. This cannot tell whether it is the right one; ${other} has 50%`,
+  );
 });
 
 it('remembers the layout of a branch that touches no template', async () => {
@@ -403,7 +428,7 @@ it('compares the message of a commit, but not its hash, which can look like an a
   expect(withAmount).toMatch(new RegExp(`NOT compared .*:\n {2}message of ${hash}: belongs`));
 });
 
-it('warns when the texts of the cases of a schema are not in its layout', async () => {
+it('does not call a layout right that has none of the texts of the cases of a schema', async () => {
   const { run, change, layout } = await prepareLayout();
   for (const name of ['one', 'two']) {
     const pdf = makePdf({ pages: [write([10, 80, 'Brightwater'])] }).toString('latin1');
@@ -412,7 +437,7 @@ it('warns when the texts of the cases of a schema are not in its layout', async 
 
   const [, output] = await run(runPrivacy, '--layout', layout);
 
-  expect(output).toContain('with 0% of its fixed texts. WARNING: this looks like the wrong layout');
+  expect(output).toContain('with 0% of its fixed texts. This cannot tell whether it is the right one\n');
 });
 
 /** Commits a change on the public branch and merges it into the branch `work`. */
