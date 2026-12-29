@@ -6,7 +6,7 @@ from typing import Any
 import pytest
 from deterministic_parser import SHIPPED_LIBRARY, Complete, parse_pdf
 from made_carts import LEFT, SMALL, TOTAL, USUAL, ExtraText, MadeCart, MadeRow, make_cart
-from thrivecart import list_warnings, read_fields, vary
+from thrivecart import PLAIN, list_warnings, read_fields, vary
 
 TOTALS_TOP = 37.1
 CLOSING_TOP = 29.5
@@ -15,6 +15,9 @@ CLOSING_ROWS = 17
 TOTALS_ROWS = 19
 AMOUNT = 5
 ROW = MadeRow(names=("Clay",), amount="$5.00")
+NOTED = replace(ROW, notes=("Paid at once",))
+LATER = replace(ROW, is_later=True)
+ITEMS = (NOTED,) * 5 + (ROW,) * 6
 # A repeated header of the table.
 HEADER_TOP = 39.2
 DESCRIPTION = (LEFT + 3, HEADER_TOP, "Description", USUAL)
@@ -24,9 +27,14 @@ STRAYS = ("Paid", "$7.00")
 
 def fill_page(count: int, **changes: Any) -> MadeCart:  # noqa: ANN401 -- the fields have different types
     """Makes an invoice with some rows and only a total."""
-    total = f"${count * AMOUNT}.00"
+    return fill_with((ROW,) * count, **changes)
+
+
+def fill_with(rows: tuple[MadeRow, ...], **changes: Any) -> MadeCart:  # noqa: ANN401 -- the fields have different types
+    """Makes an invoice with these rows and only a total, which leaves out the later payments."""
+    items = [row for row in rows if not row.is_later]
+    total = f"${len(items) * AMOUNT}.00"
     totals = (("Total:", total),)
-    rows = (ROW,) * count
     return vary(rows=rows, amount=total, totals=totals, **changes)
 
 
@@ -55,10 +63,25 @@ def test_closing_part_without_a_contact() -> None:
 
 
 @pytest.mark.parametrize(
+    ("rows", "more_buyer"),
+    [
+        ((NOTED,) * 8 + (ROW,) * 4, ("Floor",)),
+        (ITEMS + (LATER,) * 2, ("Floor", "Room")),
+    ],
+    ids=["total at 724.8", "total at 725.5"],
+)
+def test_closing_part_that_just_did_not_fit(rows: tuple[MadeRow, ...], more_buyer: tuple[str, ...]) -> None:
+    buyer = (*PLAIN.buyer, *more_buyer)
+
+    assert is_complete(fill_with(rows, buyer=buyer, closing_top=CLOSING_TOP))
+
+
+@pytest.mark.parametrize(
     "roomy",
     [
         fill_page(CLOSING_ROWS, totals_top=TOTALS_TOP),
         fill_page(CLOSING_ROWS - 1, closing_top=CLOSING_TOP),
+        fill_page(CLOSING_ROWS - 3, closing_top=CLOSING_TOP),
         vary(totals_top=TOTALS_TOP),
         vary(closing_top=CLOSING_TOP),
     ],

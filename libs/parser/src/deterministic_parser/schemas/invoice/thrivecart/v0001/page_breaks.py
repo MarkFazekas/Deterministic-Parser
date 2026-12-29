@@ -8,7 +8,10 @@ if TYPE_CHECKING:
 
 
 class Part(NamedTuple):
-    """The places of a part that the layout never breaks, in points at the usual scale."""
+    """The places of a part that the layout never breaks, in points at the usual scale.
+
+    They were measured on PDFs of our generator, because all originals have one page.
+    """
 
     # From the top of the paper to the first line, if the part starts a page.
     first: float
@@ -20,7 +23,7 @@ def is_moved(frame: Frame, before: Text, lines: Lines, distance: float, part: Pa
     """Tells whether the lines of a part start the next page.
 
     This is stricter than `TextFlow`, because a whole part stands at one place only and leaves no line behind. The
-    distance is the smallest one between the part and the line before it on the same page.
+    distance is the one between the part and the line before it if both are on the same page.
     """
     first = lines[0]
     is_next_page = first.page == before.page + 1

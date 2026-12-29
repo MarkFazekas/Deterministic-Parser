@@ -19,12 +19,13 @@ CONTACT = re.compile(r"https?://\S+|[^\s@:]+@[^\s@:]+[.][^\s@:.]+")
 WIDTH = 478.5
 # From the top of one line to the top of the next. On a page with much space, the closing part moves down.
 SMALLEST_DISTANCE = 36.1
+USUAL_DISTANCE = 36.7
 SUPPORT_LINE = 10.5
 SUPPORT_TO_LINK = (16.4, 17.1)
 LINK_TO_NOTICE = (27.6, 28.5)
 # All of it stays together. The last line is the notice.
 PLACE = 29.5
-END = 35.4
+END = 36.7
 PART = Part(first=PLACE, last=END)
 PAGE_NUMBER_SIZE = 8
 # From the top of the number of the page to the end of the paper.
@@ -80,7 +81,7 @@ def _is_below(frame: Frame, last_total: Text, lines: Lines) -> bool:
     first = lines[0]
     if first.page == last_total.page:
         return frame.measure(last_total, first) >= SMALLEST_DISTANCE
-    return is_moved(frame, last_total, lines, SMALLEST_DISTANCE, PART)
+    return is_moved(frame, last_total, lines, USUAL_DISTANCE, PART)
 
 
 def _is_in_the_middle(frame: Frame, line: Text, size: float) -> bool:
