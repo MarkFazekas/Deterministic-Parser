@@ -119,7 +119,8 @@ LABELS = (
 )
 # What happened to a payment. No page that proves how a refund is printed is known, so it must not look like a payment.
 RETURNED = re.compile(
-    r"(?i)refund|revers|return|charge\s?back|dispute|cancel|denied|decline|fail|pending|unpaid|\bpaid\b|conversion|convert"
+    r"(?i)refund|revers|return|charge\s?back|dispute|cancel|denied|decline|fail|pending|unpaid|\bpaid\b|"
+    r"\bvoid|expired|\bhold\b|received|conversion|convert"
 )
 
 

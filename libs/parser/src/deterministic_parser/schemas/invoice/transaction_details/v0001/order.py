@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.transaction_details.v0001 import blocks, cells, labels
 from deterministic_parser.schemas.invoice.transaction_details.v0001.amounts import AMOUNT, parse_quantity
+from deterministic_parser.schemas.invoice.transaction_details.v0001.sums import is_product
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -158,7 +159,10 @@ class _OrderReader:
             return None
         if not all(are_columns):
             return None
-        return OrderRow(quantity, price, subtotal)
+        row = OrderRow(quantity, price, subtotal)
+        # Two numbers beside each other look like one with thousands, and only a price shows which of them it is.
+        is_clear = " " not in numbers.quantity.text or (price and is_product(row))
+        return row if is_clear else None
 
     def _is_name(self, lines: Lines) -> bool:
         edges = self._edges

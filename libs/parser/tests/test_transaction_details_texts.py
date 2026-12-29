@@ -29,11 +29,6 @@ def test_data_about_a_parcel(line: str) -> None:
     assert is_left(line, vary(tracking=(line,)))
 
 
-@pytest.mark.parametrize("line", ["Paid", "7", "12.50", "VAT ID: 17", "hello@maple.example Paid", "Phone 23"])
-def test_unknown_contact(line: str) -> None:
-    assert is_left(line, vary(receiver=("Maple Test Goods", line)))
-
-
 @pytest.mark.parametrize("status", ["of this payment is Verified 7", "of this payment is Paid", "is Verified"])
 def test_other_status_of_the_receiver(status: str) -> None:
     text = f"The receiver {status}"

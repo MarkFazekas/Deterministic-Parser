@@ -95,6 +95,8 @@ class MadeTransaction:
     receiver: Lines = ("Maple Test Goods", "https://maple.example", "hello@maple.example")
     receiver_status: str = "The receiver of this payment is Verified"
     help_text: str = "Need help? Ask Sample Pay about this payment."
+    # From the line above the box with the help.
+    to_help: float = 21
     memo_heading: str = "Memo"
     memo: Lines = ()
     # How large the browser prints the page.
@@ -305,7 +307,7 @@ def _write_below(pages: _Pages, made: MadeTransaction) -> None:
     if made.receiver_status:
         pages.write_block((made.receiver_status,), 10.3)
     if made.help_text:
-        text = pages.go_on(made.help_text, 21)
+        text = pages.go_on(made.help_text, made.to_help)
         pages.write(HELP_LEFT, text, SMALL)
         space = 25
     if made.memo:

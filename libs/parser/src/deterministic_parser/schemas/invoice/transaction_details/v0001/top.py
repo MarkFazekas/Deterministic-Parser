@@ -36,7 +36,8 @@ class Paid(NamedTuple):
 
 def read_names(document: Document, parts: Parts, receiver: str) -> list[str]:
     """Reads the two titles, and returns the names of the seller that the page prints. They must be the same."""
-    names = list(filter(None, (_read_title(document, parts), receiver)))
+    seller = _read_title(document, parts, receiver)
+    names = list(filter(None, (seller, receiver)))
     if len(set(map(squash, names))) > 1:
         document.warn("names_differ", "The name in the title is not that of the receiver.")
     return names
@@ -58,7 +59,7 @@ def read_gross(sheet: Sheet, fields: Sequence[Field]) -> Paid | None:
     return Paid(amount, currency)
 
 
-def _read_title(document: Document, parts: Parts) -> str:
+def _read_title(document: Document, parts: Parts, receiver: str) -> str:
     """Reads the two titles, and returns the name of the seller if the second one has it."""
     document.label(parts.page_title, labels.PAGE_TITLE)
     title = "\n".join(line.text for line in parts.title)
@@ -67,8 +68,18 @@ def _read_title(document: Document, parts: Parts) -> str:
     is_clear = not any(map(has_label, parts.title))
     if not is_known or not is_clear or not _is_at_place(parts):
         return ""
+    name = with_name["name"] if with_name else ""
+    if labels.tells_of_return(_leave_out_name(name, receiver)):
+        return ""
     document.data.read("title", *parts.title)
-    return with_name["name"] if with_name else ""
+    return name
+
+
+def _leave_out_name(text: str, receiver: str) -> str:
+    """Returns what stands behind the name of the receiver, which can have other line breaks, or all of the text."""
+    letters = map(re.escape, squash(receiver))
+    name = re.match(r"\s*".join(letters), text)
+    return text[name.end() :] if name else text
 
 
 def _is_at_place(parts: Parts) -> bool:

@@ -33,6 +33,14 @@ def find_mistakes(amounts: Amounts) -> Iterator[str]:
     yield from _check_details(amounts)
 
 
+def is_product(item: OrderRow) -> bool:
+    """Tells whether the subtotal can come from a price that had more decimals than are printed."""
+    _, _, exponent = item.subtotal.as_tuple()
+    rounding = HALF.scaleb(int(exponent))
+    difference = abs(item.quantity * item.price - item.subtotal)
+    return difference <= rounding * (item.quantity + 1)
+
+
 def _check_activities(amounts: Amounts) -> Iterator[str]:
     for number, activity in enumerate(amounts.activities, start=1):
         if activity.gross + activity.fee != activity.net:
@@ -45,7 +53,7 @@ def _check_activities(amounts: Amounts) -> Iterator[str]:
 def _check_order(amounts: Amounts) -> Iterator[str]:
     order = amounts.order
     for number, item in enumerate(order.rows, start=1):
-        if not _is_product(item):
+        if not is_product(item):
             yield f"The subtotal of item {number} is not its price times its quantity."
     if order.total is None:
         return
@@ -69,11 +77,3 @@ def _check_details(amounts: Amounts) -> Iterator[str]:
     fee = details.get("transaction_fee", ZERO)
     if details.get("net_amount") not in {None, gross + fee}:
         yield "The net amount is not the gross amount with the fee."
-
-
-def _is_product(item: OrderRow) -> bool:
-    """Tells whether the subtotal can come from a price that had more decimals than are printed."""
-    _, _, exponent = item.subtotal.as_tuple()
-    rounding = HALF.scaleb(int(exponent))
-    difference = abs(item.quantity * item.price - item.subtotal)
-    return difference <= rounding * (item.quantity + 1)

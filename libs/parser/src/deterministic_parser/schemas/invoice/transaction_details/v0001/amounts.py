@@ -13,7 +13,7 @@ PLAIN_NUMBER = "[1-9][0-9]{3,}(?:,[0-9]+)?"
 SYMBOL = f"[A-Z]{{0,3}}{SIGN}"
 AMOUNT = rf"-?(?:{SYMBOL})?{NUMBER} [A-Z]{{3}}"
 FIRST_AMOUNT = re.compile(rf"-?(?P<symbol>{SYMBOL})?(?P<number>{NUMBER}) (?P<code>[A-Z]{{3}})")
-QUANTITY = re.compile("[0-9]+(?:,[0-9]+)?")
+QUANTITY = re.compile("(?:[0-9]+|[1-9][0-9]{0,2}(?: [0-9]{3})+)(?:,[0-9]+)?")
 MINUS = "-"
 
 
@@ -70,7 +70,7 @@ def find_currency(text: str) -> Currency | None:
 
 
 def parse_quantity(text: str) -> Decimal | None:
-    """Understands a quantity such as `2,5`."""
+    """Understands a quantity such as `2,5` or `1 000`."""
     return _to_decimal(text) if QUANTITY.fullmatch(text) else None
 
 

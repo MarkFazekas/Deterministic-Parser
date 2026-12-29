@@ -5,6 +5,7 @@ from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.transaction_details.v0001 import blocks, labels
+from deterministic_parser.schemas.invoice.transaction_details.v0001.contacts import is_contact
 from deterministic_parser.schemas.invoice.transaction_details.v0001.frame import (
     ABOVE_HEADING,
     BELOW_HEADING,
@@ -19,7 +20,7 @@ if TYPE_CHECKING:
 
 # All lengths are in points at the usual scale, from the top of one line to that of the next one.
 TO_STATUS = (9.5, 12.8)
-TO_HELP = (19.3, 23)
+TO_HELP = (18, 23)
 BELOW_HELP = (22, 27.5)
 HELP_INDENT = 8.5
 FIRST_HELP_LINE = (11.2, 14.5)
@@ -27,9 +28,6 @@ FIRST_HELP_LINE = (11.2, 14.5)
 HELP_MARGIN = 18
 # The label and the name.
 LEAST_LINES = 2
-# What the seller tells below its name: a web address, an email address or a number. Only a number can have a space.
-ADDRESS = re.compile(r"(?=.*[^\W\d_])\S+[.@/]\S+")
-NUMBER = re.compile(r"[+]?(?=(?:\D*[0-9]){7})[0-9 ()./-]+")
 VERIFIED = re.compile("(?:[A-Z][A-Za-z-]* - )?(?:Unverified|Verified)")
 
 
@@ -128,7 +126,7 @@ def _is_receiver(frame: Frame, heading: Text, lines: Lines, below: _Next) -> boo
 
 def _is_contact(frame: Frame, before: Text, line: Text) -> bool:
     """Tells whether a line below the name is a whole address or number, or the rest of a long address."""
-    if ADDRESS.fullmatch(line.text) or NUMBER.fullmatch(line.text):
+    if is_contact(line.text):
         return True
     has_space = " " in f"{before.text}{line.text}"
     return not has_space and blocks.is_broken(frame, before, line, frame.width)

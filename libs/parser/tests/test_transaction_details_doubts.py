@@ -40,12 +40,28 @@ def test_money_that_came_in() -> None:
     assert is_left("$55,10 USD", vary(gross="$55,10 USD"))
 
 
-@pytest.mark.parametrize("status", ["Refunded", "Partially refunded", "Pending", "Completed Refunded", "Reversed"])
+@pytest.mark.parametrize(
+    "status",
+    [
+        "Refunded",
+        "Partially refunded",
+        "Pending",
+        "Completed Refunded",
+        "Reversed",
+        "Completed Voided",
+        "Completed Void",
+        "Completed Expired",
+        "Completed On hold",
+        "Completed Received",
+    ],
+)
 def test_status_of_a_payment_that_came_back(status: str) -> None:
     assert is_left(status, vary_field(STATUS, status))
 
 
-@pytest.mark.parametrize("kind", ["Refund", "Reversed Payment", "Currency Conversion"])
+@pytest.mark.parametrize(
+    "kind", ["Refund", "Reversed Payment", "Currency Conversion", "Payment received", "Payment on hold", "Voided"]
+)
 def test_type_of_another_transaction(kind: str) -> None:
     assert is_left(kind, vary_field("Transaction type", kind))
     assert is_left(kind, vary_activity(1, (kind,)))

@@ -1,7 +1,7 @@
 """Tests of the numbers of Invoice / Transaction Details: the IDs, the amounts and what does not add up."""
 
 from dataclasses import replace
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import pytest
 from transaction_details import (
@@ -24,6 +24,12 @@ DATE, TYPE, TRANSACTION, *BELOW = PLAIN.fields
 STATUS, PRINTED_ID = BELOW
 MOVED = ("Invoice ID", ("TEST0TRANSACTION1",))
 OTHER = ("Invoice ID", ("TEST0TRANSACTION2",))
+
+
+def _make_beads(quantity: str, price: str, subtotal: str) -> MadeTransaction:
+    price_text, subtotal_text = f"{price} USD", f"{subtotal} USD"
+    beads = (("-",), ("Beads",), quantity, price_text, subtotal_text)
+    return vary(items=(beads,))
 
 
 def test_transaction_id_with_the_other_label() -> None:
@@ -84,6 +90,39 @@ def test_thousands() -> None:
     assert not list_warnings(made)
 
 
+@pytest.mark.parametrize(
+    ("printed", "quantity", "subtotal"),
+    [
+        ("1 000", "1000", "$100,00"),
+        ("1000", "1000", "$100,00"),
+        ("12 345,5", "12345.5", "$1 234,55"),
+        ("1 234 567", "1234567", "$123 456,70"),
+    ],
+)
+def test_thousands_of_an_item(printed: str, quantity: str, subtotal: str) -> None:
+    items: Any = read_fields(_make_beads(printed, "$0,10", subtotal))["items"]
+
+    assert [item["quantity"] for item in items] == [quantity]
+
+
+@pytest.mark.parametrize(
+    ("printed", "price", "subtotal"),
+    [
+        # Two numbers beside each other: the first one fits the subtotal.
+        ("2 150", "$0,07", "$0,14"),
+        ("1 000", "$49,05", "$49,05"),
+        # Nothing tells whether it is one number.
+        ("1 000", "$0,00", "$0,00"),
+        ("10 00", "$0,10", "$100,00"),
+        ("1 0000", "$0,10", "$1 000,00"),
+        ("1234 567", "$0,10", "$123 456,70"),
+        ("0 100", "$0,10", "$10,00"),
+    ],
+)
+def test_numbers_that_are_not_one_quantity(printed: str, price: str, subtotal: str) -> None:
+    assert is_left("Beads", _make_beads(printed, price, subtotal))
+
+
 def test_page_without_an_order() -> None:
     fee, net = PLAIN.rows[-2:]
     service = ("Please ring twice.", "-$55,10 USD")
@@ -96,9 +135,7 @@ def test_page_without_an_order() -> None:
 
 
 def test_price_with_more_decimals_than_printed() -> None:
-    beads = (("-",), ("Beads",), "30", "$1,64 USD", "$49,05 USD")
-
-    assert not list_warnings(vary(items=(beads,)))
+    assert not list_warnings(_make_beads("30", "$1,64", "$49,05"))
 
 
 @pytest.mark.parametrize(
