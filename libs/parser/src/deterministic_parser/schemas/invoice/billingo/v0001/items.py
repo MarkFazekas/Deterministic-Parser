@@ -1,0 +1,91 @@
+"""Understands the rows of the table and reads them."""
+
+from typing import TYPE_CHECKING, NamedTuple
+
+from deterministic_parser.schemas.invoice.billingo.v0001.amounts import parse_code, parse_number, parse_rate
+from deterministic_parser.schemas.invoice.billingo.v0001.codes import fits
+from deterministic_parser.schemas.invoice.billingo.v0001.rows import GROSS, NAME, NET, QUANTITY, RATE, UNIT_PRICE
+from deterministic_parser.schemas.invoice.billingo.v0001.sum_check import ItemNumbers
+
+if TYPE_CHECKING:
+    from decimal import Decimal
+
+    from deterministic_parser.schema import Document, Text
+    from deterministic_parser.schemas.invoice.billingo.v0001.amounts import Money
+    from deterministic_parser.schemas.invoice.billingo.v0001.rows import Row
+
+FIRST_NUMBER = r"^-?[0-9][0-9 ]*(?:,[0-9]+)?(?=\s|$)"
+# A single word such as "pcs" or "days/month", with or without a digit of a square meter, so that a second one behind it is not taken for a part of it.
+UNIT = r"[^\W\d_]+(?:[./-]+[^\W\d_]+)*[.23²³]?"
+
+
+class NotUnderstoodError(ValueError):
+    """A number of a row is not certain, so the row is not read."""
+
+
+class Quantity(NamedTuple):
+    """The number and the unit in the column of the quantity."""
+
+    number: Text | None
+    unit: Text
+
+    def parse(self) -> Decimal | None:
+        """Understands the number, if the rest is a unit."""
+        if self.number is None or not fits(UNIT, self.unit.text):
+            return None
+        return parse_number(self.number.text)
+
+
+class Item(NamedTuple):
+    """A row whose numbers are understood."""
+
+    row: Row
+    quantity: Quantity
+    numbers: ItemNumbers
+
+
+def understand(row: Row, money: Money) -> Item | None:
+    """Understands the numbers of a row, or nothing if one of them is not certain."""
+    quantity = _split_quantity(row.cells[QUANTITY][0])
+    printed = row.get_text(RATE)
+    rate = parse_rate(printed)
+    try:
+        numbers = ItemNumbers(
+            quantity=_expect(quantity.parse()),
+            unit_price=_expect(money.parse_price(row.get_text(UNIT_PRICE))),
+            net=_expect(money.parse_row(row.get_text(NET))),
+            rate=rate,
+            code=_expect(parse_code(printed)) if rate is None else None,
+            gross=_expect(money.parse_row(row.get_text(GROSS))),
+        )
+    except NotUnderstoodError:
+        return None
+    return Item(row, quantity, numbers)
+
+
+def read_item(document: Document, item: Item, money: Money) -> None:
+    """Reads a row into the data."""
+    row = item.row
+    document.fixed_text(row.number, row.number.text)
+    fields = document.data.add_row("items")
+    fields.read(NAME, *row.cells[NAME])
+    fields.read("note", *row.note)
+    fields.read(QUANTITY, item.quantity.number, convert=parse_number)
+    fields.read("unit", item.quantity.unit)
+    # The unit price is understood already, and it can have more decimals than the others.
+    for name in (UNIT_PRICE, NET, GROSS):
+        fields.read(name, *row.cells[name], convert=money.parse_price)
+    # Only one of them is understood.
+    fields.read(RATE, *row.cells[RATE], convert=parse_rate)
+    fields.read("vat_code", *row.cells[RATE], convert=parse_code)
+
+
+def _split_quantity(cell: Text) -> Quantity:
+    number = cell.search(FIRST_NUMBER)
+    return Quantity(number, cell.leave_out(number) if number else cell)
+
+
+def _expect[Understood](found: Understood | None) -> Understood:
+    if found is None:
+        raise NotUnderstoodError
+    return found

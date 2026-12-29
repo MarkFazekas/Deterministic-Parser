@@ -1,0 +1,63 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "billingo",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice",
+    "kind": "invoice",
+    "invoice_number": "RP-2028-372",
+    "seller_name": "Riverside Paddles",
+    "seller_address": "Sample City\n14 Example Street\n00014\nExampleland",
+    "seller_tax_number": "00000014-0-00",
+    "seller_eu_tax_number": "EX00000014",
+    "iban": "EX00000000000014",
+    "buyer_name": "Casey Example",
+    "buyer_address": "Demo Harbour\n7 Placeholder Lane\n00300",
+    "issue_date": "2028-05-08",
+    "due_date": "2028-05-29",
+    "payment_method": "Cash",
+    "net_total": "70.23",
+    "total": "84.28",
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "items": [
+      {
+        "name": "Rent of a rowing boat",
+        "quantity": "2.5",
+        "unit": "hours",
+        "unit_price": "13.40",
+        "net": "33.50",
+        "vat_rate": "20",
+        "gross": "40.20"
+      },
+      {
+        "name": "Swim vest, small",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "36.725",
+        "net": "36.73",
+        "vat_rate": "20",
+        "gross": "44.08"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "vat": "14.05"
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "page_numbers",
+      "text": "1/1"
+    },
+    {
+      "name": "legal_note",
+      "text": "Whoever finds a mistake in this document may keep it."
+    }
+  ]
+}

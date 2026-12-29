@@ -236,3 +236,4 @@ xobjid
 xobjmap
 thrivecart
 woocommerce
+billingo

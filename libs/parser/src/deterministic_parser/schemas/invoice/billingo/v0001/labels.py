@@ -1,0 +1,70 @@
+"""The labels of the layout. Their wordings in other languages belong into `.po` files in this folder."""
+
+from deterministic_parser.schemas.languages import Languages
+
+LANGUAGES = Languages(__file__)
+
+INVOICE = LANGUAGES.label("title of an invoice", "Invoice", "Electronic invoice")
+PROFORMA = LANGUAGES.label("title of a proforma", "Proforma")
+CORRECTION = LANGUAGES.label("title of a correction", "Corrective invoice", "Electronic corrective invoice")
+
+SELLER = LANGUAGES.label("seller", "SELLER")
+BUYER = LANGUAGES.label("buyer", "BUYER")
+TAX_NUMBER = LANGUAGES.label("tax number", "VAT ID:")
+REGISTRATION_NUMBER = LANGUAGES.label("registration number", "COMPANY REGISTRATION NUMBER:")
+EU_TAX_NUMBER = LANGUAGES.label("EU tax number", "EU VAT ID:")
+ACCOUNT = LANGUAGES.label("account number", "BANK ACCOUNT NO.:")
+IBAN = LANGUAGES.label("IBAN", "IBAN:")
+BANK_NAME = LANGUAGES.label("bank name", "BANK:")
+SWIFT = LANGUAGES.label("SWIFT code", "SWIFT/BIC:")
+
+ISSUE_DATE = LANGUAGES.label("date of issue", "ISSUE DATE:")
+PROFORMA_DATE = LANGUAGES.label("date of issue of a proforma", "PROFORMA DATE:")
+SUPPLY_DATE = LANGUAGES.label("date of supply", "FULFILLMENT DATE:")
+DUE_DATE = LANGUAGES.label("due date", "DUE DATE:")
+PAYMENT_METHOD = LANGUAGES.label("payment method", "PAYMENT METHOD:")
+
+NAME = LANGUAGES.label("description", "DESCRIPTION")
+QUANTITY = LANGUAGES.label("quantity", "QUANTITY")
+UNIT_PRICE = LANGUAGES.label("unit price", "NET UNIT PRICE")
+NET_PRICE = LANGUAGES.label("net price", "NET LINE TOTAL")
+VAT_RATE = LANGUAGES.label("VAT rate", "VAT")
+GROSS_PRICE = LANGUAGES.label("gross price", "GROSS LINE TOTAL")
+
+NET_TOTAL = LANGUAGES.label("net total", "NET TOTAL:")
+# The rate or the code stands before it.
+RATE_LINE = LANGUAGES.label("VAT of a rate", "VAT:")
+# Above the table and below it.
+TOTAL = LANGUAGES.label("total", "TOTAL DUE:")
+
+COMMENT = LANGUAGES.label("comment", "COMMENT")
+# The service writes these with a number into the first line of the comment.
+AFTER_PROFORMA = LANGUAGES.label("number of the proforma before an invoice", "Based on proforma")
+CORRECTED = LANGUAGES.label("number of the corrected invoice", "Reference invoice number:")
+PAGE = LANGUAGES.label("page number", "Page")
+
+TITLES = (INVOICE, PROFORMA, CORRECTION)
+HEADERS = (NAME, QUANTITY, UNIT_PRICE, NET_PRICE, VAT_RATE, GROSS_PRICE)
+REFERENCES = (AFTER_PROFORMA, CORRECTED)
+PARTY_LABELS = (TAX_NUMBER, REGISTRATION_NUMBER, EU_TAX_NUMBER, ACCOUNT, BANK_NAME, IBAN, SWIFT)
+DETAILS = (ISSUE_DATE, PROFORMA_DATE, SUPPLY_DATE, DUE_DATE, PAYMENT_METHOD)
+LABELS = (
+    *TITLES,
+    *(SELLER, BUYER),
+    *PARTY_LABELS,
+    *DETAILS,
+    *HEADERS,
+    *(NET_TOTAL, RATE_LINE, TOTAL, COMMENT),
+    *REFERENCES,
+    PAGE,
+)
+# These are the same in many languages, so they do not tell which one it is.
+WITHOUT_LANGUAGE = (IBAN, SWIFT, BANK_NAME)
+# The name of a bank and a payment method have none of these in them, with or without a colon.
+SEPARATE_LABELS = (
+    *(SELLER, BUYER, TOTAL, NET_TOTAL, COMMENT),
+    *DETAILS,
+    *(ACCOUNT, TAX_NUMBER, REGISTRATION_NUMBER, EU_TAX_NUMBER, IBAN, SWIFT),
+)
+# Nobody writes these into a name, an address or a comment as a part of it.
+CLEAR_LABELS = (*DETAILS, ACCOUNT, REGISTRATION_NUMBER)
