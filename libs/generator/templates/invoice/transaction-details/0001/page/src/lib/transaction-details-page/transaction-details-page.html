@@ -1,0 +1,242 @@
+<h1 class="title">Transaction details</h1>
+<p class="introduction">
+  The page of a payment provider about one payment. Fill in what you need. Amounts are calculated while you type.
+</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="payment-heading">
+    <h2 id="payment-heading" class="heading">Payment</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Such as “Payment sent to” and the seller"
+          important="documents"
+          [label]="labels.title"
+          [field]="form.title"
+        />
+        <gen-input-field
+          kind="date"
+          [label]="labels.transactionDate"
+          [field]="form.transactionDate"
+          [hint]="describeDate(form.transactionDate().value(), dates().transactionDate)"
+        />
+        <gen-input-field
+          hint="With 24 hours, such as 14:05:09"
+          [label]="labels.transactionTime"
+          [field]="form.transactionTime"
+        />
+        <gen-input-field hint="Such as PST" [label]="labels.timeZone" [field]="form.timeZone" />
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+      </div>
+      <div class="column">
+        <gen-input-field hint="Such as “Checkout”" [label]="labels.transactionType" [field]="form.transactionType" />
+        <gen-input-field
+          hint="Prints as “Invoice ID” if there is no invoice ID"
+          important="documents"
+          [label]="labels.transactionId"
+          [field]="form.transactionId"
+        />
+        <gen-input-field
+          hint="Such as “Completed”"
+          [label]="labels.transactionStatus"
+          [field]="form.transactionStatus"
+        />
+        <gen-input-field [label]="labels.invoiceId" [field]="form.invoiceId" />
+        <gen-input-field [label]="labels.billingAgreementId" [field]="form.billingAgreementId" />
+        <gen-input-field [label]="labels.reason" [field]="form.reason" />
+        <gen-input-field kind="lines" [label]="labels.note" [field]="form.note" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="provider-heading">
+    <h2 id="provider-heading" class="heading">Payment provider</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Prints before “Transaction Fee”"
+          [label]="labels.providerName"
+          [field]="form.providerName"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="Prints below “Tracking Information”"
+          kind="lines"
+          [label]="labels.trackingNote"
+          [field]="form.trackingNote"
+        />
+        <gen-input-field
+          hint="Prints after “Need help?”"
+          kind="lines"
+          [label]="labels.helpNote"
+          [field]="form.helpNote"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="buyer-heading">
+    <h2 id="buyer-heading" class="heading">Buyer</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Name, tax number and address"
+          important="documents"
+          kind="lines"
+          [label]="labels.billingAddress"
+          [field]="form.billingAddress"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field hint="Such as “Confirmed”" [label]="labels.addressStatus" [field]="form.addressStatus" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">Seller</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="documents" [label]="labels.sellerName" [field]="form.sellerName" />
+        <gen-input-field hint="Such as “Verified”" [label]="labels.receiverStatus" [field]="form.receiverStatus" />
+      </div>
+      <div class="column">
+        <gen-input-field kind="url" [label]="labels.sellerWebsite" [field]="form.sellerWebsite" />
+        <gen-input-field kind="email" [label]="labels.sellerEmail" [field]="form.sellerEmail" />
+        <gen-input-field kind="tel" [label]="labels.sellerPhone" [field]="form.sellerPhone" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="activity-heading">
+    <h2 id="activity-heading" class="heading">Transaction activity</h2>
+    <p class="introduction">Steps such as an authorization. They do not change the other amounts.</p>
+    <gen-activities-editor
+      [activities]="form.activities"
+      [currency]="form.currency().value()"
+      [printedDates]="dates().activities"
+    />
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <gen-items-editor [items]="form.items" [labels]="itemLabels" [printed]="amounts().items" />
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Only for a payment without items"
+          kind="number"
+          [label]="labels.amount"
+          [field]="form.amount"
+          [unit]="form.currency().value()"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="Only without items; prints instead of “Gross Amount”"
+          [label]="labels.paidFor"
+          [field]="form.paidFor"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="amounts-heading">
+    <h2 id="amounts-heading" class="heading">Amounts</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          kind="number"
+          [label]="labels.salesTax"
+          [field]="form.salesTax"
+          [unit]="form.currency().value()"
+        />
+        <gen-input-field
+          kind="number"
+          [label]="labels.shipping"
+          [field]="form.shipping"
+          [unit]="form.currency().value()"
+        />
+        <gen-input-field
+          kind="number"
+          [label]="labels.handling"
+          [field]="form.handling"
+          [unit]="form.currency().value()"
+        />
+        <gen-input-field
+          kind="number"
+          [label]="labels.insurance"
+          [field]="form.insurance"
+          [unit]="form.currency().value()"
+        />
+        <gen-input-field
+          kind="number"
+          [label]="labels.discount"
+          [field]="form.discount"
+          [unit]="form.currency().value()"
+        />
+        <gen-input-field
+          hint="Is added to the net amount"
+          kind="number"
+          [label]="labels.fee"
+          [field]="form.fee"
+          [unit]="form.currency().value()"
+        />
+      </div>
+      <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="texts-heading">
+    <h2 id="texts-heading" class="heading">More texts</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Prints below the amounts, not as a link"
+          [label]="labels.agreementNote"
+          [field]="form.agreementNote"
+        />
+        <gen-input-field
+          hint="What the bank of the card answered"
+          kind="lines"
+          [label]="labels.cardResponses"
+          [field]="form.cardResponses"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field hint="Prints at the end" kind="lines" [label]="labels.memo" [field]="form.memo" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="look-heading">
+    <h2 id="look-heading" class="heading">Look</h2>
+    <div class="fields">
+      <div class="column">
+        <mat-form-field>
+          <mat-label>{{ labels['settings.pageName'] }}</mat-label>
+          <select matNativeControl [formField]="form.settings.pageName">
+            @for (name of pageNames; track name) {
+            <option [value]="name">{{ name }}</option>
+            }
+          </select>
+        </mat-form-field>
+        <mat-checkbox [formField]="form.settings.showZeroRows">{{ labels['settings.showZeroRows'] }}</mat-checkbox>
+      </div>
+      <mat-form-field>
+        <mat-label>{{ labels['settings.purchaseTotal'] }}</mat-label>
+        <select matNativeControl [formField]="form.settings.purchaseTotal">
+          @for (choice of purchaseTotalChoices; track choice[0]) {
+          <option [value]="choice[0]">{{ choice[1].label }}</option>
+          }
+        </select>
+        <mat-hint>{{ purchaseTotalHint() }}</mat-hint>
+      </mat-form-field>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="documents" [form]="form" [missing]="missing()" />
+  </section>
+</form>
