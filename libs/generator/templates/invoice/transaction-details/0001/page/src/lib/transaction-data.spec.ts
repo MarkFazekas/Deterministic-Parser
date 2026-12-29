@@ -18,7 +18,7 @@ describe('a new document', () => {
     expect(document).toStrictEqual({
       template: 'invoice/transaction-details/0001',
       currency: 'USD',
-      settings: { pageName: 'Transaction details', purchaseTotal: 'negative', showZeroRows: true },
+      settings: { design: 'newest', pageName: 'Transaction details', purchaseTotal: 'negative', showZeroRows: true },
       transactionDate: '2027-03-09',
       items: [],
     });

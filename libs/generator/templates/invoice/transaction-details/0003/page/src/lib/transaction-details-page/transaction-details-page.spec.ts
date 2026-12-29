@@ -59,7 +59,7 @@ it('fills in every field from a document', async () => {
   const saved = {
     template: 'invoice/transaction-details/0003',
     currency: 'EUR',
-    settings: { addressHeading: 'plain' },
+    settings: { design: 'earlier' },
     title: 'Payment sent to Brightwater Art School',
     items: [{ productNumber: '20417', description: 'Course', unitCost: '12.50', quantity: '4' }],
     shipping: '5',
@@ -73,7 +73,7 @@ it('fills in every field from a document', async () => {
   await page.settle();
 
   expect(page.instance.toDocument()).toStrictEqual(saved);
-  expect(page.field('Heading of the address').value).toBe('plain');
+  expect(page.field('Design').value).toBe('earlier');
   expect(page.field('Currency').value).toBe('EUR - Euro');
   expect(page.field('Date of payment').value).toBe('');
 });

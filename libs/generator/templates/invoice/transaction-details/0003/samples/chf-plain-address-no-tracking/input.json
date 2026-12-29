@@ -2,7 +2,7 @@
   "template": "invoice/transaction-details/0003",
   "currency": "CHF",
   "settings": {
-    "addressHeading": "plain"
+    "design": "earlier"
   },
   "providerName": "Example Pay",
   "title": "Payment sent to Brightwater Art School",

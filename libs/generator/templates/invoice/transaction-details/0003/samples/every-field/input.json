@@ -2,7 +2,7 @@
   "template": "invoice/transaction-details/0003",
   "currency": "EUR",
   "settings": {
-    "addressHeading": "bold"
+    "design": "newest"
   },
   "providerName": "Example Pay",
   "title": "Payment sent to Brightwater Art School",

@@ -1,0 +1,42 @@
+{
+  "template": "invoice/transaction-details/0001",
+  "currency": "USD",
+  "settings": {
+    "design": "earlier"
+  },
+  "providerName": "Example Pay",
+  "title": "Payment sent to Brightwater Art School",
+  "transactionDate": "2027-03-16",
+  "transactionTime": "16:27:41",
+  "timeZone": "PST",
+  "transactionType": "Checkout",
+  "transactionId": "00EXAMPLE00000008",
+  "transactionStatus": "Completed",
+  "invoiceId": "WEB-20471",
+  "billingAddress": "Northfield Test Industries Inc. EX000000200\nTest Springs\n200 Sample Avenue\n00000\nEXAMPLELAND",
+  "addressStatus": "Confirmed",
+  "trackingNote": "Add a tracking number for each parcel, so that both sides can follow it on the way.",
+  "activities": [
+    {
+      "date": "2027-03-16",
+      "type": "Authorization to Brightwater Art School",
+      "grossAmount": "75.90"
+    }
+  ],
+  "items": [
+    {
+      "productNumber": "20471",
+      "description": "Sketchbook with a cloth cover, bound by hand",
+      "unitCost": "24.30",
+      "quantity": "3"
+    }
+  ],
+  "shipping": "7.35",
+  "discount": "4.35",
+  "agreementNote": "View the terms of this agreement",
+  "sellerName": "Brightwater Art School",
+  "sellerWebsite": "https://brightwater.example.com",
+  "sellerEmail": "hello@brightwater.example.com",
+  "receiverStatus": "Non-US - Verified",
+  "helpNote": "Ask Example Pay about this payment on its help page, or report a problem with the seller."
+}
