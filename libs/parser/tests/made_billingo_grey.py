@@ -305,7 +305,12 @@ def _write_totals(pages: _Pages) -> None:
         pages.write_up_to(TOTALS_RIGHT, top - 1.1, amount)
         top += 19.8
     pages.write_up_to(LABEL_RIGHT, top, "{total}", TINY)
-    pages.write_up_to(TOTALS_RIGHT, top - 3.1, invoice.total, LARGE)
+    # The currency of a large total has no space beside it.
+    first, *others = invoice.total.split("\n")
+    pages.write_up_to(TOTALS_RIGHT, top - 3.1, first, LARGE)
+    for line in others:
+        top += 16.5
+        pages.write_up_to(TOTALS_RIGHT, top - 3.1, line, LARGE)
     pages.top = top + 26.5
 
 

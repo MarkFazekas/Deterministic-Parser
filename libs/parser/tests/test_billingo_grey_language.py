@@ -181,6 +181,10 @@ def test_words_that_change_the_worth_are_returned(stamp: str) -> None:
     assert "unknown_message" in list_warnings(changed)
 
 
+def test_unknown_label_in_a_comment_is_a_warning() -> None:
+    assert "labelled_line_in_text" in list_warnings(vary_foreign(comment=("Late fee: 7",)))
+
+
 def test_number_of_another_document_is_in_the_comment() -> None:
     line = "Made from the offer KIT / 000007"
     fields = read_fields(vary_foreign(comment=(line,)))

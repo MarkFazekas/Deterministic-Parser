@@ -33,11 +33,6 @@ def test_other_number_below_an_address_is_a_warning(number: str) -> None:
     assert number in read_complete(old).warnings[0].message
 
 
-@pytest.mark.parametrize("last", ["900039", "31 Invented Way 9000039"])
-def test_usual_end_of_an_address_is_no_warning(last: str) -> None:
-    assert not list_warnings(vary(buyer_address=("Test Springs", last)))
-
-
 def test_eu_tax_number_in_an_address_is_a_leftover() -> None:
     assert list_leftovers(vary(buyer_address=(EU_TAX_NUMBER, "00039")))
     assert list_leftovers(vary(buyer_address=("Test Springs", EU_TAX_NUMBER)))

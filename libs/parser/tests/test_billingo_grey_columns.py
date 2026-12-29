@@ -2,9 +2,13 @@
 
 from dataclasses import replace
 from types import MappingProxyType
+from typing import TYPE_CHECKING
 
 import pytest
 from billingo_grey import KITE, PLAIN, change_number, list_leftovers, list_warnings, read_fields, vary, vary_row
+
+if TYPE_CHECKING:
+    from made_billingo_grey import MadeInvoice
 
 RATE_LABEL = "27% {rate_line}"
 TOTALS = MappingProxyType({"net_total": "100 Ft", "total": "127 Ft"})
@@ -43,6 +47,36 @@ def test_deducted_advance_is_a_negative_row() -> None:
     items = read_fields(changed)["items"]
     assert [row["gross"] for row in items] == ["1000", "-1000"]
     assert not list_warnings(changed)
+
+
+@pytest.mark.parametrize("sign", ["", "-"])
+def test_currency_of_a_large_total_is_on_the_next_line(sign: str) -> None:
+    changed = _vary_large(sign, f"{sign}100 000 000 000\nFt")
+    fields = read_fields(changed)
+
+    printed = (fields["total"], fields["currency"])
+    assert printed == (f"{sign}100000000000", "HUF")
+    # What is below the total is found too.
+    assert fields.keys() >= {"comment", "stamp"}
+
+
+@pytest.mark.parametrize(
+    "total", ["100 000 000 000\nPaid", "100 000 000 000\n7 Ft", "100 000 000 000 Ft\nFt", "100 000 000 000\nFt\nFt"]
+)
+def test_other_text_below_a_large_total_is_a_leftover(total: str) -> None:
+    assert list_leftovers(_vary_large("", total))
+
+
+def test_currency_below_a_small_total_is_a_leftover() -> None:
+    assert list_leftovers(vary(total="10 395\nFt"))
+
+
+def _vary_large(sign: str, total: str) -> MadeInvoice:
+    net = f"{sign}80 000 000 000 Ft"
+    numbers = ("1 pcs", net, net, "25%", f"{sign}100 000 000 000 Ft")
+    row = replace(KITE, name="Kite", numbers=numbers)
+    rates = (("25% {rate_line}", f"{sign}20 000 000 000 Ft"),)
+    return vary(rows=(row,), rates=rates, net_total=net, total=total)
 
 
 def test_quantity_may_have_no_unit() -> None:

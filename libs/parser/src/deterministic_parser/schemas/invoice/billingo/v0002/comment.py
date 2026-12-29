@@ -1,9 +1,10 @@
 """Reads the comment below the totals, and the slanted stamp below it."""
 
+import re
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.free_text import read_free_text
+from deterministic_parser.schemas.free_text import read_free_text, warn_about_line
 from deterministic_parser.schemas.invoice.billingo.v0002 import labels
 from deterministic_parser.schemas.invoice.billingo.v0002.frame import (
     LEFT,
@@ -28,6 +29,8 @@ if TYPE_CHECKING:
 WIDTH = 518
 # From the top of one line to the top of the next, with an empty one between two paragraphs or without.
 TOTALS_TO_LABEL = 26.5
+# If the currency of the total is on a line of its own.
+CURRENCY_TO_LABEL = 44
 LABEL_TO_TEXT = 11.2
 LINE = 10.8
 LINES = (LINE, 2 * LINE)
@@ -39,6 +42,8 @@ STAMP_TOLERANCE = 1.4
 STAMP_WORD = r"^[^\W\d_]+$"
 # A slanted word is higher than its letters.
 SLANTED_HEIGHT = 1.4
+# What follows a word of a label that is a part of a sentence, as in "Buyers like it" and "Seller, Kim".
+SENTENCE = r"\w|\s*[&,\u2013\u2014-]?\s*[^\W\d_]"
 
 
 class Comment(NamedTuple):
@@ -63,7 +68,7 @@ def find_comment(table: Table) -> Comment:
     """Finds the lines as long as each follows the one before. No known document has one that starts on another page."""
     stamps = [line for line in table.rest if _is_slanted(line)]
     straight = [line for line in table.rest if not _is_slanted(line)]
-    if not straight or not _is_label(table.last, straight[0]):
+    if not straight or not _is_label(table, straight[0]):
         return Comment(None, (), None)
     label, *below = straight
     lines: list[Text] = []
@@ -94,7 +99,7 @@ def read_comment(reader: Reader, comment: Comment) -> None:
         number = reference.number
         document.data.read("other_document_number", *reference.parts, convert=lambda _: number)
         lines = reference.rest
-    read_free_text(document, "comment", lines, clear=labels.CLEAR_IN_COMMENT)
+    _read_text(reader, lines)
     stamp = comment.stamp
     document.data.read("stamp", stamp)
     if stamp and not labels.PAID.is_known(stamp.text):
@@ -106,8 +111,36 @@ def _is_slanted(line: Text) -> bool:
     return line.bottom - line.top > SLANTED_HEIGHT * line.size
 
 
-def _is_label(above: Text, line: Text) -> bool:
-    return is_text_from(line, LEFT, SMALL) and follows(above, line, TOTALS_TO_LABEL)
+def _is_label(table: Table, line: Text) -> bool:
+    distance = CURRENCY_TO_LABEL if table.currency else TOTALS_TO_LABEL
+    return is_text_from(line, LEFT, SMALL) and follows(table.last, line, distance)
+
+
+def _read_text(reader: Reader, lines: Lines) -> None:
+    """Reads the lines. In a known language, one such as "Order: 17" is usual, so only a known label is a warning."""
+    if reader.is_foreign:
+        read_free_text(reader.document, "comment", lines, clear=labels.CLEAR_IN_COMMENT)
+        return
+    start = _match_start()
+    refused = f"{start}(?!{SENTENCE})"
+    has_label = any(line.search(refused) for line in lines)
+    if has_label or any(map(_has_clear_label, lines)):
+        return
+    reader.document.data.read("comment", *lines)
+    for line in lines:
+        if line.search(rf"{start}(?!\w).*[0-9]"):
+            warn_about_line(reader.document, line)
+
+
+def _match_start() -> str:
+    """Returns a pattern for a label of the schema at the start of a line."""
+    wordings = [wording.rstrip(":") for label in labels.LABELS for wording in label.wordings]
+    known = "|".join(map(re.escape, wordings))
+    return rf"^[\W_]*(?i:{known})"
+
+
+def _has_clear_label(line: Text) -> bool:
+    return any(line.find_words(label, any_case=True) for label in labels.CLEAR_IN_COMMENT)
 
 
 def _is_below(above: Text, stamp: Text) -> bool:

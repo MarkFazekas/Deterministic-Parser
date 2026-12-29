@@ -50,13 +50,28 @@ def test_label_in_a_comment_is_a_leftover(line: str) -> None:
     assert line in list_leftovers(vary(comment=("Fly it.", line)))
 
 
-def test_unknown_label_in_a_comment_is_a_warning() -> None:
-    assert list_warnings(vary(comment=("Late fee: 7",))) == ["labelled_line_in_text"]
+@pytest.mark.parametrize("line", ["Late fee: 7", "Kite licence and company registration number: 7"])
+def test_text_of_the_seller_is_no_warning(line: str) -> None:
+    """The label is not one of the schema, or its words are the end of another one."""
+    changed = vary(comment=(line,))
+
+    assert read_fields(changed)["comment"] == line
+    assert not list_warnings(changed)
 
 
-def test_other_registration_in_a_comment_is_a_warning() -> None:
-    line = "Kite licence and company registration number: 7"
+def test_label_with_a_word_and_a_number_is_a_warning() -> None:
+    line = "Buyer number 7"
     changed = vary(comment=(line,))
 
     assert read_fields(changed)["comment"] == line
     assert list_warnings(changed) == ["labelled_line_in_text"]
+
+
+@pytest.mark.parametrize("line", ["COMPANY REGISTRATION NUMBER: 7", "Buyer: Kim", "- Total due 7"])
+def test_label_at_the_start_of_a_comment_is_a_leftover(line: str) -> None:
+    assert line in list_leftovers(vary(comment=(line,)))
+
+
+@pytest.mark.parametrize("line", ["Buyers like it.", "Seller & Sons", "Seller, Kim"])
+def test_word_of_a_label_in_a_sentence_is_no_label(line: str) -> None:
+    assert not list_warnings(vary(comment=(line,)))

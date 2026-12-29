@@ -88,7 +88,8 @@ def read_totals(reader: Reader, table: Table, closing: Closing) -> None:
     _read_rates(reader, table, closing, rates)
     if reader.claim(total.label, labels.TOTAL):
         amount = total.amount
-        document.data.read("total", amount, convert=lambda _: money.amount)
+        parts = (amount, table.currency)
+        document.data.read("total", *parts, convert=lambda _: money.amount)
         derive_currency(document, money.symbol, amount.page)
     for mismatch in closing.mismatches:
         document.warn(*mismatch)
@@ -117,11 +118,13 @@ def _read_rate(reader: Reader, line: Total, table: Table) -> None:
 
 def _find_numbers(items: Sequence[Item], table: Table) -> Numbers | None:
     """Collects the numbers, or nothing if one of the totals is not understood."""
-    parsed = [table.money.parse_total(total.amount.text) for total in table.totals]
+    # The total is understood already, and its currency can be on another line.
+    amounts_above = [line.amount.text for line in table.totals[:-1]]
+    parsed = list(map(table.money.parse_total, amounts_above))
     amounts = [amount for amount in parsed if amount is not None]
     if len(amounts) < len(parsed):
         return None
-    net, *vats, _ = amounts
+    net, *vats = amounts
     lines = table.totals[1:-1]
     rates = list(map(_understand_rate, lines, vats, strict=True))
     return Numbers([item.numbers for item in items], net, rates, table.money.amount)

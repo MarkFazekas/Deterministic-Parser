@@ -186,10 +186,18 @@ def _read_party(reader: Reader, role: str, party: Party, label: Label) -> None:
     document = reader.document
     read_free_text(document, f"{role}_name", party.name, clear=labels.CLEAR_LABELS)
     read_free_text(document, f"{role}_address", party.address, clear=labels.CLEAR_LABELS)
-    for last in party.address[-1:]:
-        if codes.fits(codes.LONG_NUMBER, last.text):
-            message = f'"{last.text}" is read as the end of an address, but it may be another number.'
-            document.warn(UNUSUAL_NUMBER, message, last)
+    _warn_about_numbers(reader, party)
+
+
+def _warn_about_numbers(reader: Reader, party: Party) -> None:
+    """Warns about each line that may be a tax number in a form that nobody knows."""
+    lines = [*party.name, *party.address]
+    last = lines[-1]
+    for line in lines:
+        is_short = line == last and codes.fits(codes.SHORT_NUMBER, line.text)
+        if is_short or codes.fits(codes.LONG_NUMBER, line.text):
+            message = f'"{line.text}" is read as a part of a name or an address, but it may be another number.'
+            reader.document.warn(UNUSUAL_NUMBER, message, line)
 
 
 def _read_numbers(reader: Reader, party: Party, fields: Sequence[Field], width: float) -> None:
