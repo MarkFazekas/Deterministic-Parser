@@ -1,0 +1,276 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "rounded-table",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "order_number": "W-20423",
+    "invoice_number": "BW-270423",
+    "issue_date": "2027-08-24",
+    "order_date": "2027-08-06",
+    "payment_method": "PayPal",
+    "shipping_method": "pallet freight",
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "buyer": "Northfield Ltd.\nCasey Example\n240 Sample Avenue\n00200 Test Springs\nSampleland\ncasey@example.com\n+000000000200",
+    "buyer_tax_number": "EX000000200",
+    "ship_to": "Jamie Example\n7 Placeholder Lane\n00300 Demo Harbour\nSampleland\njamie@example.com\n+000000000300",
+    "items": [
+      {
+        "description": "Oak Bench, No. 1",
+        "quantity": "1",
+        "unit_price": "13.05",
+        "tax": "2.61",
+        "total": "15.66"
+      },
+      {
+        "description": "Zinc Watering Can, No. 2",
+        "quantity": "2",
+        "unit_price": "20.40",
+        "tax": "8.16",
+        "total": "48.96"
+      },
+      {
+        "description": "Garden Twine, No. 3",
+        "quantity": "3",
+        "unit_price": "27.75",
+        "tax": "16.65",
+        "total": "99.90"
+      },
+      {
+        "description": "Raised Bed Kit, No. 4",
+        "quantity": "4",
+        "unit_price": "34.10",
+        "tax": "27.28",
+        "total": "163.68"
+      },
+      {
+        "description": "Seed Tray, No. 5",
+        "quantity": "1",
+        "unit_price": "41.45",
+        "tax": "8.29",
+        "total": "49.74"
+      },
+      {
+        "description": "Pruning Shears, No. 6",
+        "quantity": "2",
+        "unit_price": "48.80",
+        "tax": "19.52",
+        "total": "117.12"
+      },
+      {
+        "description": "Bird Bath, No. 7",
+        "quantity": "3",
+        "unit_price": "55.15",
+        "tax": "33.09",
+        "total": "198.54"
+      },
+      {
+        "description": "Oak Bench, No. 8",
+        "quantity": "4",
+        "unit_price": "62.50",
+        "tax": "50.00",
+        "total": "300.00"
+      },
+      {
+        "description": "Zinc Watering Can, No. 9",
+        "quantity": "1",
+        "unit_price": "69.85",
+        "tax": "13.97",
+        "total": "83.82"
+      },
+      {
+        "description": "Garden Twine, No. 10",
+        "quantity": "2",
+        "unit_price": "76.20",
+        "tax": "30.48",
+        "total": "182.88"
+      },
+      {
+        "description": "Raised Bed Kit, No. 11",
+        "quantity": "3",
+        "unit_price": "83.55",
+        "tax": "50.13",
+        "total": "300.78"
+      },
+      {
+        "description": "Seed Tray, No. 12",
+        "quantity": "4",
+        "unit_price": "90.90",
+        "tax": "72.72",
+        "total": "436.32"
+      },
+      {
+        "description": "Pruning Shears, No. 13",
+        "quantity": "1",
+        "unit_price": "97.25",
+        "tax": "19.45",
+        "total": "116.70"
+      },
+      {
+        "description": "Bird Bath, No. 14",
+        "quantity": "2",
+        "unit_price": "14.60",
+        "tax": "5.84",
+        "total": "35.04"
+      },
+      {
+        "description": "Oak Bench, No. 15",
+        "quantity": "3",
+        "unit_price": "21.95",
+        "tax": "13.17",
+        "total": "79.02"
+      },
+      {
+        "description": "Zinc Watering Can, No. 16",
+        "quantity": "4",
+        "unit_price": "28.30",
+        "tax": "22.64",
+        "total": "135.84"
+      },
+      {
+        "description": "Garden Twine, No. 17",
+        "quantity": "1",
+        "unit_price": "35.65",
+        "tax": "7.13",
+        "total": "42.78"
+      },
+      {
+        "description": "Raised Bed Kit, No. 18",
+        "quantity": "2",
+        "unit_price": "42.00",
+        "tax": "16.80",
+        "total": "100.80"
+      },
+      {
+        "description": "Seed Tray, No. 19",
+        "quantity": "3",
+        "unit_price": "49.35",
+        "tax": "29.61",
+        "total": "177.66"
+      },
+      {
+        "description": "Pruning Shears, No. 20",
+        "quantity": "4",
+        "unit_price": "56.70",
+        "tax": "45.36",
+        "total": "272.16"
+      },
+      {
+        "description": "Bird Bath, No. 21",
+        "quantity": "1",
+        "unit_price": "63.05",
+        "tax": "12.61",
+        "total": "75.66"
+      },
+      {
+        "description": "Oak Bench, No. 22",
+        "quantity": "2",
+        "unit_price": "70.40",
+        "tax": "28.16",
+        "total": "168.96"
+      },
+      {
+        "description": "Zinc Watering Can, No. 23",
+        "quantity": "3",
+        "unit_price": "77.75",
+        "tax": "46.65",
+        "total": "279.90"
+      },
+      {
+        "description": "Garden Twine, No. 24",
+        "quantity": "4",
+        "unit_price": "84.10",
+        "tax": "67.28",
+        "total": "403.68"
+      },
+      {
+        "description": "Raised Bed Kit, No. 25",
+        "quantity": "1",
+        "unit_price": "91.45",
+        "tax": "18.29",
+        "total": "109.74"
+      },
+      {
+        "description": "Seed Tray, No. 26",
+        "quantity": "2",
+        "unit_price": "98.80",
+        "tax": "39.52",
+        "total": "237.12"
+      },
+      {
+        "description": "Pruning Shears, No. 27",
+        "quantity": "3",
+        "unit_price": "15.15",
+        "tax": "9.09",
+        "total": "54.54"
+      },
+      {
+        "description": "Bird Bath, No. 28",
+        "quantity": "4",
+        "unit_price": "22.50",
+        "tax": "18.00",
+        "total": "108.00"
+      },
+      {
+        "description": "Oak Bench, No. 29",
+        "quantity": "1",
+        "unit_price": "29.85",
+        "tax": "5.97",
+        "total": "35.82"
+      },
+      {
+        "description": "Zinc Watering Can, No. 30",
+        "quantity": "2",
+        "unit_price": "36.20",
+        "tax": "14.48",
+        "total": "86.88"
+      },
+      {
+        "description": "Garden Twine, No. 31",
+        "quantity": "3",
+        "unit_price": "43.55",
+        "tax": "26.13",
+        "total": "156.78"
+      },
+      {
+        "description": "Raised Bed Kit, No. 32",
+        "quantity": "4",
+        "unit_price": "50.90",
+        "tax": "40.72",
+        "total": "244.32"
+      },
+      {
+        "description": "Seed Tray, No. 33",
+        "quantity": "1",
+        "unit_price": "57.25",
+        "tax": "11.45",
+        "total": "68.70"
+      },
+      {
+        "description": "Pruning Shears, No. 34",
+        "quantity": "2",
+        "unit_price": "64.60",
+        "tax": "25.84",
+        "total": "155.04"
+      },
+      {
+        "description": "Shipping & packaging",
+        "quantity": "1",
+        "unit_price": "56.80",
+        "tax": "11.36",
+        "total": "68.16"
+      }
+    ],
+    "total_excluding_tax": "4342.25",
+    "tax_rate": "20",
+    "tax": "868.45",
+    "total": "5210.70",
+    "seller": "Brightwater Garden Goods\n14 Example Street\n00014 Sample City\nSampleland",
+    "seller_contact": "www.brightwater.example.com\ninfo@brightwater.example.com",
+    "seller_details": "Company no. 00000014\nTax ID: EX000000014\nAccount: EX00 0000 0000 0014\nBank code: TESTGB00"
+  }
+}

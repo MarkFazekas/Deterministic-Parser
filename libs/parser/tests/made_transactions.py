@@ -69,6 +69,8 @@ class MadeTransaction:
     address_heading: str = "Billing address"
     address: Lines = ("Sam Placeholder", "31 Pretend Road", "Nowhere", "Confirmed")
     tracking: Lines = ("Add the number of a parcel to follow it.",)
+    # From the heading to the hint about tracking, in the later design.
+    to_hint: float = BELOW_HEADING
     activity_header: Lines = ACTIVITY_HEADER
     activities: tuple[MadeActivity, ...] = ()
     order_heading: str = "Order details"
@@ -170,11 +172,14 @@ def make_transaction(made: MadeTransaction) -> bytes:
     """Draws a page."""
     pages = Pages()
     space = _write_top(pages, made)
-    texts = {made.address_heading: made.address, "Tracking Information": made.tracking}
-    for heading, lines in texts.items():
+    texts = (
+        (made.address_heading, made.address, BELOW_HEADING),
+        ("Tracking Information", made.tracking, made.to_hint),
+    )
+    for heading, lines, distance in texts:
         if lines:
             pages.write_heading(heading, space)
-            pages.write_block(lines, BELOW_HEADING)
+            pages.write_block(lines, distance)
             space = ABOVE_HEADING
     _write_tables(pages, made, space)
     _write_below(pages, made)

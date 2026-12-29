@@ -141,6 +141,7 @@ Transaction Date
 Transaction ID
 Unit Cost
 Unit Price
+Unit price Tax Total
 USD Due March Page Of
 USD Due March Pay Online Description Qty Unit Price Amount
 USD EUR

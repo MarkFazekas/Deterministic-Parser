@@ -43,12 +43,12 @@ describe('input', () => {
       problem: 'helpLink: Must be words of the text about help',
     },
     {
-      fields: { settings: { addressHeading: 'large' } },
-      problem: 'settings.addressHeading: Must be "bold" or "plain"',
+      fields: { settings: { design: 'old' } },
+      problem: 'settings.design: Must be "newest" or "earlier"',
     },
     {
       fields: { settings: 'plain' },
-      problem: 'settings: Must be settings in curly brackets, such as { "addressHeading": "plain" }',
+      problem: 'settings: Must be settings in curly brackets, such as { "design": "earlier" }',
     },
     { fields: { sellerPhone: '+1 555 0100' }, problem: ': Unrecognized key: "sellerPhone"' },
   ])('says what belongs in $fields', ({ fields, problem }) => {

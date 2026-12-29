@@ -1,0 +1,52 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "rounded-table",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "order_number": "W-20422",
+    "invoice_number": "BW-270422",
+    "issue_date": "2027-07-27",
+    "order_date": "2027-07-19",
+    "payment_method": "bank card on delivery at\nthe garden gate",
+    "shipping_method": "parcel service with a call\none hour before it arrives",
+    "currency": "KWD",
+    "currency_symbol": "KWD",
+    "buyer": "Northfield Test Industries Ltd.\nCasey Example\n240 Sample Avenue\n00200 Test Springs\nSampleland\ncasey@example.com\n+000000000200",
+    "buyer_tax_number": "EX000000200",
+    "ship_to": "Jamie Example\n7 Placeholder Lane\n00300 Demo Harbour\nSampleland\njamie@example.com\n+000000000300",
+    "items": [
+      {
+        "description": "Greenhouse with Six Windows, Two Doors, an\nAutomatic Roof Opener and a Foundation of\nConcrete for Soft Ground",
+        "quantity": "2",
+        "unit_price": "1849.375",
+        "tax": "462.344",
+        "total": "4161.094"
+      },
+      {
+        "description": "Gravel by the Kilogram, Washed and Sorted by Size,\nfor Paths and Drainage below Raised Beds",
+        "quantity": "32.5",
+        "unit_price": "0.485",
+        "tax": "1.970",
+        "total": "17.733"
+      },
+      {
+        "description": "Shipping & packaging",
+        "quantity": "1",
+        "unit_price": "64.250",
+        "tax": "8.031",
+        "total": "72.281"
+      }
+    ],
+    "total_excluding_tax": "3778.763",
+    "tax_rate": "12.5",
+    "tax": "472.345",
+    "total": "4251.108",
+    "seller": "Brightwater Garden Goods\n14 Example Street\n00014 Sample City\nSampleland",
+    "seller_contact": "www.brightwater.example.com\ninfo@brightwater.example.com",
+    "seller_details": "Company no. 00000014\nTax ID: EX000000014\nAccount: EX00 0000 0000 0014\nBank code: TESTGB00"
+  }
+}

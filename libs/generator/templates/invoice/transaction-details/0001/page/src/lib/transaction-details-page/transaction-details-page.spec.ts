@@ -92,7 +92,7 @@ describe('for the shell', () => {
     const saved = {
       template: 'invoice/transaction-details/0001',
       currency: 'EUR',
-      settings: { pageName: 'Invoice', purchaseTotal: 'plain', showZeroRows: false },
+      settings: { design: 'earlier', pageName: 'Invoice', purchaseTotal: 'plain', showZeroRows: false },
       title: 'Invoice from Brightwater Art School',
       items: [{ productNumber: '20417', description: 'Course', unitCost: '12.50', quantity: '4' }],
       shipping: '5',

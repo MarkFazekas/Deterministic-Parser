@@ -1,4 +1,4 @@
-<header>
+<header{% if settings.design == 'earlier' %} class="earlier"{% endif %}>
   <p class="page-name">{{ pageName }}</p>
   {%- if title != blank %}
   <h1>{{ title }}</h1>
@@ -18,7 +18,7 @@
 </section>
 {%- endif %}
 {%- if trackingNote != blank %}
-<section>
+<section class="tracking">
   <h2>Tracking Information</h2>
   <p>{{ trackingNote }}</p>
 </section>

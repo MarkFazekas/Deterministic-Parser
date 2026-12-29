@@ -1,0 +1,51 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "rounded-table",
+    "version": "0001"
+  },
+  "data": {
+    "kind": "invoice",
+    "order_number": "W-20418",
+    "invoice_number": "BW-270418",
+    "issue_date": "2027-03-22",
+    "order_date": "2027-03-11",
+    "payment_method": "PayPal",
+    "shipping_method": "pallet freight",
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "buyer": "Casey Example\n240 Sample Avenue\n00200 Test Springs\nSampleland\ncasey@example.com\n+000000000200",
+    "ship_to": "Jamie Example\n7 Placeholder Lane\n00300 Demo Harbour\nSampleland\njamie@example.com\n+000000000300",
+    "items": [
+      {
+        "description": "Raised Bed Kit",
+        "quantity": "3",
+        "unit_price": "386.70",
+        "tax": "0",
+        "total": "1160.10"
+      },
+      {
+        "description": "Free Seed Catalogue",
+        "quantity": "1",
+        "unit_price": "0",
+        "tax": "0",
+        "total": "0"
+      },
+      {
+        "description": "Shipping & packaging",
+        "quantity": "1",
+        "unit_price": "42.80",
+        "tax": "0",
+        "total": "42.80"
+      }
+    ],
+    "total_excluding_tax": "1202.90",
+    "tax_rate": "0",
+    "tax": "0",
+    "total": "1202.90",
+    "seller": "Brightwater Garden Goods\n14 Example Street\n00014 Sample City\nSampleland",
+    "seller_contact": "www.brightwater.example.com\ninfo@brightwater.example.com",
+    "seller_details": "Company no. 00000014\nTax ID: EX000000014\nAccount: EX00 0000 0000 0014\nBank code: TESTGB00"
+  }
+}

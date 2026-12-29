@@ -11,7 +11,7 @@ it('starts with a valid document that has the local date', () => {
   expect(document).toStrictEqual({
     template: 'invoice/transaction-details/0003',
     currency: 'USD',
-    settings: { addressHeading: 'bold' },
+    settings: { design: 'newest' },
     transactionDate: '2027-03-09',
     items: [],
   });

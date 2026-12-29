@@ -1,7 +1,7 @@
 import { createItem, fromDocumentItems, type ItemData, omitEmpty, toDocumentItems, toIsoDate } from '@generator/form';
 import {
-  type AddressHeading,
   defaultSettings,
+  type Design,
   templateId,
   type TransactionDraft,
 } from '@generator/invoice-transaction-details-0003-model';
@@ -26,7 +26,7 @@ const emptyFields = {
 export type TransactionData = Readonly<typeof emptyFields> & {
   readonly currency: CurrencyCode;
   readonly items: readonly ItemData[];
-  readonly settings: { readonly addressHeading: AddressHeading };
+  readonly settings: { readonly design: Design };
 };
 
 /** A new document, dated today. */

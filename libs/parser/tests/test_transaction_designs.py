@@ -107,6 +107,13 @@ def test_word_of_a_return_that_is_broken(design: ModuleType) -> None:
     assert design.is_left(first, design.vary_field(TYPE, first, "funded"))
 
 
+@pytest.mark.parametrize("word", ["Refunded", "Canceled", "Pending", "Rejected", "Not completed"])
+def test_hint_about_tracking_that_tells_of_a_return(design: ModuleType, word: str) -> None:
+    hint = f"The payment is {word}."
+
+    assert design.is_left(hint, design.vary(tracking=(hint,)))
+
+
 # Address, receiver and fee
 
 

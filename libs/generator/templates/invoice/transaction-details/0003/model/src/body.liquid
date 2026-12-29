@@ -23,7 +23,7 @@
   </div>
 </div>
 {%- if shippingAddress != blank or addressStatus != blank %}
-<section class="address {{ settings.addressHeading }}">
+<section class="address {% if settings.design == 'earlier' %}plain{% else %}bold{% endif %}">
   <h2>Shipping address</h2>
   {%- if buyer != blank %}
   <p class="buyer">{{ buyer }}</p>
