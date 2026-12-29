@@ -19,9 +19,15 @@ function hasHungarian(text: string): boolean {
   return word.test(decodeEscapes(text).normalize('NFD'));
 }
 
-/** Takes back letters that are written as in JSON, Python, TypeScript or HTML, such as `\u00e9` and `&#233;`. */
+/**
+ * Takes back letters that are written as in JSON, Python, TypeScript or HTML, such as `\u00e9`, `\U000000e9` and `&#233;`.
+ * Of the names that Python knows, such as `\N{LATIN SMALL LETTER E}`, only those of the two letters matter here.
+ */
 function decodeEscapes(text: string): string {
   return text
+    .replaceAll(/\\U0{4}([\da-fA-F]{4})/g, (_, code: string) => toLetter(code, 16))
+    .replaceAll(/\\N\{LATIN (?:SMALL|CAPITAL) LETTER ([OU]) WITH DOUBLE ACUTE\}/gi, '$1\u{30B}')
+    .replaceAll(/\\N\{COMBINING DOUBLE ACUTE ACCENT\}/gi, '\u{30B}')
     .replaceAll(/\\u(?:\{0*([\da-f]{1,4})\}|([\da-f]{4}))/gi, (_, short: string | undefined, long: string) =>
       toLetter(short ?? long, 16),
     )
