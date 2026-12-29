@@ -2,7 +2,8 @@
 
 It needs no code for a new schema or a new case. Each case with several pages is read again without each of its pages,
 with each page twice, and with each two neighbours in the other order. The result must be incomplete, or have a warning
-that the case itself does not have. What no page shows is listed with its reason.
+that the case itself does not have. What no page shows is listed with its reason. A case that is already incomplete is
+not checked, because its changes are incomplete too.
 """
 
 from dataclasses import replace
@@ -12,9 +13,11 @@ from typing import TYPE_CHECKING
 
 import pytest
 from checks import only
-from deterministic_parser import DEFAULT_LIMITS, SHIPPED_LIBRARY, Complete, parse_pdf
+from deterministic_parser import DEFAULT_LIMITS, SHIPPED_LIBRARY, Complete, UnknownLayout, parse_pdf
 from deterministic_parser.engine import read_pdf
 from deterministic_parser.extraction import ExtractedDocument, extract
+from deterministic_parser.extraction.pdfium import SecondOpinion
+from deterministic_parser.result import ParseWarning
 from made_pdfs import draw_lines, make_pdf
 from test_cases import CASES, PDFS
 
@@ -36,6 +39,10 @@ SHIPPED = tuple(path for path in PDFS if path.is_relative_to(FOLDER))
 OPTIONAL_END = "The last page has only optional parts, such as terms or contacts, and nothing before it announces them."
 FREE_TEXT = "The page has only lines of one free text, which goes on at the next page."
 SAME_SUMS = "The two pages have only whole items, which add up to the same sum in any order."
+# The same for Transaction Details, whose cases also have pages without these parts.
+OPTIONAL_IN_CASES = "The parts of the last page are optional in the cases, although all originals so far have them."
+# These warnings of the engine only say on which pages something is.
+PAGE_WARNINGS = frozenset(("identified_letters", "invisible_text", "repeated_text"))
 # By the case and the change, such as "without 2" or "2 and 3 swapped".
 UNNOTICED: Mapping[str, Mapping[str, str]] = MappingProxyType(
     {
@@ -43,8 +50,8 @@ UNNOTICED: Mapping[str, Mapping[str, str]] = MappingProxyType(
         "invoice/purchase-confirmed/0001/several-pages": {"without 2": FREE_TEXT},
         "invoice/teachable/0001/several-pages": {"without 2": FREE_TEXT},
         "invoice/terms-and-notes/0001/several-pages": {"without 5": OPTIONAL_END, "2 and 3 swapped": SAME_SUMS},
-        "invoice/transaction-details/0001/every-field": {"without 2": OPTIONAL_END},
-        "invoice/transaction-details/0002/cad-contact-on-second-page": {"without 2": OPTIONAL_END},
+        "invoice/transaction-details/0001/every-field": {"without 2": OPTIONAL_IN_CASES},
+        "invoice/transaction-details/0002/cad-contact-on-second-page": {"without 2": OPTIONAL_IN_CASES},
         "invoice/wise-classic/0001/labels-in-texts-sek": {"without 2": OPTIONAL_END},
         "invoice/wise-classic/0001/long-words": {"without 6": OPTIONAL_END},
         "invoice/wise-classic/0001/several-pages": {"2 and 3 swapped": SAME_SUMS},
@@ -93,29 +100,35 @@ def list_orders(page_count: int) -> Iterator[tuple[str, Order]]:
 
 
 def list_warnings(answer: ParseResult) -> set[tuple[str, str]]:
-    return {(warning.code, warning.message) for warning in answer.warnings}
+    """Lists the warnings that can tell of a change; the others repeat the numbers of the pages, which it moves."""
+    telling = [warning for warning in answer.warnings if warning.code not in PAGE_WARNINGS]
+    return {(warning.code, warning.message) for warning in telling}
 
 
 def find_unnoticed(document: ExtractedDocument, read: Read) -> set[str]:
     """Returns the names of the changes after which the result looks as good as before."""
-    page_count = len(document.pages)
-    if page_count == 1:
+    complete = {}
+    for change, order in list_orders(len(document.pages)):
+        answer = read(arrange(document, order))
+        if isinstance(answer, Complete):
+            complete[change] = list_warnings(answer)
+    if not complete:
         return set()
     usual = list_warnings(read(document))
-    unnoticed = set()
-    for change, order in list_orders(page_count):
-        answer = read(arrange(document, order))
-        if isinstance(answer, Complete) and list_warnings(answer) <= usual:
-            unnoticed.add(change)
-    return unnoticed
+    return {name for name, warnings in complete.items() if warnings <= usual}
 
 
 @pytest.mark.parametrize("path", SHIPPED, ids=name_shipped)
 def test_changed_pages_are_noticed(path: Path, read: Read) -> None:
-    document = extract(path.read_bytes(), DEFAULT_LIMITS.max_pages)
+    pdf = path.read_bytes()
+    unnoticed = set()
+    # Counting the pages is much faster than reading them.
+    if SecondOpinion(pdf).page_count > 1:
+        document = extract(pdf, DEFAULT_LIMITS.max_pages)
+        unnoticed = find_unnoticed(document, read)
 
     expected = UNNOTICED.get(name_shipped(path), {})
-    assert find_unnoticed(document, read) == set(expected)
+    assert unnoticed == set(expected)
 
 
 def test_exceptions_are_cases() -> None:
@@ -128,6 +141,25 @@ def test_page_that_is_there_twice_is_a_warning() -> None:
 
     warning = only(answer.warnings)
     assert (warning.code, warning.page) == ("repeated_page", 3)
+
+
+def test_page_twice_after_a_similar_one_is_a_warning() -> None:
+    moved = draw_lines("One", left=60)
+    answer = parse_pdf(make_pdf(draw_lines("One"), moved, moved), SHIPPED_LIBRARY)
+
+    warning = only(answer.warnings)
+    assert (warning.code, warning.page) == ("repeated_page", 3)
+    assert warning.message.endswith("as page 2.")
+
+
+@pytest.mark.parametrize(
+    ("code", "is_listed"),
+    [("identified_letters", False), ("invisible_text", False), ("repeated_text", False), ("repeated_page", True)],
+)
+def test_warning_that_only_names_pages_is_not_listed(code: str, *, is_listed: bool) -> None:
+    answer = UnknownLayout(warnings=(ParseWarning(code=code, message="Pages: 1, 2."),))
+
+    assert bool(list_warnings(answer)) == is_listed
 
 
 def test_similar_pages_are_no_warning() -> None:
