@@ -422,6 +422,7 @@ These commands check the whole workspace and load the machine heavily:
 | `npm run e2e`          | Every sample pair with the built CLI; Playwright and axe on both UIs  |
 | `npm run knip`         | Unused files, exports and dependencies                                |
 | `npm run spell`        | Spelling; add a new correct word to `cspell.json`                     |
+| `npm run hungarian`    | Hungarian words outside `.po` files; a part of `npm run spell`        |
 | `npm run suppressions` | Reasons of suppression comments outside TypeScript                    |
 | `npm run audit`        | Fails on high and critical vulnerabilities in any npm dependency      |
 
