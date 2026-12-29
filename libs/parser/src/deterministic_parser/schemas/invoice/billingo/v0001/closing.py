@@ -6,7 +6,7 @@ from deterministic_parser.schemas.currencies import derive_currency
 from deterministic_parser.schemas.invoice.billingo.v0001 import labels
 from deterministic_parser.schemas.invoice.billingo.v0001.amounts import parse_code, parse_rate
 from deterministic_parser.schemas.invoice.billingo.v0001.frame import are_different
-from deterministic_parser.schemas.invoice.billingo.v0001.items import read_item, understand
+from deterministic_parser.schemas.invoice.billingo.v0001.items import check_quantity, read_item, understand
 from deterministic_parser.schemas.invoice.billingo.v0001.sum_check import Numbers, RateNumbers, find_mismatches
 from deterministic_parser.schemas.sums import MISTAKE
 
@@ -76,6 +76,7 @@ def read_table(reader: Reader, table: Table, closing: Closing) -> None:
             reader.repeat([first], [header])
     for item in filter(None, closing.items):
         read_item(reader.document, item, table.money)
+        check_quantity(reader.document, item)
 
 
 def read_totals(reader: Reader, table: Table, closing: Closing) -> None:

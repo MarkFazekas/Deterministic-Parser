@@ -99,7 +99,11 @@ def read_comment(reader: Reader, comment: Comment) -> None:
         document.data.read("other_document_number", *reference.parts, convert=lambda _: number)
         lines = reference.rest
     read_free_text(document, "comment", lines, clear=labels.CLEAR_LABELS)
-    document.data.read("stamp", comment.stamp)
+    stamp = comment.stamp
+    document.data.read("stamp", stamp)
+    if stamp and not labels.PAID.is_known(stamp.text):
+        message = f'"{stamp.text}" is not a known stamp. It may change what the document is worth.'
+        document.warn("unknown_message", message, stamp)
 
 
 def _is_slanted(line: Text) -> bool:

@@ -1,9 +1,10 @@
 """Tests of the seller, the buyer and the details of billingo."""
 
 import pytest
-from billingo import PLAIN, list_leftovers, list_warnings, read_fields, vary
+from billingo import PLAIN, list_leftovers, list_warnings, read_complete, read_fields, vary
 
 TAX_NUMBER = "90000039-3-39"
+EU_TAX_NUMBER = "EX90000039"
 DUE, _ = PLAIN.right
 
 
@@ -12,6 +13,54 @@ def test_tax_number_of_the_old_design_has_no_label() -> None:
 
     assert read_fields(old) == read_fields(PLAIN)
     assert not list_warnings(old)
+
+
+def test_eu_tax_number_of_the_old_design_has_no_label() -> None:
+    old = vary(buyer_address=(*PLAIN.buyer_address, EU_TAX_NUMBER), buyer=())
+    fields = read_fields(old)
+
+    assert fields["buyer_tax_number"] == EU_TAX_NUMBER
+    assert fields["buyer_address"] == "\n".join(PLAIN.buyer_address)
+    assert not list_warnings(old)
+
+
+@pytest.mark.parametrize("number", ["90000039-3-39VOID", "90000039-3-397", "9000003", "EX9000003"])
+def test_other_number_below_an_address_is_a_warning(number: str) -> None:
+    old = vary(buyer_address=(*PLAIN.buyer_address, number), buyer=())
+
+    assert list_warnings(old) == ["unusual_number"]
+    assert number in read_complete(old).warnings[0].message
+
+
+@pytest.mark.parametrize("last", ["900039", "31 Invented Way 9000039"])
+def test_usual_end_of_an_address_is_no_warning(last: str) -> None:
+    assert not list_warnings(vary(buyer_address=("Test Springs", last)))
+
+
+def test_eu_tax_number_in_an_address_is_a_leftover() -> None:
+    assert list_leftovers(vary(buyer_address=(EU_TAX_NUMBER, "00039")))
+    assert list_leftovers(vary(buyer_address=("Test Springs", EU_TAX_NUMBER)))
+
+
+@pytest.mark.parametrize("place", range(3))
+@pytest.mark.parametrize("touching", ["VOID", "-7"])
+def test_text_that_touches_a_number_is_a_warning(place: int, touching: str) -> None:
+    rows = list(PLAIN.seller)
+    label, printed = rows[place]
+    rows[place] = (label, printed + touching)
+
+    assert list_warnings(vary(seller=tuple(rows))) == ["unusual_number"]
+
+
+def test_number_of_the_buyer_has_two_usual_forms() -> None:
+    other = (("{tax_number}", f"{TAX_NUMBER}7"),)
+
+    assert not list_warnings(vary(buyer=(("{tax_number}", EU_TAX_NUMBER),)))
+    assert list_warnings(vary(buyer=other)) == ["unusual_number"]
+
+
+def test_bank_with_a_digit_is_no_unusual_number() -> None:
+    assert not list_warnings(vary(seller=(("{bank}", "Kite31"),)))
 
 
 @pytest.mark.parametrize("address", [(TAX_NUMBER, "00039"), ("30000099-3-39", TAX_NUMBER)])

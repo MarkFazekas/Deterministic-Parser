@@ -133,7 +133,9 @@ def test_word_below_a_long_number_is_a_leftover() -> None:
 def test_unknown_kind_names_the_field() -> None:
     warnings = read_complete(vary(title="Bill")).warnings
 
-    assert "so `kind` is empty; it may be" in warnings[0].message
+    message = warnings[0].message
+    assert "so `kind` is empty; it may be" in message
+    assert "a cancellation or an advance invoice" in message
 
 
 def test_text_below_a_short_number_is_a_leftover() -> None:

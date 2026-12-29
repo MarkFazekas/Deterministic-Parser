@@ -99,9 +99,12 @@ def read_details(reader: Reader, details: Details, kind: str | None) -> None:
 
 
 def _warn_about_order(reader: Reader, details: Details) -> None:
-    """Says that nothing but the order tells the two dates at the left apart."""
-    issue_date, supply_date = (entry.label.text for entry in details.left)
-    message = f'Only their order says that "{issue_date}" is the date of issue and "{supply_date}" that of the supply.'
+    """Says that nothing but the places tells which date is which."""
+    dates = (*details.left, details.right[0])
+    issue, supply, due = (f'"{entry.label.text}"' for entry in dates)
+    message = (
+        f"Only their order says that {issue} is the date of issue, {supply} that of the supply and {due} the due date."
+    )
     reader.document.warn("dates_by_order", message, details.left[0].label)
 
 

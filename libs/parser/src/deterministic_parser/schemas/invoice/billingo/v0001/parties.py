@@ -46,6 +46,7 @@ ADDRESS_TO_NUMBERS = 21.8
 NUMBERS_TOLERANCE = 2
 # At the start of a line.
 OTHER_LABEL = r"^[^:,0-9]{1,40}:(?=\s|$)"
+UNUSUAL_NUMBER = "unusual_number"
 SELLER_WIDTH = 254.2
 BUYER_WIDTH = 241.4
 
@@ -71,7 +72,7 @@ def _has_separate_label(part: Text) -> bool:
 
 
 ANY_CODE = partial(parse_code, codes.CODE)
-BUYER_FIELDS = (Field("buyer_tax_number", labels.TAX_NUMBER, ANY_CODE, codes.TAX_NUMBER),)
+BUYER_FIELDS = (Field("buyer_tax_number", labels.TAX_NUMBER, ANY_CODE, codes.BUYER_TAX_NUMBER),)
 # In the order in which they are printed.
 SELLER_FIELDS = (
     Field("seller_tax_number", labels.TAX_NUMBER, ANY_CODE, codes.TAX_NUMBER),
@@ -156,7 +157,7 @@ def _split_tax_number(party: Party) -> tuple[Party, Text | None]:
     if not party.address:
         return party, None
     *lines, last = party.address
-    if not codes.fits(codes.TAX_NUMBER, last.text):
+    if not codes.fits(codes.BUYER_TAX_NUMBER, last.text):
         return party, None
     return party._replace(address=lines), last
 
@@ -170,7 +171,7 @@ def _read_party(reader: Reader, role: str, party: Party, label: Label) -> None:
     texts = (*party.name, *party.address)
     has_label = any(line.search(OTHER_LABEL) for line in texts)
     # The number of a company in the middle of an address may be that of somebody else.
-    numbers = [line for line in texts if codes.fits(codes.TAX_NUMBER, line.text)]
+    numbers = [line for line in texts if codes.fits(codes.BUYER_TAX_NUMBER, line.text)]
     if not party.is_in_place or numbers or (reader.is_foreign and has_label):
         return
     if not reader.claim(party.heading, label):
@@ -178,6 +179,10 @@ def _read_party(reader: Reader, role: str, party: Party, label: Label) -> None:
     document = reader.document
     read_free_text(document, f"{role}_name", party.name, clear=labels.CLEAR_LABELS)
     read_free_text(document, f"{role}_address", party.address, clear=labels.CLEAR_LABELS)
+    for last in party.address[-1:]:
+        if codes.fits(codes.LONG_NUMBER, last.text):
+            message = f'"{last.text}" is read as the end of an address, but it may be another number.'
+            document.warn(UNUSUAL_NUMBER, message, last)
 
 
 def _read_numbers(reader: Reader, party: Party, fields: Sequence[Field], width: float) -> None:
@@ -185,4 +190,19 @@ def _read_numbers(reader: Reader, party: Party, fields: Sequence[Field], width: 
         return
     entries = split_entries(party.numbers, width)
     find_names = name_by_form if reader.is_foreign else name_by_wording
-    read_entries(reader, entries, find_names(entries, fields))
+    names = find_names(entries, fields)
+    read_entries(reader, entries, names)
+    for entry, field in zip(entries, names, strict=False):
+        if field and field.parse is not parse_words:
+            _check_form(reader, entry, field)
+
+
+def _check_form(reader: Reader, entry: Entry, field: Field) -> None:
+    """Warns if only the label tells which number it is. Something else could touch it."""
+    number = entry.joined
+    is_usual = field.certain is None or codes.fits(field.certain, number)
+    # Another text is a leftover already.
+    if field.parse(entry) is None or is_usual:
+        return
+    message = f'"{number}" does not have the usual form of this number: {field.label.role}.'
+    reader.document.warn(UNUSUAL_NUMBER, message, entry.parts[0])

@@ -1,7 +1,7 @@
 """Tests of the comment of billingo, which can go on on the next page, and of the slanted stamp below it."""
 
 import pytest
-from billingo import list_leftovers, list_warnings, read_fields, vary
+from billingo import list_leftovers, list_warnings, read_complete, read_fields, vary
 from made_billingo import PAGE_BREAK
 
 # So many lines that the first page is full.
@@ -42,9 +42,14 @@ def test_empty_paragraph_is_no_end() -> None:
     assert read_fields(changed)["comment"] == "One.\nTwo."
 
 
-@pytest.mark.parametrize("stamp", ["CANCELLED", "UNPAID"])
-def test_stamp_is_returned_as_printed(stamp: str) -> None:
-    assert read_fields(vary(stamp=stamp))["stamp"] == stamp
+@pytest.mark.parametrize("stamp", ["CANCELLED", "UNPAID", "VOID", "Paid"])
+def test_unknown_stamp_is_returned_with_a_warning(stamp: str) -> None:
+    changed = vary(stamp=stamp)
+    warning = read_complete(changed).warnings[0]
+
+    assert read_fields(changed)["stamp"] == stamp
+    assert list_warnings(changed) == ["unknown_message"]
+    assert stamp in warning.message
 
 
 @pytest.mark.parametrize("stamp", ["7", "PAID 7", "DUE: 7"])

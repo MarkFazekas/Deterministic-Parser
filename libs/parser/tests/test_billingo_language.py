@@ -151,7 +151,12 @@ def test_shared_label_tells_no_language(shared: str) -> None:
 
 
 def test_order_of_the_dates_is_a_warning_of_its_own() -> None:
-    assert list_warnings(vary_foreign()).count("dates_by_order") == 1
+    warnings = read_complete(vary_foreign()).warnings
+    messages = [warning.message for warning in warnings if warning.code == "dates_by_order"]
+    labels = [OTHER_LANGUAGE[name] for name in ("issue", "supply", "due")]
+
+    assert len(messages) == 1
+    assert all(label in messages[0] for label in labels)
     assert "dates_by_order" not in list_warnings(PLAIN)
 
 
@@ -167,9 +172,11 @@ def test_rows_without_a_price_prove_no_column() -> None:
 @pytest.mark.parametrize("stamp", ["CANCELLED", "ANNULLED"])
 def test_words_that_change_the_worth_are_returned(stamp: str) -> None:
     line = "Settled by a deposit"
-    fields = read_fields(vary_foreign(stamp=stamp, comment=(line,)))
+    changed = vary_foreign(stamp=stamp, comment=(line,))
+    fields = read_fields(changed)
 
     assert (fields["stamp"], fields["comment"]) == (stamp, line)
+    assert "unknown_message" in list_warnings(changed)
 
 
 def test_number_of_another_document_is_in_the_comment() -> None:

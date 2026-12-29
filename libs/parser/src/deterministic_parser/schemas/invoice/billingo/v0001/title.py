@@ -43,7 +43,7 @@ def read_title(document: Document, page: Page) -> str | None:
         document.data.derive("kind", kind)
     else:
         start = f'The title "{title.text}" does not say for certain what kind of document it is'
-        message = f"{start}, so `kind` is empty; it may be an invoice, a proforma or a correction."
+        message = f"{start}, so `kind` is empty; it may be an invoice, a proforma, a correction, a cancellation or an advance invoice."
         document.warn("unknown_kind", message, title)
     return kind
 

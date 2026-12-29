@@ -21,6 +21,10 @@ YEAR_NUMBER = "(?:.*-)?20[0-9]{2}-[0-9]+"
 # Only the tax number of a company looks like this, whatever its label says.
 TAX_NUMBER = "[0-9]{8}-[0-9]-[0-9]{2}"
 EU_TAX_NUMBER = "[A-Z]{2}[0-9]{8,12}"
+# A buyer can have either, without a word that says which one it is.
+BUYER_TAX_NUMBER = f"{TAX_NUMBER}|{EU_TAX_NUMBER}"
+# At least seven digits and no space. A postal code has fewer, and a street has a space.
+LONG_NUMBER = r"(?=(?:[^0-9]*[0-9]){7})\S+"
 # That of a company, or that of a person with a business.
 REGISTRATION_NUMBER = "[0-9]{2}-[0-9]{2}-[0-9]{6}|[0-9]{8}"
 # Groups of eight digits, or a number without groups.

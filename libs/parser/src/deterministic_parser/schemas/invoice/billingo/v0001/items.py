@@ -19,6 +19,10 @@ FIRST_NUMBER = r"^-?[0-9][0-9 ]*(?:,[0-9]+)?(?=\s|$)"
 UNIT = r"[^\W\d_]+(?:[./-]+[^\W\d_]+)*[.23²³]?"
 
 
+# The comma in front of them could be one of thousands.
+THREE_DECIMALS = ",[0-9]{3}$"
+
+
 class NotUnderstoodError(ValueError):
     """A number of a row is not certain, so the row is not read."""
 
@@ -78,6 +82,14 @@ def read_item(document: Document, item: Item, money: Money) -> None:
     # Only one of them is understood.
     fields.read(RATE, *row.cells[RATE], convert=parse_rate)
     fields.read("vat_code", *row.cells[RATE], convert=parse_code)
+
+
+def check_quantity(document: Document, item: Item) -> None:
+    """Warns if a quantity could be a thousand times as much and no price proves it."""
+    number = item.quantity.number
+    if number and not item.numbers.unit_price and number.search(THREE_DECIMALS):
+        message = f'"{number.text}" is read with a decimal comma. The row has no price, so no sum proves it.'
+        document.warn("ambiguous_number", message, number)
 
 
 def _split_quantity(cell: Text) -> Quantity:

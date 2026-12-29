@@ -165,6 +165,27 @@ def test_vat_can_come_from_either_net_price(gross: str, *, is_right: bool) -> No
     assert ("amounts_do_not_add_up" not in codes) == is_right
 
 
+@pytest.mark.parametrize(
+    ("quantity", "codes"),
+    [
+        ("1,000 pcs", ["ambiguous_number"]),
+        ("-2,500 pcs", ["ambiguous_number"]),
+        ("1 000 pcs", []),
+        ("2,5 pcs", []),
+        ("2,5000 pcs", []),
+    ],
+)
+def test_quantity_of_a_free_item_can_be_ambiguous(quantity: str, codes: list[str]) -> None:
+    """The comma could be one of thousands, and without a price no sum says which it is."""
+    free = MadeRow(numbers=(quantity, "0 Ft", "0 Ft", "20%", "0 Ft"))
+
+    assert list_warnings(vary(rows=(*PLAIN.rows, free))) == codes
+
+
+def test_price_proves_a_quantity_with_three_decimals() -> None:
+    assert not list_warnings(vary_row(numbers=change_number(QUANTITY, "3,000 pcs")))
+
+
 @pytest.mark.parametrize("start", [0, 2, 7])
 def test_wrong_row_number_is_a_leftover(start: int) -> None:
     assert "Paper kite" in list_leftovers(vary(start=start))

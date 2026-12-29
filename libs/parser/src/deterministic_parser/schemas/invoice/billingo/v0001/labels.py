@@ -41,6 +41,8 @@ COMMENT = LANGUAGES.label("comment", "COMMENT")
 # The service writes these with a number into the first line of the comment.
 AFTER_PROFORMA = LANGUAGES.label("number of the proforma before an invoice", "Based on proforma")
 CORRECTED = LANGUAGES.label("number of the corrected invoice", "Reference invoice number:")
+# Not one of `LABELS`: a text that starts with this word, such as "Paid by:", does not tell the language.
+PAID = LANGUAGES.label("stamp of a paid invoice", "PAID")
 PAGE = LANGUAGES.label("page number", "Page")
 
 TITLES = (INVOICE, PROFORMA, CORRECTION)
