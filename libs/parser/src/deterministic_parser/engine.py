@@ -25,6 +25,7 @@ from deterministic_parser.text import SchemaError
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
+    from deterministic_parser.extraction import ExtractedPage
     from deterministic_parser.library import SchemaEntry, SchemaLibrary
     from deterministic_parser.limits import Limits
     from deterministic_parser.text import Text
@@ -69,6 +70,7 @@ def read_pdf(pdf: bytes, library: SchemaLibrary, limits: Limits) -> ParseResult:
         *_warn_about_invisible(extracted),
         *_warn_about_repeated(extracted),
         *_warn_about_identified(extracted),
+        *_warn_about_same_pages(extracted),
     )
     if not extracted.has_readable_text:
         return NoReadableText(warnings=warnings)
@@ -108,6 +110,20 @@ def _warn_about_identified(extracted: ExtractedDocument) -> Iterator[ParseWarnin
             page=next(iter(counts)) if len(counts) == 1 else None,
             character_count=sum(counts.values()),
         )
+
+
+def _warn_about_same_pages(extracted: ExtractedDocument) -> Iterator[ParseWarning]:
+    """Finds pages that are there twice, for example because somebody has put the file together wrongly."""
+    known: dict[str, ExtractedPage] = {}
+    for page in extracted.pages:
+        text = "".join(page.characters.texts)
+        first = known.setdefault(text, page)
+        if text and first is not page and first.characters == page.characters:
+            yield ParseWarning(
+                code="repeated_page",
+                message=f"Page {page.number} has the same text at the same places as page {first.number}.",
+                page=page.number,
+            )
 
 
 def _try_candidates(laid_out: LaidOutDocument, library: SchemaLibrary) -> Iterator[Attempt]:
