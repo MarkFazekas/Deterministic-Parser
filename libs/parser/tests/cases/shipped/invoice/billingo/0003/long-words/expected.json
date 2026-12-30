@@ -73,13 +73,13 @@
     },
     {
       "code": "unusual_number",
-      "message": "\"EX000000EX000000EX000000EX000000EX000000EX00\" is read as a part of an address, but it may be another number.",
+      "message": "\"EX000000EX000000EX000000EX000000EX000000EX00\" is read as a part of a name or an address, but it may be another number.",
       "page": 1,
       "text": "EX000000EX000000EX000000EX000000EX000000EX00"
     },
     {
       "code": "unusual_number",
-      "message": "\"0000EX000000EX000000EX000000EX000000\" is read as a part of an address, but it may be another number.",
+      "message": "\"0000EX000000EX000000EX000000EX000000\" is read as a part of a name or an address, but it may be another number.",
       "page": 1,
       "text": "0000EX000000EX000000EX000000EX000000"
     }

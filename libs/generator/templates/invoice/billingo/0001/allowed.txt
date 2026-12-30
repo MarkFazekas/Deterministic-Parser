@@ -7,6 +7,7 @@ EU VAT ID
 # The same label beside the ones around it
 VAT EU
 NUMBER EU
+ACCOUNT IBAN
 BANK ACCOUNT NO.
 FULFILLMENT DATE
 NET UNIT PRICE

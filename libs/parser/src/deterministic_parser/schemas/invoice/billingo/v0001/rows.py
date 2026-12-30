@@ -7,22 +7,14 @@ lines: a second one in another cell could be a stray number, so such a row is no
 
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.billingo.v0001.frame import (
-    ITALIC,
-    LINE,
-    SMALL,
-    is_block,
-    is_near,
-    is_text,
-    is_text_from,
-    is_text_to,
-)
+from deterministic_parser.schemas.invoice.billingo.geometry import is_block, is_near, is_text, is_text_from, is_text_to
+from deterministic_parser.schemas.invoice.billingo.v0001.frame import ITALIC, LINE, SMALL, USUAL
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.billingo.v0001.frame import Lines
+    from deterministic_parser.schemas.invoice.billingo.geometry import Lines
 
     type Cells = Mapping[str, Lines]
 
@@ -102,7 +94,7 @@ def find_rows(body: Text, header: Text, count: int) -> PageRows:
     """Finds the rows of a page until one is not certain, after a number of rows on the pages before."""
     below = body.within(top=header.bottom)
     notes = [line for line in below.lines if is_text_from(line, NOTE_LEFT, ITALIC)]
-    numbers = [cell for cell in below.cells if is_text_from(cell, INDEX_LEFT)]
+    numbers = [cell for cell in below.cells if is_text_from(cell, INDEX_LEFT, USUAL)]
     found = PageRows(header, [])
     for expected, number in enumerate(numbers, start=count + 1):
         if number.text != str(expected):
@@ -185,7 +177,7 @@ def _split_cells(region: Text, header: Text, number: Text) -> Cells | None:
     if len(kept) != len(region.indexes):
         return None
     names, quantities = _split_name(parts[1], edges[0])
-    if not all(is_text_from(name, header.left) for name in names):
+    if not all(is_text_from(name, header.left, USUAL) for name in names):
         return None
     numbers = [quantities, *(part.lines for part in parts[2:])]
     if not all(map(_are_aligned, numbers, edges, strict=True)):
@@ -194,7 +186,7 @@ def _split_cells(region: Text, header: Text, number: Text) -> Cells | None:
 
 
 def _are_aligned(lines: Lines, edge: float) -> bool:
-    return all(is_text_to(line, edge) for line in lines)
+    return all(is_text_to(line, edge, USUAL) for line in lines)
 
 
 def _split_name(both: Text, edge: float) -> tuple[Lines, Lines]:

@@ -8,20 +8,20 @@ The documents are printed in the language of the seller, so the places tell what
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schema import Schema
+from deterministic_parser.schemas.invoice.billingo.footers import read_footers
+from deterministic_parser.schemas.invoice.billingo.reader import Reader
+from deterministic_parser.schemas.invoice.billingo.v0003 import labels
 from deterministic_parser.schemas.invoice.billingo.v0003.closing import read_table, read_totals, understand_closing
 from deterministic_parser.schemas.invoice.billingo.v0003.comment import read_comment
 from deterministic_parser.schemas.invoice.billingo.v0003.details import read_details
-from deterministic_parser.schemas.invoice.billingo.v0003.labels import LABELS
 from deterministic_parser.schemas.invoice.billingo.v0003.model import BillingoData
-from deterministic_parser.schemas.invoice.billingo.v0003.pages import read_footers
 from deterministic_parser.schemas.invoice.billingo.v0003.parties import read_parties
 from deterministic_parser.schemas.invoice.billingo.v0003.parts import find_parts
-from deterministic_parser.schemas.invoice.billingo.v0003.reader import Reader
-from deterministic_parser.schemas.invoice.billingo.v0003.title import check_kind, read_number, read_title
+from deterministic_parser.schemas.invoice.billingo.v0003.title import check_kind, read_heading
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Document
-    from deterministic_parser.schemas.invoice.billingo.v0003.comment import Comment
+    from deterministic_parser.schemas.invoice.billingo.comment import Comment
     from deterministic_parser.schemas.invoice.billingo.v0003.table import Table
 
 
@@ -30,9 +30,9 @@ def read(document: Document) -> None:
     parts = find_parts(document)
     reader = Reader(document, is_foreign=document.is_foreign(parts.list_labels()))
     first, *others = parts.pages
-    read_footers(reader, parts.pages)
-    kind = read_title(document, first)
-    number = read_number(document, first)
+    footers = [page.footer for page in parts.pages]
+    read_footers(reader, footers, labels.PAGE, labels.CLEAR_IN_COMMENT)
+    kind, number = read_heading(document, first)
     for other in others:
         reader.repeat(first.head, other.head)
     read_parties(reader, parts.seller, parts.buyer)
@@ -53,4 +53,4 @@ def _read_table(reader: Reader, table: Table, comment: Comment | None) -> None:
         read_comment(reader, comment)
 
 
-SCHEMA = Schema(model=BillingoData, read=read, labels=LABELS)
+SCHEMA = Schema(model=BillingoData, read=read, labels=labels.LABELS)

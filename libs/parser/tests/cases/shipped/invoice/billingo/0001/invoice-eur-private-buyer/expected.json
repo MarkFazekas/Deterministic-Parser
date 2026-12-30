@@ -59,5 +59,13 @@
       "name": "legal_note",
       "text": "Whoever finds a mistake in this document may keep it."
     }
+  ],
+  "warnings": [
+    {
+      "code": "invalid_iban",
+      "message": "The IBAN is not valid: its check digits or its form are wrong. It is returned as it is printed.",
+      "page": 1,
+      "text": "EX00000000000014"
+    }
   ]
 }

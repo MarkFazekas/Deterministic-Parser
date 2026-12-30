@@ -13,7 +13,8 @@ from billingo_blue import (
     vary,
     vary_row,
 )
-from made_billingo_blue import CODE_ROW, MadeRow
+from made_billingo import MadeRow
+from made_billingo_blue import CODE_ROW
 
 if TYPE_CHECKING:
     from made_billingo_blue import MadeInvoice

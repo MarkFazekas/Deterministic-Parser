@@ -4,44 +4,30 @@ A column without a value stays empty, and the others keep their places. In an un
 dates apart, so all four columns have to be there.
 """
 
+from functools import partial
 from itertools import pairwise
 from math import inf
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.billingo.v0002 import codes, labels
-from deterministic_parser.schemas.invoice.billingo.v0002.entries import Entry, Field
-from deterministic_parser.schemas.invoice.billingo.v0002.frame import (
-    LEFT,
-    LINE,
-    SECOND_LEFT,
-    TINY,
-    are_different,
-    follows,
-    is_text_from,
-    is_wrapped,
-)
-from deterministic_parser.schemas.invoice.billingo.v0002.parties import parse_words
+from deterministic_parser.schemas.invoice.billingo.entries import Entry, Field, parse_date, parse_words
+from deterministic_parser.schemas.invoice.billingo.geometry import are_different, follows, is_text_from, is_wrapped
+from deterministic_parser.schemas.invoice.billingo.v0002 import labels
+from deterministic_parser.schemas.invoice.billingo.v0002.frame import LEFT, LINE, SECOND_LEFT, TINY, USUAL
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
-    from datetime import date
 
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.billingo.v0002.frame import Lines
-    from deterministic_parser.schemas.invoice.billingo.v0002.reader import Reader
+    from deterministic_parser.schemas.invoice.billingo.geometry import Lines
+    from deterministic_parser.schemas.invoice.billingo.reader import Reader
 
 LABEL_TO_VALUE = 10.1
 METHOD_WIDTH = 108.6
 
-
-def _parse_date(entry: Entry) -> date | None:
-    return codes.parse_date(entry.joined)
-
-
-ISSUE_DATE = Field("issue_date", labels.ISSUE_DATE, _parse_date)
-SUPPLY_DATE = Field("supply_date", labels.SUPPLY_DATE, _parse_date)
-DUE_DATE = Field("due_date", labels.DUE_DATE, _parse_date)
-METHOD = Field("payment_method", labels.PAYMENT_METHOD, parse_words)
+ISSUE_DATE = Field("issue_date", labels.ISSUE_DATE, parse_date)
+SUPPLY_DATE = Field("supply_date", labels.SUPPLY_DATE, parse_date)
+DUE_DATE = Field("due_date", labels.DUE_DATE, parse_date)
+METHOD = Field("payment_method", labels.PAYMENT_METHOD, partial(parse_words, labels.SEPARATE_LABELS))
 DATES = (ISSUE_DATE, SUPPLY_DATE, DUE_DATE)
 
 
@@ -105,7 +91,7 @@ def _is_value(label: Text, line: Text) -> bool:
 
 
 def _is_in_column(cell: Text) -> bool:
-    return any(is_text_from(cell, left) for left in LEFTS)
+    return any(is_text_from(cell, left, USUAL) for left in LEFTS)
 
 
 def _take_column(block: Text, column: Column) -> Detail | None:
@@ -121,7 +107,7 @@ def _is_whole(lines: Lines, left: float) -> bool:
     label, *parts = lines
     if not parts or not is_text_from(label, left, TINY):
         return False
-    are_in_place = all(is_text_from(part, left) for part in parts)
+    are_in_place = all(is_text_from(part, left, USUAL) for part in parts)
     are_wrapped = all(_goes_on(*pair) for pair in pairwise(parts))
     return are_in_place and are_wrapped and follows(label, parts[0], LABEL_TO_VALUE)
 

@@ -1,4 +1,4 @@
-"""Knows the forms of the numbers and codes of the layout, so that no other text is taken for one."""
+"""Knows the forms of the numbers and codes of all designs, so that no other text is taken for one."""
 
 import re
 from typing import TYPE_CHECKING
@@ -13,11 +13,6 @@ DATE = re.compile(r"(?P<year>[0-9]{4})[.] (?P<month>[0-9]{2})[.] (?P<day>[0-9]{2
 ANY_DATE = r"[0-9]{1,4}([./-]) ?[0-9]{1,2}\1 ?[0-9]{1,4}[.]?"
 # It has a digit, no space and no small letter, so that a word which touches it is no part of it.
 CODE = "(?=.*[0-9])[0-9A-Z]+(?:[-/][0-9A-Z]+)*"
-PREFIX = "[0-9A-Z]+(?:-[0-9A-Z]+)*"
-# A number can have spaces around its slash. That of an invoice has a year behind it, and that of a proforma has none.
-PLAIN_NUMBER = f"{PREFIX} / [0-9]{{4,}}"
-YEAR_NUMBER = f"(?:{PREFIX}(?:-| / ))?20[0-9]{{2}}-[0-9]+"
-DOCUMENT_NUMBER = f"{CODE}|{PLAIN_NUMBER}|{YEAR_NUMBER}"
 # Only the tax number of a company looks like this, whatever its label says.
 TAX_NUMBER = "[0-9]{8}-[0-9]-[0-9]{2}"
 # Most countries have only digits behind their two letters. These have other letters too, or fewer digits.
@@ -31,10 +26,14 @@ SEVEN_DIGITS = r"(?:[^0-9{0}]*[0-9]){{7}}"
 # At least seven digits, either in one word or on a line without a longer word, such as "EX 9000 0039". A postal code has
 # fewer, and beside the number of a building is the name of its street.
 LONG_NUMBER = rf"(?:.*\s)?{SEVEN_DIGITS.format(r'\s')}.*|(?!.*[^\W\d_]{{4}}){SEVEN_DIGITS.format('')}.*"
-# The number of a country outside the EU can be this short. Nothing else looks like it at the end of an address.
-LAST_NUMBER = f"{LONG_NUMBER}|[A-Z]{{2}}[0-9]{{5,}}"
-# That of a company, or that of a person with a business.
-REGISTRATION_NUMBER = "[0-9]{2}-[0-9]{2}-[0-9]{6}|[0-9]{8}"
+# At least seven digits in groups beside any words, such as "Tax number 90 000 0039". One sign stands between two of them.
+GROUPED_NUMBER = "(?:.*[^0-9])?(?:[0-9][ ./-]?){6,}[0-9].*"
+# The number of a country outside the EU can be as short as a postal code, but it has the letters of the country.
+SHORT_NUMBER = "[A-Z]{2} ?[0-9]{5,}"
+# What may be a number in a name or an address, whatever its line is.
+OTHER_NUMBER = f"{LONG_NUMBER}|{GROUPED_NUMBER}|{SHORT_NUMBER}"
+# That of a company, with or without its hyphens, or that of a person with a business.
+REGISTRATION_NUMBER = "[0-9]{2}-[0-9]{2}-[0-9]{6}|[0-9]{10}|[0-9]{8}"
 # Groups of eight digits, or a number without groups.
 ACCOUNT = "[0-9]{8}(?:[ -][0-9]{8}){1,2}|[0-9]{16,}"
 # The groups of the account can stand in it.
@@ -50,9 +49,9 @@ def fits(pattern: str, text: str) -> bool:
     return re.fullmatch(f"(?s:{pattern})", text) is not None
 
 
-def is_document_number(text: str) -> bool:
-    """Tells whether a text can be the number of a document. It is never a date."""
-    return fits(DOCUMENT_NUMBER, text) and not fits(ANY_DATE, text)
+def is_code(form: str, text: str) -> bool:
+    """Tells whether a text is a number or a code of a form. It is never a date."""
+    return fits(form, text) and not fits(ANY_DATE, text)
 
 
 def is_words(text: str) -> bool:

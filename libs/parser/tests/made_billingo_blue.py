@@ -1,34 +1,28 @@
 """Makes documents with the blue layout of billingo, so that a test can change one thing in them."""
 
 from dataclasses import dataclass, field
-from math import cos, radians, sin
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
-from made_pdfs import PAGE_HEIGHT, draw_text, make_pdf
-from pdfminer.fontmetrics import FONT_METRICS
+from made_billingo import ENGLISH as FIRST_ENGLISH
+from made_billingo import MadeRow, draw_stamp, measure
+from made_pdfs import draw_text, make_pdf
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-Lines = tuple[str, ...]
-# A label with its value. A line break in the value puts its rest on the next line.
-Pairs = tuple[tuple[str, str], ...]
-# The page, the left edge, the top edge, the text and its size.
-ExtraText = tuple[int, float, float, str, float]
+    from made_billingo import ExtraText, Lines, Pairs
 
 # Without a logo and with one.
 TITLE_LEFTS = (36, 306.1)
 LEFT = 38.4
 SECOND = 306.7
-STAMP_LEFT = 47.6
 LABEL_RIGHT = 427.3
 TOTALS_RIGHT = 553.2
 SERVICE_RIGHT = 478.2
 TITLE = 13.2
 PARTY = 12
 LARGE = 14.4
-STAMP = 10.2
 ROW_TEXT = 9
 USUAL = 8.4
 SMALL = 7.2
@@ -38,7 +32,6 @@ ROW = 25.8
 FOOTER = 780.5
 # From the top edge of a line to its baseline, in units of the font size.
 ASCENT = 0.793
-SLANT = 15
 # How much lower the top of a small label is than that of the value on the same baseline.
 LABEL_DROP = ASCENT * (USUAL - TINY)
 # Between a label and its value.
@@ -48,47 +41,11 @@ DETAILS_LEFTS = (44.4, 183, 305.5, 444.1)
 COLUMN_ENDS = (232.5, 320.9, 410.7, 453.1, 556.3)
 
 # The wordings that a test may change.
-ENGLISH: Mapping[str, str] = MappingProxyType(
-    {
-        "seller": "SELLER",
-        "buyer": "BUYER",
-        "tax_number": "VAT ID:",
-        "registration": "COMPANY REGISTRATION NUMBER:",
-        "eu_tax_number": "EU VAT ID:",
-        "account": "BANK ACCOUNT NO.:",
-        "iban": "IBAN:",
-        "bank": "BANK:",
-        "swift": "SWIFT/BIC:",
-        "issue": "ISSUE DATE:",
-        "supply": "FULFILLMENT DATE:",
-        "due": "DUE DATE:",
-        "method": "PAYMENT METHOD:",
-        "description": "DESCRIPTION",
-        "quantity": "QUANTITY",
-        "unit_price": "NET UNIT PRICE",
-        "net": "NET LINE TOTAL",
-        "rate": "VAT",
-        "gross": "GROSS LINE TOTAL",
-        "net_total": "NET TOTAL:",
-        "rate_line": "VAT:",
-        "total": "TOTAL DUE:",
-        "comment": "COMMENT",
-        "page": "PAGE",
-    }
-)
+ENGLISH: Mapping[str, str] = MappingProxyType({**FIRST_ENGLISH, "page": "PAGE"})
 HEADERS = ("quantity", "unit_price", "net", "rate", "gross")
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
-class MadeRow:
-    """A row: its name, the numbers from left to right, and the small print below it."""
-
-    # A line break in a cell puts its rest on the next line.
-    name: str = "Tin lantern"
-    numbers: Lines = ("4 pcs", "1 819 Ft", "7 276 Ft", "15%", "8 367 Ft")
-    note: Lines = ()
-
-
+LANTERN = MadeRow(name="Tin lantern", numbers=("4 pcs", "1 819 Ft", "7 276 Ft", "15%", "8 367 Ft"))
 CODE_ROW = MadeRow(name="Wrapping", numbers=("1 pcs", "417 Ft", "417 Ft", "XMT", "417 Ft"))
 
 
@@ -121,7 +78,7 @@ class MadeInvoice:
         ("{method}", "Bank transfer"),
     )
     # A page break continues the table on the next page.
-    rows: tuple[MadeRow | str, ...] = (MadeRow(), CODE_ROW)
+    rows: tuple[MadeRow | str, ...] = (LANTERN, CODE_ROW)
     net_total: str = "7 693 Ft"
     rates: Pairs = (("15% {rate_line}", "1 091 Ft"), ("XMT {rate_line}", "0 Ft"))
     total: str = "8 784 Ft"
@@ -176,13 +133,6 @@ class _Pages:
     def write_up_to(self, right: float, top: float, text: str, size: float = USUAL) -> None:
         width = measure(text.format_map(self.words), size)
         self.write(right - width, top, text, size)
-
-
-def measure(text: str, size: float) -> float:
-    """Measures the width of a text."""
-    widths = FONT_METRICS["Helvetica"][1]
-    letters = [widths[letter] for letter in text]
-    return sum(letters) * size / 1000
 
 
 def make_invoice(invoice: MadeInvoice) -> bytes:
@@ -348,15 +298,4 @@ def _write_comment(pages: _Pages) -> None:
         pages.top += 10.7
     if invoice.stamp:
         middle += invoice.stamp_shift
-        pages.drawings[-1].append(_draw_stamp(invoice.stamp, middle))
-
-
-def _draw_stamp(word: str, middle: float) -> bytes:
-    """Draws a slanted word around the middle of its height."""
-    angle = radians(SLANT)
-    across, up = cos(angle), sin(angle)
-    height = measure(word, STAMP) * up + STAMP * across
-    baseline = middle + height / 2 - 0.207 * STAMP
-    left = STAMP_LEFT + ASCENT * STAMP * up
-    place = (across, up, -up, across, left, PAGE_HEIGHT - baseline)
-    return b"BT /F1 %g Tf %g %g %g %g %g %g Tm (%b) Tj ET " % (STAMP, *place, word.encode("cp1252"))
+        pages.drawings[-1].append(draw_stamp(invoice.stamp, middle))
