@@ -1,37 +1,18 @@
+import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 import { expect, test } from '@playwright/test';
 import { HtmlValidate } from 'html-validate/node';
 
-import { runCli } from './cli.ts';
+import { builtProgram, runCli } from './cli.ts';
+import { makeHostileDocument } from './hostile-document.ts';
 import { findSamples } from './samples.ts';
 
-const hostileText = `<script>alert("1")</script><img src=x onerror='a()'>{{ template }}{% if %}</style>`;
-
-/** The document once for each of its texts, with that text replaced. Of a list, the first entry stands for all. */
-function replaceEachText(value: unknown): unknown[] {
-  if (typeof value === 'string') {
-    return [hostileText];
-  }
-  if (typeof value !== 'object' || value === null) {
-    return [];
-  }
-  if (Array.isArray(value)) {
-    return replaceEachText(value[0]).map((entry) => [entry]);
-  }
-  return Object.entries(value).flatMap(([key, entry]) =>
-    replaceEachText(entry).map((replacement) => ({ ...value, [key]: replacement })),
-  );
-}
-
-/** The HTML of a document, and nothing when a field takes only a number, a date or a choice. */
-function fillValid(document: unknown, file: string): string[] {
-  writeFileSync(file, JSON.stringify(document));
-  try {
-    return [runCli(['fill', file])];
-  } catch {
-    return [];
-  }
+/** Names the fields that the CLI refuses in a file. */
+function findRefusedFields(file: string): string[] {
+  const { stdout } = spawnSync(process.execPath, [builtProgram, 'validate', file, '--json'], { encoding: 'utf8' });
+  const { problems } = JSON.parse(stdout) as { problems: { path: (string | number)[] }[] };
+  return problems.map(({ path }) => path.join('.'));
 }
 
 function readInput(file: string): object {
@@ -59,13 +40,22 @@ for (const template of templates) {
     const mostFields = Math.max(...inputs.map((input) => Object.keys(input).length));
     const fullest = inputs.find((input) => Object.keys(input).length === mostFields);
 
-    const pages = replaceEachText(fullest).flatMap((document) =>
-      fillValid(document, testInfo.outputPath('input.json')),
-    );
+    const file = testInfo.outputPath('input.json');
+    const { texts } = makeHostileDocument(fullest, (document) => {
+      writeFileSync(file, JSON.stringify(document));
+      return findRefusedFields(file);
+    });
+    // The last document that was checked is the one without a problem.
+    const html = runCli(['fill', file]);
 
-    expect(pages.length).toBeGreaterThan(0);
-    expect(pages.filter((html) => /<script|<img src=x/.test(html))).toEqual([]);
-    expect(pages.filter((html) => !html.includes('{{ template }}{% if %}&lt;/style&gt;'))).toEqual([]);
+    const findFields = (isWrong: (text: string) => boolean): string[] =>
+      [...texts].filter(([, text]) => isWrong(text)).map(([field]) => field);
+    expect(texts.size).toBeGreaterThan(0);
+    expect(findFields((text) => html.includes(text))).toEqual([]);
+    expect(html).not.toMatch(/<script|<img src=x/);
+    const isPlain = (text: string): boolean =>
+      html.includes(text.slice(text.indexOf('{{')).replace('</style>', '&lt;/style&gt;'));
+    expect(findFields((text) => !isPlain(text))).toEqual([]);
   });
 
   test(`${template} describes every field`, () => {

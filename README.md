@@ -290,6 +290,10 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 
 `invoice/exotic-india/0001` copies the invoice that the web shop Exotic India shows for an order, on A4. The seller is a field like the client. The first line of a `description` prints in bold and the others small below it. Amounts print as in the shop: whole ones without decimals, and euros with a comma. `discount` is what a coupon takes off. There is no tax, and there are no settings. [Standard](libs/generator/templates/invoice/exotic-india/0001/samples/standard/input.json) is an example.
 
+### Dhl Duty
+
+`invoice/dhl-duty/0001` copies the invoice that an express carrier sends for a shipment with customs charges, on A4, with English labels. Everything that identifies the carrier is a field. `items` are the services of the carrier, and only they make the total of the invoice. `customsDuty` and `importVat`, which the carrier paid to the customs office, print in a notice of their own and are added to the amount to pay. An item has a `vatRate`, and a `vatCode` with its name for the VAT breakdown, whose last row has the public charges. `waybillNumber` and `invoiceNumber` also print as barcodes of the type Code 39, so they can have only capital letters, digits and a few signs; a third barcode has the amount to pay. It has no settings. [Standard](libs/generator/templates/invoice/dhl-duty/0001/samples/standard/input.json) is an example.
+
 ### Hotmart
 
 `invoice/hotmart/0001` copies the invoice of the sales platform Hotmart, on A4. The seller is a field like the client, so any company can use it. The invoice says "Amount is paid in full". `taxNote` prints a note such as "Reverse charge" below the totals, with an asterisk at the tax. `rounding` is that of Wise Classic, and `dateFormat` is `DD/MM/YYYY` by default. [Standard](libs/generator/templates/invoice/hotmart/0001/samples/standard/input.json) is an example.

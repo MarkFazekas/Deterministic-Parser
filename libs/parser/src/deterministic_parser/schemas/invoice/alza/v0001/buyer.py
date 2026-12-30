@@ -93,9 +93,9 @@ def find_buyer(column: Text, top: float) -> Buyer:
 def read_buyer(reader: Reader, buyer: Buyer) -> None:
     """Reads the buyer."""
     if buyer.name:
-        reader.read_text("buyer_name", buyer.name)
+        reader.read_name("buyer_name", buyer.name)
     if buyer.address:
-        reader.read_text("buyer_address", buyer.address)
+        reader.read_name("buyer_address", buyer.address)
     if buyer.place:
         _read_place(reader, buyer.place)
     for field, entry in buyer.details:
@@ -108,6 +108,7 @@ def _read_place(reader: Reader, place: Text) -> None:
     is_place = is_text_from(code, BUYER_LEFT, WIDE) and is_text_from(city, CITY_LEFT, WIDE)
     if not is_place or not reader.read_text("buyer_city", [city]):
         return
+    labels.STATUS.warn_about_lines(reader.document, [city])
     convert = codes.convert(codes.POSTAL_CODE)
     if reader.document.data.read("buyer_postal_code", code, convert=convert):
         reader.check_form(code, codes.USUAL_POSTAL_CODE, "postal code")

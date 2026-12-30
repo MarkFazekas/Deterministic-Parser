@@ -7,7 +7,15 @@ product of the unit price, which is rounded after it. All sums are those of the 
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.alza.v0001.codes import DECIMALS
-from deterministic_parser.schemas.sums import PERCENT, ZERO, Mismatch, compare, describe_mismatch, is_rounding
+from deterministic_parser.schemas.sums import (
+    ZERO,
+    Mismatch,
+    TaxedRow,
+    check_vat,
+    compare,
+    describe_mismatch,
+    is_rounding,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
@@ -34,18 +42,11 @@ class ItemNumbers(NamedTuple):
         if not is_rounding(price, self.unit_price, DECIMALS):
             part = (f"The net price of item {number} divided by its quantity is", round(price, DECIMALS))
             yield describe_mismatch(part, ("its unit price is", self.unit_price), DECIMALS)
-        share = self.rate * PERCENT
-        # The VAT of the printed net price, of the exact product, or the one in the gross price.
-        exact = (
-            self.net * share,
-            self.quantity * self.unit_price * share,
-            self.gross - self.gross / (1 + share),
-        )
-        if not any(is_rounding(vat, self.vat, DECIMALS) for vat in exact):
-            expected = (f"The VAT rate of item {number} gives", round(exact[0], DECIMALS))
-            yield describe_mismatch(expected, ("its VAT is", self.vat), DECIMALS)
-        both = (f"The net price and the VAT of item {number} add up to", self.net + self.vat)
-        yield from compare(both, ("its price with VAT is", self.gross), DECIMALS)
+        amounts = (self.net, self.vat, self.gross)
+        row = TaxedRow(self.quantity, self.unit_price, self.rate, *amounts)
+        # The VAT can also be the one in the gross price.
+        in_gross = self.gross - self.gross / (1 + row.part)
+        yield from check_vat(row, number, DECIMALS, (*row.possible_vats, in_gross))
 
 
 class RateNumbers(NamedTuple):

@@ -1,0 +1,11 @@
+# The name of the template, which is that of the issuer
+DHL Duty
+# That name beside a currency code, a word of the program and the name of another template
+HUF DHL
+EUR DHL
+DHL Import
+DHL Exotic
+# Generic labels
+IATA
+Shipment
+VAT Code

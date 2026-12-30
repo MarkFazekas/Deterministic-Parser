@@ -4,8 +4,10 @@ A title has no number here: "INVOICE BASED ON PROFORMA" stands for "INVOICE BASE
 """
 
 from deterministic_parser.schemas.languages import Languages
+from deterministic_parser.schemas.status_words import StatusWords
 
 LANGUAGES = Languages(__file__)
+STATUS = StatusWords(LANGUAGES)
 
 INVOICE = LANGUAGES.label("title of an invoice", "INVOICE", "ELECTRONIC INVOICE")
 AFTER_PROFORMA = LANGUAGES.label("title of an invoice after a proforma", "INVOICE BASED ON PROFORMA")

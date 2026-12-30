@@ -10,6 +10,7 @@ it('lists every template version', () => {
     { documentType: 'invoice', name: 'billingo', version: '0003' },
     { documentType: 'invoice', name: 'billsoft', version: '0001' },
     { documentType: 'invoice', name: 'billzone', version: '0001' },
+    { documentType: 'invoice', name: 'dhl-duty', version: '0001' },
     { documentType: 'invoice', name: 'digistore24', version: '0001' },
     { documentType: 'invoice', name: 'elopage', version: '0001' },
     { documentType: 'invoice', name: 'exotic-india', version: '0001' },

@@ -70,6 +70,8 @@ const otherFields = new Set([
   'certificateLogo',
   'previousInvoiceDate',
   'previousBalance',
+  'customsDuty',
+  'importVat',
 ]);
 
 /** Collects the texts of an input document. */

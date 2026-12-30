@@ -27,9 +27,11 @@ from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.labels import (
     ISSUE_DATE,
     ORDER_NUMBER,
     PAYMENT_METHOD,
+    STATUS,
     SUPPLY_DATE,
 )
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.reader import fits
+from deterministic_parser.schemas.unusual_numbers import warn_about_form
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -176,12 +178,17 @@ def _has_box(details: Sequence[Detail]) -> bool:
 def _read_value(reader: Reader, detail: Detail, label: Label) -> bool:
     fields = reader.document.data
     if label is PAYMENT_METHOD:
-        is_method = _is_method(join_word(detail.parts, WIDTH))
-        return is_method and fields.read("payment_method", *detail.parts) is not None
+        if not _is_method(join_word(detail.parts, WIDTH)):
+            return False
+        STATUS.warn_about_method(reader.document, *detail.parts)
+        return fields.read("payment_method", *detail.parts) is not None
     if label is ORDER_NUMBER:
         number = parse_code("".join(part.text for part in detail.parts))
         order = fields.read("order_number", *detail.parts, convert=lambda _: number)
-        return order is not None
+        if order is None:
+            return False
+        warn_about_form(reader.document, detail.parts[0], "an order number", printed=order)
+        return True
     return _read_date(reader, detail, DATES[label]) is not None
 
 

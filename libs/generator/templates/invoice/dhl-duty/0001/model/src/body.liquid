@@ -1,0 +1,191 @@
+<main>
+  <header>
+    <div class="box carrier">
+      {%- if sellerName != blank %}
+      <p class="name">{{ sellerName }}</p>
+      {%- endif %}
+      {%- if sellerTaxNumber != blank %}
+      <p>{{ sellerTaxNumber }}</p>
+      {%- endif %}
+      {%- if sellerAddress != blank %}
+      <p>{{ sellerAddress }}</p>
+      {%- endif %}
+      {%- if sellerWebsite != blank %}
+      <p>{{ sellerWebsite }}</p>
+      {%- endif %}
+    </div>
+    <div class="box waybill">
+      {%- if barcodes.waybillNumber != blank %}
+      <svg class="bars" width="{{ barcodes.waybillNumber.points }}pt" viewBox="0 0 {{ barcodes.waybillNumber.width }} 1" preserveAspectRatio="none" aria-hidden="true"><path d="{{ barcodes.waybillNumber.path }}"/></svg>
+      <p>{{ barcodes.waybillNumber.text }}</p>
+      {%- endif %}
+    </div>
+    <h1 class="box">Invoice</h1>
+    <div class="logo">{% if logo != blank %}<img src="{{ logo }}" alt="Logo">{% endif %}</div>
+  </header>
+  <div class="box parties">
+    <div class="contact">
+      <p class="label">Consignee contact :</p>
+      {%- if consigneeName != blank %}
+      <p>{{ consigneeName }}</p>
+      {%- endif %}
+      {%- if consigneeAddress != blank %}
+      <p>{{ consigneeAddress }}</p>
+      {%- endif %}
+      {%- if consigneeTaxNumber != blank %}
+      <p>Tax number: {{ consigneeTaxNumber }}</p>
+      {%- endif %}
+    </div>
+    <dl>
+      <div><dt>Partner code</dt><dd><span>:</span>{{ partnerCode }}</dd></div>
+      <div><dt>Invoice number</dt><dd><span>:</span>{{ invoiceNumber }}</dd></div>
+      <div><dt>Waybill number</dt><dd><span>:</span>{{ waybillNumber }}</dd></div>
+      <div><dt>Date</dt><dd><span>:</span>{{ issueDate }}</dd></div>
+      <div><dt>Due date</dt><dd><span>:</span>{{ dueDate }}</dd></div>
+    </dl>
+  </div>
+  <section class="box shipment">
+    <h2>Shipment details</h2>
+    <div class="route">
+      <div>
+        <dl>
+          <div><dt>Sender IATA code:</dt><dd>{{ senderIataCode }}</dd></div>
+          <div><dt>Consignee IATA code:</dt><dd>{{ consigneeIataCode }}</dd></div>
+        </dl>
+        <div class="consignee">
+          <p>Consignee:</p>
+          <div>
+            {%- if consigneeName != blank %}
+            <p>{{ consigneeName }}</p>
+            {%- endif %}
+            {%- if consigneeAddress != blank %}
+            <p>{{ consigneeAddress }}</p>
+            {%- endif %}
+          </div>
+        </div>
+      </div>
+      <dl class="declaration">
+        <div><dt>Contents:</dt><dd></dd></div>
+        <div><dt>Identification number:</dt><dd>{{ customsNumber }}</dd></div>
+        <div><dt>Date of supply:</dt><dd>{{ supplyDate }}</dd></div>
+      </dl>
+    </div>
+  </section>
+  <h2 class="title">Billing details {{ invoiceNumber }}</h2>
+  <div class="box items">
+    <div class="rows">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Name of charge</th>
+            <th scope="col">Unit</th>
+            <th scope="col">Net amount</th>
+            <th scope="col">Net total</th>
+            <th scope="col">VAT %</th>
+            <th scope="col">VAT</th>
+            <th scope="col">Gross amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for item in items %}
+          <tr>
+            <td>{{ item.description }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.unitCost }}</td>
+            <td>{{ item.net }}</td>
+            <td>{{ item.vatRate }}</td>
+            <td>{{ item.vat }}</td>
+            <td>{{ item.gross }}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="total">
+      <p>Total:</p>
+      <p>{{ total.net }}</p>
+      <p>{{ total.vat }}</p>
+      <p>{{ total.gross }}</p>
+    </div>
+  </div>
+  <h2 class="title">VAT breakdown</h2>
+  <div class="box taxes">
+    <div class="rows">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Code</th>
+            <th scope="col">Name of code</th>
+            <th scope="col">VAT%</th>
+            <th scope="col">Total tax base</th>
+            <th scope="col">VAT</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for group in vatGroups %}
+          <tr>
+            <td>{{ group.code }}</td>
+            <td>{{ group.codeName }}</td>
+            <td>{{ group.rate }}</td>
+            <td>{{ group.net }}</td>
+            <td>{{ group.vat }}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="total">
+      <p>Total VAT</p>
+      <p>{{ total.vat }}</p>
+    </div>
+  </div>
+  <h2 class="title">Public charges notice</h2>
+  <div class="box charges">
+    <table>
+      <thead>
+        <tr><th scope="col">Public charge details</th><th scope="col">Amount</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Duty charges for identification number {{ customsNumber }}</td><td>{{ customsDuty }}</td></tr>
+        <tr><td>VAT charges for identification number {{ customsNumber }}</td><td>{{ importVat }}</td></tr>
+        <tr><td>{{ waybillNumber }}</td><td>{{ zero }}</td></tr>
+        <tr><td>Total public charges</td><td>{{ publicCharges }}</td></tr>
+        <tr><td>Other charges payable by this invoice</td><td>{{ total.gross }}</td></tr>
+        <tr><td>Total payable</td><td>{{ payable }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="box remarks">
+    <h2>Remarks</h2>
+    {%- if remarks != blank %}
+    <p>{{ remarks }}</p>
+    {%- endif %}
+  </div>
+  <div class="closing">
+    <div class="box payment">
+      <div class="terms">
+        <p>Payment terms:</p>
+        {%- if paymentTerms != blank %}
+        <p>{{ paymentTerms }}</p>
+        {%- endif %}
+      </div>
+      <div class="payable">
+      {%- if barcodes.payable != blank %}
+      <svg class="bars" width="{{ barcodes.payable.points }}pt" viewBox="0 0 {{ barcodes.payable.width }} 1" preserveAspectRatio="none" aria-hidden="true"><path d="{{ barcodes.payable.path }}"/></svg>
+      <p>{{ barcodes.payable.text }}</p>
+      {%- endif %}
+      </div>
+      <div class="invoice">
+      {%- if barcodes.invoiceNumber != blank %}
+      <svg class="bars" width="{{ barcodes.invoiceNumber.points }}pt" viewBox="0 0 {{ barcodes.invoiceNumber.width }} 1" preserveAspectRatio="none" aria-hidden="true"><path d="{{ barcodes.invoiceNumber.path }}"/></svg>
+      <p>{{ barcodes.invoiceNumber.text }}</p>
+      {%- endif %}
+      </div>
+    </div>
+    <div class="amount">
+      <p>{{ issueNote }}</p>
+      <p>Amount payable: {{ currency }}</p>
+      <p class="box">{{ payable }}</p>
+    </div>
+  </div>
+</main>

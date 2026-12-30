@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.free_text import read_free_text
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.frame import LEFT, LINE, follows, is_text_from
-from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.labels import CLEAR_LABELS
+from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.labels import CLEAR_LABELS, STATUS
 from deterministic_parser.schemas.text_flow import Body, TextFlow
 
 if TYPE_CHECKING:
@@ -37,7 +37,8 @@ def read_comment(reader: Reader, totals: Totals, flow: TextFlow) -> None:
             break
         lines.append(line)
         above, distances = line, (LINE, PARAGRAPH, EMPTY_PARAGRAPH)
-    read_free_text(reader.document, "comment", lines, clear=CLEAR_LABELS)
+    if read_free_text(reader.document, "comment", lines, clear=CLEAR_LABELS):
+        STATUS.warn_about_sentences(reader.document, lines)
 
 
 def measure_bodies(pages: Sequence[Page], tops: Mapping[int, Top]) -> TextFlow:

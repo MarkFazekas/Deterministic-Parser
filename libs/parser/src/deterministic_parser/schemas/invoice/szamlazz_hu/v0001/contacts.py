@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.codes import PHONE as PHONE_FORM
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.frame import FOOTER, LEFT, ends_at, is_text
-from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.labels import MAIL, PHONE
+from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.labels import MAIL, PHONE, STATUS
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.reader import Form
 
 if TYPE_CHECKING:
@@ -30,10 +30,10 @@ def read_contacts(reader: Reader, pages: Sequence[Page]) -> None:
     rest, mail = reader.split_last(above, MAIL_ENTRY)
     if rest:
         return
-    if phone and reader.claim(phone.wording, PHONE):
-        reader.document.data.read("seller_phone", *phone.parts)
+    reader.read_phone(phone)
     if mail and reader.claim(mail.wording, MAIL):
         reader.document.data.read("seller_mailing_address", *mail.parts)
+        STATUS.warn_about_lines(reader.document, mail.parts)
     for other in others:
         reader.repeat(first.contacts, other.contacts)
 

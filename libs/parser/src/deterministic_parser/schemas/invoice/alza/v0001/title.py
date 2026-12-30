@@ -9,7 +9,7 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.alza.v0001 import labels
-from deterministic_parser.schemas.invoice.alza.v0001.codes import NUMBER, convert
+from deterministic_parser.schemas.invoice.alza.v0001.codes import NUMBER, USUAL_NUMBER, convert
 from deterministic_parser.schemas.invoice.alza.v0001.frame import WIDE, is_text, is_text_from
 
 if TYPE_CHECKING:
@@ -51,6 +51,7 @@ def read_title(reader: Reader, top: Top) -> str | None:
     if number and document.data.read("invoice_number", number, convert=convert(NUMBER)):
         dash = top.title.leave_out(title.words).leave_out(number)
         document.fixed_text(dash, "-")
+        reader.check_form(number, USUAL_NUMBER, "number of the document")
     return _read_kind(document, title.words)
 
 

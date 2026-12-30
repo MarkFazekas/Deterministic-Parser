@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.free_text import read_free_text
 from deterministic_parser.schemas.invoice.billzone.v0001 import labels
-from deterministic_parser.schemas.invoice.billzone.v0001.doubts import warn_about_form, warn_about_lines
+from deterministic_parser.schemas.invoice.billzone.v0001.doubts import warn_about_form
 from deterministic_parser.schemas.invoice.billzone.v0001.parsing import (
     parse_code,
     parse_company_number,
@@ -132,7 +132,7 @@ def _read_texts(reader: Reader, names: Lines, address: Lines) -> bool:
     document, clear = reader.document, labels.CLEAR_LABELS
     has_name = read_free_text(document, "buyer_name", names, clear=clear)
     has_address = read_free_text(document, "buyer_address", address, clear=clear)
-    warn_about_lines(document, [*names, *address])
+    labels.STATUS.warn_about_lines(document, [*names, *address])
     return has_name and has_address
 
 

@@ -22,6 +22,7 @@ from deterministic_parser.schemas.invoice.nav_online.v0001.labels import (
     REGISTRATION,
     SELLER,
     SELLER_NOTE,
+    STATUS,
     TAX_NUMBER,
     VAT_NUMBER,
     has_label,
@@ -133,5 +134,6 @@ def _read_block(claims: Claims, party: Party, label: Label, name: str) -> None:
     is_read = not party.block
     if party.block:
         is_read = read_free_text(claims.document, name, party.block, clear=CLEAR_LABELS)
+        STATUS.warn_about_lines(claims.document, party.block)
     if is_read:
         claims.label(party.label, label)

@@ -1,0 +1,37 @@
+import { dhlDuty0001 } from '@generator/invoice-dhl-duty-0001-model';
+import { expect, it } from 'vitest';
+
+import { createInvoice, createItem, fromDocument, toDocument } from './invoice-data';
+
+const start = createInvoice(new Date(2027, 2, 9, 23, 59));
+
+it('makes a valid document of a new invoice, with the local date and without empty fields', () => {
+  const document = toDocument(start);
+
+  expect(document).toStrictEqual({
+    template: 'invoice/dhl-duty/0001',
+    currency: 'HUF',
+    issueDate: '2027-03-09',
+    items: [{}],
+  });
+  expect(dhlDuty0001.inputSchema.safeParse(document).success).toBe(true);
+});
+
+it('writes numbers in the format of the input document', () => {
+  const items = [{ ...createItem(), quantity: ' 2. ', unitCost: '735,5', vatRate: '20,' }];
+  const document = toDocument({ ...start, items, customsDuty: '18,5', importVat: ' 63 ' });
+
+  expect(document).toMatchObject({
+    items: [{ quantity: '2', unitCost: '735.5', vatRate: '20' }],
+    customsDuty: '18.5',
+    importVat: '63',
+  });
+  expect(dhlDuty0001.inputSchema.safeParse(document).success).toBe(true);
+});
+
+it('leaves empty what a saved document leaves out, and keeps an empty item, because it is printed', () => {
+  const saved = { template: 'invoice/dhl-duty/0001', currency: 'EUR' } as const;
+
+  expect(fromDocument(saved)).toStrictEqual({ ...start, currency: 'EUR', issueDate: '', items: [] });
+  expect(fromDocument({ ...saved, items: [{}] }).items).toStrictEqual([createItem()]);
+});
