@@ -1,0 +1,199 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "libristo",
+    "version": "0001"
+  },
+  "data": {
+    "seller": "Kettle & Fern Ltd.\n14 Example Street\n00014 Sample City\nXX",
+    "seller_company_number": "00000014",
+    "seller_tax_number": "XX00000014",
+    "buyer": "Sam Placeholder\n35 Placeholder Lane\n00350 Mock Harbour\nYY",
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "seller_email": "kettle@example.com",
+    "seller_website": "www.example.com",
+    "title": "Invoice",
+    "kind": "invoice",
+    "number": "270063936",
+    "invoice_number": "270063936",
+    "order_number": "WEB-0936",
+    "issue_date": "2027-08-02",
+    "supply_date": "2027-08-05",
+    "delivery": "Casey Example\n63 Test Quay\n00630 Sample Bay\nYY",
+    "goods_count": "30",
+    "recipient": "Casey Example",
+    "items": [
+      {
+        "name": "Clay teapot, shade 1",
+        "code": "SH-1",
+        "quantity": "2",
+        "vat_rate": "0",
+        "amount": "4.05"
+      },
+      {
+        "name": "Small cup, shade 2",
+        "code": "SH-2",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "11.15"
+      },
+      {
+        "name": "Glass jug, shade 3",
+        "code": "SH-3",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "18.25"
+      },
+      {
+        "name": "Storage tin, shade 4",
+        "quantity": "2",
+        "vat_rate": "0",
+        "amount": "25.35"
+      },
+      {
+        "name": "Bamboo tray, shade 5",
+        "code": "SH-5",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "32.45"
+      },
+      {
+        "name": "Strainer, shade 6",
+        "code": "SH-6",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "8.55"
+      },
+      {
+        "name": "Wooden spoon, shade 7",
+        "code": "SH-7",
+        "quantity": "2",
+        "vat_rate": "0",
+        "amount": "15.65"
+      },
+      {
+        "name": "Linen filter, shade 8",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "22.75"
+      },
+      {
+        "name": "Clay teapot, shade 9",
+        "code": "SH-9",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "29.85"
+      },
+      {
+        "name": "Small cup, shade 10",
+        "code": "SH-10",
+        "quantity": "2",
+        "vat_rate": "0",
+        "amount": "5.95"
+      },
+      {
+        "name": "Glass jug, shade 11",
+        "code": "SH-11",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "12.05"
+      },
+      {
+        "name": "Storage tin, shade 12",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "19.15"
+      },
+      {
+        "name": "Bamboo tray, shade 13",
+        "code": "SH-13",
+        "quantity": "2",
+        "vat_rate": "0",
+        "amount": "26.25"
+      },
+      {
+        "name": "Strainer, shade 14",
+        "code": "SH-14",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "33.35"
+      },
+      {
+        "name": "Wooden spoon, shade 15",
+        "code": "SH-15",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "9.45"
+      },
+      {
+        "name": "Linen filter, shade 16",
+        "quantity": "2",
+        "vat_rate": "0",
+        "amount": "16.55"
+      },
+      {
+        "name": "Clay teapot, shade 17",
+        "code": "SH-17",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "23.65"
+      },
+      {
+        "name": "Small cup, shade 18",
+        "code": "SH-18",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "30.75"
+      },
+      {
+        "name": "Glass jug, shade 19",
+        "code": "SH-19",
+        "quantity": "2",
+        "vat_rate": "0",
+        "amount": "6.85"
+      },
+      {
+        "name": "Storage tin, shade 20",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "13.95"
+      },
+      {
+        "name": "Bamboo tray, shade 21",
+        "code": "SH-21",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "20.05"
+      },
+      {
+        "name": "Strainer, shade 22",
+        "code": "SH-22",
+        "quantity": "2",
+        "vat_rate": "0",
+        "amount": "27.15"
+      }
+    ],
+    "shipping": "0.00",
+    "total": "413.20",
+    "vat_rates": [
+      {
+        "rate": "0",
+        "net": "413.20",
+        "vat": "0.00",
+        "gross": "413.20",
+        "currency": "EUR",
+        "currency_symbol": "€"
+      }
+    ],
+    "paid": "-413.20",
+    "amount_due": "0.00"
+  },
+  "warnings": [
+    {
+      "code": "part_missing",
+      "message": "The document has no registration of the seller, code of the carrier, phone number of the seller and note about the tax, although the layout always has them."
+    }
+  ]
+}

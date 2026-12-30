@@ -1,0 +1,232 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "postal-services",
+    "version": "0001"
+  },
+  "data": {
+    "title": "INVOICE",
+    "kind": "invoice",
+    "invoice_number": "PL-6391",
+    "seller_account": "00000000-00000063",
+    "seller_swift": "EXAMPLE0",
+    "seller_iban": "XX00 0000 0000 0063",
+    "seller_tax_number": "00000063-0-00",
+    "seller_group_tax_number": "00000064-0-00",
+    "seller_eu_tax_number": "XX00000064",
+    "issue_date": "2027-09-07",
+    "supply_date": "2027-09-28",
+    "buyer_code": "350063",
+    "due_date": "2027-10-05",
+    "payment_method": "Card",
+    "buyer_tax_number": "00000350-0-00",
+    "currency": "HUF",
+    "order_number": "630417",
+    "agreement_number": "880350",
+    "identifier": "LMP",
+    "contract_number": "990350",
+    "net_total": "2924",
+    "discount_total": "0",
+    "surcharge_total": "0",
+    "vat_base_total": "2924",
+    "vat_total": "491",
+    "gross_total": "3415",
+    "total": "3415",
+    "office_details_total": "2924",
+    "seller_name": "Paper Lantern Society Ltd.",
+    "seller_address": "SAMPLE CITY\n63 Example Quay\n00063",
+    "mailing_name": "Teapot Theatre Example Ltd.",
+    "mailing_address": "TEST SPRINGS\n35 Placeholder Lane\n00350",
+    "site_name": "Teapot Theatre Example Ltd.",
+    "site_address": "TEST SPRINGS\n35 Placeholder Lane\n00350",
+    "buyer_name": "Teapot Theatre Example Ltd.",
+    "buyer_address": "TEST SPRINGS\n35 Placeholder Lane\n00350",
+    "items": [
+      {
+        "article_number": "63301",
+        "description": "Lantern hire, one evening",
+        "vat_rate": "7.5",
+        "unit": "PC",
+        "quantity": "1",
+        "unit_price": "4130",
+        "net": "41",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "41",
+        "vat": "3",
+        "gross": "44",
+        "price_quantity": "100"
+      },
+      {
+        "article_number": "63302",
+        "description": "Paper stars, folded",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "2",
+        "unit_price": "106",
+        "net": "212",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "212",
+        "vat": "42",
+        "gross": "254"
+      },
+      {
+        "article_number": "63303",
+        "description": "Shadow puppet repair",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "3",
+        "unit_price": "109",
+        "net": "327",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "327",
+        "vat": "65",
+        "gross": "392"
+      },
+      {
+        "article_number": "63304",
+        "description": "Curtain rope, braided",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "4",
+        "unit_price": "112",
+        "net": "448",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "448",
+        "vat": "90",
+        "gross": "538"
+      },
+      {
+        "article_number": "63305",
+        "description": "Moon on a stick",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "5",
+        "unit_price": "4342",
+        "net": "217",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "217",
+        "vat": "43",
+        "gross": "260",
+        "price_quantity": "100"
+      },
+      {
+        "article_number": "63306",
+        "description": "Fog in a jar",
+        "vat_rate": "7.5",
+        "unit": "PC",
+        "quantity": "6",
+        "unit_price": "118",
+        "net": "708",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "708",
+        "vat": "53",
+        "gross": "761"
+      },
+      {
+        "article_number": "63307",
+        "description": "Wooden thunder sheet",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "7",
+        "unit_price": "121",
+        "net": "847",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "847",
+        "vat": "170",
+        "gross": "1017"
+      },
+      {
+        "article_number": "63308",
+        "description": "Feathered mask",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "1",
+        "unit_price": "124",
+        "net": "124",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "124",
+        "vat": "25",
+        "gross": "149"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "7.5",
+        "net": "749",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "749",
+        "vat": "56",
+        "gross": "805"
+      },
+      {
+        "rate": "20",
+        "net": "2175",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "2175",
+        "vat": "435",
+        "gross": "2610"
+      }
+    ],
+    "offices": [
+      {
+        "agreement_number": "880350",
+        "name": "Trial Hill",
+        "period_start": "2027-08-02",
+        "period_end": "2027-08-29",
+        "net": "2924",
+        "gross": "3414",
+        "reduced_net": "2924",
+        "reduced_gross": "3415"
+      }
+    ],
+    "office_details": [
+      {
+        "agreement_number": "880350",
+        "name": "Trial Hill",
+        "days": [
+          {
+            "day": "2027-08-03",
+            "net": "580"
+          },
+          {
+            "day": "2027-08-07",
+            "net": "1373"
+          },
+          {
+            "day": "2027-08-11",
+            "net": "971"
+          }
+        ]
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "footer",
+      "text": "Lantern tips: www.example.com/glow\nThis invoice is fictional and nobody has to pay it."
+    },
+    {
+      "name": "payment_notes",
+      "text": "What a luminous season.\nThe secret word of the evening is PL-6391 and must stay dry."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "invalid_iban",
+      "message": "\"XX00 0000 0000 0063\" is no valid IBAN, because its check digits are wrong.",
+      "page": 1,
+      "text": "XX00 0000 0000 0063"
+    }
+  ]
+}

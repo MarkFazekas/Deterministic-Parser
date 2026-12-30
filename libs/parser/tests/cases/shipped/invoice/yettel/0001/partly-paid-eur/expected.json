@@ -1,0 +1,134 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "yettel",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Bill / Invoice",
+    "kind": "invoice",
+    "copy_note": "Original invoice, copy 1 (1/1)",
+    "seller_name": "Walrus Whispers Ltd.",
+    "seller_address": "00014 Sample City, 14 Example Street",
+    "seller_tax_number": "00000014-0-00",
+    "seller_bank_account": "00000000-00000014-00000000",
+    "seller_website": "www.example.com",
+    "seller_phone": "0014",
+    "payer_name": "Northfield Test Nursery",
+    "payer_address": "Test Springs\n240 Sample Avenue\n00200",
+    "buyer_name": "Jules Example",
+    "buyer_address": "00200 Test Springs\n240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "period_start": "2027-05-01",
+    "period_end": "2027-05-31",
+    "issue_date": "2027-06-04",
+    "due_date": "2027-07-01",
+    "supply_date": "2027-06-30",
+    "payment_method": "Card",
+    "invoice_number": "WW-2706-160",
+    "customer_number": "700417",
+    "billing_id": "9000417",
+    "total": "19.90",
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "net_total": "16.87",
+    "vat_total": "3.03",
+    "gross_total": "19.90",
+    "payable_net": "16.87",
+    "payable_vat": "3.03",
+    "phone_numbers": [
+      {
+        "number": "00-000-0417",
+        "groups": [
+          {
+            "items": [
+              {
+                "name": "Bedtime tale line",
+                "classification": "CPA 00.14.20",
+                "period": "05.09. - 05.31.",
+                "quantity": "23",
+                "unit": "day",
+                "unit_price": "18.90",
+                "vat_rate": "20",
+                "net": "14.02",
+                "vat": "2.80",
+                "gross": "16.82",
+                "month_days": 31
+              },
+              {
+                "name": "Lullaby on request",
+                "classification": "CPA 00.14.35",
+                "period": "05.12. - 05.30.",
+                "quantity": "6.00",
+                "unit": "pcs",
+                "unit_price": "0.475",
+                "vat_rate": "8",
+                "net": "2.85",
+                "vat": "0.22",
+                "gross": "3.07"
+              }
+            ]
+          }
+        ],
+        "items_net": "16.87",
+        "items_vat": "3.02",
+        "items_gross": "19.89",
+        "telecom_net": "16.87",
+        "telecom_vat": "3.03",
+        "telecom_gross": "19.90",
+        "fees_net": "16.87",
+        "fees_vat": "3.03",
+        "fees_gross": "19.90",
+        "non_telecom": "0.00",
+        "payment_changes": "0.00",
+        "payable": "19.90"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "classification": "CPA 00.14.20",
+        "net": "14.02",
+        "vat": "2.80"
+      },
+      {
+        "rate": "8",
+        "classification": "CPA 00.14.35",
+        "net": "2.85",
+        "vat": "0.23"
+      }
+    ],
+    "previous_balance": "31.40",
+    "previous_balance_date": "2027-05-05",
+    "payments": [
+      {
+        "description": "Payment",
+        "payment_date": "2027-05-25",
+        "amount": "-20.00"
+      }
+    ],
+    "remaining_balance": "11.40",
+    "current_balance": "19.90",
+    "closing_balance": "31.30",
+    "payments_until": "2027-06-04"
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "Example Ledger"
+    },
+    {
+      "name": "page_numbers",
+      "text": "1/2\n2/2"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "group_missing",
+      "message": "No group stands above \"CPA 00.14.20\", although every item has one.",
+      "page": 2,
+      "text": "CPA 00.14.20"
+    }
+  ]
+}

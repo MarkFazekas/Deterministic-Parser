@@ -54,8 +54,10 @@ UNCHECKED = frozenset(
         "elopage",
         "exotic-india",
         "innvoice",
+        "libristo",
         "nav-online",
         "netfone",
+        "postal-services",
         "rounded-table",
         "shift-network",
         "szamlazz-hu",
@@ -63,6 +65,7 @@ UNCHECKED = frozenset(
         "thrivecart",
         "transaction-details",
         "woocommerce",
+        "yettel",
     )
 )
 
