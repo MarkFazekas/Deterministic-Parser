@@ -105,6 +105,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-szamlazz-hu-0001-page');
     return library.szamlazzHuForm;
   },
+  'invoice/tensoft/0001': async () => {
+    const library = await import('@generator/invoice-tensoft-0001-page');
+    return library.tensoftForm;
+  },
   'invoice/terms-and-notes/0001': async () => {
     const library = await import('@generator/invoice-terms-and-notes-0001-page');
     return library.termsAndNotesForm;

@@ -1,0 +1,109 @@
+<main>
+<h1>INVOICE</h1>
+<div class="parties">
+  <section>
+    <h2>Supplier:</h2>
+    <p class="name">{{ sellerName }}</p>
+    <p class="address">{{ sellerAddress }}</p>
+    {%- if sellerTaxNumber != blank %}
+    <p class="tax-number">Tax number: {{ sellerTaxNumber }}</p>
+    {%- endif %}
+    {%- if sellerPhone != blank %}
+    <p>Phone number: {{ sellerPhone }}</p>
+    {%- endif %}
+    {%- if bankAccount != blank %}
+    <p>Bank account number: {{ bankAccount }}</p>
+    {%- endif %}
+    {%- if iban != blank %}
+    <p>IBAN number: {{ iban }}</p>
+    {%- endif %}
+    {%- if sellerEmail != blank %}
+    <p>E-mail: {{ sellerEmail }}</p>
+    {%- endif %}
+    {%- if sellerWebsite != blank %}
+    <p>Web: {{ sellerWebsite }}</p>
+    {%- endif %}
+  </section>
+  <section>
+    <h2>Customer:</h2>
+    <p class="name">{{ customer }}</p>
+    <p class="address">{{ customerAddress }}</p>
+    {%- if customerTaxNumber != blank %}
+    <p class="tax-number">Tax number: {{ customerTaxNumber }}</p>
+    {%- endif %}
+  </section>
+</div>
+<table>
+  <colgroup><col><col><col><col><col><col><col></colgroup>
+  <thead>
+    <tr class="details">
+      <td colspan="7">
+        <dl>
+          <div><dt>Payment method</dt><dd>{{ paymentMethod }}</dd></div>
+          <div><dt>Supply date</dt><dd>{{ fulfilmentDate }}</dd></div>
+          <div><dt>Invoice due</dt><dd>{{ dueDate }}</dd></div>
+          <div><dt>Invoice date</dt><dd>{{ issueDate }}</dd></div>
+          <div><dt>Accounting supply date</dt><dd>{{ accountingDate }}</dd></div>
+          <div class="number"><dt>Invoice number</dt><dd>{{ documentNumber }}</dd></div>
+        </dl>
+      </td>
+    </tr>
+    <tr class="heading">
+      <th colspan="7" scope="colgroup">Product / Service description</th>
+    </tr>
+    <tr class="columns">
+      <th scope="col">Quantity</th>
+      <th scope="col">Unit</th>
+      <th scope="col">Net unit price</th>
+      <th scope="col">Net value</th>
+      <th scope="col">VAT rate</th>
+      <th scope="col">VAT value</th>
+      <th scope="col">Gross value</th>
+    </tr>
+  </thead>
+  {%- for item in items %}
+  <tbody class="item">
+    <tr class="description">
+      <td colspan="3">{{ item.description }}</td>
+      <td colspan="4">{% if item.identifier != blank %}Identifier: {{ item.identifier }}{% endif %}</td>
+    </tr>
+    <tr>
+      <td>{{ item.quantity }}</td>
+      <td>{{ item.unit }}</td>
+      <td>{{ item.unitCost }}</td>
+      <td>{{ item.net }}</td>
+      <td>{{ item.vatRate }}</td>
+      <td>{{ item.vat }}</td>
+      <td>{{ item.gross }}</td>
+    </tr>
+  </tbody>
+  {%- endfor %}
+  <tbody class="closing">
+    {%- for group in vatGroups %}
+    <tr class="sum">
+      <th colspan="3" scope="row">Sum/Total:</th>
+      <td>{{ group.net }}</td>
+      <td>{{ group.vatRate }}</td>
+      <td>{{ group.vat }}</td>
+      <td>{{ group.gross }}</td>
+    </tr>
+    {%- endfor %}
+    <tr>
+      <td class="totals" colspan="7">
+        <dl>
+          <div><dt>Net invoice value:</dt><dd>{{ total.net }}</dd></div>
+          <div><dt>VAT value:</dt><dd>{{ total.vat }}</dd></div>
+          <div><dt>Gross invoice value:</dt><dd>{{ total.gross }}</dd></div>
+          <div class="payable"><dt>Payable:</dt><dd>{{ payable }}</dd></div>
+        </dl>
+      </td>
+    </tr>
+  </tbody>
+</table>
+{%- if note != blank %}
+<p class="note">{{ note }}</p>
+{%- endif %}
+</main>
+<footer>
+  <p>{{ softwareNote }}</p>
+</footer>

@@ -1,0 +1,217 @@
+{
+  "template": "invoice/tensoft/0001",
+  "currency": "HUF",
+  "documentNumber": "8702/2027",
+  "sellerName": "Cedar Quay Boatyard Ltd.",
+  "sellerAddress": "00014 Sample City\n14 Example Street",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerPhone": "+00 555 0114",
+  "bankAccount": "00000000-00000014-00000000",
+  "iban": "XX00-00000000-00000014-00000000",
+  "sellerEmail": "boats@example.com",
+  "sellerWebsite": "boats.example.com",
+  "customerName": "Northfield Rowing Team",
+  "customerNumber": "3140",
+  "customerAddress": "00200 Test Springs\n240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "paymentMethod": "Card",
+  "fulfilmentDate": "2027-11-04",
+  "dueDate": "2027-12-01",
+  "issueDate": "2027-11-09",
+  "accountingDate": "2027-11-04",
+  "items": [
+    {
+      "description": "Oarlock, cast bronze",
+      "identifier": "P-101",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "1235",
+      "vatRate": "20"
+    },
+    {
+      "description": "Cleat, oiled oak",
+      "identifier": "P-102",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "1620",
+      "vatRate": "20"
+    },
+    {
+      "description": "Bailer, tin",
+      "identifier": "P-103",
+      "quantity": "7",
+      "unit": "pcs",
+      "unitCost": "2005",
+      "vatRate": "5"
+    },
+    {
+      "description": "Varnish, one litre",
+      "identifier": "P-104",
+      "quantity": "3",
+      "unit": "can",
+      "unitCost": "2390",
+      "vatRate": "20"
+    },
+    {
+      "description": "Bronze rivets, one hundred",
+      "identifier": "P-105",
+      "quantity": "6",
+      "unit": "box",
+      "unitCost": "2775",
+      "vatRate": "20"
+    },
+    {
+      "description": "Fender, plaited hemp",
+      "identifier": "P-106",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "3160",
+      "vatRate": "20"
+    },
+    {
+      "description": "Seat plank, larch",
+      "identifier": "P-107",
+      "quantity": "5",
+      "unit": "pcs",
+      "unitCost": "3545",
+      "vatRate": "5"
+    },
+    {
+      "description": "Boat hook, ash wood",
+      "identifier": "P-108",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "3930",
+      "vatRate": "20"
+    },
+    {
+      "description": "Keel strip, brass",
+      "identifier": "P-109",
+      "quantity": "4",
+      "unit": "m",
+      "unitCost": "4315",
+      "vatRate": "20"
+    },
+    {
+      "description": "Anchor, folding",
+      "identifier": "P-110",
+      "quantity": "7",
+      "unit": "pcs",
+      "unitCost": "4700",
+      "vatRate": "20"
+    },
+    {
+      "description": "Oarlock, cast bronze, second set",
+      "identifier": "P-111",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "5085",
+      "vatRate": "5"
+    },
+    {
+      "description": "Cleat, oiled oak, second set",
+      "identifier": "P-112",
+      "quantity": "6",
+      "unit": "pcs",
+      "unitCost": "5470",
+      "vatRate": "20"
+    },
+    {
+      "description": "Bailer, tin, second set",
+      "identifier": "P-113",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "5855",
+      "vatRate": "20"
+    },
+    {
+      "description": "Varnish, one litre, second set",
+      "identifier": "P-114",
+      "quantity": "5",
+      "unit": "can",
+      "unitCost": "6240",
+      "vatRate": "20"
+    },
+    {
+      "description": "Bronze rivets, one hundred, second set",
+      "identifier": "P-115",
+      "quantity": "1",
+      "unit": "box",
+      "unitCost": "6625",
+      "vatRate": "5"
+    },
+    {
+      "description": "Fender, plaited hemp, second set",
+      "identifier": "P-116",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "7010",
+      "vatRate": "20"
+    },
+    {
+      "description": "Seat plank, larch, second set",
+      "identifier": "P-117",
+      "quantity": "7",
+      "unit": "pcs",
+      "unitCost": "7395",
+      "vatRate": "20"
+    },
+    {
+      "description": "Boat hook, ash wood, second set",
+      "identifier": "P-118",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "7780",
+      "vatRate": "20"
+    },
+    {
+      "description": "Keel strip, brass, second set",
+      "identifier": "P-119",
+      "quantity": "6",
+      "unit": "m",
+      "unitCost": "8165",
+      "vatRate": "5"
+    },
+    {
+      "description": "Anchor, folding, second set",
+      "identifier": "P-120",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "8550",
+      "vatRate": "20"
+    },
+    {
+      "description": "Oarlock, cast bronze, third set",
+      "identifier": "P-121",
+      "quantity": "5",
+      "unit": "pcs",
+      "unitCost": "8935",
+      "vatRate": "20"
+    },
+    {
+      "description": "Cleat, oiled oak, third set",
+      "identifier": "P-122",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "9320",
+      "vatRate": "20"
+    },
+    {
+      "description": "Bailer, tin, third set",
+      "identifier": "P-123",
+      "quantity": "4",
+      "unit": "pcs",
+      "unitCost": "9705",
+      "vatRate": "5"
+    },
+    {
+      "description": "Varnish, one litre, third set",
+      "identifier": "P-124",
+      "quantity": "7",
+      "unit": "can",
+      "unitCost": "10090",
+      "vatRate": "20"
+    }
+  ],
+  "softwareNote": "Questions about this page? help@billing.example.com"
+}

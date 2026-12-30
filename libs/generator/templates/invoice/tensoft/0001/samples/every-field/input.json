@@ -1,0 +1,42 @@
+{
+  "template": "invoice/tensoft/0001",
+  "currency": "HUF",
+  "documentNumber": "8629/2027",
+  "sellerName": "Cedar Quay Boatyard Ltd.",
+  "sellerAddress": "00014 Sample City\n14 Example Street",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerPhone": "+00 555 0114",
+  "bankAccount": "00000000-00000014-00000000",
+  "iban": "XX00-00000000-00000014-00000000",
+  "sellerEmail": "boats@example.com",
+  "sellerWebsite": "boats.example.com",
+  "customerName": "Placeholder Ferries Ltd.",
+  "customerNumber": "3158",
+  "customerAddress": "00350 Placeholder Town\n35 Fictional Lane",
+  "customerTaxNumber": "00000350-0-00",
+  "paymentMethod": "Cash on collection",
+  "fulfilmentDate": "2027-05-06",
+  "dueDate": "2027-06-04",
+  "issueDate": "2027-05-13",
+  "accountingDate": "2027-05-10",
+  "items": [
+    {
+      "description": "Mooring rope, spliced at both ends",
+      "identifier": "ROPE-063",
+      "quantity": "12.5",
+      "unit": "m",
+      "unitCost": "1465",
+      "vatRate": "20"
+    },
+    {
+      "description": "Oak rudder, made to measure",
+      "identifier": "RUD-007",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "37850.5",
+      "vatRate": "20"
+    }
+  ],
+  "note": "Collect the parts at the east gate, dock 6",
+  "softwareNote": "Questions about this page? help@billing.example.com"
+}
