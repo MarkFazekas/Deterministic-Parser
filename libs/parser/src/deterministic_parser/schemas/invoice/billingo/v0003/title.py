@@ -4,56 +4,36 @@ The kind decides what the document is worth: a proforma is no invoice. So only a
 nothing else ever does.
 """
 
-from itertools import pairwise
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
+from deterministic_parser.schemas.invoice.billingo.codes import CODE, fits
+from deterministic_parser.schemas.invoice.billingo.titles import CONTRADICTION, read_number, read_title
 from deterministic_parser.schemas.invoice.billingo.v0003 import labels
-from deterministic_parser.schemas.invoice.billingo.v0003.codes import (
-    PLAIN_NUMBER,
-    YEAR_NUMBER,
-    fits,
-    is_document_number,
-)
-from deterministic_parser.schemas.invoice.billingo.v0003.frame import goes_on, join
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
     from decimal import Decimal
 
     from deterministic_parser.schema import Document, Label
-    from deterministic_parser.schemas.invoice.billingo.v0003.frame import Lines
     from deterministic_parser.schemas.invoice.billingo.v0003.pages import Page
 
 PROFORMA = "proforma"
 KINDS: Mapping[Label, str] = MappingProxyType({labels.INVOICE: "invoice", labels.PROFORMA: PROFORMA})
 # A line of the number ends before this edge, with a logo beside it or without one.
 NUMBER_RIGHT = 556.3
-CONTRADICTION = "contradictory_kind"
+PREFIX = "[0-9A-Z]+(?:-[0-9A-Z]+)*"
+# A number can have spaces around its slash. That of an invoice has a year behind it, and that of a proforma has none.
+PLAIN_NUMBER = f"{PREFIX} / [0-9]{{4,}}"
+YEAR_NUMBER = f"(?:{PREFIX}(?:-| / ))?20[0-9]{{2}}-[0-9]+"
+DOCUMENT_NUMBER = f"{CODE}|{PLAIN_NUMBER}|{YEAR_NUMBER}"
 
 
-def read_title(document: Document, page: Page) -> str | None:
-    """Reads the title, and returns the kind of the document if the title says it."""
-    title = page.title
-    document.data.read("title", title)
-    known = [label for label in KINDS if label.is_known(title.text)]
-    kind = KINDS[known[0]] if known else None
-    if kind:
-        document.data.derive("kind", kind)
-    else:
-        start = f'The title "{title.text}" does not say for certain what kind of document it is'
-        message = f"{start}, so `kind` is empty; it may be an invoice, a proforma, a correction, a cancellation or an advance invoice."
-        document.warn("unknown_kind", message, title)
-    return kind
-
-
-def read_number(document: Document, page: Page) -> str:
-    """Reads the number of the document, which has no label, and returns it."""
-    number = _join_number(page.number, NUMBER_RIGHT - page.title.left)
-    if number is None:
-        return ""
-    document.data.read("invoice_number", *page.number, convert=lambda _: number)
-    return number
+def read_heading(document: Document, page: Page) -> tuple[str | None, str]:
+    """Reads the title and the number, and returns the kind of the document, if the title says it, and the number."""
+    kind = read_title(document, page.title, KINDS)
+    number = read_number(document, page.number, DOCUMENT_NUMBER, NUMBER_RIGHT - page.title.left)
+    return kind, number
 
 
 def check_kind(document: Document, kind: str, number: str, total: Decimal) -> None:
@@ -64,13 +44,3 @@ def check_kind(document: Document, kind: str, number: str, total: Decimal) -> No
         document.warn(CONTRADICTION, f'{start} its number is "{number}".')
     if total < 0:
         document.warn(CONTRADICTION, f"{start} its total is {total}.")
-
-
-def _join_number(lines: Lines, width: float) -> str | None:
-    """Puts a number together that can be broken where its line is full. A word below it is no part of it."""
-    number = join(lines)
-    has_word = any(line.search("[0-9]") is None for line in lines)
-    pairs = pairwise(lines)
-    are_full = all(goes_on(*pair, width) for pair in pairs)
-    is_whole = are_full and not has_word
-    return number if is_whole and is_document_number(number) else None

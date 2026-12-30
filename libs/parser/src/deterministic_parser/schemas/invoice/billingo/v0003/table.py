@@ -2,8 +2,10 @@
 
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.invoice.billingo.closing import Total
+from deterministic_parser.schemas.invoice.billingo.geometry import is_near, is_text_to
 from deterministic_parser.schemas.invoice.billingo.v0003.amounts import Money, parse_money
-from deterministic_parser.schemas.invoice.billingo.v0003.frame import TINY, USUAL, is_near, is_text_to
+from deterministic_parser.schemas.invoice.billingo.v0003.frame import TINY, USUAL
 from deterministic_parser.schemas.invoice.billingo.v0003.rows import (
     PageRows,
     find_header,
@@ -15,7 +17,7 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.billingo.v0003.frame import Lines
+    from deterministic_parser.schemas.invoice.billingo.geometry import Lines
     from deterministic_parser.schemas.invoice.billingo.v0003.pages import Page
     from deterministic_parser.schemas.invoice.billingo.v0003.rows import Row
 
@@ -33,13 +35,6 @@ AMOUNT_RISE = 3.3
 CELLS = 2
 # The net total and the total.
 FEWEST_TOTALS = 2
-
-
-class Total(NamedTuple):
-    """A label with its amount."""
-
-    label: Text
-    amount: Text
 
 
 class Table(NamedTuple):
@@ -105,7 +100,7 @@ def _find_totals(lines: Lines, end: float) -> Sequence[Total]:
         if total is None or not is_near(total.label.top, top, TOLERANCE):
             return ()
         totals.append(total)
-        if not is_text_to(total.amount, AMOUNT_RIGHT):
+        if not is_text_to(total.amount, AMOUNT_RIGHT, USUAL):
             break
         top = total.label.top + TOTALS_LINE
     if len(totals) < FEWEST_TOTALS:

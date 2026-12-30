@@ -1,31 +1,49 @@
 """Reads small labels with a value behind them, such as those of the seller and the dates."""
 
-from itertools import pairwise
+from itertools import pairwise, product
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.billingo.v0002.codes import fits
-from deterministic_parser.schemas.invoice.billingo.v0002.frame import (
-    TINY,
-    are_different,
-    follows,
-    is_text,
-    is_wrapped,
-    join,
-)
+from deterministic_parser.schemas.invoice.billingo import codes
+from deterministic_parser.schemas.invoice.billingo.geometry import are_different, follows, is_text, is_wrapped, join
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Sequence
+    from collections.abc import Callable, Iterable, Sequence
     from datetime import date
 
     from deterministic_parser.schema import Label, Text
-    from deterministic_parser.schemas.invoice.billingo.v0002.frame import Lines
-    from deterministic_parser.schemas.invoice.billingo.v0002.reader import Reader
+    from deterministic_parser.schemas.invoice.billingo.geometry import Lines
+    from deterministic_parser.schemas.invoice.billingo.reader import Reader
 
 # In another language too. The originals have a space before some colons.
 SOME_LABEL = "^[^:0-9]{1,60}:"
-ROW = 12.4
-# It depends on the letters, and a label without a value beside it is smaller, so its top is lower.
-ROW_TOLERANCE = 3
+
+
+class RowStyle(NamedTuple):
+    """The measures of the rows in one design."""
+
+    label_size: float
+    value_size: float
+    # From the top of one row to the top of the next.
+    distance: float
+    # A label without a value beside it is smaller, so its top is lower.
+    tolerance: float
+
+    def is_next(self, before: Text, after: Text) -> bool:
+        """Tells whether a line is where the row or the line below another one must be."""
+        return follows(before, after, self.distance, tolerance=self.tolerance)
+
+    def find_label(self, line: Text) -> Text | None:
+        """Finds a small text with a colon at the start of a line."""
+        label = line.search(SOME_LABEL)
+        return label if label and is_text(label, self.label_size) else None
+
+    def has_no_label(self, line: Text) -> bool:
+        """Tells whether a line does not start with a label."""
+        return self.find_label(line) is None
+
+    def is_value(self, part: Text) -> bool:
+        """Tells whether a text has the size of a value."""
+        return is_text(part, self.value_size)
 
 
 class Entry(NamedTuple):
@@ -56,24 +74,19 @@ class Field(NamedTuple):
     above: Sequence[str] = ()
 
 
-def find_label(line: Text) -> Text | None:
-    """Finds a small text with a colon at the start of a line."""
-    label = line.search(SOME_LABEL)
-    return label if label and is_text(label, TINY) else None
-
-
-def split_entries(lines: Lines, size: float, width: float) -> Sequence[Entry]:
-    """Splits the rows of a column with values of a size, or returns nothing if one of the lines is something else."""
-    if not all(_is_next_row(*pair) for pair in pairwise(lines)):
+def split_entries(lines: Lines, style: RowStyle, width: float) -> Sequence[Entry]:
+    """Splits the rows of a column, or returns nothing if one of the lines is something else."""
+    pairs = pairwise(lines)
+    if not all(style.is_next(*pair) for pair in pairs):
         return ()
     entries: list[Entry] = []
     for line in lines:
-        entry = _start_entry(line) or _continue_entry(entries, line, width)
+        entry = _start_entry(line, style) or _continue_entry(entries, line, width)
         if entry is None:
             return ()
         entries.append(entry)
     parts = [part for entry in entries for part in entry.parts]
-    return entries if all(is_text(part, size) for part in parts) else ()
+    return entries if all(map(style.is_value, parts)) else ()
 
 
 def name_by_wording(entries: Sequence[Entry], fields: Sequence[Field]) -> Sequence[Field | None]:
@@ -107,12 +120,28 @@ def read_entries(reader: Reader, entries: Sequence[Entry], names: Sequence[Field
             reader.claim(entry.label, field.label)
 
 
-def _is_next_row(before: Text, after: Text) -> bool:
-    return follows(before, after, ROW, tolerance=ROW_TOLERANCE)
+def parse_code(form: str, entry: Entry) -> str | None:
+    """Understands a code, which is broken at the ends of its lines."""
+    code = entry.joined
+    return code if codes.is_code(form, code) else None
 
 
-def _start_entry(line: Text) -> Entry | None:
-    label = find_label(line)
+def parse_date(entry: Entry) -> date | None:
+    """Understands a date."""
+    return codes.parse_date(entry.joined)
+
+
+def parse_words(separate: Iterable[Label], entry: Entry) -> str | None:
+    """Understands words, which keep their line breaks. None of the separate labels stands in them."""
+    wordings = [wording.rstrip(":") for label in separate for wording in label.wordings]
+    pairs = product(entry.parts, wordings)
+    found = [part.find_words(wording, any_case=True) for part, wording in pairs]
+    words = join(entry.parts, "\n")
+    return words if codes.is_words(words) and not any(found) else None
+
+
+def _start_entry(line: Text, style: RowStyle) -> Entry | None:
+    label = style.find_label(line)
     if label is None:
         return None
     rest = line.leave_out(label)
@@ -140,7 +169,7 @@ def _is_certain(entry: Entry, field: Field, above: str) -> bool:
     if field.certain is None:
         return field.label.is_known(entry.label.text)
     is_in_place = not field.above or above in field.above
-    return is_in_place and fits(field.certain, entry.joined)
+    return is_in_place and codes.fits(field.certain, entry.joined)
 
 
 def _read_value(reader: Reader, entry: Entry, field: Field) -> bool:

@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 from billingo_blue import PLAIN, list_leftovers, list_warnings, read_complete, read_fields, vary
-from made_billingo_blue import MadeRow
+from made_billingo import MadeRow
 
 if TYPE_CHECKING:
     from collections.abc import Mapping

@@ -1,13 +1,13 @@
 """Makes documents with the older layout of billingo, so that a test can change one thing in them."""
 
 from dataclasses import dataclass, field
-from math import cos, radians, sin
 from operator import add
 from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
-from made_billingo import MadeRow, measure
-from made_pdfs import PAGE_HEIGHT, draw_text, make_pdf
+from made_billingo import ENGLISH as FIRST_ENGLISH
+from made_billingo import MadeRow, draw_stamp, measure
+from made_pdfs import draw_text, make_pdf
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -32,13 +32,11 @@ TITLE_LEFT = 36
 LEFT = 38.4
 SECOND = 306.7
 DETAIL_LEFTS = (LEFT, 177, SECOND, 445.3)
-STAMP = 47.6
 LABEL_RIGHT = 441.7
 TOTALS_RIGHT = 558
 SERVICE_RIGHT = 469.5
 PARTY = 14.4
 LARGE = 14.4
-STAMP_SIZE = 10.2
 USUAL = 9
 SMALL = 7.2
 TINY = 6
@@ -49,40 +47,12 @@ HEADINGS_TOP = 132.5
 FOOTER = 780.9
 # From the top edge of a line to its baseline, in units of the font size.
 ASCENT = 0.793
-SLANT = 15
 GAP = 1.5
 PAGE_BREAK = "\f"
 COLUMN_ENDS = (258, 345, 430, 468, 556.1)
 
 # The wordings that a test may change.
-ENGLISH: Mapping[str, str] = MappingProxyType(
-    {
-        "seller": "SELLER",
-        "buyer": "BUYER",
-        "tax_number": "VAT ID:",
-        "registration": "COMPANY REGISTRATION NUMBER:",
-        "eu_tax_number": "EU VAT ID:",
-        "account": "BANK ACCOUNT NO.:",
-        "iban": "IBAN:",
-        "bank": "BANK:",
-        "swift": "SWIFT/BIC:",
-        "issue": "ISSUE DATE:",
-        "supply": "FULFILLMENT DATE:",
-        "due": "DUE DATE:",
-        "method": "PAYMENT METHOD:",
-        "description": "DESCRIPTION",
-        "quantity": "QUANTITY",
-        "unit_price": "NET UNIT PRICE",
-        "net": "NET LINE TOTAL",
-        "rate": "VAT",
-        "gross": "GROSS LINE TOTAL",
-        "net_total": "NET TOTAL:",
-        "rate_line": "VAT:",
-        "total": "TOTAL DUE:",
-        "comment": "COMMENT",
-        "page": "PAGE",
-    }
-)
+ENGLISH: Mapping[str, str] = MappingProxyType({**FIRST_ENGLISH, "page": "PAGE"})
 HEADERS = ("quantity", "unit_price", "net", "rate", "gross")
 KITE = MadeRow(numbers=("3 pcs", "2 717,35 Ft", "8 152,05 Ft", "20%", "9 782,46 Ft"))
 CODE_ROW = MadeRow(name="Handling", numbers=("1 pcs", "613 Ft", "613 Ft", "TRL", "613 Ft"))
@@ -103,9 +73,9 @@ class MadeInvoice:
         ("{registration}", "31-30-000031"),
         ("{eu_tax_number}", "EX30000031"),
         ("{account}", "30000031-31000003"),
-        ("{iban}", "EX31300000313100000300000031"),
+        ("{iban}", "EX33300000313100000300000031"),
         ("{bank}", "Made-up Bank"),
-        ("{swift}", "BANK3131"),
+        ("{swift}", "SAMPLE31"),
     )
     buyer_name: Lines = ("Kim Placeholder",)
     buyer_address: Lines = ("Test Springs", "9 Made-up Road", "00039")
@@ -125,6 +95,7 @@ class MadeInvoice:
     # An empty line is an empty paragraph.
     comment: Lines = ("Fly it on a windy day.",)
     stamp: str = "PAID"
+    stamp_shift: float = 0
     legal: Lines = ("Keep this with the kite.",)
     service: Lines = ("Kite Billing printed this.",)
     page_number: str = "{page}/{count} {word}"
@@ -325,15 +296,5 @@ def _write_comment(pages: _Pages) -> None:
         pages.write(LEFT, top, line, SMALL)
         last = top
     if invoice.stamp:
-        pages.drawings[-1] += _draw_stamp(invoice.stamp, last + 25)
-
-
-def _draw_stamp(word: str, middle: float) -> bytes:
-    """Draws a slanted word around the middle of its height."""
-    angle = radians(SLANT)
-    across, up = cos(angle), sin(angle)
-    height = measure(word, STAMP_SIZE) * up + STAMP_SIZE * across
-    baseline = middle + height / 2 - 0.207 * STAMP_SIZE
-    left = STAMP + ASCENT * STAMP_SIZE * up
-    place = (across, up, -up, across, left, PAGE_HEIGHT - baseline)
-    return b"BT /F1 %g Tf %g %g %g %g %g %g Tm (%b) Tj ET " % (STAMP_SIZE, *place, word.encode("cp1252"))
+        middle = last + 25 + invoice.stamp_shift
+        pages.drawings[-1] += draw_stamp(invoice.stamp, middle)

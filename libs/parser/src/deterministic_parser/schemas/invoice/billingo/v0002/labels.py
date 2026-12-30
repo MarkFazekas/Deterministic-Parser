@@ -1,5 +1,6 @@
 """The labels of the layout. Their wordings in other languages belong into `.po` files in this folder."""
 
+from deterministic_parser.schemas.invoice.billingo.parties import SellerLabels
 from deterministic_parser.schemas.languages import Languages
 
 LANGUAGES = Languages(__file__)
@@ -43,7 +44,7 @@ PAGE = LANGUAGES.label("page number", "PAGE")
 
 TITLES = (INVOICE, ADVANCE_INVOICE)
 HEADERS = (NAME, QUANTITY, UNIT_PRICE, NET_PRICE, VAT_RATE, GROSS_PRICE)
-PARTY_LABELS = (TAX_NUMBER, REGISTRATION_NUMBER, EU_TAX_NUMBER, ACCOUNT, BANK_NAME, IBAN, SWIFT)
+PARTY_LABELS = SellerLabels(TAX_NUMBER, REGISTRATION_NUMBER, EU_TAX_NUMBER, ACCOUNT, BANK_NAME, IBAN, SWIFT)
 DETAILS = (ISSUE_DATE, SUPPLY_DATE, DUE_DATE, PAYMENT_METHOD)
 LABELS = (
     *TITLES,
@@ -53,15 +54,14 @@ LABELS = (
     *HEADERS,
     *(NET_TOTAL, RATE_LINE, TOTAL, COMMENT, REFERENCE, PAGE),
 )
-# These are the same in many languages, so they do not tell which one it is.
-WITHOUT_LANGUAGE = (IBAN, SWIFT, BANK_NAME)
 # The name of a bank and a payment method have none of these in them, with or without a colon.
 SEPARATE_LABELS = (
     *(SELLER, BUYER, TOTAL, NET_TOTAL, COMMENT),
     *DETAILS,
     *(ACCOUNT, TAX_NUMBER, REGISTRATION_NUMBER, EU_TAX_NUMBER, IBAN, SWIFT),
 )
-# Nobody writes these into a name, an address or a comment as a part of it.
+# Nobody writes these into a name or an address as a part of it.
 CLEAR_LABELS = (*DETAILS, ACCOUNT, REGISTRATION_NUMBER)
 # A comment can name the number of a licence, whose label may end with the words of the other registration.
 CLEAR_IN_COMMENT = (*DETAILS, ACCOUNT)
+OTHER_LABELS = tuple(label for label in LABELS if label != REGISTRATION_NUMBER)

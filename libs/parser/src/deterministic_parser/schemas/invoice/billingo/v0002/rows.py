@@ -8,23 +8,14 @@ a stray number, so such a row is not certain.
 
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.billingo.v0002.frame import (
-    LEFT,
-    LINE,
-    SMALL,
-    TINY,
-    is_block,
-    is_near,
-    is_text,
-    is_text_from,
-    is_text_to,
-)
+from deterministic_parser.schemas.invoice.billingo.geometry import is_block, is_near, is_text, is_text_from
+from deterministic_parser.schemas.invoice.billingo.v0002.frame import LEFT, LINE, SMALL, TINY, USUAL
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.billingo.v0002.frame import Lines
+    from deterministic_parser.schemas.invoice.billingo.geometry import Lines
 
     type Cells = Mapping[str, Lines]
 
@@ -175,7 +166,7 @@ def _split_cells(region: Text, header: Text) -> Cells | None:
     if len(kept) != len(region.indexes):
         return None
     names, quantities = _split_name(parts[0], edges[0])
-    if not all(is_text_from(name, LEFT) for name in names):
+    if not all(is_text_from(name, LEFT, USUAL) for name in names):
         return None
     numbers = [quantities, *(part.lines for part in parts[1:])]
     if not all(map(_are_aligned, numbers, edges, strict=True)):
@@ -188,7 +179,7 @@ def _are_aligned(lines: Lines, edge: float) -> bool:
 
 
 def _is_aligned(text: Text, edge: float) -> bool:
-    return is_text_to(text, edge, tolerance=SAME_COLUMN)
+    return is_text(text, USUAL) and is_near(text.right, edge, SAME_COLUMN)
 
 
 def _split_name(both: Text, edge: float) -> tuple[Lines, Lines]:

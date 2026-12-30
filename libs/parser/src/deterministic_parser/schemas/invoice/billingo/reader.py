@@ -6,11 +6,11 @@ part of the schema asks for a second signal where a place alone is not enough.
 
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.billingo.v0001.frame import join
+from deterministic_parser.schemas.invoice.billingo.geometry import join
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Document, Label, Text
-    from deterministic_parser.schemas.invoice.billingo.v0001.frame import Lines
+    from deterministic_parser.schemas.invoice.billingo.geometry import Lines
 
 
 class Reader(NamedTuple):

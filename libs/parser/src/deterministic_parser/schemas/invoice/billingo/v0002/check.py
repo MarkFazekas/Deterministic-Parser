@@ -2,6 +2,7 @@
 
 from typing import TYPE_CHECKING
 
+from deterministic_parser.schemas.invoice.billingo.geometry import is_text_from
 from deterministic_parser.schemas.invoice.billingo.v0002.frame import (
     DESIGNS,
     LEFT,
@@ -9,7 +10,6 @@ from deterministic_parser.schemas.invoice.billingo.v0002.frame import (
     SMALL,
     TITLE_LEFT,
     Design,
-    is_text_from,
 )
 
 if TYPE_CHECKING:
