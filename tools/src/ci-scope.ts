@@ -29,7 +29,7 @@ export interface CiScope {
 /** Every template version brings about half a minute of tests to each end-to-end job, whose limit is 10 minutes. */
 const versionsPerPart = 7;
 
-/** Lint, types, tests and build take 7 to 10 seconds a project, so a part ends well before 5 minutes. */
+/** Lint, types, tests and build take 6 to 12 seconds a project, and a part should end within 5 minutes. */
 const projectsPerPart = 20;
 
 /** The end-to-end jobs, each with the project whose tests it runs. */
