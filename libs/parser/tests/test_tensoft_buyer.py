@@ -10,6 +10,8 @@ if TYPE_CHECKING:
     from made_tensoft import MadeInvoice
 
 LONG_NAME = ("Sam Placeholder and the Very Old Society of Paper Lanterns and", "Kites of Pretend Town")
+# There is no room behind it for a number in brackets.
+FULL_LINE = "Sam Placeholder and the Very Old Society of Paper Lanterns of"
 
 
 @pytest.mark.parametrize(
@@ -71,10 +73,34 @@ def test_long_names(invoice: MadeInvoice) -> None:
 
 @BOTH
 def test_number_on_its_own_line(invoice: MadeInvoice) -> None:
-    """A line break hides whether one or two spaces stand before the brackets."""
-    names = ("Sam Placeholder and the Very Old Society of Paper Lanterns of", "(313-000000-000000)")
+    """A line break hides whether one or two spaces stand before the brackets, so there is a warning."""
+    changed = vary(invoice, buyer_names=(FULL_LINE, "(313-000000-000000)"))
+    fields = read_fields(changed)
 
-    assert list_leftovers(vary(invoice, buyer_names=names)) == [names[1]]
+    assert fields["buyer_name"] == FULL_LINE
+    assert fields["buyer_number"] == "313-000000-000000"
+    assert list_warnings(changed) == ["ambiguous_number"]
+
+
+@pytest.mark.parametrize("line", ["(Holding-of-Lanterns)", "(2031.05.08)"])
+@BOTH
+def test_other_brackets_on_their_own_line(invoice: MadeInvoice, line: str) -> None:
+    assert list_leftovers(vary(invoice, buyer_names=(FULL_LINE, line))) == [line]
+
+
+@BOTH
+def test_number_inside_the_second_line(invoice: MadeInvoice) -> None:
+    """Only a number in brackets that is the whole line can be that of the customer."""
+    fields = read_fields(vary(invoice, buyer_names=(FULL_LINE, "(313) and Kites")))
+
+    assert fields["buyer_name"] == f"{FULL_LINE}\n(313) and Kites"
+    assert "buyer_number" not in fields
+
+
+@BOTH
+def test_number_below_a_line_with_room(invoice: MadeInvoice) -> None:
+    """The program would print it behind the name, so it is something else."""
+    assert "(313)" in list_leftovers(vary(invoice, buyer_names=("Sam Placeholder", "(313)")))
 
 
 @BOTH
@@ -151,12 +177,12 @@ def test_address_with_the_word_of_a_label(invoice: MadeInvoice, line: str, wordi
 
     fields = read_fields(changed)
     assert fields["seller_address"] == fields["buyer_address"] == "\n".join(address)
-    assert list_warnings(changed) == ["labelled_line_in_text"] * 2
+    assert list_warnings(changed) == ["labelled_line_in_text", "labelled_line_in_text"]
 
 
 @pytest.mark.parametrize("wording", UNIT.wordings)
-@pytest.mark.parametrize("value", [": 5", " 61.43", " 6,143", " 61 Ft", " 2031.05.08", ""])
-def test_label_with_its_value_in_an_address(wording: str, value: str) -> None:
-    line = f"{wording}{value}"
+@pytest.mark.parametrize("printed", [": 5", " 61.43", " 6,143", " 61 Ft", " 2031.05.08", ""])
+def test_label_with_its_value_in_an_address(wording: str, printed: str) -> None:
+    line = f"{wording}{printed}"
 
     assert line in list_leftovers(vary(buyer_address=("00313 Pretend Town", line)))
