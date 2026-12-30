@@ -1,0 +1,82 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "tensoft",
+    "version": "0001"
+  },
+  "data": {
+    "title": "INVOICE",
+    "kind": "invoice",
+    "seller_name": "Cedar Quay Boatyard, Sailmakers and Traditional Rope Splicers of\nthe Upper Example Harbour Ltd.",
+    "seller_address": "00014 Sample City\nBuilding 14, second gate behind the old boathouse, 14 Example\nStreet\nSample County",
+    "seller_tax_number": "00000014-0-00",
+    "seller_phone": "+00 555 0114",
+    "bank_account": "00000000-00000014-00000000",
+    "iban": "XX00-00000000-00000014-00000000",
+    "seller_email": "the.workshop.for.wooden.boats.and.ropes.of.every.length@boats.example.com",
+    "seller_website": "boats.example.com",
+    "buyer_name": "RowingSocietyRowingSocietyRowingSocietyRowingSocietyRowing\nSocietyRowingSociety",
+    "buyer_number": "3140-00063",
+    "buyer_address": "00200 Test Springs\n240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "payment_method": "Two instalments by\ncard",
+    "supply_date": "2027-09-02",
+    "due_date": "2027-10-12",
+    "issue_date": "2027-09-14",
+    "accounting_supply_date": "2027-09-02",
+    "invoice_number": "BOATYARD/EAST/2027/000008671-B",
+    "items": [
+      {
+        "name": "Restoration of a clinker-built rowing boat of twelve seats,\nwith new ribs, new bronze rivets and four coats of varnish",
+        "identifier": "CLINKER-12-SEATS-NEW-RIBS-AND-BRONZE-RIVETS-0000014",
+        "quantity": "1.00",
+        "unit": "complete boat",
+        "unit_price": "987654321.55",
+        "net": "987654321.55",
+        "vat_rate": "20",
+        "vat": "197530864.31",
+        "gross": "1185185185.86"
+      },
+      {
+        "name": "BoatCushionBoatCushionBoatCushionBoatCushionBoatCu\nshionBoatCushionBoatCushion",
+        "quantity": "123456.75",
+        "unit": "running metres",
+        "unit_price": "6384.125",
+        "net": "788163324.09",
+        "vat_rate": "20",
+        "vat": "157632664.82",
+        "gross": "945795988.91"
+      }
+    ],
+    "vat_rates": [
+      {
+        "net": "1775817645.64",
+        "rate": "20",
+        "vat": "355163529.13",
+        "gross": "2130981174.77"
+      }
+    ],
+    "net_total": "1775817645.64",
+    "vat_total": "355163529.13",
+    "gross_total": "2130981174.77",
+    "total": "2130981174.77",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "note": "The boat stays under its cover in the east dock until the whole amount has arrived. Please bring a trailer with a flat bed and two people who\ncan lift, because the crane does not work in strong wind."
+  },
+  "warnings": [
+    {
+      "code": "unusual_number",
+      "message": "\"BOATYARD/EAST/2027/000008671-B\" does not have the usual form of the number of an invoice, so check that nothing touches it.",
+      "page": 1,
+      "text": "BOATYARD/EAST/202"
+    }
+  ],
+  "variable_texts": [
+    {
+      "name": "program_note",
+      "text": "Is something wrong on this page? Write to help@billing.example.com and describe what you see, or ask at the desk in the harbour office\nOpen every morning except on holidays"
+    }
+  ]
+}

@@ -59,6 +59,7 @@ UNCHECKED = frozenset(
         "rounded-table",
         "shift-network",
         "szamlazz-hu",
+        "tensoft",
         "thrivecart",
         "transaction-details",
         "woocommerce",
