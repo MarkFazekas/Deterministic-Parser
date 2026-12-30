@@ -1,0 +1,300 @@
+# The files of this layout name the letters with a double accent as others, with a tilde or a circumflex. So a wording
+# with such a letter stands here in both forms.
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "title of an invoice"
+msgid "Bill"
+msgstr "Számla"
+
+msgctxt "title of an appendix"
+msgid "Bill annex"
+msgstr "Számlamelléklet"
+
+msgctxt "which copy this is"
+msgid "Original invoice, copy ()"
+msgstr "Eredeti számla .példány ()"
+
+msgctxt "tax number of the seller"
+msgid "Tax administration number:"
+msgstr "Adóigazgatási szám:"
+
+msgctxt "bank account"
+msgid "Bank account:"
+msgstr "Bankszámlaszám:"
+
+msgctxt "customer service"
+msgid "- Customer service:"
+msgstr "- Telefonos ügyfélszolgálat:"
+
+msgctxt "payer"
+msgid "Invoice payer"
+msgstr ""
+"Számlafizető\n"
+"Számlafizetõ"
+
+msgctxt "buyer"
+msgid "Buyer name, address"
+msgstr ""
+"Vevő neve, címe\n"
+"Vevõ neve, címe"
+
+msgctxt "billing period"
+msgid "Invoiced period"
+msgstr ""
+"Számlázási időszak\n"
+"Számlázási idõszak"
+
+msgctxt "issue date"
+msgid "Date of bill"
+msgstr "Számla kelte"
+
+msgctxt "due date"
+msgid "Pay no later than"
+msgstr ""
+"Fizetési határidő\n"
+"Fizetési határidõ"
+
+msgctxt "supply date"
+msgid "Day of supply"
+msgstr ""
+"Teljesítés időpontja\n"
+"Teljesítés idõpontja"
+
+msgctxt "payment method"
+msgid "Way to pay"
+msgstr "Fizetés módja"
+
+msgctxt "invoice number"
+msgid "Bill number"
+msgstr "Számlaszám"
+
+msgctxt "customer number"
+msgid "number"
+msgstr "azonosító"
+
+msgctxt "billing ID"
+msgid "Invoicing number"
+msgstr "Számlázási azonosító"
+
+msgctxt "amount to pay"
+msgid "To pay"
+msgstr ""
+"Fizetendő\n"
+"Fizetendõ"
+
+msgctxt "fees of the period"
+msgid "Fees of the period"
+msgstr ""
+"Tárgyidőszak díjai\n"
+"Tárgyidõszak díjai"
+
+msgctxt "fees at SIM level"
+msgid "Fees of services at SIM level"
+msgstr ""
+"Kártyaszintű szolgáltatások díjai\n"
+"Kártyaszintû szolgáltatások díjai"
+
+msgctxt "fees of telecom services"
+msgid "Fees of telecom services"
+msgstr "Távközlési szolgáltatások díjai"
+
+msgctxt "changes of the amount to pay"
+msgid "Items that change the amount to pay"
+msgstr ""
+"A fizetendő összeget befolyásoló tételek\n"
+"A fizetendõ összeget befolyásoló tételek"
+
+msgctxt "no change of the amount to pay"
+msgid "No item changes the amount to pay"
+msgstr ""
+"Nincs a fizetendő összeget befolyásoló tétel\n"
+"Nincs a fizetendõ összeget befolyásoló tétel"
+
+msgctxt "hint at the QR code"
+msgid "Scan this QR code to pay by bank card online!"
+msgstr "Olvassa be a QR kódot és fizes-sen bankkártyá-val online!"
+
+msgctxt "tax number of the buyer"
+msgid "Your tax number:"
+msgstr "Az Ön adószáma:"
+
+msgctxt "ID for direct debit"
+msgid "Your ID for direct debit:"
+msgstr "Az Ön azonosítója csoportos beszedési megbízás esetén:"
+
+msgctxt "net amount"
+msgid "Net amount"
+msgstr "Nettó összeg"
+
+msgctxt "VAT amount"
+msgid "VAT amount"
+msgstr "Áfa összege"
+
+msgctxt "total"
+msgid "Total"
+msgstr "Összesen"
+
+msgctxt "unit price"
+msgid "Net unit price"
+msgstr "Nettó egységár"
+
+msgctxt "VAT base"
+msgid "VAT base"
+msgstr "Áfaalap"
+
+msgctxt "other services"
+msgid "Non-telecom services"
+msgstr "Nem távközlési szolgáltatások"
+
+msgctxt "changes of a phone number"
+msgid "Items that change the payment"
+msgstr ""
+"Fizetendő összeget módosító tételek\n"
+"Fizetendõ összeget módosító tételek"
+
+msgctxt "phone number"
+msgid "Mobile number"
+msgstr "Mobilszám"
+
+msgctxt "telecom services"
+msgid "Telecom services"
+msgstr "Távközlési szolgáltatások"
+
+msgctxt "description"
+msgid "Description"
+msgstr "Megnevezés"
+
+msgctxt "period of an item"
+msgid "Period"
+msgstr ""
+"Időszak\n"
+"Idõszak"
+
+msgctxt "number of calls"
+msgid "Number of calls pcs"
+msgstr "Hívások száma db"
+
+msgctxt "quantity"
+msgid "Invoiced quantity"
+msgstr "Számlázott mennyiség"
+
+msgctxt "unit"
+msgid "Invoiced unit"
+msgstr "Számlázott egység"
+
+msgctxt "VAT rate of an item"
+msgid "VAT rate %"
+msgstr "Áfa-kulcs %"
+
+msgctxt "no fees"
+msgid "There are no fees to invoice."
+msgstr "Nincsenek számlázandó díjak."
+
+msgctxt "all fees of a phone number"
+msgid "All fees at SIM level"
+msgstr ""
+"Kártyaszintű összes díjak\n"
+"Kártyaszintû összes díjak"
+
+msgctxt "total of a phone number"
+msgid "mobile number fees"
+msgstr "mobilszám díjai"
+
+msgctxt "rest of an advance"
+msgid "Advance left"
+msgstr ""
+"Fennmaradó előleg\n"
+"Fennmaradó elõleg"
+
+msgctxt "summary of the bill"
+msgid "Bill summary"
+msgstr ""
+"Számlaösszesítő\n"
+"Számlaösszesítõ"
+
+msgctxt "summary by phone number"
+msgid "Summary by SIM and by bill"
+msgstr ""
+"Kártya- és számlaszintű összesítő\n"
+"Kártya- és számlaszintû összesítõ"
+
+msgctxt "total of all phone numbers"
+msgid "Fees in total"
+msgstr "Díjak összesen"
+
+msgctxt "settlement"
+msgid "Settlement information"
+msgstr "Elszámolási információ"
+
+msgctxt "date of a settlement"
+msgid "Date"
+msgstr ""
+"Időpont\n"
+"Idõpont"
+
+msgctxt "previous balance"
+msgid "Balance at the last invoice (invoice number: )"
+msgstr "Egyenleg az utolsó számlázáskor (számlaszám: )"
+
+msgctxt "payments"
+msgid "Financial settlements"
+msgstr "Pénzügyi rendezések"
+
+msgctxt "remaining balance"
+msgid "Remaining balance"
+msgstr "Fennmaradó egyenleg"
+
+msgctxt "balance of this invoice"
+msgid "Balance of this invoice"
+msgstr "Jelenlegi számla egyenlege"
+
+msgctxt "closing balance"
+msgid "Closing balance"
+msgstr "Záróegyenleg"
+
+msgctxt "date until which payments count"
+msgid "Payments received and processed until are listed here."
+msgstr "A kimutatásban a - ig beérkezett és feldolgozott befizetések szerepelnek."
+
+msgctxt "VAT summary"
+msgid "VAT summary"
+msgstr ""
+"Áfaösszesítő\n"
+"Áfaösszesítõ"
+
+msgctxt "VAT rates of telecom services"
+msgid "VAT rates of telecom services"
+msgstr "Távközlési szolgáltatások áfakulcsai"
+
+msgctxt "VAT rate"
+msgid "Tax rate"
+msgstr "Adó mérték"
+
+msgctxt "name of a VAT rate"
+msgid "VAT rate"
+msgstr "áfakulcs"
+
+msgctxt "words about the state of the document"
+msgid "cancelled"
+msgstr ""
+"törölve\n"
+"törölt\n"
+"sztornó\n"
+"sztornózva\n"
+"sztornózott\n"
+"stornó\n"
+"stornózva\n"
+"érvénytelen\n"
+"érvénytelenítve"
+
+msgctxt "words about the state of the document"
+msgid "paid"
+msgstr ""
+"másolat\n"
+"fizetve\n"
+"kifizetve\n"
+"fizetetlen\n"
+"kifizetetlen"

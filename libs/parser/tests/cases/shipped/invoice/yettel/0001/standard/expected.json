@@ -1,0 +1,166 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "yettel",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Bill / Invoice",
+    "kind": "invoice",
+    "copy_note": "Original invoice, copy 1 (1/1)",
+    "seller_name": "Walrus Whispers Ltd.",
+    "seller_address": "00014 Sample City, 14 Example Street",
+    "seller_tax_number": "00000014-0-00",
+    "seller_bank_account": "00000000-00000014-00000000",
+    "seller_website": "www.example.com",
+    "seller_phone": "0014",
+    "payer_name": "Northfield Test Nursery",
+    "payer_address": "Test Springs\n240 Sample Avenue\n00200",
+    "buyer_name": "Northfield Test Nursery",
+    "buyer_address": "00200 Test Springs\n240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "period_start": "2027-05-01",
+    "period_end": "2027-05-31",
+    "issue_date": "2027-06-04",
+    "due_date": "2027-07-01",
+    "supply_date": "2027-06-30",
+    "payment_method": "Standing order",
+    "invoice_number": "WW-2706-118",
+    "customer_number": "700014",
+    "billing_id": "9000014",
+    "total": "12480.00",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "net_total": "10728.07",
+    "vat_total": "1752.25",
+    "gross_total": "12480.32",
+    "payable_net": "10728.00",
+    "payable_vat": "1752.00",
+    "notes": "Your ID for direct debit: 0900001400 Walrus Whispers is a fictional company, and nobody has to pay this.",
+    "direct_debit_id": "0900001400",
+    "phone_numbers": [
+      {
+        "number": "00-000-0014",
+        "groups": [
+          {
+            "items": [
+              {
+                "name": "Bedtime tale line for a group of\nchildren",
+                "classification": "CPA 00.14.20",
+                "period": "05.01. - 05.31.",
+                "quantity": "1",
+                "unit": "month",
+                "unit_price": "7450.00",
+                "vat_rate": "20",
+                "net": "7450.00",
+                "vat": "1490.00",
+                "gross": "8940.00"
+              }
+            ],
+            "name": "Every month"
+          },
+          {
+            "items": [
+              {
+                "name": "Lullaby on request",
+                "classification": "CPA 00.14.35",
+                "period": "05.06. - 05.19.",
+                "quantity": "3.00",
+                "unit": "pcs",
+                "unit_price": "186.40",
+                "vat_rate": "8",
+                "net": "559.20",
+                "vat": "44.73",
+                "gross": "603.93"
+              },
+              {
+                "name": "Riddle of the day",
+                "classification": "CPA 00.14.35",
+                "period": "05.11. - 05.28.",
+                "quantity": "42.35",
+                "unit": "min",
+                "unit_price": "64.20",
+                "vat_rate": "8",
+                "net": "2718.87",
+                "vat": "217.50",
+                "gross": "2936.37",
+                "calls": 17
+              }
+            ],
+            "name": "Per call"
+          }
+        ],
+        "items_net": "10728.07",
+        "items_vat": "1752.23",
+        "items_gross": "12480.30",
+        "telecom_net": "10728.07",
+        "telecom_vat": "1752.25",
+        "telecom_gross": "12480.32",
+        "fees_net": "10728.07",
+        "fees_vat": "1752.25",
+        "fees_gross": "12480.32",
+        "non_telecom": "0.00",
+        "payment_changes": "0.00",
+        "payable": "12480.32"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "classification": "CPA 00.14.20",
+        "net": "7450.00",
+        "vat": "1490.00"
+      },
+      {
+        "rate": "8",
+        "classification": "CPA 00.14.35",
+        "net": "3278.07",
+        "vat": "262.25"
+      }
+    ],
+    "previous_balance": "8730.00",
+    "previous_balance_date": "2027-05-05",
+    "previous_invoice_number": "WW-2705-094",
+    "payments": [
+      {
+        "description": "Payment",
+        "payment_date": "2027-05-24",
+        "amount": "-8730.00"
+      }
+    ],
+    "remaining_balance": "0.00",
+    "current_balance": "12480.00",
+    "closing_balance": "12480.00",
+    "payments_until": "2027-06-04"
+  },
+  "variable_texts": [
+    {
+      "name": "signature_note",
+      "text": "Printed for a test by the fictional harbour master."
+    },
+    {
+      "name": "program",
+      "text": "Example Ledger"
+    },
+    {
+      "name": "page_numbers",
+      "text": "1/2\n2/2"
+    },
+    {
+      "name": "appendix_note",
+      "text": "A walrus whispers twice before a tale starts."
+    },
+    {
+      "name": "notice",
+      "text": "New tales start every Monday at seven."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "rounding_difference",
+      "message": "The VAT of the items of 00-000-0014 adds up to 1752.23, but the VAT of its telecom services is 1752.25.",
+      "page": 2
+    }
+  ]
+}

@@ -252,5 +252,8 @@ dhl
 iata
 barcode
 innvoice
+telecom
+yettel
+groupby
 durations
 netfone
