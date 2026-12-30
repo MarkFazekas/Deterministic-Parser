@@ -106,6 +106,8 @@ class Body(NamedTuple):
     below: Sequence[Text]
     # Whether a line among the items is in none of them. It may be an item too, and then the sums say nothing.
     has_unread_line: bool
+    # The numbers of the pages that have items below no header.
+    pages_without_header: Sequence[int]
 
     def list_labels(self) -> Iterator[Text]:
         """Lists the texts that may be labels."""
@@ -125,6 +127,7 @@ def find_body(parts: Sequence[Text]) -> Body:
     headers: list[Sequence[Text]] = []
     rows: list[Row] = []
     unread_count = 0
+    incomplete: list[int] = []
     for part in parts:
         header, lines = _find_header(part)
         if header:
@@ -132,11 +135,17 @@ def find_body(parts: Sequence[Text]) -> Body:
         items, others = _split_at_summary(lines)
         found = _find_rows(items)
         rows += found
-        used = [line for row in found for line in row.lines]
-        unread_count += len(items) - len(used)
+        unread_count += _count_unread(items, found)
+        if found and not header:
+            incomplete.append(part.page)
         if others:
-            return Body(headers, rows, *_find_summary(others), has_unread_line=unread_count > 0)
-    return Body(headers, rows, None, (), has_unread_line=unread_count > 0)
+            return Body(headers, rows, *_find_summary(others), unread_count > 0, incomplete)
+    return Body(headers, rows, None, (), unread_count > 0, incomplete)
+
+
+def _count_unread(lines: Sequence[Text], rows: Sequence[Row]) -> int:
+    used = [line for row in rows for line in row.lines]
+    return len(lines) - len(used)
 
 
 def _find_header(part: Text) -> tuple[Sequence[Text], Sequence[Text]]:

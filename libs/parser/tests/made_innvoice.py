@@ -96,6 +96,8 @@ class MadeInvoice:
     program: str = "Lantern Program made this"
     foot_number: str = "2031/000473"
     page_number: str = "{page}/{count}"
+    # The numbers of the pages whose table has no header.
+    pages_without_header: tuple[int, ...] = ()
     # Text at any place.
     extra: tuple[ExtraText, ...] = ()
     # A sentence that nobody can see, on the last page.
@@ -140,10 +142,12 @@ class _Pages:
             self.write(LEFT if place else INDENTED, self.top, line)
 
     def write_header(self) -> None:
+        """Writes the labels of the columns, or leaves their place empty."""
+        is_missing = len(self.drawings) in self.invoice.pages_without_header
         for left, label in zip(COLUMNS, self.invoice.header, strict=True):
             first, _, second = label.partition("/")
-            self.write(left, self.top, first)
-            self.write(left, self.top + 8.7, second)
+            self.write(left, self.top, "" if is_missing else first)
+            self.write(left, self.top + 8.7, "" if is_missing else second)
         self.top += 34.7
 
     def write_box(self, left: float, names: Lines, address: Lines, details: Lines) -> float:
