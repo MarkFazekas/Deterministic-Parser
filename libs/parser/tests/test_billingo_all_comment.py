@@ -28,6 +28,21 @@ def test_label_with_a_number_is_a_warning(design: Design) -> None:
     assert design.list_warnings(changed) == ["labelled_line_in_text"]
 
 
+@pytest.mark.parametrize("line", ["Thanks TOTAL DUE: 500 Ft", "Our IBAN: EX33 3000", "x VAT ID: 7", "x total due : 7"])
+def test_label_inside_a_line_is_a_warning(design: Design, line: str) -> None:
+    changed = design.vary(comment=("Fly it.", line))
+
+    assert design.read_fields(changed)["comment"] == f"Fly it.\n{line}"
+    assert design.list_warnings(changed) == ["labelled_line_in_text"]
+
+
+@pytest.mark.parametrize(
+    "line", ["Our IBAN 7", "Thanks TOTAL DUE: soon", "7 IBAN: x", "Subtotal due: 7", "Ask the seller 7"]
+)
+def test_word_of_a_label_inside_a_line_is_no_label(design: Design, line: str) -> None:
+    assert not design.list_warnings(design.vary(comment=(line,)))
+
+
 @pytest.mark.parametrize("line", ["Buyers like it.", "Seller & Sons", "Seller, Kim", "VAT is paid by the buyer"])
 def test_word_of_a_label_in_a_sentence_is_no_label(design: Design, line: str) -> None:
     assert not design.list_warnings(design.vary(comment=(line,)))

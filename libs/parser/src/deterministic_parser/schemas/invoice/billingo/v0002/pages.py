@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schema import SchemaError
 from deterministic_parser.schemas.invoice.billingo.footers import Footer, FooterStyle, find_footer
-from deterministic_parser.schemas.invoice.billingo.geometry import follows, is_text_from
+from deterministic_parser.schemas.invoice.billingo.geometry import SAME_DISTANCE, follows, is_text_from
 from deterministic_parser.schemas.invoice.billingo.v0002.check import find_design
 from deterministic_parser.schemas.invoice.billingo.v0002.frame import LEFT, TINY, TITLE_LEFT, Design
 
@@ -32,6 +32,7 @@ FOOTER = FooterStyle(
     top_tolerance=FOOTER_TOLERANCE,
     number_to_legal=NUMBER_TO_LEGAL,
     number_to_service=NUMBER_TO_SERVICE,
+    note_tolerance=SAME_DISTANCE,
     line=FOOTER_LINE,
 )
 

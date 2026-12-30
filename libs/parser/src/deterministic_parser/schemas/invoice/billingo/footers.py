@@ -4,7 +4,6 @@ from functools import partial
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.billingo.geometry import (
-    SAME_DISTANCE,
     is_block,
     is_near,
     is_text_from,
@@ -33,6 +32,8 @@ class FooterStyle(NamedTuple):
     top_tolerance: float
     number_to_legal: float
     number_to_service: float
+    # How far a note can be from its place.
+    note_tolerance: float
     line: float
 
 
@@ -62,8 +63,8 @@ def find_footer(page: Text, style: FooterStyle) -> Footer | None:
     service = [cell for cell in notes if is_text_to(cell, style.service_right, style.size)]
     return Footer(
         page_number=number,
-        legal_note=_take_note(legal, number.top + style.number_to_legal, style.line),
-        service_note=_take_note(service, number.top + style.number_to_service, style.line),
+        legal_note=_take_note(legal, number.top + style.number_to_legal, style),
+        service_note=_take_note(service, number.top + style.number_to_service, style),
     )
 
 
@@ -88,11 +89,13 @@ def _is_page_number(cell: Text, style: FooterStyle) -> bool:
     return cell.search(DIGITS) is not None
 
 
-def _take_note(lines: Lines, top: float, distance: float) -> Lines:
+def _take_note(lines: Lines, top: float, style: FooterStyle) -> Lines:
     """Takes the lines of a note, if they start at this height and stand below each other without a gap."""
-    if not lines or not is_near(lines[0].top, top, SAME_DISTANCE):
+    if not lines:
         return ()
-    return lines if is_block(lines, distance) else ()
+    if not is_near(lines[0].top, top, style.note_tolerance):
+        return ()
+    return lines if is_block(lines, style.line) else ()
 
 
 def _read_note(reader: Reader, clear: Iterable[Label], name: str, notes: Sequence[Lines]) -> None:

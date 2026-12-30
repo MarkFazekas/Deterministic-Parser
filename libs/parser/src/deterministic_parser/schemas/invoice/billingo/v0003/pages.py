@@ -40,6 +40,7 @@ FOOTER = FooterStyle(
     top_tolerance=SAME_EDGE,
     number_to_legal=NUMBER_TO_LEGAL,
     number_to_service=NUMBER_TO_SERVICE,
+    note_tolerance=SAME_EDGE,
     line=FOOTER_LINE,
 )
 

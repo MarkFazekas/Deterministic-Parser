@@ -95,6 +95,7 @@ class MadeInvoice:
     # An empty line is an empty paragraph.
     comment: Lines = ("Fly it on a windy day.",)
     stamp: str = "PAID"
+    stamp_shift: float = 0
     legal: Lines = ("Keep this with the kite.",)
     service: Lines = ("Kite Billing printed this.",)
     page_number: str = "{page}/{count} {word}"
@@ -295,4 +296,5 @@ def _write_comment(pages: _Pages) -> None:
         pages.write(LEFT, top, line, SMALL)
         last = top
     if invoice.stamp:
-        pages.drawings[-1] += draw_stamp(invoice.stamp, last + 25)
+        middle = last + 25 + invoice.stamp_shift
+        pages.drawings[-1] += draw_stamp(invoice.stamp, middle)

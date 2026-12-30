@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from deterministic_parser.schemas.invoice.billingo.comment import (
     NO_COMMENT,
     Comment,
+    CommentLabels,
     CommentStyle,
     claim_comment,
     collect_comment,
@@ -30,9 +31,11 @@ LABEL_TO_TEXT = 15.4
 LINES = (LINE, 2 * LINE)
 TEXT_TO_STAMP = 26.4
 LABEL_TO_STAMP = 24
-STYLE = CommentStyle(ITALIC, LABEL_TO_TEXT, LINES, TEXT_TO_STAMP, LABEL_TO_STAMP)
+STAMP_TOLERANCE = 1.2
+STYLE = CommentStyle(ITALIC, LABEL_TO_TEXT, LINES, TEXT_TO_STAMP, LABEL_TO_STAMP, STAMP_TOLERANCE)
 WIDTH = 514.3
 REFERENCE = ReferenceStyle(ITALIC, DOCUMENT_NUMBER, WIDTH)
+COMMENT_LABELS = CommentLabels(labels.LABELS, labels.OTHER_LABELS, labels.CLEAR_IN_COMMENT)
 
 
 def find_comment(table: Table, flow: TextFlow) -> Comment:
@@ -49,5 +52,5 @@ def read_comment(reader: Reader, comment: Comment) -> None:
     """Reads the comment without the reference to another document, which has a field of its own."""
     if claim_comment(reader, comment, labels.COMMENT):
         lines = read_reference(reader, comment.lines, labels.REFERENCES, REFERENCE)
-        read_text(reader, lines, labels.LABELS, labels.CLEAR_IN_COMMENT)
+        read_text(reader, lines, COMMENT_LABELS)
         read_stamp(reader, comment.stamp, labels.PAID)

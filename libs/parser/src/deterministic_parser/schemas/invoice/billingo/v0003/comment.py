@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from deterministic_parser.schemas.invoice.billingo.comment import (
     NO_COMMENT,
     Comment,
+    CommentLabels,
     CommentStyle,
     claim_comment,
     collect_comment,
@@ -29,11 +30,12 @@ LABEL_TO_TEXT = 11
 LINES = (10.8, 21.5)
 TEXT_TO_STAMP = 25.2
 LABEL_TO_STAMP = 24.4
-STYLE = CommentStyle(SMALL, LABEL_TO_TEXT, LINES, TEXT_TO_STAMP, LABEL_TO_STAMP)
+STAMP_TOLERANCE = 1.2
+STYLE = CommentStyle(SMALL, LABEL_TO_TEXT, LINES, TEXT_TO_STAMP, LABEL_TO_STAMP, STAMP_TOLERANCE)
 # A label, three lines and a stamp.
 SHORT_COMMENT = 5
 # The seller of some originals writes a registration number into the comment, so that one is no sign of another part.
-OTHER_LABELS = tuple(label for label in labels.LABELS if label != labels.REGISTRATION_NUMBER)
+COMMENT_LABELS = CommentLabels(labels.OTHER_LABELS, labels.OTHER_LABELS, labels.CLEAR_IN_COMMENT)
 
 
 def find_comment(table: Table, flow: TextFlow) -> Comment:
@@ -51,7 +53,7 @@ def find_comment(table: Table, flow: TextFlow) -> Comment:
 def read_comment(reader: Reader, comment: Comment) -> None:
     """Reads the comment, unless a line of it may belong to another part of the document."""
     if claim_comment(reader, comment, labels.COMMENT):
-        read_text(reader, comment.lines, OTHER_LABELS, labels.CLEAR_IN_COMMENT)
+        read_text(reader, comment.lines, COMMENT_LABELS)
         read_stamp(reader, comment.stamp, labels.PAID)
 
 

@@ -64,3 +64,4 @@ SEPARATE_LABELS = (
 CLEAR_LABELS = (*DETAILS, ACCOUNT, REGISTRATION_NUMBER)
 # A comment can name the number of a licence, whose label may end with the words of the other registration.
 CLEAR_IN_COMMENT = (*DETAILS, ACCOUNT)
+OTHER_LABELS = tuple(label for label in LABELS if label != REGISTRATION_NUMBER)
