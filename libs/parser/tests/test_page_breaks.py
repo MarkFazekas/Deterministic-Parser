@@ -50,6 +50,7 @@ UNCHECKED = frozenset(
         "billsoft",
         "billzone",
         "card-payment",
+        "dhl-duty",
         "elopage",
         "exotic-india",
         "innvoice",
