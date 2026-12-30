@@ -1,0 +1,128 @@
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "title of an invoice"
+msgid "Invoice"
+msgstr "Számla"
+
+msgctxt "title of an order"
+msgid "Order"
+msgstr "Megrendelés"
+
+msgctxt "order number"
+msgid "Order number:"
+msgstr "A rendelés száma:"
+
+msgctxt "issue date"
+msgid "Date of issue:"
+msgstr "A kiállítás időpontja:"
+
+msgctxt "supply date"
+msgid "Date of supply:"
+msgstr "Teljesítés időpontja:"
+
+msgctxt "seller"
+msgid "Supplier:"
+msgstr "Beszállító:"
+
+msgctxt "buyer"
+msgid "Buyer:"
+msgstr "Vevő:"
+
+msgctxt "delivery address"
+msgid "Deliver to:"
+msgstr "Címzett:"
+
+msgctxt "company number"
+msgid "Company no.:"
+msgstr "Cégjegyzékszám:"
+
+msgctxt "tax number"
+msgid "Tax no.:"
+msgstr "Adószám:"
+
+msgctxt "description"
+msgid "Description"
+msgstr "Megnevezés"
+
+msgctxt "quantity"
+msgid "Qty"
+msgstr "Db"
+
+msgctxt "VAT rate"
+msgid "VAT rate"
+msgstr ""
+"ÁFA kulcs\n"
+"Áfakulcs"
+
+msgctxt "amount without VAT"
+msgid "Total price without VAT"
+msgstr "Teljes összeg ÁFA-nélkül"
+
+msgctxt "shipping"
+msgid "Shipping"
+msgstr "Szállítás"
+
+msgctxt "discount"
+msgid "Discount"
+msgstr "Kedvezmény"
+
+msgctxt "rounding"
+msgid "Rounding"
+msgstr "Kerekítés"
+
+msgctxt "title of the VAT summary"
+msgid "VAT summary in"
+msgstr "ÁFA összegzése -ban"
+
+msgctxt "net amount"
+msgid "Net"
+msgstr "Nettó"
+
+msgctxt "VAT amount"
+msgid "VAT"
+msgstr "Áfa"
+
+msgctxt "gross amount"
+msgid "Total price"
+msgstr "Teljes összeg"
+
+msgctxt "paid amount"
+msgid "Paid in advance"
+msgstr "Előreutalással fizetve"
+
+msgctxt "amount to pay"
+msgid "Amount to pay"
+msgstr "Fizetendő összeg"
+
+msgctxt "exchange rate"
+msgid "Exchange rate on :"
+msgstr "Árfolyam naphoz :"
+
+msgctxt "thanks"
+msgid "Thank you!"
+msgstr "Köszönjük!"
+
+msgctxt "words about the state of the document"
+msgid "cancelled"
+msgstr ""
+"törölve\n"
+"törölt\n"
+"sztornó\n"
+"sztornózva\n"
+"sztornózott\n"
+"stornó\n"
+"stornózva\n"
+"érvénytelen\n"
+"érvénytelenítve"
+
+msgctxt "words about the state of the document"
+msgid "paid"
+msgstr ""
+"másolat\n"
+"fizetve\n"
+"kifizetve\n"
+"fizetetlen\n"
+"kifizetetlen"
