@@ -98,7 +98,7 @@ it('fills in every field from a document', async () => {
     orderNumber: '3140063',
     supplyDate: '2027-03-17',
     recipientName: 'Casey Example',
-    shareTag: '#fernfriday',
+    shareTag: '#fern-friday',
     shipping: '0',
     vatCurrency: 'CZK',
     exchangeRate: '24.63',

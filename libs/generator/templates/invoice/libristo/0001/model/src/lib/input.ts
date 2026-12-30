@@ -140,7 +140,7 @@ const fieldsSchema = z.strictObject({
       'right below three round pictures. Without it and shareTag the pictures are not printed either.',
   }),
   shareTag: textSchema.default('').meta({
-    description: `Tag for these networks, such as "#fernfriday", printed below shareNote. ${orNoLine}`,
+    description: `Tag for these networks, such as "#fern-friday", printed below shareNote. ${orNoLine}`,
   }),
   packingCode: textSchema.default('').meta({
     description:

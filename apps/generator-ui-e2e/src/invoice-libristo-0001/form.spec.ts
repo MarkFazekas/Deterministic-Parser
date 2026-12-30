@@ -24,7 +24,7 @@ test('starts with today and one item', async ({ page }) => {
 
 test('calculates as the invoice prints it', async ({ page }) => {
   await item(page, 1).getByLabel('Price').fill('4863.5');
-  await page.getByLabel('Discount').fill('35');
+  await page.getByLabel('Discount', { exact: true }).fill('35');
   await page.getByLabel('Currency of the VAT summary').fill('CZK');
   await page.getByLabel('Exchange rate').fill('0.07');
 

@@ -182,8 +182,8 @@ table {
 
 th,
 td {
-  text-align: right;
   vertical-align: top;
+  text-align: right;
 }
 
 .items {
@@ -213,7 +213,7 @@ td {
 }
 
 /* The grey line is a background, so that the space below it belongs to the row and is repeated with it. */
-.items thead > tr > * {
+.items thead :is(td, th) {
   padding: 1.2pt 7.5pt 11.6pt;
   font-size: 5.25pt;
   font-weight: 400;
@@ -231,7 +231,7 @@ td {
 }
 
 /* A long amount may use the empty space at its left before it breaks. */
-.items tbody td:nth-child(n + 5) {
+.items tbody td:is(:nth-child(5), :nth-child(6)) {
   padding-left: 0;
 }
 
@@ -272,11 +272,11 @@ td {
   padding-bottom: 0.9pt;
 }
 
-.items .extras tr:first-child td {
+.extras tr:first-child td {
   padding-top: 15.5pt;
 }
 
-.items .extras tr:first-child td:nth-child(2) {
+.extras tr:first-child td:nth-child(2) {
   padding-top: 14.8pt;
 }
 
@@ -295,8 +295,8 @@ tr,
 .sums {
   display: grid;
   grid-template-columns: 202pt 273.6pt;
-  justify-content: space-between;
   align-items: start;
+  justify-content: space-between;
   padding: 7.1pt 2pt 0;
   margin-top: 7.1pt;
   border-top: 0.75pt solid #888;

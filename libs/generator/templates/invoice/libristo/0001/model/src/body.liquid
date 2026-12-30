@@ -120,11 +120,10 @@
     <tr>
       <td></td>
       <td>
-        {%- case extra.name %}
-        {%- when 'Shipping' %}<svg aria-hidden="true" class="icon" viewBox="0 0 74 73"><path d="M0 10h44v14h16l14 18v18H0z" /><circle cx="17" cy="62" r="11" /><circle cx="57" cy="62" r="11" /></svg>
-        {%- when 'Discount' %}<svg aria-hidden="true" class="icon wide" viewBox="0 0 88 76"><path fill-rule="evenodd" d="M0 38 32 0h56v76H32zM30 28a10 10 0 1 0 0 20 10 10 0 0 0 0-20z" /></svg>
+        {%- if extra.name == 'Shipping' %}<svg aria-hidden="true" class="icon" viewBox="0 0 74 73"><path d="M0 10h44v14h16l14 18v18H0z" /><circle cx="17" cy="62" r="11" /><circle cx="57" cy="62" r="11" /></svg>
+        {%- elsif extra.name == 'Discount' %}<svg aria-hidden="true" class="icon wide" viewBox="0 0 88 76"><path fill-rule="evenodd" d="M0 38 32 0h56v76H32zM30 28a10 10 0 1 0 0 20 10 10 0 0 0 0-20z" /></svg>
         {%- else %}<svg aria-hidden="true" class="icon" viewBox="0 0 77 77"><path d="M0 70h22V48h22V26h22V0h11v37H55v22H33v18H0z" /></svg>
-        {%- endcase %}<b>{{ extra.name }}</b>
+        {%- endif %}<b>{{ extra.name }}</b>
         {%- if extra.name == 'Shipping' and shippingMethod != blank %} - {{ shippingMethod }}{% endif %}</td>
       <td><b>1</b></td>
       <td>0 %</td>

@@ -35,7 +35,7 @@ const document = {
   recipientName: 'Casey Example',
   recipientAddress: '35 Placeholder Lane',
   shareNote: 'Water first.',
-  shareTag: '#fernfriday',
+  shareTag: '#fern-friday',
   packingCode: 'Shelf C',
   carrierCode: 'BIKE-7',
   items: [
@@ -52,7 +52,7 @@ const document = {
 
 const parties = [
   ['Buyer:', 'Northfield Test Museum', '240 Sample Avenue', 'Company no.:', '00000200', 'Tax no.:', 'YY00000200'],
-  ['Deliver to:', 'Casey Example', '35 Placeholder Lane', 'Water first.', '#fernfriday'],
+  ['Deliver to:', 'Casey Example', '35 Placeholder Lane', 'Water first.', '#fern-friday'],
 ].flat();
 const rows = [
   ['Teapot', 'POT-0063-', '114', '2', '0 %', '8 640,50 Ft', '8 640,50', 'Ft'],
