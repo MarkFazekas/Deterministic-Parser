@@ -252,3 +252,5 @@ dhl
 iata
 barcode
 innvoice
+durations
+netfone

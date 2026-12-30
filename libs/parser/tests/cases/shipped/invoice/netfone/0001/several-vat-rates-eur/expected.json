@@ -1,0 +1,128 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "netfone",
+    "version": "0001"
+  },
+  "data": {
+    "title": "INVOICE",
+    "kind": "invoice",
+    "customer_number": "700091",
+    "seller_name": "Lamplight Interpreters Ltd.",
+    "seller_address": "00014 Sample City, 14 Example Street",
+    "seller_bank": "Example Bank",
+    "seller_bank_account": "00000000-00000014-00000000",
+    "seller_tax_number": "00000014-0-00",
+    "seller_email": "desk@example.com",
+    "seller_website": "www.example.com",
+    "buyer_name": "Casey Example",
+    "buyer_address": "35 Placeholder Lane, 00350 Demo Town",
+    "supply_date": "2027-03-15",
+    "issue_date": "2027-03-22",
+    "due_date": "2027-04-12",
+    "payment_method": "Standing order",
+    "invoice_number": "LFI-27-0633",
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "items": [
+      {
+        "contract_number": "LF-291",
+        "phone_number": "000000291",
+        "group": "Interpreters",
+        "description": "Estonian interpreter on the line",
+        "vat_rate": "20",
+        "unit": "min",
+        "unit_price": "1.85",
+        "net": "70.91",
+        "vat": "14.18",
+        "gross": "85.09",
+        "duration": "38:20"
+      },
+      {
+        "contract_number": "LF-291",
+        "phone_number": "000000291",
+        "group": "Interpreters",
+        "description": "Written summary of a call",
+        "vat_rate": "12",
+        "unit": "pages",
+        "unit_price": "23.4",
+        "net": "35.1",
+        "vat": "4.21",
+        "gross": "39.31",
+        "quantity": "1.5"
+      },
+      {
+        "contract_number": "LF-291",
+        "phone_number": "000000291",
+        "group": "Books",
+        "description": "Pocket dictionary",
+        "vat_rate": "8",
+        "unit": "pcs",
+        "unit_price": "14.65",
+        "net": "43.95",
+        "vat": "3.52",
+        "gross": "47.47",
+        "quantity": "3"
+      },
+      {
+        "contract_number": "LF-291",
+        "phone_number": "000000291",
+        "group": "Books",
+        "description": "Postage",
+        "vat_rate": "0",
+        "unit": "pc",
+        "unit_price": "6.2",
+        "net": "6.2",
+        "vat": "0",
+        "gross": "6.2",
+        "quantity": "1"
+      }
+    ],
+    "phone_numbers": [
+      {
+        "contract_number": "LF-291",
+        "number": "000000291",
+        "net": "156.16",
+        "vat": "21.91",
+        "gross": "178.07"
+      }
+    ],
+    "contracts": [
+      {
+        "number": "LF-291",
+        "net": "156.16",
+        "vat": "21.91",
+        "gross": "178.07"
+      }
+    ],
+    "net_total": "156.16",
+    "vat_total": "21.91",
+    "total": "178.07",
+    "total_in_words": "that is -one hundred seventy-eight and 07/100 €-",
+    "amount_payable": "178.07",
+    "vat_rates": [
+      {
+        "rate": "0",
+        "net": "6.2",
+        "vat": "0"
+      },
+      {
+        "rate": "8",
+        "net": "43.95",
+        "vat": "3.52"
+      },
+      {
+        "rate": "12",
+        "net": "35.1",
+        "vat": "4.21"
+      },
+      {
+        "rate": "20",
+        "net": "70.91",
+        "vat": "14.18"
+      }
+    ],
+    "footnote": "*Contains intermediated services"
+  }
+}
