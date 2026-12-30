@@ -1,6 +1,6 @@
 """Warns about words that say something about the state of a document, such as "cancelled", "void" and "paid".
 
-A free text and a way of payment have no known wordings, so such a word there is read, but never without a warning. The
+A free text and a way of payment have no known wordings, so such a word there is read, with a warning. The
 code has the English words. The words of another language can stand in the `.po` file of a schema, which may leave them
 out, as the context `words about the state of the document`, one word on each line: the clear ones with the message
 `cancelled`, and the others with the message `paid`.

@@ -162,7 +162,7 @@ It reads all lines or none, and the answer tells which:
 
 ## Words about the state of the document
 
-A free text can say that the document is cancelled, void or paid, and nothing else on the page may show it. Such a word is read as part of the text, but never in silence: `StatusWords` gives the warning `unknown_message`. Choose the rule by what is usual at the place, so that ordinary text causes no warning:
+A free text can say that the document is cancelled, void or paid, and nothing else on the page may show it. Such a word is read as part of the text, and `StatusWords` gives the warning `unknown_message` for it. Choose the rule by what is usual at the place, so that ordinary text causes no warning:
 
 | Place                       | Use                                            | What causes the warning                                           |
 | --------------------------- | ---------------------------------------------- | ----------------------------------------------------------------- |
@@ -177,7 +177,7 @@ A description of an item is not checked, because an item can be a deposit or a s
 
 ## Numbers that something touches
 
-A digit or a word right behind a number becomes a part of it, and no gap shows that. If the label is known, the number is read, and `warn_about_form(document, number, "an order number", form)` gives the warning `unusual_number` if it has another form than usual. The default is the form of a serial number, which ends with digits. Give a stricter form if the originals have one, as [Billzone](invoice/billzone/v0001/doubts.py) does. Take the forms that the originals have, so that a usual number causes no warning. A digit at the end of a serial number cannot be noticed.
+A digit or a word right behind a number becomes a part of it, and no gap shows that. If the label is known, the number is read, and `warn_about_form(document, number, "an order number", form)` gives the warning `unusual_number` if it has another form than usual. The default is the form of a serial number, which ends with digits. Give a stricter form if the originals have one, as [Billzone](invoice/billzone/v0001/doubts.py) does. Take the forms that the originals have, so that a usual number causes no warning. A digit at the end of a serial number cannot be noticed, nor in the default form a word inside it.
 
 Three digits behind a point or a comma can be decimals or thousands. The amounts tell which, except in an item whose amount is zero. `warn_about_quantity(document, quantity)` gives the warning `ambiguous_number` for such an item.
 
