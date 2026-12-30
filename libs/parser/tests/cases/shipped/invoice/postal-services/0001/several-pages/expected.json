@@ -1,0 +1,839 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "postal-services",
+    "version": "0001"
+  },
+  "data": {
+    "title": "INVOICE",
+    "kind": "invoice",
+    "invoice_number": "PL-6388",
+    "seller_account": "00000000-00000063",
+    "seller_swift": "EXAMPLE0",
+    "seller_iban": "XX00 0000 0000 0063",
+    "seller_tax_number": "00000063-0-00",
+    "seller_group_tax_number": "00000064-0-00",
+    "seller_eu_tax_number": "XX00000064",
+    "issue_date": "2027-08-03",
+    "supply_date": "2027-08-27",
+    "buyer_code": "350063",
+    "due_date": "2027-09-01",
+    "payment_method": "Card",
+    "buyer_tax_number": "00000350-0-00",
+    "currency": "HUF",
+    "order_number": "630417",
+    "agreement_number": "880350",
+    "identifier": "LMP",
+    "contract_number": "990350",
+    "net_total": "23573",
+    "discount_total": "0",
+    "surcharge_total": "0",
+    "vat_base_total": "23573",
+    "vat_total": "4215",
+    "gross_total": "27788",
+    "total": "27788",
+    "office_details_total": "23573",
+    "seller_name": "Paper Lantern Society Ltd.",
+    "seller_address": "SAMPLE CITY\n63 Example Quay\n00063",
+    "mailing_name": "Teapot Theatre Example Ltd.",
+    "mailing_address": "TEST SPRINGS\n35 Placeholder Lane\n00350",
+    "site_name": "Teapot Theatre Example Ltd.",
+    "site_address": "TEST SPRINGS\n35 Placeholder Lane\n00350",
+    "buyer_name": "Teapot Theatre Example Ltd.",
+    "buyer_address": "TEST SPRINGS\n35 Placeholder Lane\n00350",
+    "items": [
+      {
+        "article_number": "63301",
+        "description": "Lantern hire, one evening",
+        "vat_rate": "7.5",
+        "unit": "PC",
+        "quantity": "1",
+        "unit_price": "4130",
+        "net": "41",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "41",
+        "vat": "3",
+        "gross": "44",
+        "price_quantity": "100"
+      },
+      {
+        "article_number": "63302",
+        "description": "Paper stars, folded",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "2",
+        "unit_price": "106",
+        "net": "212",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "212",
+        "vat": "42",
+        "gross": "254"
+      },
+      {
+        "article_number": "63303",
+        "description": "Shadow puppet repair",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "3",
+        "unit_price": "109",
+        "net": "327",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "327",
+        "vat": "65",
+        "gross": "392"
+      },
+      {
+        "article_number": "63304",
+        "description": "Curtain rope, braided",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "4",
+        "unit_price": "112",
+        "net": "448",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "448",
+        "vat": "90",
+        "gross": "538"
+      },
+      {
+        "article_number": "63305",
+        "description": "Moon on a stick",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "5",
+        "unit_price": "4342",
+        "net": "217",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "217",
+        "vat": "43",
+        "gross": "260",
+        "price_quantity": "100"
+      },
+      {
+        "article_number": "63306",
+        "description": "Fog in a jar",
+        "vat_rate": "7.5",
+        "unit": "PC",
+        "quantity": "6",
+        "unit_price": "118",
+        "net": "708",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "708",
+        "vat": "53",
+        "gross": "761"
+      },
+      {
+        "article_number": "63307",
+        "description": "Wooden thunder sheet",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "7",
+        "unit_price": "121",
+        "net": "847",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "847",
+        "vat": "169",
+        "gross": "1016"
+      },
+      {
+        "article_number": "63308",
+        "description": "Feathered mask",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "1",
+        "unit_price": "124",
+        "net": "124",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "124",
+        "vat": "25",
+        "gross": "149"
+      },
+      {
+        "article_number": "63309",
+        "description": "Trapdoor hinge, oiled",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "2",
+        "unit_price": "4554",
+        "net": "91",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "91",
+        "vat": "18",
+        "gross": "109",
+        "price_quantity": "100"
+      },
+      {
+        "article_number": "63310",
+        "description": "Ribbon by the yard",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "3",
+        "unit_price": "130",
+        "net": "390",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "390",
+        "vat": "78",
+        "gross": "468"
+      },
+      {
+        "article_number": "63311",
+        "description": "Lantern hire, one evening, set 2",
+        "vat_rate": "7.5",
+        "unit": "PC",
+        "quantity": "4",
+        "unit_price": "133",
+        "net": "532",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "532",
+        "vat": "40",
+        "gross": "572"
+      },
+      {
+        "article_number": "63312",
+        "description": "Paper stars, folded, set 2",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "5",
+        "unit_price": "136",
+        "net": "680",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "680",
+        "vat": "136",
+        "gross": "816"
+      },
+      {
+        "article_number": "63313",
+        "description": "Shadow puppet repair, set 2",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "6",
+        "unit_price": "4766",
+        "net": "286",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "286",
+        "vat": "57",
+        "gross": "343",
+        "price_quantity": "100"
+      },
+      {
+        "article_number": "63314",
+        "description": "Curtain rope, braided, set 2",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "7",
+        "unit_price": "142",
+        "net": "994",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "994",
+        "vat": "199",
+        "gross": "1193"
+      },
+      {
+        "article_number": "63315",
+        "description": "Moon on a stick, set 2",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "1",
+        "unit_price": "145",
+        "net": "145",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "145",
+        "vat": "29",
+        "gross": "174"
+      },
+      {
+        "article_number": "63316",
+        "description": "Fog in a jar, set 2",
+        "vat_rate": "7.5",
+        "unit": "PC",
+        "quantity": "2",
+        "unit_price": "148",
+        "net": "296",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "296",
+        "vat": "22",
+        "gross": "318"
+      },
+      {
+        "article_number": "63317",
+        "description": "Wooden thunder sheet, set 2",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "3",
+        "unit_price": "4978",
+        "net": "149",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "149",
+        "vat": "30",
+        "gross": "179",
+        "price_quantity": "100"
+      },
+      {
+        "article_number": "63318",
+        "description": "Feathered mask, set 2",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "4",
+        "unit_price": "154",
+        "net": "616",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "616",
+        "vat": "123",
+        "gross": "739"
+      },
+      {
+        "article_number": "63319",
+        "description": "Trapdoor hinge, oiled, set 2",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "5",
+        "unit_price": "157",
+        "net": "785",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "785",
+        "vat": "157",
+        "gross": "942"
+      },
+      {
+        "article_number": "63320",
+        "description": "Ribbon by the yard, set 2",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "6",
+        "unit_price": "160",
+        "net": "960",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "960",
+        "vat": "192",
+        "gross": "1152"
+      },
+      {
+        "article_number": "63321",
+        "description": "Lantern hire, one evening, set 3",
+        "vat_rate": "7.5",
+        "unit": "PC",
+        "quantity": "7",
+        "unit_price": "5190",
+        "net": "363",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "363",
+        "vat": "27",
+        "gross": "390",
+        "price_quantity": "100"
+      },
+      {
+        "article_number": "63322",
+        "description": "Paper stars, folded, set 3",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "1",
+        "unit_price": "166",
+        "net": "166",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "166",
+        "vat": "33",
+        "gross": "199"
+      },
+      {
+        "article_number": "63323",
+        "description": "Shadow puppet repair, set 3",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "2",
+        "unit_price": "169",
+        "net": "338",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "338",
+        "vat": "68",
+        "gross": "406"
+      },
+      {
+        "article_number": "63324",
+        "description": "Curtain rope, braided, set 3",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "3",
+        "unit_price": "172",
+        "net": "516",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "516",
+        "vat": "103",
+        "gross": "619"
+      },
+      {
+        "article_number": "63325",
+        "description": "Moon on a stick, set 3",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "4",
+        "unit_price": "5402",
+        "net": "216",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "216",
+        "vat": "43",
+        "gross": "259",
+        "price_quantity": "100"
+      },
+      {
+        "article_number": "63326",
+        "description": "Fog in a jar, set 3",
+        "vat_rate": "7.5",
+        "unit": "PC",
+        "quantity": "5",
+        "unit_price": "178",
+        "net": "890",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "890",
+        "vat": "67",
+        "gross": "957"
+      },
+      {
+        "article_number": "63327",
+        "description": "Wooden thunder sheet, set 3",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "6",
+        "unit_price": "181",
+        "net": "1086",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "1086",
+        "vat": "217",
+        "gross": "1303"
+      },
+      {
+        "article_number": "63328",
+        "description": "Feathered mask, set 3",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "7",
+        "unit_price": "184",
+        "net": "1288",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "1288",
+        "vat": "258",
+        "gross": "1546"
+      },
+      {
+        "article_number": "63329",
+        "description": "Trapdoor hinge, oiled, set 3",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "1",
+        "unit_price": "5614",
+        "net": "56",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "56",
+        "vat": "11",
+        "gross": "67",
+        "price_quantity": "100"
+      },
+      {
+        "article_number": "63330",
+        "description": "Ribbon by the yard, set 3",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "2",
+        "unit_price": "190",
+        "net": "380",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "380",
+        "vat": "76",
+        "gross": "456"
+      },
+      {
+        "article_number": "63331",
+        "description": "Lantern hire, one evening, set 4",
+        "vat_rate": "7.5",
+        "unit": "PC",
+        "quantity": "3",
+        "unit_price": "193",
+        "net": "579",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "579",
+        "vat": "43",
+        "gross": "622"
+      },
+      {
+        "article_number": "63332",
+        "description": "Paper stars, folded, set 4",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "4",
+        "unit_price": "196",
+        "net": "784",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "784",
+        "vat": "157",
+        "gross": "941"
+      },
+      {
+        "article_number": "63333",
+        "description": "Shadow puppet repair, set 4",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "5",
+        "unit_price": "5826",
+        "net": "291",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "291",
+        "vat": "58",
+        "gross": "349",
+        "price_quantity": "100"
+      },
+      {
+        "article_number": "63334",
+        "description": "Curtain rope, braided, set 4",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "6",
+        "unit_price": "202",
+        "net": "1212",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "1212",
+        "vat": "242",
+        "gross": "1454"
+      },
+      {
+        "article_number": "63335",
+        "description": "Moon on a stick, set 4",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "7",
+        "unit_price": "205",
+        "net": "1435",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "1435",
+        "vat": "287",
+        "gross": "1722"
+      },
+      {
+        "article_number": "63336",
+        "description": "Fog in a jar, set 4",
+        "vat_rate": "7.5",
+        "unit": "PC",
+        "quantity": "1",
+        "unit_price": "208",
+        "net": "208",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "208",
+        "vat": "16",
+        "gross": "224"
+      },
+      {
+        "article_number": "63337",
+        "description": "Wooden thunder sheet, set 4",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "2",
+        "unit_price": "6038",
+        "net": "121",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "121",
+        "vat": "24",
+        "gross": "145",
+        "price_quantity": "100"
+      },
+      {
+        "article_number": "63338",
+        "description": "Feathered mask, set 4",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "3",
+        "unit_price": "214",
+        "net": "642",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "642",
+        "vat": "128",
+        "gross": "770"
+      },
+      {
+        "article_number": "63339",
+        "description": "Trapdoor hinge, oiled, set 4",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "4",
+        "unit_price": "217",
+        "net": "868",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "868",
+        "vat": "174",
+        "gross": "1042"
+      },
+      {
+        "article_number": "63340",
+        "description": "Ribbon by the yard, set 4",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "5",
+        "unit_price": "220",
+        "net": "1100",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "1100",
+        "vat": "220",
+        "gross": "1320"
+      },
+      {
+        "article_number": "63341",
+        "description": "Lantern hire, one evening, set 5",
+        "vat_rate": "7.5",
+        "unit": "PC",
+        "quantity": "6",
+        "unit_price": "6250",
+        "net": "375",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "375",
+        "vat": "28",
+        "gross": "403",
+        "price_quantity": "100"
+      },
+      {
+        "article_number": "63342",
+        "description": "Paper stars, folded, set 5",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "7",
+        "unit_price": "226",
+        "net": "1582",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "1582",
+        "vat": "318",
+        "gross": "1900"
+      },
+      {
+        "article_number": "63343",
+        "description": "Shadow puppet repair, set 5",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "1",
+        "unit_price": "229",
+        "net": "229",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "229",
+        "vat": "46",
+        "gross": "275"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "7.5",
+        "net": "3992",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "3992",
+        "vat": "299",
+        "gross": "4291"
+      },
+      {
+        "rate": "20",
+        "net": "19581",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "19581",
+        "vat": "3916",
+        "gross": "23497"
+      }
+    ],
+    "offices": [
+      {
+        "agreement_number": "880350",
+        "name": "Sample City Upper\nEnd",
+        "period_start": "2027-07-01",
+        "period_end": "2027-07-31",
+        "net": "2206",
+        "gross": "2548",
+        "reduced_net": "2206",
+        "reduced_gross": "2548"
+      },
+      {
+        "agreement_number": "880350",
+        "name": "Test Springs Harbour",
+        "period_start": "2027-07-01",
+        "period_end": "2027-07-31",
+        "net": "7792",
+        "gross": "9149",
+        "reduced_net": "7792",
+        "reduced_gross": "9151"
+      },
+      {
+        "agreement_number": "880350",
+        "name": "Trial Hill",
+        "period_start": "2027-07-01",
+        "period_end": "2027-07-31",
+        "net": "7171",
+        "gross": "8466",
+        "reduced_net": "7171",
+        "reduced_gross": "8466"
+      },
+      {
+        "agreement_number": "880350",
+        "name": "Mock Island Pier",
+        "period_start": "2027-07-01",
+        "period_end": "2027-07-31",
+        "net": "6404",
+        "gross": "7623",
+        "reduced_net": "6404",
+        "reduced_gross": "7623"
+      }
+    ],
+    "office_details": [
+      {
+        "agreement_number": "880350",
+        "name": "Mock Island Pier",
+        "days": [
+          {
+            "day": "2027-07-04",
+            "net": "1252"
+          },
+          {
+            "day": "2027-07-07",
+            "net": "1772"
+          },
+          {
+            "day": "2027-07-10",
+            "net": "2280"
+          },
+          {
+            "day": "2027-07-13",
+            "net": "1100"
+          }
+        ]
+      },
+      {
+        "agreement_number": "880350",
+        "name": "Trial Hill",
+        "days": [
+          {
+            "day": "2027-07-03",
+            "net": "1706"
+          },
+          {
+            "day": "2027-07-06",
+            "net": "1268"
+          },
+          {
+            "day": "2027-07-09",
+            "net": "3100"
+          },
+          {
+            "day": "2027-07-12",
+            "net": "1097"
+          }
+        ]
+      },
+      {
+        "agreement_number": "880350",
+        "name": "Test Springs Harbour",
+        "days": [
+          {
+            "day": "2027-07-02",
+            "net": "1310"
+          },
+          {
+            "day": "2027-07-05",
+            "net": "1776"
+          },
+          {
+            "day": "2027-07-08",
+            "net": "2482"
+          },
+          {
+            "day": "2027-07-11",
+            "net": "2224"
+          }
+        ]
+      },
+      {
+        "agreement_number": "880350",
+        "name": "Sample City Upper End",
+        "days": [
+          {
+            "day": "2027-07-01",
+            "net": "349"
+          },
+          {
+            "day": "2027-07-04",
+            "net": "798"
+          },
+          {
+            "day": "2027-07-07",
+            "net": "563"
+          },
+          {
+            "day": "2027-07-10",
+            "net": "496"
+          }
+        ]
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "footer",
+      "text": "Lantern tips: www.example.com/glow\nThis invoice is fictional and nobody has to pay it."
+    },
+    {
+      "name": "payment_notes",
+      "text": "What a luminous season.\nThe secret word of the evening is PL-6388 and must stay dry."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "invalid_iban",
+      "message": "\"XX00 0000 0000 0063\" is no valid IBAN, because its check digits are wrong.",
+      "page": 1,
+      "text": "XX00 0000 0000 0063"
+    },
+    {
+      "code": "rounding_difference",
+      "message": "The VAT rate of item 42 gives 316.4, but its VAT is 318."
+    },
+    {
+      "code": "rounding_difference",
+      "message": "The gross amount of the post office \"Test Springs Harbour\" is 9149, but the one less the discount is 9151."
+    }
+  ]
+}
