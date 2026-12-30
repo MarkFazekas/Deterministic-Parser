@@ -3,6 +3,7 @@
 from datetime import date, time
 from decimal import Decimal, InvalidOperation
 from functools import cached_property
+from operator import attrgetter
 from typing import TYPE_CHECKING, overload
 
 from deterministic_parser.labelled import split_label
@@ -199,9 +200,9 @@ class Document:  # noqa: WPS214 -- it has everything that a schema can do with a
         file. If anything else on the page cannot be seen, nothing changes.
         """
         wanted = squash(wording)
-        pages = self._laid_out.extracted.pages
+        pages = filter(attrgetter("invisible_text"), self._laid_out.extracted.pages)
         # Only the pages with this sentence, because a schema can ask for several ones.
-        found = {page.number for page in pages if page.invisible_text and squash(page.invisible_text) == wanted}
+        found = {page.number for page in pages if squash(page.invisible_text) == wanted}
         if found:
             self._progress.known_invisible |= found
             self._progress.variable_texts.append(VariableText(name=name, text=wording))
