@@ -54,6 +54,7 @@ UNCHECKED = frozenset(
         "elopage",
         "exotic-india",
         "innvoice",
+        "libristo",
         "nav-online",
         "netfone",
         "rounded-table",

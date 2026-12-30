@@ -254,4 +254,5 @@ barcode
 innvoice
 durations
 netfone
+libristo
 tensoft
