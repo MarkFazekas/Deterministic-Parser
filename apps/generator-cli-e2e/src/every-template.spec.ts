@@ -1,36 +1,71 @@
+import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 import { expect, test } from '@playwright/test';
 import { HtmlValidate } from 'html-validate/node';
 
-import { runCli } from './cli.ts';
+import { builtProgram, runCli } from './cli.ts';
 import { findSamples } from './samples.ts';
 
-const hostileText = `<script>alert("1")</script><img src=x onerror='a()'>{{ template }}{% if %}</style>`;
+/** A text that must stay plain text, between two marks that name its field. */
+function hostileText(field: string): string {
+  return `(${field})<script>alert("1")</script><img src=x onerror='a()'>{{ template }}{% if %}</style>(${field})`;
+}
 
-/** The document once for each of its texts, with that text replaced. Of a list, the first entry stands for all. */
-function replaceEachText(value: unknown): unknown[] {
+/** Changes each text of a document, named by its path, such as `items.0.name`. Of a list, the first entry stands for all. */
+function mapTexts(
+  value: unknown,
+  change: (text: string, field: string) => string,
+  path: readonly string[] = [],
+): unknown {
   if (typeof value === 'string') {
-    return [hostileText];
+    return change(value, path.join('.'));
   }
   if (typeof value !== 'object' || value === null) {
-    return [];
+    return value;
   }
   if (Array.isArray(value)) {
-    return replaceEachText(value[0]).map((entry) => [entry]);
+    return value.slice(0, 1).map((entry) => mapTexts(entry, change, [...path, '0']));
   }
-  return Object.entries(value).flatMap(([key, entry]) =>
-    replaceEachText(entry).map((replacement) => ({ ...value, [key]: replacement })),
+  return Object.fromEntries(
+    Object.entries(value).map(([key, entry]) => [key, mapTexts(entry, change, [...path, key])]),
   );
 }
 
-/** The HTML of a document, and nothing when a field takes only a number, a date or a choice. */
-function fillValid(document: unknown, file: string): string[] {
-  writeFileSync(file, JSON.stringify(document));
-  try {
-    return [runCli(['fill', file])];
-  } catch {
-    return [];
+/** Names the fields that the CLI refuses in a file. */
+function findRefusedFields(file: string): string[] {
+  const { stdout } = spawnSync(process.execPath, [builtProgram, 'validate', file, '--json'], { encoding: 'utf8' });
+  const { problems } = JSON.parse(stdout) as { problems: { path: (string | number)[] }[] };
+  return problems.map(({ path }) => path.join('.'));
+}
+
+/**
+ * Writes a document with hostile text in every field that takes any text, and names these fields. All are in one
+ * document, because each start of the CLI takes much longer than its work.
+ */
+function writeHostileDocument(document: unknown, file: string): string[] {
+  // These take only a number, a date or a choice.
+  const otherFields = new Set(['template']);
+  for (;;) {
+    const hostileFields: string[] = [];
+    const hostileDocument = mapTexts(document, (text, field) => {
+      if (otherFields.has(field)) {
+        return text;
+      }
+      hostileFields.push(field);
+      // After the old text, because another field may have to be a part of it.
+      return text + hostileText(field);
+    });
+    writeFileSync(file, JSON.stringify(hostileDocument));
+    const refusedFields = findRefusedFields(file);
+    if (refusedFields.length === 0) {
+      return hostileFields;
+    }
+    // Without hostile text in any of them, the next round would be the same.
+    expect(hostileFields).toEqual(expect.arrayContaining(refusedFields));
+    for (const field of refusedFields) {
+      otherFields.add(field);
+    }
   }
 }
 
@@ -59,13 +94,14 @@ for (const template of templates) {
     const mostFields = Math.max(...inputs.map((input) => Object.keys(input).length));
     const fullest = inputs.find((input) => Object.keys(input).length === mostFields);
 
-    const pages = replaceEachText(fullest).flatMap((document) =>
-      fillValid(document, testInfo.outputPath('input.json')),
-    );
+    const file = testInfo.outputPath('input.json');
+    const fields = writeHostileDocument(fullest, file);
+    const html = runCli(['fill', file]);
 
-    expect(pages.length).toBeGreaterThan(0);
-    expect(pages.filter((html) => /<script|<img src=x/.test(html))).toEqual([]);
-    expect(pages.filter((html) => !html.includes('{{ template }}{% if %}&lt;/style&gt;'))).toEqual([]);
+    expect(fields.length).toBeGreaterThan(0);
+    expect(fields.filter((field) => html.includes(`(${field})<`))).toEqual([]);
+    expect(html).not.toMatch(/<script|<img src=x/);
+    expect(fields.filter((field) => !html.includes(`{{ template }}{% if %}&lt;/style&gt;(${field})`))).toEqual([]);
   });
 
   test(`${template} describes every field`, () => {
