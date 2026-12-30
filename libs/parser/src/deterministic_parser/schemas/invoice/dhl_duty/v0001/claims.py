@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.dhl_duty.v0001.labels import BY_PLACE, CLEAR_LABELS, STATUS
+from deterministic_parser.schemas.invoice.dhl_duty.v0001.labels import BY_PLACE, STATUS
 from deterministic_parser.schemas.invoice.dhl_duty.v0001.places import LABEL
 
 if TYPE_CHECKING:
@@ -103,11 +103,6 @@ class Claims:
         others = [line for line in lines if line not in stamps]
         STATUS.warn_about_lines(self.document, stamps)
         STATUS.warn_about_prose(self.document, others)
-
-
-def has_clear_label(text: Text) -> bool:
-    """Tells whether a text has a label in it that nobody writes into a sentence."""
-    return any(text.find_words(label, any_case=True) for label in CLEAR_LABELS)
 
 
 def squash(text: str) -> str:

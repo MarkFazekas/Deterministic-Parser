@@ -131,7 +131,6 @@ def test_label_in_the_descriptor_is_a_leftover(printed: str) -> None:
         "vat# QQ1",
         "VAT: 5",
         "VAT 55",
-        "Total 7",
     ],
 )
 def test_unclear_label_of_the_seller(line: str) -> None:
@@ -165,12 +164,13 @@ def test_unclear_label_of_the_buyer(above: tuple[str, ...], line: str) -> None:
         ("seller", "Phone:555"),
         ("seller", "VAT ID: 5"),
         ("seller", "2nd Tax ID: 5"),
+        ("seller", "Total 7"),
         ("buyer", "Tax ID: 55"),
         ("buyer", "SHIP TO: Bob"),
         ("buyer", "Hut Ltd. (Tax number: 5)"),
     ],
 )
-def test_unknown_label_in_an_address_is_a_warning(name: str, line: str) -> None:
+def test_possible_label_in_an_address_is_a_warning(name: str, line: str) -> None:
     printed = read_complete(vary(**{name: ("Maple", line, "Nowhere")}))
     warning = only(printed.warnings)
 

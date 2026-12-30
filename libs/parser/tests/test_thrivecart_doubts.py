@@ -215,7 +215,6 @@ def test_contact_that_is_not_certain(contact: str) -> None:
         "Total: $5.00",
         "Subtotal: 7",
         "Paid via PayPal",
-        "Invoice 7",
         "Total (USD)",
         "Kim Contact support: 7",
         "Total $99.00",

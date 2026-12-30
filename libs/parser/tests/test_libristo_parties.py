@@ -3,6 +3,8 @@
 from typing import TYPE_CHECKING
 
 import pytest
+from checks import list_words
+from deterministic_parser.schemas.invoice.libristo.v0001.labels import SENTENCE_LABELS
 from libristo import (
     BOTH,
     PLAIN,
@@ -13,6 +15,7 @@ from libristo import (
 )
 
 if TYPE_CHECKING:
+    from deterministic_parser.schema import Label
     from made_libristo import MadeSale
 
 NAME_AND_ADDRESS = PLAIN.buyer[:-1]
@@ -147,6 +150,21 @@ def test_state_in_a_long_note(sale: MadeSale) -> None:
     note = "This invoice has been cancelled by the shop on the day before"
 
     assert list_warnings(vary(sale, note=(note,))) == ["unknown_message"]
+
+
+@pytest.mark.parametrize("label", SENTENCE_LABELS)
+def test_words_of_a_label_in_a_note(label: Label) -> None:
+    for words in list_words(label):
+        changed = vary(note=(f"See the {words}.",))
+
+        assert list_warnings(changed) == ["labelled_line_in_text"]
+
+
+@pytest.mark.parametrize(
+    "line", ["Our tax no.: 7", "Our order number: 7", "Amount to pay 7000", "See the amount to pay"]
+)
+def test_label_with_its_value_in_a_note(line: str) -> None:
+    assert line in list_leftovers(vary(note=(line,)))
 
 
 @pytest.mark.parametrize("text", ["CANCELLED", "This invoice is void."])

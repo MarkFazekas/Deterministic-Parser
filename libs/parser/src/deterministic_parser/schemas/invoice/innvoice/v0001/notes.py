@@ -4,14 +4,14 @@ from dataclasses import dataclass, field
 from itertools import pairwise
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schemas.free_text import warn_about_labels
+from deterministic_parser.schemas.free_text import Usual, has_label_with_colon, warn_about_labels
 from deterministic_parser.schemas.invoice.innvoice.v0001.frame import SAME_DISTANCE, starts_at
 from deterministic_parser.schemas.invoice.innvoice.v0001.labels import (
+    CLEAR_LABELS,
     FIELD_LABELS,
     MADE_FROM_PROFORMA,
     PAID,
     PROFORMA_NUMBER,
-    has_clear_label,
 )
 from deterministic_parser.schemas.invoice.innvoice.v0001.values import PROFORMA_FORM
 from deterministic_parser.schemas.spacing import SHORTEST_DISTANCE, measure_distance
@@ -99,7 +99,7 @@ def read_notes(claims: Claims, notes: Notes, own_number: str | None) -> None:
         return
     document.data.read("notes", *notes.lines)
     others = [line for line in notes.lines if line not in notes.known]
-    warn_about_labels(document, others)
+    warn_about_labels(document, others, Usual(in_sentences=CLEAR_LABELS))
     for line in others:
         claims.warn_about_state(line)
     if notes.is_paid:
@@ -141,7 +141,8 @@ def _find_lines(document: Document, body: Body) -> Sequence[Text]:
 
 
 def _has_label(document: Document, line: Text) -> bool:
-    if has_clear_label(line):
+    # None of the clear labels is an amount, so a sentence can have each of them.
+    if has_label_with_colon([line], CLEAR_LABELS):
         return True
     found = document.split_label(line, *FIELD_LABELS)
     if found is None:

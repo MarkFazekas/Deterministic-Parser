@@ -2,8 +2,13 @@
 
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.free_text import read_free_text
-from deterministic_parser.schemas.invoice.libristo.v0001.labels import CLEAR_LABELS, STATUS
+from deterministic_parser.schemas.free_text import Usual, read_free_text
+from deterministic_parser.schemas.invoice.libristo.v0001.labels import (
+    CLEAR_IN_NOTE,
+    CLEAR_LABELS,
+    SENTENCE_LABELS,
+    STATUS,
+)
 from deterministic_parser.schemas.unusual_numbers import warn_about_form
 
 if TYPE_CHECKING:
@@ -100,7 +105,8 @@ class Claims:
 
     def read_note(self, name: str, lines: Sequence[Text]) -> None:
         """Reads a note, of which each line can say something about the state of the document."""
-        if lines and read_free_text(self.document, name, lines, clear=CLEAR_LABELS):
+        usual = Usual(in_sentences=SENTENCE_LABELS)
+        if lines and read_free_text(self.document, name, lines, clear=CLEAR_IN_NOTE, usual=usual):
             self.found[name] = lines[0].text
             STATUS.warn_about_sentences(self.document, lines)
 

@@ -18,7 +18,7 @@
   "warnings": [
     {
       "code": "part_missing",
-      "message": "The document has no name of the seller, name of the buyer, payment method, supply date, due date, invoice date, accounting supply date, invoice number and items, although the layout always has them."
+      "message": "The document has no name of the seller, address of the seller, tax number of the seller, name of the buyer, address of the buyer, payment method, supply date, due date, invoice date, accounting supply date, invoice number, items and line of the program at the foot, although the layout always has them."
     }
   ]
 }

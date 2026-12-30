@@ -46,11 +46,11 @@ THANKS = LANGUAGES.label("thanks", "Thank you!")
 
 LABELS = tuple(LANGUAGES.labels)
 SUMMARY_COLUMNS = (VAT_RATE, NET, VAT, GROSS)
-# Nobody writes these into a name, an address or a note. The others are usual words.
-CLEAR_LABELS = (
-    *(ORDER_NUMBER, ISSUE_DATE, SUPPLY_DATE, COMPANY_NUMBER, TAX_NUMBER),
-    *(AMOUNT, SUMMARY, PAID, DUE),
-)
+# Nobody writes these into a note, a name or an address. An amount to pay would change what the document says.
+CLEAR_IN_NOTE = (AMOUNT, SUMMARY, PAID, DUE)
+# A note can have these in a sentence, but no name or address has them.
+SENTENCE_LABELS = (ORDER_NUMBER, ISSUE_DATE, SUPPLY_DATE, COMPANY_NUMBER, TAX_NUMBER)
+CLEAR_LABELS = (*SENTENCE_LABELS, *CLEAR_IN_NOTE)
 
 
 def has_clear_label(text: Text) -> bool:

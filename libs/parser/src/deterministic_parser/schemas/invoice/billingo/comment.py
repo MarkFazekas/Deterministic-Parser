@@ -3,7 +3,13 @@
 import re
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.free_text import read_free_text, warn_about_line
+from deterministic_parser.schemas.free_text import (
+    Usual,
+    has_label_with_colon,
+    read_free_text,
+    warn_about_labels_in_sentences,
+    warn_about_line,
+)
 from deterministic_parser.schemas.invoice.billingo.geometry import follows, is_near, is_text, is_text_from
 
 if TYPE_CHECKING:
@@ -50,7 +56,7 @@ class CommentLabels(NamedTuple):
     starts: Iterable[Label]
     # Anywhere with a colon and a number.
     inside: Iterable[Label]
-    # Anywhere.
+    # Anywhere with a colon, and with a warning in a sentence. None of them is an amount.
     clear: Iterable[Label]
 
 
@@ -103,23 +109,26 @@ def claim_comment(reader: Reader, comment: Comment, label: Label) -> bool:
 def read_text(reader: Reader, lines: Lines, labels: CommentLabels) -> None:
     """Reads the lines, unless one may belong to another part of the document.
 
-    A known label counts at the start of a line, and a clear one anywhere. In a known language, a line such as
-    "Order: 17" is the seller's own text, so only a known label is a warning, as in "Seller 17" and "Our IBAN: 17".
+    A known label counts at the start of a line, and a clear one with a colon anywhere. In a known language, a line such
+    as "Order: 17" is the seller's own text, so only a known label is a warning, as in "Seller 17" and "Our IBAN: 17".
     """
     if reader.is_foreign:
-        if read_free_text(reader.document, "comment", lines, clear=labels.clear):
+        usual = Usual(in_sentences=labels.clear)
+        if read_free_text(reader.document, "comment", lines, clear=(), usual=usual):
             reader.status.warn_about_sentences(reader.document, lines)
         return
     start = rf"^[\W_]*{_match(labels.starts)}"
     refused = f"{start}(?!{SENTENCE})"
     has_label = any(line.search(refused) for line in lines)
-    if has_label or any(_has_words(line, labels.clear) for line in lines):
+    if has_label or has_label_with_colon(lines, labels.clear):
         return
     reader.document.data.read("comment", *lines)
     doubtful = rf"{start}(?!\w).*[0-9]|(?<!\w){_match(labels.inside)}\s*:.*[0-9]"
-    for line in lines:
-        if line.search(doubtful):
-            warn_about_line(reader.document, line)
+    others = [line for line in lines if not line.search(doubtful)]
+    for doubt in lines:
+        if doubt not in others:
+            warn_about_line(reader.document, doubt)
+    warn_about_labels_in_sentences(reader.document, others, labels.clear)
     reader.status.warn_about_sentences(reader.document, lines)
 
 
@@ -146,10 +155,6 @@ def _is_below(above: Text, stamp: Text, distance: float, tolerance: float) -> bo
     if not is_near(middle, above.top + distance, tolerance):
         return False
     return is_text(stamp, STAMP_SIZE) and stamp.search(STAMP_WORD) is not None
-
-
-def _has_words(line: Text, labels: Iterable[Label]) -> bool:
-    return any(line.find_words(label, any_case=True) for label in labels)
 
 
 def _match(labels: Iterable[Label]) -> str:

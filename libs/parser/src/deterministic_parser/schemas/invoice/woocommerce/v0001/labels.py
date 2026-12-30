@@ -20,6 +20,6 @@ INVOICE_LABELS = (INVOICE_NUMBER, INVOICE_DATE)
 ORDER_LABELS = (ORDER_NUMBER, ORDER_DATE, PAYMENT_METHOD)
 HEADER_LABELS = (PRODUCT, QUANTITY, PRICE)
 TOTAL_LABELS = (SUBTOTAL, TOTAL)
-# Nobody writes these into a name, an address or the text at the end.
+# Nobody writes these into a name or an address, but the text at the end can have them in a sentence.
 CLEAR_LABELS = (*INVOICE_LABELS, *ORDER_LABELS)
 LABELS = (TITLE, *CLEAR_LABELS, TAX_NUMBER, *HEADER_LABELS, *TOTAL_LABELS)

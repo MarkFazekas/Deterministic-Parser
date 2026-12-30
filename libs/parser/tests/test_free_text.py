@@ -35,6 +35,13 @@ def tolerant(make_library: MakeLibrary) -> SchemaLibrary:
     return make_library({"first": READ.format(arguments=arguments)}, labels=LABELS)
 
 
+@pytest.fixture
+def note(make_library: MakeLibrary) -> SchemaLibrary:
+    """The text is a note, in which a sentence can have two of the labels."""
+    arguments = "clear=(oven,), usual=Usual(in_sentences=(kite, kiln))"
+    return make_library({"first": READ.format(arguments=arguments)}, labels=LABELS)
+
+
 def draw_block(*lines: str) -> bytes:
     placed = zip(count(100, LINE_HEIGHT), lines, strict=False)
     return b"".join(draw_text(50, *line) for line in placed)
@@ -80,6 +87,14 @@ def list_leftovers(library: SchemaLibrary, drawn: bytes) -> list[str]:
         "Total - USD 7",
         "Total Tools 5 Ltd",
         "(Total USD 17)",
+        "Total 5",
+        "- Total 17",
+        "TOTAL 1234",
+        "Total 5, Dock Road",
+        "Total 5 Dock Road",
+        "Total 5B, Dock Road",
+        "Total 31-33 The Mews",
+        "Total 5 Top Floor",
     ],
 )
 def test_unknown_label_is_read_with_a_warning(library: SchemaLibrary, line: str) -> None:
@@ -129,6 +144,9 @@ def test_usual_line_causes_no_warning(library: SchemaLibrary, line: str) -> None
         "KILN DAY: 17",
         "Sam kiln day 17",
         "Kiln day as agreed",
+        "Kiln day 5",
+        "Kite code 5512",
+        "Kite code 5, Dock Road",
         "5Kiln day 17",
         "8 Lane Kite code:17",
         "8 Lane/Kiln day 17",
@@ -141,7 +159,24 @@ def test_usual_line_causes_no_warning(library: SchemaLibrary, line: str) -> None
         "Total",
         "TOTAL: 17",
         "Total: 17",
-        "Total 17",
+        "Total: 5, Dock Road",
+        "Total 12345",
+        "Total 61.43",
+        "Total 1 700",
+        "Total 6,143",
+        "Total 61,43",
+        "Total 61 CHF",
+        "Total 61 Ft",
+        "Total 5 lei",
+        "Total 500 eur",
+        "Total 5 Kc",
+        "Total 61 €",
+        "Total 61%",
+        "Total 61 %",
+        "Total 17 5 Dock Road",
+        "Total 2031.05.08",
+        "Total 8/5/2031",
+        "Total 8 May 2031",
         "Total (17)",
         "Total, 17",
         "Total - 17",
@@ -149,7 +184,6 @@ def test_usual_line_causes_no_warning(library: SchemaLibrary, line: str) -> None
         "Total,",
         "(Total)",
         "(Total: 17)",
-        "- Total 17",
         "(kite code)",
     ],
 )
@@ -174,6 +208,45 @@ def test_tolerated_label_is_read_with_a_warning(tolerant: SchemaLibrary, line: s
 )
 def test_colon_in_brackets_can_be_usual(tolerant: SchemaLibrary, line: str, warned: list[str]) -> None:
     assert read_with_warnings(tolerant, "Maple", line) == warned
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Please quote the kite code with your transfer.",
+        "Kite code by agreement: Sam",
+        "Please quote kite code 17/2031 with your transfer.",
+        "The kiln day is 17.",
+        "See kite code17 above",
+        "See kiln day2031.05.08 here",
+        "See 5kiln day above",
+        "Kiln day as agreed",
+    ],
+)
+def test_label_in_a_sentence_of_a_note(note: SchemaLibrary, line: str) -> None:
+    assert read_with_warnings(note, "Maple", line) == [line]
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Sam, kiln day: 17",
+        "Sam kiln day : 17",
+        "Kite code: 17",
+        "Kite code",
+        "Kiln day 61.43",
+        "Kiln day 2031.05.08",
+        "Our oven# 17",
+        "Oven 5000",
+        "Oven 31-33",
+    ],
+)
+def test_label_with_its_value_in_a_note(note: SchemaLibrary, line: str) -> None:
+    assert list_leftovers(note, draw_block("Maple", line)) == ["Maple", line]
+
+
+def test_longer_word_in_a_note_is_no_label(note: SchemaLibrary) -> None:
+    assert not read_with_warnings(note, "The kiln days are over.", "Our kite codes")
 
 
 @pytest.mark.parametrize("line", ["Kiln day", "KILN DAY: 17", "8 Lane Kite code: 17"])

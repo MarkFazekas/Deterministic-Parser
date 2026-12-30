@@ -92,18 +92,6 @@ def test_other_text_as_the_way_of_payment(text: str) -> None:
     assert text in list_leftovers(PLAIN.write(payment=text))
 
 
-@pytest.mark.parametrize("name", ["seller_address", "remark", "note"])
-@pytest.mark.parametrize("text", ["Due date 23/02/2031", "See the waybill number", "Total payable"])
-def test_label_in_a_free_text(name: str, text: str) -> None:
-    leftovers = list_leftovers(PLAIN.write(**{name: text}))
-
-    assert text in "\n".join(leftovers)
-
-
-def test_unknown_label_below_the_address() -> None:
-    assert "Fax: 23" in list_leftovers(PLAIN.write(buyer_tax_number="Fax: 23"))
-
-
 @BOTH
 @pytest.mark.parametrize("name", ["due", "total", "gross_total", "remark", "title", "note", "billing"])
 def test_text_at_another_place(invoice: MadeInvoice, name: str) -> None:

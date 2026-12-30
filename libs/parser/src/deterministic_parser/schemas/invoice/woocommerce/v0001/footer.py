@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schemas.free_text import read_free_text
+from deterministic_parser.schemas.free_text import Usual, read_free_text
 from deterministic_parser.schemas.invoice.woocommerce.v0001.frame import LINE, is_rounded
 from deterministic_parser.schemas.invoice.woocommerce.v0001.labels import CLEAR_LABELS
 from deterministic_parser.schemas.text_flow import TextFlow
@@ -11,6 +11,8 @@ if TYPE_CHECKING:
     from deterministic_parser.schema import Document, Text
     from deterministic_parser.schemas.invoice.woocommerce.v0001.frame import Frame, Lines
 
+# The shop writes the text, so a sentence can have the words of these labels. None of them is an amount.
+USUAL = Usual(in_sentences=CLEAR_LABELS)
 MARGINS = (28, 17)
 MIDDLE = 237.5
 MIDDLE_TOLERANCE = 1.2
@@ -27,7 +29,7 @@ def read_footer(document: Document, frame: Frame, total: Text, lines: Lines) -> 
     if not lines or not all(are_in_the_middle):
         return
     if frame.are_lines(lines) and _is_in_its_place(document, frame, total, lines):
-        read_free_text(document, "footer", lines, clear=CLEAR_LABELS)
+        read_free_text(document, "footer", lines, clear=(), usual=USUAL)
 
 
 def _is_in_the_middle(frame: Frame, line: Text) -> bool:

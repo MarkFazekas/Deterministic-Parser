@@ -1,8 +1,11 @@
 """Tests of Invoice / TenSoft: the title, the pages and the languages."""
 
+from typing import TYPE_CHECKING
+
 import pytest
-from checks import only
+from checks import list_words, only
 from deterministic_parser import SHIPPED_LIBRARY, Complete, parse_pdf
+from deterministic_parser.schemas.invoice.tensoft.v0001.labels import SENTENCE_LABELS
 from made_tensoft import BUYER, LEFT, MadeInvoice, make_invoice
 from tensoft import (
     BOTH,
@@ -19,6 +22,9 @@ from tensoft import (
     with_stray,
     with_term,
 )
+
+if TYPE_CHECKING:
+    from deterministic_parser.schema import Label
 
 STAMPS = ("CANCELLED", "This invoice is void", "Invoice cancelled")
 # The pages of a document of three that are there.
@@ -138,9 +144,31 @@ def test_note(invoice: MadeInvoice, line: str) -> None:
     assert fields["note"].splitlines() == printed
 
 
-@pytest.mark.parametrize("line", ["Payable: 7.00 Ft", "Invoice due 2031.07.07", "The invoice number is 88"])
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Payable: 7.00 Ft",
+        "Invoice due 2031.07.07",
+        "The invoice number: 88",
+        "Amount Payable: 7",
+        "Payable 5000",
+        "Gross invoice value 5371",
+    ],
+)
 def test_label_in_note(line: str) -> None:
     assert line in list_leftovers(vary(note=("Thank you", line)))
+
+
+@pytest.mark.parametrize("label", SENTENCE_LABELS)
+@BOTH
+def test_words_of_a_label_in_a_note(invoice: MadeInvoice, label: Label) -> None:
+    """The issuer can write them in a sentence, in any language. A digit that touches them does not hide them."""
+    for words in list_words(label):
+        lines = (f"Please see the {words} above.", f"{words} by agreement: Sam", f"Use {words}17/2031, please.")
+        changed = vary(invoice, note=lines)
+
+        assert read_fields(changed)["note"] == "\n".join(lines)
+        assert list_warnings(changed) == ["labelled_line_in_text" for _ in lines]
 
 
 @BOTH

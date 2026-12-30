@@ -1,9 +1,12 @@
 """Tests of Invoice / Innvoice: the two boxes, the notes and texts at places where none belongs."""
 
 import re
+from typing import TYPE_CHECKING
 
 import pytest
+from checks import list_words
 from deterministic_parser import SHIPPED_LIBRARY, Incomplete, parse_pdf
+from deterministic_parser.schemas.invoice.innvoice.v0001.labels import CLEAR_LABELS
 from innvoice import (
     BOTH,
     FOREIGN,
@@ -21,6 +24,9 @@ from innvoice import (
     with_stray,
 )
 from made_innvoice import BUYER, INDENTED, LEFT, NOTES, MadeInvoice, make_invoice
+
+if TYPE_CHECKING:
+    from deterministic_parser.schema import Label
 
 # It fills its line, so it can go on on the next one.
 LONG_MEANING = f"Margin scheme{' Margin scheme' * 8}"
@@ -180,6 +186,15 @@ def test_stamps(invoice: MadeInvoice, stamp: str) -> None:
 @BOTH
 def test_label_in_notes(invoice: MadeInvoice, line: str) -> None:
     assert line in list_leftovers(with_note(invoice, line))
+
+
+@pytest.mark.parametrize("label", CLEAR_LABELS)
+@BOTH
+def test_words_of_a_label_in_notes(invoice: MadeInvoice, label: Label) -> None:
+    for words in list_words(label):
+        line = f"Please see the {words} above."
+
+        assert list_warnings(with_note(invoice, line)) == ["labelled_line_in_text"]
 
 
 @BOTH

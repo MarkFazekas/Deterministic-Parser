@@ -1,6 +1,7 @@
 """Tests of the items, the comment and the pages of billzone."""
 
 from dataclasses import replace
+from typing import TYPE_CHECKING
 
 import pytest
 from billzone import (
@@ -16,7 +17,12 @@ from billzone import (
     vary,
     vary_row,
 )
+from checks import list_words
+from deterministic_parser.schemas.invoice.billzone.v0001.labels import CUSTOMER_CODE, DUE_DATE, INVOICE_NUMBER, PAYMENT
 from made_billzone import PAGE_BREAK, STAKE, TABLE, USUAL, MadeRow, Words
+
+if TYPE_CHECKING:
+    from deterministic_parser.schema import Label
 
 RATE = 4
 WRONG_NUMBERS = ("", "Paid 7", "7 7", "-7.00", "$7.00", "7.00 EUR", ".50", "7,00", "1.234,00")
@@ -127,11 +133,22 @@ def test_comment_is_read_without_a_warning(comment: tuple[str, ...]) -> None:
     assert list_warnings(changed) == list_warnings(PLAIN)
 
 
+@pytest.mark.parametrize("pair", [INVOICE_NUMBER, DUE_DATE, CUSTOMER_CODE, PAYMENT])
+def test_words_of_a_label_in_a_comment_are_a_warning(pair: tuple[Label, Label]) -> None:
+    for label in pair:
+        for words in list_words(label):
+            line = f"Please see the {words} above."
+            changed = vary(comment=("One.", line))
+
+            assert read_fields(changed)["comment"] == f"One.\n{line}"
+            assert list_warnings(changed) == [*list_warnings(PLAIN), "labelled_line_in_text"]
+
+
 @pytest.mark.parametrize(
     "line",
     [
         *("Payment due: 2031. Feb 28.", "See Invoice total 7", "invoice no. 7", "Sum: 7", "Sum", "Amount 7"),
-        *("Discount      7", "Partner code"),
+        *("Discount      7", "Partner code", "See your partner code: 7"),
     ],
 )
 def test_label_or_gap_in_a_comment_is_a_leftover(line: str) -> None:

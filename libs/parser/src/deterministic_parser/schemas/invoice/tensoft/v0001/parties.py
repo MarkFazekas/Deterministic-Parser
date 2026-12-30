@@ -79,14 +79,24 @@ def _read_buyer(claims: Claims, box: Box) -> None:
     if box.names:
         *others, last = box.names
         name, number = _split_number(last)
-        # A name of its own line, or brackets elsewhere that can be the number.
         names = [line for line in (*others, name) if line]
-        if not any(map(_has_wide_brackets, names)):
+        # Without a name, or with other brackets that can be the number, nothing is certain.
+        if names and not any(map(_has_wide_brackets, names)):
             _read_lines(claims, "buyer_name", names)
             _warn_about_brackets(claims, names[-1:])
-            if name:
-                claims.document.data.read("buyer_number", number, convert=_parse_brackets)
+            _read_number(claims, number, is_alone=not name)
     _read_address(claims, box, "buyer")
+
+
+def _read_number(claims: Claims, number: Text | None, *, is_alone: bool) -> None:
+    """Reads the number of the customer, with a warning if it stands on a line of its own.
+
+    `boxes.py` takes a second line only if the first one had no room for it.
+    """
+    claims.document.data.read("buyer_number", number, convert=_parse_brackets)
+    if number and is_alone and _parse_brackets(number.text):
+        message = f'"{number.text}" is read as the number of the customer, but it can be a part of the name.'
+        claims.document.warn("ambiguous_number", message, number)
 
 
 def _split_number(line: Text) -> tuple[Text, Text | None]:

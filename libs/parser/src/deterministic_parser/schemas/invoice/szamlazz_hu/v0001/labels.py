@@ -62,5 +62,5 @@ LABELS = (
     *HEADERS,
     *(CONTINUED, SUMS, TOTAL, RATE_LINE, UNSIGNED, UNSIGNED_PROFORMA, PAGE),
 )
-# Nobody writes these into a name, an address or a comment as a part of it.
+# Nobody writes these into a name or an address as a part of it, but a comment can have them in a sentence.
 CLEAR_LABELS = (*DETAILS, BUYER, BANK_NAME, ACCOUNT)

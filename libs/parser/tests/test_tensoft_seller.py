@@ -1,7 +1,7 @@
 """Tests of Invoice / TenSoft: the lines with a label in the two boxes."""
 
 import re
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import pytest
 from tensoft import (
@@ -50,6 +50,32 @@ def test_empty_boxes(invoice: MadeInvoice) -> None:
     assert list_warnings(empty) == ["part_missing"]
 
 
+@pytest.mark.parametrize(
+    ("changes", "part"),
+    [
+        ({"seller_address": ()}, "address of the seller"),
+        ({"seller_tax": ""}, "tax number of the seller"),
+        ({"buyer_address": ()}, "address of the buyer"),
+        ({"foot": ()}, "line of the program at the foot"),
+    ],
+)
+@BOTH
+def test_missing_part(invoice: MadeInvoice, changes: dict[str, Any], part: str) -> None:
+    message = f"The document has no {part}, although the layout always has them."
+
+    answer = read_complete(vary(invoice, **changes))
+
+    assert find_messages(answer, "part_missing") == message
+
+
+@BOTH
+def test_part_that_can_be_missing(invoice: MadeInvoice) -> None:
+    """Not every issuer has each contact, and not every buyer has a number or a tax number."""
+    without = {"buyer_tax": "", "buyer_names": ("Maple",), "seller_contacts": (), "note": ()}
+
+    assert not list_warnings(vary(invoice, **without))
+
+
 @pytest.mark.parametrize("place", range(5))
 @BOTH
 def test_contacts(invoice: MadeInvoice, place: int) -> None:
@@ -57,10 +83,12 @@ def test_contacts(invoice: MadeInvoice, place: int) -> None:
     names = ("seller_phone", "bank_account", "iban", "seller_email", "seller_website")
     without = read_fields(with_contact(invoice, place))
     contact = invoice.seller_contacts[place]
-    alone = read_fields(vary(invoice, seller_tax="", seller_contacts=(contact,)))
+    changed = vary(invoice, seller_tax="", seller_contacts=(contact,))
+    alone = read_fields(changed)
 
     assert [name for name in names if name not in without] == [names[place]]
     assert [name for name in names if name in alone] == [names[place]]
+    assert list_warnings(changed) == ["part_missing"]
 
 
 @BOTH
