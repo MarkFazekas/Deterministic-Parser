@@ -75,7 +75,7 @@ def test_unusual_number(invoice: MadeInvoice, number: str) -> None:
     assert leftovers == [number, number]
 
 
-@pytest.mark.parametrize("number", ["x2031/000473", "2031/000473x", "2031/000PAID473", "2031/0004737"])
+@pytest.mark.parametrize("number", ["x2031/000473", "2031/000473x", "2031/000PAID473", "2031/000473A"])
 @BOTH
 def test_text_that_touches_number(invoice: MadeInvoice, number: str) -> None:
     """At one of the two places it makes them differ, and at both the form shows it."""
@@ -84,6 +84,15 @@ def test_text_that_touches_number(invoice: MadeInvoice, number: str) -> None:
     assert number in list_leftovers(vary(invoice, number=number))
     assert number in list_leftovers(vary(invoice, foot_number=number))
     assert list_warnings(both) == ["unusual_number"]
+
+
+@pytest.mark.parametrize("number", ["ABC-2031/00012", "2031/1", "E-2031-17"])
+@BOTH
+def test_number_of_another_issuer(invoice: MadeInvoice, number: str) -> None:
+    changed = vary(invoice, number=number, foot_number=number)
+
+    assert read_fields(changed)["invoice_number"] == number
+    assert not list_warnings(changed)
 
 
 @BOTH

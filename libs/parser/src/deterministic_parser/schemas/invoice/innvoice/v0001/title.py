@@ -10,7 +10,7 @@ from deterministic_parser.schemas.invoice.innvoice.v0001.labels import (
     SUPPLY_DATE,
     TERMS,
 )
-from deterministic_parser.schemas.invoice.innvoice.v0001.values import USUAL_NUMBER, parse_document_number
+from deterministic_parser.schemas.invoice.innvoice.v0001.values import parse_document_number
 from deterministic_parser.schemas.unusual_numbers import warn_about_form
 
 if TYPE_CHECKING:
@@ -51,7 +51,8 @@ def check_kind(document: Document, top: Top, kind: str | None) -> None:
 def read_number(claims: Claims, top: Top, feet: Sequence[Foot]) -> None:
     """Reads the number of the document, which the last line of each page repeats.
 
-    A digit that touches one of them makes them differ, and then both stay leftovers.
+    A digit that touches one of them makes them differ, and then both stay leftovers. So the form can be the shared one,
+    because each issuer has a form of its own.
     """
     if top.number_label is None or not claims.label(top.number_label, INVOICE_NUMBER):
         return
@@ -62,7 +63,7 @@ def read_number(claims: Claims, top: Top, feet: Sequence[Foot]) -> None:
     if any(other.text != number.text for other in repeated):
         return
     if claims.document.data.read("invoice_number", number, convert=parse_document_number):
-        warn_about_form(claims.document, number, "the number of a document", USUAL_NUMBER)
+        warn_about_form(claims.document, number, "the number of a document")
         for other in repeated:
             claims.document.fixed_text(other, number.text)
 
