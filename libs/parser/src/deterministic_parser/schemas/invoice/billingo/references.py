@@ -3,8 +3,10 @@
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.invoice.billingo.codes import USUAL_NUMBER
 from deterministic_parser.schemas.invoice.billingo.geometry import goes_on, is_text, is_wrapped
 from deterministic_parser.schemas.invoice.billingo.titles import join_number
+from deterministic_parser.schemas.unusual_numbers import warn_about_form
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -44,8 +46,9 @@ def read_reference(reader: Reader, lines: Lines, labels: Iterable[Label], style:
 
 
 def _read_number(reader: Reader, reference: Reference) -> None:
-    number, fields = reference.number, reader.document.data
-    fields.read("other_document_number", *reference.parts, convert=lambda _: number)
+    number, document = reference.number, reader.document
+    document.data.read("other_document_number", *reference.parts, convert=lambda _: number)
+    warn_about_form(document, reference.parts[0], "the number of a document", USUAL_NUMBER, number)
 
 
 def _find_reference(lines: Lines, label: Label, style: ReferenceStyle) -> Reference | None:

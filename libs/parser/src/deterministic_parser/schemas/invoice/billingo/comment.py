@@ -107,7 +107,8 @@ def read_text(reader: Reader, lines: Lines, labels: CommentLabels) -> None:
     "Order: 17" is the seller's own text, so only a known label is a warning, as in "Seller 17" and "Our IBAN: 17".
     """
     if reader.is_foreign:
-        read_free_text(reader.document, "comment", lines, clear=labels.clear)
+        if read_free_text(reader.document, "comment", lines, clear=labels.clear):
+            reader.status.warn_about_sentences(reader.document, lines)
         return
     start = rf"^[\W_]*{_match(labels.starts)}"
     refused = f"{start}(?!{SENTENCE})"
@@ -119,6 +120,7 @@ def read_text(reader: Reader, lines: Lines, labels: CommentLabels) -> None:
     for line in lines:
         if line.search(doubtful):
             warn_about_line(reader.document, line)
+    reader.status.warn_about_sentences(reader.document, lines)
 
 
 def read_stamp(reader: Reader, stamp: Text | None, paid: Label) -> None:

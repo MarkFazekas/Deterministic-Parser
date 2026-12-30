@@ -19,12 +19,12 @@ DOUBT = 0.1
 )
 def test_place_of_the_legal_note(design: Design, top: float, size: float, tolerance: float) -> None:
     end = top + tolerance
-    near = (1, LEFT, end - DOUBT, "Paid", size)
-    far = (1, LEFT, end + DOUBT, "Paid", size)
+    near = (1, LEFT, end - DOUBT, "Kite", size)
+    far = (1, LEFT, end + DOUBT, "Kite", size)
 
     noted = design.vary(legal=(), extra=(near,))
     assert not design.list_warnings(noted)
-    assert design.list_leftovers(replace(noted, extra=(far,))) == ["Paid"]
+    assert design.list_leftovers(replace(noted, extra=(far,))) == ["Kite"]
 
 
 @pytest.mark.parametrize(

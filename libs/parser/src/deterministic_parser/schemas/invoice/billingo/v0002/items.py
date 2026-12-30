@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, NamedTuple
 from deterministic_parser.schemas.invoice.billingo.closing import ItemNumbers
 from deterministic_parser.schemas.invoice.billingo.codes import fits
 from deterministic_parser.schemas.invoice.billingo.v0002.amounts import parse_code, parse_rate
+from deterministic_parser.schemas.invoice.billingo.v0002.labels import STATUS
 from deterministic_parser.schemas.invoice.billingo.v0002.rows import GROSS, NAME, NET, QUANTITY, RATE, UNIT_PRICE
 
 if TYPE_CHECKING:
@@ -82,8 +83,10 @@ def read_item(document: Document, item: Item, money: Money) -> None:
     fields.read("vat_code", *row.cells[RATE], convert=parse_code)
 
 
-def check_quantity(document: Document, item: Item) -> None:
-    """Warns if a quantity could be a thousand times as much and no price proves it."""
+def check_item(document: Document, item: Item) -> None:
+    """Warns about words such as "void", and if a quantity could be a thousand times as much and no price proves it."""
+    STATUS.warn_about_items(document, item.row.cells[NAME])
+    STATUS.warn_about_sentences(document, [*item.row.note, item.quantity.unit])
     number = item.quantity.number
     if number and not item.numbers.unit_price and number.search(THREE_DECIMALS):
         message = f'"{number.text}" is read with a decimal point. The row has no price, so no sum proves it.'

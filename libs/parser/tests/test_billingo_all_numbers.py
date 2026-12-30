@@ -1,4 +1,4 @@
-"""Tests of numbers without a label in the names and addresses of all designs of billingo."""
+"""Tests of the numbers without a label in all designs of billingo: those in names and addresses, and that of the document."""
 
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any
@@ -138,3 +138,16 @@ def test_tax_number_of_the_seller_needs_its_label(design: Design) -> None:
     assert "30000099-3-31" in design.list_leftovers(design.vary(seller_address=address))
     usual = design.vary(seller_address=(*design.plain.seller_address, "CH123456"))
     assert design.list_warnings(usual) == ["unusual_number"]
+
+
+@pytest.mark.parametrize("number", ["KIT-2031-31A", "KIT-2031-31PAID", "2031-31X", "KIT-2031PAID-31", "5KIT-2031-31"])
+def test_text_that_touches_the_number_of_the_document(design: Design, number: str) -> None:
+    changed = design.vary(number=(number,))
+
+    assert design.read_fields(changed)["invoice_number"] == number
+    assert design.list_warnings(changed) == ["unusual_number"]
+
+
+@pytest.mark.parametrize("number", ["KIT-2031-31", "KIT/31", "K31", "31", "A-KIT-2031-31"])
+def test_usual_number_of_a_document(design: Design, number: str) -> None:
+    assert not design.list_warnings(design.vary(number=(number,)))
