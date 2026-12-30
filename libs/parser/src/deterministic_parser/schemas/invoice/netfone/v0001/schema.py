@@ -89,6 +89,8 @@ def _list_missing(parts: Parts) -> Iterator[str]:
         yield "buyer"
     if not parts.body.table.items:
         yield "items"
+    if parts.body.summary is None:
+        yield "totals"
 
 
 SCHEMA = Schema(model=NetfoneData, read=read, labels=LABELS)

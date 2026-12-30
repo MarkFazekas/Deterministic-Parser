@@ -71,14 +71,22 @@ class TableReader:
         fields = self._fields.add_row("items")
         self._derive(fields, "contract_number", item.contract)
         self._derive(fields, "phone_number", item.phone)
-        if item.group and self._claim_group(item.group):
-            fields.derive("group", item.group.text)
+        self._read_group(fields, item)
         rate, _, unit_price, *amounts = item.row.cells
         fields.read("description", *item.row.names)
         fields.read("vat_rate", rate, convert=parse_rate)
         self._read_quantity(fields, numbers)
         fields.read("unit_price", unit_price, convert=parse_exact)
         _read_sums(fields, amounts)
+
+    def _read_group(self, fields: Fields, item: PlacedItem) -> None:
+        """Reads the group. Every item of a phone number has one, so a heading is lost if there is none."""
+        if item.group and self._claim_group(item.group):
+            fields.derive("group", item.group.text)
+        elif item.phone and not item.group:
+            name = item.row.name
+            message = f'No group stands above "{name.text}", although every item of a phone number has one.'
+            self._claims.document.warn("group_missing", message, name)
 
     def _read_quantity(self, fields: Fields, numbers: ItemNumbers) -> None:
         number, unit, is_duration = numbers.quantity

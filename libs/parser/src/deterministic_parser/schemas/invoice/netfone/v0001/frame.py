@@ -101,11 +101,12 @@ def take_run(lines: Sequence[Text], distance: float) -> Sequence[Text]:
 def can_go_on(before: Text, after: Text, width: float) -> bool:
     """Tells whether a line can be the rest of the one above it, in a text that has a width.
 
-    It cannot if its first word had space there.
+    It cannot if its first word had space there. The real width can be a little smaller than the one that is found.
     """
     word = after.search(r"^\S+") or after
     space = SPACE * before.size
-    return sum(map(_measure, (before, word)), space) > width
+    needed = sum(map(_measure, (before, word)), space)
+    return needed > width - SAME_EDGE
 
 
 def _measure(text: Text) -> float:

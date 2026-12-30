@@ -21,7 +21,7 @@
   "warnings": [
     {
       "code": "part_missing",
-      "message": "These parts are empty or missing, although every known document has them: items."
+      "message": "These parts are empty or missing, although every known document has them: items, totals."
     }
   ],
   "leftovers": [

@@ -25,6 +25,14 @@ TOTALS = (("538", ROUNDING), ("541", MISTAKE))
 TO_PAY = (("0", ()), ("-100", (MISTAKE,)))
 
 
+def cut_off(bill: MadeBill) -> MadeBill:
+    """Leaves out everything from the tax summary on, as if the rest of the last page is cut off."""
+    nothing = ("", "")
+    without_notes = vary(bill, footnote="", notice=(), legal=())
+    without_sums = vary(without_notes, tax_summary="", rates=(), words="")
+    return vary(without_sums, gross=nothing, payable=nothing)
+
+
 def with_total(total: str) -> MadeBill:
     """Prints another total everywhere where it stands."""
     changed = change_cells(PLAIN, TOTAL, f"443|96|{total}")
@@ -127,6 +135,22 @@ def test_words_of_the_total(bill: MadeBill) -> None:
 def test_missing_line_leaves_the_summary(bill: MadeBill) -> None:
     answer = read_incomplete(vary(bill, words=""))
 
+    assert "total" not in list_fields(answer)
+
+
+@pytest.mark.parametrize("count", [12, ROUNDING_ROW])
+def test_missing_summary_is_reported(count: int) -> None:
+    rows = PLAIN.rows[:count]
+    bill = cut_off(vary(rows=rows, net=("", "")))
+
+    assert "totals." in read_messages(bill, "part_missing")
+
+
+@BOTH
+def test_part_of_the_summary_is_reported(bill: MadeBill) -> None:
+    answer = read_incomplete(cut_off(bill))
+
+    assert "totals." in find_messages(answer, "part_missing")
     assert "total" not in list_fields(answer)
 
 

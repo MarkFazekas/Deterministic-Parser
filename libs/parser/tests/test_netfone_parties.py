@@ -38,6 +38,21 @@ def test_words_about_the_state_as_a_bank(bill: MadeBill) -> None:
     assert list_warnings(put(bill, "seller", 2, line)) == [STATE]
 
 
+@BOTH
+@pytest.mark.parametrize("name", ["Pretend Bank7", "7Pretend Bank"])
+def test_digit_touches_the_name_of_the_bank(bill: MadeBill, name: str) -> None:
+    line = bill.seller[2].replace("Pretend Bank", name)
+    left = " ".join(list_leftovers(put(bill, "seller", 2, line)))
+
+    assert name in left
+
+
+@BOTH
+@pytest.mark.parametrize("method", ["Bank transfer7", "7Bank transfer"])
+def test_digit_touches_the_payment_method(bill: MadeBill, method: str) -> None:
+    assert method in list_leftovers(put(bill, "term_values", 4, method))
+
+
 def test_unknown_footnote() -> None:
     assert list_warnings(vary(footnote="*This is no invoice")) == [STATE]
 

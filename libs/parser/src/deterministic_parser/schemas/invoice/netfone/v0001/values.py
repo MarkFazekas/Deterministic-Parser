@@ -28,8 +28,8 @@ TAX_NUMBER = "[0-9]{8}-[0-9]-[0-9]{2}(?:/[A-Z]{2}[0-9]{8})?"
 BANK_ACCOUNT = "[0-9]{8}(?:-[0-9]{8}){1,2}"
 PHONE = "[+(]?[0-9](?:[ ()/-]{0,2}[0-9])+"
 EMAIL = r"[^\s@:,;]+@[^\s@:,;]+[.][^\s@:,;]+"
-# A colon, or a number of several digits.
-NO_NAME = ":|[0-9]{3}"
+# A colon, a number of several digits, or a digit that touches a letter and can come from something else.
+NO_NAME = r":|[0-9]{3}|[^\W\d_][0-9]|[0-9][^\W\d_]"
 WEBSITE = r"(?:https?://)?[^\s@:,;]+[.][^\s@:,;]+"
 
 
@@ -86,7 +86,7 @@ def parse_website(text: str) -> str | None:
 
 
 def parse_name(text: str) -> str | None:
-    """Understands words such as the name of a bank, in which no colon stands and no label is hidden."""
+    """Understands words such as the name of a bank, in which no label and no other number is hidden."""
     return text if re.search(NO_NAME, text) is None else None
 
 

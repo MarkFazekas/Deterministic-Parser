@@ -4,11 +4,12 @@ The amounts of the items and the subtotals are exact. The totals are not: the ne
 of each rate are rounded on their own. So two of them can add up to one unit more or less than the third one, which is a
 `rounding_difference` and never grows with the number of items.
 
-The net amount of calls follows the exact time of each call and not the printed duration, so their product proves nothing.
+The net amount of calls follows the exact time and not the printed duration, so their product is only near the amount.
 What proves such an item are its VAT, its gross amount and the subtotals.
 """
 
 from collections import defaultdict
+from decimal import Decimal
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.netfone.v0001.arithmetic import ItemNumbers, Sums, Totals, add
@@ -27,15 +28,16 @@ from deterministic_parser.schemas.sums import (
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
-    from decimal import Decimal
 
     type Named = tuple[str, Decimal]
 
 # Two rounded amounts together can be one unit off.
 IN_TOTALS = 2
 NAMES = ("net amounts", "VAT amounts", "gross amounts")
-# Each call is rounded, so the time can differ much for short calls, but not by this factor.
-MOST_TIMES = 2
+# The exact time of calls differs from the printed one by a second or two. More than both of these is no rounding.
+MOST_SECONDS = 6
+MOST_PART = Decimal("0.1")
+SECONDS = 60
 
 
 class Subtotal(NamedTuple):
@@ -73,11 +75,12 @@ def find_mistakes(numbers: Numbers) -> Iterator[Mismatch]:
 
 
 def find_doubtful_durations(items: Sequence[ItemNumbers]) -> Iterator[int]:
-    """Finds the items whose duration has another order of magnitude than the amount, by their places from 0 on."""
+    """Finds the items whose duration and unit price do not lead to the amount, by their places from 0 on."""
     for place, item in enumerate(items):
-        both = (abs(item.product), abs(item.sums.net))
-        is_far = max(both) > min(both) * MOST_TIMES
-        if item.quantity.is_duration and is_far:
+        gap = abs(item.product - item.sums.net)
+        is_long = gap * SECONDS > abs(item.unit_price) * MOST_SECONDS
+        is_large = gap > abs(item.sums.net) * MOST_PART
+        if item.quantity.is_duration and is_long and is_large:
             yield place
 
 
@@ -92,7 +95,7 @@ def _check_item(item: ItemNumbers, place: int) -> Iterator[Mismatch]:
     quantity = item.quantity.amount
     row = TaxedRow(quantity, item.unit_price, item.rate, *item.sums)
     if item.quantity.is_duration:
-        # The product of the printed duration proves nothing.
+        # The product of the printed duration is not exact.
         exact_vat = row.net * row.part
         yield from check_vat(row, place, AMOUNT_DECIMALS, [exact_vat])
     else:

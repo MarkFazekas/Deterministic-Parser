@@ -136,6 +136,25 @@ def test_long_description(bill: MadeBill) -> None:
     assert lines.replace("|", "\n") in descriptions
 
 
+@BOTH
+def test_long_description_that_just_fills_the_column(bill: MadeBill) -> None:
+    # The next word would need 0.3 points more than the column of the parser has, and that of the bill is narrower.
+    lines = "Swedish interpreter for tours of the old lamp shop small|harbour"
+    fields = read_fields(change_name(bill, 5, lines))
+
+    descriptions = [item["description"] for item in fields["items"]]
+    assert lines.replace("|", "\n") in descriptions
+
+
+@BOTH
+@pytest.mark.parametrize("group", [2, 8])
+def test_missing_group_at_a_page_break(bill: MadeBill, group: int) -> None:
+    rows = leave_out(bill, group)
+    broken = vary(rows, breaks=(group,))
+
+    assert "group_missing" in list_warnings(broken)
+
+
 def test_line_that_had_room_is_no_description() -> None:
     changed = change_name(PLAIN, 5, "Swedish interpreter|Danish calls")
 

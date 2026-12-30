@@ -86,7 +86,8 @@ def _warn_about_mistakes(claims: Claims, numbers: Numbers, body: Body) -> None:
     for place in find_doubtful_durations(numbers.items):
         printed = numbers.items[place].quantity.number
         message = (
-            f'The duration "{printed.text}" and the amount of item {place + 1} are far apart. The amount follows the '
-            "exact time of each call, so it can be right, but nothing proves the duration."
+            f'The duration "{printed.text}" times the unit price is far from the net amount of item {place + 1}. The '
+            "amount follows the exact time of the calls, but that explains only a small difference, so nothing proves "
+            "the duration and the unit price."
         )
         claims.document.warn("duration_doubtful", message, printed)
