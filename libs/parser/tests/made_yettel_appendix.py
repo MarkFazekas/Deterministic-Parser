@@ -4,7 +4,7 @@ from itertools import groupby
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
-from made_yettel_amounts import NOTHING, ZERO, Amounts, add_up, list_rates, parse_number, plain
+from made_yettel_amounts import NOTHING, Amounts, add_up, list_rates, parse_number, plain
 from made_yettel_pages import (
     CELL,
     CELL_LABEL,
@@ -205,7 +205,7 @@ def _write_sums(pages: Pages, phone: MadePhone) -> None:
     pages.label(TABLE, f"{phone.number} {behind}")
     pages.row(tuple(map(plain, phone.fees)), SUM_RIGHTS, CELL_LABEL)
     if any(phone.advance):
-        _write_sum(pages, "Advance left (20% VAT)", ZERO)
+        _write_sum(pages, "Advance left (20% VAT)", phone.left)
 
 
 def _write_sum(pages: Pages, label: str, amounts: Amounts) -> None:

@@ -9,13 +9,15 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.yettel.v0001.records import Amounts, add_up
 from deterministic_parser.schemas.invoice.yettel.v0001.values import DECIMALS
+from deterministic_parser.schemas.invoice.yettel.v0001.vat import CENT, PERCENT, ZERO, add_by_tax, add_vats, get_vat
 from deterministic_parser.schemas.sums import MISTAKE, ROUNDING, Mismatch, compare, describe_mismatch
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator, Mapping, Sequence
+    from collections.abc import Iterable, Iterator, Sequence
 
     from deterministic_parser.schema import Document
     from deterministic_parser.schemas.invoice.yettel.v0001.records import (
+        Advance,
         Balance,
         Bill,
         ItemRecord,
@@ -27,10 +29,7 @@ if TYPE_CHECKING:
 
 # As in `Amounts`.
 KINDS = ("net amount", "VAT", "gross amount")
-ZERO = Decimal(0)
-CENT = Decimal("0.01")
 WHOLE = Decimal(1)
-PERCENT = Decimal(100)
 # In halves of the last decimal, as `describe_mismatch` counts: one cent, whatever the item costs.
 ONE_CENT = 2
 
@@ -48,13 +47,15 @@ def check_phone(document: Document, phone: Phone) -> None:
         for mismatch in _check_item(item, number):
             document.warn(mismatch.code, mismatch.message, item.line)
     _warn(document, _check_sums(phone), phone.page)
+    for advance in phone.advances:
+        _warn(document, _check_advance(phone.number, advance), phone.page)
 
 
 def check_rates(document: Document, rates: Sequence[RateRecord], phones: Sequence[Phone]) -> None:
     """Checks the VAT summary against the items."""
     page = rates[-1].line.page
     for rate in rates:
-        _warn(document, _check_rate(rate), rate.line.page)
+        _warn(document, _check_rate(rate, phones), rate.line.page)
     _warn(document, _check_bases(rates, phones), page)
     total = ("The VAT of all rates adds up to", sum((record.vat for record in rates), ZERO))
     vat_of_phones = add_up([phone.telecom for phone in phones]).vat
@@ -91,15 +92,18 @@ def check_balance(document: Document, balance: Balance, bill: Bill) -> None:
     _warn(document, mismatches, balance.page)
 
 
-def _check_rate(rate: RateRecord) -> Iterator[Mismatch]:
-    exact = _get_vat(rate.net, rate.tax)
+def _check_rate(rate: RateRecord, phones: Sequence[Phone]) -> Iterator[Mismatch]:
+    """Compares the VAT with that of the base, or with the sum of those of the phone numbers, each rounded."""
+    if rate.vat == add_vats(rate.tax, phones):
+        return
+    exact = get_vat(rate.net, rate.tax)
     vat = (f"The VAT of {_name(rate.tax)} is", exact)
-    return compare(vat, ("the VAT summary has", rate.vat), DECIMALS)
+    yield from compare(vat, ("the VAT summary has", rate.vat), DECIMALS)
 
 
 def _check_bases(rates: Sequence[RateRecord], phones: Sequence[Phone]) -> Iterator[Mismatch]:
     """Compares the VAT bases with the items. A rate without a row has none, and a second row is one too many."""
-    bases = _add_by_tax([item for phone in phones for item in phone.items])
+    bases = add_by_tax([item for phone in phones for item in phone.items])
     printed = [(rate.tax, rate.net) for rate in rates]
     taxes = {tax for tax, _ in printed}
     absent = [(tax, ZERO) for tax in bases if tax not in taxes]
@@ -112,7 +116,10 @@ def _check_item(item: ItemRecord, number: int) -> Iterator[Mismatch]:
     """Compares an item with what the program calculates: it cuts off the gross amount, and then the VAT in it."""
     with_vat = PERCENT + item.tax.rate
     amounts = item.amounts
-    gross = _cut(item.quantity * item.unit_price * with_vat / PERCENT)
+    quantity = item.quantity
+    # The division is the last step, because the cut makes a cent of the smallest loss before it.
+    divisor = PERCENT * (quantity.month_days or 1)
+    gross = _cut(quantity.number * item.unit_price * with_vat / divisor)
     vat = _cut(amounts.gross * item.tax.rate / with_vat)
     product = (f"The unit price of item {number} times its quantity is with the VAT", gross)
     part = (f"The VAT in the gross amount of item {number} is", vat)
@@ -135,14 +142,21 @@ def _check_sums(phone: Phone) -> Iterator[Mismatch]:
     yield from _compare_all(Words(f"The {{}} of all rows of {number} adds up to", "their total is"), fees, phone.fees)
 
 
+def _check_advance(number: str, advance: Advance) -> Iterator[Mismatch]:
+    name = f"the advance left of {number}"
+    vat = (f"The VAT of {name} is", get_vat(advance.amounts.net, advance.tax))
+    yield from _compare_nearly(vat, ("that in its row is", advance.amounts.vat))
+    yield from _check_gross(name, advance.amounts)
+
+
 def _check_vat(phone: Phone) -> Iterator[Mismatch]:
     """Compares the VAT of the items, each cut off, with that of the telecom services, which is rounded once.
 
     The net amounts of the items prove the second one. Then a difference of more than a cent is only reported.
     """
     items, telecom = phone.items_total.vat, phone.telecom.vat
-    bases = _add_by_tax(phone.items)
-    exact = map(_get_vat, bases.values(), bases, strict=True)
+    bases = add_by_tax(phone.items)
+    exact = map(get_vat, bases.values(), bases, strict=True)
     is_proven = telecom == sum(exact, ZERO)
     limit = CENT if is_proven else ZERO
     if abs(items - telecom) <= limit:
@@ -177,21 +191,8 @@ def _compare_nearly(first: Named, second: Named) -> Iterator[Mismatch]:
         yield describe_mismatch(first, second, DECIMALS, ONE_CENT)
 
 
-def _add_by_tax(items: Sequence[ItemRecord]) -> Mapping[TaxGroup, Decimal]:
-    """Adds up the net amounts of the items with the same rate and classification."""
-    bases: dict[TaxGroup, Decimal] = {}
-    for item in items:
-        before = bases.get(item.tax, ZERO)
-        bases[item.tax] = before + item.amounts.net
-    return bases
-
-
 def _name(tax: TaxGroup) -> str:
     return f"{tax.rate}% {tax.classification}"
-
-
-def _get_vat(net: Decimal, tax: TaxGroup) -> Decimal:
-    return (net * tax.rate / PERCENT).quantize(CENT, ROUND_HALF_UP)
 
 
 def _cut(amount: Decimal) -> Decimal:

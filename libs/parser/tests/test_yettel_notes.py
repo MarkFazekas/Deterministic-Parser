@@ -72,7 +72,7 @@ def test_known_labels_with_misnamed_letters() -> None:
 
 @pytest.mark.parametrize("letter", ["\u00f5", "\u00fb", "\u00d5", "\u00db"])
 def test_misnamed_letters_in_data(letter: str) -> None:
-    """Nothing in the file tells which letter is meant, so the text stays as it is, with one warning."""
+    """The file names these letters wrongly, so the text stays as it is there, with one warning."""
     name = f"Lamp{letter} Placeholder"
     bill = edit(with_one_item(PLAIN, name=f"H{letter}rn"), "Sample Placeholder", name)
 
@@ -111,10 +111,17 @@ def test_state_in_notes(text: str) -> None:
     assert list_warnings(bill) == ["unknown_message"]
 
 
+def test_direct_debit_of_another_customer() -> None:
+    """The billing ID is a part of the number."""
+    bill = vary(PLAIN, notes=(PLAIN.notes[0], "Your ID for direct debit: 0900073200"))
+
+    assert list_warnings(bill) == ["contradictory_number"]
+
+
 def test_notes_without_tax_number() -> None:
     bill = vary(PLAIN, notes=PLAIN.notes[1:])
 
-    assert read_fields(bill)["direct_debit_id"] == "0900731731"
+    assert read_fields(bill)["direct_debit_id"] == "0900073100"
     assert list_warnings(bill) == ["part_missing"]
 
 

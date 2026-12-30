@@ -41,6 +41,60 @@ def test_another_payer_with_a_name_on_two_lines() -> None:
     assert set(LONG) <= set(leftovers)
 
 
+@BOTH
+def test_payer_with_a_street_on_two_lines(bill: MadeBill) -> None:
+    """The name of the customer shows where the address starts."""
+    name, *address = bill.payer
+    address.insert(-1, "behind the old harbour")
+    payer = (name, *address)
+    fields = read_fields(vary(bill, payer=payer))
+
+    assert fields["payer_name"] == "Sample Placeholder"
+    assert fields["payer_address"] == "\n".join(payer[1:])
+
+
+@pytest.mark.parametrize("street", [("1205 Harbour Avenue",), ("1205 Harbour Avenue", "Back door")])
+@BOTH
+def test_street_that_starts_like_a_town(bill: MadeBill, street: tuple[str, ...]) -> None:
+    buyer = (*bill.buyer[:2], *street)
+    printed = vary(bill, buyer=buyer)
+    fields = read_fields(printed)
+
+    assert fields["buyer_name"] == "Sample Placeholder"
+    assert fields["buyer_address"] == "\n".join(buyer[1:])
+
+
+def test_two_towns_of_another_payer() -> None:
+    """Nothing tells which of the two lines is the town."""
+    buyer = (*PLAIN.buyer[:2], "1205 Harbour Avenue", "Back door")
+    payer = ("Lamp Placeholder", "Pretend Hills", "7 Invented Road", "00731")
+
+    leftovers = list_leftovers(vary(PLAIN, buyer=buyer, payer=payer))
+
+    assert set(buyer) <= set(leftovers)
+
+
+@BOTH
+def test_seller_with_an_address_on_two_lines(bill: MadeBill) -> None:
+    address = ("00073 Pretend Harbour,", "7 Invented Quay")
+    name, _, *others = bill.seller
+    seller = (name, *address, *others)
+    fields = read_fields(vary(bill, seller=seller))
+
+    assert fields["seller_name"] == "Lantern Signals Test Ltd."
+    assert fields["seller_address"] == "\n".join(address)
+    assert fields["seller_phone"] == "0073"
+
+
+def test_seller_with_a_name_on_two_lines() -> None:
+    name = ("Lantern Signals", "Test Ltd.")
+    seller = (*name, *PLAIN.seller[1:])
+    fields = read_fields(vary(PLAIN, seller=seller))
+
+    assert fields["seller_name"] == "\n".join(name)
+    assert fields["seller_address"] == PLAIN.seller[1]
+
+
 @pytest.mark.parametrize(
     "lines",
     [

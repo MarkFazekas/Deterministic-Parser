@@ -186,16 +186,23 @@ def _list_days(term: Term | None) -> list[str]:
 
 
 def _read_term(claims: Claims, name: str, text: Text) -> None:
-    fields = claims.document.data
     if name == "period":
         _read_period(claims, text)
     elif name == "payment_method":
         _read_method(claims, text)
     elif name.endswith("_date"):
         _read_day(claims, name, text)
-    elif fields.read(name, text, convert=parse_code):
+    else:
+        _read_code(claims, name, text)
+
+
+def _read_code(claims: Claims, name: str, text: Text) -> None:
+    code = claims.document.data.read(name, text, convert=parse_code)
+    if code:
         role = name.replace("_", " ")
         warn_about_form(claims.document, text, f"the {role}", USUAL_CODE)
+    if name == "billing_id":
+        claims.billing_id = code
 
 
 def _read_day(claims: Claims, name: str, text: Text) -> None:
@@ -209,8 +216,11 @@ def _read_period(claims: Claims, text: Text) -> None:
     if start is None or end is None:
         return
     if claims.repeat(text.leave_out(start).leave_out(end), "-"):
-        claims.document.data.read("period_start", start, convert=parse_date)
-        claims.document.data.read("period_end", end, convert=parse_date)
+        first = claims.document.data.read("period_start", start, convert=parse_date)
+        last = claims.document.data.read("period_end", end, convert=parse_date)
+        # Another check warns if it ends before it starts, which then says nothing about the items.
+        if first and last and first <= last:
+            claims.period = (first, last)
 
 
 def _read_method(claims: Claims, text: Text) -> None:

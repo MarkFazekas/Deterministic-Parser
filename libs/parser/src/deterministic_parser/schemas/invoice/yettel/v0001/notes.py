@@ -92,6 +92,14 @@ def _read_tax_number(claims: Claims, line: Text) -> bool:
     return True
 
 
+def _check_direct_debit(claims: Claims, number: Text) -> None:
+    """Warns if the ID for direct debit is not that of the customer, whose billing ID is a part of it."""
+    billing_id = claims.billing_id
+    if billing_id and billing_id not in number.text:
+        message = f'The billing ID "{billing_id}" is not in the ID for direct debit "{number.text}".'
+        claims.document.warn("contradictory_number", message, number)
+
+
 def _read_notes(claims: Claims, notes: Sequence[Text]) -> None:
     """Reads the notes, the first of which can start with the ID for direct debit."""
     first, *others = notes
@@ -102,6 +110,7 @@ def _read_notes(claims: Claims, notes: Sequence[Text]) -> None:
         first = first.leave_out(label)
         if number:
             fields.derive("direct_debit_id", number.text)
+            _check_direct_debit(claims, number)
     # A label can be the whole line.
     printed = filter(None, (first, *others))
     if claims.texts.is_prose(*printed):

@@ -5,6 +5,7 @@ The amounts of an item are cut off, and the VAT of a sum is rounded.
 
 from collections import defaultdict
 from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal
+from itertools import chain
 from typing import TYPE_CHECKING, NamedTuple
 
 if TYPE_CHECKING:
@@ -45,11 +46,12 @@ class MadeItem(NamedTuple):
     def amounts(self) -> Amounts:
         """The three amounts, of which the gross one is calculated first."""
         days, _, month = self.quantity.partition("/")
-        quantity = parse_number(days) / Decimal(month or 1)
         rate = Decimal(self.rate)
         with_vat = PERCENT + rate
-        price = quantity * parse_number(self.price)
-        gross = (price * with_vat / PERCENT).quantize(CENT, ROUND_DOWN)
+        price = parse_number(days) * parse_number(self.price)
+        # The division is the last step, because the cut makes a cent of the smallest loss before it.
+        divisor = PERCENT * Decimal(month or 1)
+        gross = (price * with_vat / divisor).quantize(CENT, ROUND_DOWN)
         vat = (gross * rate / with_vat).quantize(CENT, ROUND_DOWN)
         return Amounts(gross - vat, vat, gross)
 
@@ -67,6 +69,8 @@ class MadePhone(NamedTuple):
     number: str
     groups: tuple[MadeGroup, ...]
     advance: Amounts = ZERO
+    # What is left of it.
+    left: Amounts = ZERO
 
     @property
     def items(self) -> list[MadeItem]:
@@ -113,11 +117,24 @@ def add_up(amounts: Iterable[Amounts]) -> Amounts:
 
 
 def list_rates(phones: Iterable[MadePhone]) -> list[MadeRate]:
-    """Adds up the net amounts for each rate and classification, and rounds the VAT of each sum."""
+    """Adds up the net amounts for each rate and classification. The VAT is rounded once for each phone number."""
+    sums: dict[tuple[str, str], MadeRate] = {}
+    for rate in chain.from_iterable(map(_list_rates_of, phones)):
+        key = (rate.rate, rate.code)
+        before = sums.get(key)
+        sums[key] = _join_rates(before, rate) if before else rate
+    return list(sums.values())
+
+
+def _join_rates(first: MadeRate, second: MadeRate) -> MadeRate:
+    net = first.net + second.net
+    return first._replace(net=net, vat=first.vat + second.vat)
+
+
+def _list_rates_of(phone: MadePhone) -> list[MadeRate]:
     nets: defaultdict[tuple[str, str], Decimal] = defaultdict(Decimal)
-    for phone in phones:
-        for item in phone.items:
-            nets[item.rate, item.code] += item.amounts.net
+    for item in phone.items:
+        nets[item.rate, item.code] += item.amounts.net
     return [_make_rate(*key, net) for key, net in nets.items()]
 
 
@@ -136,7 +153,7 @@ def grouped(amount: Decimal) -> str:
     return f"{amount:,.2f}".replace(",", " ").replace(".", ",")
 
 
-SIGNAL = MadeItem(("Lantern signal for a small", "harbour 25 GB"), "07/28", "day", "8130,00")
+SIGNAL = MadeItem(("Lantern signal for a small", "harbour 25 GB"), "07/28", "day", "8130,00", period="02.05. - 02.11.")
 FOG_HORN = MadeItem(("Fog horn",), "1", "month", "615,75")
 TIDE_CHART = MadeItem(("Tide chart",), "2,00", "pcs", "95,85", "8", "CPA 00.41.25", "14")
 PHONES = (

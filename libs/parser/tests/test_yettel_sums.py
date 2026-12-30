@@ -1,16 +1,18 @@
 """Tests of Invoice / Yettel: the amounts and the VAT summary."""
 
+from decimal import Decimal
 from itertools import chain, product, repeat
 from typing import TYPE_CHECKING
 
 import pytest
-from made_yettel_amounts import TIDE_CHART
+from made_yettel_amounts import FOG_HORN, SIGNAL, TIDE_CHART, Amounts, MadeGroup, MadePhone
 from yettel import (
     BOTH,
     PLAIN,
     edit,
     find_messages,
     is_silent,
+    list_items,
     list_leftovers,
     list_warnings,
     read_complete,
@@ -119,6 +121,60 @@ def test_repeated_amount_that_differs(bill: MadeBill, old: str, new: str, place:
 @BOTH
 def test_amount_that_does_not_fit(bill: MadeBill, old: str, new: str, code: str) -> None:
     assert code in list_warnings(edit(bill, old, new, 0))
+
+
+def test_vat_rounded_for_each_phone_number() -> None:
+    """Each number has 0.004 less than its VAT, so the VAT of the whole base is 0.01 more than the sum."""
+    item = FOG_HORN._replace(price="0,52")
+    numbers = ("00-000-0731", "00-000-0732", "00-000-0733")
+    groups = (MadeGroup("Every month", (item,)),)
+    phones = [MadePhone(number, groups) for number in numbers]
+    bill = vary(PLAIN, phones=tuple(phones))
+    rate = read_fields(bill)["vat_rates"][0]
+
+    assert (rate["net"], rate["vat"]) == ("1.56", "0.30")
+    assert not list_warnings(bill)
+    wrong = edit(bill, "0,30", "0,32", 3)
+    assert set(list_warnings(wrong)) == {MISTAKE}
+
+
+def test_part_of_a_month_with_endless_decimals() -> None:
+    """The gross price is exactly 789.90, and the cut must not make 789.89 of it."""
+    item = SIGNAL._replace(quantity="08/28", price="2633,00", rate="5", period="02.04. - 02.11.")
+    bill = with_items(PLAIN, item)
+
+    assert list_items(bill)[0]["gross"] == "789.90"
+    assert not list_warnings(bill)
+
+
+ADVANCE = Amounts(Decimal("-700.00"), Decimal("-140.00"), Decimal("-840.00"))
+LEFT = Amounts(Decimal("73.15"), Decimal("14.63"), Decimal("87.78"))
+PHONE = PLAIN.phones[0]._replace(advance=ADVANCE, left=LEFT)
+WITH_ADVANCE = vary(PLAIN, phones=(PHONE,))
+
+
+def test_advance_that_is_left() -> None:
+    advance = read_fields(WITH_ADVANCE)["phone_numbers"][0]["advance_left"]
+
+    assert advance == [{"description": "Advance left (20% VAT)", "net": "73.15", "vat": "14.63", "gross": "87.78"}]
+    assert not list_warnings(WITH_ADVANCE)
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "codes"),
+    [
+        ("73,15", "74,15", {MISTAKE}),
+        ("14,63", "15,63", {MISTAKE}),
+        ("87,78", "88,78", {MISTAKE}),
+        ("Advance left (20% VAT)", "Advance left (8% VAT)", {MISTAKE}),
+    ],
+)
+def test_advance_that_does_not_fit(old: str, new: str, codes: set[str]) -> None:
+    assert set(list_warnings(edit(WITH_ADVANCE, old, new))) == codes
+
+
+def test_advance_without_a_rate() -> None:
+    assert read_incomplete(edit(WITH_ADVANCE, "Advance left (20% VAT)", "Advance left (VAT)")).failure
 
 
 @pytest.mark.parametrize("quantity", ["2", "100", "1000"])

@@ -42,6 +42,9 @@ class Claims:
         self.is_foreign = document.is_foreign(printed)
         # It is read before the settlement, whose payments cannot be later.
         self.issue_date: date | None = None
+        self.billing_id: str | None = None
+        # The first and the last day of the invoice, in which those of the items are.
+        self.period: tuple[date, date] | None = None
         self._symbol = symbol
         self._roles: dict[str, str] = {}
 

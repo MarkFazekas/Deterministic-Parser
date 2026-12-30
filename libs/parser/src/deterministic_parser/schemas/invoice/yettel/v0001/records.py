@@ -24,12 +24,26 @@ class TaxGroup(NamedTuple):
     classification: str
 
 
+class Quantity(NamedTuple):
+    """How many units there are. If the price is that of a month, they are days of it."""
+
+    number: Decimal
+    month_days: int | None = None
+
+
 class ItemRecord(NamedTuple):
-    """An item. The quantity is a part of a month if the price is that of a month."""
+    """An item."""
 
     line: Text
-    quantity: Decimal
+    quantity: Quantity
     unit_price: Decimal
+    tax: TaxGroup
+    amounts: Amounts
+
+
+class Advance(NamedTuple):
+    """What is left of an advance. It has no classification."""
+
     tax: TaxGroup
     amounts: Amounts
 
@@ -46,6 +60,7 @@ class Phone(NamedTuple):
     telecom: Amounts
     changes: Sequence[Amounts]
     fees: Amounts
+    advances: Sequence[Advance]
 
 
 class RateRecord(NamedTuple):

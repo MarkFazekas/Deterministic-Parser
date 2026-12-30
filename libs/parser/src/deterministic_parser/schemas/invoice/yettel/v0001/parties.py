@@ -3,6 +3,12 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.yettel.v0001 import labels
+from deterministic_parser.schemas.invoice.yettel.v0001.party_lines import (
+    get_postal_code,
+    split_buyer,
+    split_payer,
+    split_seller,
+)
 from deterministic_parser.schemas.invoice.yettel.v0001.places import (
     LEFT,
     RIGHT_PART,
@@ -14,10 +20,11 @@ from deterministic_parser.schemas.invoice.yettel.v0001.places import (
 from deterministic_parser.schemas.unusual_numbers import warn_about_form
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Sequence
+    from collections.abc import Iterable, Iterator, Sequence
 
     from deterministic_parser.schema import Label, Text
     from deterministic_parser.schemas.invoice.yettel.v0001.claims import Claims
+    from deterministic_parser.schemas.invoice.yettel.v0001.party_lines import Party, Seller
 
 PAYER_LEFT = 374.1
 PAYER_SIZE = 10
@@ -26,13 +33,6 @@ TAX_FORM = "[0-9]{8}-[0-9]-[0-9]{2}"
 BANK_FORM = "^(?:[A-Z]{2}[0-9]{2} ?)?[0-9]{8}(?:-[0-9]{8}){1,2}$"
 TAX_NUMBER = "^(?=.*[0-9])[0-9A-Z]+(?:-[0-9A-Z]+)*$"
 PHONE = "^[+]?[0-9]+(?:[ /-][0-9]+)*$"
-POSTAL_CODE = "^[0-9]{4,5}"
-TOWN = rf"{POSTAL_CODE}\s[^\W\d]"
-# The town of the customer with its postal code, and the street, which can take two lines.
-TOWN_AND_STREET = (2, 3)
-# The street, the town and the postal code of the payer.
-LAST_LINE = f"{POSTAL_CODE}$"
-ADDRESS_LINES = 3
 
 
 class Block(NamedTuple):
@@ -52,14 +52,6 @@ BUYER_LABEL = Block(LEFT, (104, 115))
 BUYER = Block(LEFT, (115.5, 186))
 OTHER_BUYER_LABEL = Block(RIGHT_PART, (104, 115))
 OTHER_BUYER = Block(RIGHT_PART, (115.5, 165))
-SELLER_LINES = 5
-
-
-class Party(NamedTuple):
-    """The lines of a name and those of an address."""
-
-    name: Sequence[Text]
-    address: Sequence[Text]
 
 
 def find_lines(page: Text, block: Block) -> tuple[Text, ...]:
@@ -76,9 +68,10 @@ def find_lines(page: Text, block: Block) -> tuple[Text, ...]:
 def list_party_labels(page: Text) -> Iterable[Text]:
     """Lists the labels of the parties, which tell the language."""
     yield from (*find_lines(page, PAYER_LABEL), *find_lines(page, BUYER_LABEL))
-    seller = find_lines(page, SELLER)
-    if len(seller) == SELLER_LINES:
-        yield from seller[2:4]
+    seller = split_seller(find_lines(page, SELLER))
+    if seller:
+        # The label in the last one stands behind a website.
+        yield from seller.labelled[:-1]
 
 
 def get_seller(page: Text) -> str:
@@ -89,19 +82,32 @@ def get_seller(page: Text) -> str:
 def read_parties(claims: Claims) -> list[str]:
     """Reads all three, and returns those without a text."""
     page = claims.document.pages[0]
-    has_payer = _claim_label(claims, find_lines(page, PAYER_LABEL), labels.PAYER)
-    has_buyer = _claim_label(claims, find_lines(page, BUYER_LABEL), labels.BUYER)
     seller = find_lines(page, SELLER)
-    if len(seller) == SELLER_LINES:
-        _read_seller(claims, seller)
-    buyer = _split_buyer(find_lines(page, BUYER)) if has_buyer else None
-    if buyer:
-        _read_party(claims, "buyer", buyer)
-    payer = _split_payer(find_lines(page, PAYER), buyer) if has_payer else None
-    if payer:
-        _read_party(claims, "payer", payer)
-    parties = {"seller": seller, "payer": payer, "buyer": buyer}
-    return [role for role, party in parties.items() if not party]
+    parts = split_seller(seller)
+    if parts:
+        _read_seller(claims, parts)
+    payer = _take_labelled(claims, PAYER_LABEL, PAYER, labels.PAYER)
+    buyer = _take_labelled(claims, BUYER_LABEL, BUYER, labels.BUYER)
+    missing = [] if seller else ["seller"]
+    return [*missing, *_read_customers(claims, payer, buyer)]
+
+
+def _read_customers(claims: Claims, payer: Sequence[Text], buyer: Sequence[Text]) -> Iterator[str]:
+    """Reads the payer and the buyer, each of which helps to split the other one, and lists what is missing."""
+    split = split_buyer(buyer, get_postal_code(payer))
+    parties = {"payer": split_payer(payer, split), "buyer": split}
+    for role, party in parties.items():
+        if party:
+            _read_party(claims, role, party)
+        else:
+            yield role
+
+
+def _take_labelled(claims: Claims, label: Block, block: Block, pair: labels.Pair) -> Sequence[Text]:
+    """Returns the lines of a party if its label stands above them."""
+    page = claims.document.pages[0]
+    has_label = _claim_label(claims, find_lines(page, label), pair)
+    return find_lines(page, block) if has_label else ()
 
 
 def repeat_parties(claims: Claims, first: Text, page: Text) -> None:
@@ -126,32 +132,6 @@ def _claim_label(claims: Claims, lines: Sequence[Text], pair: labels.Pair) -> bo
     return claims.pair(lines[0], pair)
 
 
-def _split_buyer(lines: Sequence[Text]) -> Party | None:
-    """Finds the line with the postal code and the town, below the name and above the street."""
-    towns = [line for line in lines if line.search(TOWN)]
-    if len(towns) != 1:
-        return None
-    town = lines.index(towns[0])
-    party = Party(lines[:town], lines[town:])
-    if not party.name:
-        return None
-    return party if len(party.address) in TOWN_AND_STREET else None
-
-
-def _split_payer(lines: Sequence[Text], buyer: Party | None) -> Party | None:
-    """Splits the lines at the end of the name, which is one line, or that of the customer."""
-    end = len(lines) - ADDRESS_LINES
-    if end < 1:
-        return None
-    if lines[-1].search(LAST_LINE) is None:
-        return None
-    party = Party(lines[:end], lines[end:])
-    if len(party.name) == 1:
-        return party
-    buyer_name = _join(buyer.name) if buyer else None
-    return party if _join(party.name) == buyer_name else None
-
-
 def _join(lines: Iterable[Text]) -> str:
     return " ".join(line.text for line in lines)
 
@@ -161,11 +141,10 @@ def _read_party(claims: Claims, role: str, party: Party) -> None:
     claims.texts.party(f"{role}_address", party.address)
 
 
-def _read_seller(claims: Claims, lines: Sequence[Text]) -> None:
+def _read_seller(claims: Claims, seller: Seller) -> None:
     fields = claims.document.data
-    tax, bank, contact = lines[2:]
-    claims.texts.party("seller_name", lines[:1])
-    claims.texts.party("seller_address", lines[1:2])
+    tax, bank, contact = seller.labelled
+    _read_party(claims, "seller", seller.party)
     tax_number = _read_labelled(claims, tax, labels.SELLER_TAX_NUMBER, TAX_NUMBER)
     if tax_number and fields.read("seller_tax_number", tax_number):
         warn_about_form(claims.document, tax_number, "a tax number", TAX_FORM)

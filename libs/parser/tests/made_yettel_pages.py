@@ -89,7 +89,7 @@ class MadeBill:
     symbol: str = "Ft"
     notes: Lines = (
         "Your tax number: 00000619-0-00",
-        "Your ID for direct debit: 0900731731. All lanterns of this document are invented,",
+        "Your ID for direct debit: 0900073100. All lanterns of this document are invented,",
         "and nobody has to light one.",
     )
     qr_code: Lines = ()

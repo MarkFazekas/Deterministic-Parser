@@ -28,7 +28,7 @@ def test_items() -> None:
     assert signal == {
         "name": "Lantern signal for a small\nharbour 25 GB",
         "classification": "CPA 00.41.10",
-        "period": "02.01. - 02.28.",
+        "period": "02.05. - 02.11.",
         "quantity": "7",
         "month_days": 28,
         "unit": "day",
@@ -56,6 +56,7 @@ def test_table_without_groups() -> None:
     printed = read_fields(bill)["phone_numbers"][0]
     assert "name" not in printed["groups"][0]
     assert list_items(bill)[0]["name"] == "Fog horn"
+    assert list_warnings(bill) == ["group_missing"]
 
 
 @pytest.mark.parametrize("lines", range(1, 6))
@@ -173,6 +174,21 @@ def test_growing_amounts(bill: MadeBill, price: str) -> None:
     item = list_items(with_one_item(bill, price=price, quantity="1"))[0]
 
     assert item["unit_price"] == price.replace(",", ".")
+
+
+@BOTH
+def test_unit_of_two_words(bill: MadeBill) -> None:
+    item = FOG_HORN._replace(unit="data unit")
+    printed = with_items(bill, item)
+
+    assert list_items(printed)[0]["unit"] == "data unit"
+    assert not list_warnings(printed)
+
+
+def test_state_in_a_unit() -> None:
+    item = FOG_HORN._replace(unit="not paid")
+
+    assert list_warnings(with_items(PLAIN, item)) == ["unknown_message"]
 
 
 @pytest.mark.parametrize("quantity", ["1000,00", "731,73", "98765,43"])

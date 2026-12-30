@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.invoice.yettel.v0001 import labels
 from deterministic_parser.schemas.invoice.yettel.v0001.claims import unexpected
+from deterministic_parser.schemas.invoice.yettel.v0001.periods import check_period
 from deterministic_parser.schemas.invoice.yettel.v0001.places import (
     SMALL,
     TABLE,
@@ -18,7 +19,7 @@ from deterministic_parser.schemas.invoice.yettel.v0001.places import (
     split_row,
     starts_at,
 )
-from deterministic_parser.schemas.invoice.yettel.v0001.records import Amounts, ItemRecord, TaxGroup
+from deterministic_parser.schemas.invoice.yettel.v0001.records import Amounts, ItemRecord, Quantity, TaxGroup
 from deterministic_parser.schemas.invoice.yettel.v0001.rows import make_header, missing, read_all
 from deterministic_parser.schemas.invoice.yettel.v0001.values import (
     CLASSIFICATION,
@@ -132,8 +133,10 @@ class ItemTable:
             raise unexpected(line)
         self._is_open = True
         self._classification = line
-        # A table can start without the name of a group.
-        self._group = self._group or self._phone.add_row("groups")
+        if self._group is None:
+            self._group = self._phone.add_row("groups")
+            message = f'No group stands above "{line.text}", although every item has one.'
+            self._claims.document.warn("group_missing", message, line)
 
     def _read_no_fees(self, line: Text) -> None:
         """Claims the sentence below a group without items."""
@@ -194,7 +197,7 @@ def _is_name(line: Text) -> bool:
 def _read_numbers(claims: Claims, item: Fields, cells: Cells, line: Text, classification: str) -> ItemRecord:
     """Reads all columns but the name."""
     _read_texts(item, cells)
-    claims.texts.note_letters(cells["unit"])
+    claims.texts.unit(cells["unit"])
     quantity = _read_quantity(item, cells["quantity"])
     price = item.read("unit_price", cells["unit_price"], convert=parse_unit_price)
     rate = item.read("vat_rate", cells["vat_rate"], convert=parse_rate)
@@ -202,6 +205,7 @@ def _read_numbers(claims: Claims, item: Fields, cells: Cells, line: Text, classi
         raise missing(cells.values())
     if not price:
         warn_about_quantity(claims.document, cells["quantity"])
+    check_period(claims, cells["period"], quantity.number if quantity.month_days else None)
     amounts = read_all(item, cells, "{}", parse_amount)
     return ItemRecord(line, quantity, price, TaxGroup(rate, classification), amounts)
 
@@ -216,12 +220,13 @@ def _read_texts(item: Fields, cells: Cells) -> None:
         raise missing(cells.values())
 
 
-def _read_quantity(item: Fields, cell: Text) -> Decimal | None:
-    """Reads a quantity, or the days of a month such as "12/31", and returns by what the price is multiplied."""
+def _read_quantity(item: Fields, cell: Text) -> Quantity | None:
+    """Reads a quantity, or the days of a month such as "12/31"."""
     month = cell.search("(?<=^[0-9]{2})/[0-9]{2}$") if cell else None
     if month is None:
-        return item.read("quantity", cell, convert=parse_quantity)
+        number = item.read("quantity", cell, convert=parse_quantity)
+        return None if number is None else Quantity(number)
     days = item.read("quantity", cell.leave_out(month), convert=Decimal)
     length = item.read("month_days", month, convert=parse_month)
     is_part = days and length and days <= length
-    return days / length if days and length and is_part else None
+    return Quantity(days, length) if days and is_part else None

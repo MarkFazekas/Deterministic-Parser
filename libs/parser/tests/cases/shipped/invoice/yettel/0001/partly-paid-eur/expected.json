@@ -122,5 +122,13 @@
       "name": "page_numbers",
       "text": "1/2\n2/2"
     }
+  ],
+  "warnings": [
+    {
+      "code": "group_missing",
+      "message": "No group stands above \"CPA 00.14.20\", although every item has one.",
+      "page": 2,
+      "text": "CPA 00.14.20"
+    }
   ]
 }

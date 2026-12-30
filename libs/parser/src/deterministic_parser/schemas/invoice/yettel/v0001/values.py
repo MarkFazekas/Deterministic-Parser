@@ -33,7 +33,7 @@ SOME_YEAR = 2000
 CODE = r"(?=.*[0-9])[^\W_]+(?:[-/][^\W_]+)*"
 PHONE_NUMBER = "[0-9]+(?:-[0-9]+)*"
 CLASSIFICATION = r"[^\W\d_]+ [0-9]+(?:[.][0-9]+)*"
-UNIT = r"[^\W\d_]+"
+UNIT = r"[^\W\d_]+(?: [^\W\d_]+)?"
 METHOD = r"[^\W\d_][^\d:]*"
 
 
@@ -125,7 +125,7 @@ def parse_classification(text: str) -> str | None:
 
 
 def parse_unit(text: str) -> str | None:
-    """Understands a unit, which is a single word."""
+    """Understands a unit, which is one word or two."""
     return text if re.fullmatch(UNIT, text) else None
 
 

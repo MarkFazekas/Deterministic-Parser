@@ -16,12 +16,19 @@ from deterministic_parser.schemas.invoice.yettel.v0001.places import (
     make_columns,
     starts_at,
 )
-from deterministic_parser.schemas.invoice.yettel.v0001.records import Phone
+from deterministic_parser.schemas.invoice.yettel.v0001.records import Advance, Phone, TaxGroup
 from deterministic_parser.schemas.invoice.yettel.v0001.rows import make_header, missing, read_all
-from deterministic_parser.schemas.invoice.yettel.v0001.values import PHONE_NUMBER, parse_amount, parse_phone_number
+from deterministic_parser.schemas.invoice.yettel.v0001.values import (
+    PHONE_NUMBER,
+    RATE,
+    parse_amount,
+    parse_phone_number,
+    parse_rate,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
+    from decimal import Decimal
 
     from deterministic_parser.schema import Fields, Label, Text
     from deterministic_parser.schemas.invoice.yettel.v0001.records import Amounts
@@ -88,8 +95,17 @@ def _read_phone(rows: Rows) -> Phone:
     cells = rows.take_labelled(SUMS, labels.TELECOM, SUMS_HEADER)
     telecom = read_all(fields, cells, "telecom_{}", parse_amount)
     changes, fees = _read_sums(rows, fields, number.text)
-    _read_advances(rows, fields)
-    return Phone(fields, number.text, page, table.items, items_total, telecom, changes, fees)
+    return Phone(
+        fields=fields,
+        number=number.text,
+        page=page,
+        items=table.items,
+        items_total=items_total,
+        telecom=telecom,
+        changes=changes,
+        fees=fees,
+        advances=_read_advances(rows, fields),
+    )
 
 
 def _read_sums(rows: Rows, fields: Fields, number: str) -> tuple[Sequence[Amounts], Amounts]:
@@ -105,15 +121,26 @@ def _read_sums(rows: Rows, fields: Fields, number: str) -> tuple[Sequence[Amount
         changes.append(read_change(rows.claims, fields, cells, parse_amount))
 
 
-def _read_advances(rows: Rows, fields: Fields) -> None:
+def _read_advances(rows: Rows, fields: Fields) -> list[Advance]:
     """Reads what is left of each advance, which stands below the total."""
+    advances = []
     while rows.upcoming and rows.upcoming.left >= TABLE - 1:
         cells = rows.take_cells(SUMS, SUMS_HEADER)
         text = cells["text"]
-        # The rate of the VAT stands behind the label in brackets.
-        name = text.search("^[^(]+(?= [(])")
-        if name is None or not labels.ADVANCE_LEFT.is_known(name.text):
+        rate = _find_rate(text)
+        if rate is None:
             raise missing(cells.values())
         advance = fields.add_row("advance_left")
         advance.read("description", text)
-        read_all(advance, cells, "{}", parse_amount)
+        amounts = read_all(advance, cells, "{}", parse_amount)
+        advances.append(Advance(TaxGroup(rate, ""), amounts))
+    return advances
+
+
+def _find_rate(text: Text) -> Decimal | None:
+    """Finds the rate of the VAT, which stands in brackets behind a known label."""
+    label = text.search("^[^(]+(?= [(])")
+    if label is None or not labels.ADVANCE_LEFT.is_known(label.text):
+        return None
+    rate = text.search(f"(?<=[(]){RATE}(?=%)")
+    return parse_rate(rate.text) if rate else None

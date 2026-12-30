@@ -48,6 +48,11 @@ class FreeTexts:
             STATUS.warn_about_items(self.document, lines)
             self.note_letters(*lines)
 
+    def unit(self, text: Text) -> None:
+        """Warns about a unit that says something else."""
+        STATUS.warn_about_sentences(self.document, [text])
+        self.note_letters(text)
+
     def leave_as_text(self, name: str, *lines: Text) -> None:
         """Returns a text that is no data."""
         if self.is_prose(*lines):
@@ -75,7 +80,7 @@ class FreeTexts:
         self._has_doubtful_letters = True
         message = (
             "The file names the letters with a double accent as others, with a tilde or a circumflex. "
-            "Nothing in it tells which ones are meant, so all texts have the letters of the file."
+            "All texts have the letters of the file, so compare them with the page."
         )
         self.document.warn("doubtful_letters", message, doubtful)
 
