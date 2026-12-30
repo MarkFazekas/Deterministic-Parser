@@ -66,6 +66,10 @@ const otherFields = new Set([
   'stamp',
   'supplyDate',
   'barcode',
+  'qrCode',
+  'certificateLogo',
+  'previousInvoiceDate',
+  'previousBalance',
 ]);
 
 /** Collects the texts of an input document. */

@@ -1,0 +1,191 @@
+<h1 class="title">Yettel invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="document-heading">
+    <h2 id="document-heading" class="heading">Document</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          important="documents"
+          [label]="labels.invoiceNumber"
+          [field]="form.invoiceNumber"
+        /><gen-input-field
+          important="documents"
+          kind="date"
+          [label]="labels.issueDate"
+          [field]="form.issueDate"
+          [hint]="describe(form.issueDate().value())"
+        /><gen-input-field
+          kind="date"
+          [label]="labels.periodStart"
+          [field]="form.periodStart"
+          [hint]="describe(form.periodStart().value())"
+        /><gen-input-field
+          kind="date"
+          [label]="labels.periodEnd"
+          [field]="form.periodEnd"
+          [hint]="describe(form.periodEnd().value())"
+        /><gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          important="documents"
+          kind="date"
+          [label]="labels.dueDate"
+          [field]="form.dueDate"
+          [hint]="describe(form.dueDate().value())"
+        /><gen-input-field
+          kind="date"
+          [label]="labels.supplyDate"
+          [field]="form.supplyDate"
+          [hint]="describe(form.supplyDate().value())"
+        /><gen-input-field [label]="labels.paymentMethod" [field]="form.paymentMethod" /><gen-input-field
+          hint="Prints as a QR code beside the totals. In the original: a web address for the payment"
+          [label]="labels.qrCode"
+          [field]="form.qrCode"
+        /><gen-input-field
+          hint="Prints at the bottom of every page"
+          [label]="labels.software"
+          [field]="form.software"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">Seller</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-logo-field hint="Prints at the top left of every page." [field]="form.logo" /><gen-input-field
+          important="documents"
+          [label]="labels.sellerName"
+          [field]="form.sellerName"
+        /><gen-input-field kind="lines" [label]="labels.sellerAddress" [field]="form.sellerAddress" /><gen-input-field
+          hint="Prints before “number” and “ID” of the customer. “Customer” if it is empty"
+          [label]="labels.brandName"
+          [field]="form.brandName"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field [label]="labels.sellerTaxNumber" [field]="form.sellerTaxNumber" /><gen-input-field
+          [label]="labels.sellerAccount"
+          [field]="form.sellerAccount"
+        /><gen-input-field kind="url" [label]="labels.sellerWebsite" [field]="form.sellerWebsite" /><gen-input-field
+          kind="tel"
+          [label]="labels.sellerPhone"
+          [field]="form.sellerPhone"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="customer-heading">
+    <h2 id="customer-heading" class="heading">Customer</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          important="documents"
+          [label]="labels.customerName"
+          [field]="form.customerName"
+        /><gen-input-field
+          kind="lines"
+          [label]="labels.customerAddress"
+          [field]="form.customerAddress"
+        /><gen-input-field [label]="labels.customerTaxNumber" [field]="form.customerTaxNumber" /><gen-input-field
+          [label]="labels.customerNumber"
+          [field]="form.customerNumber"
+        /><gen-input-field [label]="labels.billingId" [field]="form.billingId" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="Prints in the window of the envelope, with the address"
+          [label]="labels.payerName"
+          [field]="form.payerName"
+        /><gen-input-field kind="lines" [label]="labels.payerAddress" [field]="form.payerAddress" /><gen-input-field
+          hint="Prints below the totals"
+          [label]="labels.directDebitId"
+          [field]="form.directDebitId"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sections-heading">
+    <h2 id="sections-heading" class="heading">Sections and items</h2>
+    <p class="explanation">
+      A phone number lasts until the next one, and each gets a table with its sums. A section without a phone number
+      continues the one before.
+    </p>
+    <gen-sections-list [sections]="form.sections" [currency]="form.currency().value()" />
+  </section>
+
+  <section class="section" aria-labelledby="account-heading">
+    <h2 id="account-heading" class="heading">Balance of the customer</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field [label]="labels.previousInvoiceNumber" [field]="form.previousInvoiceNumber" /><gen-input-field
+          kind="number"
+          [label]="labels.previousBalance"
+          [field]="form.previousBalance"
+          [unit]="form.currency().value()"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field
+          kind="date"
+          [label]="labels.previousInvoiceDate"
+          [field]="form.previousInvoiceDate"
+          [hint]="describe(form.previousInvoiceDate().value())"
+        />
+      </div>
+    </div>
+    <h3 class="subheading">Payments since then</h3>
+    <gen-payments-list [payments]="form.payments" [currency]="form.currency().value()" />
+  </section>
+
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">Totals</h2>
+    <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    <p class="explanation rounding">
+      The amounts of an item are cut off after the decimals, and the VAT of the sums is calculated again, so they can
+      differ a little from the printed items. In forints, the net amount and the VAT are each rounded to whole ones to
+      get the amount to pay.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="notes-heading">
+    <h2 id="notes-heading" class="heading">Texts of the seller</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Prints small below the totals"
+          kind="lines"
+          [label]="labels.notes"
+          [field]="form.notes"
+        /><gen-input-field
+          hint="Prints at the end of the first page"
+          kind="lines"
+          [label]="labels.signatureNote"
+          [field]="form.signatureNote"
+        /><gen-logo-field
+          hint="Prints at the end of the first page."
+          name="approval mark"
+          [field]="form.certificateLogo"
+        /><gen-input-field kind="lines" [label]="labels.certificateText" [field]="form.certificateText" />
+      </div>
+      <div class="column">
+        <gen-input-field kind="lines" [label]="labels.appendixNote" [field]="form.appendixNote" /><gen-input-field
+          hint="Prints below the summary of the phone numbers"
+          kind="lines"
+          [label]="labels.serviceNote"
+          [field]="form.serviceNote"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="documents" [form]="form" [missing]="missing()" />
+  </section>
+</form>

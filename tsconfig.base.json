@@ -161,6 +161,8 @@
       "@generator/invoice-woocommerce-0001-page": [
         "./libs/generator/templates/invoice/woocommerce/0001/page/src/index.ts"
       ],
+      "@generator/invoice-yettel-0001-model": ["./libs/generator/templates/invoice/yettel/0001/model/src/index.ts"],
+      "@generator/invoice-yettel-0001-page": ["./libs/generator/templates/invoice/yettel/0001/page/src/index.ts"],
       "@generator/renderer": ["./libs/generator/renderer/src/index.ts"],
       "@generator/shared": ["./libs/generator/shared/src/index.ts"],
       "@generator/shared/arimo": ["./libs/generator/shared/src/lib/arimo.ts"],

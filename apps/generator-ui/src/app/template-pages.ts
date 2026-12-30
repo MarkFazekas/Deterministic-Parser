@@ -125,6 +125,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-woocommerce-0001-page');
     return library.woocommerceForm;
   },
+  'invoice/yettel/0001': async () => {
+    const library = await import('@generator/invoice-yettel-0001-page');
+    return library.yettelForm;
+  },
   'transaction-statement/card-payment/0001': async () => {
     const library = await import('@generator/transaction-statement-card-payment-0001-page');
     return library.cardPaymentForm;

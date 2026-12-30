@@ -1,0 +1,85 @@
+{
+  "template": "invoice/yettel/0001",
+  "currency": "HUF",
+  "invoiceNumber": "WW-2706-118",
+  "periodStart": "2027-05-01",
+  "periodEnd": "2027-05-31",
+  "issueDate": "2027-06-04",
+  "dueDate": "2027-07-01",
+  "supplyDate": "2027-06-30",
+  "paymentMethod": "Standing order",
+  "customerNumber": "700014",
+  "billingId": "9000014",
+  "brandName": "Walrus",
+  "qrCode": "https://pay.example.com/WW-2706-118",
+  "sellerName": "Walrus Whispers Ltd.",
+  "sellerAddress": "00014 Sample City, 14 Example Street",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerAccount": "00000000-00000014-00000000",
+  "sellerWebsite": "www.example.com",
+  "sellerPhone": "0014",
+  "customerName": "Northfield Test Nursery",
+  "customerAddress": "00200 Test Springs\n240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "payerName": "Northfield Test Nursery",
+  "payerAddress": "Test Springs\n240 Sample Avenue\n00200",
+  "directDebitId": "0900001400",
+  "notes": "Walrus Whispers is a fictional company, and nobody has to pay this.",
+  "signatureNote": "Printed for a test by the fictional harbour master.",
+  "software": "Example Ledger",
+  "appendixNote": "A walrus whispers twice before a tale starts.",
+  "sections": [
+    {
+      "phoneNumber": "00-000-0014",
+      "name": "Every month",
+      "items": [
+        {
+          "classification": "00.14.20",
+          "description": "Bedtime tale line for a group of children",
+          "periodStart": "2027-05-01",
+          "periodEnd": "2027-05-31",
+          "quantity": "1",
+          "unit": "month",
+          "unitCost": "7450",
+          "vatRate": "20"
+        }
+      ]
+    },
+    {
+      "name": "Per call",
+      "items": [
+        {
+          "classification": "00.14.35",
+          "description": "Lullaby on request",
+          "periodStart": "2027-05-06",
+          "periodEnd": "2027-05-19",
+          "quantity": "3.00",
+          "unit": "pcs",
+          "unitCost": "186.4",
+          "vatRate": "8"
+        },
+        {
+          "classification": "00.14.35",
+          "description": "Riddle of the day",
+          "periodStart": "2027-05-11",
+          "periodEnd": "2027-05-28",
+          "calls": "17",
+          "quantity": "42.35",
+          "unit": "min",
+          "unitCost": "64.2",
+          "vatRate": "8"
+        }
+      ]
+    }
+  ],
+  "serviceNote": "New tales start every Monday at seven.",
+  "previousInvoiceNumber": "WW-2705-094",
+  "previousInvoiceDate": "2027-05-05",
+  "previousBalance": "8730",
+  "payments": [
+    {
+      "date": "2027-05-24",
+      "amount": "8730"
+    }
+  ]
+}
