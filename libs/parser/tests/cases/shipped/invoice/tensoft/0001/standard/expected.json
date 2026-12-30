@@ -1,0 +1,63 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "tensoft",
+    "version": "0001"
+  },
+  "data": {
+    "title": "INVOICE",
+    "kind": "invoice",
+    "seller_name": "Cedar Quay Boatyard Ltd.",
+    "seller_address": "00014 Sample City\n14 Example Street",
+    "seller_tax_number": "00000014-0-00",
+    "seller_phone": "+00 555 0114",
+    "bank_account": "00000000-00000014-00000000",
+    "iban": "XX00-00000000-00000014-00000000",
+    "seller_email": "boats@example.com",
+    "seller_website": "boats.example.com",
+    "buyer_name": "Northfield Rowing Team",
+    "buyer_number": "3140",
+    "buyer_address": "00200 Test Springs\n240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "payment_method": "Card",
+    "supply_date": "2027-03-11",
+    "due_date": "2027-04-07",
+    "issue_date": "2027-03-16",
+    "accounting_supply_date": "2027-03-11",
+    "invoice_number": "8614/2027",
+    "items": [
+      {
+        "name": "Rowing boat, hull sanded and varnished",
+        "identifier": "HULL-014",
+        "quantity": "1.00",
+        "unit": "pcs",
+        "unit_price": "86300.00",
+        "net": "86300.00",
+        "vat_rate": "20",
+        "vat": "17260.00",
+        "gross": "103560.00"
+      }
+    ],
+    "vat_rates": [
+      {
+        "net": "86300.00",
+        "rate": "20",
+        "vat": "17260.00",
+        "gross": "103560.00"
+      }
+    ],
+    "net_total": "86300.00",
+    "vat_total": "17260.00",
+    "gross_total": "103560.00",
+    "total": "103560.00",
+    "currency": "HUF",
+    "currency_symbol": "Ft"
+  },
+  "variable_texts": [
+    {
+      "name": "program_note",
+      "text": "Questions about this page? help@billing.example.com"
+    }
+  ]
+}

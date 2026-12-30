@@ -1,0 +1,322 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "tensoft",
+    "version": "0001"
+  },
+  "data": {
+    "title": "INVOICE",
+    "kind": "invoice",
+    "seller_name": "Cedar Quay Boatyard Ltd.",
+    "seller_address": "00014 Sample City\n14 Example Street",
+    "seller_tax_number": "00000014-0-00",
+    "seller_phone": "+00 555 0114",
+    "bank_account": "00000000-00000014-00000000",
+    "iban": "XX00-00000000-00000014-00000000",
+    "seller_email": "boats@example.com",
+    "seller_website": "boats.example.com",
+    "buyer_name": "Northfield Rowing Team",
+    "buyer_number": "3140",
+    "buyer_address": "00200 Test Springs\n240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "payment_method": "Card",
+    "supply_date": "2027-11-04",
+    "due_date": "2027-12-01",
+    "issue_date": "2027-11-09",
+    "accounting_supply_date": "2027-11-04",
+    "invoice_number": "8702/2027",
+    "items": [
+      {
+        "name": "Oarlock, cast bronze",
+        "identifier": "P-101",
+        "quantity": "1.00",
+        "unit": "pcs",
+        "unit_price": "1235.00",
+        "net": "1235.00",
+        "vat_rate": "20",
+        "vat": "247.00",
+        "gross": "1482.00"
+      },
+      {
+        "name": "Cleat, oiled oak",
+        "identifier": "P-102",
+        "quantity": "4.00",
+        "unit": "pcs",
+        "unit_price": "1620.00",
+        "net": "6480.00",
+        "vat_rate": "20",
+        "vat": "1296.00",
+        "gross": "7776.00"
+      },
+      {
+        "name": "Bailer, tin",
+        "identifier": "P-103",
+        "quantity": "7.00",
+        "unit": "pcs",
+        "unit_price": "2005.00",
+        "net": "14035.00",
+        "vat_rate": "5",
+        "vat": "701.75",
+        "gross": "14736.75"
+      },
+      {
+        "name": "Varnish, one litre",
+        "identifier": "P-104",
+        "quantity": "3.00",
+        "unit": "can",
+        "unit_price": "2390.00",
+        "net": "7170.00",
+        "vat_rate": "20",
+        "vat": "1434.00",
+        "gross": "8604.00"
+      },
+      {
+        "name": "Bronze rivets, one hundred",
+        "identifier": "P-105",
+        "quantity": "6.00",
+        "unit": "box",
+        "unit_price": "2775.00",
+        "net": "16650.00",
+        "vat_rate": "20",
+        "vat": "3330.00",
+        "gross": "19980.00"
+      },
+      {
+        "name": "Fender, plaited hemp",
+        "identifier": "P-106",
+        "quantity": "2.00",
+        "unit": "pcs",
+        "unit_price": "3160.00",
+        "net": "6320.00",
+        "vat_rate": "20",
+        "vat": "1264.00",
+        "gross": "7584.00"
+      },
+      {
+        "name": "Seat plank, larch",
+        "identifier": "P-107",
+        "quantity": "5.00",
+        "unit": "pcs",
+        "unit_price": "3545.00",
+        "net": "17725.00",
+        "vat_rate": "5",
+        "vat": "886.25",
+        "gross": "18611.25"
+      },
+      {
+        "name": "Boat hook, ash wood",
+        "identifier": "P-108",
+        "quantity": "1.00",
+        "unit": "pcs",
+        "unit_price": "3930.00",
+        "net": "3930.00",
+        "vat_rate": "20",
+        "vat": "786.00",
+        "gross": "4716.00"
+      },
+      {
+        "name": "Keel strip, brass",
+        "identifier": "P-109",
+        "quantity": "4.00",
+        "unit": "m",
+        "unit_price": "4315.00",
+        "net": "17260.00",
+        "vat_rate": "20",
+        "vat": "3452.00",
+        "gross": "20712.00"
+      },
+      {
+        "name": "Anchor, folding",
+        "identifier": "P-110",
+        "quantity": "7.00",
+        "unit": "pcs",
+        "unit_price": "4700.00",
+        "net": "32900.00",
+        "vat_rate": "20",
+        "vat": "6580.00",
+        "gross": "39480.00"
+      },
+      {
+        "name": "Oarlock, cast bronze, second set",
+        "identifier": "P-111",
+        "quantity": "3.00",
+        "unit": "pcs",
+        "unit_price": "5085.00",
+        "net": "15255.00",
+        "vat_rate": "5",
+        "vat": "762.75",
+        "gross": "16017.75"
+      },
+      {
+        "name": "Cleat, oiled oak, second set",
+        "identifier": "P-112",
+        "quantity": "6.00",
+        "unit": "pcs",
+        "unit_price": "5470.00",
+        "net": "32820.00",
+        "vat_rate": "20",
+        "vat": "6564.00",
+        "gross": "39384.00"
+      },
+      {
+        "name": "Bailer, tin, second set",
+        "identifier": "P-113",
+        "quantity": "2.00",
+        "unit": "pcs",
+        "unit_price": "5855.00",
+        "net": "11710.00",
+        "vat_rate": "20",
+        "vat": "2342.00",
+        "gross": "14052.00"
+      },
+      {
+        "name": "Varnish, one litre, second set",
+        "identifier": "P-114",
+        "quantity": "5.00",
+        "unit": "can",
+        "unit_price": "6240.00",
+        "net": "31200.00",
+        "vat_rate": "20",
+        "vat": "6240.00",
+        "gross": "37440.00"
+      },
+      {
+        "name": "Bronze rivets, one hundred, second set",
+        "identifier": "P-115",
+        "quantity": "1.00",
+        "unit": "box",
+        "unit_price": "6625.00",
+        "net": "6625.00",
+        "vat_rate": "5",
+        "vat": "331.25",
+        "gross": "6956.25"
+      },
+      {
+        "name": "Fender, plaited hemp, second set",
+        "identifier": "P-116",
+        "quantity": "4.00",
+        "unit": "pcs",
+        "unit_price": "7010.00",
+        "net": "28040.00",
+        "vat_rate": "20",
+        "vat": "5608.00",
+        "gross": "33648.00"
+      },
+      {
+        "name": "Seat plank, larch, second set",
+        "identifier": "P-117",
+        "quantity": "7.00",
+        "unit": "pcs",
+        "unit_price": "7395.00",
+        "net": "51765.00",
+        "vat_rate": "20",
+        "vat": "10353.00",
+        "gross": "62118.00"
+      },
+      {
+        "name": "Boat hook, ash wood, second set",
+        "identifier": "P-118",
+        "quantity": "3.00",
+        "unit": "pcs",
+        "unit_price": "7780.00",
+        "net": "23340.00",
+        "vat_rate": "20",
+        "vat": "4668.00",
+        "gross": "28008.00"
+      },
+      {
+        "name": "Keel strip, brass, second set",
+        "identifier": "P-119",
+        "quantity": "6.00",
+        "unit": "m",
+        "unit_price": "8165.00",
+        "net": "48990.00",
+        "vat_rate": "5",
+        "vat": "2449.50",
+        "gross": "51439.50"
+      },
+      {
+        "name": "Anchor, folding, second set",
+        "identifier": "P-120",
+        "quantity": "2.00",
+        "unit": "pcs",
+        "unit_price": "8550.00",
+        "net": "17100.00",
+        "vat_rate": "20",
+        "vat": "3420.00",
+        "gross": "20520.00"
+      },
+      {
+        "name": "Oarlock, cast bronze, third set",
+        "identifier": "P-121",
+        "quantity": "5.00",
+        "unit": "pcs",
+        "unit_price": "8935.00",
+        "net": "44675.00",
+        "vat_rate": "20",
+        "vat": "8935.00",
+        "gross": "53610.00"
+      },
+      {
+        "name": "Cleat, oiled oak, third set",
+        "identifier": "P-122",
+        "quantity": "1.00",
+        "unit": "pcs",
+        "unit_price": "9320.00",
+        "net": "9320.00",
+        "vat_rate": "20",
+        "vat": "1864.00",
+        "gross": "11184.00"
+      },
+      {
+        "name": "Bailer, tin, third set",
+        "identifier": "P-123",
+        "quantity": "4.00",
+        "unit": "pcs",
+        "unit_price": "9705.00",
+        "net": "38820.00",
+        "vat_rate": "5",
+        "vat": "1941.00",
+        "gross": "40761.00"
+      },
+      {
+        "name": "Varnish, one litre, third set",
+        "identifier": "P-124",
+        "quantity": "7.00",
+        "unit": "can",
+        "unit_price": "10090.00",
+        "net": "70630.00",
+        "vat_rate": "20",
+        "vat": "14126.00",
+        "gross": "84756.00"
+      }
+    ],
+    "vat_rates": [
+      {
+        "net": "412545.00",
+        "rate": "20",
+        "vat": "82509.00",
+        "gross": "495054.00"
+      },
+      {
+        "net": "141450.00",
+        "rate": "5",
+        "vat": "7072.50",
+        "gross": "148522.50"
+      }
+    ],
+    "net_total": "553995.00",
+    "vat_total": "89581.50",
+    "gross_total": "643576.50",
+    "total": "643576.50",
+    "currency": "HUF",
+    "currency_symbol": "Ft"
+  },
+  "variable_texts": [
+    {
+      "name": "program_note",
+      "text": "Questions about this page? help@billing.example.com"
+    }
+  ]
+}

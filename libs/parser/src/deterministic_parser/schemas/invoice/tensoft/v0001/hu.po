@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "title of an invoice"
+msgid "INVOICE"
+msgstr "SZÁMLA"
+
+msgctxt "seller"
+msgid "Supplier:"
+msgstr "Szállító:"
+
+msgctxt "buyer"
+msgid "Customer:"
+msgstr "Vevő:"
+
+msgctxt "tax number"
+msgid "Tax number:"
+msgstr "Adószám:"
+
+msgctxt "phone number"
+msgid "Phone number:"
+msgstr "Telefonszám:"
+
+msgctxt "bank account"
+msgid "Bank account number:"
+msgstr "Bankszámlaszám:"
+
+msgctxt "IBAN"
+msgid "IBAN number:"
+msgstr "IBAN szám:"
+
+msgctxt "e-mail"
+msgid "E-mail:"
+msgstr "E-mail:"
+
+msgctxt "web site"
+msgid "Web:"
+msgstr "Web:"
+
+msgctxt "payment method"
+msgid "Payment method"
+msgstr "Fizetési mód"
+
+msgctxt "supply date"
+msgid "Supply date"
+msgstr "Teljesítési idő"
+
+msgctxt "due date"
+msgid "Invoice due"
+msgstr "Számla esedékes"
+
+msgctxt "issue date"
+msgid "Invoice date"
+msgstr "Számla kelte"
+
+msgctxt "accounting supply date"
+msgid "Accounting supply date"
+msgstr "Számv.tv. sz.telj.idő"
+
+msgctxt "invoice number"
+msgid "Invoice number"
+msgstr "Számlaszám"
+
+msgctxt "name of an item"
+msgid "Product / Service description"
+msgstr "Termék / Szolgáltatás megnevezése"
+
+msgctxt "identifier of an item"
+msgid "Identifier:"
+msgstr "Azonosító:"
+
+msgctxt "quantity"
+msgid "Quantity"
+msgstr "Mennyiség"
+
+msgctxt "unit"
+msgid "Unit"
+msgstr "M.egység"
+
+msgctxt "unit price"
+msgid "Net unit price"
+msgstr "Adó nélküli egységár"
+
+msgctxt "net amount"
+msgid "Net value"
+msgstr "Adó nélküli érték"
+
+msgctxt "VAT rate"
+msgid "VAT rate"
+msgstr "Áfakulcs"
+
+msgctxt "VAT amount"
+msgid "VAT value"
+msgstr "Áfa érték"
+
+msgctxt "gross amount"
+msgid "Gross value"
+msgstr "Adóval növelt érték"
+
+msgctxt "total of a VAT rate"
+msgid "Sum/Total:"
+msgstr "Összesen/Total:"
+
+msgctxt "net total"
+msgid "Net invoice value:"
+msgstr "Adó nélküli számlaérték:"
+
+msgctxt "VAT total"
+msgid "VAT value:"
+msgstr "ÁFA-érték:"
+
+msgctxt "gross total"
+msgid "Gross invoice value:"
+msgstr "Adóval növelt számlaérték:"
+
+msgctxt "amount payable"
+msgid "Payable:"
+msgstr "Fizetendő:"
+
+msgctxt "words about the state of the document"
+msgid "cancelled"
+msgstr ""
+"törölve\n"
+"törölt\n"
+"sztornó\n"
+"sztornózva\n"
+"sztornózott\n"
+"stornó\n"
+"stornózva\n"
+"érvénytelen\n"
+"érvénytelenítve"
+
+msgctxt "words about the state of the document"
+msgid "paid"
+msgstr ""
+"másolat\n"
+"fizetve\n"
+"kifizetve\n"
+"fizetetlen\n"
+"kifizetetlen"
