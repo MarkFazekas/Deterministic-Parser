@@ -22,6 +22,8 @@ class Character(NamedTuple):
     """One character of a page. Lengths are in points, from the top left corner of the visible part of the page."""
 
     text: str
+    # The name of the font, without the mark of a file that has only a part of it.
+    font: str
     left: float
     top: float
     right: float
@@ -54,6 +56,7 @@ class CharacterTable:
     """
 
     texts: Sequence[str]
+    fonts: Sequence[str]
     left: Sequence[float]
     top: Sequence[float]
     right: Sequence[float]
@@ -71,9 +74,10 @@ class CharacterTable:
     def collect(cls, characters: Sequence[Character]) -> CharacterTable:
         """Turns single characters into lists."""
         texts = [character.text for character in characters]
-        getters = map(attrgetter, Character._fields[1:])
+        fonts = [character.font for character in characters]
+        getters = map(attrgetter, Character._fields[2:])
         numbers = [array("d", map(getter, characters)) for getter in getters]
-        return cls(texts, *numbers)
+        return cls(texts, fonts, *numbers)
 
     def __len__(self) -> int:
         """Counts the characters."""
@@ -82,12 +86,13 @@ class CharacterTable:
     def select(self, indexes: Sequence[int]) -> CharacterTable:
         """Takes some of the characters, in the given order."""
         texts = [self.texts[index] for index in indexes]
-        _, *columns = fields(self)
+        fonts = [self.fonts[index] for index in indexes]
+        _, _, *columns = fields(self)
         numbers = []
         for column in columns:
             known = getattr(self, column.name)
             numbers.append(array("d", [known[index] for index in indexes]))
-        return CharacterTable(texts, *numbers)
+        return CharacterTable(texts, fonts, *numbers)
 
 
 @dataclass(frozen=True, slots=True)
