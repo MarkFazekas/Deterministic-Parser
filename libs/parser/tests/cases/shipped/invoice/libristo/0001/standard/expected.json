@@ -1,0 +1,89 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "libristo",
+    "version": "0001"
+  },
+  "data": {
+    "seller": "Kettle & Fern Ltd.\n14 Example Street\n00014 Sample City\nXX",
+    "seller_company_number": "00000014",
+    "seller_tax_number": "XX00000014",
+    "seller_registration": "Member 14 of the Guild of Kettle Menders, which tests every spout\ntwice a year",
+    "buyer": "Northfield Test Museum\n240 Sample Avenue\n00200 Test Springs\nYY",
+    "buyer_company_number": "00-00-000200",
+    "buyer_tax_number": "YY00000200",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "seller_email": "kettle@example.com",
+    "seller_phone": "+00 555 0114",
+    "seller_website": "www.example.com",
+    "title": "Invoice",
+    "kind": "invoice",
+    "number": "270063114",
+    "invoice_number": "270063114",
+    "order_number": "3140063",
+    "issue_date": "2027-03-09",
+    "supply_date": "2027-03-11",
+    "delivery": "Casey Example\n35 Placeholder Lane\n00350 Mock Harbour\nYY",
+    "goods_count": "3",
+    "packing_code": "Shelf C",
+    "recipient": "Casey Example",
+    "carrier_code": "BIKE-7",
+    "items": [
+      {
+        "name": "Clay teapot with a bamboo handle",
+        "code": "POT-0063-114",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "15365.20"
+      },
+      {
+        "name": "Two cups without handles",
+        "code": "CUP-0063-220",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "3284.75"
+      },
+      {
+        "name": "Smoked black tea, a tin of 200 grams that keeps its scent for a\nyear",
+        "code": "LEAF-0063-307",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "2127.40"
+      }
+    ],
+    "discount": "-2740.15",
+    "rounding": "-2.20",
+    "total": "18035.00",
+    "vat_rates": [
+      {
+        "rate": "0",
+        "net": "1284.08",
+        "vat": "0.00",
+        "gross": "1284.08",
+        "currency": "CZK",
+        "currency_symbol": "Kč"
+      }
+    ],
+    "tax_note": "Farm gate scheme 7: the kettle money holds no tax, so nothing\ncan be claimed back from it.",
+    "paid": "-18035.00",
+    "amount_due": "0.00",
+    "exchange_rate": "0.071200",
+    "exchange_rate_date": "2027-03-11"
+  },
+  "variable_texts": [
+    {
+      "name": "advertisement",
+      "text": "Water first, leaves second.\n#fern-friday"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"Farm gate scheme 7: the kettle money holds no tax, so nothing\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "Farm gate scheme 7: the kettle money holds no tax, so nothing"
+    }
+  ]
+}

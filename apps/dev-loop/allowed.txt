@@ -288,3 +288,6 @@ file 107628350d8a6e91e78986b1df268ae5932eaafa76a70ee9d08387b62eaa0bea hu.po of t
 file 37c7196a575a5382ef43f1ef22e59c42b983d9fdff50aab035cc07a75fba5f01 hu.po of the schema invoice/tensoft/0001, titles, labels and general words such as void, each one read
 # The name of the template and the schema invoice/tensoft
 TenSoft
+file 5a5a8b659358bb6036ffc53cc5d653806291cfe7451be155e2d04aab8a7cf548 hu.po of the schema invoice/libristo/0001, titles, labels, fixed sentences of the program and general words such as void, each one read
+# A label of the schema invoice/libristo/0001
+Exchange Rate

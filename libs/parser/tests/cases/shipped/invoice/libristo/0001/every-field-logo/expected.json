@@ -1,0 +1,91 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "libristo",
+    "version": "0001"
+  },
+  "data": {
+    "seller": "Kettle & Fern Ltd.\n14 Example Street\n00014 Sample City\nXX",
+    "seller_company_number": "00000014",
+    "seller_tax_number": "XX00000014",
+    "seller_registration": "Member 14 of the Guild of Kettle Menders, which tests every spout\ntwice a year",
+    "buyer": "Northfield Test Museum\n240 Sample Avenue\n00200 Test Springs\nYY",
+    "buyer_company_number": "00-00-000200",
+    "buyer_tax_number": "YY00000200",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "seller_email": "kettle@example.com",
+    "seller_phone": "+00 555 0114",
+    "seller_website": "www.example.com",
+    "title": "Invoice",
+    "kind": "invoice",
+    "number": "270063482",
+    "invoice_number": "270063482",
+    "order_number": "3140482",
+    "issue_date": "2027-05-24",
+    "supply_date": "2027-05-20",
+    "delivery": "Sam Placeholder\n35 Placeholder Lane\n00350 Mock Harbour\nYY",
+    "goods_count": "6.5",
+    "packing_code": "Cellar 2",
+    "recipient": "Sam Placeholder",
+    "carrier_code": "BIKE-7",
+    "items": [
+      {
+        "name": "Cast iron kettle",
+        "code": "KET-0063-415",
+        "quantity": "1",
+        "vat_rate": "0",
+        "amount": "32870.35"
+      },
+      {
+        "name": "Tea towel with a fern",
+        "code": "TOW-0063-508",
+        "quantity": "3",
+        "vat_rate": "0",
+        "amount": "3422.60"
+      },
+      {
+        "name": "Loose green leaves",
+        "code": "LEAF-0063-311",
+        "quantity": "2.5",
+        "vat_rate": "0",
+        "amount": "2318.15"
+      }
+    ],
+    "shipping": "1865.45",
+    "carrier": "Bicycle courier",
+    "discount": "-2230.60",
+    "rounding": "-0.95",
+    "total": "38245.00",
+    "vat_rates": [
+      {
+        "rate": "0",
+        "net": "2655.15",
+        "vat": "0.00",
+        "gross": "2655.15",
+        "currency": "CZK",
+        "currency_symbol": "Kč"
+      }
+    ],
+    "tax_note": "Farm gate scheme 7: the kettle money holds no tax, so nothing\ncan be claimed back from it.",
+    "paid": "-38245.00",
+    "amount_due": "0.00",
+    "exchange_rate": "0.069425",
+    "exchange_rate_date": "2027-05-20"
+  },
+  "variable_texts": [
+    {
+      "name": "advertisement",
+      "text": "Water first, leaves second.\n#fern-friday"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "labelled_line_in_text",
+      "message": "\"Farm gate scheme 7: the kettle money holds no tax, so nothing\" looks like a label with a value. It is returned as a part of the text around it.",
+      "page": 1,
+      "text": "Farm gate scheme 7: the kettle money holds no tax, so nothing"
+    }
+  ]
+}

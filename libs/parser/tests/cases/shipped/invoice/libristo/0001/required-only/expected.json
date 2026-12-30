@@ -1,0 +1,34 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "libristo",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice",
+    "kind": "invoice",
+    "goods_count": "0",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "total": "0.00",
+    "vat_rates": [
+      {
+        "rate": "0",
+        "net": "0.00",
+        "vat": "0.00",
+        "gross": "0.00",
+        "currency": "HUF",
+        "currency_symbol": "Ft"
+      }
+    ],
+    "paid": "0.00",
+    "amount_due": "0.00"
+  },
+  "warnings": [
+    {
+      "code": "part_missing",
+      "message": "The document has no number, date of issue, seller, company number of the seller, tax number of the seller, registration of the seller, buyer, delivery address, recipient, code of the carrier, items, e-mail address of the seller, phone number of the seller, web site of the seller, order number, date of supply and note about the tax, although the layout always has them."
+    }
+  ]
+}

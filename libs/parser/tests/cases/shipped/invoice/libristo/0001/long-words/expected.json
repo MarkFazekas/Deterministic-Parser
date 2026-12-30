@@ -1,0 +1,432 @@
+{
+  "comment": "The words and numbers are so long that numbers, amounts and the line above the table go on on the next line. No original has that, and a stray text below a value would look the same, so these values, the table and all below it are left over.",
+  "status": "incomplete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "libristo",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice",
+    "kind": "invoice",
+    "number": "2700631140006311400063114",
+    "invoice_number": "2700631140006311400063114",
+    "order_number": "WEB-0063114006",
+    "issue_date": "2027-10-11",
+    "supply_date": "2027-10-14",
+    "seller": "KettleUnbreakableUnbreakableU\nnbreakableUnbreakableUnbreaka\nbleUnbreakableUnbreakableUnbr\neakableUnbreakable\nStreetUnbreakableUnbreakableU\nnbreakableUnbreakableUnbreaka\nbleUnbreakableUnbreakableUnbr\neakableUnbreakable\nXX",
+    "seller_registration": "RegisterUnbreakableUnbreakableUnbreakableUnbreakableUnbrea\nkableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakab\nleUnbreakableUnbreakable",
+    "buyer": "NorthfieldUnbreakableUnb\nreakableUnbreakableUnbre\nakableUnbreakableUnbrea\nkableUnbreakableUnbreak\nableUnbreakable\nAvenueUnbreakableUnbrea\nkableUnbreakableUnbreak\nableUnbreakableUnbreaka\nbleUnbreakableUnbreakabl\neUnbreakable\nYY",
+    "delivery": "CaseyUnbreakableUnbreaka\nbleUnbreakableUnbreakabl\neUnbreakableUnbreakableU\nnbreakableUnbreakableUnb\nreakable\nLaneUnbreakableUnbreaka\nbleUnbreakableUnbreakabl\neUnbreakableUnbreakableU\nnbreakableUnbreakableUnb\nreakable\nYY"
+  },
+  "variable_texts": [
+    {
+      "name": "advertisement",
+      "text": "ShareUnbreakableUnbreakableUnbr\neakableUnbreakableUnbreakableUn\nbreakableUnbreakableUnbreakable\nUnbreakable\n#teaUnbreakableUnbre\nakableUnbreakableUnb\nreakableUnbreakableU\nnbreakable"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "unusual_number",
+      "message": "\"2700631140006311400063114\" does not have the usual form of the number of a document, so check that nothing touches it.",
+      "page": 1,
+      "text": "2700631140006311400063114"
+    },
+    {
+      "code": "part_missing",
+      "message": "The document has no company number of the seller, tax number of the seller, number of goods, recipient, code of the carrier, items, e-mail address of the seller, phone number of the seller, web site of the seller, VAT summary, note about the tax, paid amount and amount to pay, although the layout always has them."
+    }
+  ],
+  "is_partial": true,
+  "failure": "The data does not fit the output model: total: Field required; currency_symbol: Field required",
+  "leftovers": [
+    {
+      "text": "00000000000000000000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "0000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "XX000000000000000000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "000000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "00000000000000000",
+      "page": 1
+    },
+    {
+      "text": "00000000000000000",
+      "page": 1
+    },
+    {
+      "text": "00000000000000000",
+      "page": 1
+    },
+    {
+      "text": "000000000",
+      "page": 1
+    },
+    {
+      "text": "YY000000000000000",
+      "page": 1
+    },
+    {
+      "text": "00000000000000000",
+      "page": 1
+    },
+    {
+      "text": "00000000000000000",
+      "page": 1
+    },
+    {
+      "text": "00000000000",
+      "page": 1
+    },
+    {
+      "text": "__:1 000 000 /",
+      "page": 1
+    },
+    {
+      "text": "BikeUnbreakableUnbreakableUnbreakabl",
+      "page": 1
+    },
+    {
+      "text": "ShelfUnbreakableUnbreakableUnbreakableU",
+      "page": 1
+    },
+    {
+      "text": "eUnbreakableUnbreakable / WEB-",
+      "page": 1
+    },
+    {
+      "text": "nbreakable",
+      "page": 1
+    },
+    {
+      "text": "/",
+      "page": 1
+    },
+    {
+      "text": "0063114 006",
+      "page": 1
+    },
+    {
+      "text": "CaseyUnbreakableUnbreakableUnbreakableUnbr",
+      "page": 1
+    },
+    {
+      "text": "eakableUnbreakableUnbreakableUnbreakableUn",
+      "page": 1
+    },
+    {
+      "text": "breakableUnbreakable",
+      "page": 1
+    },
+    {
+      "text": "VAT",
+      "page": 1
+    },
+    {
+      "text": "Total price",
+      "page": 1
+    },
+    {
+      "text": "Total price",
+      "page": 1
+    },
+    {
+      "text": "Description",
+      "page": 1
+    },
+    {
+      "text": "Qty",
+      "page": 1
+    },
+    {
+      "text": "rate",
+      "page": 1
+    },
+    {
+      "text": "without VAT",
+      "page": 1
+    },
+    {
+      "text": "without VAT",
+      "page": 1
+    },
+    {
+      "text": "999",
+      "page": 1
+    },
+    {
+      "text": "0 %",
+      "page": 1
+    },
+    {
+      "text": "876 543 210,55",
+      "page": 1
+    },
+    {
+      "text": "876 543",
+      "page": 1
+    },
+    {
+      "text": "TeapotUnbreakableUnbreakableUnbreakableUnbreakableUnbreakabl",
+      "page": 1
+    },
+    {
+      "text": "999",
+      "page": 1
+    },
+    {
+      "text": "Ft",
+      "page": 1
+    },
+    {
+      "text": "210,55 Ft",
+      "page": 1
+    },
+    {
+      "text": "eUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbr",
+      "page": 1
+    },
+    {
+      "text": "eakableUnbreakable POT-0063-0000000-114",
+      "page": 1
+    },
+    {
+      "text": "A tea chest of cedar wood that has a drawer for each of the four",
+      "page": 1
+    },
+    {
+      "text": "1",
+      "page": 1
+    },
+    {
+      "text": "0 %",
+      "page": 1
+    },
+    {
+      "text": "123 456 789,05",
+      "page": 1
+    },
+    {
+      "text": "123 456",
+      "page": 1
+    },
+    {
+      "text": "harvests of the year and a small brass label on every one of these",
+      "page": 1
+    },
+    {
+      "text": "Ft",
+      "page": 1
+    },
+    {
+      "text": "789,05 Ft",
+      "page": 1
+    },
+    {
+      "text": "drawers CHE-0063-812",
+      "page": 1
+    },
+    {
+      "text": "Shipping -",
+      "page": 1
+    },
+    {
+      "text": "1",
+      "page": 1
+    },
+    {
+      "text": "0 %",
+      "page": 1
+    },
+    {
+      "text": "987 654 321,45",
+      "page": 1
+    },
+    {
+      "text": "987 654",
+      "page": 1
+    },
+    {
+      "text": "CourierUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbr",
+      "page": 1
+    },
+    {
+      "text": "Ft",
+      "page": 1
+    },
+    {
+      "text": "321,45 Ft",
+      "page": 1
+    },
+    {
+      "text": "eakableUnbreakableUnbreakableUnbreakableUnbreakable",
+      "page": 1
+    },
+    {
+      "text": "Discount",
+      "page": 1
+    },
+    {
+      "text": "1",
+      "page": 1
+    },
+    {
+      "text": "0 %",
+      "page": 1
+    },
+    {
+      "text": "-345 678 912,35",
+      "page": 1
+    },
+    {
+      "text": "-345 678",
+      "page": 1
+    },
+    {
+      "text": "Ft",
+      "page": 1
+    },
+    {
+      "text": "912,35 Ft",
+      "page": 1
+    },
+    {
+      "text": "Rounding",
+      "page": 1
+    },
+    {
+      "text": "1",
+      "page": 1
+    },
+    {
+      "text": "0 %",
+      "page": 1
+    },
+    {
+      "text": "1,30 Ft",
+      "page": 1
+    },
+    {
+      "text": "1,30 Ft",
+      "page": 1
+    },
+    {
+      "text": "VAT summary in Kč",
+      "page": 1
+    },
+    {
+      "text": "VAT rate",
+      "page": 1
+    },
+    {
+      "text": "Net",
+      "page": 1
+    },
+    {
+      "text": "VAT",
+      "page": 1
+    },
+    {
+      "text": "Total price",
+      "page": 1
+    },
+    {
+      "text": "Total price without VAT",
+      "page": 1
+    },
+    {
+      "text": "1 641 975 410,00",
+      "page": 1
+    },
+    {
+      "text": "0 %",
+      "page": 1
+    },
+    {
+      "text": "1 074 379 194",
+      "page": 1
+    },
+    {
+      "text": "0,00 Kč",
+      "page": 1
+    },
+    {
+      "text": "1 074 379 194",
+      "page": 1
+    },
+    {
+      "text": "Ft",
+      "page": 1
+    },
+    {
+      "text": "958 326,22 Kč",
+      "page": 1
+    },
+    {
+      "text": "958 326,22 Kč",
+      "page": 1
+    },
+    {
+      "text": "NoteUnbreakableUnbreakableUnbreakableUnbreakableUnbreak",
+      "page": 1
+    },
+    {
+      "text": "Paid in advance",
+      "page": 1
+    },
+    {
+      "text": "-1 641 975 410,00 Ft",
+      "page": 1
+    },
+    {
+      "text": "ableUnbreakableUnbreakableUnbreakableUnbreakableUnbreak",
+      "page": 1
+    },
+    {
+      "text": "ableUnbreakableUnbreakableUnbreakableUnbreakableUnbreak",
+      "page": 1
+    },
+    {
+      "text": "Amount to pay",
+      "page": 1
+    },
+    {
+      "text": "0,00 Ft",
+      "page": 1
+    },
+    {
+      "text": "able",
+      "page": 1
+    },
+    {
+      "text": "Exchange rate on 2027.10.14:",
+      "page": 1
+    },
+    {
+      "text": "654321.123456 Kč / 1 Ft",
+      "page": 1
+    },
+    {
+      "text": "kettlekettlekettlekettlekettlekettlekettlekettlekettle@example.com | +00",
+      "page": 1
+    },
+    {
+      "text": "00000000000000000000000000000000000000000000000000 |",
+      "page": 1
+    },
+    {
+      "text": "www.example.com/00000000000000000000000000000000000000000000000000",
+      "page": 1
+    }
+  ]
+}
