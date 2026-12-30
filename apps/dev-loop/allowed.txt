@@ -267,12 +267,9 @@ Foundation Inc
 file b5cd64151b5e40c4cebb90110ca495d964229cdd9a3e2b221782092d645e3e9e outlines of Inter, made by libs/parser/scripts/collect_outlines.py from the official releases
 # Labels of the made-up documents of the parser tests, in the order in which they are printed
 Date of issue May Date due
-file e95496fe01689e242d439ac3ee9554c8a89910cf18db2b55510c03a32ae75be6 hu.po of the schema invoice/billingo/0001, titles, labels and fixed sentences of the program, each one read
 file 5f8d20e6b4403839e60bbbc059de3c73cfd3b00b6d0f5723410bf7fe490c0fc9 hu.po of the schema invoice/nav-online/0001, titles, labels, fixed sentences of the program and general words such as void, each one read
 file 9c004675b9eccf4236c19aa9cfc9c528a7d10e0f6423b87de4c7e77e0b57218b hu.po of the schema invoice/szamlazz-hu/0001, titles, labels, fixed sentences of the program and general words such as void, each one read
 file f56081929ecc9c4777b6289fb97578c09d6049cb86e397e28335af0cd54eeece hu.po of the schema invoice/alza/0001, titles, labels, fixed sentences of the program and general words such as void, each one read
-file cd034c528c5e7e18f0a3244876fcbec5408ceeee43a4716f9bb828e68ec452dc hu.po of the schema invoice/billingo/0002, titles, labels and fixed sentences of the program, each one read
-file 038a2cd9e043dcf36e4d69cccb257114102c614a278fe551f685af6613c24096 hu.po of the schema invoice/billingo/0003, titles, labels and fixed sentences of the program, each one read
 file ea20783f183e25c4a635568209b18701f3b9dfb0d82bdb700dd83495f1f1c980 hu.po of the schema invoice/billsoft/0001, titles, labels, fixed sentences of the program and general words such as void, each one read
 file 2ee99679b0b70879a9374a161c1ec67c53efc8fefeeefdabbb813c5227becfd0 hu.po of the schema invoice/billzone/0001, titles, labels, fixed sentences of the program and general words such as void, each one read
 file 626c94e1c483ffd92a536150822bdf86a66df5ed408431d15a5f88b81131bc17 hu.po of the schema invoice/innvoice/0001, titles, labels and fixed sentences of the program, each one read
