@@ -1,0 +1,545 @@
+{
+  "comment": "The words are so long that nothing keeps its width: names go on on the next line, and amounts overlap in the table. No real document has that, and a stray text would look the same, so all these are left over. The way of payment is the only text that may go on in its cell.",
+  "status": "incomplete",
+  "is_partial": true,
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "netfone",
+    "version": "0001"
+  },
+  "data": {
+    "title": "INVOICE",
+    "kind": "invoice",
+    "mailing_address": "SpringMuseumSpringMuseumSpringMuseumSpringMuseu\nmSpringMuseumSpringMuseumSpringMuseumSpringMus\neum",
+    "supply_date": "2027-05-31",
+    "issue_date": "2027-06-11",
+    "due_date": "2027-07-02",
+    "payment_method": "WithdrawalByStand\ningOrderWithdrawa\nlByStandingOrder",
+    "currency_symbol": "Ft",
+    "currency": "HUF"
+  },
+  "warnings": [
+    {
+      "code": "part_missing",
+      "message": "These parts are empty or missing, although every known document has them: items."
+    }
+  ],
+  "leftovers": [
+    {
+      "text": "Customer number: 700014700014700014700014",
+      "page": 1
+    },
+    {
+      "text": "SpringMuseumSpringMuseumSpringMuseumSpringMuseu",
+      "page": 1
+    },
+    {
+      "text": "mSpringMuseumSpringMuseum",
+      "page": 1
+    },
+    {
+      "text": "SampleAvenueSampleAvenueSampleAvenueSampleAven",
+      "page": 1
+    },
+    {
+      "text": "ueSampleAvenueSampleAvenueSampleAvenueSampleAv",
+      "page": 1
+    },
+    {
+      "text": "enue",
+      "page": 1
+    },
+    {
+      "text": "Tax number:",
+      "page": 1
+    },
+    {
+      "text": "000002000000020000000200000002000000020000000",
+      "page": 1
+    },
+    {
+      "text": "LamplightLamplightLamplightLamplightLamplightLamplig",
+      "page": 1
+    },
+    {
+      "text": "2000000020000000200",
+      "page": 1
+    },
+    {
+      "text": "htLamplightLamplight",
+      "page": 1
+    },
+    {
+      "text": "ExampleStreetExampleStreetExampleStreetExampleStre",
+      "page": 1
+    },
+    {
+      "text": "etExampleStreetExampleStreetExampleStreetExampleStr",
+      "page": 1
+    },
+    {
+      "text": "eet",
+      "page": 1
+    },
+    {
+      "text": "Bank:",
+      "page": 1
+    },
+    {
+      "text": "ExampleBankExampleBankExampleBankExampleBankEx",
+      "page": 1
+    },
+    {
+      "text": "ampleBankExampleBankExampleBank",
+      "page": 1
+    },
+    {
+      "text": "000000001400000000140000000014000000001400000",
+      "page": 1
+    },
+    {
+      "text": "0001400000000140000000014",
+      "page": 1
+    },
+    {
+      "text": "Tax number:",
+      "page": 1
+    },
+    {
+      "text": "000000140000001400000014000000140000001400000",
+      "page": 1
+    },
+    {
+      "text": "0140000001400000014",
+      "page": 1
+    },
+    {
+      "text": "Phone:",
+      "page": 1
+    },
+    {
+      "text": "000000001400000000140000000014000000001400000",
+      "page": 1
+    },
+    {
+      "text": "0001400000000140000000014",
+      "page": 1
+    },
+    {
+      "text": "E-mail:",
+      "page": 1
+    },
+    {
+      "text": "InterpretersInterpretersInterpretersInterpretersInterprete",
+      "page": 1
+    },
+    {
+      "text": "rsInterpreters@example.com",
+      "page": 1
+    },
+    {
+      "text": "Web:",
+      "page": 1
+    },
+    {
+      "text": "www.InterpretersInterpretersInterpretersInterpretersInter",
+      "page": 1
+    },
+    {
+      "text": "pretersInterpreters.example.com",
+      "page": 1
+    },
+    {
+      "text": "7000147000147000",
+      "page": 1
+    },
+    {
+      "text": "LFI-27-",
+      "page": 1
+    },
+    {
+      "text": "14700014",
+      "page": 1
+    },
+    {
+      "text": "0417041704170417",
+      "page": 1
+    },
+    {
+      "text": "04170417",
+      "page": 1
+    },
+    {
+      "text": "Contract",
+      "page": 1
+    },
+    {
+      "text": "LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208L",
+      "page": 1
+    },
+    {
+      "text": "F208LF208",
+      "page": 1
+    },
+    {
+      "text": "MuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumD",
+      "page": 1
+    },
+    {
+      "text": "eskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDesk",
+      "page": 1
+    },
+    {
+      "text": "Phone number:",
+      "page": 1
+    },
+    {
+      "text": "000000208000000208000000208000000208000000208000000208000000208000000208000000208000000208000000208000000208000000208000000208000000208",
+      "page": 1
+    },
+    {
+      "text": "000000208000000208000000208000000208000000208",
+      "page": 1
+    },
+    {
+      "text": "EquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmen",
+      "page": 1
+    },
+    {
+      "text": "tGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEq",
+      "page": 1
+    },
+    {
+      "text": "uipmentGroup",
+      "page": 1
+    },
+    {
+      "text": "LanguageEquipmentLanguageEquipmentLanguageEquipmentLa",
+      "page": 1
+    },
+    {
+      "text": "100,55",
+      "page": 1
+    },
+    {
+      "text": "987 654,321",
+      "page": 1
+    },
+    {
+      "text": "987 654 317,12",
+      "page": 1
+    },
+    {
+      "text": "975 461 053 96",
+      "page": 1
+    },
+    {
+      "text": "980 826 089 7",
+      "page": 1
+    },
+    {
+      "text": "1 956 287 143 7",
+      "page": 1
+    },
+    {
+      "text": "nguageEquipmentLanguageEquipment",
+      "page": 1
+    },
+    {
+      "text": "BoxesAndCrates",
+      "page": 1
+    },
+    {
+      "text": "3456",
+      "page": 1
+    },
+    {
+      "text": "1 285,61",
+      "page": 1
+    },
+    {
+      "text": "58 072,68",
+      "page": 1
+    },
+    {
+      "text": "19 358,29",
+      "page": 1
+    },
+    {
+      "text": "Interpreter",
+      "page": 1
+    },
+    {
+      "text": "20",
+      "page": 1
+    },
+    {
+      "text": "654321:59",
+      "page": 1
+    },
+    {
+      "text": "-876 543 212,5",
+      "page": 1
+    },
+    {
+      "text": "-108 214 518 8 -21 642 903 76",
+      "page": 1
+    },
+    {
+      "text": "-129 857 422 61",
+      "page": 1
+    },
+    {
+      "text": "MinutesOfCalls",
+      "page": 1
+    },
+    {
+      "text": "42 400",
+      "page": 1
+    },
+    {
+      "text": "8 480",
+      "page": 1
+    },
+    {
+      "text": "0 880",
+      "page": 1
+    },
+    {
+      "text": "00000020800000020800000020800000020800000020800000020800000020800000020800000020800000020800000",
+      "page": 1
+    },
+    {
+      "text": "867 246 535 1",
+      "page": 1
+    },
+    {
+      "text": "959 183 185",
+      "page": 1
+    },
+    {
+      "text": "1 826 429 721",
+      "page": 1
+    },
+    {
+      "text": "0208000000208000000208000000208000000208000000208000000208000000208000000208000000208 total",
+      "page": 1
+    },
+    {
+      "text": "18 885,61",
+      "page": 1
+    },
+    {
+      "text": "989 592,68",
+      "page": 1
+    },
+    {
+      "text": "108 478,29",
+      "page": 1
+    },
+    {
+      "text": "Contract",
+      "page": 1
+    },
+    {
+      "text": "867 246 535 1",
+      "page": 1
+    },
+    {
+      "text": "959 183 185",
+      "page": 1
+    },
+    {
+      "text": "1 826 429 721",
+      "page": 1
+    },
+    {
+      "text": "LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208",
+      "page": 1
+    },
+    {
+      "text": "18 885,61",
+      "page": 1
+    },
+    {
+      "text": "989 592,68",
+      "page": 1
+    },
+    {
+      "text": "108 478,29",
+      "page": 1
+    },
+    {
+      "text": "LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208 total",
+      "page": 1
+    },
+    {
+      "text": "Rounding difference",
+      "page": 1
+    },
+    {
+      "text": "0",
+      "page": 1
+    },
+    {
+      "text": "1 pc",
+      "page": 1
+    },
+    {
+      "text": "-0,29",
+      "page": 1
+    },
+    {
+      "text": "-0,29",
+      "page": 1
+    },
+    {
+      "text": "0",
+      "page": 1
+    },
+    {
+      "text": "-0,29",
+      "page": 1
+    },
+    {
+      "text": "Total",
+      "page": 1
+    },
+    {
+      "text": "867 246 535 11",
+      "page": 1
+    },
+    {
+      "text": "959 183 185 9",
+      "page": 1
+    },
+    {
+      "text": "1 826 429 721 1",
+      "page": 1
+    },
+    {
+      "text": "8 885",
+      "page": 1
+    },
+    {
+      "text": "89 593",
+      "page": 1
+    },
+    {
+      "text": "08 478",
+      "page": 1
+    },
+    {
+      "text": "Invoice value before tax",
+      "page": 1
+    },
+    {
+      "text": "867 246 535 118 885",
+      "page": 1
+    },
+    {
+      "text": "Tax summary:",
+      "page": 1
+    },
+    {
+      "text": "0% tax base",
+      "page": 1
+    },
+    {
+      "text": "0Ft",
+      "page": 1
+    },
+    {
+      "text": "Tax value",
+      "page": 1
+    },
+    {
+      "text": "0",
+      "page": 1
+    },
+    {
+      "text": "20% tax base",
+      "page": 1
+    },
+    {
+      "text": "-108 214 518 842",
+      "page": 1
+    },
+    {
+      "text": "Tax value",
+      "page": 1
+    },
+    {
+      "text": "-21 642 903 768 480",
+      "page": 1
+    },
+    {
+      "text": "400Ft",
+      "page": 1
+    },
+    {
+      "text": "100,55% tax base",
+      "page": 1
+    },
+    {
+      "text": "975 461 053 961",
+      "page": 1
+    },
+    {
+      "text": "Tax value",
+      "page": 1
+    },
+    {
+      "text": "980 826 089 758 073",
+      "page": 1
+    },
+    {
+      "text": "286Ft",
+      "page": 1
+    },
+    {
+      "text": "Total invoice value:",
+      "page": 1
+    },
+    {
+      "text": "1 826 429 721 108 478",
+      "page": 1
+    },
+    {
+      "text": "that is -one quadrillion eight hundred twenty-six trillion four hundred twenty-nine billion seven hundred twenty-one million one hundred eight thousand",
+      "page": 1
+    },
+    {
+      "text": "four hundred seventy-eight Ft-",
+      "page": 1
+    },
+    {
+      "text": "To be paid:",
+      "page": 1
+    },
+    {
+      "text": "1 826 429 721 108 478",
+      "page": 1
+    },
+    {
+      "text": "*Contains intermediated services",
+      "page": 1
+    },
+    {
+      "text": "InterpretersBreakInterpretersBreakInterpretersBreakInterpretersBreakInterpretersBreakInterpretersBreakInterpretersBreakInterpre",
+      "page": 1
+    },
+    {
+      "text": "tersBreakInterpretersBreakInterpretersBreakInterpretersBreakInterpretersBreak",
+      "page": 1
+    },
+    {
+      "text": "FictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompa",
+      "page": 1
+    },
+    {
+      "text": "nyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompany",
+      "page": 1
+    }
+  ]
+}

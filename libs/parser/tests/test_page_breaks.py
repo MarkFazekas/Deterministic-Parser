@@ -54,6 +54,7 @@ UNCHECKED = frozenset(
         "exotic-india",
         "innvoice",
         "nav-online",
+        "netfone",
         "rounded-table",
         "shift-network",
         "szamlazz-hu",

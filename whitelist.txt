@@ -249,3 +249,5 @@ szamlazz
 alza
 billsoft
 innvoice
+durations
+netfone
