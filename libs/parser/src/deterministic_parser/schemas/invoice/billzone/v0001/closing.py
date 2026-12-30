@@ -102,6 +102,7 @@ def _read_item(reader: Reader, item: Item) -> None:
     row, cells = item.row, item.row.cells
     fields = reader.document.data.add_row("items")
     fields.read("name", *row.names)
+    labels.STATUS.warn_about_items(reader.document, row.names)
     fields.read(QUANTITY, cells[QUANTITY], convert=parse_number)
     if not item.numbers.unit_price:
         warn_about_quantity(reader.document, cells[QUANTITY])

@@ -144,6 +144,7 @@ def _read_item(claims: Claims, item: ReadItem, money: Money) -> None:
         return
     fields = document.data.add_row("items")
     fields.read("name", *row.names)
+    STATUS.warn_about_items(document, row.names[:1])
     # An item can be a deposit or a sample, but such a word on a line of its own below it is a stamp.
     STATUS.warn_about_lines(document, row.names[1:])
     fields.read("note", *row.notes)

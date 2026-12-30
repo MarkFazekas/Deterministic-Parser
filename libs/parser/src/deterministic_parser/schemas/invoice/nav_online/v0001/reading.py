@@ -74,6 +74,7 @@ def _read_items(claims: Claims, body: Body, notation: Notation) -> None:
         lines = (*row.names, *row.details)
         if all(are_clear) and not any(map(has_label, lines)):
             _read_item(claims.document.data.add_row("items"), row, notation)
+            STATUS.warn_about_items(claims.document, row.names)
             STATUS.warn_about_sentences(claims.document, [*row.details, row.cells.unit])
             if not notation.parse_price(row.cells.unit_price.text):
                 warn_about_quantity(claims.document, row.cells.quantity)

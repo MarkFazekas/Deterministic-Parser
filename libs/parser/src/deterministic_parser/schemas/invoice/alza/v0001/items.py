@@ -13,6 +13,7 @@ from deterministic_parser.schemas.invoice.alza.v0001.frame import (
     is_text_to,
     measure,
 )
+from deterministic_parser.schemas.invoice.alza.v0001.labels import STATUS
 from deterministic_parser.schemas.invoice.alza.v0001.sum_check import ItemNumbers
 from deterministic_parser.schemas.invoice.alza.v0001.table import NAME_LEFT, NUMBER_COLUMNS, split_line
 
@@ -70,6 +71,7 @@ def read_item(document: Document, item: Item) -> None:
     fields = document.data.add_row("items")
     fields.read("code", *item.code, convert=lambda _: item.joined_code)
     fields.read("name", *item.name)
+    STATUS.warn_about_items(document, item.name)
     fields.read("quantity", item.cells["quantity"], convert=codes.parse_quantity)
     fields.read("vat_rate", item.cells["vat_rate"], convert=codes.parse_rate)
     for name in AMOUNTS:
