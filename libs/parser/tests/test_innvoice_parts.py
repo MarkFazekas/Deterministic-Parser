@@ -22,6 +22,8 @@ from innvoice import (
 )
 from made_innvoice import BUYER, INDENTED, LEFT, NOTES, MadeInvoice, make_invoice
 
+# It fills its line, so it can go on on the next one.
+LONG_MEANING = f"Margin scheme{' Margin scheme' * 8}"
 STAMPS = ("CANCELLED", "This invoice is void", "Invoice cancelled", "UNPAID")
 
 
@@ -134,6 +136,27 @@ def test_meaning_that_can_go_on() -> None:
     fields = read_fields(vary(notes=(long, "and so on")))
 
     assert "name" not in fields["vat_rates"][1]
+
+
+@pytest.mark.parametrize("other", ["Tax free", LONG_MEANING])
+@BOTH
+def test_contradictory_meanings(invoice: MadeInvoice, other: str) -> None:
+    """Two meanings of the same code leave its name empty. It makes no difference whether one of them can go on."""
+    first, *rest = invoice.notes
+    second = f"0% - MGN: {other}"
+
+    for notes in ((first, second, *rest), (second, first, *rest)):
+        changed = vary(invoice, notes=notes)
+        assert "name" not in read_fields(changed)["vat_rates"][1]
+        assert "contradictory_name" in list_warnings(changed)
+
+
+@BOTH
+def test_repeated_meaning(invoice: MadeInvoice) -> None:
+    repeated = with_note(invoice, invoice.notes[0])
+
+    assert read_fields(repeated)["vat_rates"][1]["name"] == "Margin scheme"
+    assert not list_warnings(repeated)
 
 
 @pytest.mark.parametrize("stamp", STAMPS)

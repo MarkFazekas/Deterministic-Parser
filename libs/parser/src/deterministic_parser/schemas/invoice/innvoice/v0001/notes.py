@@ -40,11 +40,20 @@ class Notes:
     """The lines, and what the known sentences among them say."""
 
     lines: Sequence[Text]
-    # What the codes of the VAT rates stand for.
-    meanings: dict[str, str] = field(default_factory=dict)
+    # What the codes of the VAT rates stand for. One that can go on on the next line is not known, so it is empty.
+    meanings: dict[str, set[str]] = field(default_factory=dict)
     known: list[Text] = field(default_factory=list)
     proforma_numbers: list[Text] = field(default_factory=list)
     is_paid: bool = False
+
+    @property
+    def names(self) -> dict[str, str]:
+        """What each code stands for, if the notes say only one thing about it."""
+        names = {}
+        for code, meanings in self.meanings.items():
+            if len(meanings) == 1:
+                names[code] = "".join(meanings)
+        return names
 
     def understand(self, line: Text, codes: Collection[str]) -> bool:
         """Tells whether a line is a known sentence, and keeps what it says."""
@@ -60,13 +69,15 @@ class Notes:
     def _understand_code(self, line: Text, codes: Collection[str]) -> bool:
         """Looks for a line such as "0% - KTX: No tax", in which the code is that of a rate in the summary."""
         label = line.search(MEANING_LABEL)
-        if label is None or line.right >= FULL_LINE:
+        if label is None:
             return False
         code = label.text.removesuffix(":")
         if code not in codes:
             return False
-        self.meanings[code.removeprefix("0% - ")] = line.leave_out(label).text
-        return True
+        is_whole = line.right < FULL_LINE
+        meanings = self.meanings.setdefault(code.removeprefix("0% - "), set())
+        meanings.add(line.leave_out(label).text if is_whole else "")
+        return is_whole
 
 
 def find_notes(document: Document, body: Body) -> Notes:
@@ -93,6 +104,14 @@ def read_notes(claims: Claims, notes: Notes, own_number: str | None) -> None:
         claims.warn_about_state(line)
     if notes.is_paid:
         document.data.derive("is_paid", True)  # noqa: FBT003 -- it is the value of a field
+    _read_proforma_number(document, notes, own_number)
+    for code, meanings in notes.meanings.items():
+        if len(meanings) > 1:
+            message = f'The notes say several things about the VAT code "{code}", so its `name` is empty.'
+            document.warn("contradictory_name", message, notes.lines[0].page)
+
+
+def _read_proforma_number(document: Document, notes: Notes, own_number: str | None) -> None:
     for printed in notes.proforma_numbers:
         warn_about_form(document, printed, "the number of a proforma", PROFORMA_FORM)
     different = {number.text for number in notes.proforma_numbers}
