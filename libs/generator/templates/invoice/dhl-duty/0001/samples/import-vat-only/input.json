@@ -1,0 +1,33 @@
+{
+  "template": "invoice/dhl-duty/0001",
+  "currency": "HUF",
+  "invoiceNumber": "LMP-27-0291",
+  "waybillNumber": "000632914",
+  "issueDate": "2027-08-02",
+  "dueDate": "2027-08-27",
+  "supplyDate": "2027-07-26",
+  "sellerName": "Lantern Moth Parcels Ltd.",
+  "sellerTaxNumber": "00000063-0-00",
+  "sellerAddress": "14 Example Street\n00014 Sample City",
+  "sellerWebsite": "www.example.com",
+  "consigneeName": "Casey Example",
+  "consigneeAddress": "63 Placeholder Lane\n00350 Mock Harbour",
+  "senderIataCode": "XAA",
+  "consigneeIataCode": "XBB",
+  "customsNumber": "DECL-27-000914",
+  "items": [
+    {
+      "description": "Second delivery attempt",
+      "quantity": "2",
+      "unitCost": "1985.75",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    }
+  ],
+  "importVat": "17240",
+  "chargesVatCode": "P9",
+  "chargesVatCodeName": "Paid to customs for you",
+  "remarks": "The doorbell did not work.",
+  "paymentTerms": "Bank card"
+}

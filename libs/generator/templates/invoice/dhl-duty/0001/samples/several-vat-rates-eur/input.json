@@ -1,0 +1,50 @@
+{
+  "template": "invoice/dhl-duty/0001",
+  "currency": "EUR",
+  "invoiceNumber": "LMP-27-0337",
+  "waybillNumber": "000633375",
+  "partnerCode": "WALK-IN",
+  "issueDate": "2027-09-09",
+  "dueDate": "2027-09-30",
+  "supplyDate": "2027-09-03",
+  "sellerName": "Lantern Moth Parcels Ltd.",
+  "sellerTaxNumber": "00000063-0-00",
+  "sellerAddress": "14 Example Street\n00014 Sample City",
+  "sellerWebsite": "www.example.com",
+  "consigneeName": "Northfield Test Museum",
+  "consigneeAddress": "240 Sample Avenue\n\n00200 Test Springs",
+  "consigneeTaxNumber": "XX00000200",
+  "senderIataCode": "XAA",
+  "consigneeIataCode": "XBB",
+  "customsNumber": "DECL-27-000375",
+  "items": [
+    {
+      "description": "Repacking in a wooden crate",
+      "unitCost": "38.4",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Bubble wrap by the metre",
+      "quantity": "12.5",
+      "unitCost": "1.155",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "Refundable deposit for the crate",
+      "unitCost": "55",
+      "vatCode": "N4",
+      "vatCodeName": "Outside the scope of VAT"
+    }
+  ],
+  "customsDuty": "21.6",
+  "importVat": "143.85",
+  "chargesVatCode": "P9",
+  "chargesVatCodeName": "Paid to customs for you",
+  "remarks": "Bring this page to the counter.\n\nOpen the crate only in a dry room.",
+  "paymentTerms": "Bank transfer",
+  "issueNote": "Printed at the Sample City counter."
+}

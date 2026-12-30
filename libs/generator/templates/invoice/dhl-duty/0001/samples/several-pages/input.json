@@ -1,0 +1,636 @@
+{
+  "template": "invoice/dhl-duty/0001",
+  "currency": "HUF",
+  "logo": "data:image/png;base64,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",
+  "invoiceNumber": "LMP-27-0526",
+  "waybillNumber": "000635261",
+  "partnerCode": "WALK-IN",
+  "issueDate": "2027-12-06",
+  "dueDate": "2028-01-10",
+  "supplyDate": "2027-11-24",
+  "sellerName": "Lantern Moth Parcels Ltd.",
+  "sellerTaxNumber": "00000063-0-00",
+  "sellerAddress": "14 Example Street\n00014 Sample City",
+  "sellerWebsite": "www.example.com",
+  "consigneeName": "Northfield Test Museum",
+  "consigneeAddress": "240 Sample Avenue\n\n00200 Test Springs",
+  "consigneeTaxNumber": "XX00000200",
+  "senderIataCode": "XAA",
+  "consigneeIataCode": "XBB",
+  "customsNumber": "DECL-27-000261",
+  "items": [
+    {
+      "description": "Storage of pallet 1",
+      "quantity": "1",
+      "unitCost": "460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Weighing of box 2",
+      "quantity": "2",
+      "unitCost": "1460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Photo of parcel 3",
+      "quantity": "3",
+      "unitCost": "735",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "New label for box 4",
+      "quantity": "4",
+      "unitCost": "1840",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Repair of crate 5",
+      "quantity": "1",
+      "unitCost": "2230",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Lift for pallet 6",
+      "quantity": "2",
+      "unitCost": "1170",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "Storage of pallet 7",
+      "quantity": "3",
+      "unitCost": "460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Weighing of box 8",
+      "quantity": "4",
+      "unitCost": "1460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Photo of parcel 9",
+      "quantity": "1",
+      "unitCost": "735",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "New label for box 10",
+      "quantity": "2",
+      "unitCost": "1840",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Repair of crate 11",
+      "quantity": "3",
+      "unitCost": "2230",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Lift for pallet 12",
+      "quantity": "4",
+      "unitCost": "1170",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "Storage of pallet 13",
+      "quantity": "1",
+      "unitCost": "460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Weighing of box 14",
+      "quantity": "2",
+      "unitCost": "1460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Photo of parcel 15",
+      "quantity": "3",
+      "unitCost": "735",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "New label for box 16",
+      "quantity": "4",
+      "unitCost": "1840",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Repair of crate 17",
+      "quantity": "1",
+      "unitCost": "2230",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Lift for pallet 18",
+      "quantity": "2",
+      "unitCost": "1170",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "Storage of pallet 19",
+      "quantity": "3",
+      "unitCost": "460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Weighing of box 20",
+      "quantity": "4",
+      "unitCost": "1460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Photo of parcel 21",
+      "quantity": "1",
+      "unitCost": "735",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "New label for box 22",
+      "quantity": "2",
+      "unitCost": "1840",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Repair of crate 23",
+      "quantity": "3",
+      "unitCost": "2230",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Lift for pallet 24",
+      "quantity": "4",
+      "unitCost": "1170",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "Storage of pallet 25",
+      "quantity": "1",
+      "unitCost": "460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Weighing of box 26",
+      "quantity": "2",
+      "unitCost": "1460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Photo of parcel 27",
+      "quantity": "3",
+      "unitCost": "735",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "New label for box 28",
+      "quantity": "4",
+      "unitCost": "1840",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Repair of crate 29",
+      "quantity": "1",
+      "unitCost": "2230",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Lift for pallet 30",
+      "quantity": "2",
+      "unitCost": "1170",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "Storage of pallet 31",
+      "quantity": "3",
+      "unitCost": "460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Weighing of box 32",
+      "quantity": "4",
+      "unitCost": "1460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Photo of parcel 33",
+      "quantity": "1",
+      "unitCost": "735",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "New label for box 34",
+      "quantity": "2",
+      "unitCost": "1840",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Repair of crate 35",
+      "quantity": "3",
+      "unitCost": "2230",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Lift for pallet 36",
+      "quantity": "4",
+      "unitCost": "1170",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "Storage of pallet 37",
+      "quantity": "1",
+      "unitCost": "460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Weighing of box 38",
+      "quantity": "2",
+      "unitCost": "1460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Photo of parcel 39",
+      "quantity": "3",
+      "unitCost": "735",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "New label for box 40",
+      "quantity": "4",
+      "unitCost": "1840",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Repair of crate 41",
+      "quantity": "1",
+      "unitCost": "2230",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Lift for pallet 42",
+      "quantity": "2",
+      "unitCost": "1170",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "Storage of pallet 43",
+      "quantity": "3",
+      "unitCost": "460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Weighing of box 44",
+      "quantity": "4",
+      "unitCost": "1460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Photo of parcel 45",
+      "quantity": "1",
+      "unitCost": "735",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "New label for box 46",
+      "quantity": "2",
+      "unitCost": "1840",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Repair of crate 47",
+      "quantity": "3",
+      "unitCost": "2230",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Lift for pallet 48",
+      "quantity": "4",
+      "unitCost": "1170",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "Storage of pallet 49",
+      "quantity": "1",
+      "unitCost": "460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Weighing of box 50",
+      "quantity": "2",
+      "unitCost": "1460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Photo of parcel 51",
+      "quantity": "3",
+      "unitCost": "735",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "New label for box 52",
+      "quantity": "4",
+      "unitCost": "1840",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Repair of crate 53",
+      "quantity": "1",
+      "unitCost": "2230",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Lift for pallet 54",
+      "quantity": "2",
+      "unitCost": "1170",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "Storage of pallet 55",
+      "quantity": "3",
+      "unitCost": "460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Weighing of box 56",
+      "quantity": "4",
+      "unitCost": "1460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Photo of parcel 57",
+      "quantity": "1",
+      "unitCost": "735",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "New label for box 58",
+      "quantity": "2",
+      "unitCost": "1840",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Repair of crate 59",
+      "quantity": "3",
+      "unitCost": "2230",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Lift for pallet 60",
+      "quantity": "4",
+      "unitCost": "1170",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "Storage of pallet 61",
+      "quantity": "1",
+      "unitCost": "460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Weighing of box 62",
+      "quantity": "2",
+      "unitCost": "1460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Photo of parcel 63",
+      "quantity": "3",
+      "unitCost": "735",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "New label for box 64",
+      "quantity": "4",
+      "unitCost": "1840",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Repair of crate 65",
+      "quantity": "1",
+      "unitCost": "2230",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Lift for pallet 66",
+      "quantity": "2",
+      "unitCost": "1170",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "Storage of pallet 67",
+      "quantity": "3",
+      "unitCost": "460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Weighing of box 68",
+      "quantity": "4",
+      "unitCost": "1460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Photo of parcel 69",
+      "quantity": "1",
+      "unitCost": "735",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "New label for box 70",
+      "quantity": "2",
+      "unitCost": "1840",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Repair of crate 71",
+      "quantity": "3",
+      "unitCost": "2230",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Lift for pallet 72",
+      "quantity": "4",
+      "unitCost": "1170",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "Storage of pallet 73",
+      "quantity": "1",
+      "unitCost": "460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Weighing of box 74",
+      "quantity": "2",
+      "unitCost": "1460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Photo of parcel 75",
+      "quantity": "3",
+      "unitCost": "735",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "Refundable deposit for the crates",
+      "unitCost": "31500",
+      "vatCode": "N4",
+      "vatCodeName": "Outside the scope of VAT"
+    }
+  ],
+  "customsDuty": "5280",
+  "importVat": "46190",
+  "chargesVatCode": "P9",
+  "chargesVatCodeName": "Paid to customs for you",
+  "remarks": "Bring this page to the counter.\n\nOpen the crate only in a dry room.",
+  "paymentTerms": "Bank transfer",
+  "issueNote": "Printed at the Sample City counter."
+}
