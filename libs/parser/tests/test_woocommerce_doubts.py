@@ -161,6 +161,12 @@ def test_known_label_or_gap_in_a_free_text(name: str, line: str) -> None:
     assert is_left(first, changed)
 
 
+@pytest.mark.parametrize("name", ["seller", "buyer"])
+def test_label_with_a_short_number_in_an_address(name: str) -> None:
+    """The label is printed with a colon, but a missing one makes the value no part of the address."""
+    assert is_left("Order", vary(**{name: ("Sam", "Order Number 7031")}))
+
+
 def test_words_of_a_label_in_the_text_at_the_end() -> None:
     changed = vary(footer=("Sam", "Please quote the order number."))
 

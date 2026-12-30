@@ -145,7 +145,15 @@ def test_note(invoice: MadeInvoice, line: str) -> None:
 
 
 @pytest.mark.parametrize(
-    "line", ["Payable: 7.00 Ft", "Invoice due 2031.07.07", "The invoice number: 88", "Amount Payable: 7"]
+    "line",
+    [
+        "Payable: 7.00 Ft",
+        "Invoice due 2031.07.07",
+        "The invoice number: 88",
+        "Amount Payable: 7",
+        "Payable 5000",
+        "Gross invoice value 5371",
+    ],
 )
 def test_label_in_note(line: str) -> None:
     assert line in list_leftovers(vary(note=("Thank you", line)))
@@ -154,9 +162,9 @@ def test_label_in_note(line: str) -> None:
 @pytest.mark.parametrize("label", SENTENCE_LABELS)
 @BOTH
 def test_words_of_a_label_in_a_note(invoice: MadeInvoice, label: Label) -> None:
-    """The issuer can write them in a sentence, in any language."""
+    """The issuer can write them in a sentence, in any language. A digit that touches them does not hide them."""
     for words in list_words(label):
-        lines = (f"Please see the {words} above.", f"{words} by agreement: Sam", f"Use {words} 17/2031, please.")
+        lines = (f"Please see the {words} above.", f"{words} by agreement: Sam", f"Use {words}17/2031, please.")
         changed = vary(invoice, note=lines)
 
         assert read_fields(changed)["note"] == "\n".join(lines)

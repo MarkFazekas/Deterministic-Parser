@@ -117,7 +117,18 @@ def test_labelled_line_in_an_address_is_a_warning() -> None:
     assert "labelled_line_in_text" in [warning.code for warning in answer.warnings]
 
 
-@pytest.mark.parametrize("line", ["Payment due 7", "Customer", "9 Example Road, Partner code 7", "Issuer: 7"])
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Payment due 7",
+        "Customer",
+        "9 Example Road, Partner code 7",
+        "Issuer: 7",
+        "Payment deadline 5",
+        "Final amount payable 31-33",
+        "9 Example Road, Payment deadline 5",
+    ],
+)
 def test_label_in_an_address_is_a_leftover(line: str) -> None:
     assert line in list_leftovers(vary(buyer_address=("90009 Test Village", line)))
 

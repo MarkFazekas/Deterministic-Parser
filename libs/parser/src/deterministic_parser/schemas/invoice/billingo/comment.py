@@ -109,8 +109,8 @@ def claim_comment(reader: Reader, comment: Comment, label: Label) -> bool:
 def read_text(reader: Reader, lines: Lines, labels: CommentLabels) -> None:
     """Reads the lines, unless one may belong to another part of the document.
 
-    A known label counts at the start of a line, and a clear one with a colon anywhere. In a known language, a line such as
-    "Order: 17" is the seller's own text, so only a known label is a warning, as in "Seller 17" and "Our IBAN: 17".
+    A known label counts at the start of a line, and a clear one with a colon anywhere. In a known language, a line such
+    as "Order: 17" is the seller's own text, so only a known label is a warning, as in "Seller 17" and "Our IBAN: 17".
     """
     if reader.is_foreign:
         usual = Usual(in_sentences=labels.clear)

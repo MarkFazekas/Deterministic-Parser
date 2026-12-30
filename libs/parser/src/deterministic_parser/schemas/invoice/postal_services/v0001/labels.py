@@ -80,9 +80,11 @@ DAY = LANGUAGES.label("day", "Posting day date")
 DAY_NET = LANGUAGES.label("net amount of a day", "Day's value")
 
 LABELS = tuple(LANGUAGES.labels)
-# Nobody writes these into a name, an address or a sentence. The others are usual words.
-CLEAR_LABELS = (
+# A sentence can have these, but no name or address has them. The others are usual words.
+SENTENCE_LABELS = (
     *(INVOICE_NUMBER, SELLER, ACCOUNT, TAX_NUMBER, GROUP_TAX_NUMBER, EU_TAX_NUMBER),
     *(ISSUE_DATE, SUPPLY_DATE, DUE_DATE, PAYMENT_METHOD, ORDER_NUMBER, AGREEMENT_NUMBER, CONTRACT_NUMBER),
-    *(MAILING, SITE, BUYER, BUYER_CODE, BUYER_TAX_NUMBER, GRAND_TOTAL),
+    *(MAILING, SITE, BUYER, BUYER_CODE, BUYER_TAX_NUMBER),
 )
+# Nobody writes these into a name or an address. The total stands in no sentence either.
+CLEAR_LABELS = (*SENTENCE_LABELS, GRAND_TOTAL)

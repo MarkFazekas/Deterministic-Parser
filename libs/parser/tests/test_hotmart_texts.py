@@ -130,6 +130,7 @@ def test_label_in_the_descriptor_is_a_leftover(printed: str) -> None:
         "8 Lane VAT# QQ1",
         "vat# QQ1",
         "VAT: 5",
+        "VAT 55",
     ],
 )
 def test_unclear_label_of_the_seller(line: str) -> None:
@@ -163,7 +164,6 @@ def test_unclear_label_of_the_buyer(above: tuple[str, ...], line: str) -> None:
         ("seller", "Phone:555"),
         ("seller", "VAT ID: 5"),
         ("seller", "2nd Tax ID: 5"),
-        ("seller", "VAT 55"),
         ("seller", "Total 7"),
         ("buyer", "Tax ID: 55"),
         ("buyer", "SHIP TO: Bob"),

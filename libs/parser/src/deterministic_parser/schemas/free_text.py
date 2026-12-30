@@ -28,8 +28,27 @@ PRINTED_VALUE = r"[:#]?(?:\s+\S*[0-9]|[0-9]+(?!\S))"
 # What follows a usual word in a name or an address, as in "Total Tools", "Total & Sons", "Total-Tools", "Total, Sam",
 # "Total - Tools", "Total's" and "total@hut.example".
 NAME_GOES_ON = rf"\w|\s*&|[@.'\u2019]{LETTER}|\s*[,\u2013\u2014-]?\s*{LETTER}"
-# A currency behind a number makes it an amount. They are written as here, so "Top Floor" has none.
-SIGNS = ("Ft", "Kč", "zł", "kr", "Rs", "Rp", "Euro", "Euros", "euro", "euros")
+# A currency behind a number makes it an amount. Only these spellings count, so "Top Floor" has none. A line with another
+# spelling is read with a warning.
+SIGNS = (
+    "Ft",
+    "ft",
+    "huf",
+    "Kč",
+    "Kc",
+    "zł",
+    "kr",
+    "lei",
+    "Lei",
+    "Rs",
+    "Rp",
+    "eur",
+    "usd",
+    "Euro",
+    "Euros",
+    "euro",
+    "euros",
+)
 CURRENCIES = "|".join((*CODES, *SIGNS))
 CURRENCY = f"(?:{CURRENCIES})(?!{LETTER})"
 # A year behind the next word makes it a date, as in "8 May 2031".
@@ -69,9 +88,9 @@ def read_free_text(
     A block with a known label may be more than one text, so it stays a leftover. Any label of the schema counts at the
     start of a line if no word follows, as in "Total" and "Total: 17". If a word and a digit follow, as in
     "Total USD 61", or a short number without a colon, as in "Unit 5, Dock Road", the line is read with a warning.
-    "Total Tools Ltd" is a name. The `clear` ones, which nobody writes into a name or an address, count anywhere, unless
-    they are `usual` in this layout: then they cause a warning. So does a label that nobody knows, such as "Fax: 23". A note can have labels that count only with a
-    colon, see `Usual`.
+    "Total Tools Ltd" is a name. The `clear` ones, which nobody writes into a name or an address, count anywhere, also
+    with a short number, unless they are `usual` in this layout: then they cause a warning. So does a label that nobody
+    knows, such as "Fax: 23". A note can have labels that count only with a colon, see `Usual`.
 
     The lines have to be those that follow each other at the usual distance. Which these are depends on the layout,
     and `TextFlow` tells whether they go on at the next page.
@@ -93,8 +112,10 @@ def has_known_label(
 
     `read_free_text` does it itself. This is for a text that is no field of the document.
     """
-    start = _match_start(document.labels)
-    refused = rf"{start}(?!{NAME_GOES_ON}|{SHORT_NUMBER})|{_match_anywhere(clear)}"
+    any_label = rf"{_match_start(document.labels)}(?!{NAME_GOES_ON}|{SHORT_NUMBER})"
+    # No short number excuses these, also if the layout prints them with a colon.
+    clear_label = rf"{_match_start(clear)}(?!{NAME_GOES_ON})|{_match_anywhere(clear)}"
+    refused = f"{any_label}|{clear_label}"
     if any(line.search(refused) for line in lines):
         return True
     return has_label_with_colon(lines, usual.in_sentences)
@@ -102,7 +123,8 @@ def has_known_label(
 
 def has_label_with_colon(lines: Iterable[Text], labels: Iterable[Label]) -> bool:
     """Tells whether a line has one of the labels anywhere with a colon behind it, as in "Sam, due date: 5"."""
-    with_colon = rf"{_match_in_sentence(labels)}\s*:"
+    # Also with the point of the label, as in "Tax no.: 5".
+    with_colon = rf"{_match_in_sentence(labels)}[^\w\s]?\s*:"
     return any(line.search(with_colon) for line in lines)
 
 
@@ -153,9 +175,11 @@ def _match_start(labels: Iterable[Label]) -> str:
 
 
 def _match_in_sentence(labels: Iterable[Label]) -> str:
-    """Returns a pattern for the words of a label that are no part of longer ones. Its signs, as a colon, do not count."""
-    words = [re.sub(r"^[\W_]+", "", printed) for printed in _list_words(labels)]
-    return rf"(?i:(?<!\w)(?:{_join(words)})(?!\w))"
+    """Returns a pattern for the words of a label that are no part of longer ones. Its signs, as a colon, do not count.
+
+    A digit that touches it does not hide it.
+    """
+    return rf"(?i:(?<!{LETTER})(?:{_join(_list_words(labels))})(?!{LETTER}))"
 
 
 def _match_anywhere(labels: Iterable[Label]) -> str:
@@ -163,7 +187,8 @@ def _match_anywhere(labels: Iterable[Label]) -> str:
 
     A digit that touches it does not hide it. In a web address it has no gaps, and no value behind it.
     """
-    wordings = _list_wordings(labels)
+    # Without the slash before a second language.
+    wordings = [re.sub(r"^[\W_]+(?=\w)", "", wording) for wording in _list_wordings(labels)]
     in_address = rf"(?:{_join(wordings, gap='')})(?!{PRINTED_VALUE})"
     before = rf"(?<!{LETTER})(?:{NO_ADDRESS}|(?!{in_address}))"
     return rf"(?i:{before}(?:{_join(wordings)})(?!(?<=\w){LETTER}))"
@@ -174,8 +199,8 @@ def _list_wordings(labels: Iterable[Label]) -> list[str]:
 
 
 def _list_words(labels: Iterable[Label]) -> list[str]:
-    """Returns the wordings without the signs at their ends, such as a colon."""
-    return [re.sub(r"[\W_]+$", "", wording) for wording in _list_wordings(labels)]
+    """Returns the wordings without the signs around them, such as a colon or the slash of a second language."""
+    return [re.sub(r"^[\W_]+|[\W_]+$", "", wording) for wording in _list_wordings(labels)]
 
 
 def _join(wordings: Iterable[str], gap: str = r"\s*") -> str:

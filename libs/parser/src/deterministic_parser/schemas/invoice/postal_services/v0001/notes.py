@@ -4,7 +4,7 @@ import re
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.postal_services.v0001.claims import has_clear_label
+from deterministic_parser.schemas.free_text import has_label_with_colon, warn_about_labels_in_sentences
 from deterministic_parser.schemas.invoice.postal_services.v0001.frame import (
     HEAD,
     HEAD_LINE,
@@ -17,6 +17,7 @@ from deterministic_parser.schemas.invoice.postal_services.v0001.frame import (
     is_text,
     starts_at,
 )
+from deterministic_parser.schemas.invoice.postal_services.v0001.labels import GRAND_TOTAL, SENTENCE_LABELS
 from deterministic_parser.schemas.invoice.postal_services.v0001.pages import join_lines
 from deterministic_parser.schemas.text_flow import TextFlow
 
@@ -93,6 +94,7 @@ def read_notes(claims: Claims, notes: Notes, pages: Sequence[Text]) -> None:
     """Returns the notes as text, and compares the name of the seller with the one at the top."""
     if notes.lines and _are_sentences(claims, notes.lines, pages):
         claims.document.variable_text("payment_notes", *notes.lines)
+        warn_about_labels_in_sentences(claims.document, notes.lines, SENTENCE_LABELS)
         claims.warn_about_stamps(notes.lines)
     name = join_lines(notes.seller)
     if name and name == claims.squash("seller_name"):
@@ -101,11 +103,18 @@ def read_notes(claims: Claims, notes: Notes, pages: Sequence[Text]) -> None:
         claims.found["seller_name_again"] = name
 
 
+def _has_label(lines: Sequence[Text]) -> bool:
+    """Tells whether one of the lines has the total, or another clear label with a colon."""
+    if any(line.find_words(GRAND_TOTAL, any_case=True) for line in lines):
+        return True
+    return has_label_with_colon(lines, SENTENCE_LABELS)
+
+
 def _are_sentences(claims: Claims, lines: Sequence[Text], pages: Sequence[Text]) -> bool:
     """Tells whether the notes are plain text, in which only the number of the invoice can be larger."""
     # The larger number makes a line two texts of one cell.
     has_gap = any(len(line.cells) > 1 for line in lines)
-    if has_gap or any(map(has_clear_label, lines)):
+    if has_gap or _has_label(lines):
         return False
     large = [line for line in lines if not is_text(line, TABLE)]
     if not large:

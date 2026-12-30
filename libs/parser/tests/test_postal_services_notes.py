@@ -4,6 +4,8 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
+from checks import list_words
+from deterministic_parser.schemas.invoice.postal_services.v0001.labels import SENTENCE_LABELS
 from made_postal_services import BELOW_DAYS, BELOW_OFFICES, OFFICE_HEADERS, Drawn
 from postal_services import (
     BOTH,
@@ -17,6 +19,7 @@ from postal_services import (
 )
 
 if TYPE_CHECKING:
+    from deterministic_parser.schema import Label
     from made_postal_services import MadeInvoice
 
 NOTES = ("note", "second_note")
@@ -86,8 +89,21 @@ def test_note_at_another_place(invoice: MadeInvoice, name: str, down: float) -> 
     assert list_leftovers(invoice.move(name, down=down))
 
 
-def test_label_in_a_note() -> None:
-    assert is_noticed(PLAIN.write(note="Payment deadline: 17"))
+@pytest.mark.parametrize(
+    "line", ["Payment deadline: 17", "See the invoice grand total", "Pay it, payment deadline: 17"]
+)
+def test_label_in_a_note(line: str) -> None:
+    assert line in "\n".join(list_leftovers(PLAIN.write(note=line)))
+
+
+@pytest.mark.parametrize("label", SENTENCE_LABELS)
+def test_words_of_a_label_in_a_note(label: Label) -> None:
+    for words in list_words(label):
+        line = f"See the {words}."
+        changed = PLAIN.write(note=line)
+
+        assert line in list_notes(changed)
+        assert list_warnings(changed) == ["labelled_line_in_text"]
 
 
 @BOTH

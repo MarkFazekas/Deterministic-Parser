@@ -13,7 +13,9 @@ if TYPE_CHECKING:
 
 
 @pytest.mark.parametrize("name", ["seller_address", "remark", "note"])
-@pytest.mark.parametrize("text", ["Due date 23/02/2031", "See the waybill number: 7", "Total payable"])
+@pytest.mark.parametrize(
+    "text", ["Due date 23/02/2031", "See the waybill number: 7", "Total payable", "Amount payable 9000"]
+)
 def test_label_in_a_free_text(name: str, text: str) -> None:
     leftovers = list_leftovers(PLAIN.write(**{name: text}))
 
@@ -25,9 +27,8 @@ def test_label_in_a_free_text(name: str, text: str) -> None:
 def test_words_of_a_label_in_a_sentence(name: str, label: Label) -> None:
     """Anybody can write them there, in any language."""
     for words in list_words(label):
-        line = f"See the {words} above"
-
-        assert list_warnings(PLAIN.write(**{name: line})) == ["labelled_line_in_text"]
+        for line in (f"See the {words} above", f"See {words}2031.05.05 here"):
+            assert list_warnings(PLAIN.write(**{name: line})) == ["labelled_line_in_text"]
 
 
 @BOTH

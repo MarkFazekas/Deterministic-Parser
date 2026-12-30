@@ -144,6 +144,9 @@ def test_usual_line_causes_no_warning(library: SchemaLibrary, line: str) -> None
         "KILN DAY: 17",
         "Sam kiln day 17",
         "Kiln day as agreed",
+        "Kiln day 5",
+        "Kite code 5512",
+        "Kite code 5, Dock Road",
         "5Kiln day 17",
         "8 Lane Kite code:17",
         "8 Lane/Kiln day 17",
@@ -164,6 +167,9 @@ def test_usual_line_causes_no_warning(library: SchemaLibrary, line: str) -> None
         "Total 61,43",
         "Total 61 CHF",
         "Total 61 Ft",
+        "Total 5 lei",
+        "Total 500 eur",
+        "Total 5 Kc",
         "Total 61 €",
         "Total 61%",
         "Total 61 %",
@@ -211,6 +217,9 @@ def test_colon_in_brackets_can_be_usual(tolerant: SchemaLibrary, line: str, warn
         "Kite code by agreement: Sam",
         "Please quote kite code 17/2031 with your transfer.",
         "The kiln day is 17.",
+        "See kite code17 above",
+        "See kiln day2031.05.08 here",
+        "See 5kiln day above",
         "Kiln day as agreed",
     ],
 )
@@ -228,6 +237,8 @@ def test_label_in_a_sentence_of_a_note(note: SchemaLibrary, line: str) -> None:
         "Kiln day 61.43",
         "Kiln day 2031.05.08",
         "Our oven# 17",
+        "Oven 5000",
+        "Oven 31-33",
     ],
 )
 def test_label_with_its_value_in_a_note(note: SchemaLibrary, line: str) -> None:

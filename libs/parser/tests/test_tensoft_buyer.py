@@ -149,6 +149,7 @@ def test_labels_in_address() -> None:
 
     assert list_warnings(other) == ["labelled_line_in_text"]
     assert "Invoice due 2031.05.09" in list_leftovers(known)
+    assert "Tax number 5512" in list_leftovers(vary(buyer_address=("00313 Pretend Town", "Tax number 5512")))
 
 
 @BOTH
