@@ -11,8 +11,7 @@ it('prints the outputs of the job', async () => {
   await import('./print-ci-scope.ts');
 
   expect(write.mock.calls.map(([line]) => line)).toStrictEqual([
-    'typescript=a\n',
-    'typescript-parts=["lint typecheck test build"]\n',
+    'typescript-parts=[{"part":"1/1","projects":"a"}]\n',
     'python=b\n',
     'skip=["cli-e2e","ui-e2e","parser-ui-e2e"]\n',
     'test-parts=["1/1"]\n',

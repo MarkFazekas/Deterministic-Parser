@@ -2,10 +2,20 @@ import path from 'node:path';
 
 import { findTemplates, findTestedVersions, selectTests } from './template-tests.ts';
 
+/** A share of the projects that one runner checks. */
+export interface ProjectPart {
+  /** Such as `1/3`. */
+  readonly part: string;
+  /** Separated by commas, as Nx expects them. */
+  readonly projects: string;
+}
+
 /** What a pull request makes the CI check. */
 export interface CiScope {
   /** Projects of the job `typescript`. */
   readonly typescript: readonly string[];
+  /** The parts into which these projects are divided. */
+  readonly typescriptParts: readonly ProjectPart[];
   /** Projects of the job `python`. */
   readonly python: readonly string[];
   /** Jobs that nothing in the change can affect. Every other job must succeed. */
@@ -18,6 +28,9 @@ export interface CiScope {
 
 /** Every template version brings about half a minute of tests to each end-to-end job, whose limit is 10 minutes. */
 const versionsPerPart = 7;
+
+/** Lint, types, tests and build take 6 to 12 seconds a project, and a part should end within 5 minutes. */
+const projectsPerPart = 20;
 
 /** The end-to-end jobs, each with the project whose tests it runs. */
 const endToEndJobs = {
@@ -52,7 +65,7 @@ export function findUnownedFiles(files: readonly string[], projectRoots: readonl
 export function decideScope(
   affected: readonly string[],
   pythonProjects: readonly string[],
-): Omit<CiScope, 'skippedTests' | 'testParts'> {
+): Pick<CiScope, 'typescript' | 'python' | 'skip'> {
   const python = affected.filter((project) => pythonProjects.includes(project));
   // The jobs of the browser tests build the site. Here it would build both apps for a change of one.
   const typescript = affected.filter((project) => !python.includes(project) && project !== 'site');
@@ -82,16 +95,34 @@ export function readScope(base: string, projectRoots: readonly string[], run: Ru
   const affected = isEverything ? showProjects(run) : showProjects(run, '--affected', '--base', base, '--head', 'HEAD');
   const files = run('git', ['ls-files', '-z']).split('\0');
   const skippedTests = isEverything ? '' : findSkippedTests(base, files, changedFiles, run);
+  const scope = decideScope(affected, showProjects(run, '--projects', 'tag:type:python'));
   return {
-    ...decideScope(affected, showProjects(run, '--projects', 'tag:type:python')),
+    ...scope,
+    typescriptParts: divideProjects(scope.typescript),
     skippedTests,
-    testParts: divideTests(findTestedVersions(files, skippedTests).length),
+    testParts: nameParts(findTestedVersions(files, skippedTests).length, versionsPerPart),
   };
 }
 
-/** Names the parts for the tests of some template versions, as Playwright expects them. */
-function divideTests(versions: number): string[] {
-  const count = Math.max(1, Math.ceil(versions / versionsPerPart));
+/** Puts every project in exactly one part. */
+export function divideProjects(projects: readonly string[]): ProjectPart[] {
+  // Dealt out in turn by the last word of the name, so that every part gets its share of the slow pages.
+  const byKind = projects.toSorted((left, right) => readKind(left).localeCompare(readKind(right)));
+  const names = nameParts(projects.length, projectsPerPart);
+  return names.map((part, index) => ({
+    part,
+    projects: byKind.filter((_, position) => position % names.length === index).join(','),
+  }));
+}
+
+/** The last word of a project's name, such as `model` or `page`. */
+function readKind(project: string): string {
+  return project.slice(project.lastIndexOf('-') + 1);
+}
+
+/** Names as many parts as the items need, at least one, in the form that Playwright expects. */
+function nameParts(items: number, itemsPerPart: number): string[] {
+  const count = Math.max(1, Math.ceil(items / itemsPerPart));
   return Array.from({ length: count }, (_, index) => `${String(index + 1)}/${String(count)}`);
 }
 
