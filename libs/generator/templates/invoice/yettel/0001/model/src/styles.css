@@ -1,4 +1,6 @@
-/* All lengths are in pt, measured in originals of 2022 and 2023. cspell:ignore crispedges */
+/* All lengths are in pt, measured in originals of 2022 and 2023. */
+
+/* cspell:ignore crispedges -- a keyword of SVG */
 
 /* The margins are whole pixels, 0.75pt each. With fractions, pages can drift. */
 @page {

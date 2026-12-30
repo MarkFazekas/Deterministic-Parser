@@ -114,7 +114,7 @@
       </div>
       {%- if qrCode != blank %}
       <div class="qr-code">
-        <svg viewBox="0 0 {{ qrCode.size }} {{ qrCode.size }}" preserveAspectRatio="none" aria-hidden="true"><path d="{{ qrCode.path }}"/></svg>
+        <svg viewBox="0 0 {{ qrCode.size }} {{ qrCode.size }}" preserveAspectRatio="none" role="img" aria-label="{{ qrCode.text }}"><path d="{{ qrCode.path }}"/></svg>
         <p>Scan this QR code to pay by bank card online!</p>
       </div>
       {%- endif %}
@@ -175,11 +175,6 @@
         </td>
       </tr>
     </thead>
-    <tfoot>
-      <tr>
-        <td></td>
-      </tr>
-    </tfoot>
     <tbody>
       <tr>
         <td class="content">
@@ -395,5 +390,10 @@
         </td>
       </tr>
     </tbody>
+    <tfoot>
+      <tr>
+        <td></td>
+      </tr>
+    </tfoot>
   </table>
 </main>

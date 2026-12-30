@@ -71,7 +71,7 @@ export function presentInvoice(input: InvoiceInput): Presentation {
       issueDate: formatDate(input.issueDate),
       dueDate: formatDate(input.dueDate),
       supplyDate: formatDate(input.supplyDate),
-      qrCode: qrCode === '' ? '' : drawQrCode(qrCode),
+      qrCode: qrCode === '' ? '' : { ...drawQrCode(qrCode), text: qrCode },
       previousInvoiceDate: formatDate(input.previousInvoiceDate),
       hasPrevious:
         !isBlank(previousInvoiceNumber) || input.previousInvoiceDate !== undefined || !new Big(previousBalance).eq(0),

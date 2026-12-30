@@ -81,7 +81,7 @@ export const invoiceInputSchema = z
         description:
           'Text of the QR code beside the totals, such as "https://pay.example.com/270014". In the originals it is a ' +
           'web address with the invoice number, the amount to pay and the due date, and it is left out when there is ' +
-          'nothing to pay. It is not compared with those fields. Without it neither the QR code nor the text below it ' +
+          'nothing to pay. It is also the description of the code for a screen reader. It is not compared with those fields. Without it neither the QR code nor the text below it ' +
           'is printed.',
       }),
     logo: logoSchema.optional().meta({
