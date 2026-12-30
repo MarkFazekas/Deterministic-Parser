@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, overload
 from deterministic_parser.labelled import split_label
 from deterministic_parser.result import ParseWarning, VariableText
 from deterministic_parser.text import SchemaError
-from deterministic_parser.wording import WordingSet
+from deterministic_parser.wording import WordingSet, squash
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Sequence
@@ -191,6 +191,18 @@ class Document:  # noqa: WPS214 -- it has everything that a schema can do with a
             self._progress.claim(found)
             joined = "\n".join(text.text for text in found)
             self._progress.variable_texts.append(VariableText(name=name, text=joined))
+
+    def invisible_text(self, name: str, wording: str) -> None:
+        """Returns a sentence that the program behind the layout hides in its files, as text that is no data.
+
+        On a page without other invisible text it replaces the warning `invisible_text`, which would come with every
+        file. If anything else on the page cannot be seen, nothing changes.
+        """
+        for page in self._laid_out.extracted.pages:
+            if page.invisible_text and squash(page.invisible_text) == squash(wording):
+                self._progress.known_invisible.add(page.number)
+        if self._progress.known_invisible:
+            self._progress.variable_texts.append(VariableText(name=name, text=wording))
 
     def form_field(self, name: str) -> FilledField | None:
         """Finds a filled form field by its name; `data.read` claims it like a text."""
