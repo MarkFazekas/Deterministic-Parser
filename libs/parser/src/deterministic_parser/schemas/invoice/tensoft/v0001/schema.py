@@ -39,7 +39,7 @@ def read(document: Document) -> None:
     are_read = read_amounts(claims, sheets, body)
     if are_read and body.closing:
         read_note(claims, body.closing)
-    warn_about_missing(claims, parts.boxes, sheets[0].terms, body)
+    warn_about_missing(claims, parts.boxes, sheets[0], body)
 
 
 SCHEMA = Schema(model=TensoftData, read=read, labels=LABELS)
