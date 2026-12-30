@@ -1,0 +1,334 @@
+/* All lengths are in pt, measured in originals of 2026. */
+
+/* The margin box holds the two lines on the right. Its negative margin lowers them beside the number of the invoice,
+   which stands below the title on the first page and at the top of the others. */
+@page {
+  size: 595pt 864pt;
+  margin: 72pt 40.5pt 24pt 6.75pt; /* Whole pixels, 0.75pt each. With fractions, pages can drift. */
+
+  @top-right {
+    height: 24pt;
+    margin-bottom: -26.55pt;
+    font:
+      700 10pt/12pt Arial,
+      Arimo,
+      sans-serif;
+    font-kerning: none;
+    vertical-align: top;
+    color: #000;
+    text-align: right;
+    white-space: pre;
+    content: 'Original\aPage ' counter(page) '/' counter(pages);
+  }
+}
+
+@page :first {
+  @top-right {
+    margin-bottom: -50.55pt;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font:
+    8pt/10pt Arial,
+    Arimo,
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+p,
+td,
+dd {
+  white-space: pre-wrap;
+}
+
+th,
+dt,
+h1,
+h2 {
+  font-weight: 700;
+}
+
+/* On every page, with space for three lines that break once each. */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0.45pt;
+  width: 547.2pt;
+  height: 80.8pt;
+  line-height: 12pt;
+}
+
+/* The padding keeps the space of the footer free on every page. */
+main {
+  width: 547.65pt;
+  padding: 0 0 84pt 0.45pt;
+  box-decoration-break: clone;
+}
+
+h1 {
+  height: 24pt;
+  padding-top: 0.15pt;
+  font-size: 14pt;
+  line-height: 14pt;
+}
+
+/* A table, because Chromium repeats its header on every page, but only one that cannot break. */
+.pages {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.number {
+  display: table-header-group;
+  font-size: 10pt;
+  line-height: 12pt;
+  break-inside: avoid;
+}
+
+.number > div {
+  height: 38.55pt;
+  padding: 2.55pt 100pt 0 0;
+}
+
+.content {
+  display: table-row-group;
+}
+
+/* The table starts at the same place on every invoice, unless a text is longer than its space. */
+.parties {
+  display: grid;
+  grid-template-columns: 268.6pt 273.6pt;
+  gap: 5pt;
+  align-items: start;
+  min-height: 323.7pt;
+  padding-bottom: 12pt;
+  font-size: 10pt;
+  line-height: 12pt;
+}
+
+.seller {
+  min-height: 192pt;
+  padding-bottom: 12pt;
+}
+
+.address {
+  min-height: 72pt;
+  padding-bottom: 12pt;
+}
+
+.address + .address + .address {
+  min-height: 60pt;
+  padding-bottom: 0;
+}
+
+dl > div {
+  display: grid;
+  grid-template-columns: 201.6pt 1fr;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+table {
+  table-layout: fixed;
+  border-spacing: 0;
+}
+
+:is(th, td) {
+  padding: 2pt 0;
+  vertical-align: top;
+  text-align: left;
+}
+
+tr,
+.items tbody,
+.closing,
+.notes {
+  break-inside: avoid;
+}
+
+.amount {
+  padding-left: 2pt;
+  text-align: right;
+}
+
+.items {
+  width: 547.2pt;
+}
+
+.items col:nth-child(1) {
+  width: 30pt;
+}
+
+.items col:nth-child(2) {
+  width: 49.2pt;
+}
+
+.items col:nth-child(3) {
+  width: 72pt;
+}
+
+.items col:nth-child(4) {
+  width: 43.2pt;
+}
+
+.items col:nth-child(5) {
+  width: 28.8pt;
+}
+
+.items col:nth-child(6),
+.items col:nth-child(7) {
+  width: 57.6pt;
+}
+
+.items col:nth-child(8) {
+  width: 72pt;
+}
+
+.items col:nth-child(9) {
+  width: 64.8pt;
+}
+
+.items .article {
+  padding-right: 6pt;
+  padding-left: 28.8pt;
+}
+
+.items .base {
+  padding-left: 27.2pt;
+}
+
+/* Underscores, as in the originals. */
+.items .line {
+  height: 14.5pt;
+  padding: 0;
+  font:
+    10pt/14pt Cousine,
+    monospace;
+  white-space: nowrap;
+}
+
+.taxes {
+  width: 547.2pt;
+  margin-top: 12pt;
+}
+
+.taxes col:nth-child(1) {
+  width: 136.8pt;
+}
+
+.taxes col:nth-child(2) {
+  width: 72pt;
+}
+
+.taxes col:nth-child(3),
+.taxes col:nth-child(4),
+.taxes col:nth-child(6) {
+  width: 64.8pt;
+}
+
+.taxes col:nth-child(5) {
+  width: 72pt;
+}
+
+.total {
+  display: flex;
+  gap: 10pt;
+  justify-content: space-between;
+  margin-top: 12.1pt;
+  font-size: 10pt;
+  line-height: 14pt;
+}
+
+.details {
+  padding-top: 25.7pt;
+  break-before: page;
+}
+
+h2 {
+  font-size: 8pt;
+  line-height: 10pt;
+  break-after: avoid;
+}
+
+.second {
+  margin-top: 14pt;
+}
+
+.offices thead th,
+.days thead th {
+  padding: 3pt 4pt 1pt 0;
+  line-height: 12pt;
+}
+
+.offices td,
+.days td {
+  padding-right: 4pt;
+}
+
+.offices .amount,
+.days .amount {
+  padding-right: 0;
+}
+
+.offices {
+  width: 547.2pt;
+}
+
+.offices col:nth-child(1) {
+  width: 72pt;
+}
+
+.offices col:nth-child(2) {
+  width: 86.4pt;
+}
+
+.days {
+  width: 432pt;
+}
+
+.offices col:nth-child(n + 3),
+.days col:nth-child(1),
+.days col:nth-child(3) {
+  width: 57.6pt;
+}
+
+/* The last two share their space so that an amount of twelve digits fits. */
+.days col:nth-child(5) {
+  width: 50.4pt;
+}
+
+.offices col:nth-child(n + 3) {
+  width: 64.8pt;
+}
+
+.days col:nth-child(2),
+.days col:nth-child(4) {
+  width: 100.8pt;
+}
+
+.notes {
+  padding-top: 1pt;
+  line-height: 12pt;
+}
+
+.notes strong {
+  font-size: 10pt;
+}
+
+.signature {
+  padding-top: 12pt;
+  margin-left: 342pt;
+  font-size: 10pt;
+}

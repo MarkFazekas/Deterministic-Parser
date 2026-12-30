@@ -1,0 +1,119 @@
+{
+  "template": "invoice/postal-services/0001",
+  "currency": "HUF",
+  "invoiceNumber": "PL-6391",
+  "sellerName": "Paper Lantern Society Ltd.",
+  "sellerAddress": "SAMPLE CITY\n63 Example Quay\n00063",
+  "sellerAccount": "00000000-00000063",
+  "sellerSwift": "EXAMPLE0",
+  "sellerIban": "XX00 0000 0000 0063",
+  "sellerTaxNumber": "00000063-0-00",
+  "sellerGroupTaxNumber": "00000064-0-00",
+  "sellerEuTaxNumber": "XX00000064",
+  "issueDate": "2027-09-07",
+  "supplyDate": "2027-09-28",
+  "dueDate": "2027-10-05",
+  "paymentMethod": "Card",
+  "orderNumber": "630417",
+  "agreementNumber": "880350",
+  "identifier": "LMP",
+  "contractNumber": "990350",
+  "buyerName": "Teapot Theatre Example Ltd.",
+  "buyerAddress": "TEST SPRINGS\n35 Placeholder Lane\n00350",
+  "buyerCode": "350063",
+  "buyerTaxNumber": "00000350-0-00",
+  "items": [
+    {
+      "articleNumber": "63301",
+      "description": "Lantern hire, one evening",
+      "unit": "PC",
+      "quantity": "1",
+      "unitPrice": "4130",
+      "pricePer": "100",
+      "vatRate": "7.5"
+    },
+    {
+      "articleNumber": "63302",
+      "description": "Paper stars, folded",
+      "unit": "PC",
+      "quantity": "2",
+      "unitPrice": "106",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63303",
+      "description": "Shadow puppet repair",
+      "unit": "PC",
+      "quantity": "3",
+      "unitPrice": "109",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63304",
+      "description": "Curtain rope, braided",
+      "unit": "PC",
+      "quantity": "4",
+      "unitPrice": "112",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63305",
+      "description": "Moon on a stick",
+      "unit": "PC",
+      "quantity": "5",
+      "unitPrice": "4342",
+      "pricePer": "100",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63306",
+      "description": "Fog in a jar",
+      "unit": "PC",
+      "quantity": "6",
+      "unitPrice": "118",
+      "vatRate": "7.5"
+    },
+    {
+      "articleNumber": "63307",
+      "description": "Wooden thunder sheet",
+      "unit": "PC",
+      "quantity": "7",
+      "unitPrice": "121",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63308",
+      "description": "Feathered mask",
+      "unit": "PC",
+      "quantity": "1",
+      "unitPrice": "124",
+      "vatRate": "20"
+    }
+  ],
+  "offices": [
+    {
+      "name": "Trial Hill",
+      "periodStart": "2027-08-02",
+      "periodEnd": "2027-08-29",
+      "days": [
+        {
+          "date": "2027-08-03",
+          "amount": "580"
+        },
+        {
+          "date": "2027-08-07",
+          "amount": "1373"
+        },
+        {
+          "date": "2027-08-11",
+          "amount": "971"
+        }
+      ],
+      "grossAmount": "3414",
+      "reducedGrossAmount": "3415"
+    }
+  ],
+  "paymentNote": "What a luminous season.",
+  "referenceNote": "The secret word of the evening is PL-6391 and must stay dry.",
+  "footer": "Lantern tips: www.example.com/glow\nThis invoice is fictional and nobody has to pay it."
+}
