@@ -185,3 +185,52 @@ def test_text_across_the_edge_of_the_page_is_visible(make_library: MakeLibrary) 
 
     assert read_text(answer) == "Edge"
     assert only(answer.warnings).character_count == 1
+
+
+SENTENCE = "Secret text of the program"
+KNOW_SENTENCE = f'document.invisible_text("mark", "{SENTENCE}")'
+HIDDEN = b"q 3 Tr %b Q "
+MARK = HIDDEN % draw_text(50, 200, SENTENCE)
+READ_AND_KNOW = f"{READ_ALL}\n{KNOW_SENTENCE}"
+
+
+def test_sentence_that_the_schema_knows(make_library: MakeLibrary) -> None:
+    """It comes back as a text that is no data, and a warning would tell nothing."""
+    library = make_library({"first": READ_AND_KNOW})
+    answer = parse_as(Complete, make_pdf(SEEN + MARK), library)
+
+    mark = only(answer.variable_texts)
+    assert (mark.name, mark.text) == ("mark", SENTENCE)
+    assert not answer.warnings
+
+
+@pytest.mark.parametrize("hidden", [SECRET, draw_text(50, 220, "17")])
+def test_other_invisible_text_beside_a_known_sentence(make_library: MakeLibrary, hidden: bytes) -> None:
+    drawing = b"".join((SEEN, MARK, HIDDEN % hidden))
+    answer = parse_as(Complete, make_pdf(drawing), make_library({"first": READ_AND_KNOW}))
+
+    assert not answer.variable_texts
+    assert only(answer.warnings).code == "invisible_text"
+
+
+def test_known_sentence_on_one_page_only(make_library: MakeLibrary) -> None:
+    other = draw_text(50, 100, "Also seen")
+    read_pages = 'document.data.read("text", *document.pages)'
+    library = make_library({"first": f"{read_pages}\n{KNOW_SENTENCE}"})
+    pdf = make_pdf(SEEN + MARK, other + HIDDEN % SECRET)
+    answer = parse_as(Complete, pdf, library)
+
+    assert only(answer.warnings).page == 2
+
+
+def test_known_sentence_in_an_incomplete_document(make_library: MakeLibrary) -> None:
+    library = make_library({"first": KNOW_SENTENCE})
+
+    assert not parse_as(Incomplete, make_pdf(SEEN + MARK), library).warnings
+
+
+def test_sentence_that_no_schema_knows(make_library: MakeLibrary) -> None:
+    library = make_library({"first": READ_ALL})
+    answer = parse_as(Complete, make_pdf(SEEN + MARK), library)
+
+    assert only(answer.warnings).code == "invisible_text"

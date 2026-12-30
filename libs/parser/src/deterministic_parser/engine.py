@@ -25,12 +25,15 @@ from deterministic_parser.result import (
 from deterministic_parser.text import SchemaError
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Iterator, Sequence
 
     from deterministic_parser.extraction import CharacterTable
     from deterministic_parser.library import SchemaEntry, SchemaLibrary
     from deterministic_parser.limits import Limits
     from deterministic_parser.text import Text
+
+
+INVISIBLE_TEXT = "invisible_text"
 
 
 @dataclass(frozen=True, slots=True)
@@ -54,6 +57,14 @@ class Attempt:
             variable_texts=tuple(progress.variable_texts),
             warnings=tuple(progress.warnings),
         )
+
+    def list_warnings(self, general: Sequence[ParseWarning]) -> tuple[ParseWarning, ...]:
+        """Lists the warnings about the file and those of the schema, without invisible text that the schema knows."""
+        kept = list(general)
+        for warning in general:
+            if warning.code == INVISIBLE_TEXT and warning.page in self.progress.known_invisible:
+                kept.remove(warning)
+        return (*kept, *self.progress.warnings)
 
     @property
     def rank(self) -> tuple[int, str, str, str]:
@@ -94,7 +105,7 @@ def _warn_about_invisible(extracted: ExtractedDocument) -> Iterator[ParseWarning
     for page in extracted.pages:
         if page.invisible_count:
             yield ParseWarning(
-                code="invisible_text",
+                code=INVISIBLE_TEXT,
                 message=f"Page {page.number} has text that cannot be seen; it is not part of the data.",
                 page=page.number,
                 character_count=page.invisible_count,
@@ -210,13 +221,15 @@ def _choose(attempts: list[Attempt], extracted: ExtractedDocument, warnings: tup
     matches = [match for attempt in ranked if (match := attempt.match) is not None]
     if len(matches) > 1:
         return Ambiguous(matches=tuple(matches), warnings=warnings, images=images, links=links)
+    # One without leftovers can still have failed, so the complete one need not be the first.
+    complete = (attempt for attempt in ranked if attempt.match)
+    best = next(complete, ranked[0])
     if not matches:
-        best = ranked[0]
         return Incomplete(
             schema_version=best.version,
             data=best.progress.fields,
             variable_texts=tuple(best.progress.variable_texts),
-            warnings=(*warnings, *best.progress.warnings),
+            warnings=best.list_warnings(warnings),
             images=images,
             links=links,
             leftovers=best.progress.list_leftovers(),
@@ -228,7 +241,7 @@ def _choose(attempts: list[Attempt], extracted: ExtractedDocument, warnings: tup
         schema_version=match.schema_version,
         data=match.data,
         variable_texts=match.variable_texts,
-        warnings=(*warnings, *match.warnings),
+        warnings=best.list_warnings(warnings),
         images=images,
         links=links,
     )

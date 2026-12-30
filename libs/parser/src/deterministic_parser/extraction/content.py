@@ -54,6 +54,15 @@ class PageContent:
         return len(self._invisible) + self._unread.invisible_codes
 
     @property
+    def invisible_text(self) -> str:
+        """The characters that cannot be seen, or nothing if a letter of them is not known."""
+        if self._unread.invisible_codes:
+            return ""
+        drawn = self._drawing.characters
+        hidden = [drawn[index].character for index in sorted(self._invisible)]
+        return "".join(character.text for character in hidden)
+
+    @property
     def doubtful(self) -> tuple[Leftover, ...]:
         """The visible characters that may repeat another one or not."""
         positions = sorted(self._overprint.doubtful)

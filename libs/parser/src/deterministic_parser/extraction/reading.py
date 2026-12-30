@@ -107,6 +107,7 @@ class _DocumentReader:
             outside_content=(*drawn.pattern_texts, *self._read_annotations(annotations)),
             doubtful=drawn.doubtful,
             invisible_count=drawn.invisible_count,
+            invisible_text=drawn.invisible_text,
             repeated_count=drawn.repeated_count,
             identified_count=drawn.reading.identified_count,
             images=drawn.images,
