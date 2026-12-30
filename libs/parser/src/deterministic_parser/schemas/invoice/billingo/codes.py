@@ -26,10 +26,12 @@ SEVEN_DIGITS = r"(?:[^0-9{0}]*[0-9]){{7}}"
 # At least seven digits, either in one word or on a line without a longer word, such as "EX 9000 0039". A postal code has
 # fewer, and beside the number of a building is the name of its street.
 LONG_NUMBER = rf"(?:.*\s)?{SEVEN_DIGITS.format(r'\s')}.*|(?!.*[^\W\d_]{{4}}){SEVEN_DIGITS.format('')}.*"
+# At least seven digits in groups beside any words, such as "Tax number 90 000 0039". One sign stands between two of them.
+GROUPED_NUMBER = "(?:.*[^0-9])?(?:[0-9][ ./-]?){6,}[0-9].*"
 # The number of a country outside the EU can be as short as a postal code, but it has the letters of the country.
 SHORT_NUMBER = "[A-Z]{2} ?[0-9]{5,}"
 # What may be a number in a name or an address, whatever its line is.
-OTHER_NUMBER = f"{LONG_NUMBER}|{SHORT_NUMBER}"
+OTHER_NUMBER = f"{LONG_NUMBER}|{GROUPED_NUMBER}|{SHORT_NUMBER}"
 # That of a company, with or without its hyphens, or that of a person with a business.
 REGISTRATION_NUMBER = "[0-9]{2}-[0-9]{2}-[0-9]{6}|[0-9]{10}|[0-9]{8}"
 # Groups of eight digits, or a number without groups.

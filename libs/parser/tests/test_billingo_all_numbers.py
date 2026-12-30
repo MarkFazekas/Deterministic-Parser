@@ -47,6 +47,15 @@ OTHER_NUMBERS = (
     "CH123456",
     "EX39003",
     "RO 390039",
+    # In groups, beside words that could be those of an address.
+    "Tax number EX 931 731 939",
+    "Tax number 90 000 00039",
+    "EX 931 731 939 Springs",
+    "Springs EX 931 731 939",
+    "931 731 939 Springs",
+    "Phone 90 000 0039",
+    "Springs 900.000.039 door",
+    "Springs 90/000/0039",
 )
 PLACES = range(4)
 
@@ -111,6 +120,10 @@ def test_tax_number_far_below_an_address_is_a_leftover(design: Design) -> None:
         "9 Made-up Road 31, 3rd floor, door 39",
         "17 Invented Quay 25/2",
         "Sampleland",
+        "EX 390 00 Springs 1",
+        "EX-390 00 Springs",
+        "9 Made-up Road 31-33, door 3",
+        "Post box 3939, 00039 Springs",
         "EX3900",
     ],
 )
