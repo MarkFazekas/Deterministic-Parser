@@ -1,0 +1,28 @@
+<ol class="payments">
+  @for (payment of payments(); track payment) {
+  <li>
+    <div class="payment" role="group" [attr.aria-label]="`Payment ${$index + 1}`">
+      <gen-input-field kind="date" [label]="labels['payments[].date']" [field]="payment.date" />
+      <gen-input-field
+        hint="Without a minus, which is printed by itself"
+        kind="number"
+        [label]="labels['payments[].amount']"
+        [field]="payment.amount"
+        [unit]="currency()"
+      />
+      <button
+        matIconButton
+        class="remove"
+        type="button"
+        [attr.aria-label]="`Remove payment ${$index + 1}`"
+        (click)="remove($index, lastButton)"
+      >
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5" />
+        </svg>
+      </button>
+    </div>
+  </li>
+  }
+</ol>
+<button #lastButton="matButton" matButton="tonal" type="button" (click)="add()">Add payment</button>

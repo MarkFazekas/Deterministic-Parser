@@ -358,6 +358,10 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 
 `invoice/woocommerce/0001` copies the PDF invoice that web shops on WooCommerce send, on A4. The seller is a field like the buyer, so any shop can use it. An item has a `price` for the whole row; the `quantity` is only printed. The subtotal and the total are the sum of the prices, because the originals have neither a tax nor a discount. Amounts print as in the original, without a separator between the thousands, and forints without decimals. `footerHeading` and `footerText` stand at the bottom of the page. It has no settings. [Standard](libs/generator/templates/invoice/woocommerce/0001/samples/standard/input.json) is an example.
 
+### Yettel
+
+`invoice/yettel/0001` copies the monthly invoice that a mobile telephone company makes with its own system, on pages of 595.2 x 840 points, with English labels, many of them double. Everything that identifies the company is a field. The first page has the totals, the amount to pay and a QR code with the text of `qrCode`; the appendix after it has the details. The items stand in `sections`, and a section can start a phone number (`phoneNumber`), which lasts until the next one starts and gets a table with its sums. The `quantity` is a number or a part of a month, such as `9/30`. An item starts from its price with tax, whose digits after the decimals are cut off; the sums calculate the tax again. In forints, the net amount and the tax are each rounded to whole ones to get the amount to pay. `previousBalance` and `payments` lead to the closing balance. It has no settings. [Standard](libs/generator/templates/invoice/yettel/0001/samples/standard/input.json) is an example.
+
 ### For scripts and AI
 
 `schema <template>` prints the input schema as [JSON Schema](https://json-schema.org/) 2020-12, with the meaning, the format and the default of every field. JSON Schema cannot express every rule. The descriptions name the others, so a file that matches the JSON Schema can still be invalid; `validate` decides.

@@ -1,0 +1,82 @@
+<ol class="items">
+  @for (item of items(); track item) {
+  <li>
+    <div class="item" role="group" [attr.aria-label]="`Item ${$index + 1}`">
+      <gen-input-field
+        class="wide"
+        important="documents"
+        kind="lines"
+        [compact]="true"
+        [label]="labels['sections[].items[].description']"
+        [field]="item.description"
+      />
+      <gen-input-field
+        hint="Prints without the year"
+        kind="date"
+        [label]="labels['sections[].items[].periodStart']"
+        [field]="item.periodStart"
+      />
+      <gen-input-field
+        hint="Prints without the year"
+        kind="date"
+        [label]="labels['sections[].items[].periodEnd']"
+        [field]="item.periodEnd"
+      />
+      <gen-input-field
+        hint="Net, for one unit or a whole month"
+        kind="number"
+        [label]="labels['sections[].items[].unitCost']"
+        [field]="item.unitCost"
+        [unit]="currency()"
+      />
+      <gen-input-field
+        hint="0 if it is empty"
+        kind="number"
+        unit="%"
+        [label]="labels['sections[].items[].vatRate']"
+        [field]="item.vatRate"
+      />
+      <gen-input-field
+        hint="1 if it is empty. A part of a month is days and days of the month, such as “9/30”"
+        [label]="labels['sections[].items[].quantity']"
+        [field]="item.quantity"
+      />
+      <gen-input-field
+        hint="Such as “month”, “day” or “pcs”"
+        [label]="labels['sections[].items[].unit']"
+        [field]="item.unit"
+      />
+      <gen-input-field
+        hint="Only printed, not calculated with"
+        [label]="labels['sections[].items[].calls']"
+        [field]="item.calls"
+      />
+      <gen-input-field
+        hint="Prints above the items with the same code and in the VAT summary"
+        [label]="labels['sections[].items[].classification']"
+        [field]="item.classification"
+      />
+      <button
+        matIconButton
+        class="remove"
+        type="button"
+        [attr.aria-label]="`Remove item ${$index + 1} of section ${section()}`"
+        (click)="remove($index, lastButton)"
+      >
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5" />
+        </svg>
+      </button>
+    </div>
+  </li>
+  }
+</ol>
+<button
+  #lastButton="matButton"
+  matButton="tonal"
+  type="button"
+  [attr.aria-label]="`Add item to section ${section()}`"
+  (click)="add()"
+>
+  Add item
+</button>

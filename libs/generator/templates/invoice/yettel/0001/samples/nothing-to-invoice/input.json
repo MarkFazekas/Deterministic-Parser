@@ -1,0 +1,35 @@
+{
+  "template": "invoice/yettel/0001",
+  "currency": "HUF",
+  "invoiceNumber": "WW-2709-012",
+  "periodStart": "2027-08-01",
+  "periodEnd": "2027-08-31",
+  "issueDate": "2027-09-06",
+  "dueDate": "2027-09-29",
+  "supplyDate": "2027-09-29",
+  "paymentMethod": "Standing order",
+  "customerNumber": "700014",
+  "billingId": "9000014",
+  "brandName": "Walrus",
+  "sellerName": "Walrus Whispers Ltd.",
+  "sellerAddress": "00014 Sample City, 14 Example Street",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerAccount": "00000000-00000014-00000000",
+  "sellerWebsite": "www.example.com",
+  "sellerPhone": "0014",
+  "customerName": "Northfield Test Nursery",
+  "customerAddress": "00200 Test Springs\n240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "payerName": "Northfield Test Nursery",
+  "payerAddress": "Test Springs\n240 Sample Avenue\n00200",
+  "software": "Example Ledger",
+  "previousInvoiceNumber": "WW-2708-190",
+  "previousInvoiceDate": "2027-08-04",
+  "previousBalance": "2460",
+  "payments": [
+    {
+      "date": "2027-08-21",
+      "amount": "2460"
+    }
+  ]
+}

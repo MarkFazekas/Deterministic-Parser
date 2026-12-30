@@ -1,0 +1,60 @@
+{
+  "template": "invoice/yettel/0001",
+  "currency": "EUR",
+  "invoiceNumber": "WW-2706-160",
+  "periodStart": "2027-05-01",
+  "periodEnd": "2027-05-31",
+  "issueDate": "2027-06-04",
+  "dueDate": "2027-07-01",
+  "supplyDate": "2027-06-30",
+  "paymentMethod": "Card",
+  "customerNumber": "700417",
+  "billingId": "9000417",
+  "sellerName": "Walrus Whispers Ltd.",
+  "sellerAddress": "00014 Sample City, 14 Example Street",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerAccount": "00000000-00000014-00000000",
+  "sellerWebsite": "www.example.com",
+  "sellerPhone": "0014",
+  "customerName": "Jules Example",
+  "customerAddress": "00200 Test Springs\n240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "payerName": "Northfield Test Nursery",
+  "payerAddress": "Test Springs\n240 Sample Avenue\n00200",
+  "software": "Example Ledger",
+  "sections": [
+    {
+      "phoneNumber": "00-000-0417",
+      "items": [
+        {
+          "classification": "00.14.20",
+          "description": "Bedtime tale line",
+          "periodStart": "2027-05-09",
+          "periodEnd": "2027-05-31",
+          "quantity": "23/31",
+          "unit": "day",
+          "unitCost": "18.9",
+          "vatRate": "20"
+        },
+        {
+          "classification": "00.14.35",
+          "description": "Lullaby on request",
+          "periodStart": "2027-05-12",
+          "periodEnd": "2027-05-30",
+          "quantity": "6.00",
+          "unit": "pcs",
+          "unitCost": "0.475",
+          "vatRate": "8"
+        }
+      ]
+    }
+  ],
+  "previousInvoiceDate": "2027-05-05",
+  "previousBalance": "31.4",
+  "payments": [
+    {
+      "date": "2027-05-25",
+      "amount": "20"
+    }
+  ]
+}
