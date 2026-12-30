@@ -52,7 +52,8 @@ def read_number(claims: Claims, top: Top, feet: Sequence[Foot]) -> None:
     """Reads the number of the document, which the last line of each page repeats.
 
     A digit that touches one of them makes them differ, and then both stay leftovers. So the form can be the shared one,
-    because each issuer has a form of its own.
+    because each issuer has a form of its own. If the same text touches both, that form does not notice digits in front
+    or behind, nor a word in capitals in front, as in "PAID2031/000473".
     """
     if top.number_label is None or not claims.label(top.number_label, INVOICE_NUMBER):
         return
