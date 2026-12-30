@@ -43,7 +43,7 @@ def test_word_of_a_label_inside_a_line_is_no_label(design: Design, line: str) ->
     assert not design.list_warnings(design.vary(comment=(line,)))
 
 
-@pytest.mark.parametrize("line", ["Buyers like it.", "Seller & Sons", "Seller, Kim", "VAT is paid by the buyer"])
+@pytest.mark.parametrize("line", ["Buyers like it.", "Seller & Sons", "Seller, Kim", "VAT is owed by the buyer"])
 def test_word_of_a_label_in_a_sentence_is_no_label(design: Design, line: str) -> None:
     assert not design.list_warnings(design.vary(comment=(line,)))
 

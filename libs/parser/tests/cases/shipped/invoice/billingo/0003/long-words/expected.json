@@ -43,19 +43,25 @@
   "warnings": [
     {
       "code": "unusual_number",
-      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number: tax number.",
+      "message": "\"RP409RP409RP409RP409RP409RP409RP409RP409RP409RP409RP409RP409RP409RP409\" does not have the usual form of the number of a document, so check that nothing touches it.",
+      "page": 1,
+      "text": "RP409RP409RP409RP409RP409RP40"
+    },
+    {
+      "code": "unusual_number",
+      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number (tax number), so check that nothing touches it.",
       "page": 1,
       "text": "EX000000EX000000EX000000EX000000EX000000EX00000"
     },
     {
       "code": "unusual_number",
-      "message": "\"000000000000000000000000000000000000000000000000000000000000000000000000\" does not have the usual form of this number: registration number.",
+      "message": "\"000000000000000000000000000000000000000000000000000000000000000000000000\" does not have the usual form of this number (registration number), so check that nothing touches it.",
       "page": 1,
       "text": "00000000000000000000000000000000000000000000000"
     },
     {
       "code": "unusual_number",
-      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number: EU tax number.",
+      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number (EU tax number), so check that nothing touches it.",
       "page": 1,
       "text": "EX000000EX000000EX000000EX000000EX000000EX00000"
     },
@@ -67,7 +73,7 @@
     },
     {
       "code": "unusual_number",
-      "message": "\"EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0\" does not have the usual form of this number: SWIFT code.",
+      "message": "\"EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0\" does not have the usual form of this number (SWIFT code), so check that nothing touches it.",
       "page": 1,
       "text": "EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPL"
     },

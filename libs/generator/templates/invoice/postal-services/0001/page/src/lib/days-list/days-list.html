@@ -1,0 +1,35 @@
+<ol class="days">
+  @for (day of days(); track day) {
+  <li>
+    <div class="day" role="group" [attr.aria-label]="`Day ${$index + 1}`">
+      <gen-input-field kind="date" [label]="labels['offices[].days[].date']" [field]="day.date" />
+      <gen-input-field
+        kind="number"
+        [label]="labels['offices[].days[].amount']"
+        [field]="day.amount"
+        [unit]="currency()"
+      />
+      <button
+        matIconButton
+        class="remove"
+        type="button"
+        [attr.aria-label]="`Remove day ${$index + 1} of post office ${office()}`"
+        (click)="remove($index, lastButton)"
+      >
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5" />
+        </svg>
+      </button>
+    </div>
+  </li>
+  }
+</ol>
+<button
+  #lastButton="matButton"
+  matButton="tonal"
+  type="button"
+  [attr.aria-label]="`Add day to post office ${office()}`"
+  (click)="add()"
+>
+  Add day
+</button>

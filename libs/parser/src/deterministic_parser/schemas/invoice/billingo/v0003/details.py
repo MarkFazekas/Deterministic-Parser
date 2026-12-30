@@ -7,7 +7,14 @@ four are there.
 from functools import partial
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.billingo.entries import Entry, Field, parse_date, parse_words, read_entries
+from deterministic_parser.schemas.invoice.billingo.entries import (
+    PAYMENT_METHOD,
+    Entry,
+    Field,
+    parse_date,
+    parse_words,
+    read_entries,
+)
 from deterministic_parser.schemas.invoice.billingo.geometry import (
     are_different,
     follows,
@@ -37,7 +44,7 @@ ISSUE_DATE = Field("issue_date", labels.ISSUE_DATE, parse_date)
 PROFORMA_DATE = Field("issue_date", labels.PROFORMA_DATE, parse_date)
 SUPPLY_DATE = Field("supply_date", labels.SUPPLY_DATE, parse_date)
 DUE_DATE = Field("due_date", labels.DUE_DATE, parse_date)
-METHOD = Field("payment_method", labels.PAYMENT_METHOD, partial(parse_words, labels.SEPARATE_LABELS))
+METHOD = Field(PAYMENT_METHOD, labels.PAYMENT_METHOD, partial(parse_words, labels.SEPARATE_LABELS))
 
 
 class Details(NamedTuple):

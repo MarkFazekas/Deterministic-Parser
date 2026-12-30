@@ -234,3 +234,17 @@ def test_sentence_that_no_schema_knows(make_library: MakeLibrary) -> None:
     answer = parse_as(Complete, make_pdf(SEEN + MARK), library)
 
     assert only(answer.warnings).code == "invisible_text"
+
+
+def test_only_the_hidden_sentence_is_returned(make_library: MakeLibrary) -> None:
+    """A schema can ask for several sentences, and each question has its own answer."""
+    drawing = b" ".join((SEEN, b"q 3 Tr", SECRET, b"Q"))
+    asked = ("first", "a sentence of another program"), ("second", "secret text"), ("third", "one more sentence")
+    questions = [f"document.invisible_text{question}" for question in asked]
+    library = make_library({"first": "\n".join((READ_ALL, *questions))})
+
+    answer = parse_as(Complete, make_pdf(drawing), library)
+
+    found = only(answer.variable_texts)
+    assert (found.name, found.text) == ("second", "secret text")
+    assert not answer.warnings

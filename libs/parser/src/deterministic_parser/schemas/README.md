@@ -174,11 +174,12 @@ A free text can say that the document is cancelled, void or paid, and nothing el
 | A comment, a note or a unit | `STATUS.warn_about_sentences(document, lines)` | A line with such a word                                           |
 | Terms, an advertisement     | `STATUS.warn_about_prose(document, lines)`     | A line of a few words with such one                               |
 | A name or an address        | `STATUS.warn_about_lines(document, lines)`     | A clear word, or a line of only such words                        |
+| The name of an item         | `STATUS.warn_about_items(document, lines)`     | A clear word                                                      |
 | A way of payment            | `STATUS.warn_about_method(document, *parts)`   | Such a word, except in "credit card", "direct debit" and the like |
 
 A clear word is one that no name has, such as "cancelled", "void" and "invalid". The others, such as "paid", "copy" and "final", are common in names, so "Copy Shop" causes no warning. Only whole words count. Accents and upper case make no difference.
 
-A description of an item is not checked, because an item can be a deposit or a sample.
+In the name of an item only a clear word counts, because an item can be a deposit, a sample or "Paid parking".
 
 ## Numbers that something touches
 

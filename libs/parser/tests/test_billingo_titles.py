@@ -158,6 +158,14 @@ def test_number_of_another_document_has_a_field(line: str, other: str) -> None:
     assert not list_warnings(changed)
 
 
+@pytest.mark.parametrize("words", ["Based on proforma", "Reference invoice number:"])
+def test_text_that_touches_another_number(words: str) -> None:
+    changed = vary(comment=(f"{words} KIT-7PAID",))
+
+    assert read_fields(changed)["other_document_number"] == "KIT-7PAID"
+    assert list_warnings(changed) == ["unusual_number"]
+
+
 @pytest.mark.parametrize("line", ["Based on proforma Paid", "Based on proforma KIT-7 Paid", "See KIT-2031-7"])
 def test_other_first_line_is_a_comment(line: str) -> None:
     fields = read_fields(vary(comment=(line,)))

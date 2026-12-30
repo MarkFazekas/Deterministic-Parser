@@ -1,0 +1,45 @@
+{
+  "template": "invoice/libristo/0001",
+  "currency": "HUF",
+  "invoiceNumber": "2700631140006311400063114",
+  "orderNumber": "WEB-0063114006",
+  "issueDate": "2027-10-11",
+  "supplyDate": "2027-10-14",
+  "sellerName": "KettleUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+  "sellerAddress": "StreetUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable\nXX",
+  "sellerCompanyNumber": "000000000000000000000000000000000000000000000000000000000000",
+  "sellerTaxNumber": "XX000000000000000000000000000000000000000000000000000000000000",
+  "sellerRegistration": "RegisterUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+  "shareNote": "ShareUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+  "shareTag": "#teaUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+  "buyerName": "NorthfieldUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+  "buyerAddress": "AvenueUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable\nYY",
+  "buyerCompanyNumber": "000000000000000000000000000000000000000000000000000000000000",
+  "buyerTaxNumber": "YY000000000000000000000000000000000000000000000000000000000000",
+  "recipientName": "CaseyUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+  "recipientAddress": "LaneUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable\nYY",
+  "packingCode": "ShelfUnbreakableUnbreakableUnbreakableUnbreakable",
+  "carrierCode": "BikeUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+  "items": [
+    {
+      "description": "TeapotUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+      "code": "POT-0063-0000000-114",
+      "quantity": "999999",
+      "price": "876543210.55"
+    },
+    {
+      "description": "A tea chest of cedar wood that has a drawer for each of the four harvests of the year and a small brass label on every one of these drawers",
+      "code": "CHE-0063-812",
+      "price": "123456789.05"
+    }
+  ],
+  "shipping": "987654321.45",
+  "shippingMethod": "CourierUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+  "discount": "345678912.35",
+  "vatCurrency": "CZK",
+  "exchangeRate": "654321.123456",
+  "vatNote": "NoteUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+  "email": "kettlekettlekettlekettlekettlekettlekettlekettlekettle@example.com",
+  "phone": "+00 00000000000000000000000000000000000000000000000000",
+  "website": "www.example.com/00000000000000000000000000000000000000000000000000"
+}

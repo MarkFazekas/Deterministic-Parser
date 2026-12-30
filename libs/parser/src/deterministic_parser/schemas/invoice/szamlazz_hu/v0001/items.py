@@ -74,6 +74,7 @@ def read_item(document: Document, item: Item, money: Money) -> None:
     row, cells = item.row, item.cells
     fields = document.data.add_row("items")
     fields.read(NAME, *row.names)
+    STATUS.warn_about_items(document, row.names)
     fields.read("note", *row.note)
     _read_quantity(document, fields, item)
     fields.read(UNIT_PRICE, cells[UNIT_PRICE], convert=parse_number)

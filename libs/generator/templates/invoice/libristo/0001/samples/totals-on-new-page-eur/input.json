@@ -1,0 +1,134 @@
+{
+  "template": "invoice/libristo/0001",
+  "currency": "EUR",
+  "invoiceNumber": "270063936",
+  "orderNumber": "WEB-0936",
+  "issueDate": "2027-08-02",
+  "supplyDate": "2027-08-05",
+  "sellerName": "Kettle & Fern Ltd.",
+  "sellerAddress": "14 Example Street\n00014 Sample City\nXX",
+  "sellerCompanyNumber": "00000014",
+  "sellerTaxNumber": "XX00000014",
+  "email": "kettle@example.com",
+  "website": "www.example.com",
+  "buyerName": "Sam Placeholder",
+  "buyerAddress": "35 Placeholder Lane\n00350 Mock Harbour\nYY",
+  "recipientName": "Casey Example",
+  "recipientAddress": "63 Test Quay\n00630 Sample Bay\nYY",
+  "items": [
+    {
+      "description": "Clay teapot, shade 1",
+      "code": "SH-1",
+      "quantity": "2",
+      "price": "4.05"
+    },
+    {
+      "description": "Small cup, shade 2",
+      "code": "SH-2",
+      "price": "11.15"
+    },
+    {
+      "description": "Glass jug, shade 3",
+      "code": "SH-3",
+      "price": "18.25"
+    },
+    {
+      "description": "Storage tin, shade 4",
+      "quantity": "2",
+      "price": "25.35"
+    },
+    {
+      "description": "Bamboo tray, shade 5",
+      "code": "SH-5",
+      "price": "32.45"
+    },
+    {
+      "description": "Strainer, shade 6",
+      "code": "SH-6",
+      "price": "8.55"
+    },
+    {
+      "description": "Wooden spoon, shade 7",
+      "code": "SH-7",
+      "quantity": "2",
+      "price": "15.65"
+    },
+    {
+      "description": "Linen filter, shade 8",
+      "price": "22.75"
+    },
+    {
+      "description": "Clay teapot, shade 9",
+      "code": "SH-9",
+      "price": "29.85"
+    },
+    {
+      "description": "Small cup, shade 10",
+      "code": "SH-10",
+      "quantity": "2",
+      "price": "5.95"
+    },
+    {
+      "description": "Glass jug, shade 11",
+      "code": "SH-11",
+      "price": "12.05"
+    },
+    {
+      "description": "Storage tin, shade 12",
+      "price": "19.15"
+    },
+    {
+      "description": "Bamboo tray, shade 13",
+      "code": "SH-13",
+      "quantity": "2",
+      "price": "26.25"
+    },
+    {
+      "description": "Strainer, shade 14",
+      "code": "SH-14",
+      "price": "33.35"
+    },
+    {
+      "description": "Wooden spoon, shade 15",
+      "code": "SH-15",
+      "price": "9.45"
+    },
+    {
+      "description": "Linen filter, shade 16",
+      "quantity": "2",
+      "price": "16.55"
+    },
+    {
+      "description": "Clay teapot, shade 17",
+      "code": "SH-17",
+      "price": "23.65"
+    },
+    {
+      "description": "Small cup, shade 18",
+      "code": "SH-18",
+      "price": "30.75"
+    },
+    {
+      "description": "Glass jug, shade 19",
+      "code": "SH-19",
+      "quantity": "2",
+      "price": "6.85"
+    },
+    {
+      "description": "Storage tin, shade 20",
+      "price": "13.95"
+    },
+    {
+      "description": "Bamboo tray, shade 21",
+      "code": "SH-21",
+      "price": "20.05"
+    },
+    {
+      "description": "Strainer, shade 22",
+      "code": "SH-22",
+      "quantity": "2",
+      "price": "27.15"
+    }
+  ],
+  "shipping": "0"
+}

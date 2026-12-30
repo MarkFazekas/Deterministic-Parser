@@ -9,6 +9,7 @@ from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.billingo.entries import (
+    PAYMENT_METHOD,
     Field,
     name_by_wording,
     parse_date,
@@ -40,7 +41,7 @@ ISSUE_DATE = Field("issue_date", labels.ISSUE_DATE, parse_date)
 PROFORMA_DATE = Field("issue_date", labels.PROFORMA_DATE, parse_date)
 SUPPLY_DATE = Field("supply_date", labels.SUPPLY_DATE, parse_date)
 DUE_DATE = Field("due_date", labels.DUE_DATE, parse_date)
-METHOD = Field("payment_method", labels.PAYMENT_METHOD, partial(parse_words, labels.SEPARATE_LABELS))
+METHOD = Field(PAYMENT_METHOD, labels.PAYMENT_METHOD, partial(parse_words, labels.SEPARATE_LABELS))
 
 
 class Details(NamedTuple):

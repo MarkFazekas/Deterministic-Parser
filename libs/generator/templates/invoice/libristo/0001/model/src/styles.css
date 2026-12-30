@@ -1,0 +1,428 @@
+/* All lengths are in pt, measured in originals of 2025 and 2026. */
+
+/* Whole pixels, 0.75pt each. With fractions, pages can drift. */
+@page {
+  size: a4;
+  margin: 36pt 42pt 48.75pt;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font:
+    6.75pt/1.2 'DejaVu Serif Condensed',
+    serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+h1,
+h2 {
+  font-size: inherit;
+  font-weight: 400;
+}
+
+b,
+th,
+.strong {
+  font-weight: 700;
+}
+
+p,
+td b {
+  white-space: pre-wrap;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+/* The padding keeps the space of the footer free on every page. */
+main {
+  padding-bottom: 27pt;
+  box-decoration-break: clone;
+}
+
+/* A short document keeps the closing part and the row above the table at their places. */
+.sheet {
+  min-height: 584.4pt;
+}
+
+.head {
+  min-height: 248.9pt;
+  padding-bottom: 10pt;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 112.5pt minmax(0, 1fr);
+  column-gap: 20pt;
+  padding: 8pt 2pt 3.1pt;
+}
+
+.logo {
+  display: block;
+  width: 112.5pt;
+  height: 37.5pt;
+  object-fit: contain;
+  object-position: 0 0;
+}
+
+.title,
+.dates {
+  text-align: right;
+}
+
+h1 {
+  font-size: 12.75pt;
+}
+
+.number {
+  min-height: 27pt;
+  font-size: 22.5pt;
+}
+
+.order-number {
+  margin-top: 8.1pt;
+}
+
+.seller {
+  display: grid;
+  grid-template-columns: 117pt 164pt minmax(0, 1fr);
+  column-gap: 10.1pt;
+  min-height: 48.4pt;
+  padding: 0 2pt 7.1pt;
+  border-bottom: 0.75pt solid #888;
+}
+
+.register {
+  padding-top: 8.1pt;
+}
+
+/* A number that does not fit behind its label moves to the next line as a whole. */
+.register b {
+  display: inline-block;
+}
+
+.registration {
+  margin-top: 2.2pt;
+  font-family: 'DejaVu Serif Condensed Italic', serif;
+  font-size: 5.25pt;
+}
+
+.parties {
+  display: grid;
+  grid-template-columns: 102pt 78.2pt 104pt minmax(0, 1fr);
+  padding: 8.5pt 0 0 3.5pt;
+}
+
+.parties > :not(.share) {
+  padding-right: 7pt;
+}
+
+.parties > .register {
+  padding-right: 2.5pt;
+}
+
+.share {
+  justify-self: end;
+  width: 125pt;
+  padding-top: 30.9pt;
+  text-align: center;
+}
+
+.networks {
+  display: block;
+  width: 75pt;
+  height: 23.3pt;
+  margin: 0 auto 8.1pt;
+  fill: #1d1d1b;
+}
+
+.networks .light {
+  fill: #fff;
+}
+
+.tag {
+  font-size: 11.25pt;
+}
+
+.packing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(190pt) 112.5pt;
+  padding: 0 2pt;
+  font-size: 9pt;
+  break-inside: avoid;
+}
+
+.recipient {
+  margin-left: 7.4pt;
+}
+
+.carrier {
+  padding: 2.7pt 3.7pt 0 12pt;
+  text-align: right;
+}
+
+.barcode svg {
+  display: block;
+  width: 112.5pt;
+  height: 11.3pt;
+}
+
+table {
+  table-layout: fixed;
+  border-spacing: 1.5pt;
+}
+
+th,
+td {
+  vertical-align: top;
+  text-align: right;
+}
+
+.items {
+  width: 510.3pt;
+  margin: 7.5pt 0 0 0.5pt;
+}
+
+.items col:nth-child(1) {
+  width: 69.7pt;
+}
+
+.order .items col:nth-child(1) {
+  width: 59.5pt;
+}
+
+.items col:nth-child(3) {
+  width: 23.9pt;
+}
+
+.items col:nth-child(4) {
+  width: 34.1pt;
+}
+
+.items col:nth-child(5),
+.items col:nth-child(6) {
+  width: 59.5pt;
+}
+
+/* The grey line is a background, so that the space below it belongs to the row and is repeated with it. */
+.items thead :is(td, th) {
+  padding: 1.2pt 7.5pt 11.6pt;
+  font-size: 5.25pt;
+  font-weight: 400;
+  vertical-align: middle;
+  background: linear-gradient(#eee, #eee) 0 calc(100% - 1.5pt) / 100% 2.25pt no-repeat;
+}
+
+.items tbody td {
+  padding: 2.2pt 7.5pt 1.5pt;
+}
+
+.items tr > :nth-child(2) {
+  padding-right: 7pt;
+  text-align: start;
+}
+
+/* A long amount may use the empty space at its left before it breaks. */
+.items tbody td:is(:nth-child(5), :nth-child(6)) {
+  padding-left: 0;
+}
+
+.items tbody td:nth-child(2) {
+  padding-top: 1.5pt;
+}
+
+.items tr > :nth-child(3) {
+  padding-right: 1pt;
+  padding-left: 1pt;
+  text-align: center;
+}
+
+.code-end {
+  font-size: 7.5pt;
+}
+
+/* It makes the first line of the row higher, as in the original. */
+.icon {
+  width: 7.5pt;
+  height: 7.5pt;
+  margin: 0.52pt 5.2pt 0 0;
+  vertical-align: baseline;
+}
+
+.icon.wide {
+  width: 8.8pt;
+}
+
+.goods {
+  fill: none;
+  stroke: #000;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.items .extras td {
+  padding-bottom: 0.9pt;
+}
+
+.extras tr:first-child td {
+  padding-top: 15.5pt;
+}
+
+.extras tr:first-child td:nth-child(2) {
+  padding-top: 14.8pt;
+}
+
+/* A row stays together, and so do the sums. Only a block taller than a page is split. */
+tr,
+.closing {
+  break-inside: avoid;
+}
+
+.closing h2 {
+  padding-left: 5.8pt;
+  font-size: 9pt;
+  font-weight: 700;
+}
+
+.sums {
+  display: grid;
+  grid-template-columns: 202pt 273.6pt;
+  align-items: start;
+  justify-content: space-between;
+  padding: 7.1pt 2pt 0;
+  margin-top: 7.1pt;
+  border-top: 0.75pt solid #888;
+}
+
+.vat {
+  width: 202pt;
+}
+
+.vat th,
+.vat td {
+  padding: 3.75pt;
+}
+
+.vat th {
+  font-size: 5.25pt;
+  font-weight: 400;
+  border-bottom: 0.75pt solid #000;
+}
+
+.vat tr > :first-child {
+  text-align: start;
+}
+
+.vat col:nth-child(1) {
+  width: 37.4pt;
+}
+
+.vat col:nth-child(2) {
+  width: 56.9pt;
+}
+
+.vat col:nth-child(3) {
+  width: 40.6pt;
+}
+
+.vat-note {
+  margin-top: 9pt;
+  font-family: 'DejaVu Serif Condensed Italic', serif;
+  line-height: 8.9pt;
+}
+
+.totals {
+  width: 273.6pt;
+  font-size: 9pt;
+}
+
+.totals col:first-child {
+  width: 161.7pt;
+}
+
+.totals tr > * {
+  padding: 2.8pt 7.5pt 0;
+}
+
+.totals tr > :first-child {
+  text-align: start;
+}
+
+.totals .total > * {
+  padding: 7.5pt;
+  font-size: 11.25pt;
+  border-bottom: 0.75pt solid #000;
+}
+
+.totals .total td {
+  padding-left: 0;
+}
+
+.totals .paid > * {
+  padding-top: 9.5pt;
+}
+
+.totals .rate > * {
+  padding-top: 8.2pt;
+  font-size: 6pt;
+}
+
+.totals .rate p {
+  text-align: right;
+}
+
+.rate p + p {
+  margin-top: 8.1pt;
+}
+
+/* On every page. It comes last, so its text does too. */
+footer {
+  position: fixed;
+  right: 2pt;
+  bottom: 0;
+  left: 2pt;
+  display: grid;
+  grid-template-columns: 28pt auto minmax(0, 1fr) 8.8pt;
+  align-items: end;
+}
+
+.heart {
+  width: 20.4pt;
+  height: 16.4pt;
+  margin-bottom: 1.2pt;
+}
+
+.thanks {
+  margin-bottom: 3.5pt;
+  font-size: 14.25pt;
+  font-weight: 700;
+}
+
+.contact {
+  padding: 0 3.9pt 0 20pt;
+  margin-bottom: 4.1pt;
+  font-size: 7.5pt;
+  text-align: right;
+}
+
+.bar {
+  margin: 0 1.9pt;
+  color: #ccc;
+}
+
+.help {
+  width: 8.8pt;
+  height: 8.8pt;
+  margin-bottom: 4pt;
+  fill: none;
+  stroke: #000;
+  stroke-width: 6;
+}

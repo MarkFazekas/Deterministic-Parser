@@ -1,0 +1,47 @@
+{
+  "template": "invoice/libristo/0001",
+  "currency": "HUF",
+  "invoiceNumber": "270063114",
+  "orderNumber": "3140063",
+  "issueDate": "2027-03-09",
+  "supplyDate": "2027-03-11",
+  "sellerName": "Kettle & Fern Ltd.",
+  "sellerAddress": "14 Example Street\n00014 Sample City\nXX",
+  "sellerCompanyNumber": "00000014",
+  "sellerTaxNumber": "XX00000014",
+  "sellerRegistration": "Member 14 of the Guild of Kettle Menders, which tests every spout twice a year",
+  "email": "kettle@example.com",
+  "phone": "+00 555 0114",
+  "website": "www.example.com",
+  "shareNote": "Water first, leaves second.",
+  "shareTag": "#fern-friday",
+  "buyerName": "Northfield Test Museum",
+  "buyerAddress": "240 Sample Avenue\n00200 Test Springs\nYY",
+  "buyerCompanyNumber": "00-00-000200",
+  "buyerTaxNumber": "YY00000200",
+  "recipientName": "Casey Example",
+  "recipientAddress": "35 Placeholder Lane\n00350 Mock Harbour\nYY",
+  "packingCode": "Shelf C",
+  "carrierCode": "BIKE-7",
+  "items": [
+    {
+      "description": "Clay teapot with a bamboo handle",
+      "code": "POT-0063-114",
+      "price": "15365.20"
+    },
+    {
+      "description": "Two cups without handles",
+      "code": "CUP-0063-220",
+      "price": "3284.75"
+    },
+    {
+      "description": "Smoked black tea, a tin of 200 grams that keeps its scent for a year",
+      "code": "LEAF-0063-307",
+      "price": "2127.40"
+    }
+  ],
+  "discount": "2740.15",
+  "vatCurrency": "CZK",
+  "exchangeRate": "0.0712",
+  "vatNote": "Farm gate scheme 7: the kettle money holds no tax, so nothing can be claimed back from it."
+}

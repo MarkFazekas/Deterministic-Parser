@@ -13,6 +13,8 @@ DATE = re.compile(r"(?P<year>[0-9]{4})[.] (?P<month>[0-9]{2})[.] (?P<day>[0-9]{2
 ANY_DATE = r"[0-9]{1,4}([./-]) ?[0-9]{1,2}\1 ?[0-9]{1,4}[.]?"
 # It has a digit, no space and no small letter, so that a word which touches it is no part of it.
 CODE = "(?=.*[0-9])[0-9A-Z]+(?:[-/][0-9A-Z]+)*"
+# That of every document in the originals: letters stand only in front of the digits, with or without a sign between them.
+USUAL_NUMBER = "(?:[A-Z]+(?:[/-]| / ))*[A-Z]*[0-9]+(?:[/-][0-9]+)*"
 # Only the tax number of a company looks like this, whatever its label says.
 TAX_NUMBER = "[0-9]{8}-[0-9]-[0-9]{2}"
 # Most countries have only digits behind their two letters. These have other letters too, or fewer digits.

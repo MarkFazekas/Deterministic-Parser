@@ -3,8 +3,9 @@
 from itertools import pairwise
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schemas.invoice.billingo.codes import is_code
+from deterministic_parser.schemas.invoice.billingo.codes import USUAL_NUMBER, is_code
 from deterministic_parser.schemas.invoice.billingo.geometry import goes_on, join
+from deterministic_parser.schemas.unusual_numbers import warn_about_form
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -35,6 +36,7 @@ def read_number(document: Document, lines: Lines, form: str, width: float) -> st
     if number is None:
         return ""
     document.data.read("invoice_number", *lines, convert=lambda _: number)
+    warn_about_form(document, lines[0], "the number of a document", USUAL_NUMBER, number)
     return number
 
 

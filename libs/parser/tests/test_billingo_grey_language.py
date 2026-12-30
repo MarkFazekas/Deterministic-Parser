@@ -178,7 +178,7 @@ def test_words_that_change_the_worth_are_returned(stamp: str) -> None:
     fields = read_fields(changed)
 
     assert (fields["stamp"], fields["comment"]) == (stamp, line)
-    assert "unknown_message" in list_warnings(changed)
+    assert list_warnings(changed).count("unknown_message") == 2
 
 
 def test_unknown_label_in_a_comment_is_a_warning() -> None:

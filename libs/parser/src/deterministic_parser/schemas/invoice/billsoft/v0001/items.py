@@ -116,6 +116,7 @@ def _read_texts(claims: Claims, fields: Fields, row: Row, name: Name) -> None:
     else:
         fields.read("name", *row.names)
         _warn_about_brackets(claims, row.names)
+    STATUS.warn_about_items(claims.document, row.names)
     fields.read("note", *row.notes)
     STATUS.warn_about_sentences(claims.document, row.notes)
     for note in row.notes:

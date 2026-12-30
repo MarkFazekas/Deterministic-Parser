@@ -3,6 +3,7 @@
 from datetime import date, time
 from decimal import Decimal, InvalidOperation
 from functools import cached_property
+from operator import attrgetter
 from typing import TYPE_CHECKING, overload
 
 from deterministic_parser.labelled import split_label
@@ -198,10 +199,12 @@ class Document:  # noqa: WPS214 -- it has everything that a schema can do with a
         On a page without other invisible text it replaces the warning `invisible_text`, which would come with every
         file. If anything else on the page cannot be seen, nothing changes.
         """
-        for page in self._laid_out.extracted.pages:
-            if page.invisible_text and squash(page.invisible_text) == squash(wording):
-                self._progress.known_invisible.add(page.number)
-        if self._progress.known_invisible:
+        wanted = squash(wording)
+        pages = filter(attrgetter("invisible_text"), self._laid_out.extracted.pages)
+        # Only the pages with this sentence, because a schema can ask for several ones.
+        found = {page.number for page in pages if squash(page.invisible_text) == wanted}
+        if found:
+            self._progress.known_invisible |= found
             self._progress.variable_texts.append(VariableText(name=name, text=wording))
 
     def form_field(self, name: str) -> FilledField | None:

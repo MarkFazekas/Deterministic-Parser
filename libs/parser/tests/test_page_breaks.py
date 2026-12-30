@@ -50,10 +50,12 @@ UNCHECKED = frozenset(
         "billsoft",
         "billzone",
         "card-payment",
+        "dhl-duty",
         "elopage",
         "exotic-india",
         "innvoice",
         "nav-online",
+        "netfone",
         "rounded-table",
         "shift-network",
         "szamlazz-hu",
@@ -151,6 +153,9 @@ def name_schema(path: Path) -> str:
     return folder
 
 
+NAMES = frozenset(map(name_schema, SHIPPED))
+
+
 def has_page_breaks(path: Path) -> bool:
     """Counts the pages, which is much faster than reading them."""
     return SecondOpinion(path.read_bytes()).page_count > 1
@@ -163,21 +168,23 @@ def test_text_does_not_go_on_after_a_page_with_room(path: Path, read: Read) -> N
     document = extract(path.read_bytes(), DEFAULT_LIMITS.max_pages)
     line_count = LINE_COUNTS[name_schema(path)]
     joined = read(document).joined
+    # Otherwise the schema does not belong to the list any more.
+    assert not (joined and name_schema(path) in UNCHECKED)
     for number, changed in list_changes(document, joined, line_count):
         answer, still_joined = read(changed)
         assert number not in still_joined
         assert not isinstance(answer, Complete)
 
 
-def test_every_schema_is_checked_or_listed(read: Read) -> None:
-    checked: set[str] = set()
-    for path in filter(has_page_breaks, SHIPPED):
-        name = name_schema(path)
-        # One case is enough for a schema.
-        if name in checked:
-            continue
-        document = extract(path.read_bytes(), DEFAULT_LIMITS.max_pages)
-        if read(document).joined:
-            checked.add(name)
+def test_every_listed_schema_has_a_case() -> None:
+    assert NAMES >= UNCHECKED
 
-    assert set(map(name_schema, SHIPPED)) - checked == UNCHECKED
+
+@pytest.mark.parametrize("name", sorted(NAMES - UNCHECKED))
+def test_every_other_schema_is_checked(name: str, read: Read) -> None:
+    """One case that joins texts is enough for a schema. Each has a test of its own, because reading all takes long."""
+    cases = [path for path in SHIPPED if name_schema(path) == name]
+    long = filter(has_page_breaks, cases)
+    documents = (extract(path.read_bytes(), DEFAULT_LIMITS.max_pages) for path in long)
+
+    assert any(read(document).joined for document in documents)

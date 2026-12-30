@@ -1,0 +1,324 @@
+{
+  "template": "invoice/libristo/0001",
+  "currency": "HUF",
+  "invoiceNumber": "270064051",
+  "orderNumber": "3144051",
+  "issueDate": "2027-11-15",
+  "supplyDate": "2027-11-18",
+  "sellerName": "Kettle & Fern Ltd.",
+  "sellerAddress": "14 Example Street\n00014 Sample City\nXX",
+  "sellerCompanyNumber": "00000014",
+  "sellerTaxNumber": "XX00000014",
+  "sellerRegistration": "Member 14 of the Guild of Kettle Menders, which tests every spout twice a year",
+  "email": "kettle@example.com",
+  "phone": "+00 555 0114",
+  "website": "www.example.com",
+  "shareNote": "Water first, leaves second.",
+  "shareTag": "#fern-friday",
+  "buyerName": "Northfield Test Museum",
+  "buyerAddress": "240 Sample Avenue\n00200 Test Springs\nYY",
+  "buyerCompanyNumber": "00-00-000200",
+  "buyerTaxNumber": "YY00000200",
+  "recipientName": "Casey Example",
+  "recipientAddress": "35 Placeholder Lane\n00350 Mock Harbour\nYY",
+  "packingCode": "Shelf C",
+  "carrierCode": "BIKE-7",
+  "items": [
+    {
+      "description": "Clay teapot, pattern 1",
+      "code": "SET-0063-100",
+      "price": "1298.05"
+    },
+    {
+      "description": "Small cup, pattern 2",
+      "code": "SET-0063-101",
+      "price": "2335.75"
+    },
+    {
+      "description": "Glass jug, pattern 3, wrapped in straw and packed in a box of its own so that it survives the ride",
+      "code": "SET-0063-102",
+      "price": "3372.45"
+    },
+    {
+      "description": "Storage tin, pattern 4",
+      "code": "SET-0063-103",
+      "price": "1409.15"
+    },
+    {
+      "description": "Bamboo tray, pattern 5",
+      "code": "SET-0063-104",
+      "price": "2446.85"
+    },
+    {
+      "description": "Strainer, pattern 6",
+      "code": "SET-0063-105",
+      "price": "3483.55"
+    },
+    {
+      "description": "Wooden spoon, pattern 7",
+      "code": "SET-0063-106",
+      "price": "1520.25"
+    },
+    {
+      "description": "Linen filter, pattern 8, wrapped in straw and packed in a box of its own so that it survives the ride",
+      "code": "SET-0063-107",
+      "price": "2557.95"
+    },
+    {
+      "description": "Clay teapot, pattern 9",
+      "code": "SET-0063-108",
+      "price": "3594.65"
+    },
+    {
+      "description": "Small cup, pattern 10",
+      "code": "SET-0063-109",
+      "price": "1631.35"
+    },
+    {
+      "description": "Glass jug, pattern 11",
+      "code": "SET-0063-110",
+      "price": "2668.05"
+    },
+    {
+      "description": "Storage tin, pattern 12",
+      "code": "SET-0063-111",
+      "price": "3705.75"
+    },
+    {
+      "description": "Bamboo tray, pattern 13, wrapped in straw and packed in a box of its own so that it survives the ride",
+      "code": "SET-0063-112",
+      "price": "1742.45"
+    },
+    {
+      "description": "Strainer, pattern 14",
+      "code": "SET-0063-113",
+      "price": "2779.15"
+    },
+    {
+      "description": "Wooden spoon, pattern 15",
+      "code": "SET-0063-114",
+      "price": "3816.85"
+    },
+    {
+      "description": "Linen filter, pattern 16",
+      "code": "SET-0063-115",
+      "price": "1853.55"
+    },
+    {
+      "description": "Clay teapot, pattern 17",
+      "code": "SET-0063-116",
+      "price": "2890.25"
+    },
+    {
+      "description": "Small cup, pattern 18, wrapped in straw and packed in a box of its own so that it survives the ride",
+      "code": "SET-0063-117",
+      "price": "3127.95"
+    },
+    {
+      "description": "Glass jug, pattern 19",
+      "code": "SET-0063-118",
+      "price": "1164.65"
+    },
+    {
+      "description": "Storage tin, pattern 20",
+      "code": "SET-0063-119",
+      "price": "2201.35"
+    },
+    {
+      "description": "Bamboo tray, pattern 21",
+      "code": "SET-0063-120",
+      "price": "3238.05"
+    },
+    {
+      "description": "Strainer, pattern 22",
+      "code": "SET-0063-121",
+      "price": "1275.75"
+    },
+    {
+      "description": "Wooden spoon, pattern 23, wrapped in straw and packed in a box of its own so that it survives the ride",
+      "code": "SET-0063-122",
+      "price": "2312.45"
+    },
+    {
+      "description": "Linen filter, pattern 24",
+      "code": "SET-0063-123",
+      "price": "3349.15"
+    },
+    {
+      "description": "Clay teapot, pattern 25",
+      "code": "SET-0063-124",
+      "price": "1386.85"
+    },
+    {
+      "description": "Small cup, pattern 26",
+      "code": "SET-0063-125",
+      "price": "2423.55"
+    },
+    {
+      "description": "Glass jug, pattern 27",
+      "code": "SET-0063-126",
+      "price": "3460.25"
+    },
+    {
+      "description": "Storage tin, pattern 28, wrapped in straw and packed in a box of its own so that it survives the ride",
+      "code": "SET-0063-127",
+      "price": "1497.95"
+    },
+    {
+      "description": "Bamboo tray, pattern 29",
+      "code": "SET-0063-128",
+      "price": "2534.65"
+    },
+    {
+      "description": "Strainer, pattern 30",
+      "code": "SET-0063-129",
+      "price": "3571.35"
+    },
+    {
+      "description": "Wooden spoon, pattern 31",
+      "code": "SET-0063-130",
+      "price": "1608.05"
+    },
+    {
+      "description": "Linen filter, pattern 32",
+      "code": "SET-0063-131",
+      "price": "2645.75"
+    },
+    {
+      "description": "Clay teapot, pattern 33, wrapped in straw and packed in a box of its own so that it survives the ride",
+      "code": "SET-0063-132",
+      "price": "3682.45"
+    },
+    {
+      "description": "Small cup, pattern 34",
+      "code": "SET-0063-133",
+      "price": "1719.15"
+    },
+    {
+      "description": "Glass jug, pattern 35",
+      "code": "SET-0063-134",
+      "price": "2756.85"
+    },
+    {
+      "description": "Storage tin, pattern 36",
+      "code": "SET-0063-135",
+      "price": "3793.55"
+    },
+    {
+      "description": "Bamboo tray, pattern 37",
+      "code": "SET-0063-136",
+      "price": "1830.25"
+    },
+    {
+      "description": "Strainer, pattern 38, wrapped in straw and packed in a box of its own so that it survives the ride",
+      "code": "SET-0063-137",
+      "price": "2867.95"
+    },
+    {
+      "description": "Wooden spoon, pattern 39",
+      "code": "SET-0063-138",
+      "price": "3904.65"
+    },
+    {
+      "description": "Linen filter, pattern 40",
+      "code": "SET-0063-139",
+      "price": "1141.35"
+    },
+    {
+      "description": "Clay teapot, pattern 41",
+      "code": "SET-0063-140",
+      "price": "2178.05"
+    },
+    {
+      "description": "Small cup, pattern 42",
+      "code": "SET-0063-141",
+      "price": "3215.75"
+    },
+    {
+      "description": "Glass jug, pattern 43, wrapped in straw and packed in a box of its own so that it survives the ride",
+      "code": "SET-0063-142",
+      "price": "1252.45"
+    },
+    {
+      "description": "Storage tin, pattern 44",
+      "code": "SET-0063-143",
+      "price": "2289.15"
+    },
+    {
+      "description": "Bamboo tray, pattern 45",
+      "code": "SET-0063-144",
+      "price": "3326.85"
+    },
+    {
+      "description": "Strainer, pattern 46",
+      "code": "SET-0063-145",
+      "price": "1363.55"
+    },
+    {
+      "description": "Wooden spoon, pattern 47",
+      "code": "SET-0063-146",
+      "price": "2400.25"
+    },
+    {
+      "description": "Linen filter, pattern 48, wrapped in straw and packed in a box of its own so that it survives the ride",
+      "code": "SET-0063-147",
+      "price": "3437.95"
+    },
+    {
+      "description": "Clay teapot, pattern 49",
+      "code": "SET-0063-148",
+      "price": "1474.65"
+    },
+    {
+      "description": "Small cup, pattern 50",
+      "code": "SET-0063-149",
+      "price": "2511.35"
+    },
+    {
+      "description": "Glass jug, pattern 51",
+      "code": "SET-0063-150",
+      "price": "3548.05"
+    },
+    {
+      "description": "Storage tin, pattern 52",
+      "code": "SET-0063-151",
+      "price": "1585.75"
+    },
+    {
+      "description": "Bamboo tray, pattern 53, wrapped in straw and packed in a box of its own so that it survives the ride",
+      "code": "SET-0063-152",
+      "price": "2622.45"
+    },
+    {
+      "description": "Strainer, pattern 54",
+      "code": "SET-0063-153",
+      "price": "3659.15"
+    },
+    {
+      "description": "Wooden spoon, pattern 55",
+      "code": "SET-0063-154",
+      "price": "1696.85"
+    },
+    {
+      "description": "Linen filter, pattern 56",
+      "code": "SET-0063-155",
+      "price": "2733.55"
+    },
+    {
+      "description": "Clay teapot, pattern 57",
+      "code": "SET-0063-156",
+      "price": "3770.25"
+    },
+    {
+      "description": "Small cup, pattern 58, wrapped in straw and packed in a box of its own so that it survives the ride",
+      "code": "SET-0063-157",
+      "price": "1807.95"
+    }
+  ],
+  "shipping": "3260.80",
+  "shippingMethod": "Cargo bicycle",
+  "discount": "7415.35",
+  "vatCurrency": "CZK",
+  "exchangeRate": "0.070385",
+  "vatNote": "Farm gate scheme 7: the kettle money holds no tax, so nothing can be claimed back from it."
+}

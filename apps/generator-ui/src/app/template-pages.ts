@@ -69,6 +69,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-innvoice-0001-page');
     return library.innvoiceForm;
   },
+  'invoice/libristo/0001': async () => {
+    const library = await import('@generator/invoice-libristo-0001-page');
+    return library.libristoForm;
+  },
   'invoice/linkedin/0001': async () => {
     const library = await import('@generator/invoice-linkedin-0001-page');
     return library.linkedinForm;
@@ -80,6 +84,10 @@ export const templatePages: TemplatePages = {
   'invoice/netfone/0001': async () => {
     const library = await import('@generator/invoice-netfone-0001-page');
     return library.netfoneForm;
+  },
+  'invoice/postal-services/0001': async () => {
+    const library = await import('@generator/invoice-postal-services-0001-page');
+    return library.postalServicesForm;
   },
   'invoice/purchase-confirmed/0001': async () => {
     const library = await import('@generator/invoice-purchase-confirmed-0001-page');

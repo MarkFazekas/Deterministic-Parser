@@ -63,6 +63,8 @@
       "@generator/invoice-hotmart-0001-page": ["./libs/generator/templates/invoice/hotmart/0001/page/src/index.ts"],
       "@generator/invoice-innvoice-0001-model": ["./libs/generator/templates/invoice/innvoice/0001/model/src/index.ts"],
       "@generator/invoice-innvoice-0001-page": ["./libs/generator/templates/invoice/innvoice/0001/page/src/index.ts"],
+      "@generator/invoice-libristo-0001-model": ["./libs/generator/templates/invoice/libristo/0001/model/src/index.ts"],
+      "@generator/invoice-libristo-0001-page": ["./libs/generator/templates/invoice/libristo/0001/page/src/index.ts"],
       "@generator/invoice-linkedin-0001-model": ["./libs/generator/templates/invoice/linkedin/0001/model/src/index.ts"],
       "@generator/invoice-linkedin-0001-page": ["./libs/generator/templates/invoice/linkedin/0001/page/src/index.ts"],
       "@generator/invoice-nav-online-0001-model": [
@@ -73,6 +75,12 @@
       ],
       "@generator/invoice-netfone-0001-model": ["./libs/generator/templates/invoice/netfone/0001/model/src/index.ts"],
       "@generator/invoice-netfone-0001-page": ["./libs/generator/templates/invoice/netfone/0001/page/src/index.ts"],
+      "@generator/invoice-postal-services-0001-model": [
+        "./libs/generator/templates/invoice/postal-services/0001/model/src/index.ts"
+      ],
+      "@generator/invoice-postal-services-0001-page": [
+        "./libs/generator/templates/invoice/postal-services/0001/page/src/index.ts"
+      ],
       "@generator/invoice-purchase-confirmed-0001-model": [
         "./libs/generator/templates/invoice/purchase-confirmed/0001/model/src/index.ts"
       ],

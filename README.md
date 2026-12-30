@@ -32,6 +32,7 @@ The command prints the result as JSON. The schema library reads these layouts, a
 - Invoice / Billingo, also in its blue design and its older design with grey lines
 - Invoice / Billsoft
 - Invoice / billzone
+- Invoice / DHL Duty
 - Invoice / Digistore24
 - Invoice / elopage
 - Invoice / Exotic India
@@ -39,6 +40,7 @@ The command prints the result as JSON. The schema library reads these layouts, a
 - Invoice / Innvoice
 - Invoice / LinkedIn
 - Invoice / Nav Online, in its present and its earlier design
+- Invoice / Netfone
 - Invoice / Purchase Confirmed
 - Invoice / Rounded Table
 - Invoice / Shift Network
@@ -307,6 +309,10 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 
 `invoice/innvoice/0001` copies the electronic invoice and the proforma that an invoicing service makes for its users, on A4, with English labels. The setting `kind` chooses between them, and `paid` prints "PAID!" at the end of an invoice. Only an invoice has a `fulfilmentDate` and the `proformaNumber` of the proforma that it follows. An item has a `note` in italics below its `description`, and a `vatRate` or a `vatCode`, whose meaning prints below the total. The total also stands in English words. Dates look like "2027.05.18." and amounts like "14 650,00". What the service says about itself is a field. [Standard](libs/generator/templates/invoice/innvoice/0001/samples/standard/input.json) is an example.
 
+### Libristo
+
+`invoice/libristo/0001` copies the invoice and the order confirmation that a web shop sends to a business in another country, on A4, with English labels. The setting `kind` is `invoice` by default, or `order`, which prints the `orderNumber` as its title and has no VAT summary. Everything that identifies the shop is a field. An item has a `price` for the whole row, a `quantity` that is only printed, and a `code` right behind the description. There is no VAT: an invoice says that its total was paid in advance and repeats it in a VAT summary, which `vatCurrency` and `exchangeRate` convert row by row. A total in forints is rounded to a multiple of 5, with a row for the difference. [Standard](libs/generator/templates/invoice/libristo/0001/samples/standard/input.json) is an example.
+
 ### LinkedIn
 
 `invoice/linkedin/0001` copies the tax invoice that LinkedIn makes for a paid subscription, on US Letter. The issuer is a field like the buyer, so the samples use an invented one. Every page repeats the heading and the address of the issuer, and the notes have a page of their own. The invoice is paid: its payment is the total, and its balance is 0. `discount` prints as the last row of the items. `renewalNote` and `helpNote` print on the last page, where text in square brackets looks like a link. Without a `taxRate` the VAT is 0%, and a note about the reverse charge is printed. Every currency has its code before the amount, as in "EUR64.00". It has no settings. [Standard](libs/generator/templates/invoice/linkedin/0001/samples/standard/input.json) is an example.
@@ -362,6 +368,10 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 ### WooCommerce
 
 `invoice/woocommerce/0001` copies the PDF invoice that web shops on WooCommerce send, on A4. The seller is a field like the buyer, so any shop can use it. An item has a `price` for the whole row; the `quantity` is only printed. The subtotal and the total are the sum of the prices, because the originals have neither a tax nor a discount. Amounts print as in the original, without a separator between the thousands, and forints without decimals. `footerHeading` and `footerText` stand at the bottom of the page. It has no settings. [Standard](libs/generator/templates/invoice/woocommerce/0001/samples/standard/input.json) is an example.
+
+### Postal Services
+
+`invoice/postal-services/0001` copies the invoice that a postal company sends to business customers with its accounting system, on pages of 595 x 864 points, with English labels. Everything that identifies the company is a field. An item with a `pricePer` such as `1000` has its price for that many units, and a third line says so. The VAT is calculated from the sum of each rate, and the largest item takes the difference to the rounded VAT of the items. `offices` print on a page of their own, with their values and days, which nothing compares with the items. Discounts and surcharges always print as 0. It has no settings. [Standard](libs/generator/templates/invoice/postal-services/0001/samples/standard/input.json) is an example.
 
 ### Yettel
 
