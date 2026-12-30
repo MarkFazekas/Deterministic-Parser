@@ -4,9 +4,11 @@ from decimal import Decimal
 from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.invoice.dhl_duty.v0001.labels import STATUS
 from deterministic_parser.schemas.invoice.dhl_duty.v0001.values import (
     parse_amount,
     parse_code,
+    parse_name,
     parse_quantity,
     parse_unit_price,
 )
@@ -15,7 +17,7 @@ from deterministic_parser.schemas.unusual_numbers import warn_about_quantity
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
-    from deterministic_parser.schema import Document, Text
+    from deterministic_parser.schema import Text
     from deterministic_parser.schemas.invoice.dhl_duty.v0001.claims import Claims, Convert
     from deterministic_parser.schemas.invoice.dhl_duty.v0001.places import Sheet
 
@@ -40,7 +42,7 @@ ITEMS = Table(
     name="items",
     columns=MappingProxyType(
         {
-            "name": str,
+            "name": parse_name,
             "quantity": parse_quantity,
             "unit_price": parse_unit_price,
             "net": parse_amount,
@@ -55,7 +57,7 @@ ITEMS = Table(
 RATES = Table(
     name="vat_rates",
     columns=MappingProxyType(
-        {"code": parse_code, "name": str, "rate": parse_amount, "base": parse_amount, "vat": parse_amount}
+        {"code": parse_code, "name": parse_name, "rate": parse_amount, "base": parse_amount, "vat": parse_amount}
     ),
     main="rate",
     end="breakdown_vat label",
@@ -97,7 +99,7 @@ def read_rows(claims: Claims, table: Table, rows: Sequence[Row]) -> None:
     if not all(are_known) or not rows:
         return
     for row in rows:
-        _read_row(claims.document, table, row)
+        _read_row(claims, table, row)
     claims.found[table.name] = str(len(rows))
 
 
@@ -116,9 +118,12 @@ def _find_row(sheet: Sheet, table: Table, first: Text) -> Row | None:
     return Row(cells, numbers) if is_empty or not missing else None
 
 
-def _read_row(document: Document, table: Table, row: Row) -> None:
-    fields = document.data.add_row(table.name)
+def _read_row(claims: Claims, table: Table, row: Row) -> None:
+    fields = claims.document.data.add_row(table.name)
     for column, convert in table.columns.items():
         fields.read(column, row.cells.get(column), convert=convert)
+    name = row.cells.get("name")
+    if name and STATUS.is_stamp(name.text):
+        STATUS.warn_about_lines(claims.document, [name])
     if table is ITEMS and not row.numbers["net"]:
-        warn_about_quantity(document, row.cells["quantity"])
+        warn_about_quantity(claims.document, row.cells["quantity"])

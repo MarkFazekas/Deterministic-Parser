@@ -52,6 +52,11 @@ def parse_code(text: str) -> str | None:
     return text if CODE.fullmatch(text) else None
 
 
+def parse_name(text: str) -> str | None:
+    """Understands a name, which has a letter."""
+    return text if any(map(str.isalpha, text)) else None
+
+
 def parse_number(text: str) -> str | None:
     """Understands the number of a document or a party: a code with a digit."""
     return parse_code(text) if re.search("[0-9]", text) else None

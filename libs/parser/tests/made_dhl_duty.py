@@ -58,7 +58,7 @@ TEXTS: Mapping[str, Drawn] = MappingProxyType(
         "waybill_colon": Drawn(132.1, 428, ":"),
         "date_colon": Drawn(145.1, 428, ":"),
         "due_colon": Drawn(158.1, 428, ":"),
-        "partner": Drawn(106.4, 439, "QUAYCODE"),
+        "partner": Drawn(106.4, 439, "SEASHELL"),
         "number": Drawn(119.4, 439, "PPT0000719"),
         "waybill": Drawn(132.4, 439, "0071553"),
         "date": Drawn(145.4, 439, "09/02/2031"),

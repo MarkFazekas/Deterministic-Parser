@@ -12,11 +12,17 @@ if TYPE_CHECKING:
 ALWAYS: Mapping[str, str] = MappingProxyType(
     {
         "seller_name": "name of the seller",
+        "seller_address": "address of the seller",
+        "seller_tax_number": "tax number of the seller",
+        "seller_website": "web site of the seller",
         "buyer_name": "name of the buyer",
+        "buyer_address": "address of the buyer",
         "invoice_number": "invoice number",
         "waybill_number": "waybill number",
         "issue_date": "issue date",
         "due_date": "due date",
+        "sender_iata_code": "IATA code of the sender",
+        "consignee_iata_code": "IATA code of the consignee",
         "identification_number": "identification number",
         "supply_date": "supply date",
         "items": "items",

@@ -4,7 +4,7 @@ from dataclasses import replace
 from itertools import repeat
 
 import pytest
-from dhl_duty import BOTH, FOREIGN, PLAIN, empty, list_leftovers, list_warnings, read_complete, read_fields
+from dhl_duty import BOTH, FOREIGN, PLAIN, empty, is_noticed, list_leftovers, list_warnings, read_complete, read_fields
 from made_dhl_duty import Drawn, MadeInvoice
 
 MISTAKE = "amounts_do_not_add_up"
@@ -121,6 +121,15 @@ def test_last_row_of_the_breakdown(row: str, message: str) -> None:
 def test_wrong_number_in_an_item(item: str) -> None:
     assert MISTAKE in list_warnings(replace(PLAIN, items=(item, STAMPS)))
     assert list_leftovers(replace(FOREIGN, items=(item, STAMPS)))
+
+
+@pytest.mark.parametrize("name", ["Cancelled", "51.00", "09/03/2031"])
+def test_name_of_a_row(name: str) -> None:
+    item = STAMPS.replace("Stamps", name)
+    rate = NO_TAX.replace("No tax", name)
+
+    assert is_noticed(replace(PLAIN, items=(PAPERWORK, item)))
+    assert is_noticed(replace(PLAIN, rates=(USUAL, rate, CUSTOMS)))
 
 
 @pytest.mark.parametrize("rows", ITEM_ROWS)

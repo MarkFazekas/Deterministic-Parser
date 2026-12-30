@@ -26,7 +26,10 @@ if TYPE_CHECKING:
 # What repeats another text of the page.
 REPEATED = ("waybill_barcode", "number_barcode", "billing", "breakdown_vat", "own", "payable", "amount_barcode")
 # The values without which a document has a warning.
-NEEDED = ("number", "waybill", "date", "due", "declaration", "supply", "seller", "page_number")
+NEEDED = (
+    *("number", "waybill", "date", "due", "declaration", "supply", "page_number"),
+    *("seller", "seller_tax_number", "website", "sender", "receiver"),
+)
 # The wordings of the labels that stand alone, by their names.
 ALONE = tuple(filter(re.compile("label|header").search, PLAIN.texts))
 # Their text goes on with a number.
@@ -52,7 +55,7 @@ def test_every_field(invoice: MadeInvoice) -> None:
         "buyer_name": "Mock Placeholder",
         "buyer_address": "17 Pretend Road\n00317 Mock Hill",
         "buyer_tax_number": "XX00000317",
-        "partner_code": "QUAYCODE",
+        "partner_code": "SEASHELL",
         "waybill_number": "0071553",
         "sender_iata_code": "XCC",
         "consignee_iata_code": "XDD",
