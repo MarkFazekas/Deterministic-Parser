@@ -1,0 +1,197 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "netfone",
+    "version": "0001"
+  },
+  "data": {
+    "title": "INVOICE",
+    "kind": "invoice",
+    "customer_number": "700063",
+    "seller_name": "Lamplight Interpreters Ltd.",
+    "seller_address": "00014 Sample City, 14 Example Street",
+    "seller_bank": "Example Bank",
+    "seller_bank_account": "00000000-00000014-00000000",
+    "seller_tax_number": "00000014-0-00",
+    "seller_phone": "+000 000 0014",
+    "seller_email": "desk@example.com",
+    "seller_website": "www.example.com",
+    "buyer_name": "Northfield Test Museum",
+    "buyer_address": "00200 Test Springs\n240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "mailing_address": "Northfield Test Museum\nTicket office\n240 Sample Avenue\nTest Springs 00200",
+    "supply_date": "2027-09-03",
+    "issue_date": "2027-09-14",
+    "due_date": "2027-10-14",
+    "payment_method": "Card",
+    "invoice_number": "LFI-27-0588",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "items": [
+      {
+        "contract_number": "LF-263",
+        "description": "Floor plan in large print",
+        "vat_rate": "8",
+        "unit": "pcs",
+        "unit_price": "318.4",
+        "net": "4776",
+        "vat": "382.08",
+        "gross": "5158.08",
+        "quantity": "15"
+      },
+      {
+        "contract_number": "LF-263",
+        "description": "Lamp for the reading desk",
+        "vat_rate": "20",
+        "unit": "pcs",
+        "unit_price": "7460",
+        "net": "14920",
+        "vat": "2984",
+        "gross": "17904",
+        "quantity": "2"
+      },
+      {
+        "contract_number": "LF-263",
+        "phone_number": "000000263",
+        "group": "Equipment",
+        "description": "Loan of a guide system, September",
+        "vat_rate": "20",
+        "unit": "weeks",
+        "unit_price": "6840.25",
+        "net": "13680.5",
+        "vat": "2736.1",
+        "gross": "16416.6",
+        "quantity": "2"
+      },
+      {
+        "contract_number": "LF-263",
+        "phone_number": "000000263",
+        "group": "Interpreters",
+        "description": "Welsh interpreter on the line",
+        "vat_rate": "20",
+        "unit": "min",
+        "unit_price": "149.5",
+        "net": "3948.3",
+        "vat": "789.66",
+        "gross": "4737.96",
+        "duration": "26:23"
+      },
+      {
+        "contract_number": "LF-263",
+        "phone_number": "000000264",
+        "group": "Interpreters",
+        "description": "Icelandic interpreter on the line",
+        "vat_rate": "20",
+        "unit": "min",
+        "unit_price": "163",
+        "net": "684.6",
+        "vat": "136.92",
+        "gross": "821.52",
+        "duration": "4:12"
+      },
+      {
+        "contract_number": "LF-263",
+        "phone_number": "000000264",
+        "group": "Interpreters",
+        "description": "Goodwill for an echo on the line",
+        "vat_rate": "20",
+        "unit_price": "-210.4",
+        "net": "-210.4",
+        "vat": "-42.08",
+        "gross": "-252.48",
+        "quantity": "1"
+      },
+      {
+        "contract_number": "LF-270",
+        "phone_number": "000000270",
+        "group": "Books",
+        "description": "Dictionary of museum words, on loan",
+        "vat_rate": "8",
+        "unit": "pcs",
+        "unit_price": "965",
+        "net": "3860",
+        "vat": "308.8",
+        "gross": "4168.8",
+        "quantity": "4"
+      }
+    ],
+    "phone_numbers": [
+      {
+        "contract_number": "LF-263",
+        "number": "000000263",
+        "net": "17628.8",
+        "vat": "3525.76",
+        "gross": "21154.56"
+      },
+      {
+        "contract_number": "LF-263",
+        "number": "000000264",
+        "net": "474.2",
+        "vat": "94.84",
+        "gross": "569.04"
+      },
+      {
+        "contract_number": "LF-270",
+        "number": "000000270",
+        "net": "3860",
+        "vat": "308.8",
+        "gross": "4168.8"
+      }
+    ],
+    "contracts": [
+      {
+        "number": "LF-263",
+        "name": "Night guide",
+        "net": "37799",
+        "vat": "6986.68",
+        "gross": "44785.68"
+      },
+      {
+        "number": "LF-270",
+        "name": "Reading room",
+        "net": "3860",
+        "vat": "308.8",
+        "gross": "4168.8"
+      }
+    ],
+    "net_total": "41659",
+    "vat_total": "7295",
+    "total": "48954",
+    "total_in_words": "that is -forty-eight thousand nine hundred fifty-four Ft-",
+    "amount_payable": "48954",
+    "rounding": "-0.48",
+    "vat_rates": [
+      {
+        "rate": "0",
+        "net": "0",
+        "vat": "0"
+      },
+      {
+        "rate": "8",
+        "net": "8636",
+        "vat": "691"
+      },
+      {
+        "rate": "20",
+        "net": "33023",
+        "vat": "6605"
+      }
+    ],
+    "footnote": "*Contains intermediated services",
+    "notice": "Our interpreters have a day off on 6 October. On that day the line answers in English only, and a call costs half of its usual price."
+  },
+  "warnings": [
+    {
+      "code": "rounding_difference",
+      "message": "The VAT amounts of the rates add up to 7296, but their total is 7295.",
+      "page": 1
+    }
+  ],
+  "variable_texts": [
+    {
+      "name": "legal_notes",
+      "text": "Lamplight Interpreters is a fictional company, and nobody has to pay this.\nPrinted by Example Ledger for a test."
+    }
+  ]
+}

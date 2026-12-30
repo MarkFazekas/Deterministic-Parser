@@ -1,0 +1,377 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "netfone",
+    "version": "0001"
+  },
+  "data": {
+    "title": "INVOICE",
+    "kind": "invoice",
+    "customer_number": "700168",
+    "seller_name": "Lamplight Interpreters Ltd.",
+    "seller_address": "00014 Sample City, 14 Example Street",
+    "seller_bank": "Example Bank",
+    "seller_bank_account": "00000000-00000014-00000000",
+    "seller_tax_number": "00000014-0-00",
+    "seller_phone": "+000 000 0014",
+    "seller_email": "desk@example.com",
+    "seller_website": "www.example.com",
+    "buyer_name": "Northfield Test Museum",
+    "buyer_address": "00200 Test Springs\n240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "mailing_address": "Northfield Test Museum\nTicket office\n240 Sample Avenue\nTest Springs 00200",
+    "supply_date": "2027-02-09",
+    "issue_date": "2027-02-18",
+    "due_date": "2027-03-20",
+    "payment_method": "Standing order",
+    "invoice_number": "LFI-27-0790",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "items": [
+      {
+        "contract_number": "LF-340",
+        "phone_number": "000000340",
+        "group": "Equipment",
+        "description": "Rental of a headset",
+        "vat_rate": "20",
+        "unit": "pcs",
+        "unit_price": "1385.4",
+        "net": "2770.8",
+        "vat": "554.16",
+        "gross": "3324.96",
+        "quantity": "2"
+      },
+      {
+        "contract_number": "LF-340",
+        "phone_number": "000000340",
+        "group": "Equipment",
+        "description": "Phrase book in Basque",
+        "vat_rate": "8",
+        "unit": "pc",
+        "unit_price": "2655",
+        "net": "2655",
+        "vat": "212.4",
+        "gross": "2867.4",
+        "quantity": "1"
+      },
+      {
+        "contract_number": "LF-340",
+        "phone_number": "000000340",
+        "group": "Interpreters",
+        "description": "Basque interpreter on the line, for a group of visitors who\nbooked their tour by phone",
+        "vat_rate": "20",
+        "unit": "min",
+        "unit_price": "120",
+        "net": "360",
+        "vat": "72",
+        "gross": "432",
+        "duration": "3:00"
+      },
+      {
+        "contract_number": "LF-340",
+        "phone_number": "000000340",
+        "group": "Interpreters",
+        "description": "Dutch interpreter on the line, for a group of visitors who booked\ntheir tour by phone",
+        "vat_rate": "20",
+        "unit": "min",
+        "unit_price": "140",
+        "net": "1015",
+        "vat": "203",
+        "gross": "1218",
+        "duration": "7:15"
+      },
+      {
+        "contract_number": "LF-340",
+        "phone_number": "000000340",
+        "group": "Interpreters",
+        "description": "Greek interpreter on the line, for a group of visitors who booked\ntheir tour by phone",
+        "vat_rate": "20",
+        "unit": "min",
+        "unit_price": "160",
+        "net": "1840",
+        "vat": "368",
+        "gross": "2208",
+        "duration": "11:30"
+      },
+      {
+        "contract_number": "LF-340",
+        "phone_number": "000000340",
+        "group": "Interpreters",
+        "description": "Manx interpreter on the line, for a group of visitors who booked\ntheir tour by phone",
+        "vat_rate": "20",
+        "unit": "min",
+        "unit_price": "180",
+        "net": "2835",
+        "vat": "567",
+        "gross": "3402",
+        "duration": "15:45"
+      },
+      {
+        "contract_number": "LF-340",
+        "phone_number": "000000340",
+        "group": "Interpreters",
+        "description": "Slovene interpreter on the line, for a group of visitors who\nbooked their tour by phone",
+        "vat_rate": "20",
+        "unit": "min",
+        "unit_price": "200",
+        "net": "3800",
+        "vat": "760",
+        "gross": "4560",
+        "duration": "19:00"
+      },
+      {
+        "contract_number": "LF-340",
+        "phone_number": "000000340",
+        "group": "Goodwill",
+        "description": "Rental of a headset, a present for a new branch",
+        "vat_rate": "20",
+        "unit": "pc",
+        "unit_price": "-1385.4",
+        "net": "-1385.4",
+        "vat": "-277.08",
+        "gross": "-1662.48",
+        "quantity": "1"
+      },
+      {
+        "contract_number": "LF-341",
+        "phone_number": "000000341",
+        "group": "Equipment",
+        "description": "Rental of a headset",
+        "vat_rate": "20",
+        "unit": "pcs",
+        "unit_price": "1385.4",
+        "net": "4156.2",
+        "vat": "831.24",
+        "gross": "4987.44",
+        "quantity": "3"
+      },
+      {
+        "contract_number": "LF-341",
+        "phone_number": "000000341",
+        "group": "Equipment",
+        "description": "Phrase book in Dutch",
+        "vat_rate": "8",
+        "unit": "pc",
+        "unit_price": "2655",
+        "net": "2655",
+        "vat": "212.4",
+        "gross": "2867.4",
+        "quantity": "1"
+      },
+      {
+        "contract_number": "LF-341",
+        "phone_number": "000000341",
+        "group": "Interpreters",
+        "description": "Frisian interpreter on the line, for a group of visitors who\nbooked their tour by phone",
+        "vat_rate": "20",
+        "unit": "min",
+        "unit_price": "140",
+        "net": "595",
+        "vat": "119",
+        "gross": "714",
+        "duration": "4:15"
+      },
+      {
+        "contract_number": "LF-341",
+        "phone_number": "000000341",
+        "group": "Interpreters",
+        "description": "Latvian interpreter on the line, for a group of visitors who\nbooked their tour by phone",
+        "vat_rate": "20",
+        "unit": "min",
+        "unit_price": "160",
+        "net": "1360",
+        "vat": "272",
+        "gross": "1632",
+        "duration": "8:30"
+      },
+      {
+        "contract_number": "LF-341",
+        "phone_number": "000000341",
+        "group": "Interpreters",
+        "description": "Romansh interpreter on the line, for a group of visitors who\nbooked their tour by phone",
+        "vat_rate": "20",
+        "unit": "min",
+        "unit_price": "180",
+        "net": "2295",
+        "vat": "459",
+        "gross": "2754",
+        "duration": "12:45"
+      },
+      {
+        "contract_number": "LF-341",
+        "phone_number": "000000341",
+        "group": "Interpreters",
+        "description": "Swedish interpreter on the line, for a group of visitors who\nbooked their tour by phone",
+        "vat_rate": "20",
+        "unit": "min",
+        "unit_price": "200",
+        "net": "3200",
+        "vat": "640",
+        "gross": "3840",
+        "duration": "16:00"
+      },
+      {
+        "contract_number": "LF-341",
+        "phone_number": "000000341",
+        "group": "Interpreters",
+        "description": "Corsican interpreter on the line, for a group of visitors who\nbooked their tour by phone",
+        "vat_rate": "20",
+        "unit": "min",
+        "unit_price": "120",
+        "net": "2430",
+        "vat": "486",
+        "gross": "2916",
+        "duration": "20:15"
+      },
+      {
+        "contract_number": "LF-341",
+        "phone_number": "000000341",
+        "group": "Goodwill",
+        "description": "Rental of a headset, a present for a new branch",
+        "vat_rate": "20",
+        "unit": "pc",
+        "unit_price": "-1385.4",
+        "net": "-1385.4",
+        "vat": "-277.08",
+        "gross": "-1662.48",
+        "quantity": "1"
+      },
+      {
+        "contract_number": "LF-355",
+        "phone_number": "000000355",
+        "group": "Equipment",
+        "description": "Rental of a headset, week 1",
+        "vat_rate": "20",
+        "unit": "pc",
+        "unit_price": "1385.4",
+        "net": "1385.4",
+        "vat": "277.08",
+        "gross": "1662.48",
+        "quantity": "1"
+      },
+      {
+        "contract_number": "LF-355",
+        "phone_number": "000000355",
+        "group": "Equipment",
+        "description": "Rental of a headset, week 2",
+        "vat_rate": "20",
+        "unit": "pc",
+        "unit_price": "1385.4",
+        "net": "1385.4",
+        "vat": "277.08",
+        "gross": "1662.48",
+        "quantity": "1"
+      },
+      {
+        "contract_number": "LF-355",
+        "phone_number": "000000355",
+        "group": "Equipment",
+        "description": "Rental of a headset, week 3",
+        "vat_rate": "20",
+        "unit": "pc",
+        "unit_price": "1385.4",
+        "net": "1385.4",
+        "vat": "277.08",
+        "gross": "1662.48",
+        "quantity": "1"
+      },
+      {
+        "contract_number": "LF-355",
+        "phone_number": "000000355",
+        "group": "Equipment",
+        "description": "Rental of a headset, week 4",
+        "vat_rate": "20",
+        "unit": "pc",
+        "unit_price": "1385.4",
+        "net": "1385.4",
+        "vat": "277.08",
+        "gross": "1662.48",
+        "quantity": "1"
+      }
+    ],
+    "phone_numbers": [
+      {
+        "contract_number": "LF-340",
+        "number": "000000340",
+        "net": "13890.4",
+        "vat": "2459.48",
+        "gross": "16349.88"
+      },
+      {
+        "contract_number": "LF-341",
+        "number": "000000341",
+        "net": "15305.8",
+        "vat": "2742.56",
+        "gross": "18048.36"
+      },
+      {
+        "contract_number": "LF-355",
+        "number": "000000355",
+        "net": "5541.6",
+        "vat": "1108.32",
+        "gross": "6649.92"
+      }
+    ],
+    "contracts": [
+      {
+        "number": "LF-340",
+        "name": "Harbour tours",
+        "net": "13890.4",
+        "vat": "2459.48",
+        "gross": "16349.88"
+      },
+      {
+        "number": "LF-341",
+        "name": "Castle tours",
+        "net": "15305.8",
+        "vat": "2742.56",
+        "gross": "18048.36"
+      },
+      {
+        "number": "LF-355",
+        "name": "Attic tours",
+        "net": "5541.6",
+        "vat": "1108.32",
+        "gross": "6649.92"
+      }
+    ],
+    "net_total": "34738",
+    "vat_total": "6310",
+    "total": "41048",
+    "total_in_words": "that is -forty-one thousand forty-eight Ft-",
+    "amount_payable": "41048",
+    "rounding": "-0.16",
+    "vat_rates": [
+      {
+        "rate": "0",
+        "net": "0",
+        "vat": "0"
+      },
+      {
+        "rate": "8",
+        "net": "5310",
+        "vat": "425"
+      },
+      {
+        "rate": "20",
+        "net": "29428",
+        "vat": "5886"
+      }
+    ],
+    "footnote": "*Contains intermediated services"
+  },
+  "warnings": [
+    {
+      "code": "rounding_difference",
+      "message": "The VAT amounts of the rates add up to 6311, but their total is 6310.",
+      "page": 2
+    }
+  ],
+  "variable_texts": [
+    {
+      "name": "legal_notes",
+      "text": "Lamplight Interpreters is a fictional company, and nobody has to pay this.\nPrinted by Example Ledger for a test."
+    }
+  ]
+}
