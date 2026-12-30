@@ -112,6 +112,29 @@ def test_growing_table(invoice: MadeInvoice, count: int) -> None:
     assert read_fields(long)["total"] == str(120 * count)
 
 
+@pytest.mark.parametrize("pages", ["1", "2", "12"])
+@BOTH
+def test_missing_table_header(invoice: MadeInvoice, pages: str) -> None:
+    """A row can be lost together with the header, so each page with rows and no header causes a warning."""
+    numbers = tuple(map(int, pages))
+    long = with_many_items(invoice, 25)
+    answer = read_complete(vary(long, pages_without_header=numbers))
+
+    warnings = [warning for warning in answer.warnings if warning.code == "part_missing"]
+    assert [warning.page for warning in warnings] == list(numbers)
+    assert not find_messages(read_complete(long), "part_missing")
+
+
+@BOTH
+def test_page_without_items(invoice: MadeInvoice) -> None:
+    """A page that has only the summary has no header, and that is usual."""
+    long = with_many_items(invoice, 13)
+    pages = read_complete(long).variable_texts[-1]
+
+    assert pages.text == "1/2\n2/2"
+    assert not find_messages(read_complete(long), "part_missing")
+
+
 @pytest.mark.parametrize("order", ["1", "12", "13", "1123", "1223", "1233", "132"])
 @BOTH
 def test_wrong_pages(invoice: MadeInvoice, order: str) -> None:

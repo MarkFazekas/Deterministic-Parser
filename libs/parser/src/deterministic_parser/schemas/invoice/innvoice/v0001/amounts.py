@@ -75,6 +75,7 @@ def read_amounts(claims: Claims, body: Body, names: dict[str, str]) -> bool:
     numbers = None if body.has_unread_line else _collect(items, rates, summary, money)
     if not _check(claims, numbers, summary.payable.page):
         return False
+    _warn_about_headers(claims, body)
     are_headers_known = [claims.label_all(header, COLUMNS) for header in body.headers]
     if all(are_headers_known):
         for item in filter(None, items):
@@ -84,6 +85,13 @@ def read_amounts(claims: Claims, body: Body, names: dict[str, str]) -> bool:
             _read_rate(claims, rate, money, names)
     _read_totals(claims, summary, money)
     return True
+
+
+def _warn_about_headers(claims: Claims, body: Body) -> None:
+    """Warns about each page with items but no header, because a row can be lost together with it."""
+    for page in body.pages_without_header:
+        message = f"The table on page {page} has no header, so a part of the page may be missing."
+        claims.document.warn("part_missing", message, page)
 
 
 def _check(claims: Claims, numbers: Numbers | None, page: int) -> bool:
