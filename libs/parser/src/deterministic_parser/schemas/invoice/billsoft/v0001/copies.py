@@ -137,10 +137,8 @@ def _read_notes(claims: Claims, copies: Copies) -> None:
     claims.document.data.read("copy_note", note)
     is_short = len(note.text.split()) < SHORTEST_NOTE
     is_expected = claims.is_foreign or CERTIFIED.is_known(note.text)
-    if is_short or not is_expected:
+    if is_short or not is_expected or note.text.isupper():
         claims.warn_about_sentence(note)
-    else:
-        claims.warn_about_stamp(note)
     for other in repeated:
         claims.document.fixed_text(other, note.text)
 

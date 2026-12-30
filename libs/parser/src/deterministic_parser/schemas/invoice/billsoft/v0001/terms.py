@@ -4,7 +4,7 @@ import re
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.invoice.billsoft.v0001.frame import find_middle, is_centered, is_text, split_cells
-from deterministic_parser.schemas.invoice.billsoft.v0001.labels import LABELS, TERMS
+from deterministic_parser.schemas.invoice.billsoft.v0001.labels import LABELS, STATUS, TERMS
 from deterministic_parser.schemas.invoice.billsoft.v0001.values import parse_code, parse_date
 
 if TYPE_CHECKING:
@@ -28,8 +28,8 @@ def read_terms(claims: Claims, sheet: Sheet) -> None:
     claimed = map(claims.label, sheet.terms, TERMS, strict=True)
     method, *are_dates, number = claimed
     cells = [_find_value(sheet, printed) for printed in sheet.terms]
-    if method:
-        document.data.read("payment_method", cells[0], convert=_parse_words)
+    if method and cells[0]:
+        _read_method(document, cells[0])
     if number:
         _read_number(document, cells[-1], sheet.foot.number)
     printed_dates = cells[1:-1] if all(are_dates) else ()
@@ -37,6 +37,11 @@ def read_terms(claims: Claims, sheet: Sheet) -> None:
     if claims.is_foreign and dates:
         document.warn("dates_by_order", BY_ORDER, sheet.page.page)
     _check_dates(document, dates)
+
+
+def _read_method(document: Document, printed: Text) -> None:
+    if document.data.read("payment_method", printed, convert=_parse_words):
+        STATUS.warn_about_method(document, printed)
 
 
 def _read_dates(document: Document, cells: Sequence[Text | None]) -> dict[str, date]:

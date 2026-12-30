@@ -8,8 +8,10 @@ from typing import NamedTuple
 
 from deterministic_parser.schema import Label
 from deterministic_parser.schemas.languages import Languages
+from deterministic_parser.schemas.status_words import StatusWords
 
 LANGUAGES = Languages(__file__)
+STATUS = StatusWords(LANGUAGES)
 
 
 class Pair(NamedTuple):

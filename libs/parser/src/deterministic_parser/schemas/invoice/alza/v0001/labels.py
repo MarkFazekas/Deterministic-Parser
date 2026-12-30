@@ -1,8 +1,10 @@
 """The labels of the layout. Their wordings in other languages belong into `.po` files in this folder."""
 
 from deterministic_parser.schemas.languages import Languages
+from deterministic_parser.schemas.status_words import StatusWords
 
 LANGUAGES = Languages(__file__)
+STATUS = StatusWords(LANGUAGES)
 
 INVOICE = LANGUAGES.label("title of an invoice", "Invoice")
 CREDIT_NOTE = LANGUAGES.label("title of a credit note", "Credit note")

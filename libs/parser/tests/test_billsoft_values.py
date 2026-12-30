@@ -102,5 +102,12 @@ def test_price_of_zero_proves_no_quantity() -> None:
     )
 
     assert not list_warnings(clear)
-    assert list_warnings(unclear) == ["unusual_number"]
+    assert list_warnings(unclear) == ["ambiguous_number"]
     assert read_incomplete(other).leftovers
+
+
+def test_whole_discount_proves_no_quantity() -> None:
+    changed = with_one_item(PLAIN, "1.000 pcs|100 %|830.00|0|20 %|0|0 Ft")
+    answer = read_complete(changed)
+
+    assert ["amount of the item is zero" in warning.message for warning in answer.warnings] == [True]

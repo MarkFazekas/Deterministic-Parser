@@ -3,11 +3,13 @@
 from typing import TYPE_CHECKING
 
 from deterministic_parser.schemas.languages import Languages
+from deterministic_parser.schemas.status_words import StatusWords
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Text
 
 LANGUAGES = Languages(__file__)
+STATUS = StatusWords(LANGUAGES)
 
 INVOICE = LANGUAGES.label("title of an invoice", "Invoice")
 PROFORMA = LANGUAGES.label("title of a proforma", "Proforma")

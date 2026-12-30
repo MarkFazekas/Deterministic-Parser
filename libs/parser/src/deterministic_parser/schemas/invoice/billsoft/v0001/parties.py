@@ -24,6 +24,7 @@ from deterministic_parser.schemas.invoice.billsoft.v0001.labels import (
     CLEAR_LABELS,
     EMAIL,
     SELLER,
+    STATUS,
     TAX_NUMBER,
 )
 from deterministic_parser.schemas.invoice.billsoft.v0001.values import leave_out_brackets, parse_code
@@ -94,10 +95,12 @@ def read_parties(claims: Claims, sheet: Sheet) -> None:
     if claims.label(seller.label, SELLER):
         read_free_text(claims.document, "seller_name", seller.names, clear=CLEAR_LABELS)
         read_free_text(claims.document, "seller_address", seller.address, clear=CLEAR_LABELS)
+        STATUS.warn_about_lines(claims.document, [*seller.names, *seller.address])
         _read_fields(claims, seller.fields, SELLER_FIELDS)
     if claims.label(buyer.label, BUYER):
         read_free_text(claims.document, "buyer_name", buyer.names, clear=CLEAR_LABELS)
         read_free_text(claims.document, "buyer_address", buyer.address, clear=CLEAR_LABELS)
+        STATUS.warn_about_lines(claims.document, [*buyer.names, *buyer.address])
         _read_fields(claims, buyer.fields, BUYER_FIELDS)
 
 
@@ -148,7 +151,9 @@ def _read_field(claims: Claims, field: Field, labels: Sequence[Label], names: Na
         return None
     data = claims.document.data
     data.read(names[label], printed)
-    data.read("bank_name", bank, convert=leave_out_brackets)
+    if bank:
+        data.read("bank_name", bank, convert=leave_out_brackets)
+        STATUS.warn_about_lines(claims.document, [bank])
     if not _has_form(printed.text, label):
         _warn_about_number(claims, printed)
     return label

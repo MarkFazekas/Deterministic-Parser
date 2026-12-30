@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.currencies import find_currency, list_possible_decimals
 from deterministic_parser.schemas.dates import make_date
+from deterministic_parser.schemas.unusual_numbers import CODE_FORM
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
@@ -43,6 +44,8 @@ USUAL_VAT = "[A-Z]{2}[0-9]{8}"
 USUAL_IBAN = "[A-Z]{2}[0-9]{26}"
 USUAL_PHONE = "[+][0-9]{11,12}|[0-9]{2}-[0-9]-[0-9]{3}-[0-9]{4}"
 USUAL_REFERENCE = "[0-9]{5}|[0-9]{10}"
+USUAL_NUMBER = f"(?:[A-Z]+ )?(?:{CODE_FORM})"
+USUAL_BIC = "[A-Z]{6}[0-9A-Z]{2}(?:[0-9A-Z]{3})?"
 USUAL_POSTAL_CODE = "[0-9]{4,5}"
 CONTACT = f"{WEBSITE}|{EMAIL}"
 POSTAL_CODE = "(?=.*[0-9])[0-9A-Z]+(?:[ -][0-9A-Z]+)?"

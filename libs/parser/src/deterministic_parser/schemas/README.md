@@ -14,7 +14,7 @@ schemas/
         schema.py           output model and `read`
 ```
 
-`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that the versions of one schema share stands beside their folders, as in [Transaction Details](invoice/transaction_details), where each version states its measures as a `Design`. Code goes into a shared module only when a second schema needs exactly the same, and the results of no other schema may change. It stands beside the document types, not in a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code and the number of its decimals, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`named_dates.py`](named_dates.py) reads dates with the name of a month [in any language](#dates-in-any-language), [`languages.py`](languages.py) reads the wordings of labels [in other languages](#wordings-in-other-languages), [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the [amounts](#amounts-that-do-not-add-up) of an invoice add up, [`spacing.py`](spacing.py) measures the distances between lines, [`text_flow.py`](text_flow.py) tells whether a text [goes on at the next page](#texts-over-several-pages), and [`free_text.py`](free_text.py) reads [names and addresses](#names-and-addresses). A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
+`wise_web/v0001` becomes the name `wise-web` and the version `0001`. Every folder needs an empty `__init__.py`. Code that the versions of one schema share stands beside their folders, as in [Transaction Details](invoice/transaction_details), where each version states its measures as a `Design`. Code goes into a shared module only when a second schema needs exactly the same, and the results of no other schema may change. It stands beside the document types, not in a folder: [`currencies.py`](currencies.py) finds the currency of a printed symbol or code and the number of its decimals, [`money.py`](money.py) understands numbers and amounts, [`dates.py`](dates.py) makes dates, [`named_dates.py`](named_dates.py) reads dates with the name of a month [in any language](#dates-in-any-language), [`languages.py`](languages.py) reads the wordings of labels [in other languages](#wordings-in-other-languages), [`iban.py`](iban.py) verifies check digits, [`browser.py`](browser.py) finds the header and the footer of a browser, [`sums.py`](sums.py) checks whether the [amounts](#amounts-that-do-not-add-up) of an invoice add up, [`spacing.py`](spacing.py) measures the distances between lines, [`text_flow.py`](text_flow.py) tells whether a text [goes on at the next page](#texts-over-several-pages), [`free_text.py`](free_text.py) reads [names and addresses](#names-and-addresses), [`unusual_numbers.py`](unusual_numbers.py) warns about [numbers that something may touch](#numbers-that-something-touches), and [`status_words.py`](status_words.py) warns about [words such as "void"](#words-about-the-state-of-the-document). A long schema can have more modules in its version folder, as [Wise Web](invoice/wise_web/v0001) has.
 
 Import from `deterministic_parser.schema` and Pydantic only. Never import pdfplumber.
 
@@ -162,6 +162,27 @@ It reads all lines or none, and the answer tells which:
 - `Maple Ltd. (Tax number: 5)` causes the warning too. If the originals have such brackets, `Usual(has_brackets=True)` leaves it out, as [Shift Network](invoice/shift_network/v0001/parties.py) does.
 - For a text with other rules for known labels, `warn_about_labels(document, lines)` gives only the warnings. State the reason in the code. In [Wise Web](invoice/wise_web/v0001/top.py), for example, the user often types such a line, so a warning would say little.
 
+## Words about the state of the document
+
+A free text can say that the document is cancelled, void or paid, and nothing else on the page may show it. Such a word is read as part of the text, and `StatusWords` gives the warning `unknown_message` for it. Choose the rule by what is usual at the place, so that ordinary text causes no warning:
+
+| Place                       | Use                                            | What causes the warning                                           |
+| --------------------------- | ---------------------------------------------- | ----------------------------------------------------------------- |
+| A comment, a note or a unit | `STATUS.warn_about_sentences(document, lines)` | A line with such a word                                           |
+| Terms, an advertisement     | `STATUS.warn_about_prose(document, lines)`     | A line of a few words with such one                               |
+| A name or an address        | `STATUS.warn_about_lines(document, lines)`     | A clear word, or a line of only such words                        |
+| A way of payment            | `STATUS.warn_about_method(document, *parts)`   | Such a word, except in "credit card", "direct debit" and the like |
+
+A clear word is one that no name has, such as "cancelled", "void" and "invalid". The others, such as "paid", "copy" and "final", are common in names, so "Copy Shop" causes no warning. Only whole words count. Accents and upper case make no difference.
+
+A description of an item is not checked, because an item can be a deposit or a sample.
+
+## Numbers that something touches
+
+A digit or a word right behind a number becomes a part of it, and no gap shows that. If the label is known, the number is read, and `warn_about_form(document, number, "an order number", form)` gives the warning `unusual_number` if it has another form than usual. The default is the form of a serial number, which ends with digits. Give a stricter form if the originals have one, as [Billzone](invoice/billzone/v0001/doubts.py) does. Take the forms that the originals have, so that a usual number causes no warning. A digit at the end of a serial number cannot be noticed, nor in the default form a word inside it.
+
+Three digits behind a point or a comma can be decimals or thousands. The amounts tell which, except in an item whose amount is zero. `warn_about_quantity(document, quantity)` gives the warning `ambiguous_number` for such an item.
+
 ## Wordings in other languages
 
 The code has only English wordings. Those of another language stand in a `.po` file in the folder of the version, named after the language, such as `de.po`. Each version has its own files. A schema that has some makes its labels with `Languages`, as [elopage](invoice/elopage/v0001/labels.py) does:
@@ -173,7 +194,7 @@ DUE_DATE = LANGUAGES.label("due date", "Due date", "Due date:", "Payable by")
 
 The context of an entry is the role of the label, and the message is its first English wording. If the language has several wordings, write each on a line of its own, with `\n` between them:
 
-<!-- cspell:ignore fällig -- a German wording as an example -->
+<!-- cspell:ignore fällig storniert ungültig bezahlt -- German wordings as examples -->
 
 ```po
 msgid ""
@@ -194,12 +215,26 @@ To add a language:
 2. Give each label of the schema its wordings as the layout prints them. If the layout prints no such label in this language, or the same one as in English, repeat the English wording; it adds nothing.
 3. Add a case in this language, except for Hungarian, and run the tests. [`test_languages.py`](../../../tests/test_languages.py) finds every `.po` file, and refuses an entry that is missing, unknown, empty, fuzzy or there twice, and a wording without `\n` before the next one.
 
+A file can also have [words about the state of the document](#words-about-the-state-of-the-document), one on each line, if the schema gives its `Languages` to `StatusWords`. The clear ones have the message `cancelled`, and the others `paid`. The code has the English ones, so both entries may be left out:
+
+```po
+msgctxt "words about the state of the document"
+msgid "cancelled"
+msgstr ""
+"storniert\n"
+"ungültig"
+
+msgctxt "words about the state of the document"
+msgid "paid"
+msgstr "bezahlt"
+```
+
 For Hungarian there is no case, because a sample document would be Hungarian text outside of a `.po` file. Check `hu.po` with real documents on the owner's machine instead: read all originals of the layout without and with the file.
 
 - Every value must stay the same. Only `kind` and the fields that need a known title or label may change, and no document may become incomplete.
 - Every `kind` must agree with the title on the page.
 - Count each warning before and after. `unknown_label` that is left shows a wording that is missing.
-- Take only labels, titles and fixed sentences that the program prints itself. Most stand in documents of more than one issuer; a wording of a single one is fine if it is clearly a text of the program. A text that an issuer or buyer wrote never belongs into the file.
+- Take only labels, titles and fixed sentences that the program prints itself. Most stand in documents of more than one issuer; a wording of a single one is fine if it is clearly a text of the program. A text that an issuer or buyer wrote never belongs into the file. The words about the state of the document are the only others, and only general ones.
 - The privacy check allows a `hu.po` only by the checksum of its content, so a changed file needs a new `file` line in `apps/dev-loop/allowed.txt`, and all its wordings are read again for that.
 - Report only counts and general reasons, and nothing of what the originals say.
 
@@ -289,6 +324,8 @@ Two numbers that should be the same but differ are a warning, and no value chang
 - `rounding_difference`: rounding alone can explain it. Use it only if correct originals of the layout have such differences, as those of [Rounded Table](invoice/rounded_table/v0001/sum_check.py) do. A simulation is not enough, because it does not know how the issuer calculates.
 
 For the second one, tell `describe_mismatch` how many rounded amounts are in the two numbers. Each explains half a unit of the last decimal, and a larger difference stays a mistake. Count only amounts that the layout rounds: one too many can hide a wrong cent. Test that a lost row, a doubled row and a wrong digit are still mistakes.
+
+If each row has a quantity, a unit price, a net amount, a VAT and a gross amount, `check_row` compares them, as in [Billsoft](invoice/billsoft/v0001/mistakes.py). The schema gives the number of decimals, and in `Allowed` how many rounded amounts explain a wrong VAT or gross amount. Its totals stay a matter of the schema. A quantity or a price of zero agrees with every amount of zero, so in an unknown language such a row proves nothing.
 
 An amount that is not read is no zero. A message such as "The amounts add up to 90.04, but the total is 0.00" states a number that nobody printed. So check a sum only if every amount in it is read, as [LinkedIn](invoice/linkedin/v0001/items.py) does; the leftover already says what is missing. An optional row that is not printed counts as zero.
 
