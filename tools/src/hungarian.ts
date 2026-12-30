@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 
 /** `o` or `u` with a double acute, which only Hungarian has, beside another letter: alone they can be test data. */
 const word = /[\p{L}\p{M}][OoUu]\u{30B}|[OoUu]\u{30B}\p{L}/u;
+const doubleAcute = '\u{30B}';
 const binaryFile = /\.(?:pdf|woff2|png|jpe?g)$/i;
 
 /** Lists the lines with a word that can only be Hungarian, as `file:line`, or the file if its name has one. */
@@ -26,8 +27,11 @@ function hasHungarian(text: string): boolean {
 function decodeEscapes(text: string): string {
   return text
     .replaceAll(/\\U0{4}([\da-fA-F]{4})/g, (_, code: string) => toLetter(code, 16))
-    .replaceAll(/\\N\{LATIN (?:SMALL|CAPITAL) LETTER ([OU]) WITH DOUBLE ACUTE\}/gi, '$1\u{30B}')
-    .replaceAll(/\\N\{COMBINING DOUBLE ACUTE ACCENT\}/gi, '\u{30B}')
+    .replaceAll(
+      /\\N\{LATIN (?:SMALL|CAPITAL) LETTER ([OU]) WITH DOUBLE ACUTE\}/gi,
+      (_, letter: string) => letter + doubleAcute,
+    )
+    .replaceAll(/\\N\{COMBINING DOUBLE ACUTE ACCENT\}/gi, () => doubleAcute)
     .replaceAll(/\\u(?:\{0*([\da-f]{1,4})\}|([\da-f]{4}))/gi, (_, short: string | undefined, long: string) =>
       toLetter(short ?? long, 16),
     )
