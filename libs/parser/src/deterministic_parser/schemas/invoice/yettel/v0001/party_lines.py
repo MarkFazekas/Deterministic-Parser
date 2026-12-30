@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Sequence
+    from collections.abc import Iterable, Iterator, Sequence
 
     from deterministic_parser.schema import Text
 
@@ -14,7 +14,6 @@ TOWN_AND_STREET = (2, 3)
 # The postal code of the payer, which stands below the town and the street. That one can take two lines too.
 LAST_LINE = f"{POSTAL_CODE}$"
 USUAL_ADDRESS = 3
-PAYER_ADDRESS = (USUAL_ADDRESS, USUAL_ADDRESS + 1)
 # The tax number, the bank account and the contact, which stand below the address of the seller.
 LABELLED_LINES = 3
 NAME_AND_ADDRESS = 2
@@ -40,8 +39,10 @@ def split_seller(lines: Sequence[Text]) -> Seller | None:
     top = lines[: -len(labelled)] if labelled else ()
     if [line for line in lines if _has_label(line)] != list(labelled):
         return None
+    places = _find_towns(top)
     # Two lines are the name and the address, in whatever form.
-    places = [1] if len(top) == NAME_AND_ADDRESS else _find_towns(top)
+    if not places and len(top) == NAME_AND_ADDRESS:
+        places = [1]
     party = _split_at(top, places[0]) if places else None
     return Seller(party, labelled) if party else None
 
@@ -61,10 +62,16 @@ def split_buyer(lines: Sequence[Text], postal_code: str) -> Party | None:
     return None if town in street else possible[0]
 
 
-def _list_parties(lines: Sequence[Text]) -> Iterable[Party]:
+def _list_parties(lines: Sequence[Text]) -> Iterator[Party]:
     """Lists what each line with a postal code can make of the lines."""
-    parties = (_split_at(lines, place) for place in _find_towns(lines))
-    return filter(None, parties)
+    places = _find_towns(lines)
+    # If the town is the first line, the name is missing.
+    if 0 in places:
+        return
+    for place in places:
+        party = _split_at(lines, place)
+        if party:
+            yield party
 
 
 def split_payer(lines: Sequence[Text], buyer: Party | None) -> Party | None:
@@ -73,7 +80,7 @@ def split_payer(lines: Sequence[Text], buyer: Party | None) -> Party | None:
         return None
     if buyer:
         party = _split_at(lines, len(buyer.name))
-        if party and _is_payer(party, _join(buyer.name)):
+        if party and _is_payer(party, buyer):
             return party
     party = _split_at(lines, 1)
     if party is None or len(party.address) != USUAL_ADDRESS:
@@ -81,9 +88,15 @@ def split_payer(lines: Sequence[Text], buyer: Party | None) -> Party | None:
     return party
 
 
-def _is_payer(party: Party, name: str) -> bool:
-    has_name = _join(party.name) == name
-    return has_name and len(party.address) in PAYER_ADDRESS
+def _is_payer(party: Party, buyer: Party) -> bool:
+    """Tells whether this is the customer. A line more in the address is one of the street only below the same town."""
+    if _join(party.name) != _join(buyer.name):
+        return False
+    lines = len(party.address)
+    if lines == USUAL_ADDRESS + 1:
+        _, town = buyer.address[0].text.split(None, 1)
+        return party.address[0].text == town
+    return lines == USUAL_ADDRESS
 
 
 def get_postal_code(payer: Sequence[Text]) -> str:

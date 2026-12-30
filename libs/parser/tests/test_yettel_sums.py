@@ -10,12 +10,10 @@ from yettel import (
     BOTH,
     PLAIN,
     edit,
-    find_messages,
     is_silent,
     list_items,
     list_leftovers,
     list_warnings,
-    read_complete,
     read_fields,
     read_incomplete,
     vary,
@@ -188,10 +186,15 @@ def test_tolerance_does_not_grow(quantity: str) -> None:
 def test_vat_of_many_items() -> None:
     """The VAT of each item is cut off, and that of their sum is rounded. The items prove the second one."""
     cheap = TIDE_CHART._replace(quantity="1", price="0,99")
-    answer = read_complete(with_items(PLAIN, *repeat(cheap, 12)))
+    items = tuple(repeat(cheap, 12))
+    bill = with_items(PLAIN, *items)
+    phone = read_fields(bill)["phone_numbers"][0]
 
-    assert [warning.code for warning in answer.warnings] == [ROUNDING]
-    assert "00-000-0731" in find_messages(answer, ROUNDING)
+    assert (phone["items_vat"], phone["telecom_vat"]) == ("0.84", "0.95")
+    assert not list_warnings(bill)
+    # The same amounts are printed in the summary, so a wrong one is a mistake in any case.
+    assert not is_silent(edit(bill, "0,84", "0,94"))
+    assert not is_silent(edit(bill, "0,95", "0,85"))
 
 
 @pytest.mark.parametrize(

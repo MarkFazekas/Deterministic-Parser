@@ -215,12 +215,5 @@
       "name": "notice",
       "text": "New tales start every Monday at seven."
     }
-  ],
-  "warnings": [
-    {
-      "code": "rounding_difference",
-      "message": "The VAT of the items of 00-000-0350 adds up to 632.44, but the VAT of its telecom services is 632.46.",
-      "page": 2
-    }
   ]
 }

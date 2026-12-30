@@ -816,22 +816,5 @@
       "name": "appendix_note",
       "text": "A walrus whispers twice before a tale starts."
     }
-  ],
-  "warnings": [
-    {
-      "code": "rounding_difference",
-      "message": "The VAT of the items of 00-000-0200 adds up to 3497.64, but the VAT of its telecom services is 3497.70.",
-      "page": 2
-    },
-    {
-      "code": "rounding_difference",
-      "message": "The VAT of the items of 00-000-0201 adds up to 2770.02, but the VAT of its telecom services is 2770.06.",
-      "page": 3
-    },
-    {
-      "code": "rounding_difference",
-      "message": "The VAT of the items of 00-000-0202 adds up to 2401.13, but the VAT of its telecom services is 2401.15.",
-      "page": 4
-    }
   ]
 }

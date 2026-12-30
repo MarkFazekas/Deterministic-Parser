@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, NamedTuple
 from deterministic_parser.schemas.invoice.yettel.v0001.records import Amounts, add_up
 from deterministic_parser.schemas.invoice.yettel.v0001.values import DECIMALS
 from deterministic_parser.schemas.invoice.yettel.v0001.vat import CENT, PERCENT, ZERO, add_by_tax, add_vats, get_vat
-from deterministic_parser.schemas.sums import MISTAKE, ROUNDING, Mismatch, compare, describe_mismatch
+from deterministic_parser.schemas.sums import Mismatch, compare, describe_mismatch
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
@@ -150,20 +150,17 @@ def _check_advance(number: str, advance: Advance) -> Iterator[Mismatch]:
 
 
 def _check_vat(phone: Phone) -> Iterator[Mismatch]:
-    """Compares the VAT of the items, each cut off, with that of the telecom services, which is rounded once.
+    """Compares the VAT of the telecom services with the net amounts of the items, or else with their VAT.
 
-    The net amounts of the items prove the second one. Then a difference of more than a cent is only reported.
+    That of each item is cut off, and that of the services is rounded once. So the two differ in most documents.
     """
-    items, telecom = phone.items_total.vat, phone.telecom.vat
+    telecom = phone.telecom.vat
     bases = add_by_tax(phone.items)
     exact = map(get_vat, bases.values(), bases, strict=True)
-    is_proven = telecom == sum(exact, ZERO)
-    limit = CENT if is_proven else ZERO
-    if abs(items - telecom) <= limit:
+    if telecom == sum(exact, ZERO):
         return
-    first = (f"The VAT of the items of {phone.number} adds up to", items)
-    mismatch = describe_mismatch(first, ("the VAT of its telecom services is", telecom), DECIMALS)
-    yield Mismatch(ROUNDING if is_proven else MISTAKE, mismatch.message)
+    first = (f"The VAT of the items of {phone.number} adds up to", phone.items_total.vat)
+    yield from compare(first, ("the VAT of its telecom services is", telecom), DECIMALS)
 
 
 def _check_gross(name: str, amounts: Amounts) -> Iterator[Mismatch]:

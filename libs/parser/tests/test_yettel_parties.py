@@ -105,6 +105,7 @@ def test_seller_with_a_name_on_two_lines() -> None:
         ("Sample Placeholder", "00619 Pretend Springs", "19 Invented Road", "Back door", "Upper floor"),
         ("Sample Placeholder", "00619 Pretend Springs", "", "19 Invented Road"),
         ("Total: 7", "00619 Pretend Springs", "19 Invented Road"),
+        ("00619 Pretend Springs", "1205 Harbour Avenue", "Building C"),
     ],
 )
 def test_unclear_customer(lines: tuple[str, ...]) -> None:
@@ -159,6 +160,26 @@ def test_seller_with_other_lines(count: int) -> None:
     leftovers = list_leftovers(vary(PLAIN, seller=lines))
 
     assert set(lines) <= set(leftovers)
+
+
+@pytest.mark.parametrize("address", [("7 Invented Quay",), ("1205 Harbour Avenue", "Building C")])
+def test_seller_without_a_name(address: tuple[str, ...]) -> None:
+    """The town is not the name."""
+    lines = ("00073 Pretend Harbour", *address, *PLAIN.seller[2:])
+
+    leftovers = list_leftovers(vary(PLAIN, seller=lines))
+
+    assert lines[0] in leftovers
+
+
+@pytest.mark.parametrize("line", ["Harbour Branch Office", "19 Invented Road"])
+def test_payer_with_another_line_below_the_name(line: str) -> None:
+    """Only the town of the customer shows that the address starts below the name."""
+    name, *address = PLAIN.payer
+
+    leftovers = list_leftovers(vary(PLAIN, payer=(name, line, *address)))
+
+    assert line in leftovers
 
 
 def test_unusual_tax_number() -> None:
