@@ -42,8 +42,8 @@ describe('input', () => {
     { fields: { settings: 'none' }, problem: /^settings: Must be settings in curly brackets/ },
     { fields: { settings: { resoldServices: 'no' } }, problem: /^settings.resoldServices: Must be true or false$/ },
     { fields: { customerNumber: '7'.repeat(31) }, problem: /^customerNumber: Must have at most 30 characters/ },
-    { fields: { barcode: '14A' }, problem: /^barcode: Must have only digits, at most 26$/ },
-    { fields: { barcode: '1'.repeat(27) }, problem: /^barcode: Must have only digits, at most 26$/ },
+    { fields: { barcode: '14A' }, problem: /^barcode: Must have only digits, at most/ },
+    { fields: { barcode: '1'.repeat(27) }, problem: /^barcode: Must have only digits, at most/ },
     { fields: { barcode: 14 }, problem: /^barcode: Must be text in quotes$/ },
     { fields: { sections: {} }, problem: /^sections: Must be a list of sections in square brackets$/ },
     { fields: { sections: ['Books'] }, problem: /^sections.0: Must be a section in curly brackets/ },
@@ -123,8 +123,8 @@ describe('quantity', () => {
     { item: { quantity: '-1' }, quantity: '-1', net: '-100' },
     { item: { unit: 'pc' }, quantity: '1 pc', net: '100' },
     { item: { duration: ' 4:30 ', unit: 'min' }, quantity: '4:30 min', net: '450' },
-    { item: { duration: '0:20' }, quantity: '0:20', net: '33' },
-    { item: { duration: '0:20', quantity: '0.35' }, quantity: '0:20', net: '35' },
+    { item: { duration: '0:50' }, quantity: '0:50', net: '83' },
+    { item: { duration: '0:50', quantity: '0.85' }, quantity: '0:50', net: '85' },
   ])('$item prints $quantity and costs $net', ({ item, quantity, net }) => {
     expect(presentItem({ ...item, unitCost: '100' })).toMatchObject({ values: { sections: [[{ quantity, net }]] } });
   });

@@ -19,7 +19,7 @@ describe('totals', () => {
     await page.type(page.field('VAT rate'), '20');
 
     const totals = page.element.querySelector('dl')?.textContent;
-    expect(totals).toContain('678 Ft');
+    expect(totals).toMatch(/Rounding difference\s*0,3 Ft\s*Net\s*678 Ft/);
     expect(totals).toContain('VAT 20%');
     expect(totals).toContain('813 Ft');
     expect(totals).toContain('eight hundred thirteen');

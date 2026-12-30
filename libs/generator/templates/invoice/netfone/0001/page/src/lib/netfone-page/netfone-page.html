@@ -95,7 +95,8 @@
     <h2 id="totals-heading" class="heading">Totals</h2>
     <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
     <p class="explanation rounding">
-      Each total is rounded by itself, so the net amount and the VAT can differ a little from the total.
+      Each total is rounded by itself, so the net amount and the VAT can differ a little from the total. A rounding
+      difference is part of the net amount and prints as a row with 0% VAT, so the VAT of 0% is listed too.
     </p>
   </section>
 

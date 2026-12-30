@@ -25,14 +25,14 @@
         [field]="item.vatRate"
       />
       <gen-input-field
-        hint="If it is empty: the duration in minutes, or 1"
+        hint="Always sets the amount, also when a duration prints. If it is empty: the duration in minutes, or 1"
         kind="number"
         [label]="labels['sections[].items[].quantity']"
         [field]="item.quantity"
       />
       <gen-input-field hint="Such as “pcs” or “min”" [label]="labels['sections[].items[].unit']" [field]="item.unit" />
       <gen-input-field
-        hint="Only for calls: minutes and seconds, such as “4:30”, printed instead of the quantity"
+        hint="Only for calls: minutes and seconds, such as “4:30”. Prints instead of the quantity, but a quantity that is filled in still sets the amount"
         [label]="labels['sections[].items[].duration']"
         [field]="item.duration"
       />

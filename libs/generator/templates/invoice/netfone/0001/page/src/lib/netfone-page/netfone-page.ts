@@ -45,8 +45,9 @@ export class NetfonePage implements TemplatePage {
   );
 
   protected readonly totals = computed(() => {
-    const { vatGroups, total, totalInWords, payable, sign } = this.review().amounts;
+    const { rounding, vatGroups, total, totalInWords, payable, sign } = this.review().amounts;
     return [
+      ...(rounding === '' ? [] : [{ label: 'Rounding difference', value: `${rounding} ${sign}` }]),
       { label: 'Net', value: `${total.net} ${sign}` },
       ...vatGroups.map(({ rate, vat }) => ({ label: `VAT ${rate}%`, value: `${vat} ${sign}` })),
       { label: 'Total', value: `${total.gross} ${sign}` },

@@ -30,7 +30,7 @@ const itemSchema = z.strictObject(
   {
     description: textSchema.default('').meta({
       description:
-        'What is charged, such as "Rental of a desk phone, May". A line break (\\n) starts a new line. Without it only ' +
+        'What is charged, such as "Finnish interpreter, May". A line break (\\n) starts a new line. Without it only ' +
         'the numbers are printed.',
     }),
     vatRate: decimalSchema(3).default('0').meta({
@@ -75,7 +75,7 @@ const sectionSchema = z.strictObject(
     }),
     contractName: textSchema.default('').meta({
       description:
-        'Name of the contract, such as "Office Basic", printed behind its number but not in the subtotal. Without it ' +
+        'Name of the contract, such as "Museum desk", printed behind its number but not in the subtotal. Without it ' +
         `only the number is printed. ${alsoChecked}it needs a contractNumber.`,
     }),
     phoneNumber: textSchema.default('').meta({

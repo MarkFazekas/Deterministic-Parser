@@ -30,11 +30,18 @@
       "contractName": "Night guide",
       "items": [
         {
-          "description": "Deposit for the loan of a guide system",
-          "vatRate": "0",
-          "quantity": "1",
-          "unit": "set",
-          "unitCost": "36500"
+          "description": "Floor plan in large print",
+          "vatRate": "8",
+          "quantity": "15",
+          "unit": "pcs",
+          "unitCost": "318.4"
+        },
+        {
+          "description": "Lamp for the reading desk",
+          "vatRate": "20",
+          "quantity": "2",
+          "unit": "pcs",
+          "unitCost": "7460"
         }
       ]
     },

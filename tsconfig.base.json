@@ -59,8 +59,6 @@
       ],
       "@generator/invoice-hotmart-0001-model": ["./libs/generator/templates/invoice/hotmart/0001/model/src/index.ts"],
       "@generator/invoice-hotmart-0001-page": ["./libs/generator/templates/invoice/hotmart/0001/page/src/index.ts"],
-      "@generator/invoice-innvoice-0001-model": ["./libs/generator/templates/invoice/innvoice/0001/model/src/index.ts"],
-      "@generator/invoice-innvoice-0001-page": ["./libs/generator/templates/invoice/innvoice/0001/page/src/index.ts"],
       "@generator/invoice-linkedin-0001-model": ["./libs/generator/templates/invoice/linkedin/0001/model/src/index.ts"],
       "@generator/invoice-linkedin-0001-page": ["./libs/generator/templates/invoice/linkedin/0001/page/src/index.ts"],
       "@generator/invoice-nav-online-0001-model": [
