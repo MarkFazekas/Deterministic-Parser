@@ -14,7 +14,8 @@ from billingo_blue import (
     read_complete,
     vary,
 )
-from made_billingo_blue import CODE_ROW, MadeRow
+from made_billingo import MadeRow
+from made_billingo_blue import CODE_ROW
 
 LANTERN_RATE, CODE_RATE = PLAIN.rates
 WRONG_NET = MadeRow(numbers=change_number(2, "7 376 Ft"))

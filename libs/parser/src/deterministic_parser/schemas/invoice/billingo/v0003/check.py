@@ -2,14 +2,8 @@
 
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schemas.invoice.billingo.v0003.frame import (
-    LEFT,
-    SECOND_LEFT,
-    SMALL,
-    TITLE_LEFTS,
-    TITLE_SIZE,
-    is_text_from,
-)
+from deterministic_parser.schemas.invoice.billingo.geometry import is_text_from
+from deterministic_parser.schemas.invoice.billingo.v0003.frame import LEFT, SECOND_LEFT, SMALL, TITLE_LEFTS, TITLE_SIZE
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Text

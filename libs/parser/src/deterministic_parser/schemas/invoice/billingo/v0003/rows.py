@@ -9,23 +9,14 @@ stray number, so such a row is not certain.
 from collections import defaultdict
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.billingo.v0003.frame import (
-    LEFT,
-    LINE,
-    ROW_SIZE,
-    SMALL,
-    TINY,
-    is_block,
-    is_near,
-    is_text,
-    is_text_from,
-)
+from deterministic_parser.schemas.invoice.billingo.geometry import is_block, is_near, is_text, is_text_from
+from deterministic_parser.schemas.invoice.billingo.v0003.frame import LEFT, LINE, ROW_SIZE, SMALL, TINY
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.billingo.v0003.frame import Lines
+    from deterministic_parser.schemas.invoice.billingo.geometry import Lines
 
     type Cells = Mapping[str, Lines]
 

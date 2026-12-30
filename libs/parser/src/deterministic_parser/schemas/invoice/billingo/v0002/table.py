@@ -3,16 +3,10 @@
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.invoice.billingo.closing import Total
+from deterministic_parser.schemas.invoice.billingo.geometry import follows, is_near, is_text, is_wrapped, join
 from deterministic_parser.schemas.invoice.billingo.v0002.amounts import Money, parse_money
-from deterministic_parser.schemas.invoice.billingo.v0002.frame import (
-    TINY,
-    USUAL,
-    follows,
-    is_near,
-    is_text_to,
-    is_wrapped,
-    join,
-)
+from deterministic_parser.schemas.invoice.billingo.v0002.frame import TINY, USUAL
 from deterministic_parser.schemas.invoice.billingo.v0002.rows import (
     PageRows,
     find_header,
@@ -24,7 +18,7 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.billingo.v0002.frame import Lines
+    from deterministic_parser.schemas.invoice.billingo.geometry import Lines
     from deterministic_parser.schemas.invoice.billingo.v0002.pages import Page
     from deterministic_parser.schemas.invoice.billingo.v0002.rows import Row
 
@@ -44,20 +38,6 @@ RISE_TOLERANCE = 0.8
 # A currency without space beside the total stands on the next line.
 TOTAL_WIDTH = 115
 CURRENCY_LINE = 16.5
-
-
-class Total(NamedTuple):
-    """A label with its amount."""
-
-    label: Text
-    amount: Text
-
-    def has_amount(self, size: float, rise: float) -> bool:
-        """Tells whether the label is at its edge, with an amount of this size beside it."""
-        distance = self.label.top - self.amount.top
-        is_label = is_text_to(self.label, LABEL_RIGHT, TINY, TOTALS_EDGE)
-        is_amount = is_text_to(self.amount, AMOUNT_RIGHT, size, TOTALS_EDGE)
-        return is_label and is_amount and is_near(distance, rise, RISE_TOLERANCE)
 
 
 class Table(NamedTuple):
@@ -132,7 +112,7 @@ def _find_totals(below: Text, end: float) -> Sequence[Total]:
     totals: list[Total] = []
     for pair in zip(left.lines, right.lines, strict=False):
         totals.append(Total(*pair))
-        if totals[-1].has_amount(LARGE, LARGE_RISE):
+        if _has_amount(totals[-1], LARGE, LARGE_RISE):
             return totals if _are_in_place(totals, end + ROWS_TO_TOTALS) else ()
     return ()
 
@@ -143,7 +123,7 @@ def _are_in_place(totals: Sequence[Total], top: float) -> bool:
     labels = [line.label for line in totals]
     if not others or not is_near(labels[0].top, top, TOTALS_TOLERANCE):
         return False
-    are_usual = all(other.has_amount(USUAL, AMOUNT_RISE) for other in others)
+    are_usual = all(_has_amount(other, USUAL, AMOUNT_RISE) for other in others)
     are_near = all(_is_next(*pair) for pair in pairwise(labels))
     return are_usual and are_near
 
@@ -151,10 +131,21 @@ def _are_in_place(totals: Sequence[Total], top: float) -> bool:
 def _take_currency(amount: Text, rest: Lines) -> Text | None:
     """Takes the line directly below the total, if it had no space beside it."""
     line = next(iter(rest), None)
-    if line is None or not is_text_to(line, AMOUNT_RIGHT, LARGE, TOTALS_EDGE):
+    if line is None or not _ends_at(line, AMOUNT_RIGHT, LARGE):
         return None
     is_below = follows(amount, line, CURRENCY_LINE)
     return line if is_below and is_wrapped(amount, line, TOTAL_WIDTH) else None
+
+
+def _has_amount(total: Total, size: float, rise: float) -> bool:
+    """Tells whether a label is at its edge, with an amount of this size beside it."""
+    label, amount = total
+    has_edges = _ends_at(label, LABEL_RIGHT, TINY) and _ends_at(amount, AMOUNT_RIGHT, size)
+    return has_edges and is_near(label.top - amount.top, rise, RISE_TOLERANCE)
+
+
+def _ends_at(text: Text, right: float, size: float) -> bool:
+    return is_text(text, size) and is_near(text.right, right, TOTALS_EDGE)
 
 
 def _is_next(before: Text, after: Text) -> bool:

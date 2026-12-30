@@ -2,8 +2,10 @@
 
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.invoice.billingo.closing import Total
+from deterministic_parser.schemas.invoice.billingo.geometry import follows, is_near, is_text, is_text_to
 from deterministic_parser.schemas.invoice.billingo.v0001.amounts import Money, parse_money
-from deterministic_parser.schemas.invoice.billingo.v0001.frame import SMALL, follows, is_near, is_text, is_text_to
+from deterministic_parser.schemas.invoice.billingo.v0001.frame import SMALL
 from deterministic_parser.schemas.invoice.billingo.v0001.rows import (
     PageRows,
     find_header,
@@ -15,7 +17,7 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.billingo.v0001.frame import Lines
+    from deterministic_parser.schemas.invoice.billingo.geometry import Lines
     from deterministic_parser.schemas.invoice.billingo.v0001.pages import Page
     from deterministic_parser.schemas.invoice.billingo.v0001.rows import Row
 
@@ -32,13 +34,6 @@ TOTALS_LINE = 18.7
 TOTALS_TOLERANCE = 1.3
 # The net total and the total.
 FEWEST_TOTALS = 2
-
-
-class Total(NamedTuple):
-    """A label with its amount."""
-
-    label: Text
-    amount: Text
 
 
 class Table(NamedTuple):

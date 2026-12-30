@@ -4,28 +4,31 @@ The date of issue and that of the supply are at the left, the due date and the p
 unknown language the order tells them apart, if all four are there.
 """
 
+from functools import partial
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.billingo.v0001 import codes, labels
-from deterministic_parser.schemas.invoice.billingo.v0001.entries import (
+from deterministic_parser.schemas.invoice.billingo.entries import (
     Field,
-    find_label,
     name_by_wording,
+    parse_date,
+    parse_words,
     read_entries,
     split_entries,
 )
-from deterministic_parser.schemas.invoice.billingo.v0001.frame import LEFT, SECOND_LEFT, are_different, is_near
-from deterministic_parser.schemas.invoice.billingo.v0001.parties import BUYER_WIDTH, SELLER_WIDTH, parse_words
-from deterministic_parser.schemas.invoice.billingo.v0001.title import CONTRADICTION, PROFORMA
+from deterministic_parser.schemas.invoice.billingo.geometry import are_different, is_near
+from deterministic_parser.schemas.invoice.billingo.titles import CONTRADICTION
+from deterministic_parser.schemas.invoice.billingo.v0001 import labels
+from deterministic_parser.schemas.invoice.billingo.v0001.frame import LEFT, SECOND_LEFT
+from deterministic_parser.schemas.invoice.billingo.v0001.parties import BUYER_WIDTH, SELLER_WIDTH, STYLE
+from deterministic_parser.schemas.invoice.billingo.v0001.title import PROFORMA
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
-    from datetime import date
 
     from deterministic_parser.schema import Text
-    from deterministic_parser.schemas.invoice.billingo.v0001.entries import Entry
-    from deterministic_parser.schemas.invoice.billingo.v0001.reader import Reader
+    from deterministic_parser.schemas.invoice.billingo.entries import Entry
+    from deterministic_parser.schemas.invoice.billingo.reader import Reader
 
 # From the last line of the longer party to the dates. No lines inside a party are that far apart.
 PARTIES_TO_DETAILS = 31.9
@@ -33,16 +36,11 @@ DISTANCE_TOLERANCE = 1.5
 # The first rows of both columns stand at the same height.
 SAME_HEIGHT = 1
 
-
-def _parse_date(entry: Entry) -> date | None:
-    return codes.parse_date(entry.joined)
-
-
-ISSUE_DATE = Field("issue_date", labels.ISSUE_DATE, _parse_date)
-PROFORMA_DATE = Field("issue_date", labels.PROFORMA_DATE, _parse_date)
-SUPPLY_DATE = Field("supply_date", labels.SUPPLY_DATE, _parse_date)
-DUE_DATE = Field("due_date", labels.DUE_DATE, _parse_date)
-METHOD = Field("payment_method", labels.PAYMENT_METHOD, parse_words)
+ISSUE_DATE = Field("issue_date", labels.ISSUE_DATE, parse_date)
+PROFORMA_DATE = Field("issue_date", labels.PROFORMA_DATE, parse_date)
+SUPPLY_DATE = Field("supply_date", labels.SUPPLY_DATE, parse_date)
+DUE_DATE = Field("due_date", labels.DUE_DATE, parse_date)
+METHOD = Field("payment_method", labels.PAYMENT_METHOD, partial(parse_words, labels.SEPARATE_LABELS))
 
 
 class Details(NamedTuple):
@@ -110,14 +108,13 @@ def _warn_about_order(reader: Reader, details: Details) -> None:
 
 def _split_column(column: Text, left: float, width: float) -> Sequence[Entry]:
     lines = [line for line in column.lines if is_near(line.left, left)]
-    starts_with_label = bool(lines) and find_label(lines[0]) is not None
-    return split_entries(lines, width) if starts_with_label else ()
+    return split_entries(lines, STYLE.rows, width)
 
 
 def _is_certain(details: Details) -> bool:
     """Tells whether there are three dates and words, each with a label of its own."""
     entries = (*details.left, *details.right)
-    are_dates = [_parse_date(entry) is not None for entry in entries]
+    are_dates = [parse_date(entry) is not None for entry in entries]
     is_even = len(details.left) == len(details.right)
     is_usual = is_even and are_dates == [True, True, True, False]
     return is_usual and are_different(entry.label for entry in entries)
