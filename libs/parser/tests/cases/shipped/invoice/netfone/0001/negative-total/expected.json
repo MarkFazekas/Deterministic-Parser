@@ -1,0 +1,112 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "netfone",
+    "version": "0001"
+  },
+  "data": {
+    "title": "INVOICE",
+    "kind": "invoice",
+    "customer_number": "700126",
+    "seller_name": "Lamplight Interpreters Ltd.",
+    "seller_address": "00014 Sample City, 14 Example Street",
+    "seller_bank": "Example Bank",
+    "seller_bank_account": "00000000-00000014-00000000",
+    "seller_tax_number": "00000014-0-00",
+    "seller_phone": "+000 000 0014",
+    "seller_email": "desk@example.com",
+    "seller_website": "www.example.com",
+    "buyer_name": "Northfield Test Museum",
+    "buyer_address": "00200 Test Springs\n240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "mailing_address": "Northfield Test Museum\nTicket office\n240 Sample Avenue\nTest Springs 00200",
+    "supply_date": "2027-11-16",
+    "issue_date": "2027-11-25",
+    "due_date": "2027-12-23",
+    "payment_method": "Standing order",
+    "invoice_number": "LFI-27-0702",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "items": [
+      {
+        "contract_number": "LF-305",
+        "description": "Parcel for the way back",
+        "vat_rate": "20",
+        "unit": "parcel",
+        "unit_price": "1240.75",
+        "net": "1240.75",
+        "vat": "248.15",
+        "gross": "1488.9",
+        "quantity": "1"
+      },
+      {
+        "contract_number": "LF-305",
+        "description": "Rental of a headset for the whole season",
+        "vat_rate": "20",
+        "unit": "season",
+        "unit_price": "9860",
+        "net": "-9860",
+        "vat": "-1972",
+        "gross": "-11832",
+        "quantity": "-1"
+      },
+      {
+        "contract_number": "LF-305",
+        "description": "Map of the garden, given back",
+        "vat_rate": "8",
+        "unit": "pcs",
+        "unit_price": "735.3",
+        "net": "-1470.6",
+        "vat": "-117.65",
+        "gross": "-1588.25",
+        "quantity": "-2"
+      }
+    ],
+    "contracts": [
+      {
+        "number": "LF-305",
+        "name": "Garden tours",
+        "net": "-10089.85",
+        "vat": "-1841.5",
+        "gross": "-11931.35"
+      }
+    ],
+    "net_total": "-10090",
+    "vat_total": "-1842",
+    "total": "-11931",
+    "total_in_words": "that is -minus eleven thousand nine hundred thirty-one Ft-",
+    "amount_payable": "0",
+    "rounding": "0.35",
+    "vat_rates": [
+      {
+        "rate": "0",
+        "net": "0",
+        "vat": "0"
+      },
+      {
+        "rate": "8",
+        "net": "-1471",
+        "vat": "-118"
+      },
+      {
+        "rate": "20",
+        "net": "-8619",
+        "vat": "-1724"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "rounding_difference",
+      "message": "The net total and the VAT total add up to -11932, but the total is -11931.",
+      "page": 1
+    }
+  ],
+  "variable_texts": [
+    {
+      "name": "legal_notes",
+      "text": "Lamplight Interpreters is a fictional company, and nobody has to pay this.\nPrinted by Example Ledger for a test."
+    }
+  ]
+}

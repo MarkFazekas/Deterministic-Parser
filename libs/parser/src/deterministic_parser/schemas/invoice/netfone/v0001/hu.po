@@ -1,0 +1,164 @@
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "title of an invoice"
+msgid "INVOICE"
+msgstr "SZÁMLA"
+
+msgctxt "copy and page number"
+msgid "Original copy, page"
+msgstr "Eredeti példány, . oldal"
+
+msgctxt "buyer"
+msgid "Buyer:"
+msgstr "Vevő:"
+
+msgctxt "tax number"
+msgid "Tax number:"
+msgstr "Adószám:"
+
+msgctxt "bank"
+msgid "Bank:"
+msgstr "Bank:"
+
+msgctxt "heading of the contact"
+msgid "Contact:"
+msgstr "Kapcsolat:"
+
+msgctxt "phone of the seller"
+msgid "Phone:"
+msgstr "Telefon:"
+
+msgctxt "e-mail"
+msgid "E-mail:"
+msgstr "E-mail:"
+
+msgctxt "website"
+msgid "Web:"
+msgstr "Web:"
+
+msgctxt "customer number"
+msgid "Customer no."
+msgstr ""
+"Ügyfélszám\n"
+"Ügyfélszám:"
+
+msgctxt "date of supply"
+msgid "Date of supply"
+msgstr "Teljesítés dátuma"
+
+msgctxt "invoice date"
+msgid "Invoice date"
+msgstr "Számla kelte"
+
+msgctxt "payment due"
+msgid "Payment due"
+msgstr "Fizetési határidő"
+
+msgctxt "payment method"
+msgid "Payment method"
+msgstr "Fizetési mód"
+
+msgctxt "invoice number"
+msgid "Invoice no."
+msgstr "Számla száma"
+
+msgctxt "description"
+msgid "Description"
+msgstr "Megnevezés"
+
+msgctxt "VAT rate"
+msgid "VAT (%)"
+msgstr "ÁFA (%)"
+
+msgctxt "quantity"
+msgid "Quantity"
+msgstr "Mennyiség"
+
+msgctxt "unit price"
+msgid "Unit price"
+msgstr "Egységár"
+
+msgctxt "net amount"
+msgid "Net value"
+msgstr "Nettó érték"
+
+msgctxt "gross amount"
+msgid "Gross value"
+msgstr "Bruttó érték"
+
+msgctxt "VAT amount"
+msgid "Tax value"
+msgstr "Adóérték"
+
+msgctxt "contract"
+msgid "Contract"
+msgstr "Szerződés"
+
+msgctxt "phone number of a section"
+msgid "Phone number:"
+msgstr "Telefonszám:"
+
+msgctxt "subtotal behind a number"
+msgid "total"
+msgstr "összesen"
+
+msgctxt "rounding"
+msgid "Rounding difference"
+msgstr "Kerekítési különbözet"
+
+msgctxt "totals of the columns"
+msgid "Total"
+msgstr "Összesen"
+
+msgctxt "total before tax"
+msgid "Invoice value before tax"
+msgstr "Számlaérték adó nélkül"
+
+msgctxt "heading of the tax summary"
+msgid "Tax summary:"
+msgstr "Adóösszesítő:"
+
+msgctxt "tax base of a rate"
+msgid "tax base"
+msgstr "-os adóalap"
+
+msgctxt "total with tax"
+msgid "Total invoice value:"
+msgstr "Számlaérték összesen:"
+
+msgctxt "total in words"
+msgid "that is"
+msgstr "azaz"
+
+msgctxt "amount to pay"
+msgid "To be paid:"
+msgstr "Fizetendő:"
+
+msgctxt "footnote"
+msgid "*Contains intermediated services"
+msgstr "*Közvetített szolgáltatást tartalmaz"
+
+msgctxt "words about the state of the document"
+msgid "cancelled"
+msgstr ""
+"törölve\n"
+"törölt\n"
+"sztornó\n"
+"sztornózva\n"
+"sztornózott\n"
+"stornó\n"
+"stornózva\n"
+"érvénytelen\n"
+"érvénytelenítve"
+
+msgctxt "words about the state of the document"
+msgid "paid"
+msgstr ""
+"másolat\n"
+"fizetve\n"
+"kifizetve\n"
+"fizetetlen\n"
+"kifizetetlen"

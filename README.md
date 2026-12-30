@@ -32,6 +32,7 @@ The command prints the result as JSON. The schema library reads these layouts, a
 - Invoice / Billingo, also in its blue design and its older design with grey lines
 - Invoice / Billsoft
 - Invoice / billzone
+- Invoice / DHL Duty
 - Invoice / Digistore24
 - Invoice / elopage
 - Invoice / Exotic India
@@ -39,6 +40,7 @@ The command prints the result as JSON. The schema library reads these layouts, a
 - Invoice / Innvoice
 - Invoice / LinkedIn
 - Invoice / Nav Online, in its present and its earlier design
+- Invoice / Netfone
 - Invoice / Purchase Confirmed
 - Invoice / Rounded Table
 - Invoice / Shift Network

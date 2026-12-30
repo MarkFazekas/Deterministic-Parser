@@ -1,0 +1,115 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "dhl-duty",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Invoice",
+    "kind": "invoice",
+    "seller_name": "Lantern Moth Parcels Ltd.",
+    "seller_tax_number": "00000063-0-00",
+    "seller_address": "14 Example Street\n00014 Sample City",
+    "seller_website": "www.example.com",
+    "buyer_name": "Northfield Test Museum",
+    "buyer_address": "240 Sample Avenue\n00200 Test Springs",
+    "buyer_tax_number": "XX00000200",
+    "partner_code": "WALK-IN",
+    "consignee_name": "Northfield Test Museum",
+    "consignee_address": "240 Sample Avenue\n00200 Test Springs",
+    "invoice_number": "LMP-27-0148",
+    "waybill_number": "000631482",
+    "issue_date": "2027-05-24",
+    "due_date": "2027-06-21",
+    "sender_iata_code": "XAA",
+    "consignee_iata_code": "XBB",
+    "identification_number": "DECL-27-000482",
+    "supply_date": "2027-05-13",
+    "items": [
+      {
+        "name": "Storage in the cool room",
+        "quantity": "6",
+        "unit_price": "845.50",
+        "net": "5073.00",
+        "vat_rate": "20.00",
+        "vat": "1014.60",
+        "gross": "6087.60"
+      },
+      {
+        "name": "Evening delivery",
+        "quantity": "1",
+        "unit_price": "2930.00",
+        "net": "2930.00",
+        "vat_rate": "20.00",
+        "vat": "586.00",
+        "gross": "3516.00"
+      },
+      {
+        "name": "Leaflet about packing",
+        "quantity": "3",
+        "unit_price": "615.00",
+        "net": "1845.00",
+        "vat_rate": "5.00",
+        "vat": "92.25",
+        "gross": "1937.25"
+      },
+      {
+        "name": "Refundable deposit for the crate",
+        "quantity": "1",
+        "unit_price": "14200.00",
+        "net": "14200.00",
+        "vat_rate": "0.00",
+        "vat": "0.00",
+        "gross": "14200.00"
+      }
+    ],
+    "net_total": "24048.00",
+    "vat_total": "1692.85",
+    "gross_total": "25740.85",
+    "vat_rates": [
+      {
+        "code": "S1",
+        "name": "Standard rate",
+        "rate": "20.00",
+        "base": "8003.00",
+        "vat": "1600.60"
+      },
+      {
+        "code": "R2",
+        "name": "Reduced rate",
+        "rate": "5.00",
+        "base": "1845.00",
+        "vat": "92.25"
+      },
+      {
+        "code": "N4",
+        "name": "Outside the scope of VAT",
+        "rate": "0.00",
+        "base": "14200.00",
+        "vat": "0.00"
+      },
+      {
+        "code": "P9",
+        "name": "Paid to customs for you",
+        "rate": "0.00",
+        "base": "79995.00",
+        "vat": "0.00"
+      }
+    ],
+    "duty": "8640.00",
+    "import_vat": "71355.00",
+    "waybill_charge": "0.00",
+    "public_charges_total": "79995.00",
+    "remarks": "The deposit is paid back when the crate returns.\nAsk for a trolley at gate 3.",
+    "payment_method": "Bank transfer",
+    "currency": "HUF",
+    "total": "105735.85"
+  },
+  "variable_texts": [
+    {
+      "name": "closing_note",
+      "text": "Made by the night shift of Sample City."
+    }
+  ]
+}

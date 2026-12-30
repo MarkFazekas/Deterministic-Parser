@@ -281,6 +281,12 @@ file ea20783f183e25c4a635568209b18701f3b9dfb0d82bdb700dd83495f1f1c980 hu.po of t
 file 350b9126e1d28050cdbf629a159f104393497c366a45982af36279167250fc7e hu.po of the schema invoice/billzone/0001, titles, labels, fixed sentences of the program and general words such as void, each one read
 file 2ee99679b0b70879a9374a161c1ec67c53efc8fefeeefdabbb813c5227becfd0 hu.po of the schema invoice/billzone/0001, titles, labels, fixed sentences of the program and general words such as void, each one read
 file 626c94e1c483ffd92a536150822bdf86a66df5ed408431d15a5f88b81131bc17 hu.po of the schema invoice/innvoice/0001, titles, labels and fixed sentences of the program, each one read
+file b5828b445af4fcad92872d6c8b63e8a464b3bac31879a93c6dc42b33c667b167 hu.po of the schema invoice/dhl-duty/0001, titles, labels, fixed sentences of the program and general words such as void, each one read
 # The name of the PDF library that hides "Powered by" with its web site in each file of invoice/innvoice
 tcpdf
 tcpdf.org
+file db6efb0b07dc6a9cf32505a6127f33d63274952779b34c27dceeb6e868373623 hu.po of the schema invoice/netfone/0001, titles, labels, fixed sentences of the program and general words such as void, each one read
+# Ordinary words of labels that stand beside each other in the code of the schema invoice/netfone/0001
+Tax Base
+Total Tax
+Method Invoice
