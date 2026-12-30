@@ -45,6 +45,7 @@ test('adds and removes items, post offices and days by keyboard', async ({ page 
   await page.getByRole('button', { name: 'Add day to post office 1' }).press('Enter');
   await expect(office(page, 1).getByLabel('Date of the day').nth(1)).toBeFocused();
   await page.getByRole('button', { name: 'Remove day 2 of post office 1' }).press('Enter');
+  await expect(office(page, 1).getByLabel('Date of the day')).toHaveCount(1);
   await expect(office(page, 1).getByLabel('Date of the day')).toBeFocused();
   await page.getByRole('button', { name: 'Remove post office 1' }).press('Enter');
   await expect(page.getByRole('button', { name: 'Add post office' })).toBeFocused();
