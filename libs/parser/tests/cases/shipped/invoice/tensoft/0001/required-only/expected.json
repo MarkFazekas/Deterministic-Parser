@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "tensoft",
+    "version": "0001"
+  },
+  "data": {
+    "title": "INVOICE",
+    "kind": "invoice",
+    "net_total": "0.00",
+    "vat_total": "0.00",
+    "gross_total": "0.00",
+    "total": "0.00",
+    "currency": "HUF",
+    "currency_symbol": "Ft"
+  },
+  "warnings": [
+    {
+      "code": "part_missing",
+      "message": "The document has no name of the seller, name of the buyer, payment method, supply date, due date, invoice date, accounting supply date, invoice number and items, although the layout always has them."
+    }
+  ]
+}

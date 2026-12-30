@@ -1,0 +1,100 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "tensoft",
+    "version": "0001"
+  },
+  "data": {
+    "title": "INVOICE",
+    "kind": "invoice",
+    "seller_name": "Cedar Quay Boatyard Ltd.",
+    "seller_address": "00014 Sample City\n14 Example Street",
+    "seller_tax_number": "00000014-0-00",
+    "iban": "XX00-00000000-00000014-00000000",
+    "seller_email": "boats@example.com",
+    "buyer_name": "Casey Example",
+    "buyer_address": "00630 Sample Harbour\n63 Example Pier",
+    "payment_method": "Card",
+    "supply_date": "2027-07-20",
+    "due_date": "2027-08-17",
+    "issue_date": "2027-07-22",
+    "accounting_supply_date": "2027-07-20",
+    "invoice_number": "8655/2027",
+    "items": [
+      {
+        "name": "Book of knots, printed",
+        "quantity": "3.00",
+        "unit": "pcs",
+        "unit_price": "14.65",
+        "net": "43.95",
+        "vat_rate": "5",
+        "vat": "2.20",
+        "gross": "46.15"
+      },
+      {
+        "name": "Canoe paddle, ash wood",
+        "identifier": "PAD-021",
+        "quantity": "2.00",
+        "unit": "pcs",
+        "unit_price": "63.90",
+        "net": "127.80",
+        "vat_rate": "20",
+        "vat": "25.56",
+        "gross": "153.36"
+      },
+      {
+        "name": "Safety check for a youth team",
+        "quantity": "1.00",
+        "unit_price": "48.35",
+        "net": "48.35",
+        "vat_rate": "0",
+        "vat": "0.00",
+        "gross": "48.35"
+      },
+      {
+        "name": "Paddle blade, resin coat",
+        "identifier": "PAD-035",
+        "quantity": "2.00",
+        "unit": "pcs",
+        "unit_price": "17.445",
+        "net": "34.89",
+        "vat_rate": "20",
+        "vat": "6.98",
+        "gross": "41.87"
+      }
+    ],
+    "vat_rates": [
+      {
+        "net": "162.69",
+        "rate": "20",
+        "vat": "32.54",
+        "gross": "195.23"
+      },
+      {
+        "net": "43.95",
+        "rate": "5",
+        "vat": "2.20",
+        "gross": "46.15"
+      },
+      {
+        "net": "48.35",
+        "rate": "0",
+        "vat": "0.00",
+        "gross": "48.35"
+      }
+    ],
+    "net_total": "254.99",
+    "vat_total": "34.74",
+    "gross_total": "289.73",
+    "total": "289.73",
+    "currency": "EUR",
+    "currency_symbol": "€"
+  },
+  "variable_texts": [
+    {
+      "name": "program_note",
+      "text": "Questions about this page? help@billing.example.com"
+    }
+  ]
+}

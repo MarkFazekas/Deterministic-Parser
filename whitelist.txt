@@ -254,3 +254,4 @@ barcode
 innvoice
 durations
 netfone
+tensoft
