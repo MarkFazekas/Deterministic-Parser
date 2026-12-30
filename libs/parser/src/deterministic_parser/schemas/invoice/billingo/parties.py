@@ -62,14 +62,14 @@ class PartyStyle(NamedTuple):
 
 
 class SellerLabels(NamedTuple):
-    """The labels of the numbers of the seller, in the order in which they are printed."""
+    """The labels of the numbers of the seller."""
 
     tax_number: Label
     registration_number: Label
     eu_tax_number: Label
     account: Label
-    iban: Label
     bank_name: Label
+    iban: Label
     swift: Label
 
     def tells_language(self, label: Text) -> bool:
