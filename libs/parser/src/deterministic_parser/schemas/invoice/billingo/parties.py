@@ -12,6 +12,7 @@ from deterministic_parser.schemas.free_text import read_free_text
 from deterministic_parser.schemas.iban import is_valid_iban
 from deterministic_parser.schemas.invoice.billingo import codes
 from deterministic_parser.schemas.invoice.billingo.entries import (
+    BANK_NAME,
     Entry,
     Field,
     RowStyle,
@@ -28,6 +29,7 @@ from deterministic_parser.schemas.invoice.billingo.geometry import (
     is_near,
     is_text,
 )
+from deterministic_parser.schemas.unusual_numbers import warn_about_form
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
@@ -40,7 +42,6 @@ if TYPE_CHECKING:
 OTHER_LABEL = r"^[^:,0-9]{1,40}:(?=\s|$)"
 UNUSUAL_NUMBER = "unusual_number"
 IBAN = "iban"
-BANK_NAME = "bank_name"
 ANY_CODE = partial(parse_code, codes.CODE)
 
 
@@ -239,6 +240,8 @@ def _read_block(reader: Reader, clear: Iterable[Label], name: str, lines: Lines)
         if codes.fits(codes.OTHER_NUMBER, line.text):
             message = f'"{line.text}" is read as a part of a name or an address, but it may be another number.'
             reader.document.warn(UNUSUAL_NUMBER, message, line)
+        else:
+            reader.status.warn_about_lines(reader.document, [line])
 
 
 def _check_form(reader: Reader, entry: Entry, field: Field) -> None:
@@ -249,7 +252,6 @@ def _check_form(reader: Reader, entry: Entry, field: Field) -> None:
             message = "The IBAN is not valid: its check digits or its form are wrong. It is returned as it is printed."
             reader.document.warn("invalid_iban", message, place)
         return
-    form = field.certain or codes.USUAL_SWIFT
-    if field.name != BANK_NAME and not codes.fits(form, number):
-        message = f'"{number}" does not have the usual form of this number: {field.label.role}.'
-        reader.document.warn(UNUSUAL_NUMBER, message, place)
+    if field.name != BANK_NAME:
+        role = f"this number ({field.label.role})"
+        warn_about_form(reader.document, place, role, field.certain or codes.USUAL_SWIFT, number)

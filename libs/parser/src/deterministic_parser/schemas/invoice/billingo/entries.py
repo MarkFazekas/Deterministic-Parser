@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from deterministic_parser.schemas.invoice.billingo.geometry import Lines
     from deterministic_parser.schemas.invoice.billingo.reader import Reader
 
+PAYMENT_METHOD = "payment_method"
+BANK_NAME = "bank_name"
 # In another language too. The originals have a space before some colons.
 SOME_LABEL = "^[^:0-9]{1,60}:"
 
@@ -140,6 +142,14 @@ def parse_words(separate: Iterable[Label], entry: Entry) -> str | None:
     return words if codes.is_words(words) and not any(found) else None
 
 
+def warn_about_state(reader: Reader, entry: Entry, field: Field) -> None:
+    """Warns about a way of payment such as "Already settled", and about a bank such as "Invoice void"."""
+    if field.name == PAYMENT_METHOD:
+        reader.status.warn_about_method(reader.document, *entry.parts)
+    elif field.name == BANK_NAME:
+        reader.status.warn_about_lines(reader.document, entry.parts)
+
+
 def _start_entry(line: Text, style: RowStyle) -> Entry | None:
     label = style.find_label(line)
     if label is None:
@@ -179,4 +189,5 @@ def _read_value(reader: Reader, entry: Entry, field: Field) -> bool:
         return False
     fields = reader.document.data
     fields.read(field.name, *entry.parts, convert=lambda _: found)
+    warn_about_state(reader, entry, field)
     return True

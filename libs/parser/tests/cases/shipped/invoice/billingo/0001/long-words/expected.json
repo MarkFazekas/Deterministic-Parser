@@ -44,7 +44,21 @@
   "warnings": [
     {
       "code": "unusual_number",
-      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number: tax number.",
+      "message": "\"RP316RP316RP316RP316RP316RP316RP316RP316RP316RP316RP316RP316RP316RP316\" does not have the usual form of the number of a document, so check that nothing touches it.",
+      "page": 1,
+      "character_count": null,
+      "label": null,
+      "text": "RP316RP316RP316RP316RP316RP316RP316RP316",
+      "box": {
+        "left": 35.9999985,
+        "top": 73.18504945062273,
+        "right": 545.7207018616364,
+        "bottom": 98.37754840093532
+      }
+    },
+    {
+      "code": "unusual_number",
+      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number (tax number), so check that nothing touches it.",
       "page": 1,
       "character_count": null,
       "label": null,
@@ -58,7 +72,7 @@
     },
     {
       "code": "unusual_number",
-      "message": "\"000000000000000000000000000000000000000000000000000000000000000000000000\" does not have the usual form of this number: registration number.",
+      "message": "\"000000000000000000000000000000000000000000000000000000000000000000000000\" does not have the usual form of this number (registration number), so check that nothing touches it.",
       "page": 1,
       "character_count": null,
       "label": null,
@@ -72,7 +86,7 @@
     },
     {
       "code": "unusual_number",
-      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number: EU tax number.",
+      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number (EU tax number), so check that nothing touches it.",
       "page": 1,
       "character_count": null,
       "label": null,
@@ -100,7 +114,7 @@
     },
     {
       "code": "unusual_number",
-      "message": "\"EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0\" does not have the usual form of this number: SWIFT code.",
+      "message": "\"EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0EXAMPLE0\" does not have the usual form of this number (SWIFT code), so check that nothing touches it.",
       "page": 1,
       "character_count": null,
       "label": null,
@@ -114,7 +128,7 @@
     },
     {
       "code": "unusual_number",
-      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number: tax number.",
+      "message": "\"EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000EX000000\" does not have the usual form of this number (tax number), so check that nothing touches it.",
       "page": 1,
       "character_count": null,
       "label": null,

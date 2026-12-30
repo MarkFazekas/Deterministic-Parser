@@ -81,6 +81,12 @@ class StatusWords:
             if self.is_stamp(line.text):
                 _warn_about(document, line, line.text)
 
+    def warn_about_items(self, document: Document, lines: Iterable[Text]) -> None:
+        """Warns about each line of the name of an item that has a clear word. An item can be a deposit or a sample."""
+        for line in lines:
+            if not self._clear.isdisjoint(_split(line.text)):
+                _warn_about(document, line, line.text)
+
     def warn_about_method(self, document: Document, *parts: Text) -> None:
         """Warns about a way of payment such as "Already settled" and "CREDIT NOTE", but not "Credit card" and "Direct debit"."""
         printed = " ".join(part.text for part in parts)

@@ -28,7 +28,8 @@ if TYPE_CHECKING:
 def read(document: Document) -> None:
     """Reads the document from top to bottom."""
     parts = find_parts(document)
-    reader = Reader(document, is_foreign=document.is_foreign(parts.list_labels()))
+    is_foreign = document.is_foreign(parts.list_labels())
+    reader = Reader(document, is_foreign, labels.STATUS)
     first, *others = parts.pages
     footers = [page.footer for page in parts.pages]
     read_footers(reader, footers, labels.PAGE, labels.CLEAR_IN_COMMENT)

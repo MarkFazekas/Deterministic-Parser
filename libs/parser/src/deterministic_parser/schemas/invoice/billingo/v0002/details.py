@@ -9,7 +9,14 @@ from itertools import pairwise
 from math import inf
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.invoice.billingo.entries import Entry, Field, parse_date, parse_words
+from deterministic_parser.schemas.invoice.billingo.entries import (
+    PAYMENT_METHOD,
+    Entry,
+    Field,
+    parse_date,
+    parse_words,
+    warn_about_state,
+)
 from deterministic_parser.schemas.invoice.billingo.geometry import are_different, follows, is_text_from, is_wrapped
 from deterministic_parser.schemas.invoice.billingo.v0002 import labels
 from deterministic_parser.schemas.invoice.billingo.v0002.frame import LEFT, LINE, SECOND_LEFT, TINY, USUAL
@@ -27,7 +34,7 @@ METHOD_WIDTH = 108.6
 ISSUE_DATE = Field("issue_date", labels.ISSUE_DATE, parse_date)
 SUPPLY_DATE = Field("supply_date", labels.SUPPLY_DATE, parse_date)
 DUE_DATE = Field("due_date", labels.DUE_DATE, parse_date)
-METHOD = Field("payment_method", labels.PAYMENT_METHOD, partial(parse_words, labels.SEPARATE_LABELS))
+METHOD = Field(PAYMENT_METHOD, labels.PAYMENT_METHOD, partial(parse_words, labels.SEPARATE_LABELS))
 DATES = (ISSUE_DATE, SUPPLY_DATE, DUE_DATE)
 
 
@@ -123,6 +130,7 @@ def _read_detail(reader: Reader, detail: Detail) -> None:
     if found is not None and reader.claim(entry.label, field.label):
         data = reader.document.data
         data.read(field.name, *entry.parts, convert=lambda _: found)
+        warn_about_state(reader, entry, field)
 
 
 def _is_certain(details: Sequence[Detail]) -> bool:

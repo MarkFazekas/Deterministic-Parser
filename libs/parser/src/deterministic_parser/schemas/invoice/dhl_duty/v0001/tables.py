@@ -123,7 +123,13 @@ def _read_row(claims: Claims, table: Table, row: Row) -> None:
     for column, convert in table.columns.items():
         fields.read(column, row.cells.get(column), convert=convert)
     name = row.cells.get("name")
-    if name and STATUS.is_stamp(name.text):
+    if table is ITEMS:
+        _check_item(claims, row)
+    elif name:
         STATUS.warn_about_lines(claims.document, [name])
-    if table is ITEMS and not row.numbers["net"]:
+
+
+def _check_item(claims: Claims, row: Row) -> None:
+    STATUS.warn_about_items(claims.document, [row.cells["name"]])
+    if not row.numbers["net"]:
         warn_about_quantity(claims.document, row.cells["quantity"])

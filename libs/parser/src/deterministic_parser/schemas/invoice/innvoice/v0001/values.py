@@ -23,9 +23,8 @@ CODE = re.compile(r"0% - (?P<code>[^\W\d_][\w.-]*)")
 DATE = "(?P<year>[0-9]{4})[.](?P<month>[0-9]{2})[.](?P<day>[0-9]{2})[.]"
 ANY_DATE = r"[0-9]{1,4}([./-])[0-9]{1,2}\1[0-9]{1,4}[.]?"
 DOCUMENT_NUMBER = r"(?=.*[0-9])[^\W_]+(?:[-/][^\W_]+)*"
-# Those of the originals and the samples. Another one is read with a warning.
+# That of a proforma in the notes, which nothing else on the page proves. Another one is read with a warning.
 PROFORMA_FORM = "[0-9]{9}"
-USUAL_NUMBER = f"[0-9]{{4}}/[0-9]{{6}}|{PROFORMA_FORM}"
 # A unit price has at least two decimals, whatever the currency is.
 PRICE_DECIMALS = 2
 # If the currency is not certain.

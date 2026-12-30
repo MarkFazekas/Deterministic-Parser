@@ -45,7 +45,7 @@ def read(document: Document) -> None:
     document.invisible_text("program_mark", HIDDEN)
     kind = read_top(claims, top, feet)
     notes = find_notes(document, body)
-    if read_amounts(claims, body, notes.meanings):
+    if read_amounts(claims, body, notes.names):
         own_number = top.number.text if kind == "proforma" and top.number else None
         read_notes(claims, notes, own_number)
 

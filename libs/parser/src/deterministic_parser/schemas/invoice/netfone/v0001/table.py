@@ -74,6 +74,7 @@ class TableReader:
         self._read_group(fields, item)
         rate, _, unit_price, *amounts = item.row.cells
         fields.read("description", *item.row.names)
+        STATUS.warn_about_items(self._claims.document, item.row.names)
         fields.read("vat_rate", rate, convert=parse_rate)
         self._read_quantity(fields, numbers)
         fields.read("unit_price", unit_price, convert=parse_exact)

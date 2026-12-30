@@ -2,8 +2,10 @@
 
 from deterministic_parser.schemas.invoice.billingo.parties import SellerLabels
 from deterministic_parser.schemas.languages import Languages
+from deterministic_parser.schemas.status_words import StatusWords
 
 LANGUAGES = Languages(__file__)
+STATUS = StatusWords(LANGUAGES)
 
 INVOICE = LANGUAGES.label("title of an invoice", "Invoice", "Electronic invoice")
 PROFORMA = LANGUAGES.label("title of a proforma", "Proforma")

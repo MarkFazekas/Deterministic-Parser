@@ -102,6 +102,7 @@ def _read_note(reader: Reader, clear: Iterable[Label], name: str, notes: Sequenc
     first, *others = notes
     if not any(line.find_words(label) for line in first for label in clear):
         reader.document.variable_text(name, *first)
+        reader.status.warn_about_prose(reader.document, first)
     for other in others:
         reader.repeat(first, other)
 
