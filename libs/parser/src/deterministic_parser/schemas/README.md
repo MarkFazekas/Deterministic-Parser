@@ -164,20 +164,22 @@ It reads all lines or none, and the answer tells which:
 
 A free text can say that the document is cancelled, void or paid, and nothing else on the page may show it. Such a word is read as part of the text, but never in silence: `StatusWords` gives the warning `unknown_message`. Choose the rule by what is usual at the place, so that ordinary text causes no warning:
 
-| Place                       | Use                                            | What causes the warning              |
-| --------------------------- | ---------------------------------------------- | ------------------------------------ |
-| A comment, a note or a unit | `STATUS.warn_about_sentences(document, lines)` | A line with such a word              |
-| Terms, an advertisement     | `STATUS.warn_about_prose(document, lines)`     | A line of a few words with such one  |
-| A name or an address        | `STATUS.warn_about_lines(document, lines)`     | A line that has only such words      |
-| A way of payment            | `STATUS.warn_about_method(document, *parts)`   | Such a word, except in "credit card" |
+| Place                       | Use                                            | What causes the warning                                           |
+| --------------------------- | ---------------------------------------------- | ----------------------------------------------------------------- |
+| A comment, a note or a unit | `STATUS.warn_about_sentences(document, lines)` | A line with such a word                                           |
+| Terms, an advertisement     | `STATUS.warn_about_prose(document, lines)`     | A line of a few words with such one                               |
+| A name or an address        | `STATUS.warn_about_lines(document, lines)`     | A clear word, or a line of only such words                        |
+| A way of payment            | `STATUS.warn_about_method(document, *parts)`   | Such a word, except in "credit card", "direct debit" and the like |
+
+A clear word is one that no name has, such as "cancelled", "void" and "invalid". The others, such as "paid", "copy" and "final", are common in names, so "Copy Shop" causes no warning. Only whole words count. Accents and upper case make no difference.
 
 A description of an item is not checked, because an item can be a deposit or a sample.
 
 ## Numbers that something touches
 
-A digit or a word right behind a number becomes a part of it, and no gap shows that. If the label is known, the number is read, and `warn_about_form(document, number, "an order number", form)` gives the warning `unusual_number` if it has another form than usual. The default is the form of a serial number, in which letters stand only before digits. Take the forms that the originals have, so that a usual number causes no warning. A digit at the end of a serial number cannot be noticed.
+A digit or a word right behind a number becomes a part of it, and no gap shows that. If the label is known, the number is read, and `warn_about_form(document, number, "an order number", form)` gives the warning `unusual_number` if it has another form than usual. The default is the form of a serial number, which ends with digits. Give a stricter form if the originals have one, as [Billzone](invoice/billzone/v0001/doubts.py) does. Take the forms that the originals have, so that a usual number causes no warning. A digit at the end of a serial number cannot be noticed.
 
-Three digits behind a point or a comma can be decimals or thousands. The amounts tell which, except in an item that costs nothing. `warn_about_quantity(document, quantity)` gives the warning `ambiguous_number` for such an item.
+Three digits behind a point or a comma can be decimals or thousands. The amounts tell which, except in an item whose amount is zero. `warn_about_quantity(document, quantity)` gives the warning `ambiguous_number` for such an item.
 
 ## Wordings in other languages
 
@@ -190,7 +192,7 @@ DUE_DATE = LANGUAGES.label("due date", "Due date", "Due date:", "Payable by")
 
 The context of an entry is the role of the label, and the message is its first English wording. If the language has several wordings, write each on a line of its own, with `\n` between them:
 
-<!-- cspell:ignore fällig storniert bezahlt -- German wordings as examples -->
+<!-- cspell:ignore fällig storniert ungültig bezahlt -- German wordings as examples -->
 
 ```po
 msgid ""
@@ -211,14 +213,18 @@ To add a language:
 2. Give each label of the schema its wordings as the layout prints them. If the layout prints no such label in this language, or the same one as in English, repeat the English wording; it adds nothing.
 3. Add a case in this language, except for Hungarian, and run the tests. [`test_languages.py`](../../../tests/test_languages.py) finds every `.po` file, and refuses an entry that is missing, unknown, empty, fuzzy or there twice, and a wording without `\n` before the next one.
 
-A file can also have [words about the state of the document](#words-about-the-state-of-the-document), one on each line, if the schema gives its `Languages` to `StatusWords`. The code has the English ones, so this entry may be left out:
+A file can also have [words about the state of the document](#words-about-the-state-of-the-document), one on each line, if the schema gives its `Languages` to `StatusWords`. The clear ones have the message `cancelled`, and the others `paid`. The code has the English ones, so both entries may be left out:
 
 ```po
 msgctxt "words about the state of the document"
 msgid "cancelled"
 msgstr ""
 "storniert\n"
-"bezahlt"
+"ungültig"
+
+msgctxt "words about the state of the document"
+msgid "paid"
+msgstr "bezahlt"
 ```
 
 For Hungarian there is no case, because a sample document would be Hungarian text outside of a `.po` file. Check `hu.po` with real documents on the owner's machine instead: read all originals of the layout without and with the file.

@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from deterministic_parser.schema import Document, Text
 
-# The number of a document or an order. Letters stand only before digits, so a word that touches the end is noticed.
+# The number of a document or an order. It ends with digits, so a word that touches the end is noticed.
 CODE_FORM = "(?:[0-9A-Z]+[/-])*[A-Z]*[0-9]+"
 # "1.000" is one with three decimals here, and a thousand in other countries. "1,000" is the opposite.
 AMBIGUOUS = re.compile("-?[1-9][0-9]{0,2}[.,][0-9]{3}")
@@ -24,7 +24,9 @@ def warn_about_form(document: Document, place: Text, role: str, form: str = CODE
 
 
 def warn_about_quantity(document: Document, quantity: Text) -> None:
-    """Warns about the quantity of an item without a price if it could be a thousand times as much, or as little."""
+    """Warns about the quantity of an item whose amount is zero, if it could be a thousand times as much, or as little."""
     if AMBIGUOUS.fullmatch(quantity.text):
-        message = f'"{quantity.text}" is read with a decimal point. The item has no price, so no amount proves it.'
+        message = (
+            f'"{quantity.text}" is read with a decimal point. The amount of the item is zero, so it proves nothing.'
+        )
         document.warn("ambiguous_number", message, quantity)

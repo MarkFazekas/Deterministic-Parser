@@ -65,5 +65,5 @@ class Claims:
         if text is None:
             return
         is_in_capitals = text.text.isupper() and not text.search("[0-9]")
-        if is_in_capitals or STATUS.is_alone(text.text):
+        if is_in_capitals or STATUS.is_stamp(text.text):
             self.warn_about_sentence(text)

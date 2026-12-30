@@ -41,7 +41,7 @@ msgctxt "words about the state of the document"
 msgid "cancelled"
 msgstr ""
 "perdue\n"
-"finale"
+"passé"
 """
 TWICE = f"{TOTAL}{TOTAL}"
 # A quoted line before another one, if it ends with neither a line break nor a place at which gettext wraps a line.
@@ -178,7 +178,7 @@ def test_file_can_have_other_words(tmp_path: Path) -> None:
     words = StatusWords(languages)
 
     assert words.is_in_sentence("Facture PERDUE")
-    assert words.is_in_sentence("Void")
+    assert words.is_in_sentence("Facture PASSE")
     assert not words.is_in_sentence("Facture")
     assert not StatusWords().is_in_sentence("Facture perdue")
     assert not list_mistakes("fr", written, languages)

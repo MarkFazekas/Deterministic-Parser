@@ -11,14 +11,16 @@ if TYPE_CHECKING:
     from deterministic_parser.schema import Document, Text
 
 COMPANY_FORM = "[0-9]{8}-[0-9]-[0-9]{2}|[A-Z]{2}[0-9]{8}"
+# Stricter than the shared form: letters stand only at the start.
+CODE_FORM = "(?:[A-Z]+[/-]?)?[0-9]+(?:[/-][0-9]+)*"
 # By the field, what the number is and its usual form.
 FORMS: Mapping[str, tuple[str, str]] = MappingProxyType(
     {
         "seller_numbers": ("a number of a company", COMPANY_FORM),
         "buyer_tax_number": ("a tax number", "[0-9]{8}-[0-9]-[0-9]{2}"),
         "buyer_vat_id": ("a VAT number", "[A-Z]{2}[0-9]{8}"),
-        "buyer_code": ("a code of a customer", unusual_numbers.CODE_FORM),
-        "invoice_number": ("an invoice number", unusual_numbers.CODE_FORM),
+        "buyer_code": ("a code of a customer", CODE_FORM),
+        "invoice_number": ("an invoice number", CODE_FORM),
     }
 )
 
