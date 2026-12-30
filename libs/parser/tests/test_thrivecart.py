@@ -211,7 +211,9 @@ def test_unknown_label_in_a_free_text_is_a_warning(name: str) -> None:
     assert (warning.code, warning.text) == ("labelled_line_in_text", "VAT ID: 5")
 
 
-@pytest.mark.parametrize("line", ["Total USD 17", "Invoice No. 7", "Invoice number: 7"])
+@pytest.mark.parametrize(
+    "line", ["Total USD 61", "Invoice No. 7", "Invoice number: 7", "Invoice 7", "Total 7", "Subtotal 90"]
+)
 def test_usual_word_with_a_value_is_a_warning(line: str) -> None:
     changed = vary(buyer=("Sam", line))
 
