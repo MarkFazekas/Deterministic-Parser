@@ -100,6 +100,38 @@ jobs:
           echo '{ "template": "invoice/wise-web/0001", "currency": "USD" }' > "$RUNNER_TEMP/invoice.json"
           npm run -s cli -- fill "$RUNNER_TEMP/invoice.json" | grep 'font/woff2;base64,d09GMg' > /dev/null
 
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/install-packages
+      - name: Measure
+        shell: bash {0}
+        run: |
+          root=libs/generator/templates/invoice
+          npx nx show projects > /dev/null
+          for kind in model page; do
+            echo "== lint alza $kind"
+            time TIMING=12 npx eslint --stats --max-warnings 0 $root/alza/0001/$kind
+            echo "== lint one file of alza $kind"
+            time npx eslint $root/alza/0001/$kind/src/index.ts
+          done
+          echo '== types alza'
+          time npx tsc -p $root/alza/0001/model/tsconfig.lib.json --extendedDiagnostics
+          time npx ngc -p $root/alza/0001/page/tsconfig.lib.json
+          echo '== lint 12 projects in one process'
+          time npx eslint --max-warnings 0 $root/{alza,yettel,tensoft,netfone,libristo,elopage}/0001/{model,page}
+          projects=$(printf 'invoice-%s-0001-model,invoice-%s-0001-page,' {alza,yettel,tensoft,netfone,libristo,elopage}{,} | sed 's/,$//')
+          for parallel in 3 4 5; do
+            echo "== lint and types of 12 projects, parallel $parallel"
+            time npx nx run-many -t lint typecheck --projects="$projects" --parallel=$parallel --skip-nx-cache | tail -8
+          done
+          echo '== lint every template in one process'
+          time npx eslint --max-warnings 0 libs/generator/templates
+
   python:
     needs: scope
     if: ${{ !contains(fromJSON(needs.scope.outputs.skip), 'python') }}
