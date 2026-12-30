@@ -285,3 +285,4 @@ Method Invoice
 file 37c7196a575a5382ef43f1ef22e59c42b983d9fdff50aab035cc07a75fba5f01 hu.po of the schema invoice/tensoft/0001, titles, labels and general words such as void, each one read
 # The name of the template and the schema invoice/tensoft
 TenSoft
+file 235f651745194f2dca7dd2f3f5e3dce889b29ba49f3e54ba9992092cc998dbae hu.po of the schema invoice/postal-services/0001, titles, labels, one fixed sentence of the program and general words such as void, each one read
