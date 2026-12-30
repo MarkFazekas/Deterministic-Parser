@@ -9,8 +9,10 @@ import made_alza
 import made_billzone
 import made_dhl_duty
 import made_innvoice
+import made_netfone
 import made_szamlazz_hu
 import nav_online
+import netfone
 import pytest
 from test_status_words import (
     MESSAGE,
@@ -57,8 +59,12 @@ def name_dhl(name: str) -> bytes:
     return made_dhl_duty.make_invoice(made_dhl_duty.MadeInvoice(items=(paperwork, named)))
 
 
+def name_netfone(name: str) -> bytes:
+    return made_netfone.make_bill(netfone.change_name(netfone.PLAIN, 3, name))
+
+
 NAMING = pytest.mark.parametrize(
-    "make", [name_szamlazz, name_nav, name_billsoft, name_alza, name_billzone, name_innvoice, name_dhl]
+    "make", [name_szamlazz, name_nav, name_billsoft, name_alza, name_billzone, name_innvoice, name_dhl, name_netfone]
 )
 
 
