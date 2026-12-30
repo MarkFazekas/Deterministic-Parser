@@ -4,6 +4,7 @@ import { billingo0002 } from '@generator/invoice-billingo-0002-model';
 import { billingo0003 } from '@generator/invoice-billingo-0003-model';
 import { billsoft0001 } from '@generator/invoice-billsoft-0001-model';
 import { billzone0001 } from '@generator/invoice-billzone-0001-model';
+import { dhlDuty0001 } from '@generator/invoice-dhl-duty-0001-model';
 import { digistore240001 } from '@generator/invoice-digistore24-0001-model';
 import { elopage0001 } from '@generator/invoice-elopage-0001-model';
 import { exoticIndia0001 } from '@generator/invoice-exotic-india-0001-model';
@@ -39,6 +40,7 @@ export const templates: readonly Template[] = [
   billingo0003,
   billsoft0001,
   billzone0001,
+  dhlDuty0001,
   digistore240001,
   elopage0001,
   exoticIndia0001,

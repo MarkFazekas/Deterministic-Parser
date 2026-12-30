@@ -1,8 +1,7 @@
 import { formatTemplateId, type TemplateId } from '@generator/shared';
-import { dateSchema, logoSchema, textSchema } from '@generator/shared/model';
+import { code39Text, dateSchema, logoSchema, textSchema } from '@generator/shared/model';
 import * as z from 'zod';
 
-import { barcodeText } from './barcode';
 import { currencyCodes } from './currency';
 import { erasureCodeSchema, itemSchema, offerSchema } from './entries';
 import { defaultSettings, settingsSchema } from './settings';
@@ -40,7 +39,7 @@ export const fieldsSchema = z.strictObject({
   }),
   documentNumber: z
     .string({ error: 'Must be text in quotes' })
-    .regex(barcodeText, {
+    .regex(code39Text, {
       error:
         'Must have only capital letters A to Z, digits, spaces and - . $ / + %, because it is printed as a barcode',
     })

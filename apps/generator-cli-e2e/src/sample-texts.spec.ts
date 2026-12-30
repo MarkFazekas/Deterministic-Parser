@@ -66,6 +66,8 @@ const otherFields = new Set([
   'stamp',
   'supplyDate',
   'barcode',
+  'customsDuty',
+  'importVat',
 ]);
 
 /** Collects the texts of an input document. */

@@ -1,0 +1,36 @@
+{
+  "template": "invoice/dhl-duty/0001",
+  "currency": "HUF",
+  "invoiceNumber": "LMP-27-0063",
+  "waybillNumber": "000630217",
+  "partnerCode": "WALK-IN",
+  "issueDate": "2027-03-18",
+  "dueDate": "2027-04-07",
+  "supplyDate": "2027-03-12",
+  "sellerName": "Lantern Moth Parcels Ltd.",
+  "sellerTaxNumber": "00000063-0-00",
+  "sellerAddress": "14 Example Street\n00014 Sample City",
+  "sellerWebsite": "www.example.com",
+  "consigneeName": "Northfield Test Museum",
+  "consigneeAddress": "240 Sample Avenue\n\n00200 Test Springs",
+  "consigneeTaxNumber": "XX00000200",
+  "senderIataCode": "XAA",
+  "consigneeIataCode": "XBB",
+  "customsNumber": "DECL-27-000217",
+  "items": [
+    {
+      "description": "Storage over the weekend",
+      "unitCost": "3640",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    }
+  ],
+  "customsDuty": "1870",
+  "importVat": "24315",
+  "chargesVatCode": "P9",
+  "chargesVatCodeName": "Paid to customs for you",
+  "remarks": "Bring this page to the counter.\n\nOpen the crate only in a dry room.",
+  "paymentTerms": "Bank card",
+  "issueNote": "Printed at the Sample City counter."
+}

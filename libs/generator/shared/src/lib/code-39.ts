@@ -12,8 +12,8 @@ const elements = [
   .join(' ')
   .split(' ');
 
-/** What a barcode of Code 39 can hold. */
-export const barcodeText = /^[\dA-Z\-. $/+%]*$/;
+/** What a barcode of Code 39 can hold: capital letters, digits, spaces and a few signs. */
+export const code39Text = /^[\dA-Z\-. $/+%]*$/;
 
 /** A barcode as an SVG path of height 1, in which the thinnest bar has the width 1. */
 interface Barcode {
@@ -22,7 +22,7 @@ interface Barcode {
 }
 
 /** Draws Code 39 without a check digit, in which a wide element is twice as wide as a narrow one. */
-export function drawBarcode(text: string): Barcode {
+export function drawCode39(text: string): Barcode {
   // Every character ends with a narrow gap.
   const sequence = `*${text}*`.replaceAll(/./g, (character) => `${elements[characters.indexOf(character)] ?? ''}0`);
   const bars: string[] = [];

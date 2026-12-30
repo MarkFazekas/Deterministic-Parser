@@ -1,0 +1,109 @@
+{
+  "template": "invoice/dhl-duty/0001",
+  "currency": "HUF",
+  "invoiceNumber": "LMP-27-0455",
+  "waybillNumber": "000634558",
+  "partnerCode": "WALK-IN",
+  "issueDate": "2027-11-08",
+  "dueDate": "2027-12-03",
+  "supplyDate": "2027-10-29",
+  "sellerName": "Lantern Moth Parcels Ltd.",
+  "sellerTaxNumber": "00000063-0-00",
+  "sellerAddress": "14 Example Street\n00014 Sample City",
+  "sellerWebsite": "www.example.com",
+  "consigneeName": "Northfield Test Museum",
+  "consigneeAddress": "240 Sample Avenue\n\n00200 Test Springs",
+  "consigneeTaxNumber": "XX00000200",
+  "senderIataCode": "XAA",
+  "consigneeIataCode": "XBB",
+  "customsNumber": "DECL-27-000558",
+  "items": [
+    {
+      "description": "Storage of pallet 1",
+      "quantity": "1",
+      "unitCost": "460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Weighing of box 2",
+      "quantity": "2",
+      "unitCost": "1460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Photo of parcel 3",
+      "quantity": "3",
+      "unitCost": "735",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "New label for box 4",
+      "quantity": "4",
+      "unitCost": "1840",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Repair of crate 5",
+      "quantity": "1",
+      "unitCost": "2230",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Lift for pallet 6",
+      "quantity": "2",
+      "unitCost": "1170",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "Storage of pallet 7",
+      "quantity": "3",
+      "unitCost": "460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Weighing of box 8",
+      "quantity": "4",
+      "unitCost": "1460",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    },
+    {
+      "description": "Photo of parcel 9",
+      "quantity": "1",
+      "unitCost": "735",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    },
+    {
+      "description": "New label for box 10",
+      "quantity": "2",
+      "unitCost": "1840",
+      "vatRate": "20",
+      "vatCode": "S1",
+      "vatCodeName": "Standard rate"
+    }
+  ],
+  "customsDuty": "5280",
+  "importVat": "46190",
+  "chargesVatCode": "P9",
+  "chargesVatCodeName": "Paid to customs for you",
+  "remarks": "Bring this page to the counter.\n\nOpen the crate only in a dry room.",
+  "paymentTerms": "Bank transfer",
+  "issueNote": "Printed at the Sample City counter."
+}
