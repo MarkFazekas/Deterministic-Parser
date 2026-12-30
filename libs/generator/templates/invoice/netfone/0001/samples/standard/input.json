@@ -1,0 +1,80 @@
+{
+  "template": "invoice/netfone/0001",
+  "currency": "HUF",
+  "customerNumber": "700014",
+  "invoiceNumber": "LFI-27-0417",
+  "supplyDate": "2027-05-31",
+  "issueDate": "2027-06-11",
+  "dueDate": "2027-07-02",
+  "paymentMethod": "Standing order",
+  "barcode": "170001420270611",
+  "sellerName": "Lamplight Interpreters Ltd.",
+  "sellerAddress": "00014 Sample City, 14 Example Street",
+  "sellerBank": "Example Bank",
+  "sellerAccount": "00000000-00000014-00000000",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerPhone": "+000 000 0014",
+  "sellerEmail": "desk@example.com",
+  "sellerWebsite": "www.example.com",
+  "customerName": "Northfield Test Museum",
+  "customerAddress": "00200 Test Springs\n240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "mailingAddress": "Northfield Test Museum\nTicket office\n240 Sample Avenue\nTest Springs 00200",
+  "sections": [
+    {
+      "contractNumber": "LF-208",
+      "contractName": "Museum desk",
+      "phoneNumber": "000000208",
+      "name": "Equipment",
+      "items": [
+        {
+          "description": "Rental of a headset with two earpieces",
+          "vatRate": "20",
+          "quantity": "3",
+          "unit": "pcs",
+          "unitCost": "1435.6"
+        },
+        {
+          "description": "Printed phrase book for the desk",
+          "vatRate": "8",
+          "quantity": "2",
+          "unit": "pcs",
+          "unitCost": "2890"
+        }
+      ]
+    },
+    {
+      "name": "Interpreters",
+      "items": [
+        {
+          "description": "Finnish interpreter on the line, for the visitors of the spring exhibition",
+          "vatRate": "20",
+          "unit": "min",
+          "duration": "17:45",
+          "unitCost": "142"
+        },
+        {
+          "description": "Portuguese interpreter on the line",
+          "vatRate": "20",
+          "quantity": "8.33",
+          "unit": "min",
+          "duration": "8:21",
+          "unitCost": "156"
+        }
+      ]
+    },
+    {
+      "name": "Goodwill",
+      "items": [
+        {
+          "description": "A headset arrived late",
+          "vatRate": "20",
+          "quantity": "1",
+          "unit": "pcs",
+          "unitCost": "-1435.6"
+        }
+      ]
+    }
+  ],
+  "legalNotes": "Lamplight Interpreters is a fictional company, and nobody has to pay this.\nPrinted by Example Ledger for a test."
+}

@@ -1,0 +1,50 @@
+{
+  "template": "invoice/netfone/0001",
+  "currency": "HUF",
+  "customerNumber": "700014700014700014700014",
+  "invoiceNumber": "LFI-27-041704170417041704170417",
+  "supplyDate": "2027-05-31",
+  "issueDate": "2027-06-11",
+  "dueDate": "2027-07-02",
+  "paymentMethod": "WithdrawalByStandingOrderWithdrawalByStandingOrder",
+  "barcode": "70001470001470001420270611",
+  "sellerName": "LamplightLamplightLamplightLamplightLamplightLamplightLamplightLamplight",
+  "sellerAddress": "ExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreetExampleStreet",
+  "sellerBank": "ExampleBankExampleBankExampleBankExampleBankExampleBankExampleBankExampleBank",
+  "sellerAccount": "0000000014000000001400000000140000000014000000001400000000140000000014",
+  "sellerTaxNumber": "0000001400000014000000140000001400000014000000140000001400000014",
+  "sellerPhone": "0000000014000000001400000000140000000014000000001400000000140000000014",
+  "sellerEmail": "InterpretersInterpretersInterpretersInterpretersInterpretersInterpreters@example.com",
+  "sellerWebsite": "www.InterpretersInterpretersInterpretersInterpretersInterpretersInterpreters.example.com",
+  "customerName": "SpringMuseumSpringMuseumSpringMuseumSpringMuseumSpringMuseumSpringMuseum",
+  "customerAddress": "SampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenueSampleAvenue",
+  "customerTaxNumber": "0000020000000200000002000000020000000200000002000000020000000200",
+  "mailingAddress": "SpringMuseumSpringMuseumSpringMuseumSpringMuseumSpringMuseumSpringMuseumSpringMuseumSpringMuseum",
+  "sections": [
+    {
+      "contractNumber": "LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208LF208",
+      "contractName": "MuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDeskMuseumDesk",
+      "phoneNumber": "000000208000000208000000208000000208000000208000000208000000208000000208000000208000000208000000208000000208000000208000000208000000208000000208000000208000000208000000208000000208",
+      "name": "EquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroupEquipmentGroup",
+      "items": [
+        {
+          "description": "LanguageEquipmentLanguageEquipmentLanguageEquipmentLanguageEquipmentLanguageEquipment",
+          "vatRate": "100.55",
+          "quantity": "987654.321",
+          "unit": "BoxesAndCrates",
+          "unitCost": "987654317.123456"
+        },
+        {
+          "description": "Interpreter",
+          "vatRate": "20",
+          "quantity": "123456",
+          "unit": "MinutesOfCalls",
+          "duration": "654321:59",
+          "unitCost": "-876543212.5"
+        }
+      ]
+    }
+  ],
+  "notice": "InterpretersBreakInterpretersBreakInterpretersBreakInterpretersBreakInterpretersBreakInterpretersBreakInterpretersBreakInterpretersBreakInterpretersBreakInterpretersBreakInterpretersBreakInterpretersBreak",
+  "legalNotes": "FictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompanyFictionalCompany"
+}

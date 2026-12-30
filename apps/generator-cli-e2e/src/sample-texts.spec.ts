@@ -64,6 +64,8 @@ const otherFields = new Set([
   'availableUntil',
   'advertLogo',
   'stamp',
+  'supplyDate',
+  'barcode',
 ]);
 
 /** Collects the texts of an input document. */

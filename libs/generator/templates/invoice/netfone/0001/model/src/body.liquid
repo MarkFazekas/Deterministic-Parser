@@ -1,0 +1,169 @@
+<div class="frame">
+  {%- if customerNumber != blank %}
+  <p>Customer number: {{ customerNumber }}</p>
+  {%- endif %}
+</div>
+<main>
+  <h1>INVOICE</h1>
+  <div class="top">
+    <div class="seller">
+      <div class="logo">{% if logo != blank %}<img src="{{ logo }}" alt="Logo">{% endif %}</div>
+      {%- if sellerName != blank %}
+      <p>{{ sellerName }}</p>
+      {%- endif %}
+      {%- if sellerAddress != blank %}
+      <p>{{ sellerAddress }}</p>
+      {%- endif %}
+      {%- if sellerBank != blank %}
+      <p>Bank: {{ sellerBank }}</p>
+      {%- endif %}
+      {%- if sellerAccount != blank %}
+      <p>{{ sellerAccount }}</p>
+      {%- endif %}
+      {%- if sellerTaxNumber != blank %}
+      <p>Tax number: {{ sellerTaxNumber }}</p>
+      {%- endif %}
+      {%- if hasContact %}
+      <div class="contact">
+        <p>Contact:</p>
+        {%- if sellerPhone != blank %}
+        <p>Phone: {{ sellerPhone }}</p>
+        {%- endif %}
+        {%- if sellerEmail != blank %}
+        <p>E-mail: {{ sellerEmail }}</p>
+        {%- endif %}
+        {%- if sellerWebsite != blank %}
+        <p>Web: {{ sellerWebsite }}</p>
+        {%- endif %}
+      </div>
+      {%- endif %}
+    </div>
+    <div class="customer">
+      <p class="label">Buyer:</p>
+      <div class="party">
+        {%- if customerName != blank %}
+        <p>{{ customerName }}</p>
+        {%- endif %}
+        {%- if customerAddress != blank %}
+        <p>{{ customerAddress }}</p>
+        {%- endif %}
+        {%- if customerTaxNumber != blank %}
+        <p>Tax number: {{ customerTaxNumber }}</p>
+        {%- endif %}
+      </div>
+      <div class="barcode">
+        {%- if barcode != blank %}
+        <svg viewBox="0 0 {{ barcode.width }} 1" width="{{ barcode.points }}pt" preserveAspectRatio="none" aria-hidden="true"><path d="{{ barcode.path }}"/></svg>
+        {%- endif %}
+      </div>
+      {%- if mailingAddress != blank %}
+      <p class="mail">{{ mailingAddress }}</p>
+      {%- endif %}
+    </div>
+  </div>
+  <dl class="details">
+    <div><dt>Customer no.</dt><dd>{{ customerNumber }}</dd></div>
+    <div><dt>Date of supply</dt><dd>{{ supplyDate }}</dd></div>
+    <div><dt>Invoice date</dt><dd>{{ issueDate }}</dd></div>
+    <div><dt>Payment due</dt><dd>{{ dueDate }}</dd></div>
+    <div><dt>Payment method</dt><dd>{{ paymentMethod }}</dd></div>
+    <div><dt>Invoice no.</dt><dd>{{ invoiceNumber }}</dd></div>
+  </dl>
+  <table class="items">
+    <colgroup><col><col><col><col><col><col><col></colgroup>
+    <thead>
+      <tr>
+        <th scope="col">Description</th>
+        <th scope="col">VAT (%)</th>
+        <th scope="col">Quantity</th>
+        <th scope="col">Unit price</th>
+        <th scope="col">Net value ({{ sign }})</th>
+        <th scope="col">Tax value</th>
+        <th scope="col">Gross value ({{ sign }})</th>
+      </tr>
+      <tr class="space"><td colspan="7"></td></tr>
+    </thead>
+    {%- for section in sections %}
+    <tbody>
+      {%- for row in section %}
+      {%- if row.kind == 'item' %}
+      <tr class="item{% if row.isGrouped %} grouped{% endif %}">
+        <td>{{ row.text }}</td>
+        <td>{{ row.vatRate }}</td>
+        <td>{{ row.quantity }}</td>
+        <td>{{ row.unitCost }}</td>
+        <td>{{ row.net }}</td>
+        <td>{{ row.vat }}</td>
+        <td>{{ row.gross }}</td>
+      </tr>
+      {%- elsif row.kind == 'phone-total' or row.kind == 'contract-total' %}
+      <tr class="{{ row.kind }}">
+        <th scope="row" colspan="4">{{ row.text }}</th>
+        <td>{{ row.net }}</td>
+        <td>{{ row.vat }}</td>
+        <td>{{ row.gross }}</td>
+      </tr>
+      {%- else %}
+      <tr class="{{ row.kind }}">
+        <th colspan="7">{{ row.text }}</th>
+      </tr>
+      {%- endif %}
+      {%- endfor %}
+    </tbody>
+    {%- endfor %}
+    <tbody>
+      <tr class="closing">
+        <td colspan="7">
+          <table class="sums">
+            <colgroup><col><col><col><col><col><col><col></colgroup>
+            <tbody>
+              {%- if rounding != blank %}
+              <tr class="rounding">
+                <td>Rounding difference</td>
+                <td>0</td>
+                <td>1 pc</td>
+                <td>{{ rounding }}</td>
+                <td>{{ rounding }}</td>
+                <td>0</td>
+                <td>{{ rounding }}</td>
+              </tr>
+              {%- endif %}
+              <tr class="total">
+                <td colspan="4">Total</td>
+                <td>{{ total.net }}</td>
+                <td>{{ total.vat }}</td>
+                <td>{{ total.gross }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="line net"><span>Invoice value before tax</span><span>{{ total.net }}</span></p>
+          <h2>Tax summary:</h2>
+          <table class="taxes">
+            <tbody>
+              {%- for group in vatGroups %}
+              <tr>
+                <td>{{ group.rate }}% tax base</td>
+                <td>{{ group.net }}{{ sign }}</td>
+                <td>Tax value</td>
+                <td>{{ group.vat }}</td>
+              </tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+          <p class="line value"><span>Total invoice value:</span><span>{{ total.gross }}</span></p>
+          <p class="words">that is -{{ totalInWords }} {{ sign }}-</p>
+          <p class="line payable"><span>To be paid:</span><span>{{ payable }}</span></p>
+          {%- if resoldServices %}
+          <p class="resold">*Contains intermediated services</p>
+          {%- endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  {%- if notice != blank %}
+  <p class="notice">{{ notice }}</p>
+  {%- endif %}
+  {%- if legalNotes != blank %}
+  <p class="legal">{{ legalNotes }}</p>
+  {%- endif %}
+</main>
