@@ -156,7 +156,7 @@ export const invoiceInputSchema = z
     }),
     softwareNote: textSchema.default('').meta({
       description:
-        'What the invoicing program says about itself, such as "Printed with Example Billing 9", centred at the bottom ' +
+        'Text of the invoicing program, such as "Questions about this page? help@billing.example.com", centred at the bottom ' +
         'of every page below a line. Keep it to three lines. Without it only the line is printed.',
     }),
   })
