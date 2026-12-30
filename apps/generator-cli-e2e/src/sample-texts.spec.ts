@@ -54,6 +54,7 @@ const otherFields = new Set([
   'fee',
   'serviceLogo',
   'fulfilmentDate',
+  'accountingDate',
   'periodStart',
   'periodEnd',
   'vatRate',
