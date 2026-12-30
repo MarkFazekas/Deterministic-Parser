@@ -1,0 +1,7 @@
+# The name of the template
+Netfone
+
+# Its font, with the text of the licence
+file 5fe93f9ee914fc7c4f0cfc73b7b0e972167f1b8f89ba57f9ad55d6013eb8a8ac DejaVu 2.37 licence, as it is in the source of the font
+file b90d212ee53c080a0c1a13bc5195a8a347a9e265cabd9e1c21fc61b17949b5e5 DejaVu Sans Condensed Bold 2.37, Bitstream Vera licence
+file b7b4cf1d57338b4bb9b673388233995fc3633efaa058b403a4c20da43c56988b DejaVu Sans Condensed Regular 2.37, Bitstream Vera licence
