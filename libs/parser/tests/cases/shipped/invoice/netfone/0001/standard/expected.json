@@ -1,0 +1,154 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "netfone",
+    "version": "0001"
+  },
+  "data": {
+    "title": "INVOICE",
+    "kind": "invoice",
+    "customer_number": "700014",
+    "seller_name": "Lamplight Interpreters Ltd.",
+    "seller_address": "00014 Sample City, 14 Example Street",
+    "seller_bank": "Example Bank",
+    "seller_bank_account": "00000000-00000014-00000000",
+    "seller_tax_number": "00000014-0-00",
+    "seller_phone": "+000 000 0014",
+    "seller_email": "desk@example.com",
+    "seller_website": "www.example.com",
+    "buyer_name": "Northfield Test Museum",
+    "buyer_address": "00200 Test Springs\n240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "mailing_address": "Northfield Test Museum\nTicket office\n240 Sample Avenue\nTest Springs 00200",
+    "supply_date": "2027-05-31",
+    "issue_date": "2027-06-11",
+    "due_date": "2027-07-02",
+    "payment_method": "Standing order",
+    "invoice_number": "LFI-27-0417",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "items": [
+      {
+        "contract_number": "LF-208",
+        "phone_number": "000000208",
+        "group": "Equipment",
+        "description": "Rental of a headset with two earpieces",
+        "vat_rate": "20",
+        "unit": "pcs",
+        "unit_price": "1435.6",
+        "net": "4306.8",
+        "vat": "861.36",
+        "gross": "5168.16",
+        "quantity": "3"
+      },
+      {
+        "contract_number": "LF-208",
+        "phone_number": "000000208",
+        "group": "Equipment",
+        "description": "Printed phrase book for the desk",
+        "vat_rate": "8",
+        "unit": "pcs",
+        "unit_price": "2890",
+        "net": "5780",
+        "vat": "462.4",
+        "gross": "6242.4",
+        "quantity": "2"
+      },
+      {
+        "contract_number": "LF-208",
+        "phone_number": "000000208",
+        "group": "Interpreters",
+        "description": "Finnish interpreter on the line, for the visitors of the spring\nexhibition",
+        "vat_rate": "20",
+        "unit": "min",
+        "unit_price": "142",
+        "net": "2520.5",
+        "vat": "504.1",
+        "gross": "3024.6",
+        "duration": "17:45"
+      },
+      {
+        "contract_number": "LF-208",
+        "phone_number": "000000208",
+        "group": "Interpreters",
+        "description": "Portuguese interpreter on the line",
+        "vat_rate": "20",
+        "unit": "min",
+        "unit_price": "156",
+        "net": "1299.48",
+        "vat": "259.9",
+        "gross": "1559.38",
+        "duration": "8:21"
+      },
+      {
+        "contract_number": "LF-208",
+        "phone_number": "000000208",
+        "group": "Goodwill",
+        "description": "A headset arrived late",
+        "vat_rate": "20",
+        "unit": "pcs",
+        "unit_price": "-1435.6",
+        "net": "-1435.6",
+        "vat": "-287.12",
+        "gross": "-1722.72",
+        "quantity": "1"
+      }
+    ],
+    "phone_numbers": [
+      {
+        "contract_number": "LF-208",
+        "number": "000000208",
+        "net": "12471.18",
+        "vat": "1800.64",
+        "gross": "14271.82"
+      }
+    ],
+    "contracts": [
+      {
+        "number": "LF-208",
+        "name": "Museum desk",
+        "net": "12471.18",
+        "vat": "1800.64",
+        "gross": "14271.82"
+      }
+    ],
+    "net_total": "12471",
+    "vat_total": "1801",
+    "total": "14272",
+    "total_in_words": "that is -fourteen thousand two hundred seventy-two Ft-",
+    "amount_payable": "14272",
+    "rounding": "0.18",
+    "vat_rates": [
+      {
+        "rate": "0",
+        "net": "0",
+        "vat": "0"
+      },
+      {
+        "rate": "8",
+        "net": "5780",
+        "vat": "462"
+      },
+      {
+        "rate": "20",
+        "net": "6691",
+        "vat": "1338"
+      }
+    ],
+    "footnote": "*Contains intermediated services"
+  },
+  "warnings": [
+    {
+      "code": "rounding_difference",
+      "message": "The VAT amounts of the rates add up to 1800, but their total is 1801.",
+      "page": 1
+    }
+  ],
+  "variable_texts": [
+    {
+      "name": "legal_notes",
+      "text": "Lamplight Interpreters is a fictional company, and nobody has to pay this.\nPrinted by Example Ledger for a test."
+    }
+  ]
+}

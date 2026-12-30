@@ -277,3 +277,8 @@ file b5828b445af4fcad92872d6c8b63e8a464b3bac31879a93c6dc42b33c667b167 hu.po of t
 # The name of the PDF library that hides "Powered by" with its web site in each file of invoice/innvoice
 tcpdf
 tcpdf.org
+file db6efb0b07dc6a9cf32505a6127f33d63274952779b34c27dceeb6e868373623 hu.po of the schema invoice/netfone/0001, titles, labels, fixed sentences of the program and general words such as void, each one read
+# Ordinary words of labels that stand beside each other in the code of the schema invoice/netfone/0001
+Tax Base
+Total Tax
+Method Invoice
