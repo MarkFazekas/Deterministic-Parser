@@ -154,3 +154,13 @@ def test_foreign_without_an_order_number_is_read() -> None:
 
     assert "order_number" not in fields
     assert fields["supply_date"] == "2031-02-03"
+
+
+def test_product_of_zero_proves_nothing() -> None:
+    # Every amount agrees, but nothing tells the columns apart.
+    row = MadeRow(numbers=("2 pcs", "0", "0", "20%", "0", "0"))
+    free: dict[str, Any] = {"rows": (row,), "sums": ("0", "0", "0"), "total": "0 Ft"}
+    rates = (("{rate_line} 20 %:", "0"),)
+
+    assert not list_warnings(vary(rates=rates, **free))
+    assert "Count" in list_leftovers(vary_foreign(rates=rates, **free))

@@ -10,6 +10,7 @@ from deterministic_parser.schemas.invoice.nav_online.v0001.values import (
     parse_quantity,
     parse_vat_rate,
 )
+from deterministic_parser.schemas.sums import TaxedRow
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
@@ -29,6 +30,12 @@ class ItemAmounts(NamedTuple):
     vat: Decimal
     net: Decimal
     gross: Decimal
+
+    @property
+    def row(self) -> TaxedRow:
+        """The numbers that are checked together."""
+        amounts = (self.net, self.vat, self.gross)
+        return TaxedRow(self.quantity, self.unit_price, self.vat_rate.rate, *amounts)
 
 
 class Totals(NamedTuple):

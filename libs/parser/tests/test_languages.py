@@ -16,12 +16,12 @@ import pytest
 from babel import Locale
 from babel.messages.pofile import PoFileError, read_po
 from deterministic_parser.schemas.languages import Languages
+from deterministic_parser.schemas.status_words import StatusWords
 
 if TYPE_CHECKING:
-    from collections.abc import Collection, Iterator
+    from collections.abc import Iterator
 
     from babel.messages.catalog import Message
-    from deterministic_parser.schema import Label
 
 PACKAGE = Path(deterministic_parser.__file__).parent
 FILES = tuple(sorted(PACKAGE.rglob("*.po")))
@@ -36,22 +36,29 @@ msgctxt "total"
 msgid "Total"
 msgstr "Somme"
 """
+VOID = r"""
+msgctxt "words about the state of the document"
+msgid "cancelled"
+msgstr ""
+"perdue\n"
+"passé"
+"""
 TWICE = f"{TOTAL}{TOTAL}"
 # A quoted line before another one, if it ends with neither a line break nor a place at which gettext wraps a line.
 UNBROKEN = re.compile(r'(?m)^[^"#\n]*"(.+)(?<!\\n)(?<![ -])"(?=\s+")')
 
 
-def find_labels(path: Path) -> list[Label]:
-    """Finds the labels of the schema version in whose folder a file is."""
+def find_languages(path: Path) -> Languages:
+    """Finds the wordings of the schema version in whose folder a file is."""
     folder = path.parent.relative_to(PACKAGE.parent)
     package = ".".join(folder.parts)
     # It imports all modules that make labels.
     import_module(f"{package}.schema")
     languages: Languages = import_module(f"{package}.labels").LANGUAGES
-    return languages.labels
+    return languages
 
 
-def list_mistakes(language: str, written: str, labels: Collection[Label]) -> list[str]:
+def list_mistakes(language: str, written: str, languages: Languages) -> list[str]:
     """Lists what is wrong in a file."""
     try:
         catalog = read_po(StringIO(written), abort_invalid=True)
@@ -71,10 +78,11 @@ def list_mistakes(language: str, written: str, labels: Collection[Label]) -> lis
         mistakes.append("a message is there twice")
     # Then two wordings become one.
     mistakes.extend(f"a line without a break at its end: {line}" for line in UNBROKEN.findall(written))
-    wanted = {(label.role, label.wordings[0]) for label in labels}
+    wanted = {(label.role, label.wordings[0]) for label in languages.labels}
     found = {(message.context, message.id) for message in messages}
     missing = [f"missing: {key}" for key in wanted - found]
-    unknown = [f"not in the schema: {key}" for key in found - wanted]
+    others = found - wanted.union(languages.optional)
+    unknown = [f"not in the schema: {key}" for key in others]
     return [*mistakes, *missing, *unknown]
 
 
@@ -95,7 +103,7 @@ def list_message_mistakes(message: Message) -> Iterator[str]:
 def test_file_fits_its_schema(path: Path) -> None:
     written = path.read_text(encoding="utf-8")
 
-    assert not list_mistakes(path.stem, written, find_labels(path))
+    assert not list_mistakes(path.stem, written, find_languages(path))
 
 
 @pytest.mark.parametrize(
@@ -120,11 +128,12 @@ def test_file_fits_its_schema(path: Path) -> None:
 )
 def test_wrong_file_is_noticed(tmp_path: Path, part: str, changed: str, mistake: str) -> None:
     languages = Languages(str(tmp_path / "labels.py"))
-    labels = [languages.label("total", "Total")]
+    languages.label("total", "Total")
+    languages.list_words("state", "void")
     written = f"{HEADER}{TOTAL}"
 
-    assert not list_mistakes("fr", written, labels)
-    mistakes = list_mistakes("fr", written.replace(part, changed), labels)
+    assert not list_mistakes("fr", written, languages)
+    mistakes = list_mistakes("fr", written.replace(part, changed), languages)
     assert any(found.startswith(mistake) for found in mistakes)
 
 
@@ -132,10 +141,11 @@ def test_wrong_file_is_noticed(tmp_path: Path, part: str, changed: str, mistake:
 def test_wrapped_wording_is_no_mistake(tmp_path: Path, wrapped: str) -> None:
     """Gettext wraps a long line behind a space or a hyphen."""
     languages = Languages(str(tmp_path / "labels.py"))
-    labels = [languages.label("total", "Total")]
+    languages.label("total", "Total")
+    languages.list_words("state", "void")
     written = TOTAL.replace('"Somme"', f'""\n{wrapped}')
 
-    assert not list_mistakes("fr", f"{HEADER}{written}", labels)
+    assert not list_mistakes("fr", f"{HEADER}{written}", languages)
 
 
 def test_wheel_has_every_file(tmp_path: Path) -> None:
@@ -159,3 +169,16 @@ def test_label_has_the_wordings_of_all_languages(tmp_path: Path) -> None:
 
     assert total.wordings == ("Total", "Total:", "Somme", "Grand total", "Summa")
     assert languages.label("net sum", "Total").wordings == ("Total",)
+
+
+def test_file_can_have_other_words(tmp_path: Path) -> None:
+    written = HEADER + VOID
+    (tmp_path / "fr.po").write_text(written, encoding="utf-8")
+    languages = Languages(str(tmp_path / "labels.py"))
+    words = StatusWords(languages)
+
+    assert words.is_in_sentence("Facture PERDUE")
+    assert words.is_in_sentence("Facture PASSE")
+    assert not words.is_in_sentence("Facture")
+    assert not StatusWords().is_in_sentence("Facture perdue")
+    assert not list_mistakes("fr", written, languages)

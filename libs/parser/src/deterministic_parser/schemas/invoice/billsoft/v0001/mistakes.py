@@ -8,16 +8,25 @@ product. A VAT or a gross amount that is one unit off can come from rounding in 
 from collections import defaultdict
 from typing import TYPE_CHECKING, NamedTuple
 
-from deterministic_parser.schemas.sums import PERCENT, ROUNDING, ZERO, Mismatch, compare, describe_mismatch, is_rounding
+from deterministic_parser.schemas.sums import (
+    PERCENT,
+    ROUNDING,
+    ZERO,
+    Allowed,
+    Mismatch,
+    TaxedRow,
+    check_row,
+    compare,
+    describe_mismatch,
+    is_rounding,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping, Sequence
     from decimal import Decimal
 
-# The VAT and the net amount, or the VAT and the gross amount.
-IN_VAT = 2
-# All three amounts of an item.
-IN_GROSS = 3
+# The VAT and the net amount, or the VAT and the gross amount; and all three amounts of an item.
+ALLOWED = Allowed(vat=2, gross=3)
 
 
 class Rate(NamedTuple):
@@ -54,9 +63,11 @@ class ItemNumbers(NamedTuple):
     sums: Sums
 
     @property
-    def product(self) -> Decimal:
-        """The exact net amount."""
-        return self.quantity * self.unit_price * (1 - self.discount * PERCENT)
+    def row(self) -> TaxedRow:
+        """The numbers that are checked together."""
+        rate = self.rate.rate
+        net, vat, gross = self.sums
+        return TaxedRow(self.quantity, self.unit_price, rate, net, vat, gross, self.discount)
 
 
 class Numbers(NamedTuple):
@@ -71,13 +82,13 @@ class Numbers(NamedTuple):
     @property
     def has_proof(self) -> bool:
         """Tells whether there is an amount that can prove anything. A product of zero agrees with every column."""
-        return any(item.product for item in self.items)
+        return any(item.row.product for item in self.items)
 
 
 def find_mistakes(numbers: Numbers) -> Iterator[Mismatch]:
     """Describes everything that does not agree."""
     for place, item in enumerate(numbers.items, start=1):
-        yield from _check_item(item, place, numbers.decimals)
+        yield from check_row(item.row, place, numbers.decimals, ALLOWED)
     yield from _check_groups(numbers)
     added = _add([sums for _, sums in numbers.groups])
     names = ("net amounts", "VAT amounts", "gross amounts")
@@ -93,23 +104,6 @@ def is_proved(numbers: Numbers | None, mistakes: Sequence[Mismatch]) -> bool:
     if numbers is None or not numbers.has_proof:
         return False
     return all(code == ROUNDING for code, _ in mistakes)
-
-
-def _check_item(item: ItemNumbers, place: int, decimals: int) -> Iterator[Mismatch]:
-    net, vat, gross = item.sums
-    product, part = item.product, item.rate.part
-    if not is_rounding(net, product, decimals):
-        exact = (f"The unit price of item {place} times its quantity, less the discount, is", product)
-        yield describe_mismatch(exact, ("its net amount is", net), decimals)
-    rounded, exact_vat = net * part, product * part
-    if not (is_rounding(vat, rounded, decimals) or is_rounding(vat, exact_vat, decimals)):
-        exact = (f"The VAT rate of item {place} gives", rounded)
-        yield describe_mismatch(exact, ("its VAT is", vat), decimals, IN_VAT if part else 0)
-    if net + vat != gross:
-        both = (f"The net amount and the VAT of item {place} add up to", net + vat)
-        # Only if the gross amount comes from the exact product too.
-        is_exact = part and is_rounding(gross, product * (1 + part), decimals)
-        yield describe_mismatch(both, ("its gross amount is", gross), decimals, IN_GROSS if is_exact else 0)
 
 
 def _check_groups(numbers: Numbers) -> Iterator[Mismatch]:

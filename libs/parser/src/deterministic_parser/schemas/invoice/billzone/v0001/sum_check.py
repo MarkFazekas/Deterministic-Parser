@@ -15,10 +15,11 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.billzone.v0001.parsing import ITEM_DECIMALS
 from deterministic_parser.schemas.sums import (
-    PERCENT,
     ROUNDING,
     ZERO,
     Mismatch,
+    TaxedRow,
+    check_row,
     compare,
     describe_mismatch,
     is_rounding,
@@ -55,21 +56,10 @@ class ItemNumbers(NamedTuple):
     rate: Rate
     amounts: Amounts
 
-    def find_mismatches(self, number: int) -> Iterator[Mismatch]:
-        """Describes what does not agree in the item with this number."""
-        net, vat, gross = self.amounts
-        product = self.quantity * self.unit_price
-        if not is_rounding(product, net, ITEM_DECIMALS):
-            price = (f"The unit price of item {number} times its quantity is", product)
-            yield describe_mismatch(price, ("its net amount is", net), ITEM_DECIMALS)
-        part = self.rate.percentage * PERCENT
-        # Nothing tells whether the VAT comes from the printed net amount or from the exact one.
-        exact = [net * part, product * part]
-        if not any(is_rounding(each, vat, ITEM_DECIMALS) for each in exact):
-            tax = (f"The VAT rate of item {number} gives", exact[0])
-            yield describe_mismatch(tax, ("its VAT amount is", vat), ITEM_DECIMALS)
-        both = (f"The net amount and the VAT of item {number} add up to", net + vat)
-        yield from compare(both, ("its gross amount is", gross), ITEM_DECIMALS)
+    @property
+    def row(self) -> TaxedRow:
+        """The numbers that are checked together."""
+        return TaxedRow(self.quantity, self.unit_price, self.rate.percentage, *self.amounts)
 
 
 class RateNumbers(NamedTuple):
@@ -120,7 +110,7 @@ def are_rates_complete(numbers: Numbers) -> bool:
 
 def _find_all(numbers: Numbers, decimals: int) -> Iterator[Mismatch]:
     for number, item in enumerate(numbers.items, start=1):
-        yield from item.find_mismatches(number)
+        yield from check_row(item.row, number, ITEM_DECIMALS)
     for row in numbers.rates:
         same = list(filter(row.is_of, numbers.items))
         yield from _check_rate(row, _add(same), decimals)

@@ -10,6 +10,7 @@ from deterministic_parser.schemas.invoice.billsoft.v0001.labels import (
     PROFORMA,
 )
 from deterministic_parser.schemas.invoice.billsoft.v0001.values import parse_code
+from deterministic_parser.schemas.unusual_numbers import warn_about_form
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -72,6 +73,7 @@ def read_closing_note(claims: Claims, note: Text, kind: str | None) -> None:
     words = note.leave_out(number) if number else note
     if number and parse_code(number.text) and words.search("[0-9]") is None:
         document.data.derive("other_document_number", number.text)
+        warn_about_form(document, number, "the number of a document")
     if not BASED_ON_PROFORMA.is_known(words.text):
         claims.warn_about_sentence(note)
     elif kind == "proforma":

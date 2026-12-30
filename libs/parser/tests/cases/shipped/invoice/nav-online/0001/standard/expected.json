@@ -65,5 +65,13 @@
       "name": "program",
       "text": "Example Billing | billing.example.com"
     }
+  ],
+  "warnings": [
+    {
+      "code": "unknown_message",
+      "message": "\"Margin scheme, List K: 40-7, New spars, a longer tail and a patch of ripstop nylon where the wind had torn the left wing, with a test flight\" may say something about the state of the invoice, such as that it is not valid.",
+      "page": 1,
+      "text": "Margin scheme, List K: 40-7, New spars, a longer tail and a patch of ripstop nylon where the wind had torn the left wing, with a test flight"
+    }
   ]
 }
