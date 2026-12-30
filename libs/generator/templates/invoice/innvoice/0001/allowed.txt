@@ -1,0 +1,12 @@
+# The name of the template, which is that of the service
+Innvoice
+# The two titles, generic translations of fixed texts of the design
+ELECTRONIC INVOICE
+PROFORMA INVOICE
+
+# Its fonts, with the texts of their licences
+file a4f9781055710fc085656d85fd6f2b7081a862a4d454d65dd6043a63f557938a Lora 1.014 Bold under another name, SIL Open Font License
+file af073364eb3db0045966d592a881acd3ee9efd2c8b706414ea3fba0b7e20ee40 Lora 1.014 Italic under another name, SIL Open Font License
+file 794b5ae01b8d008b1af83be6e1ad1b1b23207861dd58529e05adfeb82d5e0b3d Lora 1.014 Regular under another name, SIL Open Font License
+file b1e0faf85798ab4bb3c073b9cbbdb20497294306f5bbdaa4f5a2e1bee8cf9b7e Ubuntu 0.83 Regular, Ubuntu Font Licence
+file 28cd1745198445c2d30082c83e3bcdb2a95cbda1814822ecbde1fd4e82ea1693 Ubuntu Font Licence, as it is in the source of the font

@@ -61,6 +61,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-billzone-0001-page');
     return library.billzoneForm;
   },
+  'invoice/innvoice/0001': async () => {
+    const library = await import('@generator/invoice-innvoice-0001-page');
+    return library.innvoiceForm;
+  },
   'invoice/linkedin/0001': async () => {
     const library = await import('@generator/invoice-linkedin-0001-page');
     return library.linkedinForm;

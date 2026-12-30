@@ -3,3 +3,4 @@ export { readDraft } from './lib/draft';
 export { countDecimals, dateSchema, decimalSchema, textSchema } from './lib/fields';
 export { formatDate, formatFixed, formatNumber } from './lib/format';
 export { logoSchema } from './lib/logo';
+export { writeWholeInWords } from './lib/words';
