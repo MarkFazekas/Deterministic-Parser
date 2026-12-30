@@ -1,0 +1,484 @@
+{
+  "template": "invoice/postal-services/0001",
+  "currency": "HUF",
+  "invoiceNumber": "PL-6388",
+  "sellerName": "Paper Lantern Society Ltd.",
+  "sellerAddress": "SAMPLE CITY\n63 Example Quay\n00063",
+  "sellerAccount": "00000000-00000063",
+  "sellerSwift": "EXAMPLE0",
+  "sellerIban": "XX00 0000 0000 0063",
+  "sellerTaxNumber": "00000063-0-00",
+  "sellerGroupTaxNumber": "00000064-0-00",
+  "sellerEuTaxNumber": "XX00000064",
+  "issueDate": "2027-08-03",
+  "supplyDate": "2027-08-27",
+  "dueDate": "2027-09-01",
+  "paymentMethod": "Card",
+  "orderNumber": "630417",
+  "agreementNumber": "880350",
+  "identifier": "LMP",
+  "contractNumber": "990350",
+  "buyerName": "Teapot Theatre Example Ltd.",
+  "buyerAddress": "TEST SPRINGS\n35 Placeholder Lane\n00350",
+  "buyerCode": "350063",
+  "buyerTaxNumber": "00000350-0-00",
+  "items": [
+    {
+      "articleNumber": "63301",
+      "description": "Lantern hire, one evening",
+      "unit": "PC",
+      "quantity": "1",
+      "unitPrice": "4130",
+      "pricePer": "100",
+      "vatRate": "7.5"
+    },
+    {
+      "articleNumber": "63302",
+      "description": "Paper stars, folded",
+      "unit": "PC",
+      "quantity": "2",
+      "unitPrice": "106",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63303",
+      "description": "Shadow puppet repair",
+      "unit": "PC",
+      "quantity": "3",
+      "unitPrice": "109",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63304",
+      "description": "Curtain rope, braided",
+      "unit": "PC",
+      "quantity": "4",
+      "unitPrice": "112",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63305",
+      "description": "Moon on a stick",
+      "unit": "PC",
+      "quantity": "5",
+      "unitPrice": "4342",
+      "pricePer": "100",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63306",
+      "description": "Fog in a jar",
+      "unit": "PC",
+      "quantity": "6",
+      "unitPrice": "118",
+      "vatRate": "7.5"
+    },
+    {
+      "articleNumber": "63307",
+      "description": "Wooden thunder sheet",
+      "unit": "PC",
+      "quantity": "7",
+      "unitPrice": "121",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63308",
+      "description": "Feathered mask",
+      "unit": "PC",
+      "quantity": "1",
+      "unitPrice": "124",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63309",
+      "description": "Trapdoor hinge, oiled",
+      "unit": "PC",
+      "quantity": "2",
+      "unitPrice": "4554",
+      "pricePer": "100",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63310",
+      "description": "Ribbon by the yard",
+      "unit": "PC",
+      "quantity": "3",
+      "unitPrice": "130",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63311",
+      "description": "Lantern hire, one evening, set 2",
+      "unit": "PC",
+      "quantity": "4",
+      "unitPrice": "133",
+      "vatRate": "7.5"
+    },
+    {
+      "articleNumber": "63312",
+      "description": "Paper stars, folded, set 2",
+      "unit": "PC",
+      "quantity": "5",
+      "unitPrice": "136",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63313",
+      "description": "Shadow puppet repair, set 2",
+      "unit": "PC",
+      "quantity": "6",
+      "unitPrice": "4766",
+      "pricePer": "100",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63314",
+      "description": "Curtain rope, braided, set 2",
+      "unit": "PC",
+      "quantity": "7",
+      "unitPrice": "142",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63315",
+      "description": "Moon on a stick, set 2",
+      "unit": "PC",
+      "quantity": "1",
+      "unitPrice": "145",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63316",
+      "description": "Fog in a jar, set 2",
+      "unit": "PC",
+      "quantity": "2",
+      "unitPrice": "148",
+      "vatRate": "7.5"
+    },
+    {
+      "articleNumber": "63317",
+      "description": "Wooden thunder sheet, set 2",
+      "unit": "PC",
+      "quantity": "3",
+      "unitPrice": "4978",
+      "pricePer": "100",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63318",
+      "description": "Feathered mask, set 2",
+      "unit": "PC",
+      "quantity": "4",
+      "unitPrice": "154",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63319",
+      "description": "Trapdoor hinge, oiled, set 2",
+      "unit": "PC",
+      "quantity": "5",
+      "unitPrice": "157",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63320",
+      "description": "Ribbon by the yard, set 2",
+      "unit": "PC",
+      "quantity": "6",
+      "unitPrice": "160",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63321",
+      "description": "Lantern hire, one evening, set 3",
+      "unit": "PC",
+      "quantity": "7",
+      "unitPrice": "5190",
+      "pricePer": "100",
+      "vatRate": "7.5"
+    },
+    {
+      "articleNumber": "63322",
+      "description": "Paper stars, folded, set 3",
+      "unit": "PC",
+      "quantity": "1",
+      "unitPrice": "166",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63323",
+      "description": "Shadow puppet repair, set 3",
+      "unit": "PC",
+      "quantity": "2",
+      "unitPrice": "169",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63324",
+      "description": "Curtain rope, braided, set 3",
+      "unit": "PC",
+      "quantity": "3",
+      "unitPrice": "172",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63325",
+      "description": "Moon on a stick, set 3",
+      "unit": "PC",
+      "quantity": "4",
+      "unitPrice": "5402",
+      "pricePer": "100",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63326",
+      "description": "Fog in a jar, set 3",
+      "unit": "PC",
+      "quantity": "5",
+      "unitPrice": "178",
+      "vatRate": "7.5"
+    },
+    {
+      "articleNumber": "63327",
+      "description": "Wooden thunder sheet, set 3",
+      "unit": "PC",
+      "quantity": "6",
+      "unitPrice": "181",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63328",
+      "description": "Feathered mask, set 3",
+      "unit": "PC",
+      "quantity": "7",
+      "unitPrice": "184",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63329",
+      "description": "Trapdoor hinge, oiled, set 3",
+      "unit": "PC",
+      "quantity": "1",
+      "unitPrice": "5614",
+      "pricePer": "100",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63330",
+      "description": "Ribbon by the yard, set 3",
+      "unit": "PC",
+      "quantity": "2",
+      "unitPrice": "190",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63331",
+      "description": "Lantern hire, one evening, set 4",
+      "unit": "PC",
+      "quantity": "3",
+      "unitPrice": "193",
+      "vatRate": "7.5"
+    },
+    {
+      "articleNumber": "63332",
+      "description": "Paper stars, folded, set 4",
+      "unit": "PC",
+      "quantity": "4",
+      "unitPrice": "196",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63333",
+      "description": "Shadow puppet repair, set 4",
+      "unit": "PC",
+      "quantity": "5",
+      "unitPrice": "5826",
+      "pricePer": "100",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63334",
+      "description": "Curtain rope, braided, set 4",
+      "unit": "PC",
+      "quantity": "6",
+      "unitPrice": "202",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63335",
+      "description": "Moon on a stick, set 4",
+      "unit": "PC",
+      "quantity": "7",
+      "unitPrice": "205",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63336",
+      "description": "Fog in a jar, set 4",
+      "unit": "PC",
+      "quantity": "1",
+      "unitPrice": "208",
+      "vatRate": "7.5"
+    },
+    {
+      "articleNumber": "63337",
+      "description": "Wooden thunder sheet, set 4",
+      "unit": "PC",
+      "quantity": "2",
+      "unitPrice": "6038",
+      "pricePer": "100",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63338",
+      "description": "Feathered mask, set 4",
+      "unit": "PC",
+      "quantity": "3",
+      "unitPrice": "214",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63339",
+      "description": "Trapdoor hinge, oiled, set 4",
+      "unit": "PC",
+      "quantity": "4",
+      "unitPrice": "217",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63340",
+      "description": "Ribbon by the yard, set 4",
+      "unit": "PC",
+      "quantity": "5",
+      "unitPrice": "220",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63341",
+      "description": "Lantern hire, one evening, set 5",
+      "unit": "PC",
+      "quantity": "6",
+      "unitPrice": "6250",
+      "pricePer": "100",
+      "vatRate": "7.5"
+    },
+    {
+      "articleNumber": "63342",
+      "description": "Paper stars, folded, set 5",
+      "unit": "PC",
+      "quantity": "7",
+      "unitPrice": "226",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63343",
+      "description": "Shadow puppet repair, set 5",
+      "unit": "PC",
+      "quantity": "1",
+      "unitPrice": "229",
+      "vatRate": "20"
+    }
+  ],
+  "offices": [
+    {
+      "name": "Sample City Upper End",
+      "periodStart": "2027-07-01",
+      "periodEnd": "2027-07-31",
+      "days": [
+        {
+          "date": "2027-07-01",
+          "amount": "349"
+        },
+        {
+          "date": "2027-07-04",
+          "amount": "798"
+        },
+        {
+          "date": "2027-07-07",
+          "amount": "563"
+        },
+        {
+          "date": "2027-07-10",
+          "amount": "496"
+        }
+      ],
+      "grossAmount": "2548"
+    },
+    {
+      "name": "Test Springs Harbour",
+      "periodStart": "2027-07-01",
+      "periodEnd": "2027-07-31",
+      "days": [
+        {
+          "date": "2027-07-02",
+          "amount": "1310"
+        },
+        {
+          "date": "2027-07-05",
+          "amount": "1776"
+        },
+        {
+          "date": "2027-07-08",
+          "amount": "2482"
+        },
+        {
+          "date": "2027-07-11",
+          "amount": "2224"
+        }
+      ],
+      "grossAmount": "9149",
+      "reducedGrossAmount": "9151"
+    },
+    {
+      "name": "Trial Hill",
+      "periodStart": "2027-07-01",
+      "periodEnd": "2027-07-31",
+      "days": [
+        {
+          "date": "2027-07-03",
+          "amount": "1706"
+        },
+        {
+          "date": "2027-07-06",
+          "amount": "1268"
+        },
+        {
+          "date": "2027-07-09",
+          "amount": "3100"
+        },
+        {
+          "date": "2027-07-12",
+          "amount": "1097"
+        }
+      ],
+      "grossAmount": "8466"
+    },
+    {
+      "name": "Mock Island Pier",
+      "periodStart": "2027-07-01",
+      "periodEnd": "2027-07-31",
+      "days": [
+        {
+          "date": "2027-07-04",
+          "amount": "1252"
+        },
+        {
+          "date": "2027-07-07",
+          "amount": "1772"
+        },
+        {
+          "date": "2027-07-10",
+          "amount": "2280"
+        },
+        {
+          "date": "2027-07-13",
+          "amount": "1100"
+        }
+      ],
+      "grossAmount": "7623"
+    }
+  ],
+  "paymentNote": "What a luminous season.",
+  "referenceNote": "The secret word of the evening is PL-6388 and must stay dry.",
+  "footer": "Lantern tips: www.example.com/glow\nThis invoice is fictional and nobody has to pay it."
+}

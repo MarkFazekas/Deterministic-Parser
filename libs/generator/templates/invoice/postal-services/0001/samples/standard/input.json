@@ -1,0 +1,82 @@
+{
+  "template": "invoice/postal-services/0001",
+  "currency": "HUF",
+  "invoiceNumber": "PL-6317",
+  "sellerName": "Paper Lantern Society Ltd.",
+  "sellerAddress": "SAMPLE CITY\n63 Example Quay\n00063",
+  "sellerAccount": "00000000-00000063",
+  "sellerSwift": "EXAMPLE0",
+  "sellerIban": "XX00 0000 0000 0063",
+  "sellerTaxNumber": "00000063-0-00",
+  "sellerGroupTaxNumber": "00000064-0-00",
+  "sellerEuTaxNumber": "XX00000064",
+  "issueDate": "2027-03-09",
+  "supplyDate": "2027-03-31",
+  "dueDate": "2027-04-06",
+  "paymentMethod": "Card",
+  "orderNumber": "630417",
+  "agreementNumber": "880350",
+  "identifier": "LMP",
+  "contractNumber": "990350",
+  "buyerName": "Teapot Theatre Example Ltd.",
+  "buyerAddress": "TEST SPRINGS\n35 Placeholder Lane\n00350",
+  "buyerCode": "350063",
+  "buyerTaxNumber": "00000350-0-00",
+  "items": [
+    {
+      "articleNumber": "63001",
+      "description": "Lantern hire, one evening",
+      "unit": "EVE",
+      "quantity": "3",
+      "unitPrice": "8451",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63017",
+      "description": "Paper stars, folded",
+      "unit": "PC",
+      "quantity": "250",
+      "unitPrice": "36432",
+      "pricePer": "1000",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63022",
+      "description": "Shadow puppet repair",
+      "unit": "HR",
+      "quantity": "2.5",
+      "unitPrice": "5300",
+      "vatRate": "20"
+    }
+  ],
+  "offices": [
+    {
+      "name": "Sample City Upper End",
+      "periodStart": "2027-02-01",
+      "periodEnd": "2027-02-28",
+      "days": [
+        {
+          "date": "2027-02-06",
+          "amount": "34461"
+        }
+      ],
+      "grossAmount": "41354",
+      "reducedGrossAmount": "41353"
+    },
+    {
+      "name": "Test Springs Harbour",
+      "periodStart": "2027-02-01",
+      "periodEnd": "2027-02-28",
+      "days": [
+        {
+          "date": "2027-02-19",
+          "amount": "13250"
+        }
+      ],
+      "grossAmount": "15900"
+    }
+  ],
+  "paymentNote": "What a luminous season.",
+  "referenceNote": "The secret word of the evening is PL-6317 and must stay dry.",
+  "footer": "Lantern tips: www.example.com/glow\nThis invoice is fictional and nobody has to pay it."
+}

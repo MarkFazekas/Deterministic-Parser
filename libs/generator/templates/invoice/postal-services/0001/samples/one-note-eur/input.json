@@ -1,0 +1,57 @@
+{
+  "template": "invoice/postal-services/0001",
+  "currency": "EUR",
+  "invoiceNumber": "PL-6405",
+  "sellerName": "Paper Lantern Society Ltd.",
+  "sellerAddress": "SAMPLE CITY\n63 Example Quay\n00063",
+  "sellerAccount": "00000000-00000063",
+  "sellerIban": "XX00 0000 0000 0063",
+  "sellerTaxNumber": "00000063-0-00",
+  "sellerEuTaxNumber": "XX00000064",
+  "issueDate": "2027-11-02",
+  "supplyDate": "2027-11-19",
+  "dueDate": "2027-11-30",
+  "paymentMethod": "Card",
+  "orderNumber": "630417",
+  "agreementNumber": "880350",
+  "contractNumber": "990350",
+  "buyerName": "Teapot Theatre Example Ltd.",
+  "buyerAddress": "TEST SPRINGS\n35 Placeholder Lane\n00350",
+  "buyerCode": "350063",
+  "buyerTaxNumber": "00000350-0-00",
+  "items": [
+    {
+      "articleNumber": "63001",
+      "description": "Lantern hire, one evening",
+      "unit": "EVE",
+      "quantity": "14",
+      "unitPrice": "21.35",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63017",
+      "description": "Paper stars, folded",
+      "unit": "PC",
+      "quantity": "30500",
+      "unitPrice": "92.17",
+      "pricePer": "1000",
+      "vatRate": "20"
+    }
+  ],
+  "offices": [
+    {
+      "name": "Test Springs Harbour",
+      "periodStart": "2027-10-04",
+      "periodEnd": "2027-10-24",
+      "days": [
+        {
+          "date": "2027-10-08",
+          "amount": "3110.09"
+        }
+      ],
+      "grossAmount": "3732.11"
+    }
+  ],
+  "paymentNote": "What a luminous season.",
+  "footer": "Lantern tips: www.example.com/glow\nThis invoice is fictional and nobody has to pay it."
+}

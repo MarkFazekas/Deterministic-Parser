@@ -1,0 +1,120 @@
+{
+  "template": "invoice/postal-services/0001",
+  "currency": "HUF",
+  "invoiceNumber": "PL-6342",
+  "sellerName": "Paper Lantern Society Ltd.",
+  "sellerAddress": "SAMPLE CITY\n63 Example Quay\n00063",
+  "sellerAccount": "00000000-00000063",
+  "sellerSwift": "EXAMPLE0",
+  "sellerIban": "XX00 0000 0000 0063",
+  "sellerTaxNumber": "00000063-0-00",
+  "sellerGroupTaxNumber": "00000064-0-00",
+  "sellerEuTaxNumber": "XX00000064",
+  "issueDate": "2027-05-04",
+  "supplyDate": "2027-05-20",
+  "dueDate": "2027-06-08",
+  "paymentMethod": "Card",
+  "orderNumber": "630417",
+  "agreementNumber": "880350",
+  "identifier": "LMP",
+  "contractNumber": "990350",
+  "mailingAddress": "Teapot Theatre Example Ltd.\nTEST SPRINGS\nLetter box 35\n00351",
+  "siteAddress": "Teapot Theatre Workshop\nTRIAL HILL\n7 Specimen Road\n00357",
+  "buyerName": "Teapot Theatre Example Ltd.",
+  "buyerAddress": "TEST SPRINGS\n35 Placeholder Lane\n00350",
+  "buyerCode": "350063",
+  "buyerTaxNumber": "00000350-0-00",
+  "items": [
+    {
+      "articleNumber": "63001",
+      "description": "Lantern hire, one evening",
+      "unit": "EVE",
+      "quantity": "12",
+      "unitPrice": "8450",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63017",
+      "description": "Paper stars, folded",
+      "unit": "PC",
+      "quantity": "1750",
+      "unitPrice": "36420",
+      "pricePer": "1000",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63022",
+      "description": "Shadow puppet repair\nwith new strings and a coat of varnish",
+      "unit": "HR",
+      "quantity": "6.25",
+      "unitPrice": "5300",
+      "vatRate": "20"
+    },
+    {
+      "articleNumber": "63108",
+      "description": "Libretto, printed on thin paper",
+      "unit": "PG",
+      "quantity": "4800",
+      "unitPrice": "1730",
+      "pricePer": "100",
+      "vatRate": "7.5"
+    },
+    {
+      "articleNumber": "63109",
+      "description": "Programme notes for children",
+      "unit": "PC",
+      "quantity": "36",
+      "unitPrice": "415",
+      "vatRate": "7.5"
+    },
+    {
+      "articleNumber": "63200",
+      "description": "Museum ticket for the crew",
+      "unit": "PC",
+      "quantity": "9",
+      "unitPrice": "2600",
+      "vatRate": "0"
+    }
+  ],
+  "offices": [
+    {
+      "name": "Sample City Upper End",
+      "periodStart": "2027-04-01",
+      "periodEnd": "2027-04-30",
+      "days": [
+        {
+          "date": "2027-04-07",
+          "amount": "165135"
+        }
+      ],
+      "grossAmount": "198162"
+    },
+    {
+      "name": "Test Springs Harbour",
+      "periodStart": "2027-04-01",
+      "periodEnd": "2027-04-30",
+      "days": [
+        {
+          "date": "2027-04-13",
+          "amount": "116165"
+        }
+      ],
+      "grossAmount": "129018"
+    },
+    {
+      "name": "Trial Hill",
+      "periodStart": "2027-04-05",
+      "periodEnd": "2027-04-23",
+      "days": [
+        {
+          "date": "2027-04-21",
+          "amount": "38340"
+        }
+      ],
+      "grossAmount": "39461"
+    }
+  ],
+  "paymentNote": "What a luminous season.",
+  "referenceNote": "The secret word of the evening is PL-6342 and must stay dry.",
+  "footer": "Lantern tips: www.example.com/glow\nThis invoice is fictional and nobody has to pay it.\nLanterns are lit from dusk to dawn."
+}
