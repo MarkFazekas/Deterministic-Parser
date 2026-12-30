@@ -1,0 +1,112 @@
+{
+  "template": "invoice/yettel/0001",
+  "currency": "HUF",
+  "invoiceNumber": "WW-2708-203",
+  "periodStart": "2027-07-01",
+  "periodEnd": "2027-07-31",
+  "issueDate": "2027-08-03",
+  "dueDate": "2027-08-26",
+  "supplyDate": "2027-08-25",
+  "paymentMethod": "Card",
+  "customerNumber": "700063",
+  "billingId": "9000063",
+  "brandName": "Walrus",
+  "qrCode": "https://pay.example.com/WW-2708-203",
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAACWAgMAAAAZNV1BAAAACVBMVEX///+WPCjwvlrwBcZZAAAB/0lEQVR42u1ZMW7DMAykDA1GJj3BY5FX6BMNOuYpforHIq/oK4KO3rsHnowujivHJCVZquqoIhBHYpQLj2dKTAJQrFixYsX+gwkAAHid518fHm/Wy8VVxLhCsISCXcYVE0vKfcalRP6516Bz5ygA1K/FJS2vXwCubRyOFwA4tmQY0gPraFwD4zpMEb3jJXTflZ2wuvuiNjiuwzx6CcZq+FV6erhgmcy6wLhqYrwFq+GXiUlLF6yleF1QXDUz88VqLOvkqpxprJadxt2/1E9rY8OqWMp+cdWWuQ9WY1uojWvCs6O1OpyxKhtpYaiZkGPt4Il2r8r1mVg53hIun1oFldCyiFLkvnVyReKoH57TcKycpI3EUTzo+YT9am3zSaSx3ANHtRIhv+8KGhllxlEgiubGUWLDBHENFp/CZMgs9xobE1gj4uv3z1Gg2+IueoBoWBKdUFi9k7Qx4lKoEBTW4FSi6XM/shnUaEGl+A4T9f7qGdICV5XEGrxlpLFG3x1nY74kPk3zm0JPU1b4bkZjDb6pZ7DGBatz2P7Vk6pq/FRisAZPihyWSfIciGWQHOlTyNCVw7rNo8/ws+OMSroN6zZhvLElNDv4erwa1+DaPgHy+70iWgLbfwGnJ+rlNOHJqF8VVH+REUdJuf44LkXJkVHuNeWLGVexYsWKFduvfQO/PD/cZ/tYtQAAAABJRU5ErkJggg==",
+  "sellerName": "Walrus Whispers Ltd.",
+  "sellerAddress": "00014 Sample City, 14 Example Street",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerAccount": "00000000-00000014-00000000",
+  "sellerWebsite": "www.example.com",
+  "sellerPhone": "0014",
+  "customerName": "Casey Example",
+  "customerAddress": "00350 Placeholder Town\n35 Placeholder Lane",
+  "customerTaxNumber": "00000350-0-00",
+  "payerName": "Jules Example",
+  "payerAddress": "Placeholder Town\n36 Placeholder Lane\n00350",
+  "directDebitId": "0900006300",
+  "notes": "Walrus Whispers is a fictional company, and nobody has to pay this.\nThe office is closed on the first Friday of August.",
+  "signatureNote": "Printed for a test by the fictional harbour master.",
+  "software": "Example Ledger",
+  "certificateLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAQMAAABtzGvEAAAABlBMVEVaPHj////Clmm4AAAAVUlEQVR42p3QsQ3EUAhEwQcmIKQESvmluTRKc3AnILXJRgtaCfg+N2hDqqWguWWx5b4VtpW6daR1QSHVmcCZTYUcGcTIwUcBNsr/8U8HZPoKkNc/eQCbbAV/daRPoQAAAABJRU5ErkJggg==",
+  "certificateText": "Tested\nwith wet\nsand",
+  "appendixNote": "A walrus whispers twice before a tale starts.",
+  "sections": [
+    {
+      "phoneNumber": "00-000-0063",
+      "name": "Every month",
+      "items": [
+        {
+          "classification": "00.14.20",
+          "description": "Bedtime tale line for one child",
+          "periodStart": "2027-07-01",
+          "periodEnd": "2027-07-12",
+          "quantity": "12/31",
+          "unit": "day",
+          "unitCost": "4380",
+          "vatRate": "20"
+        },
+        {
+          "classification": "00.14.20",
+          "description": "Bedtime tale line for two children",
+          "periodStart": "2027-07-13",
+          "periodEnd": "2027-07-31",
+          "quantity": "19/31",
+          "unit": "day",
+          "unitCost": "5190",
+          "vatRate": "20"
+        }
+      ]
+    },
+    {
+      "name": "Per call",
+      "items": [
+        {
+          "classification": "00.14.35",
+          "description": "Lullaby on request",
+          "periodStart": "2027-07-09",
+          "periodEnd": "2027-07-09",
+          "calls": "2",
+          "quantity": "2.00",
+          "unit": "pcs",
+          "unitCost": "186.4",
+          "vatRate": "8"
+        }
+      ]
+    },
+    {
+      "phoneNumber": "00-000-0064",
+      "name": "Every month",
+      "items": [
+        {
+          "classification": "00.14.20",
+          "description": "Tide report at noon",
+          "periodStart": "2027-07-01",
+          "periodEnd": "2027-07-31",
+          "quantity": "1",
+          "unit": "month",
+          "unitCost": "960",
+          "vatRate": "20"
+        }
+      ]
+    },
+    {
+      "name": "Per call",
+      "items": []
+    }
+  ],
+  "serviceNote": "New tales start every Monday at seven.",
+  "previousInvoiceNumber": "WW-2707-171",
+  "previousInvoiceDate": "2027-07-05",
+  "previousBalance": "9215",
+  "payments": [
+    {
+      "date": "2027-07-16",
+      "amount": "5000"
+    },
+    {
+      "date": "2027-07-29",
+      "amount": "3215"
+    }
+  ]
+}

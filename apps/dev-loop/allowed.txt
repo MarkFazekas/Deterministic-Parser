@@ -280,3 +280,7 @@ file 7eda627db6b44f34609096cb143729b4ef000395438e724d1b807eb9500a8a43 hu.po of t
 file ea20783f183e25c4a635568209b18701f3b9dfb0d82bdb700dd83495f1f1c980 hu.po of the schema invoice/billsoft/0001, titles, labels, fixed sentences of the program and general words such as void, each one read
 file 350b9126e1d28050cdbf629a159f104393497c366a45982af36279167250fc7e hu.po of the schema invoice/billzone/0001, titles, labels, fixed sentences of the program and general words such as void, each one read
 file 2ee99679b0b70879a9374a161c1ec67c53efc8fefeeefdabbb813c5227becfd0 hu.po of the schema invoice/billzone/0001, titles, labels, fixed sentences of the program and general words such as void, each one read
+file 626c94e1c483ffd92a536150822bdf86a66df5ed408431d15a5f88b81131bc17 hu.po of the schema invoice/innvoice/0001, titles, labels and fixed sentences of the program, each one read
+# The name of the PDF library that hides "Powered by" with its web site in each file of invoice/innvoice
+tcpdf
+tcpdf.org

@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "title of an invoice"
+msgid "ELECTRONIC INVOICE"
+msgstr "ELEKTRONIKUS SZÁMLA"
+
+msgctxt "title of a proforma"
+msgid "PROFORMA INVOICE"
+msgstr "PROFORMA SZÁMLA"
+
+msgctxt "invoice number"
+msgid "Number"
+msgstr "Sorszám"
+
+msgctxt "tax number"
+msgid "Tax number:"
+msgstr "Adószám:"
+
+msgctxt "EU tax number"
+msgid "EU tax number:"
+msgstr "Közösségi adószám:"
+
+msgctxt "bank account"
+msgid "Bank account number:"
+msgstr "Bankszámlaszám:"
+
+msgctxt "payment method"
+msgid "Payment method"
+msgstr "Fizetés módja"
+
+msgctxt "issue date"
+msgid "Invoice date"
+msgstr "Számla kelte"
+
+msgctxt "supply date"
+msgid "Date of supply"
+msgstr "Teljesítés kelte"
+
+msgctxt "due date"
+msgid "Payment due"
+msgstr "Fizetési határidő"
+
+msgctxt "description"
+msgid "Description"
+msgstr "Megnevezés"
+
+msgctxt "quantity"
+msgid "Quantity"
+msgstr "Mennyiség"
+
+msgctxt "unit"
+msgid "Unit"
+msgstr "M.e."
+
+msgctxt "unit price"
+msgid "Unit price"
+msgstr "Egységár"
+
+msgctxt "net amount"
+msgid "Net value"
+msgstr "Nettó érték"
+
+msgctxt "VAT rate"
+msgid "VAT"
+msgstr "ÁFA"
+
+msgctxt "VAT amount"
+msgid "VAT value"
+msgstr "ÁFA érték"
+
+msgctxt "gross amount"
+msgid "Gross value"
+msgstr "Bruttó érték"
+
+msgctxt "total"
+msgid "Total"
+msgstr "Összesen"
+
+msgctxt "amount payable"
+msgid "Payable"
+msgstr "Fizetendő"
+
+msgctxt "proforma of an invoice"
+msgid "Issued on the basis of proforma ."
+msgstr "Készült a(z) dijbekérő alapján."
+
+msgctxt "proforma number"
+msgid "Proforma:"
+msgstr "Proforma:"
+
+msgctxt "paid"
+msgid "PAID!"
+msgstr "FIZETVE!"
+
+msgctxt "words about the state of the document"
+msgid "cancelled"
+msgstr ""
+"törölve\n"
+"törölt\n"
+"sztornó\n"
+"sztornózva\n"
+"sztornózott\n"
+"stornó\n"
+"stornózva\n"
+"érvénytelen\n"
+"érvénytelenítve"
+
+msgctxt "words about the state of the document"
+msgid "paid"
+msgstr ""
+"másolat\n"
+"fizetve\n"
+"kifizetve\n"
+"fizetetlen\n"
+"kifizetetlen"

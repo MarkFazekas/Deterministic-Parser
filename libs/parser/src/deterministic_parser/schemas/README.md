@@ -123,8 +123,10 @@ Declare all labels in `Schema(labels=...)`; using another one is an error. `labe
 | A name or an address                | `read_free_text(document, "buyer", lines, clear=...)`, see [below](#names-and-addresses) |
 | Text that is always the same        | `document.fixed_text(region, "Thank you")`                                               |
 | Text that may differ but is no data | `document.variable_text("notice", text)`                                                 |
+| A sentence that the program hides   | `document.invisible_text("program_mark", "Powered by Example")`                          |
 | A filled form field                 | `document.data.read("name", document.form_field("customer"))`                            |
 
+- Text that cannot be seen is never data, and each page with some gives the warning `invisible_text`. If the program behind the layout hides the same sentence in every file, that warning tells nothing. `document.invisible_text` then returns the sentence as a variable text instead, but only for a page that has nothing else that cannot be seen.
 - `document.data.derive("currency", "USD")` stores something that has no characters of its own. `document.warn(code, message)` tells the user what to check, such as amounts that do not add up. Given a text as its third argument, the warning repeats it with its place.
 - If `convert` returns `None` or raises an error such as those of `Decimal` and `date`, the text stays a leftover and `read` returns `None`. So a schema need not check first whether a text is an amount or a date.
 - `read` takes several texts, for one that continues on the next page, and joins them with a line break. If there is no text, the field stays empty.

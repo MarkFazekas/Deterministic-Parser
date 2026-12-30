@@ -1,0 +1,694 @@
+/* All lengths are in pt, measured in originals of 2022 and 2023. */
+
+/* cspell:ignore crispedges -- a keyword of SVG */
+
+/* The margins are whole pixels, 0.75pt each. With fractions, pages can drift. */
+@page {
+  size: 595.2pt 840pt;
+  margin: 15.75pt 0;
+
+  @bottom-left {
+    padding-left: 476.6pt;
+    margin-top: -9.1pt;
+    font:
+      6pt/7.2pt 'Measured Friendly',
+      sans-serif;
+    vertical-align: top;
+    color: #000;
+    content: counter(page) '/' counter(pages);
+  }
+}
+
+/* The original prints nothing on the lower part of the first page, so its number stands higher. */
+@page invoice {
+  @bottom-left {
+    padding-left: 481.8pt;
+    margin-top: -298.85pt;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font:
+    9pt/10.8pt 'Measured Friendly',
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+p,
+td,
+dd {
+  white-space: pre-wrap;
+}
+
+table {
+  table-layout: fixed;
+  border-spacing: 0;
+}
+
+th,
+td {
+  vertical-align: top;
+  text-align: left;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+small {
+  font-size: inherit;
+  font-weight: 400;
+}
+
+th,
+dt,
+b,
+.strong,
+.invoice h2 {
+  font-weight: 600;
+}
+
+.end > div:first-child {
+  width: 425pt;
+}
+
+.software {
+  min-height: 8.4pt;
+  font-size: 7pt;
+  line-height: 8.4pt;
+}
+
+/* It ends where the original does; what is longer goes on below. */
+.invoice {
+  display: flex;
+  flex-direction: column;
+  min-height: 517.65pt;
+  page: invoice;
+}
+
+/* The details start at the same place on every invoice, unless an address is longer than its space. */
+.top {
+  display: grid;
+  grid-template-columns: 362.7pt 218.5pt;
+  min-height: 175.65pt;
+}
+
+.title {
+  display: grid;
+  grid-template-columns: 164.5pt 169pt;
+  min-height: 88.95pt;
+  padding: 0.25pt 0 0 28.4pt;
+}
+
+.logo {
+  height: 82.2pt;
+  padding-top: 15pt;
+}
+
+.logo img {
+  display: block;
+  width: 152pt;
+  height: 67.2pt;
+  object-fit: contain;
+  object-position: 0 0;
+}
+
+h1 {
+  margin-bottom: 9.3pt;
+  font-size: 12pt;
+  line-height: 14.4pt;
+}
+
+.customer {
+  padding: 0 20pt 0 49.5pt;
+}
+
+.seller {
+  min-height: 64.6pt;
+}
+
+.invoice .seller {
+  min-height: 67.35pt;
+  padding-top: 2.75pt;
+}
+
+.payer {
+  padding: 20.7pt 14pt 6pt 11.4pt;
+  font-size: 10pt;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 313.2pt 218.5pt;
+  align-items: end;
+  padding-left: 49.5pt;
+}
+
+dl > div {
+  display: grid;
+  grid-template-columns: 151.8pt 1fr;
+}
+
+.details dl:last-child > div {
+  grid-template-columns: 130.5pt 1fr;
+}
+
+.payable {
+  display: flex;
+  gap: 12pt;
+  justify-content: space-between;
+  min-height: 25.5pt;
+  padding: 8.4pt 120.4pt 2.7pt 49.6pt;
+  margin-top: 4pt;
+  font-size: 12pt;
+  line-height: 14.4pt;
+  color: #b5ff00;
+  background: #002440;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: 445.1pt 71pt;
+  align-items: start;
+  padding: 13.1pt 0 0 49.5pt;
+}
+
+.overview table {
+  width: 425.8pt;
+}
+
+.overview col:nth-child(1) {
+  width: 180pt;
+}
+
+.overview col:nth-child(2) {
+  width: 82.3pt;
+}
+
+.overview col:nth-child(3) {
+  width: 82.1pt;
+}
+
+.overview td:nth-child(n + 2) {
+  padding-right: 3pt;
+  text-align: right;
+}
+
+.overview [scope='col']:nth-child(n + 2) {
+  text-align: right;
+}
+
+.overview .part td:first-child {
+  padding-left: 24.3pt;
+}
+
+/* The originals have lines of 0.3pt. These are one pixel, which is 0.75pt: Chromium leaves out a thinner background at
+   some places on the page. */
+.overview .part {
+  background: linear-gradient(#000, #000) 0 calc(100% - 0.4pt) / 422.8pt 0.75pt no-repeat;
+}
+
+.sum td {
+  font-weight: 600;
+}
+
+.changes th {
+  padding-top: 10.8pt;
+}
+
+.notes {
+  width: 432pt;
+  padding-top: 11.6pt;
+  font-size: 7pt;
+}
+
+.qr-code {
+  padding-top: 8pt;
+}
+
+.qr-code svg {
+  display: block;
+  width: 67.5pt;
+  height: 64.8pt;
+  margin-bottom: 7.1pt;
+  shape-rendering: crispedges;
+}
+
+.qr-code p {
+  font-weight: 600;
+}
+
+.end {
+  display: grid;
+  grid-template-columns: 467.9pt 1fr;
+  align-items: end;
+  padding: 12pt 0 0 49.5pt;
+  margin-top: auto;
+  font-size: 7pt;
+  line-height: 8.4pt;
+  break-inside: avoid;
+}
+
+.certificate {
+  display: grid;
+  grid-template-columns: 32.5pt 1fr;
+  height: 28.1pt;
+  font-size: 6pt;
+  font-weight: 700;
+  line-height: 5.7pt;
+}
+
+.certificate img {
+  display: block;
+  width: 28.8pt;
+  height: 28.8pt;
+  object-fit: contain;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+.appendix {
+  width: 595.2pt;
+  font-size: 7pt;
+  line-height: 9.925pt;
+}
+
+/* The name of the program belongs to the head too, because a fixed box would also be on the first page. */
+.bottom {
+  position: relative;
+}
+
+.bottom .software {
+  position: absolute;
+  top: 798.95pt;
+  left: 49.5pt;
+}
+
+/* A row of the table, so that it is there on every page of the appendix. */
+.head {
+  display: grid;
+  grid-template-columns: 362.7pt 218.5pt;
+  align-content: start;
+  min-height: 155.05pt;
+  padding-top: 0.25pt;
+  font-size: 9pt;
+  line-height: 10.8pt;
+}
+
+.heading {
+  grid-column: 1 / -1;
+  height: 14.4pt;
+  padding-left: 192.9pt;
+  font-size: 12pt;
+  line-height: 14.4pt;
+}
+
+.head .logo {
+  height: 85.2pt;
+  padding: 0.6pt 0 0 28.4pt;
+}
+
+.head dl {
+  padding-left: 49.5pt;
+}
+
+.head .seller {
+  min-height: 74.4pt;
+  padding-top: 10.3pt;
+}
+
+/* It keeps the space of the name of the program and of the page number free on every page. */
+.appendix > tfoot td {
+  height: 21pt;
+}
+
+.appendix td {
+  white-space: normal;
+}
+
+.appendix table td {
+  white-space: pre-wrap;
+}
+
+.appendix .content {
+  padding: 0 0 0 39.6pt;
+}
+
+.note {
+  margin-bottom: 9.925pt;
+  white-space: pre-wrap;
+}
+
+.first {
+  padding-left: 9.9pt;
+  margin-bottom: 18.9pt;
+}
+
+/* A heading stays with what follows it. */
+.chapter,
+.block,
+h5 {
+  margin: 0 0 10pt -11.1pt;
+  break-after: avoid;
+}
+
+:is(.note, table) + :is(.chapter, .block, h5) {
+  margin-top: -0.1pt;
+}
+
+.chapter,
+.block {
+  font-size: 9pt;
+}
+
+.chapter {
+  font-weight: 700;
+}
+
+.block {
+  font-weight: 600;
+}
+
+h5 {
+  font-size: 8pt;
+  font-weight: 600;
+}
+
+.rates {
+  margin: 10.6pt 0 0.8pt;
+  font-weight: 600;
+  break-after: avoid;
+}
+
+/* The tables in the appendix. */
+.appendix table {
+  width: 531.8pt;
+  margin-bottom: 9.925pt;
+}
+
+:is(h3, h5, .block) + table {
+  margin-top: 11.1pt;
+}
+
+/* A row stays whole, the head of a table and a group stay with the next row, and a sum with the one before it. */
+.appendix table tr {
+  break-inside: avoid;
+}
+
+.appendix table thead,
+.group {
+  break-after: avoid;
+}
+
+.appendix table .sum {
+  background: linear-gradient(#000, #000) 0 0 / 530.3pt 0.75pt no-repeat;
+  break-before: avoid;
+}
+
+.appendix table thead {
+  background: linear-gradient(#000, #000) 0 calc(100% - var(--below-line)) / 530.3pt 0.75pt no-repeat;
+}
+
+:where(.appendix table) [scope='col'] {
+  line-height: 8.35pt;
+}
+
+:where(.appendix table) :is(th, td):not(:first-child) {
+  text-align: right;
+}
+
+:where(.appendix table) td:last-child {
+  padding-right: 1.4pt;
+}
+
+/* Numbers end where they do in the originals, which is neither below the middle nor below the end of the header. */
+.items {
+  --below-line: 0.8pt;
+}
+
+.items thead th {
+  padding-bottom: calc(3.2pt + var(--below-line));
+}
+
+.items col:nth-child(1) {
+  width: 144.6pt;
+}
+
+.items col:nth-child(2) {
+  width: 50.8pt;
+}
+
+.items col:nth-child(3) {
+  width: 31.8pt;
+}
+
+.items col:nth-child(4) {
+  width: 45.4pt;
+}
+
+.items col:nth-child(5) {
+  width: 44.8pt;
+}
+
+.items col:nth-child(6) {
+  width: 42pt;
+}
+
+.items col:nth-child(7) {
+  width: 23pt;
+}
+
+.items col:nth-child(8) {
+  width: 59pt;
+}
+
+.items col:nth-child(9) {
+  width: 43.6pt;
+}
+
+.items td:first-child {
+  padding-right: 30pt;
+}
+
+.items td:nth-child(2):not(:nth-last-child(3)),
+.items th:nth-child(2) {
+  text-align: left;
+}
+
+.items [scope='col']:nth-child(n + 3):not(:last-child) {
+  text-align: center;
+}
+
+.items [scope='col']:nth-child(5) {
+  padding-right: 3.2pt;
+}
+
+.items td:nth-last-child(-n + 8) {
+  padding-right: 5pt;
+}
+
+.items td:nth-last-child(6) {
+  padding: 0 0 0 9.4pt;
+  text-align: left;
+}
+
+.items td:nth-last-child(5) {
+  padding-right: 5.8pt;
+}
+
+.items td:nth-last-child(4) {
+  padding-right: 12.6pt;
+  white-space: nowrap;
+}
+
+.items td:nth-last-child(3) {
+  padding-right: 18.1pt;
+}
+
+.items td:nth-last-child(2) {
+  padding-right: 8pt;
+}
+
+.items td:last-child {
+  padding-right: 2.4pt;
+}
+
+.sums {
+  --below-line: 0.9pt;
+}
+
+.sums thead th {
+  padding-bottom: calc(0.6pt + var(--below-line));
+}
+
+.sums col:nth-child(1) {
+  width: 382.4pt;
+}
+
+.sums col:nth-child(2) {
+  width: 59pt;
+}
+
+.sums col:nth-child(3) {
+  width: 43.6pt;
+}
+
+.sums [scope='col']:nth-child(2),
+.sums [scope='col']:nth-child(3) {
+  text-align: center;
+}
+
+.sums td:nth-child(2) {
+  padding-right: 14.8pt;
+}
+
+.sums td:nth-child(3) {
+  padding-right: 9.2pt;
+}
+
+.summary {
+  --below-line: 0.7pt;
+}
+
+.summary thead th {
+  padding-bottom: calc(1pt + var(--below-line));
+}
+
+.summary col:nth-child(1) {
+  width: 105.4pt;
+}
+
+.summary col:nth-child(2) {
+  width: 63.4pt;
+}
+
+.summary col:nth-child(3) {
+  width: 73.6pt;
+}
+
+.summary col:nth-child(4) {
+  width: 53.4pt;
+}
+
+.summary col:nth-child(5) {
+  width: 47.2pt;
+}
+
+.summary col:nth-child(6) {
+  width: 47.4pt;
+}
+
+.summary col:nth-child(7) {
+  width: 90pt;
+}
+
+.summary [scope='col']:not(:first-child, :last-child) {
+  text-align: center;
+}
+
+.summary [scope='col']:nth-child(3),
+.summary [scope='col']:nth-child(7) {
+  padding-left: 13.7pt;
+  text-align: left;
+}
+
+.summary [scope='col']:last-child {
+  padding-right: 1.4pt;
+}
+
+.summary td:nth-child(2) {
+  padding-right: 5.5pt;
+}
+
+.summary td:nth-child(3) {
+  padding-right: 12.1pt;
+}
+
+.summary td:nth-child(4) {
+  padding-right: 11.6pt;
+}
+
+.summary td:nth-child(5) {
+  padding-right: 9.5pt;
+}
+
+.summary td:nth-child(6) {
+  padding-right: 3.5pt;
+}
+
+.summary td:nth-child(7) {
+  padding-right: 12.1pt;
+}
+
+.account {
+  --below-line: 2.2pt;
+}
+
+.account thead th {
+  padding-bottom: calc(1pt + var(--below-line));
+}
+
+.account col:nth-child(1) {
+  width: 371.4pt;
+}
+
+.account col:nth-child(2) {
+  width: 69pt;
+}
+
+.account td:nth-child(2):not(:last-child),
+.account th:nth-child(2) {
+  text-align: left;
+}
+
+.account .current td {
+  padding-top: 9.925pt;
+}
+
+.taxes {
+  --below-line: 2.4pt;
+}
+
+.taxes thead th {
+  padding-bottom: calc(1pt + var(--below-line));
+}
+
+.taxes col:nth-child(1) {
+  width: 193.2pt;
+}
+
+.taxes col:nth-child(2) {
+  width: 60pt;
+}
+
+.taxes col:nth-child(3) {
+  width: 131.8pt;
+}
+
+.taxes td:nth-child(2):not(:nth-last-child(2)) {
+  text-align: left;
+}
+
+.taxes td:nth-last-child(2) {
+  padding-right: 0.1pt;
+}
+
+/* The originals have an empty line at the end, for which a last row goes to the next page. */
+.taxes .sum :is(th, td) {
+  padding-bottom: 9.925pt;
+}
+
+.appendix .taxes {
+  margin: 0;
+}

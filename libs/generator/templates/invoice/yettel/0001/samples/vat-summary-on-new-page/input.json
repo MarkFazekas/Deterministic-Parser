@@ -1,0 +1,135 @@
+{
+  "template": "invoice/yettel/0001",
+  "currency": "HUF",
+  "invoiceNumber": "WW-2706-151",
+  "periodStart": "2027-05-01",
+  "periodEnd": "2027-05-31",
+  "issueDate": "2027-06-04",
+  "dueDate": "2027-07-01",
+  "supplyDate": "2027-06-30",
+  "paymentMethod": "Standing order",
+  "customerNumber": "700350",
+  "billingId": "9000350",
+  "brandName": "Walrus",
+  "sellerName": "Walrus Whispers Ltd.",
+  "sellerAddress": "00014 Sample City, 14 Example Street",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerAccount": "00000000-00000014-00000000",
+  "sellerWebsite": "www.example.com",
+  "sellerPhone": "0014",
+  "customerName": "Northfield Test Nursery",
+  "customerAddress": "00200 Test Springs\n240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "payerName": "Northfield Test Nursery",
+  "payerAddress": "Test Springs\n240 Sample Avenue\n00200",
+  "software": "Example Ledger",
+  "appendixNote": "A walrus whispers twice before a tale starts.",
+  "sections": [
+    {
+      "phoneNumber": "00-000-0350",
+      "name": "Per call",
+      "items": [
+        {
+          "classification": "00.14.35",
+          "description": "Tale of the lighthouse keeper",
+          "periodStart": "2027-05-04",
+          "periodEnd": "2027-05-04",
+          "quantity": "4.00",
+          "unit": "pcs",
+          "unitCost": "134.3",
+          "vatRate": "8"
+        },
+        {
+          "classification": "00.14.35",
+          "description": "Whale song, live from the harbour",
+          "periodStart": "2027-05-05",
+          "periodEnd": "2027-05-05",
+          "quantity": "1.00",
+          "unit": "pcs",
+          "unitCost": "147.4",
+          "vatRate": "8"
+        },
+        {
+          "classification": "00.14.35",
+          "description": "Counting sheep in Welsh",
+          "periodStart": "2027-05-06",
+          "periodEnd": "2027-05-06",
+          "quantity": "2.00",
+          "unit": "pcs",
+          "unitCost": "160.5",
+          "vatRate": "8"
+        },
+        {
+          "classification": "00.14.35",
+          "description": "Poem read by the harbour master",
+          "periodStart": "2027-05-07",
+          "periodEnd": "2027-05-07",
+          "quantity": "3.00",
+          "unit": "pcs",
+          "unitCost": "173.6",
+          "vatRate": "8"
+        },
+        {
+          "classification": "00.14.35",
+          "description": "Lullaby on request",
+          "periodStart": "2027-05-08",
+          "periodEnd": "2027-05-08",
+          "quantity": "4.00",
+          "unit": "pcs",
+          "unitCost": "186.7",
+          "vatRate": "8"
+        },
+        {
+          "classification": "00.27.10",
+          "description": "Riddle of the day",
+          "periodStart": "2027-05-09",
+          "periodEnd": "2027-05-09",
+          "quantity": "1.00",
+          "unit": "pcs",
+          "unitCost": "199.8",
+          "vatRate": "20"
+        },
+        {
+          "classification": "00.27.10",
+          "description": "Tide report at noon",
+          "periodStart": "2027-05-10",
+          "periodEnd": "2027-05-10",
+          "quantity": "2.00",
+          "unit": "pcs",
+          "unitCost": "212.9",
+          "vatRate": "20"
+        },
+        {
+          "classification": "00.27.10",
+          "description": "Tale of the lighthouse keeper",
+          "periodStart": "2027-05-11",
+          "periodEnd": "2027-05-11",
+          "quantity": "3.00",
+          "unit": "pcs",
+          "unitCost": "225.0",
+          "vatRate": "20"
+        },
+        {
+          "classification": "00.27.10",
+          "description": "Whale song, live from the harbour",
+          "periodStart": "2027-05-12",
+          "periodEnd": "2027-05-12",
+          "quantity": "4.00",
+          "unit": "pcs",
+          "unitCost": "238.1",
+          "vatRate": "20"
+        }
+      ]
+    }
+  ],
+  "serviceNote": "New tales start every Monday at seven.",
+  "previousInvoiceNumber": "WW-2705-102",
+  "previousInvoiceDate": "2027-05-05",
+  "previousBalance": "3105",
+  "payments": [
+    {
+      "date": "2027-05-17",
+      "amount": "1105"
+    }
+  ]
+}

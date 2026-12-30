@@ -48,7 +48,7 @@ for (const field of ['sellerAddress', 'customerAddress', 'note']) {
 
 /** Finds the first row or column of each thin line, given which rows or columns are dark from end to end. */
 function findLines(isDark: readonly boolean[]): number[] {
-  return Array.from(isDark.keys()).filter((index) => isDark[index] === true && isDark[index - 1] !== true);
+  return isDark.flatMap((dark, index) => (dark && isDark[index - 1] !== true ? index : []));
 }
 
 /** Counts the upright lines below each line across the page, down to the next one. A CSS pixel is one pixel. */

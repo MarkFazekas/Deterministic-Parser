@@ -52,6 +52,7 @@ UNCHECKED = frozenset(
         "card-payment",
         "elopage",
         "exotic-india",
+        "innvoice",
         "nav-online",
         "rounded-table",
         "shift-network",

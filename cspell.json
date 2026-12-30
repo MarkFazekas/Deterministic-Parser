@@ -200,6 +200,7 @@
     "tahoma",
     "tavmjong",
     "tavmjung",
+    "tcpdf",
     "tensoft",
     "testgb",
     "testland",
@@ -217,6 +218,7 @@
     "unclaimable",
     "unichr",
     "unpickler",
+    "uqr",
     "uvicorn",
     "venv",
     "vitest",
@@ -228,6 +230,7 @@
     "wght",
     "xdist",
     "xobjid",
-    "xobjmap"
+    "xobjmap",
+    "yettel"
   ]
 }
