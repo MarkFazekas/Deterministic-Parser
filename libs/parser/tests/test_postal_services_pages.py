@@ -7,7 +7,7 @@ import pytest
 from checks import parse_as
 from deterministic_parser import SHIPPED_LIBRARY, Complete, Incomplete, UnknownLayout, parse_pdf
 from made_postal_services import ROW, Drawn, MadeInvoice, make_invoice
-from postal_services import BOTH, PLAIN, read_complete
+from postal_services import BOTH, PLAIN, find_top, read_complete
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
@@ -18,6 +18,8 @@ if TYPE_CHECKING:
 HEADER = 461.7
 NEXT_HEADER = 113.7
 FIRST_ITEM = 503.7
+# From the first line of the page to the title of a table there.
+TO_TITLE = 24
 # The lines at the bottom of a page are below it.
 BOTTOM = 750
 END_OF_ITEMS = FIRST_ITEM + ROW * 11
@@ -77,6 +79,26 @@ def test_items_over_a_page_break(invoice: MadeInvoice, lines: int) -> None:
     pdf = make_torn(invoice, partial(tear, lines=lines))
 
     answer = parse_as(Complete, pdf, SHIPPED_LIBRARY)
+
+    assert answer.data == read_complete(invoice).data
+
+
+@BOTH
+def test_tables_over_a_page_break(invoice: MadeInvoice) -> None:
+    """The second table starts a page of its own."""
+    top = find_top(invoice, "details_title")
+
+    def turn(drawn: Iterable[Drawn]) -> Iterable[Drawn]:  # noqa: WPS430 -- it needs the height
+        second = [text for text in drawn if text.page == 2]
+        moved = cut_out(second, top, BOTTOM)
+        body = cut_out(second, NEXT_HEADER, BOTTOM)
+        ends = [text for text in second if text not in body]
+        kept = [text for text in drawn if text not in moved]
+        lifted = _lift(moved, top - TO_TITLE)
+        last = _turn((*ends, *lifted), 3)
+        return (*kept, *last)
+
+    answer = parse_as(Complete, make_torn(invoice, turn), SHIPPED_LIBRARY)
 
     assert answer.data == read_complete(invoice).data
 

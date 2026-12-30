@@ -114,6 +114,13 @@ def change_cell(row: str, place: int, text: str = "") -> str:
     return "|".join(parts)
 
 
+def find_top(invoice: MadeInvoice, name: str) -> float:
+    """Finds the height of a text that stands below a table."""
+    printed = invoice.texts[name].text
+    tops = [text.top for text in invoice.list_drawn() if text.text == printed]
+    return tops[0]
+
+
 def change_item(invoice: MadeInvoice, place: int, line: int, column: int, text: str) -> MadeInvoice:
     """Changes one text of an item."""
     rows = list(invoice.items[place])
