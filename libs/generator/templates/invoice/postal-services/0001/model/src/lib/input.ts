@@ -34,7 +34,7 @@ export const invoiceInputSchema = z
       }),
     sellerName: textSchema.default('').meta({
       description:
-        'Name of the seller, such as "Lamplight Ltd.", printed at the top and below the notes on the last page. Also ' +
+        'Name of the seller, such as "Lamplight Ltd.", printed at the top and, if there are post offices or notes, below them on the page after the totals. Also ' +
         `part of the title of the PDF. ${orNoLine}`,
     }),
     sellerAddress: textSchema.default('').meta({
@@ -71,16 +71,16 @@ export const invoiceInputSchema = z
       description: `How the buyer pays, such as "Card". ${orNoLabel}`,
     }),
     orderNumber: textSchema.default('').meta({
-      description: `Number of the order at the seller, such as "110014". ${orNoLabel}`,
+      description: `Number of the order at the seller, such as "90014". ${orNoLabel}`,
     }),
     agreementNumber: textSchema.default('').meta({
-      description: `Number of the agreement between the two, such as "550014", also printed in the row of every post office. ${orNoLabel}`,
+      description: `Number of the agreement between the two, such as "A-314", also printed in the row of every post office. ${orNoLabel}`,
     }),
     identifier: textSchema.default('').meta({
       description: `Short code of the seller for the kind of invoice, such as "ABC", printed after "Identifier:". ${orNoLabel}`,
     }),
     contractNumber: textSchema.default('').meta({
-      description: `Number of the contract of the buyer, such as "770014". ${orNoLabel}`,
+      description: `Number of the contract of the buyer, such as "C-27". ${orNoLabel}`,
     }),
     mailingAddress: textSchema.default('').meta({
       description:
@@ -99,7 +99,7 @@ export const invoiceInputSchema = z
       description: `Registered address of the buyer, such as "TEST SPRINGS\\n240 Sample Avenue\\n00200". ${lines} ${orNoLine}`,
     }),
     buyerCode: textSchema.default('').meta({
-      description: `Number of the buyer at the seller, such as "200014". ${orNoLabel}`,
+      description: `Number of the buyer at the seller, such as "3014". ${orNoLabel}`,
     }),
     buyerTaxNumber: textSchema.default('').meta({
       description: `Tax number of the buyer, such as "00000200-0-00". ${orNoLabel}`,
@@ -117,7 +117,7 @@ export const invoiceInputSchema = z
       .default([])
       .meta({
         description:
-          'The post offices that the invoice adds up. They start a new page with two tables, the second one in the ' +
+          'The post offices that the invoice adds up. They start a new page after the totals with two tables, the second one in the ' +
           'opposite order, as in the originals. Nothing compares them with the items. Without post offices both ' +
           'tables are left out.',
       }),

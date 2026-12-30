@@ -28,7 +28,7 @@
       "description": "Lantern hire, one evening",
       "unit": "EVE",
       "quantity": "3",
-      "unitPrice": "8450",
+      "unitPrice": "8451",
       "vatRate": "20"
     },
     {
@@ -36,7 +36,7 @@
       "description": "Paper stars, folded",
       "unit": "PC",
       "quantity": "250",
-      "unitPrice": "36420",
+      "unitPrice": "36432",
       "pricePer": "1000",
       "vatRate": "20"
     },
@@ -57,10 +57,11 @@
       "days": [
         {
           "date": "2027-02-06",
-          "amount": "34455"
+          "amount": "34461"
         }
       ],
-      "grossAmount": "41346"
+      "grossAmount": "41354",
+      "reducedGrossAmount": "41353"
     },
     {
       "name": "Test Springs Harbour",

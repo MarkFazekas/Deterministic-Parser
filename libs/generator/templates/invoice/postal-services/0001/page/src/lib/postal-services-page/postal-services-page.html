@@ -49,14 +49,18 @@
     <h2 id="seller-heading" class="heading">Seller</h2>
     <div class="fields">
       <div class="column">
-        <gen-input-field important="documents" [label]="labels.sellerName" [field]="form.sellerName" /><gen-input-field
-          kind="lines"
-          [label]="labels.sellerAddress"
-          [field]="form.sellerAddress"
-        /><gen-input-field [label]="labels.sellerTaxNumber" [field]="form.sellerTaxNumber" /><gen-input-field
-          [label]="labels.sellerGroupTaxNumber"
-          [field]="form.sellerGroupTaxNumber"
-        /><gen-input-field [label]="labels.sellerEuTaxNumber" [field]="form.sellerEuTaxNumber" />
+        <gen-input-field
+          important="documents"
+          hint="Also prints below the notes on the page after the totals, if there is one"
+          [label]="labels.sellerName"
+          [field]="form.sellerName"
+        /><gen-input-field kind="lines" [label]="labels.sellerAddress" [field]="form.sellerAddress" /><gen-input-field
+          [label]="labels.sellerTaxNumber"
+          [field]="form.sellerTaxNumber"
+        /><gen-input-field [label]="labels.sellerGroupTaxNumber" [field]="form.sellerGroupTaxNumber" /><gen-input-field
+          [label]="labels.sellerEuTaxNumber"
+          [field]="form.sellerEuTaxNumber"
+        />
       </div>
       <div class="column">
         <gen-input-field [label]="labels.sellerAccount" [field]="form.sellerAccount" /><gen-input-field
@@ -104,7 +108,8 @@
   <section class="section" aria-labelledby="offices-heading">
     <h2 id="offices-heading" class="heading">Post offices</h2>
     <p class="explanation">
-      They print on a page of their own, with their values and days. Nothing compares them with the items.
+      They print on a page after the totals, with their values and days. That page appears only with a post office, a
+      note on the payment or a note on the reference. Nothing compares the post offices with the items.
     </p>
     <gen-offices-list [offices]="form.offices" [currency]="form.currency().value()" />
   </section>

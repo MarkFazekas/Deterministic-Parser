@@ -79,15 +79,17 @@ export const officeSchema = z.strictObject(
       .default('0')
       .meta({
         description:
-          'Value with VAT before a discount, such as "5040". It is not calculated, because an item does not say which post ' +
-          'office it belongs to. In the originals it can differ by one from reducedGrossAmount, because of rounding. ' +
+          'Value with VAT, such as "5040". It is not calculated, because an item does not say which post ' +
+          'office it belongs to. In the originals it is equal to reducedGrossAmount or higher by 1, because of rounding. ' +
           'Without it it is 0.',
       }),
     reducedGrossAmount: decimalSchema(12)
       .optional()
       .meta({
         description:
-          'Value with VAT after the discount, such as "5039". In the originals these add up to the total of the invoice. ' +
+          'The same value after the rounding of the VAT, such as "5039", printed below "Less disc. gross". Use it only for ' +
+          'that difference of 1, not for a discount: the net value beside it, below "Less disc. net", always repeats the ' +
+          'net value. In the originals these values add up to the total of the invoice. ' +
           'Without it it is grossAmount.',
       }),
   },
