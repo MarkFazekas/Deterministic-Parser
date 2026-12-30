@@ -1,0 +1,7 @@
+# The name of the template
+Libristo
+
+# Its fonts, with their licence beside them
+file c837d91ea32ab25e8588336ad1fd091f994a20f413474a63cd296d684deaa513 DejaVu Serif Condensed Bold 2.37, under the free DejaVu licence
+file 859261c35c762a6c3fda0062ea4875caf88d4ac6068c9311378c44b712e2e0ad DejaVu Serif Condensed Italic 2.37, under the free DejaVu licence
+file 70ffd05dabfd94c5056e3a1b432530c4b09d2455673843d04e142fb39ff94a38 DejaVu Serif Condensed Regular 2.37, under the free DejaVu licence

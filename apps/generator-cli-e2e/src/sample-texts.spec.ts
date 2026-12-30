@@ -75,6 +75,8 @@ const otherFields = new Set([
   'previousBalance',
   'customsDuty',
   'importVat',
+  'vatCurrency',
+  'exchangeRate',
 ]);
 
 /** Collects the texts of an input document. */
