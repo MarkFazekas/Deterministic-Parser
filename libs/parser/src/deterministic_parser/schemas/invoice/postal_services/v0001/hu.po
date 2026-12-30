@@ -1,0 +1,268 @@
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "title of an invoice"
+msgid "INVOICE"
+msgstr "SZÁMLA"
+
+msgctxt "invoice number"
+msgid "Invoice number:"
+msgstr "Számlaszám:"
+
+msgctxt "mark of the original"
+msgid "Original"
+msgstr "Eredeti"
+
+msgctxt "page number"
+msgid "Page"
+msgstr "Oldal"
+
+msgctxt "seller"
+msgid "Issuer of the invoice:"
+msgstr "Számlakibocsátó:"
+
+msgctxt "bank account of the seller"
+msgid "Bank account number:"
+msgstr "Bankszámlaszám:"
+
+msgctxt "SWIFT code"
+msgid "SWIFT:"
+msgstr "SWIFT:"
+
+msgctxt "IBAN"
+msgid "IBAN:"
+msgstr "IBAN:"
+
+msgctxt "tax number of the seller"
+msgid "Tax authority number:"
+msgstr "Adóigazgatási szám:"
+
+msgctxt "tax number of the group"
+msgid "Group identification no.:"
+msgstr "Csoportazonosító szám:"
+
+msgctxt "EU tax number of the seller"
+msgid "EU tax identification no.:"
+msgstr "EU adóazonosító száma:"
+
+msgctxt "issue date"
+msgid "Date of invoice:"
+msgstr "Számla kelte:"
+
+msgctxt "supply date"
+msgid "Date of supply:"
+msgstr "Teljesítés időpontja:"
+
+msgctxt "due date"
+msgid "Payment deadline:"
+msgstr "Fizetési határidő:"
+
+msgctxt "payment method"
+msgid "Payment method:"
+msgstr "Fizetési mód:"
+
+msgctxt "currency"
+msgid "Currency:"
+msgstr "Pénznem:"
+
+msgctxt "order number"
+msgid "Order number:"
+msgstr "Rendelés száma:"
+
+msgctxt "agreement number"
+msgid "Agreement identifier:"
+msgstr "Megállapodás azonosító:"
+
+msgctxt "identifier"
+msgid "Identifier:"
+msgstr "Azonosító:"
+
+msgctxt "contract number"
+msgid "Customer contract no.:"
+msgstr "Vevői szerződésszám:"
+
+msgctxt "mailing address"
+msgid "Mailing address:"
+msgstr "Levelezési cím:"
+
+msgctxt "site of the buyer"
+msgid "Name and address of site:"
+msgstr "Telephely neve és címe:"
+
+msgctxt "buyer"
+msgid "Buyer name, registered seat:"
+msgstr "Vevő neve, székhelye:"
+
+msgctxt "code of the buyer"
+msgid "Buyer code:"
+msgstr "Vevő kódja:"
+
+msgctxt "tax number of the buyer"
+msgid "Buyer tax authority number:"
+msgstr "Vevő adóigazgatási száma:"
+
+msgctxt "tariff number"
+msgid "Tariff no."
+msgstr "VTSZ/SZJ"
+
+msgctxt "article number"
+msgid "Article no."
+msgstr "Cikkszám"
+
+msgctxt "description"
+msgid "Description"
+msgstr "Megnevezés"
+
+msgctxt "VAT rate"
+msgid "VAT%"
+msgstr "ÁFA%"
+
+msgctxt "unit"
+msgid "Un."
+msgstr "Me"
+
+msgctxt "quantity"
+msgid "Quantity"
+msgstr "Mennyiség"
+
+msgctxt "unit price"
+msgid "Unit price"
+msgstr "Egységár"
+
+msgctxt "net amount of an item"
+msgid "Net price"
+msgstr "Nettó ár"
+
+msgctxt "discount of an item"
+msgid "Discount"
+msgstr "Kedv"
+
+msgctxt "surcharge of an item"
+msgid "Surcharge"
+msgstr "Felár"
+
+msgctxt "tax base of an item"
+msgid "VAT base"
+msgstr "ÁFA alap"
+
+msgctxt "VAT of an item"
+msgid "VAT content"
+msgstr "ÁFA tartalom"
+
+msgctxt "gross amount"
+msgid "Gross"
+msgstr "Bruttó"
+
+msgctxt "net amount of a rate"
+msgid "BASE"
+msgstr "ALAP"
+
+msgctxt "discount of a rate"
+msgid "DISCOUNT"
+msgstr "KEDV."
+
+msgctxt "surcharge of a rate"
+msgid "SURCHARGE"
+msgstr "FELÁR"
+
+msgctxt "tax base of a rate"
+msgid "TAXABLE"
+msgstr "ADÓALAP"
+
+msgctxt "VAT of a rate"
+msgid "VAT DUE"
+msgstr "FIZETENDŐ ÁFA"
+
+msgctxt "tax base and VAT of a rate"
+msgid "TAXABLE VAT DUE"
+msgstr "ADÓALAPFIZETENDŐ ÁFA"
+
+msgctxt "total"
+msgid "TOTAL"
+msgstr ""
+"ÖSSZESEN\n"
+"Összesen"
+
+msgctxt "grand total"
+msgid "INVOICE GRAND TOTAL"
+msgstr "SZÁMLA VÉGÖSSZEGE"
+
+msgctxt "title of the post offices"
+msgid "Informational data"
+msgstr "Tájékoztató adatok"
+
+msgctxt "title of the days"
+msgid "Informational data in detail (net value without the discount and the fuel surcharge)"
+msgstr "Tájékoztató adatok részletezés (kedvezmény és üzemanyag felár nélküli nettó érték)"
+
+msgctxt "agreement of a post office"
+msgid "Agreement identifier"
+msgstr "Megállapodás azonosító"
+
+msgctxt "post office"
+msgid "Post office"
+msgstr "Postahely"
+
+msgctxt "start of the period"
+msgid "Inv. period start"
+msgstr ""
+"Szla. Időszak kezdete\n"
+"Szla. időszak kezdete"
+
+msgctxt "end of the period"
+msgid "Inv. period end"
+msgstr ""
+"Szla. időszak vége\n"
+"Szla. Időszak vége"
+
+msgctxt "net amount of a post office"
+msgid "Net"
+msgstr "Nettó"
+
+msgctxt "net amount less the discount"
+msgid "Less disc. net"
+msgstr "Kedv. csökk. nettó"
+
+msgctxt "gross amount less the discount"
+msgid "Less disc. gross"
+msgstr "Kedv. csökk. bruttó"
+
+msgctxt "identifier that the buyer gave"
+msgid "Buyer's own identifier"
+msgstr "Vevő saját azonosítója"
+
+msgctxt "name that the buyer gave"
+msgid "Buyer's own name for it"
+msgstr "Vevő saját megnevezése"
+
+msgctxt "day"
+msgid "Posting day date"
+msgstr "Feladási napi dátum"
+
+msgctxt "net amount of a day"
+msgid "Day's value"
+msgstr "Napi érték"
+
+msgctxt "words about the state of the document"
+msgid "cancelled"
+msgstr ""
+"törölve\n"
+"törölt\n"
+"sztornó\n"
+"sztornózva\n"
+"sztornózott\n"
+"stornó\n"
+"stornózva\n"
+"érvénytelen\n"
+"érvénytelenítve"
+
+msgctxt "words about the state of the document"
+msgid "paid"
+msgstr ""
+"másolat\n"
+"fizetve\n"
+"kifizetve\n"
+"fizetetlen\n"
+"kifizetetlen"

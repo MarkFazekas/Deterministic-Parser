@@ -1,0 +1,245 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "postal-services",
+    "version": "0001"
+  },
+  "data": {
+    "title": "INVOICE",
+    "kind": "invoice",
+    "invoice_number": "PL-6342",
+    "seller_account": "00000000-00000063",
+    "seller_swift": "EXAMPLE0",
+    "seller_iban": "XX00 0000 0000 0063",
+    "seller_tax_number": "00000063-0-00",
+    "seller_group_tax_number": "00000064-0-00",
+    "seller_eu_tax_number": "XX00000064",
+    "issue_date": "2027-05-04",
+    "supply_date": "2027-05-20",
+    "buyer_code": "350063",
+    "due_date": "2027-06-08",
+    "payment_method": "Card",
+    "buyer_tax_number": "00000350-0-00",
+    "currency": "HUF",
+    "order_number": "630417",
+    "agreement_number": "880350",
+    "identifier": "LMP",
+    "contract_number": "990350",
+    "net_total": "319640",
+    "discount_total": "0",
+    "surcharge_total": "0",
+    "vat_base_total": "319640",
+    "vat_total": "47001",
+    "gross_total": "366641",
+    "total": "366641",
+    "office_details_total": "319640",
+    "seller_name": "Paper Lantern Society Ltd.",
+    "seller_address": "SAMPLE CITY\n63 Example Quay\n00063",
+    "mailing_name": "Teapot Theatre Example Ltd.",
+    "mailing_address": "TEST SPRINGS\nLetter box 35\n00351",
+    "site_name": "Teapot Theatre Workshop",
+    "site_address": "TRIAL HILL\n7 Specimen Road\n00357",
+    "buyer_name": "Teapot Theatre Example Ltd.",
+    "buyer_address": "TEST SPRINGS\n35 Placeholder Lane\n00350",
+    "items": [
+      {
+        "article_number": "63001",
+        "description": "Lantern hire, one evening",
+        "vat_rate": "20",
+        "unit": "EVE",
+        "quantity": "12",
+        "unit_price": "8450",
+        "net": "101400",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "101400",
+        "vat": "20280",
+        "gross": "121680"
+      },
+      {
+        "article_number": "63017",
+        "description": "Paper stars, folded",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "1750",
+        "unit_price": "36420",
+        "net": "63735",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "63735",
+        "vat": "12747",
+        "gross": "76482",
+        "price_quantity": "1000"
+      },
+      {
+        "article_number": "63022",
+        "description": "Shadow puppet repair\nwith new strings and a coat of varnish",
+        "vat_rate": "20",
+        "unit": "HR",
+        "quantity": "6.25",
+        "unit_price": "5300",
+        "net": "33125",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "33125",
+        "vat": "6625",
+        "gross": "39750"
+      },
+      {
+        "article_number": "63108",
+        "description": "Libretto, printed on thin paper",
+        "vat_rate": "7.5",
+        "unit": "PG",
+        "quantity": "4800",
+        "unit_price": "1730",
+        "net": "83040",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "83040",
+        "vat": "6228",
+        "gross": "89268",
+        "price_quantity": "100"
+      },
+      {
+        "article_number": "63109",
+        "description": "Programme notes for children",
+        "vat_rate": "7.5",
+        "unit": "PC",
+        "quantity": "36",
+        "unit_price": "415",
+        "net": "14940",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "14940",
+        "vat": "1121",
+        "gross": "16061"
+      },
+      {
+        "article_number": "63200",
+        "description": "Museum ticket for the crew",
+        "vat_rate": "0",
+        "unit": "PC",
+        "quantity": "9",
+        "unit_price": "2600",
+        "net": "23400",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "23400",
+        "vat": "0",
+        "gross": "23400"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "net": "198260",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "198260",
+        "vat": "39652",
+        "gross": "237912"
+      },
+      {
+        "rate": "7.5",
+        "net": "97980",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "97980",
+        "vat": "7349",
+        "gross": "105329"
+      },
+      {
+        "rate": "0",
+        "net": "23400",
+        "discount": "0",
+        "surcharge": "0",
+        "vat_base": "23400",
+        "vat": "0",
+        "gross": "23400"
+      }
+    ],
+    "offices": [
+      {
+        "agreement_number": "880350",
+        "name": "Sample City Upper\nEnd",
+        "period_start": "2027-04-01",
+        "period_end": "2027-04-30",
+        "net": "165135",
+        "gross": "198162",
+        "reduced_net": "165135",
+        "reduced_gross": "198162"
+      },
+      {
+        "agreement_number": "880350",
+        "name": "Test Springs Harbour",
+        "period_start": "2027-04-01",
+        "period_end": "2027-04-30",
+        "net": "116165",
+        "gross": "129018",
+        "reduced_net": "116165",
+        "reduced_gross": "129018"
+      },
+      {
+        "agreement_number": "880350",
+        "name": "Trial Hill",
+        "period_start": "2027-04-05",
+        "period_end": "2027-04-23",
+        "net": "38340",
+        "gross": "39461",
+        "reduced_net": "38340",
+        "reduced_gross": "39461"
+      }
+    ],
+    "office_details": [
+      {
+        "agreement_number": "880350",
+        "name": "Trial Hill",
+        "days": [
+          {
+            "day": "2027-04-21",
+            "net": "38340"
+          }
+        ]
+      },
+      {
+        "agreement_number": "880350",
+        "name": "Test Springs Harbour",
+        "days": [
+          {
+            "day": "2027-04-13",
+            "net": "116165"
+          }
+        ]
+      },
+      {
+        "agreement_number": "880350",
+        "name": "Sample City Upper End",
+        "days": [
+          {
+            "day": "2027-04-07",
+            "net": "165135"
+          }
+        ]
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "footer",
+      "text": "Lantern tips: www.example.com/glow\nThis invoice is fictional and nobody has to pay it.\nLanterns are lit from dusk to dawn."
+    },
+    {
+      "name": "payment_notes",
+      "text": "What a luminous season.\nThe secret word of the evening is PL-6342 and must stay dry."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "invalid_iban",
+      "message": "\"XX00 0000 0000 0063\" is no valid IBAN, because its check digits are wrong.",
+      "page": 1,
+      "text": "XX00 0000 0000 0063"
+    }
+  ]
+}

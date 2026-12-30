@@ -1,0 +1,131 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "postal-services",
+    "version": "0001"
+  },
+  "data": {
+    "title": "INVOICE",
+    "kind": "invoice",
+    "invoice_number": "PL-6405",
+    "seller_account": "00000000-00000063",
+    "seller_iban": "XX00 0000 0000 0063",
+    "seller_tax_number": "00000063-0-00",
+    "seller_eu_tax_number": "XX00000064",
+    "issue_date": "2027-11-02",
+    "supply_date": "2027-11-19",
+    "buyer_code": "350063",
+    "due_date": "2027-11-30",
+    "payment_method": "Card",
+    "buyer_tax_number": "00000350-0-00",
+    "currency": "EUR",
+    "order_number": "630417",
+    "agreement_number": "880350",
+    "contract_number": "990350",
+    "net_total": "3110.09",
+    "discount_total": "0.00",
+    "surcharge_total": "0.00",
+    "vat_base_total": "3110.09",
+    "vat_total": "622.02",
+    "gross_total": "3732.11",
+    "total": "3732.11",
+    "office_details_total": "3110.09",
+    "seller_name": "Paper Lantern Society Ltd.",
+    "seller_address": "SAMPLE CITY\n63 Example Quay\n00063",
+    "mailing_name": "Teapot Theatre Example Ltd.",
+    "mailing_address": "TEST SPRINGS\n35 Placeholder Lane\n00350",
+    "site_name": "Teapot Theatre Example Ltd.",
+    "site_address": "TEST SPRINGS\n35 Placeholder Lane\n00350",
+    "buyer_name": "Teapot Theatre Example Ltd.",
+    "buyer_address": "TEST SPRINGS\n35 Placeholder Lane\n00350",
+    "items": [
+      {
+        "article_number": "63001",
+        "description": "Lantern hire, one evening",
+        "vat_rate": "20",
+        "unit": "EVE",
+        "quantity": "14",
+        "unit_price": "21.35",
+        "net": "298.90",
+        "discount": "0.00",
+        "surcharge": "0.00",
+        "vat_base": "298.90",
+        "vat": "59.78",
+        "gross": "358.68"
+      },
+      {
+        "article_number": "63017",
+        "description": "Paper stars, folded",
+        "vat_rate": "20",
+        "unit": "PC",
+        "quantity": "30500",
+        "unit_price": "92.17",
+        "net": "2811.19",
+        "discount": "0.00",
+        "surcharge": "0.00",
+        "vat_base": "2811.19",
+        "vat": "562.24",
+        "gross": "3373.43",
+        "price_quantity": "1000"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "net": "3110.09",
+        "discount": "0.00",
+        "surcharge": "0.00",
+        "vat_base": "3110.09",
+        "vat": "622.02",
+        "gross": "3732.11"
+      }
+    ],
+    "offices": [
+      {
+        "agreement_number": "880350",
+        "name": "Test Springs Harbour",
+        "period_start": "2027-10-04",
+        "period_end": "2027-10-24",
+        "net": "3110.09",
+        "gross": "3732.11",
+        "reduced_net": "3110.09",
+        "reduced_gross": "3732.11"
+      }
+    ],
+    "office_details": [
+      {
+        "agreement_number": "880350",
+        "name": "Test Springs Harbour",
+        "days": [
+          {
+            "day": "2027-10-08",
+            "net": "3110.09"
+          }
+        ]
+      }
+    ]
+  },
+  "variable_texts": [
+    {
+      "name": "footer",
+      "text": "Lantern tips: www.example.com/glow\nThis invoice is fictional and nobody has to pay it."
+    },
+    {
+      "name": "payment_notes",
+      "text": "What a luminous season."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "invalid_iban",
+      "message": "\"XX00 0000 0000 0063\" is no valid IBAN, because its check digits are wrong.",
+      "page": 1,
+      "text": "XX00 0000 0000 0063"
+    },
+    {
+      "code": "part_missing",
+      "message": "The document has no SWIFT code, tax number of the group and identifier, although the layout always has them."
+    }
+  ]
+}

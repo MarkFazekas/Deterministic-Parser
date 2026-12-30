@@ -57,6 +57,7 @@ UNCHECKED = frozenset(
         "libristo",
         "nav-online",
         "netfone",
+        "postal-services",
         "rounded-table",
         "shift-network",
         "szamlazz-hu",
