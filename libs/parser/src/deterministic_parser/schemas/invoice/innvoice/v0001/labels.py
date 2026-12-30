@@ -46,7 +46,7 @@ TERMS = (PAYMENT_METHOD, ISSUE_DATE, SUPPLY_DATE, DUE_DATE)
 COLUMNS = (DESCRIPTION, QUANTITY, UNIT, UNIT_PRICE, NET, VAT_RATE, VAT, GROSS)
 SUMMARY_COLUMNS = (VAT_RATE, NET, VAT, GROSS)
 
-# Nobody writes these into a name, an address or a note. The others are usual words.
+# Nobody writes these into a name or an address, but a note can have them in a sentence. The others are usual words.
 CLEAR_LABELS = (EU_TAX_NUMBER, BANK_ACCOUNT, PAYMENT_METHOD, ISSUE_DATE, SUPPLY_DATE, DUE_DATE)
 # Those that are no title and no sentence.
 FIELD_LABELS = (

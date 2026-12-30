@@ -3,7 +3,8 @@
 from math import inf
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schemas.invoice.billzone.v0001.labels import CLEAR_LABELS, LABELS, STATUS
+from deterministic_parser.schemas.free_text import has_label_with_colon, warn_about_labels_in_sentences
+from deterministic_parser.schemas.invoice.billzone.v0001.labels import LABELS, SENTENCE_LABELS, STATUS, TOTAL
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Text
@@ -20,12 +21,14 @@ def read_comment(reader: Reader, lines: Lines) -> None:
     """
     if not any(map(_has_label, lines)):
         reader.document.data.read("comment", *lines)
+        warn_about_labels_in_sentences(reader.document, lines, SENTENCE_LABELS)
         STATUS.warn_about_sentences(reader.document, lines)
 
 
 def _has_label(line: Text) -> bool:
     """Tells whether a line has a label. A usual word such as "Amount" is one only if no word follows it."""
-    if any(line.find_words(label, any_case=True) for label in CLEAR_LABELS):
+    is_total = any(line.find_words(label, any_case=True) for label in TOTAL)
+    if is_total or has_label_with_colon([line], SENTENCE_LABELS):
         return True
     return any(_starts_with(line, label.wordings[0]) for label in LABELS)
 

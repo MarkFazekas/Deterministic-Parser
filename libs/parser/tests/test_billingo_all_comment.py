@@ -43,6 +43,16 @@ def test_word_of_a_label_inside_a_line_is_no_label(design: Design, line: str) ->
     assert not design.list_warnings(design.vary(comment=(line,)))
 
 
+@pytest.mark.parametrize(
+    "line", ["Please keep to the due date.", "Due date by agreement", "The payment method is up to you"]
+)
+def test_words_of_a_label_in_a_sentence_are_a_warning(design: Design, line: str) -> None:
+    changed = design.vary(comment=("Fly it.", line))
+
+    assert design.read_fields(changed)["comment"] == f"Fly it.\n{line}"
+    assert design.list_warnings(changed) == ["labelled_line_in_text"]
+
+
 @pytest.mark.parametrize("line", ["Buyers like it.", "Seller & Sons", "Seller, Kim", "VAT is owed by the buyer"])
 def test_word_of_a_label_in_a_sentence_is_no_label(design: Design, line: str) -> None:
     assert not design.list_warnings(design.vary(comment=(line,)))

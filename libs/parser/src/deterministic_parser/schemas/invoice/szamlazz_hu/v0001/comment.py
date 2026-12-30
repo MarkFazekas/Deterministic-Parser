@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schemas.free_text import read_free_text
+from deterministic_parser.schemas.free_text import Usual, read_free_text
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.frame import LEFT, LINE, follows, is_text_from
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.labels import CLEAR_LABELS, STATUS
 from deterministic_parser.schemas.text_flow import Body, TextFlow
@@ -24,6 +24,9 @@ AFTER_SENTENCE = 19.5
 # Above the footer.
 SPACE_BELOW = 9.8
 
+# None of the clear labels is an amount, so a sentence can have each of them.
+USUAL = Usual(in_sentences=CLEAR_LABELS)
+
 
 def read_comment(reader: Reader, totals: Totals, flow: TextFlow) -> None:
     """Reads the lines as long as each follows the one before, on the same page or at the top of the next one."""
@@ -37,7 +40,7 @@ def read_comment(reader: Reader, totals: Totals, flow: TextFlow) -> None:
             break
         lines.append(line)
         above, distances = line, (LINE, PARAGRAPH, EMPTY_PARAGRAPH)
-    if read_free_text(reader.document, "comment", lines, clear=CLEAR_LABELS):
+    if read_free_text(reader.document, "comment", lines, clear=(), usual=USUAL):
         STATUS.warn_about_sentences(reader.document, lines)
 
 

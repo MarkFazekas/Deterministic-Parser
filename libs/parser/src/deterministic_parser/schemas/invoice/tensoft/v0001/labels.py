@@ -47,10 +47,8 @@ COLUMNS = (NAME, QUANTITY, UNIT, UNIT_PRICE, NET, VAT_RATE, VAT, GROSS)
 TOTALS = (NET_TOTAL, VAT_TOTAL, GROSS_TOTAL)
 # Other languages have the same words, so they do not tell which one it is.
 SHARED_LABELS = (EMAIL, WEBSITE)
-# Nobody writes these into a name, an address or a note. The others are usual words.
-CLEAR_LABELS = (
-    *(TAX_NUMBER, BANK_ACCOUNT, IBAN),
-    *TERMS,
-    *(UNIT_PRICE, NET, VAT_RATE, GROSS, RATE_TOTAL),
-    *(*TOTALS, PAYABLE),
-)
+# Nobody writes these into a note, a name or an address. An amount to pay in one would change what the document says.
+CLEAR_IN_NOTE = (UNIT_PRICE, NET, VAT_RATE, GROSS, RATE_TOTAL, *TOTALS, PAYABLE)
+# A note can have these in a sentence, but no name or address has them.
+SENTENCE_LABELS = (TAX_NUMBER, BANK_ACCOUNT, IBAN, *TERMS)
+CLEAR_LABELS = (*SENTENCE_LABELS, *CLEAR_IN_NOTE)

@@ -106,9 +106,11 @@ BY_PLACE: Mapping[str, Label] = MappingProxyType(
         "payment_method": PAYMENT_METHOD,
     }
 )
-# Nobody writes these into a name, an address or a sentence. The others are usual words.
-CLEAR_LABELS = (
+# Nobody writes these into a sentence, a name or an address. An amount to pay would change what the document says.
+CLEAR_IN_SENTENCES = (PUBLIC_TOTAL, PAYABLE, AMOUNT_PAYABLE)
+# A sentence can have these, but no name or address has them.
+SENTENCE_LABELS = (
     *(BUYER_TAX_NUMBER, PARTNER_CODE, INVOICE_NUMBER, WAYBILL_NUMBER, DUE_DATE),
-    *(SENDER_CODE, CONSIGNEE_CODE, IDENTIFICATION_NUMBER, SUPPLY_DATE),
-    *(PUBLIC_TOTAL, PAYABLE, PAYMENT_METHOD, AMOUNT_PAYABLE),
+    *(SENDER_CODE, CONSIGNEE_CODE, IDENTIFICATION_NUMBER, SUPPLY_DATE, PAYMENT_METHOD),
 )
+CLEAR_LABELS = (*SENTENCE_LABELS, *CLEAR_IN_SENTENCES)

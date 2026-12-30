@@ -70,6 +70,8 @@ PAIRS = (
     *(VAT_RATE, VAT_BASIS, RATE_GROSS, SUMS, TOTAL, PROVIDER),
 )
 LABELS = tuple(label for pair in PAIRS for label in pair)
-# Nobody writes these into a name, an address or a comment as a part of it.
-CLEAR_PAIRS = (*CUSTOMER_LABELS, *DETAILS, PAYMENT, TOTAL, PROVIDER)
-CLEAR_LABELS = tuple(label for pair in CLEAR_PAIRS for label in pair)
+# A comment can have these in a sentence, but no name or address has them.
+SENTENCE_PAIRS = (*CUSTOMER_LABELS, *DETAILS, PAYMENT, PROVIDER)
+SENTENCE_LABELS = tuple(label for pair in SENTENCE_PAIRS for label in pair)
+# Nobody writes these into a name or an address as a part of it.
+CLEAR_LABELS = (*SENTENCE_LABELS, *TOTAL)

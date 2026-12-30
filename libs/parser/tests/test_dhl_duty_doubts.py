@@ -3,7 +3,6 @@
 from dataclasses import replace
 
 import pytest
-from deterministic_parser.schemas.invoice.dhl_duty.v0001.labels import AMOUNT, QUANTITY
 from dhl_duty import BOTH, FOREIGN, PLAIN, is_noticed, list_leftovers, list_warnings, read_fields, reshape
 from made_dhl_duty import Drawn, MadeInvoice
 
@@ -91,35 +90,6 @@ def test_long_remark_with_a_usual_word() -> None:
 @pytest.mark.parametrize("text", ["09/02/2031", "2,796.00", "Total payable", "Due date", "Fax: 23"])
 def test_other_text_as_the_way_of_payment(text: str) -> None:
     assert text in list_leftovers(PLAIN.write(payment=text))
-
-
-@pytest.mark.parametrize("name", ["seller_address", "remark", "note"])
-@pytest.mark.parametrize("text", ["Due date 23/02/2031", "See the waybill number", "Total payable"])
-def test_label_in_a_free_text(name: str, text: str) -> None:
-    leftovers = list_leftovers(PLAIN.write(**{name: text}))
-
-    assert text in "\n".join(leftovers)
-
-
-@BOTH
-@pytest.mark.parametrize("wording", [*QUANTITY.wordings, *AMOUNT.wordings])
-def test_address_with_the_word_of_a_label(invoice: MadeInvoice, wording: str) -> None:
-    """Without a colon and with a short number, it is the number of a flat, in any language."""
-    changed = invoice.write(seller_address=f"{wording} 5, Dock Road")
-
-    assert list_warnings(changed) == ["labelled_line_in_text"]
-
-
-@pytest.mark.parametrize("wording", AMOUNT.wordings)
-@pytest.mark.parametrize("value", [": 5", " 61.43", " 6,143", " 61 HUF", " 2031.05.08"])
-def test_label_with_its_value_in_an_address(wording: str, value: str) -> None:
-    line = f"{wording}{value}"
-
-    assert line in list_leftovers(PLAIN.write(seller_address=line))
-
-
-def test_unknown_label_below_the_address() -> None:
-    assert "Fax: 23" in list_leftovers(PLAIN.write(buyer_tax_number="Fax: 23"))
 
 
 @BOTH

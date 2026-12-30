@@ -2,13 +2,20 @@
 
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schemas.free_text import read_free_text
-from deterministic_parser.schemas.invoice.tensoft.v0001.labels import CLEAR_LABELS, SHARED_LABELS
+from deterministic_parser.schemas.free_text import Usual, read_free_text
+from deterministic_parser.schemas.invoice.tensoft.v0001.labels import (
+    CLEAR_IN_NOTE,
+    CLEAR_LABELS,
+    SENTENCE_LABELS,
+    SHARED_LABELS,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
 
     from deterministic_parser.schema import Document, Label, Text
+
+USUAL_IN_NOTE = Usual(in_sentences=SENTENCE_LABELS)
 
 
 class Claims:
@@ -45,8 +52,14 @@ class Claims:
         return all(are_claimed)
 
     def read_text(self, name: str, lines: Sequence[Text]) -> bool:
-        """Reads a name, an address or a note, and tells whether it is read."""
+        """Reads a name or an address, and tells whether it is read."""
         return bool(lines) and read_free_text(self.document, name, lines, clear=CLEAR_LABELS)
+
+    def read_note(self, name: str, lines: Sequence[Text]) -> bool:
+        """Reads sentences, which can have the words of a label, and tells whether they are read."""
+        if not lines:
+            return False
+        return read_free_text(self.document, name, lines, clear=CLEAR_IN_NOTE, usual=USUAL_IN_NOTE)
 
 
 def _is_shared(text: Text) -> bool:

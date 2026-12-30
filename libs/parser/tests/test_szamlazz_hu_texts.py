@@ -3,9 +3,12 @@
 from typing import TYPE_CHECKING
 
 import pytest
+from checks import list_words
+from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.labels import CLEAR_LABELS
 from szamlazz_hu import PLAIN, list_leftovers, list_warnings, read_fields, vary, vary_row
 
 if TYPE_CHECKING:
+    from deterministic_parser.schema import Label
     from made_szamlazz_hu import Lines
 
 
@@ -67,6 +70,16 @@ def test_date_with_another_text_is_a_leftover(printed: str) -> None:
 @pytest.mark.parametrize("line", ["Payment due: 7", "a Payment due: 7", "Order number: 7", "Total: 7"])
 def test_label_in_a_comment_is_a_leftover(line: str) -> None:
     assert line in list_leftovers(vary(comment=("Hang it up.", line)))
+
+
+@pytest.mark.parametrize("label", CLEAR_LABELS)
+def test_words_of_a_label_in_a_comment_are_a_warning(label: Label) -> None:
+    for words in list_words(label):
+        line = f"Please see the {words} above."
+        changed = vary(comment=("Hang it up.", line))
+
+        assert read_fields(changed)["comment"] == f"Hang it up.\n{line}"
+        assert list_warnings(changed) == ["labelled_line_in_text"]
 
 
 def test_unknown_label_in_a_comment_is_a_warning() -> None:

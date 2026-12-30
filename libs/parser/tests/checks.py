@@ -1,6 +1,7 @@
 """Checks that several tests share."""
 
 import re
+from typing import TYPE_CHECKING
 
 from deterministic_parser import (
     DEFAULT_LIMITS,
@@ -15,6 +16,9 @@ from deterministic_parser import (
     serialize_result,
 )
 from deterministic_parser.schemas.sums import MISTAKE, ROUNDING
+
+if TYPE_CHECKING:
+    from deterministic_parser.schema import Label
 
 NUMBER = r"-?[0-9]+(?:[.][0-9]+)?"
 BOTH_NUMBERS = re.compile(f".+ {NUMBER}, but .+ {NUMBER}[.]")
@@ -58,3 +62,14 @@ def parse_as[Expected: ParseResult](expected: type[Expected], pdf: bytes, librar
 def list_sum_warnings(answer: ParseResult) -> list[str]:
     """Returns the messages about amounts that do not add up."""
     return [warning.message for warning in answer.warnings if warning.code in {MISTAKE, ROUNDING}]
+
+
+def list_words(label: Label) -> list[str]:
+    """Returns the wordings of a label without its signs, but not those with a letter that a made document cannot have."""
+    words = [wording.strip("/ :") for wording in label.wordings]
+    return [printed for printed in words if _is_drawable(printed)]
+
+
+def _is_drawable(printed: str) -> bool:
+    known = printed.encode("cp1252", "ignore")
+    return known.decode("cp1252") == printed

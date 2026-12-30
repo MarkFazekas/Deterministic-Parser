@@ -2,9 +2,20 @@
 
 from typing import TYPE_CHECKING
 
-from deterministic_parser.schemas.free_text import read_free_text
-from deterministic_parser.schemas.invoice.dhl_duty.v0001.claims import BARCODE, has_clear_label
-from deterministic_parser.schemas.invoice.dhl_duty.v0001.labels import BILLING, CLEAR_LABELS, STATUS
+from deterministic_parser.schemas.free_text import (
+    Usual,
+    has_known_label,
+    read_free_text,
+    warn_about_labels_in_sentences,
+)
+from deterministic_parser.schemas.invoice.dhl_duty.v0001.claims import BARCODE
+from deterministic_parser.schemas.invoice.dhl_duty.v0001.labels import (
+    BILLING,
+    CLEAR_IN_SENTENCES,
+    CLEAR_LABELS,
+    SENTENCE_LABELS,
+    STATUS,
+)
 from deterministic_parser.schemas.invoice.dhl_duty.v0001.values import METHOD
 
 if TYPE_CHECKING:
@@ -12,6 +23,7 @@ if TYPE_CHECKING:
 
 # It is in English in every document, so it does not tell the language.
 ONLY_PAGE = "Page 1 of 1"
+USUAL = Usual(in_sentences=SENTENCE_LABELS)
 
 
 def read_closing(claims: Claims, billing: Titled | None) -> None:
@@ -24,10 +36,7 @@ def read_closing(claims: Claims, billing: Titled | None) -> None:
     _read_remarks(claims)
     _read_method(claims)
     claims.repeat(sheet.find("invoice_barcode"), "invoice_number", BARCODE)
-    note = sheet.find("closing_note")
-    if note and not has_clear_label(note):
-        claims.document.variable_text("closing_note", note)
-        claims.warn_about_stamps([note])
+    _read_note(claims)
     page_number = sheet.find("page_number")
     if page_number and claims.document.fixed_text(page_number, ONLY_PAGE):
         claims.found["page_number"] = ONLY_PAGE
@@ -37,8 +46,19 @@ def _read_remarks(claims: Claims) -> None:
     places = (claims.sheet.find("remark 0"), claims.sheet.find("remark 1"))
     lines = [line for line in places if line]
     is_known = claims.label_at("remarks")
-    if is_known and lines and read_free_text(claims.document, "remarks", lines, clear=CLEAR_LABELS):
+    if not is_known or not lines:
+        return
+    if read_free_text(claims.document, "remarks", lines, clear=CLEAR_IN_SENTENCES, usual=USUAL):
         claims.warn_about_stamps(lines)
+
+
+def _read_note(claims: Claims) -> None:
+    lines = list(filter(None, [claims.sheet.find("closing_note")]))
+    if has_known_label(claims.document, lines, clear=CLEAR_IN_SENTENCES, usual=USUAL):
+        return
+    claims.document.variable_text("closing_note", *lines)
+    warn_about_labels_in_sentences(claims.document, lines, SENTENCE_LABELS)
+    claims.warn_about_stamps(lines)
 
 
 def _read_method(claims: Claims) -> None:

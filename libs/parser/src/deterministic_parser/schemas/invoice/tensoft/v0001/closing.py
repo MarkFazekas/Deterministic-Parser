@@ -29,7 +29,7 @@ TERM_WORDS = (
 
 def read_note(claims: Claims, closing: Closing) -> None:
     """Reads the note, which the issuer writes."""
-    if not claims.read_text("note", closing.note):
+    if not claims.read_note("note", closing.note):
         return
     STATUS.warn_about_sentences(claims.document, closing.note)
     printed = closing.payable.amount.text.rsplit(" ", 1)

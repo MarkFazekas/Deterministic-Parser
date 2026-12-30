@@ -160,6 +160,7 @@ It reads all lines or none, and the answer tells which:
 
 - Take the lines first, as the layout has them: their edge, their distance, and with [`TextFlow`](#texts-over-several-pages) whether they go on at the next page.
 - If samples or originals have clear labels in such a text, give them as `usual=Usual(labels=...)` instead of `clear`, as [Stripe](invoice/stripe/v0001/labels.py) does. Then a line such as `8 Lane, date due 17` is read with the warning. `Date due 17` still makes the block a leftover, as with any label at the start of a line.
+- A comment or a note can have the words of a label in a sentence. Give those labels as `usual=Usual(in_sentences=...)` instead of `clear`, as [TenSoft](invoice/tensoft/v0001/labels.py) does. Then `Please quote the invoice number` is read with the warning, and `Sam, invoice number: 17` still makes the block a leftover. Keep the labels of a total and of the amount payable in `clear`, because such an amount changes what the document says.
 - `Maple Ltd. (Tax number: 5)` causes the warning too. If the originals have such brackets, `Usual(has_brackets=True)` leaves it out, as [Shift Network](invoice/shift_network/v0001/parties.py) does.
 - For a text with other rules for known labels, `warn_about_labels(document, lines)` gives only the warnings. State the reason in the code. In [Wise Web](invoice/wise_web/v0001/top.py), for example, the user often types such a line, so a warning would say little.
 
