@@ -10,6 +10,7 @@ import { elopage0001 } from '@generator/invoice-elopage-0001-model';
 import { exoticIndia0001 } from '@generator/invoice-exotic-india-0001-model';
 import { hotmart0001 } from '@generator/invoice-hotmart-0001-model';
 import { innvoice0001 } from '@generator/invoice-innvoice-0001-model';
+import { libristo0001 } from '@generator/invoice-libristo-0001-model';
 import { linkedin0001 } from '@generator/invoice-linkedin-0001-model';
 import { navOnline0001 } from '@generator/invoice-nav-online-0001-model';
 import { netfone0001 } from '@generator/invoice-netfone-0001-model';
@@ -48,6 +49,7 @@ export const templates: readonly Template[] = [
   exoticIndia0001,
   hotmart0001,
   innvoice0001,
+  libristo0001,
   linkedin0001,
   navOnline0001,
   netfone0001,

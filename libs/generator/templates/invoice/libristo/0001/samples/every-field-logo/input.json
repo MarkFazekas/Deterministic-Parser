@@ -1,0 +1,55 @@
+{
+  "template": "invoice/libristo/0001",
+  "currency": "HUF",
+  "settings": {
+    "kind": "invoice"
+  },
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcIAAACWAgMAAAAwHmCDAAAACVBMVEX////Joid6Syru5A/OAAACbElEQVR42u2bPU4DMRCFhw1I1p7CZcQpOAINPxJN+lzCR9mSgkNwCVBK9/TIEpJDkeyPg9frYuZFCjNNgjfyl/dmxvYSLZGGhoYGLq6mf7QdEcVnWWID16hEJSpRiUpUohKVWAwnQuyIiJrs3K2IxtvkJY1Ogtj24l5F091kZGR8XUsQ28L8jZMgdgXAWqI72gKBU+JItIVCWUusACcyOpnunxJNOmxkun9KtEtLETfxT210UhJ7ojkdN1ISe6KtWhk4iW5+d7IixMxCbSW6f2SZvxeMRPfXbEPsEo9EO/tV2CUeJ3ZzBxt+iQdi1lqbJtiB8jh0f+TVaHJXTNL9gZdo566MC9wG0x2jxMhcOW7mFN4JmFrUOLnmeYkzVLsWOXc0VQscYxrpeq45kuHd8O7mPvnM/m0Y+Xqnh3SC7EjlDQX3eXVxz+U0tU5jgBM9N9Eh01ilkTWNVcQdN7GBmlqjkdfUGmKAEz2c6NiJpvyJb0Jr9HCiQxOZe6OCGOBEjyZGhyaym7pI9HCiQxPZe2ORGOBEjyby98YSUcBUaorTekJrdGiiQG8sEAOcuBEiRqipRY0BTvRiRAfsjf/zy7VHluoZNF4RUfOav+HYXFAeI7Idz6BxRUT0cZe7tL2kfsxnLEoSA27nOJurEdgch1rNFutW1FWPK5yz7Y8BV6pHYsQVzrFyMqWzFc6jhxVOTwywNPau7k9tfRE/y3mUqQMxoEztXT219UVeY2qroKkjMfnn9E6QOD4103ajxGeExqlISYnTJ4MGkbLPBq3Gtz99uT7B7uY+kxeAq0R064geSUNDQ0NDQ0PjEuIXSbJ6p8Rt50gAAAAASUVORK5CYII=",
+  "invoiceNumber": "270063482",
+  "orderNumber": "3140482",
+  "issueDate": "2027-05-24",
+  "supplyDate": "2027-05-20",
+  "sellerName": "Kettle & Fern Ltd.",
+  "sellerAddress": "14 Example Street\n00014 Sample City\nXX",
+  "sellerCompanyNumber": "00000014",
+  "sellerTaxNumber": "XX00000014",
+  "sellerRegistration": "Member 14 of the Guild of Kettle Menders, which tests every spout twice a year",
+  "email": "kettle@example.com",
+  "phone": "+00 555 0114",
+  "website": "www.example.com",
+  "shareNote": "Water first, leaves second.",
+  "shareTag": "#fernfriday",
+  "buyerName": "Northfield Test Museum",
+  "buyerAddress": "240 Sample Avenue\n00200 Test Springs\nYY",
+  "buyerCompanyNumber": "00-00-000200",
+  "buyerTaxNumber": "YY00000200",
+  "recipientName": "Sam Placeholder",
+  "recipientAddress": "35 Placeholder Lane\n00350 Mock Harbour\nYY",
+  "packingCode": "Cellar 2",
+  "carrierCode": "BIKE-7",
+  "items": [
+    {
+      "description": "Cast iron kettle",
+      "code": "KET-0063-415",
+      "price": "32870.35"
+    },
+    {
+      "description": "Tea towel with a fern",
+      "code": "TOW-0063-508",
+      "quantity": "3",
+      "price": "3422.60"
+    },
+    {
+      "description": "Loose green leaves",
+      "code": "LEAF-0063-311",
+      "quantity": "2.5",
+      "price": "2318.15"
+    }
+  ],
+  "shipping": "1865.45",
+  "shippingMethod": "Bicycle courier",
+  "discount": "2230.60",
+  "vatCurrency": "CZK",
+  "exchangeRate": "0.069425",
+  "vatNote": "Farm gate scheme 7: the kettle money holds no tax, so nothing can be claimed back from it."
+}

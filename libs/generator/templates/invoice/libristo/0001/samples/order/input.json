@@ -1,0 +1,42 @@
+{
+  "template": "invoice/libristo/0001",
+  "currency": "HUF",
+  "settings": {
+    "kind": "order"
+  },
+  "orderNumber": "3140715",
+  "issueDate": "2027-06-17",
+  "sellerName": "Kettle & Fern Ltd.",
+  "sellerAddress": "14 Example Street\n00014 Sample City\nXX",
+  "sellerCompanyNumber": "00000014",
+  "sellerTaxNumber": "XX00000014",
+  "sellerRegistration": "Member 14 of the Guild of Kettle Menders, which tests every spout twice a year",
+  "email": "kettle@example.com",
+  "phone": "+00 555 0114",
+  "website": "www.example.com",
+  "shareNote": "Water first, leaves second.",
+  "shareTag": "#fernfriday",
+  "buyerName": "Northfield Test Museum",
+  "buyerAddress": "240 Sample Avenue\n00200 Test Springs\nYY",
+  "buyerCompanyNumber": "00-00-000200",
+  "buyerTaxNumber": "YY00000200",
+  "recipientName": "Northfield Test Museum - Sam Sample",
+  "recipientAddress": "35 Placeholder Lane\n00350 Mock Harbour\nYY",
+  "packingCode": "Attic",
+  "carrierCode": "BIKE-7",
+  "items": [
+    {
+      "description": "Porcelain sugar bowl",
+      "code": "BOW-0063-604",
+      "price": "3917.30"
+    },
+    {
+      "description": "Whisk of split bamboo",
+      "code": "WHI-0063-619",
+      "price": "3746.85"
+    }
+  ],
+  "shipping": "1420",
+  "shippingMethod": "Bicycle courier",
+  "discount": "655.25"
+}

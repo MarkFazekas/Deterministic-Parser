@@ -1,0 +1,188 @@
+<h1 class="title">Libristo invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="document-heading">
+    <h2 id="document-heading" class="heading">Document</h2>
+    <div class="fields">
+      <div class="column">
+        <mat-form-field>
+          <mat-label>{{ labels['settings.kind'] }}</mat-label>
+          <select matNativeControl [formField]="form.settings.kind">
+            <option value="invoice">Invoice</option>
+            <option value="order">Order</option>
+          </select>
+          <mat-hint>{{ isInvoice() ? 'Says that it was paid in advance' : 'Comes before the invoice' }}</mat-hint>
+        </mat-form-field>
+        @if (isInvoice()) {
+        <gen-input-field important="documents" [label]="labels.invoiceNumber" [field]="form.invoiceNumber" />
+        }
+        <gen-input-field
+          important="documents"
+          hint="Also a barcode. Capital letters, digits and -, 14 at most"
+          [label]="labels.orderNumber"
+          [field]="form.orderNumber"
+        />
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          important="documents"
+          kind="date"
+          [hint]="describeDate(form.issueDate().value(), formatDate(form.issueDate().value()))"
+          [label]="labels.issueDate"
+          [field]="form.issueDate"
+        />
+        @if (isInvoice()) {
+        <gen-input-field
+          important="documents"
+          kind="date"
+          [hint]="describeDate(form.supplyDate().value(), formatDate(form.supplyDate().value()))"
+          [label]="labels.supplyDate"
+          [field]="form.supplyDate"
+        />
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">Seller</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="documents" [label]="labels.sellerName" [field]="form.sellerName" />
+        <gen-input-field
+          kind="lines"
+          hint="With the country as the last line"
+          [label]="labels.sellerAddress"
+          [field]="form.sellerAddress"
+        />
+        <gen-logo-field hint="Prints at the top left." name="logo" [field]="form.logo" />
+        <gen-input-field [label]="labels.sellerCompanyNumber" [field]="form.sellerCompanyNumber" />
+        <gen-input-field [label]="labels.sellerTaxNumber" [field]="form.sellerTaxNumber" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          kind="lines"
+          hint="Such as its place in a register. Prints in italics"
+          [label]="labels.sellerRegistration"
+          [field]="form.sellerRegistration"
+        />
+        <gen-input-field
+          kind="email"
+          hint="Prints at the bottom of every page, like the next two"
+          [label]="labels.email"
+          [field]="form.email"
+        />
+        <gen-input-field [label]="labels.phone" [field]="form.phone" />
+        <gen-input-field [label]="labels.website" [field]="form.website" />
+        <gen-input-field hint="Prints below three round pictures" [label]="labels.shareNote" [field]="form.shareNote" />
+        <gen-input-field hint="Such as “#fernfriday”" [label]="labels.shareTag" [field]="form.shareTag" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="buyer-heading">
+    <h2 id="buyer-heading" class="heading">Buyer and recipient</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="documents" [label]="labels.buyerName" [field]="form.buyerName" />
+        <gen-input-field kind="lines" [label]="labels.buyerAddress" [field]="form.buyerAddress" />
+        <gen-input-field [label]="labels.buyerCompanyNumber" [field]="form.buyerCompanyNumber" />
+        <gen-input-field [label]="labels.buyerTaxNumber" [field]="form.buyerTaxNumber" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          important="documents"
+          hint="Who gets the parcel. Prints also above the items"
+          [label]="labels.recipientName"
+          [field]="form.recipientName"
+        />
+        <gen-input-field kind="lines" [label]="labels.recipientAddress" [field]="form.recipientAddress" />
+        <gen-input-field
+          hint="How or where the shop packs the parcel"
+          [label]="labels.packingCode"
+          [field]="form.packingCode"
+        />
+        <gen-input-field
+          hint="Prints before the order number"
+          [label]="labels.carrierCode"
+          [field]="form.carrierCode"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <gen-items-list [items]="form.items" [currency]="form.currency().value()" />
+  </section>
+
+  <section class="section" aria-labelledby="extras-heading">
+    <h2 id="extras-heading" class="heading">Shipping and discount</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          kind="number"
+          hint="Empty: no such row"
+          [unit]="form.currency().value()"
+          [label]="labels.shipping"
+          [field]="form.shipping"
+        />
+        <gen-input-field [label]="labels.shippingMethod" [field]="form.shippingMethod" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          kind="number"
+          hint="Without a minus. Empty: no such row"
+          [unit]="form.currency().value()"
+          [label]="labels.discount"
+          [field]="form.discount"
+        />
+      </div>
+    </div>
+  </section>
+
+  @if (isInvoice()) {
+  <section class="section" aria-labelledby="vat-heading">
+    <h2 id="vat-heading" class="heading">VAT summary</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          kind="lines"
+          hint="The invoice never charges VAT"
+          [label]="labels.vatNote"
+          [field]="form.vatNote"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="Code such as CZK. Empty: the currency of the invoice"
+          [label]="labels.vatCurrency"
+          [field]="form.vatCurrency"
+        />
+        <gen-input-field
+          kind="number"
+          hint="How much of it one unit of the currency of the invoice is worth"
+          [label]="labels.exchangeRate"
+          [field]="form.exchangeRate"
+        />
+      </div>
+    </div>
+  </section>
+
+  }
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">Totals</h2>
+    <p>
+      Each price is rounded and added up. A total in forints is then rounded to a multiple of 5, with a row for the
+      difference. The VAT summary adds up rows that are each converted and rounded, so it can differ a little from the
+      converted total.
+    </p>
+    <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="documents" [form]="form" [missing]="missing()" />
+  </section>
+</form>

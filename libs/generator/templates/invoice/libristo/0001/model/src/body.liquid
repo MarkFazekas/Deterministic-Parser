@@ -1,0 +1,208 @@
+<main class="{{ settings.kind }}">
+<div class="sheet">
+<div class="head">
+  <div class="top">
+    <div>
+      {%- if logo != blank %}
+      <img alt="" class="logo" src="{{ logo }}">
+      {%- endif %}
+    </div>
+    <div class="title">
+      <h1>{{ heading }}</h1>
+      <p class="number">{% if number != blank %}#<b>{{ number }}</b>{% endif %}</p>
+      {%- if isInvoice %}
+      <p class="order-number">Order number: {{ orderNumber }}</p>
+      {%- endif %}
+    </div>
+  </div>
+  <div class="seller">
+    <div>
+      <h2>Supplier:</h2>
+      {%- if sellerName != blank %}
+      <p class="strong">{{ sellerName }}</p>
+      {%- endif %}
+      <p class="strong">{{ sellerAddress }}</p>
+    </div>
+    <div class="register">
+      <p>Company no.: <b>{{ sellerCompanyNumber }}</b></p>
+      <p>Tax no.: <b>{{ sellerTaxNumber }}</b></p>
+      {%- if sellerRegistration != blank %}
+      <p class="registration">{{ sellerRegistration }}</p>
+      {%- endif %}
+    </div>
+    <div class="dates">
+      <p>Date of issue: {{ issueDate }}</p>
+      {%- if isInvoice %}
+      <p>Date of supply: {{ supplyDate }}</p>
+      {%- endif %}
+    </div>
+  </div>
+  <div class="parties">
+    <div>
+      <h2>Buyer:</h2>
+      {%- if buyerName != blank %}
+      <p class="strong">{{ buyerName }}</p>
+      {%- endif %}
+      <p class="strong">{{ buyerAddress }}</p>
+    </div>
+    <div class="register">
+      <p>Company no.: <b>{{ buyerCompanyNumber }}</b></p>
+      <p>Tax no.: <b>{{ buyerTaxNumber }}</b></p>
+    </div>
+    <div>
+      <h2>Deliver to:</h2>
+      {%- if recipientName != blank %}
+      <p class="strong">{{ recipientName }}</p>
+      {%- endif %}
+      <p class="strong">{{ recipientAddress }}</p>
+    </div>
+    <div class="share">
+      {%- if shareNote != blank or shareTag != blank %}
+      <svg aria-hidden="true" class="networks" viewBox="0 0 750 233">
+        <circle cx="117" cy="117" r="116" />
+        <circle cx="381" cy="117" r="115" />
+        <circle cx="633" cy="117" r="116" />
+        <path class="light" d="M65 70h104v72h-56l-28 28v-28H65z" />
+        <path class="light" d="m381 52 19 44 48 5-36 32 10 47-41-24-41 24 10-47-36-32 48-5z" />
+        <path class="light" d="M573 75h30l12-18h36l12 18h30v92H573z" />
+        <circle cx="633" cy="120" r="24" />
+      </svg>
+      {%- if shareNote != blank %}
+      <p class="strong">{{ shareNote }}</p>
+      {%- endif %}
+      {%- if shareTag != blank %}
+      <p class="tag">{{ shareTag }}</p>
+      {%- endif %}
+      {%- endif %}
+    </div>
+  </div>
+</div>
+<div class="packing">
+  <p class="parcel"><b>__</b>:{{ pieces }}{% if packingCode != blank %} / <b>{{ packingCode }}</b>{% endif %}{% if recipientName != blank %} <span class="recipient">/ {{ recipientName }}</span>{% endif %}</p>
+  <p class="carrier">
+    {%- if carrierCode != blank %}{{ carrierCode }}{% if orderNumber != blank %} / {% endif %}{% endif %}
+    {%- if orderNumber != blank %}
+    {%- if isInvoice %}<b>{{ orderCode.start }} {{ orderCode.end }}</b>{% else %}{{ orderNumber }}{% endif %}
+    {%- endif -%}
+  </p>
+  <div class="barcode">
+    {%- if barcode != blank %}
+    <svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 {{ barcode.width }} 1"><path d="{{ barcode.path }}" /></svg>
+    {%- endif %}
+  </div>
+</div>
+<table class="items">
+  <colgroup><col><col><col><col><col><col></colgroup>
+  <thead>
+    <tr>
+      <td></td>
+      <th scope="col">Description</th>
+      <th scope="col">Qty</th>
+      <th scope="col">VAT<br>rate</th>
+      <th scope="col">Total price<br>without VAT</th>
+      <th scope="col">Total price<br>without VAT</th>
+    </tr>
+  </thead>
+  <tbody>
+    {%- for item in items %}
+    <tr>
+      <td></td>
+      <td><svg aria-hidden="true" class="icon goods" viewBox="0 0 76 74"><path d="M3 20h70v51H3zM3 20 14 3h48l11 17M38 3v17" /></svg><b>{{ item.description }}</b>{% if item.code.end != blank %} {{ item.code.start }}<b class="code-end">{{ item.code.end }}</b>{% endif %}</td>
+      <td><b>{{ item.quantity }}</b></td>
+      <td>0 %</td>
+      <td>{{ item.amount }} {{ item.sign }}</td>
+      <td><b>{{ item.amount }}</b> {{ item.sign }}</td>
+    </tr>
+    {%- endfor %}
+  </tbody>
+  <tbody class="extras">
+    {%- for extra in extras %}
+    <tr>
+      <td></td>
+      <td>
+        {%- case extra.name %}
+        {%- when 'Shipping' %}<svg aria-hidden="true" class="icon" viewBox="0 0 74 73"><path d="M0 10h44v14h16l14 18v18H0z" /><circle cx="17" cy="62" r="11" /><circle cx="57" cy="62" r="11" /></svg>
+        {%- when 'Discount' %}<svg aria-hidden="true" class="icon wide" viewBox="0 0 88 76"><path fill-rule="evenodd" d="M0 38 32 0h56v76H32zM30 28a10 10 0 1 0 0 20 10 10 0 0 0 0-20z" /></svg>
+        {%- else %}<svg aria-hidden="true" class="icon" viewBox="0 0 77 77"><path d="M0 70h22V48h22V26h22V0h11v37H55v22H33v18H0z" /></svg>
+        {%- endcase %}<b>{{ extra.name }}</b>
+        {%- if extra.name == 'Shipping' and shippingMethod != blank %} - {{ shippingMethod }}{% endif %}</td>
+      <td><b>1</b></td>
+      <td>0 %</td>
+      <td>{{ extra.amount }} {{ extra.sign }}</td>
+      <td><b>{{ extra.amount }}</b> {{ extra.sign }}</td>
+    </tr>
+    {%- endfor %}
+  </tbody>
+</table>
+</div>
+<div class="closing">
+  {%- if isInvoice %}
+  <h2>VAT summary in {{ vatSign }}</h2>
+  {%- endif %}
+  <div class="sums">
+    <div>
+      {%- if isInvoice %}
+      <table class="vat">
+        <colgroup><col><col><col><col></colgroup>
+        <thead>
+          <tr>
+            <th scope="col">VAT rate</th>
+            <th scope="col">Net</th>
+            <th scope="col">VAT</th>
+            <th scope="col">Total price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0 %</td>
+            <td>{{ vatTotal }}</td>
+            <td>{{ vatZero }}</td>
+            <td>{{ vatTotal }}</td>
+          </tr>
+        </tbody>
+      </table>
+      {%- if vatNote != blank %}
+      <p class="vat-note">{{ vatNote }}</p>
+      {%- endif %}
+      {%- endif %}
+    </div>
+    <table class="totals">
+      <colgroup><col><col></colgroup>
+      <tbody>
+        <tr class="total">
+          <th scope="row">Total price without VAT</th>
+          <td><b>{{ total.amount }}</b> {{ total.sign }}</td>
+        </tr>
+        {%- if isInvoice %}
+        <tr class="paid">
+          <td>Paid in advance</td>
+          <td>{{ paid }}</td>
+        </tr>
+        <tr class="due">
+          <th scope="row">Amount to pay</th>
+          <td><b>{{ due }}</b></td>
+        </tr>
+        {%- if exchangeRate != blank %}
+        <tr class="rate">
+          <td colspan="2">
+            <p>Exchange rate{% if supplyDate != blank %} on {{ supplyDate }}{% endif %}:</p>
+            <p>{{ exchangeRate }}</p>
+          </td>
+        </tr>
+        {%- endif %}
+        {%- endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+</main>
+<footer>
+  <svg aria-hidden="true" class="heart" viewBox="0 0 204 164"><path d="M102 164 16 84C-30 34 38-34 102 26 166-34 234 34 188 84z" /></svg>
+  <p class="thanks">Thank you!</p>
+  <p class="contact">
+    {%- if email != blank %}{{ email }}{% if phone != blank or website != blank %} <span class="bar">|</span> {% endif %}{% endif %}
+    {%- if phone != blank %}{{ phone }}{% if website != blank %} <span class="bar">|</span> {% endif %}{% endif %}
+    {{- website -}}
+  </p>
+  <svg aria-hidden="true" class="help" viewBox="0 0 88 88"><circle cx="44" cy="44" r="41" /><path d="M31 35a13 13 0 1 1 18 13c-4 2-5 4-5 8M44 65v3" /></svg>
+</footer>
