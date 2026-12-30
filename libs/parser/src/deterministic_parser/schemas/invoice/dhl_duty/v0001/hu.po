@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "title of an invoice"
+msgid "Invoice"
+msgstr "Számla"
+
+msgctxt "buyer"
+msgid "Consignee contact :"
+msgstr "Címzett kontakt :"
+
+msgctxt "tax number of the buyer"
+msgid "Tax number:"
+msgstr "Adószám:"
+
+msgctxt "partner code"
+msgid "Partner code"
+msgstr "Partnerkód"
+
+msgctxt "invoice number"
+msgid "Invoice number"
+msgstr "Számlaszám"
+
+msgctxt "waybill number"
+msgid "Waybill number"
+msgstr "Fuvarlevél szám"
+
+msgctxt "issue date"
+msgid "Date"
+msgstr "Dátum"
+
+msgctxt "due date"
+msgid "Due date"
+msgstr "Esedékesség"
+
+msgctxt "title of the shipment"
+msgid "Shipment details"
+msgstr "Küldemény adatok"
+
+msgctxt "IATA code of the sender"
+msgid "Sender IATA code:"
+msgstr "Feladó IATA kód:"
+
+msgctxt "IATA code of the consignee"
+msgid "Consignee IATA code:"
+msgstr "Címzett IATA kód:"
+
+msgctxt "consignee"
+msgid "Consignee:"
+msgstr "Címzett:"
+
+msgctxt "contents of the shipment"
+msgid "Contents:"
+msgstr "Tartalom:"
+
+msgctxt "identification number"
+msgid "Identification number:"
+msgstr "Azonosító szám:"
+
+msgctxt "supply date"
+msgid "Date of supply:"
+msgstr "Teljesítés dátuma:"
+
+msgctxt "title of the items"
+msgid "Billing details"
+msgstr "Számlázási adatok"
+
+msgctxt "name of an item"
+msgid "Name of charge"
+msgstr "Díj megnevezése"
+
+msgctxt "quantity"
+msgid "Unit"
+msgstr "Egység"
+
+msgctxt "unit price"
+msgid "Net amount"
+msgstr "Nettó összeg"
+
+msgctxt "net amount"
+msgid "Net total"
+msgstr "Nettó összesen"
+
+msgctxt "VAT rate"
+msgid "VAT %"
+msgstr "ÁFA %"
+
+msgctxt "VAT amount"
+msgid "VAT"
+msgstr "ÁFA"
+
+msgctxt "gross amount"
+msgid "Gross amount"
+msgstr "Bruttó összeg"
+
+msgctxt "total of the items"
+msgid "Total:"
+msgstr "Összesen:"
+
+msgctxt "title of the VAT breakdown"
+msgid "VAT breakdown"
+msgstr "ÁFA részletezése"
+
+msgctxt "VAT code"
+msgid "Code"
+msgstr "Kód"
+
+msgctxt "name of a VAT code"
+msgid "Name of code"
+msgstr "Kód megnevezés"
+
+msgctxt "tax base"
+msgid "Total tax base"
+msgstr "Adóalap összesen"
+
+msgctxt "total VAT"
+msgid "Total VAT"
+msgstr "Totál ÁFA"
+
+msgctxt "title of the public charges"
+msgid "Public charges notice"
+msgstr "Közteher értesítő"
+
+msgctxt "name of a public charge"
+msgid "Public charge details"
+msgstr "Közteher adatok"
+
+msgctxt "amount of a public charge"
+msgid "Amount"
+msgstr "Összeg"
+
+msgctxt "duty"
+msgid "Duty charges for identification number"
+msgstr "Azonosító számhoz kapcsolódó vám díjak"
+
+msgctxt "import VAT"
+msgid "VAT charges for identification number"
+msgstr "Azonosító számhoz kapcsolódó ÁFA díjak"
+
+msgctxt "total of the public charges"
+msgid "Total public charges"
+msgstr "Közterhek összesen"
+
+msgctxt "total of the invoice itself"
+msgid "Other charges payable by this invoice"
+msgstr "Fizetendő egyéb díjak számla alapján"
+
+msgctxt "total payable"
+msgid "Total payable"
+msgstr "Fizetendő összesen"
+
+msgctxt "remarks"
+msgid "Remarks"
+msgstr "Megjegyzés"
+
+msgctxt "payment method"
+msgid "Payment terms:"
+msgstr "Fizetési feltétel:"
+
+msgctxt "amount payable"
+msgid "Amount payable:"
+msgstr "Fizetendő összeg:"
+
+msgctxt "words about the state of the document"
+msgid "cancelled"
+msgstr ""
+"törölve\n"
+"törölt\n"
+"sztornó\n"
+"sztornózva\n"
+"sztornózott\n"
+"stornó\n"
+"stornózva\n"
+"érvénytelen\n"
+"érvénytelenítve"
+
+msgctxt "words about the state of the document"
+msgid "paid"
+msgstr ""
+"másolat\n"
+"fizetve\n"
+"kifizetve\n"
+"fizetetlen\n"
+"kifizetetlen"
