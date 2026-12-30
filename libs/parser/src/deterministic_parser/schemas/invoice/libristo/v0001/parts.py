@@ -3,19 +3,19 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 from deterministic_parser.schemas.invoice.libristo.v0001.closing import find_closing
+from deterministic_parser.schemas.invoice.libristo.v0001.find_table import find_header, find_rows
+from deterministic_parser.schemas.invoice.libristo.v0001.find_top import find_top
 from deterministic_parser.schemas.invoice.libristo.v0001.frame import THANKS_TOP, find_thanks
 from deterministic_parser.schemas.invoice.libristo.v0001.packing import find_packing
-from deterministic_parser.schemas.invoice.libristo.v0001.table import find_header, find_rows
-from deterministic_parser.schemas.invoice.libristo.v0001.top import find_top
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
 
     from deterministic_parser.schema import Text
     from deterministic_parser.schemas.invoice.libristo.v0001.closing import Closing
+    from deterministic_parser.schemas.invoice.libristo.v0001.find_table import Header, Rows
+    from deterministic_parser.schemas.invoice.libristo.v0001.find_top import Top
     from deterministic_parser.schemas.invoice.libristo.v0001.packing import Packing
-    from deterministic_parser.schemas.invoice.libristo.v0001.table import Header, Rows
-    from deterministic_parser.schemas.invoice.libristo.v0001.top import Top
 
     type Region = tuple[Text, Header | None]
 

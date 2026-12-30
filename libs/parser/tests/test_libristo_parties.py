@@ -65,6 +65,22 @@ def test_text_below_the_country(sale: MadeSale, name: str) -> None:
     assert list_leftovers(vary(sale, **{name: lines})) == ["7"]
 
 
+@pytest.mark.parametrize("form", ["KG", "AG", "SE"])
+@pytest.mark.parametrize("name", ["seller", "buyer", "delivery"])
+@BOTH
+def test_legal_form_on_its_own_line(sale: MadeSale, name: str, form: str) -> None:
+    label, *address = getattr(sale, name)
+    start = ("Lantern Trading GmbH & Co.", form)
+    lines = (*start, *address)
+    company = vary(sale, recipient=(f"/ {start[0]}",))
+    whole = {name: (label, *lines)}
+    more = {name: (label, *start, "YY", "7")}
+    fields = read_fields(vary(company, **whole))
+
+    assert fields[name].splitlines() == list(lines)
+    assert "7" in list_leftovers(vary(company, **more))
+
+
 @pytest.mark.parametrize("name", ["seller", "buyer", "delivery"])
 def test_address_without_a_country(name: str) -> None:
     lines = getattr(PLAIN, name)[:-1]
@@ -124,6 +140,13 @@ def test_no_packing_code() -> None:
 @pytest.mark.parametrize("carrier", ["BOAT-3 / 4100 482", "BOAT-3 / 4100481 7", "BOAT-3"])
 def test_other_order_number_at_the_carrier(carrier: str) -> None:
     assert carrier in list_leftovers(vary(carrier=carrier))
+
+
+@BOTH
+def test_state_in_a_long_note(sale: MadeSale) -> None:
+    note = "This invoice has been cancelled by the shop on the day before"
+
+    assert list_warnings(vary(sale, note=(note,))) == ["unknown_message"]
 
 
 @pytest.mark.parametrize("text", ["CANCELLED", "This invoice is void."])

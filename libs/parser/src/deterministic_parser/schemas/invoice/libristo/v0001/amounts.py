@@ -16,8 +16,8 @@ if TYPE_CHECKING:
     from deterministic_parser.schema import Text
     from deterministic_parser.schemas.invoice.libristo.v0001.claims import Claims
     from deterministic_parser.schemas.invoice.libristo.v0001.closing import Closing, Pair
+    from deterministic_parser.schemas.invoice.libristo.v0001.find_table import Row, Rows
     from deterministic_parser.schemas.invoice.libristo.v0001.last_rows import LastRow, SortedRows
-    from deterministic_parser.schemas.invoice.libristo.v0001.table import Row, Rows
     from deterministic_parser.schemas.invoice.libristo.v0001.values import Money
 
 

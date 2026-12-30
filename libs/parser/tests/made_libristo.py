@@ -118,6 +118,8 @@ class MadeSale:
     exchange_rate: str = "0.002431 \N{EURO SIGN} / 1 Ft"
     thanks: str = "Thank you!"
     contact: str = "lamp@example.org | +00 555 0481 | www.example.org"
+    # From one line of the note to the next.
+    note_step: float = 9
     # From the usual place of the parties to that of an order.
     raised: float = 0
     # Text at any place.
@@ -276,7 +278,7 @@ def _write_summary(pages: _Pages) -> None:
     pages.write(47.8, top - TO_TOTAL, sale.summary, LARGE)
     _write_vat(pages, sale.summary_header, top - 5.1, SMALL)
     _write_vat(pages, sale.rate, top + 11.5, USUAL)
-    pages.write_lines(LEFT, top + 34.15, sale.note, 9)
+    pages.write_lines(LEFT, top + 34.15, sale.note, sale.note_step)
     _write_totals(pages, top)
 
 

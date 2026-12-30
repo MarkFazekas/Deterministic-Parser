@@ -129,6 +129,14 @@ def test_other_currency_is_left(name: str, amount: str) -> None:
     assert list_leftovers(put(PLAIN, name, 1, amount)) == [label, amount]
 
 
+@pytest.mark.parametrize("step", [8.25, 9.5])
+@BOTH
+def test_distances_between_the_lines_of_the_note(sale: MadeSale, step: float) -> None:
+    fields = read_fields(vary(sale, note_step=step))
+
+    assert fields["tax_note"].splitlines() == list(sale.note)
+
+
 def test_unpaid_rest() -> None:
     paid = put(PLAIN, "paid", 1, "-10 000,00 Ft")
     sale = put(paid, "due", 1, "8 000,00 Ft")

@@ -26,9 +26,6 @@ EXCHANGE_RATE = re.compile(f"(?P<rate>[0-9]+[.][0-9]{{6}}) (?P<to>{SYMBOL}) / 1 
 DATE = "(?P<year>[0-9]{4})[.](?P<month>[0-9]{2})[.](?P<day>[0-9]{2})"
 ANY_DATE = r"[0-9]{1,4}([./-])[0-9]{1,2}\1[0-9]{1,4}[.]?"
 CODE = "(?=.*[0-9])[0-9A-Z]+(?:-[0-9A-Z]+)*"
-# The digits of a book number, of which the last one proves the others.
-BOOK_LENGTH = 13
-TEN = 10
 
 
 class Money(NamedTuple):
@@ -90,16 +87,6 @@ def parse_code(text: str) -> str | None:
     """Understands the number of a document, a company or an order: one word with a digit, which is no date."""
     is_date = re.fullmatch(ANY_DATE, text) is not None
     return text if re.fullmatch(CODE, text) and not is_date else None
-
-
-def is_book_number(code: str) -> bool:
-    """Tells whether the last of 13 digits is the check digit of the others (ISBN-13)."""
-    if len(code) != BOOK_LENGTH or not code.isdecimal():
-        return False
-    digits = [int(digit) for digit in code]
-    usual = sum(digits[::2])
-    weighed = 3 * sum(digits[1::2])
-    return (usual + weighed) % TEN == 0
 
 
 def _to_decimal(number: str) -> Decimal:

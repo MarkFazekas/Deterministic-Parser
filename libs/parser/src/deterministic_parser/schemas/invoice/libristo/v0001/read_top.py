@@ -24,8 +24,8 @@ if TYPE_CHECKING:
 
     from deterministic_parser.schema import Label, Text
     from deterministic_parser.schemas.invoice.libristo.v0001.claims import Claims, Labelled
+    from deterministic_parser.schemas.invoice.libristo.v0001.find_top import Top
     from deterministic_parser.schemas.invoice.libristo.v0001.parties import Buyer, Party
-    from deterministic_parser.schemas.invoice.libristo.v0001.top import Top
 
     type Kind = Literal["invoice", "order"]
 
@@ -48,7 +48,7 @@ FIELDS = (
 )
 
 
-def read_head(claims: Claims, top: Top) -> Kind | None:
+def read_top(claims: Claims, top: Top) -> Kind | None:
     """Reads everything above the packing line, and returns the kind if the title is a known one."""
     kind = _read_title(claims, top.title)
     _read_number(claims, top.number, kind)

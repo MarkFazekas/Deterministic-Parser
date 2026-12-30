@@ -3,14 +3,14 @@
 from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.invoice.libristo.v0001.find_table import ITEM_OFFSETS, SAME_OFFSET
 from deterministic_parser.schemas.invoice.libristo.v0001.labels import DISCOUNT, ROUNDING, SHIPPING
-from deterministic_parser.schemas.invoice.libristo.v0001.table import ITEM_OFFSETS, SAME_OFFSET
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
     from deterministic_parser.schema import Label, Text
-    from deterministic_parser.schemas.invoice.libristo.v0001.table import Row
+    from deterministic_parser.schemas.invoice.libristo.v0001.find_table import Row
 
     type PrintedRows = Sequence[Row]
 

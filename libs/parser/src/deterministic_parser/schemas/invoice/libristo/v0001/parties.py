@@ -136,13 +136,16 @@ def _take(lines: Lines, above: Text, left: float) -> Lines:
 
 
 def _take_address(lines: Lines, above: Text, left: float) -> Lines:
-    """Takes the lines of a name and an address, whose last one is a country. What follows it is something else."""
-    taken: list[Text] = []
-    for line in _take(lines, above, left):
-        if len(taken) > 1 and is_country(taken[-1]):
-            break
-        taken.append(line)
-    return taken
+    """Takes the lines of a name and an address, whose last one is a country. What follows it is something else.
+
+    A line above the country can have two capitals too, such as the "KG" of a company with a long name.
+    """
+    taken = _take(lines, above, left)
+    countries = list(filter(is_country, taken[1:]))
+    if not countries:
+        return taken
+    end = countries[-1].top
+    return [line for line in taken if line.top <= end]
 
 
 def is_country(line: Text) -> bool:

@@ -28,7 +28,7 @@ RATE_LEFT = 49.25
 RIGHTS = (137.55, 179.65, 240.75)
 # Between the note and the labels of the totals.
 NOTE_RIGHT = 270
-NEXT_NOTE = (8.4, 9.6)
+NEXT_NOTE = (8.1, 9.6)
 
 # From the top of the total.
 TO_TITLE = -35.1

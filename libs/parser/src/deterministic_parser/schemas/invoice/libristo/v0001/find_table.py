@@ -226,10 +226,19 @@ def _split_code(row: Row) -> Row | None:
     if not is_text(end, CONTACT) or not is_text(start):
         return None
     code = last.search(r"\S+$")
-    if code is None or parse_code(code.text) is None:
+    if code is None or len(last.cells) > 1:
         return None
-    # The last line can hold nothing but the code.
-    names = [*others, last.leave_out(code)]
-    printed = [name for name in names if name]
-    is_whole = len(last.cells) == 1
-    return row._replace(names=printed, code=code) if printed and is_whole else None
+    return _take_code(row, code) if parse_code(code.text) else None
+
+
+def _take_code(row: Row, code: Text) -> Row | None:
+    """Takes a code from the last line, which can hold nothing else. Then it must be whole.
+
+    A line can break behind a hyphen, so such a code can have started in the line above.
+    """
+    *others, last = row.names
+    name = last.leave_out(code)
+    if name:
+        return row._replace(names=[*others, name], code=code)
+    is_whole = others and not others[-1].search("-$")
+    return row._replace(names=others, code=code) if is_whole else None

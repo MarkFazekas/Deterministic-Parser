@@ -99,10 +99,10 @@ class Claims:
         return True
 
     def read_note(self, name: str, lines: Sequence[Text]) -> None:
-        """Reads sentences that the program prints. A short one can be a stamp."""
+        """Reads a note, of which each line can say something about the state of the document."""
         if lines and read_free_text(self.document, name, lines, clear=CLEAR_LABELS):
             self.found[name] = lines[0].text
-            STATUS.warn_about_prose(self.document, lines)
+            STATUS.warn_about_sentences(self.document, lines)
 
     def derive(self, name: str, answer: Printed) -> None:
         """Stores what follows from another text."""

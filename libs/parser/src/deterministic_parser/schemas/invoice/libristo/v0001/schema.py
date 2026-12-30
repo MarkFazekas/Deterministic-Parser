@@ -18,13 +18,13 @@ from deterministic_parser.schemas.invoice.libristo.v0001.advertisement import re
 from deterministic_parser.schemas.invoice.libristo.v0001.claims import Claims
 from deterministic_parser.schemas.invoice.libristo.v0001.foot import read_feet
 from deterministic_parser.schemas.invoice.libristo.v0001.frame import find_thanks
-from deterministic_parser.schemas.invoice.libristo.v0001.head import read_head
 from deterministic_parser.schemas.invoice.libristo.v0001.labels import LABELS
 from deterministic_parser.schemas.invoice.libristo.v0001.missing import warn_about_missing
 from deterministic_parser.schemas.invoice.libristo.v0001.model import LibristoData
 from deterministic_parser.schemas.invoice.libristo.v0001.packing import read_packing
 from deterministic_parser.schemas.invoice.libristo.v0001.parts import find_parts
-from deterministic_parser.schemas.invoice.libristo.v0001.tables import read_tables
+from deterministic_parser.schemas.invoice.libristo.v0001.read_table import read_table
+from deterministic_parser.schemas.invoice.libristo.v0001.read_top import read_top
 
 if TYPE_CHECKING:
     from deterministic_parser.schema import Document
@@ -37,14 +37,14 @@ def read(document: Document) -> None:
         raise SchemaError(message)
     parts = find_parts(document.pages)
     claims = Claims(document, parts.list_labels())
-    kind = read_head(claims, parts.top)
+    kind = read_top(claims, parts.top)
     buyer = parts.top.buyer
     if buyer:
         read_advertisement(claims, document.pages[0], buyer.delivery_label, parts.end)
     if parts.packing:
         read_packing(claims, parts.packing)
     if parts.closing:
-        read_tables(claims, parts.rows, parts.closing)
+        read_table(claims, parts.rows, parts.closing)
         claims.read_note("tax_note", parts.closing.note)
     read_feet(claims, document.pages)
     warn_about_missing(claims, kind)
