@@ -16,14 +16,6 @@ export interface HostileDocument {
   readonly texts: ReadonlyMap<string, string>;
 }
 
-/** Text fields that refuse hostile text for a reason that the schema cannot say. */
-const otherFields: ReadonlySet<string> = new Set([
-  // Must be the name of the template.
-  'template',
-  // Must be a part of `helpNote`, which gets hostile text.
-  'helpLink',
-]);
-
 /** What must stay plain text in every field, the longest first. The number tells the fields apart. */
 const hostileTexts: readonly ((index: number) => string)[] = [
   (index) => `<script>a("b")</script><img src=x onerror='a()'>{{a}}{% if %}</style>&amp;~${String(index)}~`,
@@ -38,20 +30,50 @@ const hostileTexts: readonly ((index: number) => string)[] = [
 export function makeHostileDocument(original: unknown, schema: FieldSchema): HostileDocument {
   const texts = new Map<string, string>();
   const document = mapTexts(original, schema, (text, field, fieldSchema) => {
-    if (otherFields.has(field) || !takesFreeText(fieldSchema)) {
+    const hostileText = hostileTexts.map((make) => make(texts.size)).find((made) => accepts(fieldSchema, made));
+    // A document names its template, which is no text of the document.
+    if (field === 'template' || (hostileText === undefined && !takesWords(fieldSchema))) {
       return text;
     }
-    const { maxLength = Infinity } = fieldSchema;
-    const fitting = hostileTexts.map((make) => make(texts.size)).find(({ length }) => length <= maxLength);
-    if (fitting === undefined) {
-      throw new Error(`No hostile text is short enough for ${field}`);
+    if (hostileText === undefined) {
+      throw new Error(`The field ${field} takes words, but no hostile text`);
     }
-    texts.set(field, fitting);
-    // After the old text if possible, because another field may have to be a part of it.
-    const both = `${text} ${fitting}`;
-    return both.length <= maxLength ? both : fitting;
-  });
+    texts.set(field, hostileText);
+    // A template may print the old text in a way of its own, such as a number that stays on one line.
+    const both = `${text} ${hostileText}`;
+    return accepts(fieldSchema, both) ? both : hostileText;
+  }) as Record<string, unknown>;
+  // The help text must contain the words that it prints like a link.
+  if (typeof document['helpLink'] === 'string') {
+    document['helpNote'] = `${String(document['helpNote'])} ${document['helpLink']}`;
+  }
   return { document, texts };
+}
+
+/**
+ * Chooses documents that together have every field of all of them, those with the most texts first. A field of a list
+ * counts once.
+ */
+export function chooseDocuments(documents: readonly unknown[], schema: FieldSchema): unknown[] {
+  const listed = documents.map((document) => {
+    const fields = new Set<string>();
+    mapTexts(document, schema, (text, field) => {
+      fields.add(field.replaceAll(/\.\d+/g, '.*'));
+      return text;
+    });
+    return { document, fields };
+  });
+  const covered = new Set<string>();
+  return listed
+    .toSorted((left, right) => right.fields.size - left.fields.size)
+    .filter(({ fields }) => {
+      const countBefore = covered.size;
+      for (const field of fields) {
+        covered.add(field);
+      }
+      return covered.size > countBefore;
+    })
+    .map(({ document }) => document);
 }
 
 /** Names the fields whose hostile text is missing, or is anywhere in the HTML not exactly the text that was given. */
@@ -80,13 +102,24 @@ function escapeHtml(text: string): string {
     .replaceAll("'", '&#39;');
 }
 
-/** Whether a field is no choice, and has no pattern that hostile text cannot match, such as that of a date. */
-function takesFreeText({ enum: choices, pattern, allOf = [] }: FieldSchema): boolean {
-  const matches = pattern === undefined || hostileTexts.some((make) => new RegExp(pattern).test(make(0)));
-  return choices === undefined && matches && allOf.every((part) => takesFreeText(part));
+/** Whether a field takes ordinary words, unlike a choice, a number, a date or a barcode. */
+function takesWords(schema: FieldSchema): boolean {
+  return ['word', 'Two words'].some((text) => accepts(schema, text));
 }
 
-/** Changes each text of a document. Of a list, the first entry stands for all. */
+function accepts(
+  { enum: choices, pattern = '', allOf = [], maxLength = Infinity }: FieldSchema,
+  text: string,
+): boolean {
+  return (
+    choices === undefined &&
+    text.length <= maxLength &&
+    new RegExp(pattern).test(text) &&
+    allOf.every((part) => accepts(part, text))
+  );
+}
+
+/** Changes each text of a document. */
 function mapTexts(
   value: unknown,
   schema: FieldSchema | undefined,
@@ -103,7 +136,7 @@ function mapTexts(
     return value;
   }
   if (Array.isArray(value)) {
-    return value.slice(0, 1).map((entry) => mapTexts(entry, schema?.items, change, [...path, '0']));
+    return value.map((entry, index) => mapTexts(entry, schema?.items, change, [...path, String(index)]));
   }
   return Object.fromEntries(
     Object.entries(value).map(([key, entry]) => [

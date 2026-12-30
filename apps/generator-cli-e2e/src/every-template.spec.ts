@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 import { HtmlValidate } from 'html-validate/node';
 
 import { runCli } from './cli.ts';
-import { type FieldSchema, findChangedFields, makeHostileDocument } from './hostile-document.ts';
+import { chooseDocuments, type FieldSchema, findChangedFields, makeHostileDocument } from './hostile-document.ts';
 import { findSamples } from './samples.ts';
 
 function readInput(file: string): object {
@@ -27,20 +27,20 @@ const templates = runCli(['list']).trimEnd().split('\n');
 for (const template of templates) {
   test(`hostile text in any field of ${template} stays plain text`, ({}, testInfo) => {
     const inputs = findSamples()
-      .filter(({ name }) => name.startsWith(template))
+      .filter(({ name }) => name.startsWith(`${template}/`))
       .map(({ input }) => readInput(input));
-    const mostFields = Math.max(...inputs.map((input) => Object.keys(input).length));
-    const fullest = inputs.find((input) => Object.keys(input).length === mostFields);
-
-    const file = testInfo.outputPath('input.json');
     const schema = JSON.parse(runCli(['schema', template])) as FieldSchema;
-    const { document, texts } = makeHostileDocument(fullest, schema);
-    writeFileSync(file, JSON.stringify(document));
-    const html = runCli(['fill', file]);
+    const file = testInfo.outputPath('input.json');
 
-    expect(texts.size).toBeGreaterThan(0);
-    expect(findChangedFields(html, texts)).toEqual([]);
-    expect(html).not.toMatch(/<script|<img src=x/);
+    for (const input of chooseDocuments(inputs, schema)) {
+      const { document, texts } = makeHostileDocument(input, schema);
+      writeFileSync(file, JSON.stringify(document));
+      const html = runCli(['fill', file]);
+
+      expect(texts.size).toBeGreaterThan(0);
+      expect(findChangedFields(html, texts)).toEqual([]);
+      expect(html).not.toMatch(/<script|<img src=x/);
+    }
   });
 
   test(`${template} describes every field`, () => {
