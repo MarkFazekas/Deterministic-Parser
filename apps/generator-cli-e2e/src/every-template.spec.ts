@@ -1,19 +1,11 @@
-import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 import { expect, test } from '@playwright/test';
 import { HtmlValidate } from 'html-validate/node';
 
-import { builtProgram, runCli } from './cli.ts';
-import { makeHostileDocument } from './hostile-document.ts';
+import { runCli } from './cli.ts';
+import { chooseDocuments, type FieldSchema, findChangedFields, makeHostileDocument } from './hostile-document.ts';
 import { findSamples } from './samples.ts';
-
-/** Names the fields that the CLI refuses in a file. */
-function findRefusedFields(file: string): string[] {
-  const { stdout } = spawnSync(process.execPath, [builtProgram, 'validate', file, '--json'], { encoding: 'utf8' });
-  const { problems } = JSON.parse(stdout) as { problems: { path: (string | number)[] }[] };
-  return problems.map(({ path }) => path.join('.'));
-}
 
 function readInput(file: string): object {
   return JSON.parse(readFileSync(file, 'utf8')) as object;
@@ -35,27 +27,20 @@ const templates = runCli(['list']).trimEnd().split('\n');
 for (const template of templates) {
   test(`hostile text in any field of ${template} stays plain text`, ({}, testInfo) => {
     const inputs = findSamples()
-      .filter(({ name }) => name.startsWith(template))
+      .filter(({ name }) => name.startsWith(`${template}/`))
       .map(({ input }) => readInput(input));
-    const mostFields = Math.max(...inputs.map((input) => Object.keys(input).length));
-    const fullest = inputs.find((input) => Object.keys(input).length === mostFields);
-
+    const schema = JSON.parse(runCli(['schema', template])) as FieldSchema;
     const file = testInfo.outputPath('input.json');
-    const { texts } = makeHostileDocument(fullest, (document) => {
-      writeFileSync(file, JSON.stringify(document));
-      return findRefusedFields(file);
-    });
-    // The last document that was checked is the one without a problem.
-    const html = runCli(['fill', file]);
 
-    const findFields = (isWrong: (text: string) => boolean): string[] =>
-      [...texts].filter(([, text]) => isWrong(text)).map(([field]) => field);
-    expect(texts.size).toBeGreaterThan(0);
-    expect(findFields((text) => html.includes(text))).toEqual([]);
-    expect(html).not.toMatch(/<script|<img src=x/);
-    const isPlain = (text: string): boolean =>
-      html.includes(text.slice(text.indexOf('{{')).replace('</style>', '&lt;/style&gt;'));
-    expect(findFields((text) => !isPlain(text))).toEqual([]);
+    for (const input of chooseDocuments(inputs, schema)) {
+      const { document, texts } = makeHostileDocument(input, schema);
+      writeFileSync(file, JSON.stringify(document));
+      const html = runCli(['fill', file]);
+
+      expect(texts.size).toBeGreaterThan(0);
+      expect(findChangedFields(html, texts)).toEqual([]);
+      expect(html).not.toMatch(/<script|<img src=x/);
+    }
   });
 
   test(`${template} describes every field`, () => {
