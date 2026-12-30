@@ -1,0 +1,2 @@
+# Its font, with the text of the licence
+file 31cd1325f9bf1ade8875fe7b6848a688fc2676bb3355f46b4dc3790589e3cf69 The underscore of Cousine 1.241, SIL Open Font License

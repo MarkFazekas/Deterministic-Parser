@@ -1,0 +1,152 @@
+<h1 class="title">Postal Services invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="document-heading">
+    <h2 id="document-heading" class="heading">Document</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          important="documents"
+          [label]="labels.invoiceNumber"
+          [field]="form.invoiceNumber"
+        /><gen-input-field
+          important="documents"
+          kind="date"
+          [label]="labels.issueDate"
+          [field]="form.issueDate"
+          [hint]="describe(form.issueDate().value())"
+        /><gen-input-field
+          kind="date"
+          [label]="labels.supplyDate"
+          [field]="form.supplyDate"
+          [hint]="describe(form.supplyDate().value())"
+        /><gen-input-field
+          important="documents"
+          kind="date"
+          [label]="labels.dueDate"
+          [field]="form.dueDate"
+          [hint]="describe(form.dueDate().value())"
+        /><gen-input-field [label]="labels.paymentMethod" [field]="form.paymentMethod" />
+      </div>
+      <div class="column">
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" /><gen-input-field
+          [label]="labels.orderNumber"
+          [field]="form.orderNumber"
+        /><gen-input-field
+          hint="Also prints in the row of every post office"
+          [label]="labels.agreementNumber"
+          [field]="form.agreementNumber"
+        /><gen-input-field
+          hint="A short code of the seller for the kind of invoice"
+          [label]="labels.identifier"
+          [field]="form.identifier"
+        /><gen-input-field [label]="labels.contractNumber" [field]="form.contractNumber" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">Seller</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="documents" [label]="labels.sellerName" [field]="form.sellerName" /><gen-input-field
+          kind="lines"
+          [label]="labels.sellerAddress"
+          [field]="form.sellerAddress"
+        /><gen-input-field [label]="labels.sellerTaxNumber" [field]="form.sellerTaxNumber" /><gen-input-field
+          [label]="labels.sellerGroupTaxNumber"
+          [field]="form.sellerGroupTaxNumber"
+        /><gen-input-field [label]="labels.sellerEuTaxNumber" [field]="form.sellerEuTaxNumber" />
+      </div>
+      <div class="column">
+        <gen-input-field [label]="labels.sellerAccount" [field]="form.sellerAccount" /><gen-input-field
+          [label]="labels.sellerSwift"
+          [field]="form.sellerSwift"
+        /><gen-input-field [label]="labels.sellerIban" [field]="form.sellerIban" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="buyer-heading">
+    <h2 id="buyer-heading" class="heading">Buyer</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="documents" [label]="labels.buyerName" [field]="form.buyerName" /><gen-input-field
+          kind="lines"
+          [label]="labels.buyerAddress"
+          [field]="form.buyerAddress"
+        /><gen-input-field [label]="labels.buyerCode" [field]="form.buyerCode" /><gen-input-field
+          [label]="labels.buyerTaxNumber"
+          [field]="form.buyerTaxNumber"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="The name and address of the buyer if it is empty"
+          kind="lines"
+          [label]="labels.mailingAddress"
+          [field]="form.mailingAddress"
+        /><gen-input-field
+          hint="The name and address of the buyer if it is empty"
+          kind="lines"
+          [label]="labels.siteAddress"
+          [field]="form.siteAddress"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <gen-items-list [items]="form.items" [currency]="form.currency().value()" />
+  </section>
+
+  <section class="section" aria-labelledby="offices-heading">
+    <h2 id="offices-heading" class="heading">Post offices</h2>
+    <p class="explanation">
+      They print on a page of their own, with their values and days. Nothing compares them with the items.
+    </p>
+    <gen-offices-list [offices]="form.offices" [currency]="form.currency().value()" />
+  </section>
+
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">Totals</h2>
+    <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    <p class="explanation rounding">
+      The net amount of each item is rounded, in forints to whole ones. The VAT is calculated from the sum of each rate
+      and rounded. If that differs from the sum of the items, the item with the highest net amount takes the difference.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="notes-heading">
+    <h2 id="notes-heading" class="heading">Texts of the seller</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="Prints on the page after the totals"
+          kind="lines"
+          [label]="labels.paymentNote"
+          [field]="form.paymentNote"
+        /><gen-input-field
+          hint="Prints below it. The invoice number in it prints in bold"
+          kind="lines"
+          [label]="labels.referenceNote"
+          [field]="form.referenceNote"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="Prints at the bottom of every page, in at most 3 lines"
+          kind="lines"
+          [label]="labels.footer"
+          [field]="form.footer"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="documents" [form]="form" [missing]="missing()" />
+  </section>
+</form>

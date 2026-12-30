@@ -1,0 +1,39 @@
+<ol class="offices">
+  @for (office of offices(); track office) {
+  <li>
+    <div class="office" role="group" [attr.aria-label]="`Post office ${$index + 1}`">
+      <h3 class="heading">Post office {{ $index + 1 }}</h3>
+      <div class="fields">
+        <gen-input-field class="wide" [label]="labels['offices[].name']" [field]="office.name" />
+        <gen-input-field kind="date" [label]="labels['offices[].periodStart']" [field]="office.periodStart" />
+        <gen-input-field kind="date" [label]="labels['offices[].periodEnd']" [field]="office.periodEnd" />
+        <gen-input-field
+          hint="Not calculated. The net value is the sum of the days"
+          kind="number"
+          [label]="labels['offices[].grossAmount']"
+          [field]="office.grossAmount"
+          [unit]="currency()"
+        />
+        <gen-input-field
+          hint="Like the gross value if it is empty"
+          kind="number"
+          [label]="labels['offices[].reducedGrossAmount']"
+          [field]="office.reducedGrossAmount"
+          [unit]="currency()"
+        />
+      </div>
+      <gen-days-list [days]="office.days" [office]="$index + 1" [currency]="currency()" />
+      <button
+        matButton
+        class="remove"
+        type="button"
+        [attr.aria-label]="`Remove post office ${$index + 1}`"
+        (click)="remove($index, lastButton)"
+      >
+        Remove post office
+      </button>
+    </div>
+  </li>
+  }
+</ol>
+<button #lastButton="matButton" matButton="tonal" type="button" (click)="add()">Add post office</button>
