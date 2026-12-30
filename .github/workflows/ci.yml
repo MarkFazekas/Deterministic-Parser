@@ -47,7 +47,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
-      typescript: ${{ steps.scope.outputs.typescript }}
       typescript-parts: ${{ steps.scope.outputs.typescript-parts }}
       python: ${{ steps.scope.outputs.python }}
       skip: ${{ steps.scope.outputs.skip }}
@@ -70,13 +69,15 @@ jobs:
           BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
         run: node tools/src/print-ci-scope.ts $BASE | tee -a "$GITHUB_OUTPUT"
 
+  # Each part checks its share of the projects. `ci-scope.ts` makes more parts when there are more projects.
   typescript:
+    name: typescript (${{ matrix.part }})
     needs: scope
     if: ${{ !contains(fromJSON(needs.scope.outputs.skip), 'typescript') }}
     strategy:
       fail-fast: false
       matrix:
-        targets: ${{ fromJSON(needs.scope.outputs.typescript-parts) }}
+        include: ${{ fromJSON(needs.scope.outputs.typescript-parts) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -90,11 +91,10 @@ jobs:
         with:
           version: 0.14.0
       - env:
-          PROJECTS: ${{ needs.scope.outputs.typescript }}
-          TARGETS: ${{ matrix.targets }}
-        run: npx nx run-many -t $TARGETS --projects="$PROJECTS"
+          PROJECTS: ${{ matrix.projects }}
+        run: npx nx run-many -t lint typecheck test build --projects="$PROJECTS"
       - name: Run the built CLI
-        if: contains(matrix.targets, 'build') && contains(format(',{0},', needs.scope.outputs.typescript), ',generator-cli,')
+        if: contains(format(',{0},', matrix.projects), ',generator-cli,')
         run: |
           npm run -s cli -- list
           echo '{ "template": "invoice/wise-web/0001", "currency": "USD" }' > "$RUNNER_TEMP/invoice.json"

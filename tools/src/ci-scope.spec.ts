@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { decideScope, findUnownedFiles, readScope, type Run } from './ci-scope.ts';
+import { decideScope, divideProjects, findUnownedFiles, readScope, type Run } from './ci-scope.ts';
 
 describe('findUnownedFiles', () => {
   it('leaves out the files of projects and those that only the repository checks read', () => {
@@ -44,6 +44,45 @@ describe('decideScope', () => {
   });
 });
 
+/** The projects of some templates, and one more. */
+function nameProjects(templates: number): string[] {
+  const names = Array.from({ length: templates }, (_, index) => `shop-${String(index)}`);
+  return [...names.flatMap((name) => [`${name}-model`, `${name}-page`]), 'tools'];
+}
+
+describe('divideProjects', () => {
+  it.each([
+    [0, 1],
+    [9, 1],
+    [10, 2],
+    [36, 4],
+    [45, 5],
+    [72, 8],
+  ])('puts every project of %i templates in exactly one of %i parts', (templates, count) => {
+    const projects = nameProjects(templates);
+    const parts = divideProjects(projects);
+
+    expect(parts.map(({ part }) => part)).toStrictEqual(
+      Array.from({ length: count }, (_, index) => `${String(index + 1)}/${String(count)}`),
+    );
+
+    const dividedProjects = parts.flatMap((part) => part.projects.split(','));
+
+    expect(dividedProjects).toHaveLength(projects.length);
+    expect(new Set(dividedProjects)).toStrictEqual(new Set(projects));
+  });
+
+  it('gives every part its share of the pages', () => {
+    const pages = divideProjects(nameProjects(45)).map(({ projects }) => projects.match(/-page/g)?.length);
+
+    expect(pages).toStrictEqual([9, 9, 9, 9, 9]);
+  });
+
+  it('keeps one empty part when there is no project', () => {
+    expect(divideProjects([])).toStrictEqual([{ part: '1/1', projects: '' }]);
+  });
+});
+
 const register = 'libs/generator/core/src/lib/templates.ts';
 const templateFile = 'libs/generator/templates/invoice/shop/0001/model/src/index.ts';
 const otherTemplateFile = 'libs/generator/templates/invoice/other/0001/model/src/index.ts';
@@ -65,9 +104,13 @@ function answer(...changedFiles: string[]): Run {
 
 describe('readScope', () => {
   it('takes the affected projects when every changed file is known', () => {
-    const { typescript, python } = readScope('base', ['libs/a'], answer('libs/a/index.ts', 'known.lock'));
+    const scope = readScope('base', ['libs/a'], answer('libs/a/index.ts', 'known.lock'));
 
-    expect({ typescript, python }).toStrictEqual({ typescript: ['a'], python: [] });
+    expect(scope).toMatchObject({
+      typescript: ['a'],
+      typescriptParts: [{ part: '1/1', projects: 'a' }],
+      python: [],
+    });
   });
 
   it.each([
