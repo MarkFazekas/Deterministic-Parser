@@ -1,0 +1,454 @@
+{
+  "comment": "The words are so long that almost every value goes on on the next line. No real document has that, and a stray text below a value would look the same, so these values, the table and all below it are left over.",
+  "status": "incomplete",
+  "is_partial": true,
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "innvoice",
+    "version": "0001"
+  },
+  "data": {
+    "title": "ELECTRONIC\nINVOICE",
+    "kind": "invoice",
+    "issue_date": "2027-05-18",
+    "supply_date": "2027-05-06",
+    "due_date": "2027-06-15"
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "opKiteWorkshopKiteWorkshopKiteWorkshop"
+    },
+    {
+      "name": "page_numbers",
+      "text": "1/2\n2/2"
+    }
+  ],
+  "leftovers": [
+    {
+      "text": "2027/00140014",
+      "page": 1
+    },
+    {
+      "text": "0014001400140",
+      "page": 1
+    },
+    {
+      "text": "0140014",
+      "page": 1
+    },
+    {
+      "text": "KiteWorkshopKiteWorkshopKiteWorks",
+      "page": 1
+    },
+    {
+      "text": "KiteWorkshopKiteWorkshopKiteWorks",
+      "page": 1
+    },
+    {
+      "text": "hopKiteWorkshopKiteWorkshop",
+      "page": 1
+    },
+    {
+      "text": "hopKiteWorkshopKiteWorkshop",
+      "page": 1
+    },
+    {
+      "text": "KiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteW",
+      "page": 1
+    },
+    {
+      "text": "KiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteW",
+      "page": 1
+    },
+    {
+      "text": "orkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorksh",
+      "page": 1
+    },
+    {
+      "text": "orkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorksh",
+      "page": 1
+    },
+    {
+      "text": "op",
+      "page": 1
+    },
+    {
+      "text": "op",
+      "page": 1
+    },
+    {
+      "text": "Tax number: 00000014-",
+      "page": 1
+    },
+    {
+      "text": "Tax number: 00000200-",
+      "page": 1
+    },
+    {
+      "text": "00000000000000000000000000000000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "00000000000000000000000000000000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "00000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "00000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "EU tax number:",
+      "page": 1
+    },
+    {
+      "text": "XX000000000000000000000000000000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "0000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "Bank account number: XX00",
+      "page": 1
+    },
+    {
+      "text": "00000000000000000000000000000000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "000000000000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "KiteWorkshopKiteWorkshopK",
+      "page": 1
+    },
+    {
+      "text": "iteWorkshopKiteWorkshop",
+      "page": 1
+    },
+    {
+      "text": "Description",
+      "page": 1
+    },
+    {
+      "text": "Quantity",
+      "page": 1
+    },
+    {
+      "text": "Unit",
+      "page": 1
+    },
+    {
+      "text": "Unit price",
+      "page": 1
+    },
+    {
+      "text": "Net",
+      "page": 1
+    },
+    {
+      "text": "VAT",
+      "page": 1
+    },
+    {
+      "text": "VAT",
+      "page": 1
+    },
+    {
+      "text": "Gross",
+      "page": 1
+    },
+    {
+      "text": "value",
+      "page": 1
+    },
+    {
+      "text": "value",
+      "page": 1
+    },
+    {
+      "text": "value",
+      "page": 1
+    },
+    {
+      "text": "KiteWorkshopKiteWorkshopKiteWork",
+      "page": 1
+    },
+    {
+      "text": "654 KiteWorksho",
+      "page": 1
+    },
+    {
+      "text": "876 543 573 541 209 20,654321 % 118 461 042",
+      "page": 1
+    },
+    {
+      "text": "692 002",
+      "page": 1
+    },
+    {
+      "text": "shopKiteWorkshopKiteWorkshopKite",
+      "page": 1
+    },
+    {
+      "text": "321,654321 pKiteWorksh 219,654321",
+      "page": 1
+    },
+    {
+      "text": "568 071",
+      "page": 1
+    },
+    {
+      "text": "491 472",
+      "page": 1
+    },
+    {
+      "text": "252 059",
+      "page": 1
+    },
+    {
+      "text": "WorkshopKiteWorkshopKiteWorkshop",
+      "page": 1
+    },
+    {
+      "text": "op",
+      "page": 1
+    },
+    {
+      "text": "543",
+      "page": 1
+    },
+    {
+      "text": "KiteWorkshop",
+      "page": 1
+    },
+    {
+      "text": "KiteWorkshopKiteWorkshopKiteWork",
+      "page": 1
+    },
+    {
+      "text": "shopKiteWorkshopKiteWorkshopKite",
+      "page": 1
+    },
+    {
+      "text": "WorkshopKiteWorkshopKiteWorkshop",
+      "page": 1
+    },
+    {
+      "text": "KiteWorkshop",
+      "page": 1
+    },
+    {
+      "text": "Reel",
+      "page": 1
+    },
+    {
+      "text": "1",
+      "page": 1
+    },
+    {
+      "text": "pc 1 234 567,00",
+      "page": 1
+    },
+    {
+      "text": "1 234 567",
+      "page": 1
+    },
+    {
+      "text": "0% -",
+      "page": 1
+    },
+    {
+      "text": "0 1 234 567",
+      "page": 1
+    },
+    {
+      "text": "KiteWorksho",
+      "page": 1
+    },
+    {
+      "text": "pKiteWorksh",
+      "page": 1
+    },
+    {
+      "text": "op",
+      "page": 1
+    },
+    {
+      "text": "KiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorksh",
+      "page": 1
+    },
+    {
+      "text": "2027/0014001400140",
+      "page": 1
+    },
+    {
+      "text": "014001400140014",
+      "page": 1
+    },
+    {
+      "text": "VAT",
+      "page": 2
+    },
+    {
+      "text": "Net value",
+      "page": 2
+    },
+    {
+      "text": "VAT value",
+      "page": 2
+    },
+    {
+      "text": "Gross value",
+      "page": 2
+    },
+    {
+      "text": "20,654321 %",
+      "page": 2
+    },
+    {
+      "text": "573 541 209 568 071",
+      "page": 2
+    },
+    {
+      "text": "118 461 042 491 472 692 002 252 059 543",
+      "page": 2
+    },
+    {
+      "text": "Ft",
+      "page": 2
+    },
+    {
+      "text": "Ft",
+      "page": 2
+    },
+    {
+      "text": "Ft",
+      "page": 2
+    },
+    {
+      "text": "0% -",
+      "page": 2
+    },
+    {
+      "text": "1 234 567 Ft",
+      "page": 2
+    },
+    {
+      "text": "0 Ft",
+      "page": 2
+    },
+    {
+      "text": "1 234 567 Ft",
+      "page": 2
+    },
+    {
+      "text": "KiteWorkshopKiteW",
+      "page": 2
+    },
+    {
+      "text": "orkshop",
+      "page": 2
+    },
+    {
+      "text": "Total",
+      "page": 2
+    },
+    {
+      "text": "573 541 210 802",
+      "page": 2
+    },
+    {
+      "text": "118 461 042 491",
+      "page": 2
+    },
+    {
+      "text": "692 002 253 294",
+      "page": 2
+    },
+    {
+      "text": "638 Ft",
+      "page": 2
+    },
+    {
+      "text": "472 Ft",
+      "page": 2
+    },
+    {
+      "text": "110 Ft",
+      "page": 2
+    },
+    {
+      "text": "Payable",
+      "page": 2
+    },
+    {
+      "text": "692 002 253 294 110 Ft",
+      "page": 2
+    },
+    {
+      "text": "six hundred ninety-two trillion two billion two hundred fifty-three million two hundred ninety-four thousand one hundred",
+      "page": 2
+    },
+    {
+      "text": "ten",
+      "page": 2
+    },
+    {
+      "text": "0% - KiteWorkshopKiteWorkshop:",
+      "page": 2
+    },
+    {
+      "text": "KiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKite",
+      "page": 2
+    },
+    {
+      "text": "WorkshopKiteWorkshop",
+      "page": 2
+    },
+    {
+      "text": "Issued on the basis of proforma",
+      "page": 2
+    },
+    {
+      "text": "63006300630063006300630063006300630063006300630063006300630063006300630063006300630063006300630063006300630063006300630",
+      "page": 2
+    },
+    {
+      "text": "06300630063006300630063006300630063006300.",
+      "page": 2
+    },
+    {
+      "text": "KiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKite",
+      "page": 2
+    },
+    {
+      "text": "WorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshop",
+      "page": 2
+    },
+    {
+      "text": "PAID!",
+      "page": 2
+    },
+    {
+      "text": "KiteWorkshopKiteWorkshopKiteWorkshopKiteWorkshopKiteWorksh",
+      "page": 2
+    },
+    {
+      "text": "2027/0014001400140",
+      "page": 2
+    },
+    {
+      "text": "014001400140014",
+      "page": 2
+    }
+  ],
+  "failure": "The data does not fit the output model: total: Field required; currency_symbol: Field required; net_total: Field required; vat_total: Field required; gross_total: Field required"
+}

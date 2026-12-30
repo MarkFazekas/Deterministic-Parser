@@ -1,0 +1,359 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "innvoice",
+    "version": "0001"
+  },
+  "data": {
+    "title": "ELECTRONIC\nINVOICE",
+    "kind": "invoice",
+    "invoice_number": "2027/000902",
+    "seller_name": "High Wind Kite Loft Ltd.",
+    "seller_address": "Sample City\n14 Example Street\n00014",
+    "seller_tax_number": "00000014-0-00",
+    "seller_eu_tax_number": "XX00000014",
+    "bank_account": "XX00 00000000-00000014-00000000",
+    "buyer_name": "Northfield Test Museum",
+    "buyer_address": "Test Springs\n240 Sample Avenue, back entrance\n00200",
+    "buyer_tax_number": "00000200-0-00",
+    "payment_method": "bank transfer",
+    "issue_date": "2027-11-23",
+    "supply_date": "2027-11-02",
+    "due_date": "2027-12-28",
+    "items": [
+      {
+        "name": "Box kite, with a long tail",
+        "note": "checked by hand",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "2980.00",
+        "net": "2980",
+        "vat_rate": "5",
+        "vat": "149",
+        "gross": "3129"
+      },
+      {
+        "name": "Bird kite, in blue silk",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "3395.00",
+        "net": "6790",
+        "vat_rate": "20",
+        "vat": "1358",
+        "gross": "8148"
+      },
+      {
+        "name": "Sled kite, for light wind",
+        "quantity": "3",
+        "unit": "sets",
+        "unit_price": "3810.00",
+        "net": "11430",
+        "vat_rate": "20",
+        "vat": "2286",
+        "gross": "13716"
+      },
+      {
+        "name": "Diamond kite, for strong wind",
+        "note": "checked by hand",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "4225.00",
+        "net": "16900",
+        "vat_rate": "20",
+        "vat": "3380",
+        "gross": "20280"
+      },
+      {
+        "name": "Stunt kite, with a bamboo frame",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "4640.00",
+        "net": "4640",
+        "vat_rate": "20",
+        "vat": "928",
+        "gross": "5568"
+      },
+      {
+        "name": "Parafoil, with a long tail",
+        "quantity": "2",
+        "unit": "sets",
+        "unit_price": "5055.00",
+        "net": "10110",
+        "vat_rate": "20",
+        "vat": "2022",
+        "gross": "12132"
+      },
+      {
+        "name": "Hexagon kite, in blue silk",
+        "note": "checked by hand",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "5470.00",
+        "net": "16410",
+        "vat_rate": "5",
+        "vat": "821",
+        "gross": "17231"
+      },
+      {
+        "name": "Pocket kite, for light wind",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "5885.00",
+        "net": "23540",
+        "vat_rate": "20",
+        "vat": "4708",
+        "gross": "28248"
+      },
+      {
+        "name": "Box kite, for strong wind",
+        "quantity": "1",
+        "unit": "sets",
+        "unit_price": "6300.00",
+        "net": "6300",
+        "vat_rate": "20",
+        "vat": "1260",
+        "gross": "7560"
+      },
+      {
+        "name": "Bird kite, with a bamboo frame",
+        "note": "checked by hand",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "6715.00",
+        "net": "13430",
+        "vat_rate": "20",
+        "vat": "2686",
+        "gross": "16116"
+      },
+      {
+        "name": "Sled kite, with a long tail",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "7130.00",
+        "net": "21390",
+        "vat_rate": "20",
+        "vat": "4278",
+        "gross": "25668"
+      },
+      {
+        "name": "Diamond kite, in blue silk",
+        "quantity": "4",
+        "unit": "sets",
+        "unit_price": "7545.00",
+        "net": "30180",
+        "vat_rate": "20",
+        "vat": "6036",
+        "gross": "36216"
+      },
+      {
+        "name": "Stunt kite, for light wind",
+        "note": "checked by hand",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "7960.00",
+        "net": "7960",
+        "vat_rate": "5",
+        "vat": "398",
+        "gross": "8358"
+      },
+      {
+        "name": "Parafoil, for strong wind",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "8375.00",
+        "net": "16750",
+        "vat_rate": "20",
+        "vat": "3350",
+        "gross": "20100"
+      },
+      {
+        "name": "Hexagon kite, with a bamboo frame",
+        "quantity": "3",
+        "unit": "sets",
+        "unit_price": "8790.00",
+        "net": "26370",
+        "vat_rate": "20",
+        "vat": "5274",
+        "gross": "31644"
+      },
+      {
+        "name": "Pocket kite, with a long tail",
+        "note": "checked by hand",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "9205.00",
+        "net": "36820",
+        "vat_rate": "20",
+        "vat": "7364",
+        "gross": "44184"
+      },
+      {
+        "name": "Box kite, in blue silk",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "9620.00",
+        "net": "9620",
+        "vat_rate": "20",
+        "vat": "1924",
+        "gross": "11544"
+      },
+      {
+        "name": "Bird kite, for light wind",
+        "quantity": "2",
+        "unit": "sets",
+        "unit_price": "10035.00",
+        "net": "20070",
+        "vat_rate": "20",
+        "vat": "4014",
+        "gross": "24084"
+      },
+      {
+        "name": "Sled kite, for strong wind",
+        "note": "checked by hand",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "10450.00",
+        "net": "31350",
+        "vat_rate": "5",
+        "vat": "1568",
+        "gross": "32918"
+      },
+      {
+        "name": "Diamond kite, with a bamboo frame",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "10865.00",
+        "net": "43460",
+        "vat_rate": "20",
+        "vat": "8692",
+        "gross": "52152"
+      },
+      {
+        "name": "Stunt kite, with a long tail",
+        "quantity": "1",
+        "unit": "sets",
+        "unit_price": "11280.00",
+        "net": "11280",
+        "vat_rate": "20",
+        "vat": "2256",
+        "gross": "13536"
+      },
+      {
+        "name": "Parafoil, in blue silk",
+        "note": "checked by hand",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "11695.00",
+        "net": "23390",
+        "vat_rate": "20",
+        "vat": "4678",
+        "gross": "28068"
+      },
+      {
+        "name": "Hexagon kite, for light wind",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "12110.00",
+        "net": "36330",
+        "vat_rate": "20",
+        "vat": "7266",
+        "gross": "43596"
+      },
+      {
+        "name": "Pocket kite, for strong wind",
+        "quantity": "4",
+        "unit": "sets",
+        "unit_price": "12525.00",
+        "net": "50100",
+        "vat_rate": "20",
+        "vat": "10020",
+        "gross": "60120"
+      },
+      {
+        "name": "Box kite, with a bamboo frame",
+        "note": "checked by hand",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "12940.00",
+        "net": "12940",
+        "vat_rate": "5",
+        "vat": "647",
+        "gross": "13587"
+      },
+      {
+        "name": "Bird kite, with a long tail",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "13355.00",
+        "net": "26710",
+        "vat_rate": "20",
+        "vat": "5342",
+        "gross": "32052"
+      },
+      {
+        "name": "Sled kite, in blue silk",
+        "quantity": "3",
+        "unit": "sets",
+        "unit_price": "13770.00",
+        "net": "41310",
+        "vat_rate": "20",
+        "vat": "8262",
+        "gross": "49572"
+      },
+      {
+        "name": "Diamond kite, for light wind",
+        "note": "checked by hand",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "14185.00",
+        "net": "56740",
+        "vat_rate": "20",
+        "vat": "11348",
+        "gross": "68088"
+      },
+      {
+        "name": "Stunt kite, for strong wind",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "14600.00",
+        "net": "14600",
+        "vat_rate": "20",
+        "vat": "2920",
+        "gross": "17520"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "net": "558260",
+        "vat": "111652",
+        "gross": "669912"
+      },
+      {
+        "rate": "5",
+        "net": "71640",
+        "vat": "3583",
+        "gross": "75223"
+      }
+    ],
+    "net_total": "629900",
+    "vat_total": "115235",
+    "gross_total": "745135",
+    "total": "745135",
+    "total_in_words": "seven hundred forty-five thousand one hundred thirty-five",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "notes": "Each kite has a number on its frame."
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "billing.example.com prepared this document"
+    },
+    {
+      "name": "page_numbers",
+      "text": "1/2\n2/2"
+    }
+  ]
+}
