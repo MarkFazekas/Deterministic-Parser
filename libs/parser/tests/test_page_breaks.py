@@ -64,6 +64,7 @@ UNCHECKED = frozenset(
         "thrivecart",
         "transaction-details",
         "woocommerce",
+        "yettel",
     )
 )
 

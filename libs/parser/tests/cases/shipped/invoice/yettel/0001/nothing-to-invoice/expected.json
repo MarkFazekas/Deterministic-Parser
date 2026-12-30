@@ -1,0 +1,65 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "yettel",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Bill / Invoice",
+    "kind": "invoice",
+    "copy_note": "Original invoice, copy 1 (1/1)",
+    "seller_name": "Walrus Whispers Ltd.",
+    "seller_address": "00014 Sample City, 14 Example Street",
+    "seller_tax_number": "00000014-0-00",
+    "seller_bank_account": "00000000-00000014-00000000",
+    "seller_website": "www.example.com",
+    "seller_phone": "0014",
+    "payer_name": "Northfield Test Nursery",
+    "payer_address": "Test Springs\n240 Sample Avenue\n00200",
+    "buyer_name": "Northfield Test Nursery",
+    "buyer_address": "00200 Test Springs\n240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "period_start": "2027-08-01",
+    "period_end": "2027-08-31",
+    "issue_date": "2027-09-06",
+    "due_date": "2027-09-29",
+    "supply_date": "2027-09-29",
+    "payment_method": "Standing order",
+    "invoice_number": "WW-2709-012",
+    "customer_number": "700014",
+    "billing_id": "9000014",
+    "total": "0.00",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "net_total": "0.00",
+    "vat_total": "0.00",
+    "gross_total": "0.00",
+    "payable_net": "0.00",
+    "payable_vat": "0.00",
+    "previous_balance": "2460.00",
+    "previous_balance_date": "2027-08-04",
+    "previous_invoice_number": "WW-2708-190",
+    "payments": [
+      {
+        "description": "Payment",
+        "payment_date": "2027-08-21",
+        "amount": "-2460.00"
+      }
+    ],
+    "remaining_balance": "0.00",
+    "current_balance": "0.00",
+    "closing_balance": "0.00",
+    "payments_until": "2027-09-06"
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "Example Ledger"
+    },
+    {
+      "name": "page_numbers",
+      "text": "1/2\n2/2"
+    }
+  ]
+}

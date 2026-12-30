@@ -67,8 +67,11 @@ First find a `Text`, then claim it. Finding claims nothing.
 | A pattern                                           | `text.search(r"\d+")`                                      |
 | Where it is, how large it is, and what it contains  | `left`, `top`, `right`, `bottom`, `page`, `size`, `text`   |
 | How high its page is                                | `page_height`                                              |
+| The names of its fonts                              | `fonts`, see below                                         |
 
 `size` is the largest size in the text. It is the size that the font states, so text that looks the same has the same size, bold or not. Only if the letters are much smaller or larger than that, it is estimated from their widths. The parser measures lines, gaps and columns in the same size.
+
+`fonts` has the names of the fonts, such as `Inter-Bold`. They differ between producers, so compare those of two texts: a bold row of a table is not the second line of a description in light letters above it. A name of its own counts only for a font that draws symbols and no letters, such as the modules of a QR code.
 
 `is_single` tells whether nothing shows that a text is more than one: it is on one line, has no gap wider than one font size, and all its letters have the same size and stand at the same height. Small print between two words, such as a tiny "5" in "Pay once", does not change `size`, and the words with it look like one text. Only `is_single` notices it. `take_column_lines` and `Columns` leave out what is not single. Check `is_single` yourself where you read a value in another way, such as from `cells`, `within` or `search`.
 

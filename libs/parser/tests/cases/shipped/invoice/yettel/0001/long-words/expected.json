@@ -1,0 +1,1088 @@
+{
+  "comment": "The words are so long that they run into each other and into the next columns. No real document has that, and nobody can tell where one value ends, so these values, the tables and all pages behind the first one are left over.",
+  "status": "incomplete",
+  "is_partial": true,
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "yettel",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Bill / Invoice",
+    "kind": "invoice",
+    "copy_note": "Original invoice, copy 1 (1/1)",
+    "buyer_name": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\nWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "buyer_address": "00200 Test Springs\n240 Sample Avenue",
+    "total": "12999282056445.00",
+    "currency_symbol": "Ft",
+    "currency": "HUF"
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWW"
+    }
+  ],
+  "leftovers": [
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "00000000000000000000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "0000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "Tax administration number:",
+      "page": 1
+    },
+    {
+      "text": "000000000000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "Bank account:",
+      "page": 1
+    },
+    {
+      "text": "00000000000000000000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "000000000000",
+      "page": 1
+    },
+    {
+      "text": "www.example.com - Customer service:",
+      "page": 1
+    },
+    {
+      "text": "000000000000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "Invoice payer/Bill payer",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "WWWW",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "WWWW",
+      "page": 1
+    },
+    {
+      "text": "Bill number/Invoice number",
+      "page": 1
+    },
+    {
+      "text": "WW-",
+      "page": 1
+    },
+    {
+      "text": "77777777777777",
+      "page": 1
+    },
+    {
+      "text": "77777777777777",
+      "page": 1
+    },
+    {
+      "text": "Invoiced period/Billing period",
+      "page": 1
+    },
+    {
+      "text": "2027.05.01. - 2027.05.31.",
+      "page": 1
+    },
+    {
+      "text": "777777",
+      "page": 1
+    },
+    {
+      "text": "Date of bill/Invoice date",
+      "page": 1
+    },
+    {
+      "text": "2027.06.04.",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWW 777777777777777",
+      "page": 1
+    },
+    {
+      "text": "Pay no later than/Payment due date 2027.07.01.",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "777777777777777",
+      "page": 1
+    },
+    {
+      "text": "Day of supply/Fulfillment date",
+      "page": 1
+    },
+    {
+      "text": "2027.06.30.",
+      "page": 1
+    },
+    {
+      "text": "number/WWWWWWWWWWWW 7777777777",
+      "page": 1
+    },
+    {
+      "text": "Way to pay/Method of payment",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW ID",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWInvoicing number/Billing ID",
+      "page": 1
+    },
+    {
+      "text": "999999999999999",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "999999999999999",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "9999999999",
+      "page": 1
+    },
+    {
+      "text": "Fees of the period",
+      "page": 1
+    },
+    {
+      "text": "Net amount Ft",
+      "page": 1
+    },
+    {
+      "text": "VAT amount Ft",
+      "page": 1
+    },
+    {
+      "text": "Total Ft",
+      "page": 1
+    },
+    {
+      "text": "Fees of services at SIM level",
+      "page": 1
+    },
+    {
+      "text": "Fees of telecom services",
+      "page": 1
+    },
+    {
+      "text": "10 821 462 690 0 2 177 819 366 37 12 999 282 056 4",
+      "page": 1
+    },
+    {
+      "text": "69,25",
+      "page": 1
+    },
+    {
+      "text": "6,44",
+      "page": 1
+    },
+    {
+      "text": "45,69",
+      "page": 1
+    },
+    {
+      "text": "Total",
+      "page": 1
+    },
+    {
+      "text": "10 821 462 690",
+      "page": 1
+    },
+    {
+      "text": "2 177 819 366 3 12 999 282 056",
+      "page": 1
+    },
+    {
+      "text": "069,25",
+      "page": 1
+    },
+    {
+      "text": "76,44",
+      "page": 1
+    },
+    {
+      "text": "445,69",
+      "page": 1
+    },
+    {
+      "text": "Items that change the amount to pay",
+      "page": 1
+    },
+    {
+      "text": "Scan this QR",
+      "page": 1
+    },
+    {
+      "text": "No item changes the amount to pay",
+      "page": 1
+    },
+    {
+      "text": "1/3 code to pay by",
+      "page": 1
+    },
+    {
+      "text": "To pay",
+      "page": 1
+    },
+    {
+      "text": "10 821 462 690",
+      "page": 1
+    },
+    {
+      "text": "2 177 819 366 3 12 999 282 056",
+      "page": 1
+    },
+    {
+      "text": "bank card",
+      "page": 1
+    },
+    {
+      "text": "069,00",
+      "page": 1
+    },
+    {
+      "text": "76,00",
+      "page": 1
+    },
+    {
+      "text": "445,00",
+      "page": 1
+    },
+    {
+      "text": "online!",
+      "page": 1
+    },
+    {
+      "text": "Your tax number:",
+      "page": 1
+    },
+    {
+      "text": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "Your ID for direct debit: 000000000000000000000000000000000000000000000000000000000000",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "WWWWWW",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "page": 1
+    },
+    {
+      "text": "000000000000000000000000000000",
+      "page": 2
+    },
+    {
+      "text": "Invoiced period/Billing period",
+      "page": 2
+    },
+    {
+      "text": "2027.05.01. - 2027.05.31.",
+      "page": 2
+    },
+    {
+      "text": "Bank account:",
+      "page": 2
+    },
+    {
+      "text": "Date of bill/Invoice date",
+      "page": 2
+    },
+    {
+      "text": "2027.06.04.",
+      "page": 2
+    },
+    {
+      "text": "00000000000000000000000000000000000000",
+      "page": 2
+    },
+    {
+      "text": "Bill number/Invoice number",
+      "page": 2
+    },
+    {
+      "text": "WW-",
+      "page": 2
+    },
+    {
+      "text": "000000000000",
+      "page": 2
+    },
+    {
+      "text": "7777777777777777777777777777 www.example.com - Customer service:",
+      "page": 2
+    },
+    {
+      "text": "777777",
+      "page": 2
+    },
+    {
+      "text": "000000000000000000000000000000",
+      "page": 2
+    },
+    {
+      "text": "Buyer name, address/Customer name, address",
+      "page": 2
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "page": 2
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "page": 2
+    },
+    {
+      "text": "WWWWWWWWWWWWWW",
+      "page": 2
+    },
+    {
+      "text": "00200 Test Springs",
+      "page": 2
+    },
+    {
+      "text": "240 Sample Avenue",
+      "page": 2
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "page": 2
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "page": 2
+    },
+    {
+      "text": "Fees of the period",
+      "page": 2
+    },
+    {
+      "text": "Fees of services at SIM level",
+      "page": 2
+    },
+    {
+      "text": "Mobile number 0000000000000000000000000000000000000000",
+      "page": 2
+    },
+    {
+      "text": "Telecom services",
+      "page": 2
+    },
+    {
+      "text": "Description",
+      "page": 2
+    },
+    {
+      "text": "Period",
+      "page": 2
+    },
+    {
+      "text": "Number",
+      "page": 2
+    },
+    {
+      "text": "Invoiced",
+      "page": 2
+    },
+    {
+      "text": "Invoiced",
+      "page": 2
+    },
+    {
+      "text": "Net",
+      "page": 2
+    },
+    {
+      "text": "VAT",
+      "page": 2
+    },
+    {
+      "text": "Net",
+      "page": 2
+    },
+    {
+      "text": "VAT",
+      "page": 2
+    },
+    {
+      "text": "Total Ft",
+      "page": 2
+    },
+    {
+      "text": "of calls",
+      "page": 2
+    },
+    {
+      "text": "quantity",
+      "page": 2
+    },
+    {
+      "text": "unit",
+      "page": 2
+    },
+    {
+      "text": "unit price rate %",
+      "page": 2
+    },
+    {
+      "text": "amount Ft",
+      "page": 2
+    },
+    {
+      "text": "amount Ft",
+      "page": 2
+    },
+    {
+      "text": "pcs",
+      "page": 2
+    },
+    {
+      "text": "Ft",
+      "page": 2
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "page": 2
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "page": 2
+    },
+    {
+      "text": "CPA 000000000000000000000000000000",
+      "page": 2
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWW",
+      "page": 2
+    },
+    {
+      "text": "05.01. - 05.31. 111111",
+      "page": 2
+    },
+    {
+      "text": "123456,12",
+      "page": 2
+    },
+    {
+      "text": "WWWWW 87654321 20,125 108214626",
+      "page": 2
+    },
+    {
+      "text": "21778193",
+      "page": 2
+    },
+    {
+      "text": "1299928205",
+      "page": 2
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWW",
+      "page": 2
+    },
+    {
+      "text": "111111",
+      "page": 2
+    },
+    {
+      "text": "3456",
+      "page": 2
+    },
+    {
+      "text": "WWWWW",
+      "page": 2
+    },
+    {
+      "text": ",123456",
+      "page": 2
+    },
+    {
+      "text": "90069,25",
+      "page": 2
+    },
+    {
+      "text": "66376,43",
+      "page": 2
+    },
+    {
+      "text": "6445,68",
+      "page": 2
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWW",
+      "page": 2
+    },
+    {
+      "text": "WW",
+      "page": 2
+    },
+    {
+      "text": "WWWWWWWWWWWWW",
+      "page": 2
+    },
+    {
+      "text": "Total",
+      "page": 2
+    },
+    {
+      "text": "10821462",
+      "page": 2
+    },
+    {
+      "text": "2177819",
+      "page": 2
+    },
+    {
+      "text": "129992820",
+      "page": 2
+    },
+    {
+      "text": "690069,25",
+      "page": 2
+    },
+    {
+      "text": "366376,4",
+      "page": 2
+    },
+    {
+      "text": "56445,68",
+      "page": 2
+    },
+    {
+      "text": "3",
+      "page": 2
+    },
+    {
+      "text": "All fees at SIM level",
+      "page": 2
+    },
+    {
+      "text": "Description",
+      "page": 2
+    },
+    {
+      "text": "Net",
+      "page": 2
+    },
+    {
+      "text": "VAT",
+      "page": 2
+    },
+    {
+      "text": "Total Ft",
+      "page": 2
+    },
+    {
+      "text": "amount Ft",
+      "page": 2
+    },
+    {
+      "text": "amount Ft",
+      "page": 2
+    },
+    {
+      "text": "Telecom services",
+      "page": 2
+    },
+    {
+      "text": "1082146269",
+      "page": 2
+    },
+    {
+      "text": "2177819",
+      "page": 2
+    },
+    {
+      "text": "1299928205",
+      "page": 2
+    },
+    {
+      "text": "0069,25",
+      "page": 2
+    },
+    {
+      "text": "366376,4",
+      "page": 2
+    },
+    {
+      "text": "6445,69",
+      "page": 2
+    },
+    {
+      "text": "4",
+      "page": 2
+    },
+    {
+      "text": "0000000000000000000000000000000000000000 mobile number fees",
+      "page": 2
+    },
+    {
+      "text": "108214626",
+      "page": 2
+    },
+    {
+      "text": "2177819",
+      "page": 2
+    },
+    {
+      "text": "129992820",
+      "page": 2
+    },
+    {
+      "text": "90069,25",
+      "page": 2
+    },
+    {
+      "text": "366376,4",
+      "page": 2
+    },
+    {
+      "text": "56445,69",
+      "page": 2
+    },
+    {
+      "text": "4",
+      "page": 2
+    },
+    {
+      "text": "Bill summary",
+      "page": 2
+    },
+    {
+      "text": "Summary by SIM and by bill",
+      "page": 2
+    },
+    {
+      "text": "Mobile number",
+      "page": 2
+    },
+    {
+      "text": "Telecom",
+      "page": 2
+    },
+    {
+      "text": "Non-telecom",
+      "page": 2
+    },
+    {
+      "text": "Net",
+      "page": 2
+    },
+    {
+      "text": "VAT",
+      "page": 2
+    },
+    {
+      "text": "Total Ft",
+      "page": 2
+    },
+    {
+      "text": "Items that change",
+      "page": 2
+    },
+    {
+      "text": "To pay Ft",
+      "page": 2
+    },
+    {
+      "text": "services Ft",
+      "page": 2
+    },
+    {
+      "text": "services Ft",
+      "page": 2
+    },
+    {
+      "text": "amount Ft",
+      "page": 2
+    },
+    {
+      "text": "amount Ft",
+      "page": 2
+    },
+    {
+      "text": "the payment Ft",
+      "page": 2
+    },
+    {
+      "text": "000000000000000000000000 1082146269006",
+      "page": 2
+    },
+    {
+      "text": "0,00",
+      "page": 2
+    },
+    {
+      "text": "108214626",
+      "page": 2
+    },
+    {
+      "text": "21778193",
+      "page": 2
+    },
+    {
+      "text": "1299928205",
+      "page": 2
+    },
+    {
+      "text": "0,00",
+      "page": 2
+    },
+    {
+      "text": "12999282056",
+      "page": 2
+    },
+    {
+      "text": "0000000000000000",
+      "page": 2
+    },
+    {
+      "text": "9,25",
+      "page": 2
+    },
+    {
+      "text": "90069,25",
+      "page": 2
+    },
+    {
+      "text": "66376,44",
+      "page": 2
+    },
+    {
+      "text": "6445,69",
+      "page": 2
+    },
+    {
+      "text": "445,69",
+      "page": 2
+    },
+    {
+      "text": "Fees in total",
+      "page": 2
+    },
+    {
+      "text": "108214626900",
+      "page": 2
+    },
+    {
+      "text": "0,00",
+      "page": 2
+    },
+    {
+      "text": "108214626",
+      "page": 2
+    },
+    {
+      "text": "21778193",
+      "page": 2
+    },
+    {
+      "text": "129992820",
+      "page": 2
+    },
+    {
+      "text": "0,00",
+      "page": 2
+    },
+    {
+      "text": "1299928205",
+      "page": 2
+    },
+    {
+      "text": "69,25",
+      "page": 2
+    },
+    {
+      "text": "90069,25",
+      "page": 2
+    },
+    {
+      "text": "66376,44",
+      "page": 2
+    },
+    {
+      "text": "56445,69",
+      "page": 2
+    },
+    {
+      "text": "6445,69",
+      "page": 2
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "page": 2
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "page": 2
+    },
+    {
+      "text": "Settlement information",
+      "page": 2
+    },
+    {
+      "text": "Description",
+      "page": 2
+    },
+    {
+      "text": "Date",
+      "page": 2
+    },
+    {
+      "text": "Total Ft",
+      "page": 2
+    },
+    {
+      "text": "Balance at the last invoice (invoice number:",
+      "page": 2
+    },
+    {
+      "text": "2027.05.05.",
+      "page": 2
+    },
+    {
+      "text": "987654321,50",
+      "page": 2
+    },
+    {
+      "text": "777777777777777777777777777777777777777777777777777777777777777777777777777777777777",
+      "page": 2
+    },
+    {
+      "text": "777777 )",
+      "page": 2
+    },
+    {
+      "text": "WWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "page": 2
+    },
+    {
+      "text": "2/3",
+      "page": 2
+    },
+    {
+      "text": "Description",
+      "page": 3
+    },
+    {
+      "text": "Date",
+      "page": 3
+    },
+    {
+      "text": "Total Ft",
+      "page": 3
+    },
+    {
+      "text": "Financial settlements",
+      "page": 3
+    },
+    {
+      "text": "Payment",
+      "page": 3
+    },
+    {
+      "text": "2027.05.24.",
+      "page": 3
+    },
+    {
+      "text": "-123456789,25",
+      "page": 3
+    },
+    {
+      "text": "Remaining balance",
+      "page": 3
+    },
+    {
+      "text": "864197532,25",
+      "page": 3
+    },
+    {
+      "text": "Balance of this invoice",
+      "page": 3
+    },
+    {
+      "text": "12999282056445,00",
+      "page": 3
+    },
+    {
+      "text": "Closing balance",
+      "page": 3
+    },
+    {
+      "text": "13000146253977,25",
+      "page": 3
+    },
+    {
+      "text": "Payments received and processed until 2027.06.04. are listed here.",
+      "page": 3
+    },
+    {
+      "text": "VAT summary",
+      "page": 3
+    },
+    {
+      "text": "VAT rates of telecom services",
+      "page": 3
+    },
+    {
+      "text": "Tax rate",
+      "page": 3
+    },
+    {
+      "text": "VAT base Ft",
+      "page": 3
+    },
+    {
+      "text": "VAT amount Ft",
+      "page": 3
+    },
+    {
+      "text": "20,125% VAT rate",
+      "page": 3
+    },
+    {
+      "text": "CPA",
+      "page": 3
+    },
+    {
+      "text": "10821462690069,25",
+      "page": 3
+    },
+    {
+      "text": "2177819366376,44",
+      "page": 3
+    },
+    {
+      "text": "0000000000000",
+      "page": 3
+    },
+    {
+      "text": "0000000000000",
+      "page": 3
+    },
+    {
+      "text": "0000",
+      "page": 3
+    },
+    {
+      "text": "Total",
+      "page": 3
+    },
+    {
+      "text": "10821462690069,25",
+      "page": 3
+    },
+    {
+      "text": "2177819366376,44",
+      "page": 3
+    },
+    {
+      "text": "3/3",
+      "page": 3
+    }
+  ],
+  "failure": "SchemaError: Page 3 does not have the title of an appendix",
+  "warnings": [
+    {
+      "code": "part_missing",
+      "message": "The first page has no value for: payer, billing period, issue date, due date, supply date, payment method, invoice number, customer number, billing ID.",
+      "page": 1
+    }
+  ]
+}

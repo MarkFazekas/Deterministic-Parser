@@ -109,6 +109,15 @@ class Text:  # noqa: WPS214 -- it is the one thing that the author of a schema h
         return max(self._measure(self._layout.characters.size))
 
     @property
+    def fonts(self) -> frozenset[str]:
+        """The names of the fonts, such as "Inter-Bold"; it is empty if there is no character.
+
+        Names differ between producers, so compare those of two texts, such as a row and the header of its table.
+        """
+        names = self._layout.characters.fonts
+        return frozenset(names[index] for index in self.indexes)
+
+    @property
     def is_single(self) -> bool:
         """Tells whether nothing shows that this is more than one text.
 

@@ -116,6 +116,33 @@ def test_value_with_small_print_is_a_leftover(make_library: MakeLibrary, drawing
     assert [leftover.text for leftover in answer.leftovers] == ["Pay5once"]
 
 
+# The second font states its name behind the six letters with which a file marks that it has only a part of it.
+FONTS = b"""/Font <<
+    /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+    /F2 <<
+        /Type /Font /Subtype /Type1 /BaseFont /ABCDEF+Helvetica-Bold /FirstChar 110 /LastChar 119
+        /Widths [600 600 600 600 600 600 600 600 600 800]
+        /FontDescriptor << /Type /FontDescriptor /FontName /ABCDEF+Helvetica-Bold /FontBBox [0 -200 1000 800] >>
+    >>
+>>"""
+BOLD = draw_text(120, 100, "now").replace(b"/F1", b"/F2")
+
+
+def test_fonts_of_a_text(make_library: MakeLibrary) -> None:
+    """A schema can tell bold rows from others, and symbols from letters."""
+    body = """
+        words, bold = page.cells
+        assert words.fonts == {"Helvetica"}
+        assert bold.fonts == {"Helvetica-Bold"}
+        assert page.fonts == {"Helvetica", "Helvetica-Bold"}
+        assert not page.within(top=500).fonts
+        document.data.read("text", page)
+    """
+
+    pdf = make_pdf(WORDS + BOLD, resources=FONTS)
+    parse_as(Complete, pdf, make_library({"first": body}))
+
+
 # In Helvetica, "Steel box" is 42.24 wide and "12.50" is 25.02 wide.
 @pytest.mark.parametrize(
     ("cut", "gap", "expected"),
