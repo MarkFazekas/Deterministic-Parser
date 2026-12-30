@@ -282,3 +282,6 @@ file db6efb0b07dc6a9cf32505a6127f33d63274952779b34c27dceeb6e868373623 hu.po of t
 Tax Base
 Total Tax
 Method Invoice
+# A function of the standard library of Python
+chain
+file 107628350d8a6e91e78986b1df268ae5932eaafa76a70ee9d08387b62eaa0bea hu.po of the schema invoice/yettel/0001, titles, labels, fixed sentences of the program and general words such as void, each one read
