@@ -248,4 +248,7 @@ hu
 szamlazz
 alza
 billsoft
+dhl
+iata
+barcode
 innvoice
