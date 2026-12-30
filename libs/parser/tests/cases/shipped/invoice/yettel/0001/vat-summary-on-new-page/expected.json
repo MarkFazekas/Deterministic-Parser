@@ -1,0 +1,219 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "yettel",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Bill / Invoice",
+    "kind": "invoice",
+    "copy_note": "Original invoice, copy 1 (1/1)",
+    "seller_name": "Walrus Whispers Ltd.",
+    "seller_address": "00014 Sample City, 14 Example Street",
+    "seller_tax_number": "00000014-0-00",
+    "seller_bank_account": "00000000-00000014-00000000",
+    "seller_website": "www.example.com",
+    "seller_phone": "0014",
+    "payer_name": "Northfield Test Nursery",
+    "payer_address": "Test Springs\n240 Sample Avenue\n00200",
+    "buyer_name": "Northfield Test Nursery",
+    "buyer_address": "00200 Test Springs\n240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "period_start": "2027-05-01",
+    "period_end": "2027-05-31",
+    "issue_date": "2027-06-04",
+    "due_date": "2027-07-01",
+    "supply_date": "2027-06-30",
+    "payment_method": "Standing order",
+    "invoice_number": "WW-2706-151",
+    "customer_number": "700350",
+    "billing_id": "9000350",
+    "total": "5158.00",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "net_total": "4526.20",
+    "vat_total": "632.46",
+    "gross_total": "5158.66",
+    "payable_net": "4526.00",
+    "payable_vat": "632.00",
+    "phone_numbers": [
+      {
+        "number": "00-000-0350",
+        "groups": [
+          {
+            "items": [
+              {
+                "name": "Tale of the lighthouse keeper",
+                "classification": "CPA 00.14.35",
+                "period": "05.04. - 05.04.",
+                "quantity": "4.00",
+                "unit": "pcs",
+                "unit_price": "134.30",
+                "vat_rate": "8",
+                "net": "537.20",
+                "vat": "42.97",
+                "gross": "580.17"
+              },
+              {
+                "name": "Whale song, live from the harbour",
+                "classification": "CPA 00.14.35",
+                "period": "05.05. - 05.05.",
+                "quantity": "1.00",
+                "unit": "pcs",
+                "unit_price": "147.40",
+                "vat_rate": "8",
+                "net": "147.40",
+                "vat": "11.79",
+                "gross": "159.19"
+              },
+              {
+                "name": "Counting sheep in Welsh",
+                "classification": "CPA 00.14.35",
+                "period": "05.06. - 05.06.",
+                "quantity": "2.00",
+                "unit": "pcs",
+                "unit_price": "160.50",
+                "vat_rate": "8",
+                "net": "321.00",
+                "vat": "25.68",
+                "gross": "346.68"
+              },
+              {
+                "name": "Poem read by the harbour master",
+                "classification": "CPA 00.14.35",
+                "period": "05.07. - 05.07.",
+                "quantity": "3.00",
+                "unit": "pcs",
+                "unit_price": "173.60",
+                "vat_rate": "8",
+                "net": "520.80",
+                "vat": "41.66",
+                "gross": "562.46"
+              },
+              {
+                "name": "Lullaby on request",
+                "classification": "CPA 00.14.35",
+                "period": "05.08. - 05.08.",
+                "quantity": "4.00",
+                "unit": "pcs",
+                "unit_price": "186.70",
+                "vat_rate": "8",
+                "net": "746.80",
+                "vat": "59.74",
+                "gross": "806.54"
+              },
+              {
+                "name": "Riddle of the day",
+                "classification": "CPA 00.27.10",
+                "period": "05.09. - 05.09.",
+                "quantity": "1.00",
+                "unit": "pcs",
+                "unit_price": "199.80",
+                "vat_rate": "20",
+                "net": "199.80",
+                "vat": "39.96",
+                "gross": "239.76"
+              },
+              {
+                "name": "Tide report at noon",
+                "classification": "CPA 00.27.10",
+                "period": "05.10. - 05.10.",
+                "quantity": "2.00",
+                "unit": "pcs",
+                "unit_price": "212.90",
+                "vat_rate": "20",
+                "net": "425.80",
+                "vat": "85.16",
+                "gross": "510.96"
+              },
+              {
+                "name": "Tale of the lighthouse keeper",
+                "classification": "CPA 00.27.10",
+                "period": "05.11. - 05.11.",
+                "quantity": "3.00",
+                "unit": "pcs",
+                "unit_price": "225.00",
+                "vat_rate": "20",
+                "net": "675.00",
+                "vat": "135.00",
+                "gross": "810.00"
+              },
+              {
+                "name": "Whale song, live from the harbour",
+                "classification": "CPA 00.27.10",
+                "period": "05.12. - 05.12.",
+                "quantity": "4.00",
+                "unit": "pcs",
+                "unit_price": "238.10",
+                "vat_rate": "20",
+                "net": "952.40",
+                "vat": "190.48",
+                "gross": "1142.88"
+              }
+            ],
+            "name": "Per call"
+          }
+        ],
+        "items_net": "4526.20",
+        "items_vat": "632.44",
+        "items_gross": "5158.64",
+        "telecom_net": "4526.20",
+        "telecom_vat": "632.46",
+        "telecom_gross": "5158.66",
+        "fees_net": "4526.20",
+        "fees_vat": "632.46",
+        "fees_gross": "5158.66",
+        "non_telecom": "0.00",
+        "payment_changes": "0.00",
+        "payable": "5158.66"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "classification": "CPA 00.27.10",
+        "net": "2253.00",
+        "vat": "450.60"
+      },
+      {
+        "rate": "8",
+        "classification": "CPA 00.14.35",
+        "net": "2273.20",
+        "vat": "181.86"
+      }
+    ],
+    "previous_balance": "3105.00",
+    "previous_balance_date": "2027-05-05",
+    "previous_invoice_number": "WW-2705-102",
+    "payments": [
+      {
+        "description": "Payment",
+        "payment_date": "2027-05-17",
+        "amount": "-1105.00"
+      }
+    ],
+    "remaining_balance": "2000.00",
+    "current_balance": "5158.00",
+    "closing_balance": "7158.00",
+    "payments_until": "2027-06-04"
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "Example Ledger"
+    },
+    {
+      "name": "page_numbers",
+      "text": "1/3\n2/3\n3/3"
+    },
+    {
+      "name": "appendix_note",
+      "text": "A walrus whispers twice before a tale starts."
+    },
+    {
+      "name": "notice",
+      "text": "New tales start every Monday at seven."
+    }
+  ]
+}

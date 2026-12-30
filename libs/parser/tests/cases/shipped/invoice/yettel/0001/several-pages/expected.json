@@ -1,0 +1,820 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "yettel",
+    "version": "0001"
+  },
+  "data": {
+    "title": "Bill / Invoice",
+    "kind": "invoice",
+    "copy_note": "Original invoice, copy 1 (1/1)",
+    "seller_name": "Walrus Whispers Ltd.",
+    "seller_address": "00014 Sample City, 14 Example Street",
+    "seller_tax_number": "00000014-0-00",
+    "seller_bank_account": "00000000-00000014-00000000",
+    "seller_website": "www.example.com",
+    "seller_phone": "0014",
+    "payer_name": "Northfield Test Nursery",
+    "payer_address": "Test Springs\n240 Sample Avenue\n00200",
+    "buyer_name": "Northfield Test Nursery",
+    "buyer_address": "00200 Test Springs\n240 Sample Avenue",
+    "buyer_tax_number": "00000200-0-00",
+    "period_start": "2027-05-01",
+    "period_end": "2027-05-31",
+    "issue_date": "2027-06-04",
+    "due_date": "2027-07-01",
+    "supply_date": "2027-06-30",
+    "payment_method": "Standing order",
+    "invoice_number": "WW-2706-140",
+    "customer_number": "700200",
+    "billing_id": "9000200",
+    "total": "63008.00",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "net_total": "54339.20",
+    "vat_total": "8668.91",
+    "gross_total": "63008.11",
+    "payable_net": "54339.00",
+    "payable_vat": "8669.00",
+    "phone_numbers": [
+      {
+        "number": "00-000-0200",
+        "groups": [
+          {
+            "items": [
+              {
+                "name": "Bedtime tale line for a group of\nchildren",
+                "classification": "CPA 00.14.20",
+                "period": "05.01. - 05.31.",
+                "quantity": "1",
+                "unit": "month",
+                "unit_price": "7450.00",
+                "vat_rate": "20",
+                "net": "7450.00",
+                "vat": "1490.00",
+                "gross": "8940.00"
+              }
+            ],
+            "name": "Every month"
+          },
+          {
+            "items": [
+              {
+                "name": "Lullaby on request",
+                "classification": "CPA 00.14.35",
+                "period": "05.01. - 05.01.",
+                "quantity": "1.00",
+                "unit": "pcs",
+                "unit_price": "95.00",
+                "vat_rate": "8",
+                "net": "95.00",
+                "vat": "7.60",
+                "gross": "102.60"
+              },
+              {
+                "name": "Riddle of the day",
+                "classification": "CPA 00.14.35",
+                "period": "05.02. - 05.02.",
+                "quantity": "2.00",
+                "unit": "pcs",
+                "unit_price": "108.10",
+                "vat_rate": "8",
+                "net": "216.20",
+                "vat": "17.29",
+                "gross": "233.49"
+              },
+              {
+                "name": "Tide report at noon",
+                "classification": "CPA 00.14.35",
+                "period": "05.03. - 05.03.",
+                "quantity": "3.00",
+                "unit": "pcs",
+                "unit_price": "121.20",
+                "vat_rate": "8",
+                "net": "363.60",
+                "vat": "29.08",
+                "gross": "392.68"
+              },
+              {
+                "name": "Tale of the lighthouse keeper",
+                "classification": "CPA 00.14.35",
+                "period": "05.04. - 05.04.",
+                "quantity": "4.00",
+                "unit": "pcs",
+                "unit_price": "134.30",
+                "vat_rate": "8",
+                "net": "537.20",
+                "vat": "42.97",
+                "gross": "580.17"
+              },
+              {
+                "name": "Whale song, live from the harbour",
+                "classification": "CPA 00.14.35",
+                "period": "05.05. - 05.05.",
+                "quantity": "1.00",
+                "unit": "pcs",
+                "unit_price": "147.40",
+                "vat_rate": "8",
+                "net": "147.40",
+                "vat": "11.79",
+                "gross": "159.19"
+              },
+              {
+                "name": "Counting sheep in Welsh",
+                "classification": "CPA 00.27.10",
+                "period": "05.06. - 05.06.",
+                "quantity": "2.00",
+                "unit": "pcs",
+                "unit_price": "160.50",
+                "vat_rate": "20",
+                "net": "321.00",
+                "vat": "64.20",
+                "gross": "385.20"
+              },
+              {
+                "name": "Poem read by the harbour master",
+                "classification": "CPA 00.27.10",
+                "period": "05.07. - 05.07.",
+                "quantity": "3.00",
+                "unit": "pcs",
+                "unit_price": "173.60",
+                "vat_rate": "20",
+                "net": "520.80",
+                "vat": "104.16",
+                "gross": "624.96"
+              },
+              {
+                "name": "Lullaby on request",
+                "classification": "CPA 00.27.10",
+                "period": "05.08. - 05.08.",
+                "quantity": "4.00",
+                "unit": "pcs",
+                "unit_price": "186.70",
+                "vat_rate": "20",
+                "net": "746.80",
+                "vat": "149.36",
+                "gross": "896.16"
+              },
+              {
+                "name": "Riddle of the day",
+                "classification": "CPA 00.27.10",
+                "period": "05.09. - 05.09.",
+                "quantity": "1.00",
+                "unit": "pcs",
+                "unit_price": "199.80",
+                "vat_rate": "20",
+                "net": "199.80",
+                "vat": "39.96",
+                "gross": "239.76"
+              },
+              {
+                "name": "Tide report at noon",
+                "classification": "CPA 00.27.10",
+                "period": "05.10. - 05.10.",
+                "quantity": "2.00",
+                "unit": "pcs",
+                "unit_price": "212.90",
+                "vat_rate": "20",
+                "net": "425.80",
+                "vat": "85.16",
+                "gross": "510.96"
+              },
+              {
+                "name": "Tale of the lighthouse keeper",
+                "classification": "CPA 00.14.35",
+                "period": "05.11. - 05.11.",
+                "quantity": "3.00",
+                "unit": "pcs",
+                "unit_price": "225.00",
+                "vat_rate": "8",
+                "net": "675.00",
+                "vat": "54.00",
+                "gross": "729.00"
+              },
+              {
+                "name": "Whale song, live from the harbour",
+                "classification": "CPA 00.14.35",
+                "period": "05.12. - 05.12.",
+                "quantity": "4.00",
+                "unit": "pcs",
+                "unit_price": "238.10",
+                "vat_rate": "8",
+                "net": "952.40",
+                "vat": "76.19",
+                "gross": "1028.59"
+              },
+              {
+                "name": "Counting sheep in Welsh",
+                "classification": "CPA 00.14.35",
+                "period": "05.13. - 05.13.",
+                "quantity": "1.00",
+                "unit": "pcs",
+                "unit_price": "251.20",
+                "vat_rate": "8",
+                "net": "251.20",
+                "vat": "20.09",
+                "gross": "271.29"
+              },
+              {
+                "name": "Poem read by the harbour master",
+                "classification": "CPA 00.14.35",
+                "period": "05.14. - 05.14.",
+                "quantity": "2.00",
+                "unit": "pcs",
+                "unit_price": "264.30",
+                "vat_rate": "8",
+                "net": "528.60",
+                "vat": "42.28",
+                "gross": "570.88"
+              },
+              {
+                "name": "Lullaby on request",
+                "classification": "CPA 00.14.35",
+                "period": "05.15. - 05.15.",
+                "quantity": "3.00",
+                "unit": "pcs",
+                "unit_price": "277.40",
+                "vat_rate": "8",
+                "net": "832.20",
+                "vat": "66.57",
+                "gross": "898.77"
+              },
+              {
+                "name": "Riddle of the day",
+                "classification": "CPA 00.27.10",
+                "period": "05.16. - 05.16.",
+                "quantity": "4.00",
+                "unit": "pcs",
+                "unit_price": "290.50",
+                "vat_rate": "20",
+                "net": "1162.00",
+                "vat": "232.40",
+                "gross": "1394.40"
+              },
+              {
+                "name": "Tide report at noon",
+                "classification": "CPA 00.27.10",
+                "period": "05.17. - 05.17.",
+                "quantity": "1.00",
+                "unit": "pcs",
+                "unit_price": "303.60",
+                "vat_rate": "20",
+                "net": "303.60",
+                "vat": "60.72",
+                "gross": "364.32"
+              },
+              {
+                "name": "Tale of the lighthouse keeper",
+                "classification": "CPA 00.27.10",
+                "period": "05.18. - 05.18.",
+                "quantity": "2.00",
+                "unit": "pcs",
+                "unit_price": "316.70",
+                "vat_rate": "20",
+                "net": "633.40",
+                "vat": "126.68",
+                "gross": "760.08"
+              },
+              {
+                "name": "Whale song, live from the harbour",
+                "classification": "CPA 00.27.10",
+                "period": "05.19. - 05.19.",
+                "quantity": "3.00",
+                "unit": "pcs",
+                "unit_price": "329.80",
+                "vat_rate": "20",
+                "net": "989.40",
+                "vat": "197.88",
+                "gross": "1187.28"
+              },
+              {
+                "name": "Counting sheep in Welsh",
+                "classification": "CPA 00.27.10",
+                "period": "05.01. - 05.01.",
+                "quantity": "4.00",
+                "unit": "pcs",
+                "unit_price": "342.90",
+                "vat_rate": "20",
+                "net": "1371.60",
+                "vat": "274.32",
+                "gross": "1645.92"
+              },
+              {
+                "name": "Poem read by the harbour master",
+                "classification": "CPA 00.14.35",
+                "period": "05.02. - 05.02.",
+                "quantity": "1.00",
+                "unit": "pcs",
+                "unit_price": "355.00",
+                "vat_rate": "8",
+                "net": "355.00",
+                "vat": "28.40",
+                "gross": "383.40"
+              },
+              {
+                "name": "Lullaby on request",
+                "classification": "CPA 00.14.35",
+                "period": "05.03. - 05.03.",
+                "quantity": "2.00",
+                "unit": "pcs",
+                "unit_price": "368.10",
+                "vat_rate": "8",
+                "net": "736.20",
+                "vat": "58.89",
+                "gross": "795.09"
+              },
+              {
+                "name": "Riddle of the day",
+                "classification": "CPA 00.14.35",
+                "period": "05.04. - 05.04.",
+                "quantity": "3.00",
+                "unit": "pcs",
+                "unit_price": "381.20",
+                "vat_rate": "8",
+                "net": "1143.60",
+                "vat": "91.48",
+                "gross": "1235.08"
+              },
+              {
+                "name": "Tide report at noon",
+                "classification": "CPA 00.14.35",
+                "period": "05.05. - 05.05.",
+                "quantity": "4.00",
+                "unit": "pcs",
+                "unit_price": "394.30",
+                "vat_rate": "8",
+                "net": "1577.20",
+                "vat": "126.17",
+                "gross": "1703.37"
+              }
+            ],
+            "name": "Per call"
+          }
+        ],
+        "items_net": "22535.00",
+        "items_vat": "3497.64",
+        "items_gross": "26032.64",
+        "telecom_net": "22535.00",
+        "telecom_vat": "3497.70",
+        "telecom_gross": "26032.70",
+        "fees_net": "22535.00",
+        "fees_vat": "3497.70",
+        "fees_gross": "26032.70",
+        "non_telecom": "0.00",
+        "payment_changes": "0.00",
+        "payable": "26032.70"
+      },
+      {
+        "number": "00-000-0201",
+        "groups": [
+          {
+            "items": [
+              {
+                "name": "Bedtime tale line for a group of\nchildren",
+                "classification": "CPA 00.14.20",
+                "period": "05.01. - 05.31.",
+                "quantity": "1",
+                "unit": "month",
+                "unit_price": "6850.00",
+                "vat_rate": "20",
+                "net": "6850.00",
+                "vat": "1370.00",
+                "gross": "8220.00"
+              }
+            ],
+            "name": "Every month"
+          },
+          {
+            "items": [
+              {
+                "name": "Counting sheep in Welsh",
+                "classification": "CPA 00.14.35",
+                "period": "05.06. - 05.06.",
+                "quantity": "2.00",
+                "unit": "pcs",
+                "unit_price": "160.50",
+                "vat_rate": "8",
+                "net": "321.00",
+                "vat": "25.68",
+                "gross": "346.68"
+              },
+              {
+                "name": "Poem read by the harbour master",
+                "classification": "CPA 00.14.35",
+                "period": "05.07. - 05.07.",
+                "quantity": "3.00",
+                "unit": "pcs",
+                "unit_price": "173.60",
+                "vat_rate": "8",
+                "net": "520.80",
+                "vat": "41.66",
+                "gross": "562.46"
+              },
+              {
+                "name": "Lullaby on request",
+                "classification": "CPA 00.14.35",
+                "period": "05.08. - 05.08.",
+                "quantity": "4.00",
+                "unit": "pcs",
+                "unit_price": "186.70",
+                "vat_rate": "8",
+                "net": "746.80",
+                "vat": "59.74",
+                "gross": "806.54"
+              },
+              {
+                "name": "Riddle of the day",
+                "classification": "CPA 00.14.35",
+                "period": "05.09. - 05.09.",
+                "quantity": "1.00",
+                "unit": "pcs",
+                "unit_price": "199.80",
+                "vat_rate": "8",
+                "net": "199.80",
+                "vat": "15.98",
+                "gross": "215.78"
+              },
+              {
+                "name": "Tide report at noon",
+                "classification": "CPA 00.14.35",
+                "period": "05.10. - 05.10.",
+                "quantity": "2.00",
+                "unit": "pcs",
+                "unit_price": "212.90",
+                "vat_rate": "8",
+                "net": "425.80",
+                "vat": "34.06",
+                "gross": "459.86"
+              },
+              {
+                "name": "Tale of the lighthouse keeper",
+                "classification": "CPA 00.27.10",
+                "period": "05.11. - 05.11.",
+                "quantity": "3.00",
+                "unit": "pcs",
+                "unit_price": "225.00",
+                "vat_rate": "20",
+                "net": "675.00",
+                "vat": "135.00",
+                "gross": "810.00"
+              },
+              {
+                "name": "Whale song, live from the harbour",
+                "classification": "CPA 00.27.10",
+                "period": "05.12. - 05.12.",
+                "quantity": "4.00",
+                "unit": "pcs",
+                "unit_price": "238.10",
+                "vat_rate": "20",
+                "net": "952.40",
+                "vat": "190.48",
+                "gross": "1142.88"
+              },
+              {
+                "name": "Counting sheep in Welsh",
+                "classification": "CPA 00.27.10",
+                "period": "05.13. - 05.13.",
+                "quantity": "1.00",
+                "unit": "pcs",
+                "unit_price": "251.20",
+                "vat_rate": "20",
+                "net": "251.20",
+                "vat": "50.24",
+                "gross": "301.44"
+              },
+              {
+                "name": "Poem read by the harbour master",
+                "classification": "CPA 00.27.10",
+                "period": "05.14. - 05.14.",
+                "quantity": "2.00",
+                "unit": "pcs",
+                "unit_price": "264.30",
+                "vat_rate": "20",
+                "net": "528.60",
+                "vat": "105.72",
+                "gross": "634.32"
+              },
+              {
+                "name": "Lullaby on request",
+                "classification": "CPA 00.27.10",
+                "period": "05.15. - 05.15.",
+                "quantity": "3.00",
+                "unit": "pcs",
+                "unit_price": "277.40",
+                "vat_rate": "20",
+                "net": "832.20",
+                "vat": "166.44",
+                "gross": "998.64"
+              },
+              {
+                "name": "Riddle of the day",
+                "classification": "CPA 00.14.35",
+                "period": "05.16. - 05.16.",
+                "quantity": "4.00",
+                "unit": "pcs",
+                "unit_price": "290.50",
+                "vat_rate": "8",
+                "net": "1162.00",
+                "vat": "92.96",
+                "gross": "1254.96"
+              },
+              {
+                "name": "Tide report at noon",
+                "classification": "CPA 00.14.35",
+                "period": "05.17. - 05.17.",
+                "quantity": "1.00",
+                "unit": "pcs",
+                "unit_price": "303.60",
+                "vat_rate": "8",
+                "net": "303.60",
+                "vat": "24.28",
+                "gross": "327.88"
+              },
+              {
+                "name": "Tale of the lighthouse keeper",
+                "classification": "CPA 00.14.35",
+                "period": "05.18. - 05.18.",
+                "quantity": "2.00",
+                "unit": "pcs",
+                "unit_price": "316.70",
+                "vat_rate": "8",
+                "net": "633.40",
+                "vat": "50.67",
+                "gross": "684.07"
+              },
+              {
+                "name": "Whale song, live from the harbour",
+                "classification": "CPA 00.14.35",
+                "period": "05.19. - 05.19.",
+                "quantity": "3.00",
+                "unit": "pcs",
+                "unit_price": "329.80",
+                "vat_rate": "8",
+                "net": "989.40",
+                "vat": "79.15",
+                "gross": "1068.55"
+              },
+              {
+                "name": "Counting sheep in Welsh",
+                "classification": "CPA 00.14.35",
+                "period": "05.01. - 05.01.",
+                "quantity": "4.00",
+                "unit": "pcs",
+                "unit_price": "342.90",
+                "vat_rate": "8",
+                "net": "1371.60",
+                "vat": "109.72",
+                "gross": "1481.32"
+              },
+              {
+                "name": "Poem read by the harbour master",
+                "classification": "CPA 00.27.10",
+                "period": "05.02. - 05.02.",
+                "quantity": "1.00",
+                "unit": "pcs",
+                "unit_price": "355.00",
+                "vat_rate": "20",
+                "net": "355.00",
+                "vat": "71.00",
+                "gross": "426.00"
+              },
+              {
+                "name": "Lullaby on request",
+                "classification": "CPA 00.27.10",
+                "period": "05.03. - 05.03.",
+                "quantity": "2.00",
+                "unit": "pcs",
+                "unit_price": "368.10",
+                "vat_rate": "20",
+                "net": "736.20",
+                "vat": "147.24",
+                "gross": "883.44"
+              }
+            ],
+            "name": "Per call"
+          }
+        ],
+        "items_net": "17854.80",
+        "items_vat": "2770.02",
+        "items_gross": "20624.82",
+        "telecom_net": "17854.80",
+        "telecom_vat": "2770.06",
+        "telecom_gross": "20624.86",
+        "fees_net": "17854.80",
+        "fees_vat": "2770.06",
+        "fees_gross": "20624.86",
+        "non_telecom": "0.00",
+        "payment_changes": "0.00",
+        "payable": "20624.86"
+      },
+      {
+        "number": "00-000-0202",
+        "groups": [
+          {
+            "items": [
+              {
+                "name": "Bedtime tale line for a group of\nchildren",
+                "classification": "CPA 00.14.20",
+                "period": "05.01. - 05.31.",
+                "quantity": "1",
+                "unit": "month",
+                "unit_price": "6250.00",
+                "vat_rate": "20",
+                "net": "6250.00",
+                "vat": "1250.00",
+                "gross": "7500.00"
+              }
+            ],
+            "name": "Every month"
+          },
+          {
+            "items": [
+              {
+                "name": "Tale of the lighthouse keeper",
+                "classification": "CPA 00.14.35",
+                "period": "05.11. - 05.11.",
+                "quantity": "3.00",
+                "unit": "pcs",
+                "unit_price": "225.00",
+                "vat_rate": "8",
+                "net": "675.00",
+                "vat": "54.00",
+                "gross": "729.00"
+              },
+              {
+                "name": "Whale song, live from the harbour",
+                "classification": "CPA 00.14.35",
+                "period": "05.12. - 05.12.",
+                "quantity": "4.00",
+                "unit": "pcs",
+                "unit_price": "238.10",
+                "vat_rate": "8",
+                "net": "952.40",
+                "vat": "76.19",
+                "gross": "1028.59"
+              },
+              {
+                "name": "Counting sheep in Welsh",
+                "classification": "CPA 00.14.35",
+                "period": "05.13. - 05.13.",
+                "quantity": "1.00",
+                "unit": "pcs",
+                "unit_price": "251.20",
+                "vat_rate": "8",
+                "net": "251.20",
+                "vat": "20.09",
+                "gross": "271.29"
+              },
+              {
+                "name": "Poem read by the harbour master",
+                "classification": "CPA 00.14.35",
+                "period": "05.14. - 05.14.",
+                "quantity": "2.00",
+                "unit": "pcs",
+                "unit_price": "264.30",
+                "vat_rate": "8",
+                "net": "528.60",
+                "vat": "42.28",
+                "gross": "570.88"
+              },
+              {
+                "name": "Lullaby on request",
+                "classification": "CPA 00.14.35",
+                "period": "05.15. - 05.15.",
+                "quantity": "3.00",
+                "unit": "pcs",
+                "unit_price": "277.40",
+                "vat_rate": "8",
+                "net": "832.20",
+                "vat": "66.57",
+                "gross": "898.77"
+              },
+              {
+                "name": "Riddle of the day",
+                "classification": "CPA 00.27.10",
+                "period": "05.16. - 05.16.",
+                "quantity": "4.00",
+                "unit": "pcs",
+                "unit_price": "290.50",
+                "vat_rate": "20",
+                "net": "1162.00",
+                "vat": "232.40",
+                "gross": "1394.40"
+              },
+              {
+                "name": "Tide report at noon",
+                "classification": "CPA 00.27.10",
+                "period": "05.17. - 05.17.",
+                "quantity": "1.00",
+                "unit": "pcs",
+                "unit_price": "303.60",
+                "vat_rate": "20",
+                "net": "303.60",
+                "vat": "60.72",
+                "gross": "364.32"
+              },
+              {
+                "name": "Tale of the lighthouse keeper",
+                "classification": "CPA 00.27.10",
+                "period": "05.18. - 05.18.",
+                "quantity": "2.00",
+                "unit": "pcs",
+                "unit_price": "316.70",
+                "vat_rate": "20",
+                "net": "633.40",
+                "vat": "126.68",
+                "gross": "760.08"
+              },
+              {
+                "name": "Whale song, live from the harbour",
+                "classification": "CPA 00.27.10",
+                "period": "05.19. - 05.19.",
+                "quantity": "3.00",
+                "unit": "pcs",
+                "unit_price": "329.80",
+                "vat_rate": "20",
+                "net": "989.40",
+                "vat": "197.88",
+                "gross": "1187.28"
+              },
+              {
+                "name": "Counting sheep in Welsh",
+                "classification": "CPA 00.27.10",
+                "period": "05.01. - 05.01.",
+                "quantity": "4.00",
+                "unit": "pcs",
+                "unit_price": "342.90",
+                "vat_rate": "20",
+                "net": "1371.60",
+                "vat": "274.32",
+                "gross": "1645.92"
+              }
+            ],
+            "name": "Per call"
+          }
+        ],
+        "items_net": "13949.40",
+        "items_vat": "2401.13",
+        "items_gross": "16350.53",
+        "telecom_net": "13949.40",
+        "telecom_vat": "2401.15",
+        "telecom_gross": "16350.55",
+        "fees_net": "13949.40",
+        "fees_vat": "2401.15",
+        "fees_gross": "16350.55",
+        "non_telecom": "0.00",
+        "payment_changes": "0.00",
+        "payable": "16350.55"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "classification": "CPA 00.14.20",
+        "net": "20550.00",
+        "vat": "4110.00"
+      },
+      {
+        "rate": "20",
+        "classification": "CPA 00.27.10",
+        "net": "15464.80",
+        "vat": "3092.96"
+      },
+      {
+        "rate": "8",
+        "classification": "CPA 00.14.35",
+        "net": "18324.40",
+        "vat": "1465.95"
+      }
+    ],
+    "previous_balance": "21940.00",
+    "previous_balance_date": "2027-05-05",
+    "previous_invoice_number": "WW-2705-101",
+    "payments": [
+      {
+        "description": "Payment",
+        "payment_date": "2027-05-24",
+        "amount": "-21940.00"
+      }
+    ],
+    "remaining_balance": "0.00",
+    "current_balance": "63008.00",
+    "closing_balance": "63008.00",
+    "payments_until": "2027-06-04"
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "Example Ledger"
+    },
+    {
+      "name": "page_numbers",
+      "text": "1/4\n2/4\n3/4\n4/4"
+    },
+    {
+      "name": "appendix_note",
+      "text": "A walrus whispers twice before a tale starts."
+    }
+  ]
+}

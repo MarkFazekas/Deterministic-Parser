@@ -28,6 +28,8 @@ SPACE_REACH = 0.15
 LARGEST_SPACE = 1.5
 STROKE_MODES = frozenset((1, 5))
 FULL_COLOUR = 255
+# How many letters mark a font of which the file has only a part.
+PART_MARK = 6
 COLOUR_SPACES = frozenset(("DeviceGray", "CalGray", "DeviceRGB", "CalRGB", "DeviceCMYK", "ICCBased"))
 
 
@@ -78,6 +80,7 @@ class DrawingReader:
         start, baseline = direction.turn(*origin)
         character = Character(
             part.get_text(),
+            _read_font_name(part.fontname),
             *self._frame.place(_find_box(part, scale)),
             size=string.stated_size * scale.height,
             em=string.stated_em * direction.stretch * scale.height,
@@ -177,6 +180,15 @@ def _read_letter(part: Operand, character: Character, place: Point) -> Letter:
         checked_size=max(string.stated_size, character.size),
         has_width=part.has_width,
     )
+
+
+# A document has only a few fonts, and all letters of one then share the same name.
+@lru_cache
+def _read_font_name(name: str) -> str:
+    """Leaves out the mark of a font of which the file has only a part, such as "ABCDEF+Inter-Bold"."""
+    mark, _, rest = name.partition("+")
+    is_part = len(mark) == PART_MARK and mark.isupper()
+    return rest if is_part else name
 
 
 def _read_shape(part: Operand, position: int, area: Area) -> Shape:
