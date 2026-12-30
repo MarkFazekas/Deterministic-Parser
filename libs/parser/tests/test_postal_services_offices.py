@@ -4,21 +4,26 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
+from checks import parse_as
+from deterministic_parser import SHIPPED_LIBRARY, Complete
+from made_postal_services import Drawn, MadeInvoice, make_invoice
 from postal_services import (
     BOTH,
     FOREIGN,
     PLAIN,
     change_cell,
     change_row,
+    find_top,
     is_noticed,
     list_leftovers,
     list_messages,
     list_warnings,
+    read_complete,
     read_fields,
 )
 
 if TYPE_CHECKING:
-    from made_postal_services import MadeInvoice
+    from collections.abc import Iterator
 
 
 @BOTH
@@ -105,6 +110,32 @@ def test_name_that_is_cut_off(invoice: MadeInvoice) -> None:
 @pytest.mark.parametrize("day", ["2031.04.30", "2031.06.01"])
 def test_day_outside_the_period(invoice: MadeInvoice, day: str) -> None:
     assert is_noticed(change_row(invoice, "days", 0, 4, day))
+
+
+@BOTH
+def test_period_that_is_too_long(invoice: MadeInvoice) -> None:
+    for column, text in ((2, "1031.05.01"), (3, "7031.05.31")):
+        changed = change_row(invoice, "offices", 0, column, text)
+
+        assert is_noticed(changed)
+        assert invoice is FOREIGN or len(list_messages(changed, "dates_doubtful")) == 1
+
+
+@BOTH
+@pytest.mark.parametrize("distance", [12.75, 14.25])
+def test_first_day_is_nearer_to_its_header(invoice: MadeInvoice, distance: float) -> None:
+    """The browser moves each row to a whole pixel, which can make this distance smaller than the others."""
+    up = 14 - distance
+
+    def lift(drawn: list[Drawn]) -> Iterator[Drawn]:  # noqa: WPS430 -- it needs the distance
+        top = find_top(invoice, "day_label_end") + 1
+        for text in drawn:
+            is_below = text.page == 2 and top < text.top < 750
+            yield text._replace(top=text.top - up) if is_below else text
+
+    answer = parse_as(Complete, make_invoice(invoice, lift), SHIPPED_LIBRARY)
+
+    assert answer.data == read_complete(invoice).data
 
 
 @BOTH

@@ -142,6 +142,17 @@ def test_gross_values_of_an_office(printed: str, codes: set[str]) -> None:
     assert set(list_warnings(changed)) == codes
 
 
+@pytest.mark.parametrize(
+    ("printed", "code"),
+    [("80.881", "rounding_difference"), ("80.700", "amounts_do_not_add_up")],
+)
+def test_reduced_gross_values(printed: str, code: str) -> None:
+    """A few units between the post offices and the total are a rounding and no mistake."""
+    changed = change_row(PLAIN, "offices", 0, 7, printed)
+
+    assert set(list_warnings(changed)) == {code}
+
+
 @pytest.mark.parametrize("quantity", ["100", "1000"])
 def test_tolerance_does_not_grow(quantity: str) -> None:
     article, _, price = PLAIN.items[4]

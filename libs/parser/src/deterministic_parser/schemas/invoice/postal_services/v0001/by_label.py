@@ -68,12 +68,18 @@ def _start(document: Document, row: Row, known: Labels) -> Known | None:
         return None
     for label in known:
         if label.is_known(row.first.text):
-            beside = [row.second] if row.second else []
-            return label, Section(row.first, beside)
+            return _start_at(label, row.first, row.second)
     inline = document.split_label(row.first, *INLINE_LABELS)
     if inline is None or inline.rest is None or inline.label not in known:
         return None
     return inline.label, Section(inline.wording, [inline.rest])
+
+
+def _start_at(label: Label, title: Text, beside: Text | None) -> Known | None:
+    """Starts a section at its label. A text beside one that has its value below it belongs to nothing."""
+    if beside is None:
+        return label, Section(title, [])
+    return (label, Section(title, [beside])) if _is_beside(label) else None
 
 
 def _extend(label: Label, section: Section, row: Row) -> Known | None:
@@ -85,8 +91,14 @@ def _extend(label: Label, section: Section, row: Row) -> Known | None:
 
 
 def _choose(label: Label, row: Row) -> tuple[Text | None, Text | None]:
-    is_beside = label == labels.BUYER_CODE or label in DETAIL_LABELS
-    return (row.second, row.first) if is_beside else (row.first, row.second)
+    if _is_beside(label):
+        return row.second, row.first
+    return row.first, row.second
+
+
+def _is_beside(label: Label) -> bool:
+    """Tells whether the value of a label stands beside it."""
+    return label == labels.BUYER_CODE or label in DETAIL_LABELS
 
 
 def _is_buyer_even(sections: Sequence[Known]) -> bool:

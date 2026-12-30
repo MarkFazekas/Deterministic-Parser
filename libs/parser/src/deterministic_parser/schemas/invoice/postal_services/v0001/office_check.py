@@ -26,6 +26,8 @@ if TYPE_CHECKING:
 USUAL_DIFFERENCE = 1
 MOST_DIFFERENCE = 5
 DIFFER = "offices_differ"
+# In days. All originals have a period of a month.
+LONGEST_PERIOD = 366
 
 
 class OfficeSums(NamedTuple):
@@ -50,19 +52,25 @@ def find_office_mistakes(sums: OfficeSums, numbers: Numbers | None) -> Iterator[
 
 
 def find_wrong_days(sums: OfficeSums) -> Iterator[str]:
-    """Describes the days that are not in the period of their post office, and periods that end before they start."""
+    """Describes the days that are not in the period of their post office, and periods that nobody bills."""
     periods = defaultdict(list)
     for office in sums.offices:
-        start, end = office.period
         periods[office.key].append(office.period)
-        if end < start:
-            yield f'The period of the post office "{office.name}" ends on {end}, before it starts on {start}.'
+        yield from _check_period(office)
     for row in sums.details:
         own = periods.get(row.key, [])
         for day, _ in row.days:
             fitting = [period for period in own if period.start <= day <= period.end]
             if own and not fitting:
                 yield f'The day {day} is not in the period of the post office "{row.name}".'
+
+
+def _check_period(office: OfficeNumbers) -> Iterator[str]:
+    start, end = office.period
+    if end < start:
+        yield f'The period of the post office "{office.name}" ends on {end}, before it starts on {start}.'
+    if (end - start).days > LONGEST_PERIOD:
+        yield f'The period of the post office "{office.name}" from {start} to {end} is longer than a year.'
 
 
 def find_other_agreements(sums: OfficeSums, agreement: str) -> Iterator[Mismatch]:
@@ -109,11 +117,11 @@ def _compare_totals(sums: OfficeSums, numbers: Numbers) -> Iterator[Mismatch]:
     rows = (
         ("net amounts", [office.net for office in sums.offices], total.net),
         ("net amounts less the discount", [office.reduced_net for office in sums.offices], total.vat_base),
-        ("gross amounts less the discount", [office.reduced_gross for office in sums.offices], total.gross),
     )
     for words, amounts, printed in rows:
         added = (f"The {words} of the post offices add up to", sum(amounts, ZERO))
         yield from compare(added, ("the total is", printed), sums.decimals)
+    yield from _compare_reduced(sums, total.gross)
     # Before the difference of rounding is taken by one item.
     rounded = [_find_gross(item, sums.decimals) for item in numbers.items]
     exact = sum(rounded, ZERO)
@@ -121,6 +129,14 @@ def _compare_totals(sums: OfficeSums, numbers: Numbers) -> Iterator[Mismatch]:
     if gross != exact:
         first = ("The gross amounts of the post offices add up to", gross)
         yield describe_mismatch(first, ("the rounded ones of the items give", exact), sums.decimals, 2)
+
+
+def _compare_reduced(sums: OfficeSums, total: Decimal) -> Iterator[Mismatch]:
+    reduced = sum((office.reduced_gross for office in sums.offices), ZERO)
+    if reduced != total:
+        added = ("The gross amounts less the discount of the post offices add up to", reduced)
+        printed = ("the total is", total)
+        yield describe_mismatch(added, printed, sums.decimals, 2 * MOST_DIFFERENCE)
 
 
 def _find_gross(item: ItemNumbers, decimals: int) -> Decimal:

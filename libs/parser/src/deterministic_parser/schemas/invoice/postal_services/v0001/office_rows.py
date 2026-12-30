@@ -27,6 +27,9 @@ if TYPE_CHECKING:
 
     type Forms = Mapping[str, Callable[[str], object | None]]
 
+# From the last line of a header to the first row. The browser moves the row to a whole pixel, up or down.
+FIRST_ROW = 13.5
+
 AGREEMENT = "agreement_number"
 NAME = "name"
 DAY = "day"
@@ -105,22 +108,27 @@ def _classify_day(cells: Cells) -> str:
 
 
 def group_rows(before: Text, rows: Sequence[Row]) -> Sequence[Sequence[Row]]:
-    """Puts the lines of each post office together, or returns nothing if a line is missing between two others."""
+    """Puts the lines of each post office together, or returns nothing if a line is missing between two others.
+
+    The line before the first one is the last one of the header.
+    """
+    distance = FIRST_ROW
     for row in rows:
-        if not _can_follow(before, row):
+        if not _can_follow(before, row, distance):
             return ()
         before = row.line
+        distance = ROW
     letters = "".join(line.kind for line in rows)
     places = [match.span() for match in POST_OFFICE.finditer(letters)]
     return [rows[start:end] for start, end in places]
 
 
-def _can_follow(before: Text, row: Row) -> bool:
+def _can_follow(before: Text, row: Row, distance: float) -> bool:
     """Tells whether a line is at the right distance. A name does not go on at the next page."""
     if row.kind == MORE:
         return follows(before, row.line, WRAPPED_ROW)
     is_moved = row.line.page == before.page + 1
-    return is_moved or follows(before, row.line, ROW)
+    return is_moved or follows(before, row.line, distance)
 
 
 def list_names(group: Sequence[Row]) -> Sequence[Text]:

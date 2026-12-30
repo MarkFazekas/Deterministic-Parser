@@ -142,6 +142,9 @@ def _read_party(claims: Claims, label: Label, section: Section) -> None:
         return
     _read_lines(claims, f"{name}_name", lines[:count])
     _read_lines(claims, f"{name}_address", lines[count:])
+    if count == 1 and _can_name_go_on(lines, width):
+        message = f'"{lines[0].text}" fills its line, so check that the name does not go on at the next one.'
+        claims.document.warn("name_doubtful", message, lines[0])
     if 0 < len(lines) - count < ADDRESS_LINES:
         message = f"The address of the {name} does not have the {ADDRESS_LINES} lines that the layout always has."
         claims.document.warn("part_missing", message, lines[-1])
@@ -149,13 +152,19 @@ def _read_party(claims: Claims, label: Label, section: Section) -> None:
 
 def _count_name_lines(lines: Sequence[Text], width: float) -> int | None:
     """Counts the lines of the name, which can go on at the second line, or returns nothing if that is not certain."""
-    joints = [can_go_on(*pair, width) for pair in pairwise(lines)]
-    if not joints or not joints[0]:
+    # Below a name of one line, there are always as many lines.
+    if len(lines) == PARTY_LINES or not _can_name_go_on(lines, width):
         return 1
+    joints = [can_go_on(*pair, width) for pair in pairwise(lines)]
     # Every line that can go on does so only if there are as many as the usual ones do not explain.
     if sum(joints) != len(lines) - PARTY_LINES:
         return None
     return joints.index(False) + 1
+
+
+def _can_name_go_on(lines: Sequence[Text], width: float) -> bool:
+    pairs = pairwise(lines[:2])
+    return any(can_go_on(*pair, width) for pair in pairs)
 
 
 def _read_lines(claims: Claims, name: str, lines: Sequence[Text]) -> None:

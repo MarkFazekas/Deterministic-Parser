@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 from made_postal_services import Drawn
-from postal_services import BOTH, FOREIGN, PLAIN, change_row, is_noticed, list_leftovers, read_fields
+from postal_services import BOTH, FOREIGN, PLAIN, change_row, is_noticed, list_leftovers, list_warnings, read_fields
 
 if TYPE_CHECKING:
     from made_postal_services import MadeInvoice
@@ -54,6 +54,40 @@ def test_long_name_of_the_seller(invoice: MadeInvoice) -> None:
         changed = changed.move(name, down=12)
 
     assert read_fields(changed)["seller_name"] == f"{first}\n{last}"
+
+
+@BOTH
+@pytest.mark.parametrize("name", ["mailing_label", "site_label", "buyer_label"])
+def test_text_beside_the_label_of_an_address(invoice: MadeInvoice, name: str) -> None:
+    """Only the code of the buyer has its value there."""
+    stray = invoice.texts[name]._replace(across=482.4, text="7")
+
+    assert "7" in list_leftovers(invoice.add(stray))
+
+
+@BOTH
+@pytest.mark.parametrize("name", ["mailing", "site", "buyer"])
+def test_name_that_nearly_fills_its_line(invoice: MadeInvoice, name: str) -> None:
+    """The next word had no space there, but the three lines of an address prove that the name has one line."""
+    text = "Kite Works Consulting and Engineering Partners Limited"
+    changed = invoice.write(**{name: text, f"{name}_street": "Unit 5, Dock Road"})
+
+    fields = read_fields(changed)
+    assert fields[f"{name}_name"] == text
+    assert fields[f"{name}_address"].splitlines()[1] == "Unit 5, Dock Road"
+    assert list_warnings(changed) == ["name_doubtful"]
+
+
+@BOTH
+@pytest.mark.parametrize("gone", ["mailing_town", "mailing_street", "mailing_code"])
+def test_long_name_above_two_lines_of_an_address(invoice: MadeInvoice, gone: str) -> None:
+    """A name of two lines looks like one line above a whole address."""
+    names = [name for name in ("mailing_town", "mailing_street", "mailing_code") if name != gone]
+    street, code = (invoice.texts[name].text for name in names)
+    first = "Kite Works Consulting and Engineering Partners of Trial"
+    changed = invoice.write(mailing=first, mailing_town="Limited", mailing_street=street, mailing_code=code)
+
+    assert "name_doubtful" in list_warnings(changed)
 
 
 @BOTH
