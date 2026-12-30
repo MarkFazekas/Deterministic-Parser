@@ -1,0 +1,33 @@
+{
+  "template": "invoice/tensoft/0001",
+  "currency": "HUF",
+  "documentNumber": "8614/2027",
+  "sellerName": "Cedar Quay Boatyard Ltd.",
+  "sellerAddress": "00014 Sample City\n14 Example Street",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerPhone": "+00 555 0114",
+  "bankAccount": "00000000-00000014-00000000",
+  "iban": "XX00-00000000-00000014-00000000",
+  "sellerEmail": "boats@example.com",
+  "sellerWebsite": "boats.example.com",
+  "customerName": "Northfield Rowing Team",
+  "customerNumber": "3140",
+  "customerAddress": "00200 Test Springs\n240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "paymentMethod": "Card",
+  "fulfilmentDate": "2027-03-11",
+  "dueDate": "2027-04-07",
+  "issueDate": "2027-03-16",
+  "accountingDate": "2027-03-11",
+  "items": [
+    {
+      "description": "Rowing boat, hull sanded and varnished",
+      "identifier": "HULL-014",
+      "quantity": "1",
+      "unit": "pcs",
+      "unitCost": "86300",
+      "vatRate": "20"
+    }
+  ],
+  "softwareNote": "Printed with Example Billing 9, a fictional program"
+}

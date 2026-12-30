@@ -1,0 +1,114 @@
+<h1 class="title">Tensoft invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="document-heading">
+    <h2 id="document-heading" class="heading">Document</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="documents" [label]="labels.documentNumber" [field]="form.documentNumber" />
+        <gen-input-field [label]="labels.paymentMethod" [field]="form.paymentMethod" />
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          important="documents"
+          kind="date"
+          [label]="labels.issueDate"
+          [field]="form.issueDate"
+          [hint]="describeDate(form.issueDate().value(), formatDate(form.issueDate().value()))"
+        />
+        <gen-input-field
+          important="documents"
+          kind="date"
+          [label]="labels.dueDate"
+          [field]="form.dueDate"
+          [hint]="describeDate(form.dueDate().value(), formatDate(form.dueDate().value()))"
+        />
+        <gen-input-field
+          kind="date"
+          [label]="labels.fulfilmentDate"
+          [field]="form.fulfilmentDate"
+          [hint]="describeDate(form.fulfilmentDate().value(), formatDate(form.fulfilmentDate().value()))"
+        />
+        <gen-input-field
+          kind="date"
+          [label]="labels.accountingDate"
+          [field]="form.accountingDate"
+          [hint]="describeDate(form.accountingDate().value(), formatDate(form.accountingDate().value()))"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="seller-heading">
+    <h2 id="seller-heading" class="heading">Seller</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="documents" [label]="labels.sellerName" [field]="form.sellerName" />
+        <gen-input-field kind="lines" [label]="labels.sellerAddress" [field]="form.sellerAddress" />
+        <gen-input-field [label]="labels.sellerTaxNumber" [field]="form.sellerTaxNumber" />
+      </div>
+      <div class="column">
+        <gen-input-field [label]="labels.sellerPhone" [field]="form.sellerPhone" />
+        <gen-input-field [label]="labels.bankAccount" [field]="form.bankAccount" />
+        <gen-input-field [label]="labels.iban" [field]="form.iban" />
+        <gen-input-field kind="email" [label]="labels.sellerEmail" [field]="form.sellerEmail" />
+        <gen-input-field [label]="labels.sellerWebsite" [field]="form.sellerWebsite" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="customer-heading">
+    <h2 id="customer-heading" class="heading">Customer</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="documents" [label]="labels.customerName" [field]="form.customerName" />
+        <gen-input-field kind="lines" [label]="labels.customerAddress" [field]="form.customerAddress" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="In your program. Prints in brackets behind the name"
+          [label]="labels.customerNumber"
+          [field]="form.customerNumber"
+        />
+        <gen-input-field [label]="labels.customerTaxNumber" [field]="form.customerTaxNumber" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Items</h2>
+    <gen-items-list [items]="form.items" [currency]="form.currency().value()" />
+  </section>
+
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">Totals</h2>
+    <p>
+      The net amount of each item is rounded, then its VAT. The totals add up these amounts, so the VAT of a total can
+      differ a little from its rate.
+    </p>
+    <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+  </section>
+
+  <section class="section" aria-labelledby="notes-heading">
+    <h2 id="notes-heading" class="heading">Notes</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field hint="Prints in bold" kind="lines" [label]="labels.note" [field]="form.note" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="Prints at the bottom of every page, in three lines at most"
+          kind="lines"
+          [label]="labels.softwareNote"
+          [field]="form.softwareNote"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="documents" [form]="form" [missing]="missing()" />
+  </section>
+</form>

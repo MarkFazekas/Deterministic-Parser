@@ -1,0 +1,286 @@
+/* All lengths are in pt, measured in originals of 2025. */
+
+/* Whole pixels, 0.75pt each. With fractions, pages can drift. */
+@page {
+  size: a4;
+  margin: 36pt 27.75pt 24pt;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* The original sets the letters closer than the font does, most of all in bold. */
+body {
+  --line: linear-gradient(#000, #000);
+
+  font:
+    7.874pt/9.924pt Arial,
+    Arimo,
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #000;
+  letter-spacing: -0.04pt;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+h1,
+h2,
+th,
+dd,
+.name,
+.address,
+.tax-number,
+.description,
+.sum,
+.totals,
+.note {
+  font-size: 8.374pt;
+  font-weight: 700;
+  letter-spacing: -0.235pt;
+}
+
+p,
+dd,
+tbody td {
+  white-space: pre-wrap;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+
+/* The padding keeps the space of the footer free on every page. */
+main {
+  padding: 0 0.3pt 40pt 0.4pt;
+  box-decoration-break: clone;
+}
+
+h1 {
+  padding: 2.5pt 0 0.55pt;
+  font-size: 14.464pt;
+  line-height: 17pt;
+  text-align: center;
+  letter-spacing: -0.205pt;
+}
+
+/* No border is thinner than one pixel, which is 0.75pt, so backgrounds draw every line, 0.375pt thick. Those at the
+   sides are too long and get cut, or a gap would remain between two rows. The lower line of this box is the upper one of
+   the table. */
+.parties {
+  display: grid;
+  grid-template-columns: 269.3pt 1fr;
+  min-height: 133.8pt;
+  background:
+    var(--line) 0 0 / 100% 0.375pt no-repeat,
+    var(--line) 0 0 / 0.375pt calc(100% + 0.75pt) no-repeat,
+    var(--line) 269.3pt 0 / 0.375pt calc(100% + 0.75pt) no-repeat,
+    var(--line) 100% 0 / 0.375pt calc(100% + 0.75pt) no-repeat;
+  box-decoration-break: clone;
+}
+
+section {
+  padding: 2.5pt 5.9pt 7.6pt;
+}
+
+h2 {
+  width: fit-content;
+  padding: 0 7pt 2.98pt 0;
+  margin-bottom: 1.85pt;
+  background: var(--line) 0 100% / 100% 0.375pt no-repeat;
+}
+
+/* The original keeps a second line for the name, and one more than it needs for the address. */
+.name {
+  min-height: 19.85pt;
+}
+
+.address {
+  min-height: 29.77pt;
+}
+
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+}
+
+th,
+td {
+  vertical-align: top;
+  text-align: start;
+}
+
+.details,
+.heading {
+  background:
+    var(--line) 0 0 / 100% 0.375pt no-repeat,
+    var(--line) 0 0 / 0.375pt calc(100% + 0.75pt) no-repeat,
+    var(--line) 100% 0 / 0.375pt calc(100% + 0.75pt) no-repeat;
+}
+
+/* The places of the cells follow the centres of their texts. */
+.details dl {
+  display: grid;
+  grid-template-columns: 85.1pt 70.6pt 85.4pt 84.8pt 96.7pt 1fr;
+  padding: 2.39pt 0 2.46pt;
+  text-align: center;
+}
+
+.details dd {
+  min-height: 9.924pt;
+}
+
+.details dl > div {
+  padding: 0 2pt;
+}
+
+.details .number {
+  padding-left: 4.3pt;
+}
+
+.number dd {
+  margin-top: -0.75pt;
+  font-size: 10.4pt;
+  letter-spacing: -0.14pt;
+}
+
+.heading th {
+  padding: 2.24pt 5.9pt 0;
+}
+
+/* The empty line above the first item belongs to the row, so that every page repeats it with the header. */
+.columns {
+  background:
+    var(--line) 0 calc(100% - 11.8pt) / 100% 0.375pt no-repeat,
+    var(--line) 0 0 / 0.375pt calc(100% - 11.8pt) no-repeat,
+    var(--line) 100% 0 / 0.375pt calc(100% - 11.8pt) no-repeat;
+}
+
+.columns th {
+  padding-bottom: 14.7pt;
+}
+
+col:nth-child(1) {
+  width: 93.6pt;
+}
+
+col:nth-child(2) {
+  width: 68pt;
+}
+
+col:nth-child(3),
+col:nth-child(4) {
+  width: 79.5pt;
+}
+
+col:nth-child(5) {
+  width: 39pt;
+}
+
+col:nth-child(6) {
+  width: 74.4pt;
+}
+
+/* The numbers end at the right of their columns. The unit and the rate start at the left. */
+:is(.columns th, .item td):not(:nth-child(2), :nth-child(5)),
+.sum td {
+  padding-right: 2.65pt;
+  text-align: right;
+}
+
+:is(.columns th, .item td):nth-child(2) {
+  padding-left: 11.4pt;
+}
+
+:is(.columns th, .item td):nth-child(5),
+.sum td:nth-child(3) {
+  padding-left: 3.2pt;
+  text-align: start;
+}
+
+:is(.item, .sum) td:last-child {
+  padding-right: 0;
+}
+
+.columns th:last-child {
+  padding-right: 8.5pt;
+}
+
+.item .description td {
+  padding: 0 5.9pt;
+  text-align: start;
+}
+
+.item .description :last-child {
+  padding-left: 14.2pt;
+}
+
+.sum th {
+  padding-left: 5.9pt;
+}
+
+.sum:first-child {
+  background: var(--line) 0 2.55pt / 100% 0.375pt no-repeat;
+}
+
+.sum:first-child > * {
+  padding-top: 4.87pt;
+}
+
+.closing .totals {
+  padding: 9.88pt 0 0 218.45pt;
+  white-space: normal;
+}
+
+.totals div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 8pt;
+}
+
+.totals dd {
+  text-align: right;
+}
+
+.totals .payable {
+  padding-top: 18.4pt;
+  line-height: 12pt;
+}
+
+.payable > * {
+  font-size: 10.4pt;
+  letter-spacing: -0.16pt;
+}
+
+.note {
+  padding: 9.54pt 5.9pt 0;
+}
+
+/* An item stays together, and so do the sums. Only a block taller than a page is split. The sums are rows of the table,
+   so that Chromium moves the last item along with them and repeats the header above. */
+.item,
+.closing {
+  break-inside: avoid;
+}
+
+.closing {
+  break-before: avoid;
+}
+
+/* On every page. It comes last, so its text does too. */
+footer {
+  position: fixed;
+  right: 0.3pt;
+  bottom: 0;
+  left: 0.4pt;
+  padding: 2.4pt 5.9pt 2.3pt;
+  text-align: center;
+  background: var(--line) 0 0 / 100% 0.375pt no-repeat;
+}
+
+footer p {
+  min-height: 9.924pt;
+}

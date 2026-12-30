@@ -1,0 +1,8 @@
+# The name of the template
+Tensoft
+
+# Fixed label of the design: the first line of the header of the table
+Product / Service
+
+# Names of CSS properties
+font weight letter spacing

@@ -1,0 +1,48 @@
+{
+  "template": "invoice/tensoft/0001",
+  "currency": "EUR",
+  "documentNumber": "8655/2027",
+  "sellerName": "Cedar Quay Boatyard Ltd.",
+  "sellerAddress": "00014 Sample City\n14 Example Street",
+  "sellerTaxNumber": "00000014-0-00",
+  "iban": "XX00-00000000-00000014-00000000",
+  "sellerEmail": "boats@example.com",
+  "customerName": "Casey Example",
+  "customerAddress": "00630 Sample Harbour\n63 Example Pier",
+  "paymentMethod": "Card",
+  "fulfilmentDate": "2027-07-20",
+  "dueDate": "2027-08-17",
+  "issueDate": "2027-07-22",
+  "accountingDate": "2027-07-20",
+  "items": [
+    {
+      "description": "Book of knots, printed",
+      "quantity": "3",
+      "unit": "pcs",
+      "unitCost": "14.65",
+      "vatRate": "5"
+    },
+    {
+      "description": "Canoe paddle, ash wood",
+      "identifier": "PAD-021",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "63.9",
+      "vatRate": "20"
+    },
+    {
+      "description": "Safety check for a youth team",
+      "quantity": "1",
+      "unitCost": "48.35"
+    },
+    {
+      "description": "Paddle blade, resin coat",
+      "identifier": "PAD-035",
+      "quantity": "2",
+      "unit": "pcs",
+      "unitCost": "17.445",
+      "vatRate": "20"
+    }
+  ],
+  "softwareNote": "Printed with Example Billing 9, a fictional program"
+}

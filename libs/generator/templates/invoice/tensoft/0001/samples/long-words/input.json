@@ -1,0 +1,41 @@
+{
+  "template": "invoice/tensoft/0001",
+  "currency": "HUF",
+  "documentNumber": "BOATYARD/EAST/2027/000008671-B",
+  "sellerName": "Cedar Quay Boatyard, Sailmakers and Traditional Rope Splicers of the Upper Example Harbour Ltd.",
+  "sellerAddress": "00014 Sample City\nBuilding 14, second gate behind the old boathouse, 14 Example Street\nSample County",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerPhone": "+00 555 0114",
+  "bankAccount": "00000000-00000014-00000000",
+  "iban": "XX00-00000000-00000014-00000000",
+  "sellerEmail": "the.workshop.for.wooden.boats.and.ropes.of.every.length@boats.example.com",
+  "sellerWebsite": "boats.example.com",
+  "customerName": "RowingSocietyRowingSocietyRowingSocietyRowingSocietyRowingSocietyRowingSociety",
+  "customerNumber": "3140-00063",
+  "customerAddress": "00200 Test Springs\n240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "paymentMethod": "Two instalments by card",
+  "fulfilmentDate": "2027-09-02",
+  "dueDate": "2027-10-12",
+  "issueDate": "2027-09-14",
+  "accountingDate": "2027-09-02",
+  "items": [
+    {
+      "description": "Restoration of a clinker-built rowing boat of twelve seats, with new ribs, new bronze rivets and four coats of varnish",
+      "identifier": "CLINKER-12-SEATS-NEW-RIBS-AND-BRONZE-RIVETS-0000014",
+      "quantity": "1",
+      "unit": "complete boat",
+      "unitCost": "987654321.55",
+      "vatRate": "20"
+    },
+    {
+      "description": "BoatCushionBoatCushionBoatCushionBoatCushionBoatCushionBoatCushionBoatCushion",
+      "quantity": "123456.75",
+      "unit": "running metres",
+      "unitCost": "6384.125",
+      "vatRate": "20"
+    }
+  ],
+  "note": "The boat stays under its cover in the east dock until the whole amount has arrived. Please bring a trailer with a flat bed and two people who can lift, because the crane does not work in strong wind.",
+  "softwareNote": "Printed with Example Billing 9, a fictional program for small workshops, which has never been sold to anybody and never will be\nVersion 9.14"
+}
