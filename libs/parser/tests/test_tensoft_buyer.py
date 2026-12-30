@@ -3,6 +3,7 @@
 from typing import TYPE_CHECKING
 
 import pytest
+from deterministic_parser.schemas.invoice.tensoft.v0001.labels import UNIT
 from tensoft import BOTH, list_leftovers, list_warnings, read_fields, vary
 
 if TYPE_CHECKING:
@@ -138,3 +139,24 @@ def test_third_line_of_address_with_label(invoice: MadeInvoice) -> None:
 @BOTH
 def test_long_number_in_address(invoice: MadeInvoice, line: str) -> None:
     assert list_warnings(vary(invoice, buyer_address=(line, "31 Pretend Road"))) == ["unusual_number"]
+
+
+@pytest.mark.parametrize("wording", UNIT.wordings)
+@pytest.mark.parametrize("line", ["{} 5", "{} 5B, Dock Road", "{} 12 Dock Road"])
+@BOTH
+def test_address_with_the_word_of_a_label(invoice: MadeInvoice, line: str, wording: str) -> None:
+    """Without a colon and with a short number, it is the number of a flat, in any language."""
+    address = ("00313 Pretend Town", line.format(wording))
+    changed = vary(invoice, seller_address=address, buyer_address=address)
+
+    fields = read_fields(changed)
+    assert fields["seller_address"] == fields["buyer_address"] == "\n".join(address)
+    assert list_warnings(changed) == ["labelled_line_in_text"] * 2
+
+
+@pytest.mark.parametrize("wording", UNIT.wordings)
+@pytest.mark.parametrize("value", [": 5", " 61.43", " 6,143", " 61 Ft", " 2031.05.08", ""])
+def test_label_with_its_value_in_an_address(wording: str, value: str) -> None:
+    line = f"{wording}{value}"
+
+    assert line in list_leftovers(vary(buyer_address=("00313 Pretend Town", line)))

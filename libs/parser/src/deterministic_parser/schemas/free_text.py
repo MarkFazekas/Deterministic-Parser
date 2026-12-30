@@ -4,6 +4,7 @@ import re
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
+from deterministic_parser.schemas.currencies import CODES
 from deterministic_parser.schemas.spacing import SHORTEST_DISTANCE, measure_distance
 
 if TYPE_CHECKING:
@@ -27,6 +28,13 @@ PRINTED_VALUE = r"[:#]?(?:\s+\S*[0-9]|[0-9]+(?!\S))"
 # What follows a usual word in a name or an address, as in "Total Tools", "Total & Sons", "Total-Tools", "Total, Sam",
 # "Total - Tools", "Total's" and "total@hut.example".
 NAME_GOES_ON = rf"\w|\s*&|[@.'\u2019]{LETTER}|\s*[,\u2013\u2014-]?\s*{LETTER}"
+# A currency behind a number makes it an amount. They are written as here, so "Top Floor" has none.
+CURRENCY = rf"(?:{'|'.join((*CODES, 'Ft', 'Kč', 'zł', 'kr', 'Rs', 'Rp', '[Ee]uros?'))})(?!{LETTER})"
+# A year behind the next word makes it a date, as in "8 May 2031".
+OTHER_WORD = rf"(?!{CURRENCY}){LETTER}++(?![^\w\s]?\s+[0-9]{{4}}(?![0-9]))"
+# The number of a flat or a hall, as in "Unit 5", "Unit 5B, Dock Road" and "Unit 31-33 Dock Road". It is no
+# amount, no date and no long number.
+SHORT_NUMBER = rf"\s+[0-9]{{1,4}}(?:-[0-9]{{1,4}})?{LETTER}?(?:[.,]?$|,?\s+{OTHER_WORD})"
 # As a part of the font size.
 SAME_SIZE = 0.05
 
@@ -55,7 +63,8 @@ def read_free_text(
 
     A block with a known label may be more than one text, so it stays a leftover. Any label of the schema counts at the
     start of a line if no word follows, as in "Total" and "Total: 17". If a word and a digit follow, as in
-    "Total USD 17", the line is read with a warning, and "Total Tools Ltd" is a name. The `clear` ones, which nobody
+    "Total USD 61", or a short number without a colon, as in "Unit 5, Dock Road", the line is read with a warning.
+    "Total Tools Ltd" is a name. The `clear` ones, which nobody
     writes into a name or an address, count anywhere, unless they are `usual` in this layout: then they cause a
     warning. So does a label that nobody knows, such as "Fax: 23".
 
@@ -63,7 +72,7 @@ def read_free_text(
     and `TextFlow` tells whether they go on at the next page.
     """
     start = _match_start(document.labels)
-    refused = rf"{start}(?!{NAME_GOES_ON})|{_match_anywhere(clear)}"
+    refused = rf"{start}(?!{NAME_GOES_ON}|{SHORT_NUMBER})|{_match_anywhere(clear)}"
     found = [line.search(refused) for line in lines]
     if any(found) or not _is_even(lines):
         return False

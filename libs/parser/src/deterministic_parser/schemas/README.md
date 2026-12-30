@@ -152,9 +152,10 @@ It reads all lines or none, and the answer tells which:
 | ------------------------------------------------------------- | ---------------------------------------------------- |
 | `VAT ID: 17`, `2nd Tax ID: 5`, `8 Lane, Fax: 23`              | It is read, with the warning `labelled_line_in_text` |
 | `Total USD 17`, with any label, a word and a digit            | It is read, with the same warning                    |
+| `Unit 5, Dock Road`, `Total 5`, with a usual label            | It is read, with the same warning                    |
 | `c/o: Sam`, `Open 10:30`, `Total Tools Ltd`                   | It is read                                           |
 | `DUE DATE 17`, `8 Lane, due date 17`, with a clear label      | The block stays a leftover                           |
-| `Total`, `(Total)`, `Total: 17`, with any label of the schema | The block stays a leftover                           |
+| `Total`, `Total: 5`, `Total 5.00`, with any label             | The block stays a leftover                           |
 | Small print, a wide gap, a line too close to the one above it | The block stays a leftover                           |
 
 - Take the lines first, as the layout has them: their edge, their distance, and with [`TextFlow`](#texts-over-several-pages) whether they go on at the next page.
