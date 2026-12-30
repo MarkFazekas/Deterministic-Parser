@@ -43,6 +43,8 @@
       "@generator/invoice-billsoft-0001-page": ["./libs/generator/templates/invoice/billsoft/0001/page/src/index.ts"],
       "@generator/invoice-billzone-0001-model": ["./libs/generator/templates/invoice/billzone/0001/model/src/index.ts"],
       "@generator/invoice-billzone-0001-page": ["./libs/generator/templates/invoice/billzone/0001/page/src/index.ts"],
+      "@generator/invoice-dhl-duty-0001-model": ["./libs/generator/templates/invoice/dhl-duty/0001/model/src/index.ts"],
+      "@generator/invoice-dhl-duty-0001-page": ["./libs/generator/templates/invoice/dhl-duty/0001/page/src/index.ts"],
       "@generator/invoice-digistore24-0001-model": [
         "./libs/generator/templates/invoice/digistore24/0001/model/src/index.ts"
       ],
@@ -69,6 +71,8 @@
       "@generator/invoice-nav-online-0001-page": [
         "./libs/generator/templates/invoice/nav-online/0001/page/src/index.ts"
       ],
+      "@generator/invoice-netfone-0001-model": ["./libs/generator/templates/invoice/netfone/0001/model/src/index.ts"],
+      "@generator/invoice-netfone-0001-page": ["./libs/generator/templates/invoice/netfone/0001/page/src/index.ts"],
       "@generator/invoice-purchase-confirmed-0001-model": [
         "./libs/generator/templates/invoice/purchase-confirmed/0001/model/src/index.ts"
       ],
@@ -159,6 +163,8 @@
       "@generator/invoice-woocommerce-0001-page": [
         "./libs/generator/templates/invoice/woocommerce/0001/page/src/index.ts"
       ],
+      "@generator/invoice-yettel-0001-model": ["./libs/generator/templates/invoice/yettel/0001/model/src/index.ts"],
+      "@generator/invoice-yettel-0001-page": ["./libs/generator/templates/invoice/yettel/0001/page/src/index.ts"],
       "@generator/renderer": ["./libs/generator/renderer/src/index.ts"],
       "@generator/shared": ["./libs/generator/shared/src/index.ts"],
       "@generator/shared/arimo": ["./libs/generator/shared/src/lib/arimo.ts"],

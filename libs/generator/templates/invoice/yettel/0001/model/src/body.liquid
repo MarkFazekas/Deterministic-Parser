@@ -1,0 +1,399 @@
+<main>
+  <section class="invoice">
+    <div class="top">
+      <div>
+        <div class="title">
+          <div class="logo">{% if logo != blank %}<img src="{{ logo }}" alt="Logo">{% endif %}</div>
+          <div>
+            <h1>Bill / Invoice</h1>
+            <p>Original invoice, copy 1 (1/1)</p>
+          </div>
+        </div>
+        <div class="customer">
+          <h2>Buyer name, address<small>/Customer name, address</small></h2>
+          {%- if customerName != blank %}
+          <p>{{ customerName }}</p>
+          {%- endif %}
+          {%- if customerAddress != blank %}
+          <p>{{ customerAddress }}</p>
+          {%- endif %}
+        </div>
+      </div>
+      <div>
+        <div class="seller">
+          {%- if sellerName != blank %}
+          <p>{{ sellerName }}</p>
+          {%- endif %}
+          {%- if sellerAddress != blank %}
+          <p>{{ sellerAddress }}</p>
+          {%- endif %}
+          {%- if sellerTaxNumber != blank %}
+          <p>Tax administration number: {{ sellerTaxNumber }}</p>
+          {%- endif %}
+          {%- if sellerAccount != blank %}
+          <p>Bank account: {{ sellerAccount }}</p>
+          {%- endif %}
+          {%- if sellerWebsite != blank or sellerPhone != blank %}
+          <p>{{ sellerWebsite }}{% if sellerWebsite != blank and sellerPhone != blank %} - {% endif %}{% if sellerPhone != blank %}Customer service: {{ sellerPhone }}{% endif %}</p>
+          {%- endif %}
+        </div>
+        <h2>Invoice payer<small>/Bill payer</small></h2>
+        <div class="payer">
+          {%- if payerName != blank %}
+          <p>{{ payerName }}</p>
+          {%- endif %}
+          {%- if payerAddress != blank %}
+          <p>{{ payerAddress }}</p>
+          {%- endif %}
+        </div>
+      </div>
+    </div>
+    <div class="details">
+      <dl>
+        <div><dt>Invoiced period<small>/Billing period</small></dt><dd>{{ period }}</dd></div>
+        <div><dt>Date of bill<small>/Invoice date</small></dt><dd>{{ issueDate }}</dd></div>
+        <div><dt>Pay no later than<small>/Payment due date</small></dt><dd class="strong">{{ dueDate }}</dd></div>
+        <div><dt>Day of supply<small>/Fulfillment date</small></dt><dd>{{ supplyDate }}</dd></div>
+        <div><dt>Way to pay<small>/Method of payment</small></dt><dd>{{ paymentMethod }}</dd></div>
+      </dl>
+      <dl>
+        <div><dt>Bill number<small>/Invoice number</small></dt><dd class="strong">{{ invoiceNumber }}</dd></div>
+        <div><dt>{{ brandName }} number<small>/{{ brandName }} ID</small></dt><dd>{{ customerNumber }}</dd></div>
+        <div><dt>Invoicing number<small>/Billing ID</small></dt><dd>{{ billingId }}</dd></div>
+      </dl>
+    </div>
+    <p class="payable"><span>To pay</span><span>{{ first.payable.gross }} {{ sign }}</span></p>
+    <div class="overview">
+      <div>
+        <table>
+          <colgroup><col><col><col><col></colgroup>
+          <tbody>
+            <tr>
+              <th scope="col">Fees of the period</th>
+              <th scope="col">Net amount {{ sign }}</th>
+              <th scope="col">VAT amount {{ sign }}</th>
+              <th scope="col">Total {{ sign }}</th>
+            </tr>
+            <tr>
+              <td colspan="4">Fees of services at SIM level</td>
+            </tr>
+            <tr class="part">
+              <td>Fees of telecom services</td>
+              <td>{{ first.total.net }}</td>
+              <td>{{ first.total.vat }}</td>
+              <td>{{ first.total.gross }}</td>
+            </tr>
+            <tr class="sum">
+              <th scope="row">Total</th>
+              <td>{{ first.total.net }}</td>
+              <td>{{ first.total.vat }}</td>
+              <td>{{ first.total.gross }}</td>
+            </tr>
+            <tr class="changes">
+              <th colspan="4">Items that change the amount to pay</th>
+            </tr>
+            <tr class="part">
+              <td colspan="4">No item changes the amount to pay</td>
+            </tr>
+            <tr class="sum">
+              <th scope="row">To pay</th>
+              <td>{{ first.payable.net }}</td>
+              <td>{{ first.payable.vat }}</td>
+              <td>{{ first.payable.gross }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="notes">
+          {%- if customerTaxNumber != blank %}
+          <p><b>Your tax number: {{ customerTaxNumber }}</b></p>
+          {%- endif %}
+          {%- if directDebitId != blank or notes != blank %}
+          <p>{% if directDebitId != blank %}Your ID for <b>direct debit</b>: {{ directDebitId }}{% if notes != blank %} {% endif %}{% endif %}{{ notes }}</p>
+          {%- endif %}
+        </div>
+      </div>
+      {%- if qrCode != blank %}
+      <div class="qr-code">
+        <svg viewBox="0 0 {{ qrCode.size }} {{ qrCode.size }}" preserveAspectRatio="none" role="img" aria-label="{{ qrCode.text }}"><path d="{{ qrCode.path }}"/></svg>
+        <p>Scan this QR code to pay by bank card online!</p>
+      </div>
+      {%- endif %}
+    </div>
+    <div class="end">
+      <div>
+        <p>{{ signatureNote }}</p>
+        <p class="software">{{ software }}</p>
+      </div>
+      <div class="certificate">
+        <div>{% if certificateLogo != blank %}<img src="{{ certificateLogo }}" alt="Certificate">{% endif %}</div>
+        <p>{{ certificateText }}</p>
+      </div>
+    </div>
+  </section>
+  <table class="appendix">
+    <thead>
+      <tr>
+        <td>
+          <div class="bottom"><p class="software">{{ software }}</p></div>
+          <div class="head">
+            <p class="heading">Bill annex / Invoice Appendix</p>
+            <div>
+              <div class="logo">{% if logo != blank %}<img src="{{ logo }}" alt="Logo">{% endif %}</div>
+              <dl>
+                <div><dt>Invoiced period<small>/Billing period</small></dt><dd>{{ period }}</dd></div>
+                <div><dt>Date of bill<small>/Invoice date</small></dt><dd>{{ issueDate }}</dd></div>
+                <div><dt>Bill number<small>/Invoice number</small></dt><dd>{{ invoiceNumber }}</dd></div>
+              </dl>
+            </div>
+            <div>
+              <div class="seller">
+                {%- if sellerName != blank %}
+                <p>{{ sellerName }}</p>
+                {%- endif %}
+                {%- if sellerAddress != blank %}
+                <p>{{ sellerAddress }}</p>
+                {%- endif %}
+                {%- if sellerTaxNumber != blank %}
+                <p>Tax administration number: {{ sellerTaxNumber }}</p>
+                {%- endif %}
+                {%- if sellerAccount != blank %}
+                <p>Bank account: {{ sellerAccount }}</p>
+                {%- endif %}
+                {%- if sellerWebsite != blank or sellerPhone != blank %}
+                <p>{{ sellerWebsite }}{% if sellerWebsite != blank and sellerPhone != blank %} - {% endif %}{% if sellerPhone != blank %}Customer service: {{ sellerPhone }}{% endif %}</p>
+                {%- endif %}
+              </div>
+              <p class="strong">Buyer name, address<small>/Customer name, address</small></p>
+              {%- if customerName != blank %}
+              <p>{{ customerName }}</p>
+              {%- endif %}
+              {%- if customerAddress != blank %}
+              <p>{{ customerAddress }}</p>
+              {%- endif %}
+            </div>
+          </div>
+        </td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="content">
+          {%- if appendixNote != blank %}
+          <p class="note first">{{ appendixNote }}</p>
+          {%- endif %}
+          <h2 class="chapter">Fees of the period</h2>
+          <h3 class="block">Fees of services at SIM level</h3>
+          {%- if phones.size == 0 %}
+          <p class="note">There are no fees to invoice.</p>
+          {%- endif %}
+          {%- for phone in phones %}
+          {%- if phone.phoneNumber != blank %}
+          <h4 class="chapter">Mobile number {{ phone.phoneNumber }}</h4>
+          {%- endif %}
+          <h5>Telecom services</h5>
+          <table class="items">
+            <colgroup><col><col><col><col><col><col><col><col><col><col></colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Description</th>
+                <th scope="col">Period</th>
+                <th scope="col">Number<br>of calls<br>pcs</th>
+                <th scope="col">Invoiced<br>quantity</th>
+                <th scope="col">Invoiced<br>unit</th>
+                <th scope="col">Net<br>unit price<br>{{ sign }}</th>
+                <th scope="col">VAT<br>rate %</th>
+                <th scope="col">Net<br>amount {{ sign }}</th>
+                <th scope="col">VAT<br>amount {{ sign }}</th>
+                <th scope="col">Total {{ sign }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for row in phone.rows %}
+              {%- if row.kind == 'item' %}
+              <tr>
+                <td>{{ row.text }}</td>
+                <td>{{ row.period }}</td>
+                <td>{{ row.calls }}</td>
+                <td>{{ row.quantity }}</td>
+                <td>{{ row.unit }}</td>
+                <td>{{ row.unitCost }}</td>
+                <td>{{ row.vatRate }}</td>
+                <td>{{ row.net }}</td>
+                <td>{{ row.vat }}</td>
+                <td>{{ row.gross }}</td>
+              </tr>
+              {%- elsif row.kind == 'nothing' %}
+              <tr>
+                <td colspan="10">There are no fees to invoice.</td>
+              </tr>
+              {%- else %}
+              <tr class="group">
+                <th colspan="10">{% if row.kind == 'classification' %}CPA {% endif %}{{ row.text }}</th>
+              </tr>
+              {%- endif %}
+              {%- endfor %}
+              <tr class="sum">
+                <th scope="row" colspan="7">Total</th>
+                <td>{{ phone.itemSum.net }}</td>
+                <td>{{ phone.itemSum.vat }}</td>
+                <td>{{ phone.itemSum.gross }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <h5>All fees at SIM level</h5>
+          <table class="sums">
+            <colgroup><col><col><col><col></colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Description</th>
+                <th scope="col">Net<br>amount {{ sign }}</th>
+                <th scope="col">VAT<br>amount {{ sign }}</th>
+                <th scope="col">Total {{ sign }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Telecom services</td>
+                <td>{{ phone.total.net }}</td>
+                <td>{{ phone.total.vat }}</td>
+                <td>{{ phone.total.gross }}</td>
+              </tr>
+              <tr class="sum">
+                <th scope="row">{% if phone.phoneNumber != blank %}{{ phone.phoneNumber }} mobile number fees{% else %}Mobile number fees{% endif %}</th>
+                <td>{{ phone.total.net }}</td>
+                <td>{{ phone.total.vat }}</td>
+                <td>{{ phone.total.gross }}</td>
+              </tr>
+            </tbody>
+          </table>
+          {%- endfor %}
+          {%- if phones.size > 0 %}
+          <h2 class="chapter">Bill summary</h2>
+          <h3 class="block">Summary by SIM and by bill</h3>
+          <table class="summary">
+            <colgroup><col><col><col><col><col><col><col><col></colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Mobile number</th>
+                <th scope="col">Telecom<br>services {{ sign }}</th>
+                <th scope="col">Non-telecom<br>services {{ sign }}</th>
+                <th scope="col">Net<br>amount {{ sign }}</th>
+                <th scope="col">VAT<br>amount {{ sign }}</th>
+                <th scope="col">Total {{ sign }}</th>
+                <th scope="col">Items that change<br>the payment {{ sign }}</th>
+                <th scope="col">To pay {{ sign }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for phone in phones %}
+              <tr>
+                <td>{{ phone.phoneNumber }}</td>
+                <td>{{ phone.total.net }}</td>
+                <td>{{ zero }}</td>
+                <td>{{ phone.total.net }}</td>
+                <td>{{ phone.total.vat }}</td>
+                <td>{{ phone.total.gross }}</td>
+                <td>{{ zero }}</td>
+                <td>{{ phone.total.gross }}</td>
+              </tr>
+              {%- endfor %}
+              <tr class="sum">
+                <th scope="row">Fees in total</th>
+                <td>{{ total.net }}</td>
+                <td>{{ zero }}</td>
+                <td>{{ total.net }}</td>
+                <td>{{ total.vat }}</td>
+                <td>{{ total.gross }}</td>
+                <td>{{ zero }}</td>
+                <td>{{ total.gross }}</td>
+              </tr>
+            </tbody>
+          </table>
+          {%- endif %}
+          {%- if serviceNote != blank %}
+          <p class="note">{{ serviceNote }}</p>
+          {%- endif %}
+          <h2 class="block">Settlement information</h2>
+          <table class="account">
+            <colgroup><col><col><col></colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Description</th>
+                <th scope="col">Date</th>
+                <th scope="col">Total {{ sign }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- if hasPrevious %}
+              <tr>
+                <td>{% if previousInvoiceNumber != blank %}Balance at the last invoice (invoice number: {{ previousInvoiceNumber }} ){% endif %}</td>
+                <td>{{ previousInvoiceDate }}</td>
+                <td>{{ previousBalance }}</td>
+              </tr>
+              {%- endif %}
+              <tr class="group">
+                <th colspan="3">Financial settlements</th>
+              </tr>
+              {%- for payment in payments %}
+              <tr>
+                <td>Payment</td>
+                <td>{{ payment.date }}</td>
+                <td>{{ payment.amount }}</td>
+              </tr>
+              {%- endfor %}
+              <tr class="sum">
+                <th scope="row" colspan="2">Remaining balance</th>
+                <td>{{ remainingBalance }}</td>
+              </tr>
+              <tr class="current">
+                <td colspan="2">Balance of this invoice</td>
+                <td>{{ payable }}</td>
+              </tr>
+              <tr class="sum">
+                <th scope="row" colspan="2">Closing balance</th>
+                <td>{{ closingBalance }}</td>
+              </tr>
+            </tbody>
+          </table>
+          {%- if issueDate != blank %}
+          <p class="note">Payments received and processed until {{ issueDate }} are listed here.</p>
+          {%- endif %}
+          {%- if vatGroups.size > 0 %}
+          <h2 class="block">VAT summary</h2>
+          <h3 class="rates">VAT rates of telecom services</h3>
+          <table class="taxes">
+            <colgroup><col><col><col><col></colgroup>
+            <thead>
+              <tr>
+                <th scope="col" colspan="2">Tax rate</th>
+                <th scope="col">VAT base {{ sign }}</th>
+                <th scope="col">VAT amount {{ sign }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for group in vatGroups %}
+              <tr>
+                <td>{{ group.rate }}% VAT rate</td>
+                <td>{% if group.classification != blank %}CPA {{ group.classification }}{% endif %}</td>
+                <td>{{ group.net }}</td>
+                <td>{{ group.vat }}</td>
+              </tr>
+              {%- endfor %}
+              <tr class="sum">
+                <th scope="row" colspan="2">Total</th>
+                <td>{{ total.net }}</td>
+                <td>{{ total.vat }}</td>
+              </tr>
+            </tbody>
+          </table>
+          {%- endif %}
+        </td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</main>

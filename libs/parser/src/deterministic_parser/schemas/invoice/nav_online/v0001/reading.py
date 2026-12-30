@@ -7,6 +7,7 @@ from deterministic_parser.schemas.invoice.nav_online.v0001.labels import (
     GROSS_TOTAL,
     NET_TOTAL,
     PAYABLE,
+    STATUS,
     SUMMARY,
     VAT_GROUPS,
     VAT_TOTAL,
@@ -14,6 +15,7 @@ from deterministic_parser.schemas.invoice.nav_online.v0001.labels import (
 )
 from deterministic_parser.schemas.invoice.nav_online.v0001.mistakes import find_mistakes
 from deterministic_parser.schemas.invoice.nav_online.v0001.values import parse_quantity, parse_vat_rate
+from deterministic_parser.schemas.unusual_numbers import warn_about_quantity
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -49,7 +51,9 @@ def read_body(claims: Claims, body: Body, notation: Notation) -> Decimal | None:
     if totals is None:
         return None
     mistakes = list(find_mistakes(items, totals, notation.decimals))
-    if claims.is_foreign and (mistakes or not items):
+    # A product of zero agrees with everything.
+    products = [item.row.product for item in items or ()]
+    if claims.is_foreign and (mistakes or not any(products)):
         return None
     for mistake in mistakes:
         claims.document.warn(*mistake, body.summary.title.page)
@@ -70,6 +74,9 @@ def _read_items(claims: Claims, body: Body, notation: Notation) -> None:
         lines = (*row.names, *row.details)
         if all(are_clear) and not any(map(has_label, lines)):
             _read_item(claims.document.data.add_row("items"), row, notation)
+            STATUS.warn_about_sentences(claims.document, [*row.details, row.cells.unit])
+            if not notation.parse_price(row.cells.unit_price.text):
+                warn_about_quantity(claims.document, row.cells.quantity)
 
 
 def _read_item(fields: Fields, row: Row, notation: Notation) -> None:

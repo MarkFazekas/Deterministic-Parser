@@ -64,6 +64,14 @@ const otherFields = new Set([
   'availableUntil',
   'advertLogo',
   'stamp',
+  'supplyDate',
+  'barcode',
+  'qrCode',
+  'certificateLogo',
+  'previousInvoiceDate',
+  'previousBalance',
+  'customsDuty',
+  'importVat',
 ]);
 
 /** Collects the texts of an input document. */

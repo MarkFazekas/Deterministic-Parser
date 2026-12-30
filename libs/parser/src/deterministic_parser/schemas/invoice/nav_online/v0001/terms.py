@@ -20,6 +20,7 @@ from deterministic_parser.schemas.invoice.nav_online.v0001.labels import (
     PAYMENT,
     PERIOD,
     SETTLEMENT,
+    STATUS,
     SUPPLY_DATE,
 )
 from deterministic_parser.schemas.invoice.nav_online.v0001.values import parse_date, parse_period
@@ -98,11 +99,17 @@ def read_terms(claims: Claims, terms: Terms) -> None:
         found = convert(field.rest.text)
         if found and claims.label(field.label, label):
             claims.document.data.read(name, field.rest, convert=convert)
+            _warn_about_state(claims, field.rest, label)
         if isinstance(found, date):
             dates[label] = found
     _check_dates(claims, dates)
     _read_currency(claims, terms)
     _read_period(claims, terms)
+
+
+def _warn_about_state(claims: Claims, printed: Text, label: Label) -> None:
+    if label is PAYMENT:
+        STATUS.warn_about_method(claims.document, printed)
 
 
 def _check_dates(claims: Claims, dates: Mapping[Label, date]) -> None:
@@ -165,6 +172,7 @@ def _read_period(claims: Claims, terms: Terms) -> None:
     # Another note could change what is to be paid, so it must be known, or be returned for an unknown language.
     if terms.note and _is_note(claims, terms.note):
         claims.document.data.read("period_note", terms.note)
+        STATUS.warn_about_sentences(claims.document, [terms.note])
 
 
 def _is_note(claims: Claims, note: Text) -> bool:

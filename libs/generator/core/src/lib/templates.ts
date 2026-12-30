@@ -4,6 +4,7 @@ import { billingo0002 } from '@generator/invoice-billingo-0002-model';
 import { billingo0003 } from '@generator/invoice-billingo-0003-model';
 import { billsoft0001 } from '@generator/invoice-billsoft-0001-model';
 import { billzone0001 } from '@generator/invoice-billzone-0001-model';
+import { dhlDuty0001 } from '@generator/invoice-dhl-duty-0001-model';
 import { digistore240001 } from '@generator/invoice-digistore24-0001-model';
 import { elopage0001 } from '@generator/invoice-elopage-0001-model';
 import { exoticIndia0001 } from '@generator/invoice-exotic-india-0001-model';
@@ -11,6 +12,7 @@ import { hotmart0001 } from '@generator/invoice-hotmart-0001-model';
 import { innvoice0001 } from '@generator/invoice-innvoice-0001-model';
 import { linkedin0001 } from '@generator/invoice-linkedin-0001-model';
 import { navOnline0001 } from '@generator/invoice-nav-online-0001-model';
+import { netfone0001 } from '@generator/invoice-netfone-0001-model';
 import { purchaseConfirmed0001 } from '@generator/invoice-purchase-confirmed-0001-model';
 import { roundedTable0001 } from '@generator/invoice-rounded-table-0001-model';
 import { shiftNetwork0001 } from '@generator/invoice-shift-network-0001-model';
@@ -27,6 +29,7 @@ import { transactionDetails0003 } from '@generator/invoice-transaction-details-0
 import { wiseClassic0001 } from '@generator/invoice-wise-classic-0001-model';
 import { wiseWeb0001 } from '@generator/invoice-wise-web-0001-model';
 import { woocommerce0001 } from '@generator/invoice-woocommerce-0001-model';
+import { yettel0001 } from '@generator/invoice-yettel-0001-model';
 import type { Template } from '@generator/shared';
 import { cardPayment0001 } from '@generator/transaction-statement-card-payment-0001-model';
 
@@ -38,6 +41,7 @@ export const templates: readonly Template[] = [
   billingo0003,
   billsoft0001,
   billzone0001,
+  dhlDuty0001,
   digistore240001,
   elopage0001,
   exoticIndia0001,
@@ -45,6 +49,7 @@ export const templates: readonly Template[] = [
   innvoice0001,
   linkedin0001,
   navOnline0001,
+  netfone0001,
   purchaseConfirmed0001,
   roundedTable0001,
   shiftNetwork0001,
@@ -61,5 +66,6 @@ export const templates: readonly Template[] = [
   wiseClassic0001,
   wiseWeb0001,
   woocommerce0001,
+  yettel0001,
   cardPayment0001,
 ];

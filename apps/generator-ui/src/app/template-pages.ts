@@ -45,6 +45,10 @@ export const templatePages: TemplatePages = {
     const library = await import('@generator/invoice-teachable-0001-page');
     return library.teachableForm;
   },
+  'invoice/dhl-duty/0001': async () => {
+    const library = await import('@generator/invoice-dhl-duty-0001-page');
+    return library.dhlDutyForm;
+  },
   'invoice/hotmart/0001': async () => {
     const library = await import('@generator/invoice-hotmart-0001-page');
     return library.hotmartForm;
@@ -72,6 +76,10 @@ export const templatePages: TemplatePages = {
   'invoice/nav-online/0001': async () => {
     const library = await import('@generator/invoice-nav-online-0001-page');
     return library.navOnlineForm;
+  },
+  'invoice/netfone/0001': async () => {
+    const library = await import('@generator/invoice-netfone-0001-page');
+    return library.netfoneForm;
   },
   'invoice/purchase-confirmed/0001': async () => {
     const library = await import('@generator/invoice-purchase-confirmed-0001-page');
@@ -120,6 +128,10 @@ export const templatePages: TemplatePages = {
   'invoice/woocommerce/0001': async () => {
     const library = await import('@generator/invoice-woocommerce-0001-page');
     return library.woocommerceForm;
+  },
+  'invoice/yettel/0001': async () => {
+    const library = await import('@generator/invoice-yettel-0001-page');
+    return library.yettelForm;
   },
   'transaction-statement/card-payment/0001': async () => {
     const library = await import('@generator/transaction-statement-card-payment-0001-page');

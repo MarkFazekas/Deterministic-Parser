@@ -17,6 +17,7 @@ from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.codes import (
 )
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.frame import LEFT, RIGHT, TITLE, is_text, join_word
 from deterministic_parser.schemas.invoice.szamlazz_hu.v0001.reader import Form, fits
+from deterministic_parser.schemas.unusual_numbers import warn_about_form
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
@@ -75,6 +76,7 @@ def read_title(reader: Reader, top: Top) -> str | None:
     document.data.read("title", *top.title)
     if title.number:
         document.data.derive("other_document_number", title.number)
+        warn_about_form(document, top.title[0], "the number of a document", printed=title.number)
     kind = title.kind
     if kind:
         document.data.derive("kind", kind)

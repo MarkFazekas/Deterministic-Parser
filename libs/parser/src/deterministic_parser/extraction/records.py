@@ -124,6 +124,8 @@ class ExtractedPage:
     # Letters of which it is not certain whether they only repeat another one.
     doubtful: tuple[Leftover, ...]
     invisible_count: int
+    # The same characters without gaps, in the order in which they are drawn; empty if a letter of them is not known.
+    invisible_text: str
     # Letters that only repeat another one.
     repeated_count: int
     # Letters without a valid Unicode value of which it is certain which ones they are.

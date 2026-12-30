@@ -35,9 +35,13 @@ class Closing(NamedTuple):
 
     @property
     def agrees(self) -> bool:
-        """Tells whether every amount is understood, and all of them agree but for a rounding."""
+        """Tells whether every amount is understood, and all of them agree but for a rounding.
+
+        A product of zero agrees with everything, so it is no proof.
+        """
         codes = [code for code, _ in self.mismatches]
-        return self.numbers is not None and MISTAKE not in codes
+        products = [item.numbers.row.product for item in self.items if item]
+        return self.numbers is not None and any(products) and MISTAKE not in codes
 
 
 def understand_closing(table: Table, totals: Totals) -> Closing:

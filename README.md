@@ -36,6 +36,7 @@ The command prints the result as JSON. The schema library reads these layouts, a
 - Invoice / elopage
 - Invoice / Exotic India
 - Invoice / Hotmart
+- Invoice / Innvoice
 - Invoice / LinkedIn
 - Invoice / Nav Online, in its present and its earlier design
 - Invoice / Purchase Confirmed
@@ -290,6 +291,10 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 
 `invoice/exotic-india/0001` copies the invoice that the web shop Exotic India shows for an order, on A4. The seller is a field like the client. The first line of a `description` prints in bold and the others small below it. Amounts print as in the shop: whole ones without decimals, and euros with a comma. `discount` is what a coupon takes off. There is no tax, and there are no settings. [Standard](libs/generator/templates/invoice/exotic-india/0001/samples/standard/input.json) is an example.
 
+### Dhl Duty
+
+`invoice/dhl-duty/0001` copies the invoice that an express carrier sends for a shipment with customs charges, on A4, with English labels. Everything that identifies the carrier is a field. `items` are the services of the carrier, and only they make the total of the invoice. `customsDuty` and `importVat`, which the carrier paid to the customs office, print in a notice of their own and are added to the amount to pay. An item has a `vatRate`, and a `vatCode` with its name for the VAT breakdown, whose last row has the public charges. `waybillNumber` and `invoiceNumber` also print as barcodes of the type Code 39, so they can have only capital letters, digits and a few signs; a third barcode has the amount to pay. It has no settings. [Standard](libs/generator/templates/invoice/dhl-duty/0001/samples/standard/input.json) is an example.
+
 ### Hotmart
 
 `invoice/hotmart/0001` copies the invoice of the sales platform Hotmart, on A4. The seller is a field like the client, so any company can use it. The invoice says "Amount is paid in full". `taxNote` prints a note such as "Reverse charge" below the totals, with an asterisk at the tax. `rounding` is that of Wise Classic, and `dateFormat` is `DD/MM/YYYY` by default. [Standard](libs/generator/templates/invoice/hotmart/0001/samples/standard/input.json) is an example.
@@ -309,6 +314,10 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 ### Nav Online
 
 `invoice/nav-online/0001` copies the invoice that a free invoicing tool on the web makes for sole traders and small companies, on A4, with English labels. The setting `kind` is `invoice` by default, or `credit-note`, which takes back a whole invoice: it prints `referenceNumber` at the top and has negative quantities, because no kind changes a sign. `periodStart` and `periodEnd` are for services that are settled by the period. An item has a `vatRate`, or a `vatCode` with its meaning, and prints its `classification` and `note` below the row. Amounts have the decimals of the currency, also forints, with a space between the thousands. The logo and the name of the tool are fields, and the setting `design` chooses between its two states, which differ in the numbers of the seller. [Standard](libs/generator/templates/invoice/nav-online/0001/samples/standard/input.json) is an example; `schema` describes the other settings.
+
+### Netfone
+
+`invoice/netfone/0001` copies the monthly invoice that a telephone company makes with its own system, on A4, with English labels. Everything that identifies the company is a field. The items stand in `sections`: a section can start a contract (`contractNumber`), a phone number within it (`phoneNumber`), or both, and those last until the next one starts. The template calculates their subtotals. A section with a `name` prints it above its items. The `duration` of calls, such as `4:30`, is printed instead of the quantity and gives the minutes to calculate with; a discount has a negative `unitCost`. Forints have decimals in the items and none in the totals, and a row shows the difference. A negative total leaves nothing to pay. `barcode` prints up to 26 digits as Code 128. The setting `resoldServices` switches a line below the total. [Standard](libs/generator/templates/invoice/netfone/0001/samples/standard/input.json) is an example.
 
 ### Purchase Confirmed
 
@@ -349,6 +358,10 @@ A receipt has either a `taxRate` or `reverseCharge`, which prints a note. The se
 ### WooCommerce
 
 `invoice/woocommerce/0001` copies the PDF invoice that web shops on WooCommerce send, on A4. The seller is a field like the buyer, so any shop can use it. An item has a `price` for the whole row; the `quantity` is only printed. The subtotal and the total are the sum of the prices, because the originals have neither a tax nor a discount. Amounts print as in the original, without a separator between the thousands, and forints without decimals. `footerHeading` and `footerText` stand at the bottom of the page. It has no settings. [Standard](libs/generator/templates/invoice/woocommerce/0001/samples/standard/input.json) is an example.
+
+### Yettel
+
+`invoice/yettel/0001` copies the monthly invoice that a mobile telephone company makes with its own system, on pages of 595.2 x 840 points, with English labels, many of them double. Everything that identifies the company is a field. The first page has the totals, the amount to pay and a QR code with the text of `qrCode`; the appendix after it has the details. The items stand in `sections`, and a section can start a phone number (`phoneNumber`), which lasts until the next one starts and gets a table with its sums. The `quantity` is a number or a part of a month, such as `9/30`. An item starts from its price with tax, whose digits after the decimals are cut off; the sums calculate the tax again. In forints, the net amount and the tax are each rounded to whole ones to get the amount to pay. `previousBalance` and `payments` lead to the closing balance. It has no settings. [Standard](libs/generator/templates/invoice/yettel/0001/samples/standard/input.json) is an example.
 
 ### For scripts and AI
 

@@ -1,0 +1,62 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "innvoice",
+    "version": "0001"
+  },
+  "data": {
+    "title": "PROFORMA\nINVOICE",
+    "kind": "proforma",
+    "invoice_number": "630014728",
+    "seller_name": "High Wind Kite Loft Ltd.",
+    "seller_address": "Sample City\n14 Example Street\n00014",
+    "seller_tax_number": "00000014-0-00",
+    "seller_eu_tax_number": "XX00000014",
+    "bank_account": "XX00 00000000-00000014-00000000",
+    "buyer_name": "Casey Example",
+    "buyer_address": "Placeholder Falls\n35 Placeholder Lane\n00350",
+    "payment_method": "bank transfer",
+    "issue_date": "2027-04-27",
+    "due_date": "2027-05-12",
+    "items": [
+      {
+        "name": "Bird kite, 2 m, sewn to order",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "36900.00",
+        "net": "36900",
+        "vat_rate": "20",
+        "vat": "7380",
+        "gross": "44280"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "net": "36900",
+        "vat": "7380",
+        "gross": "44280"
+      }
+    ],
+    "net_total": "36900",
+    "vat_total": "7380",
+    "gross_total": "44280",
+    "total": "44280",
+    "total_in_words": "forty-four thousand two hundred eighty",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "notes": "Proforma: 630014728\nWe begin to sew when the money is here.",
+    "proforma_number": "630014728"
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "billing.example.com prepared this document"
+    },
+    {
+      "name": "page_numbers",
+      "text": "1/1"
+    }
+  ]
+}

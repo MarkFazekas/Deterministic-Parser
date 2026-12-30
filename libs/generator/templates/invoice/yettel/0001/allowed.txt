@@ -1,0 +1,14 @@
+# The name of the template
+Yettel
+# Fixed English labels of the design
+Telecom
+Billing ID
+Invoice Appendix
+VAT rate % Net amount
+rate % Net amount VAT
+
+# Its fonts, with the text of the licence
+file 140d37233e7f3ce7313798befa9600893bcceaf41a55fa0fa5ad52f7f657a268 SIL Open Font License, as it is in the source of the font
+file a5953cd3f52b076a9c63efaa7abd08aae592787b8340350d99b7621715a9451f Measured Friendly Bold, made from Figtree 2.002, SIL Open Font License
+file 8c0092b0e6d3b576eec62f5f4b10624febc0f7c37e43d0bc7b473ed90fca7468 Measured Friendly Regular, made from Figtree 2.002, SIL Open Font License
+file 7d9dc1be301cb6263ef4758afd6a72bc7507ca979ac1abdb898362539d4402bb Measured Friendly Semibold, made from Figtree 2.002, SIL Open Font License

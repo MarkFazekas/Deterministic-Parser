@@ -1,0 +1,102 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "innvoice",
+    "version": "0001"
+  },
+  "data": {
+    "title": "ELECTRONIC\nINVOICE",
+    "kind": "invoice",
+    "invoice_number": "2027/000731",
+    "seller_name": "High Wind Kite Loft Ltd.",
+    "seller_address": "Sample City\n14 Example Street\n00014",
+    "seller_tax_number": "00000014-0-00",
+    "seller_eu_tax_number": "XX00000014",
+    "bank_account": "XX00 00000000-00000014-00000000",
+    "buyer_name": "Northfield Test Museum",
+    "buyer_address": "Test Springs\n240 Sample Avenue, back entrance\n00200",
+    "buyer_tax_number": "00000200-0-00",
+    "payment_method": "card",
+    "issue_date": "2027-08-24",
+    "supply_date": "2027-08-13",
+    "due_date": "2027-09-21",
+    "items": [
+      {
+        "name": "Kite building set for a class, with\npaper, sticks and glue",
+        "note": "Sticks of spruce",
+        "quantity": "12",
+        "unit": "sets",
+        "unit_price": "8.45",
+        "net": "101.40",
+        "vat_rate": "0",
+        "vat_code": "KTX",
+        "vat": "0.00",
+        "gross": "101.40"
+      },
+      {
+        "name": "Hand reel with 60 m of line",
+        "quantity": "2.5",
+        "unit": "pcs",
+        "unit_price": "17.375",
+        "net": "43.44",
+        "vat_rate": "20",
+        "vat": "8.69",
+        "gross": "52.13"
+      },
+      {
+        "name": "Book: How to Fly a Kite",
+        "note": "Second edition",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "23.80",
+        "net": "23.80",
+        "vat_rate": "5.5",
+        "vat": "1.31",
+        "gross": "25.11"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "net": "43.44",
+        "vat": "8.69",
+        "gross": "52.13"
+      },
+      {
+        "rate": "5.5",
+        "net": "23.80",
+        "vat": "1.31",
+        "gross": "25.11"
+      },
+      {
+        "rate": "0",
+        "code": "KTX",
+        "name": "No tax on school kites",
+        "net": "101.40",
+        "vat": "0.00",
+        "gross": "101.40"
+      }
+    ],
+    "net_total": "168.64",
+    "vat_total": "10.00",
+    "gross_total": "178.64",
+    "total": "178.64",
+    "total_in_words": "one hundred seventy-eight 64/100",
+    "currency": "EUR",
+    "currency_symbol": "€",
+    "notes": "0% - KTX: No tax on school kites\nIssued on the basis of proforma 630014903.\nFly only in dry weather.\nThe reel has no brake.\nPAID!",
+    "proforma_number": "630014903",
+    "is_paid": true
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "billing.example.com prepared this document"
+    },
+    {
+      "name": "page_numbers",
+      "text": "1/1"
+    }
+  ]
+}

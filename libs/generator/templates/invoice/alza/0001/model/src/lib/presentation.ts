@@ -1,7 +1,7 @@
 import { currencyDecimals, type Presentation } from '@generator/shared';
+import { drawCode39 } from '@generator/shared/model';
 import Big from 'big.js';
 
-import { drawBarcode } from './barcode';
 import { calculateAmounts } from './calculation';
 import { findRoundingStep, formatAmount, formatDecimal, formatPlainAmount } from './currency';
 import type { InvoiceInput } from './fields';
@@ -66,7 +66,7 @@ function presentPictures({ logo = '', advertLogo = '', stamp = '' }: InvoiceInpu
 
 /** The barcode with its width on the page, or nothing without a number. */
 function presentBarcode(documentNumber: string): object | '' {
-  const barcode = drawBarcode(documentNumber);
+  const barcode = drawCode39(documentNumber);
   return isBlank(documentNumber) ? '' : { ...barcode, points: barcode.width * barWidth };
 }
 

@@ -1,0 +1,175 @@
+<h1 class="title">Dhl Duty invoice</h1>
+<p class="introduction">Fill in what you need. Amounts are calculated while you type.</p>
+<form class="form" [formRoot]="form">
+  <section class="section" aria-labelledby="document-heading">
+    <h2 id="document-heading" class="heading">Document</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          important="documents"
+          hint="Capital letters, digits, spaces and - . $ / + %. Also prints as a barcode"
+          [label]="labels.invoiceNumber"
+          [field]="form.invoiceNumber"
+        />
+        <gen-input-field
+          important="documents"
+          hint="Capital letters, digits, spaces and - . $ / + %. Also prints as a barcode"
+          [label]="labels.waybillNumber"
+          [field]="form.waybillNumber"
+        />
+        <gen-input-field
+          hint="The code of the consignee at the carrier"
+          [label]="labels.partnerCode"
+          [field]="form.partnerCode"
+        />
+        <gen-currency-field [codes]="currencyCodes" [field]="form.currency" [label]="labels.currency" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          important="documents"
+          kind="date"
+          [label]="labels.issueDate"
+          [field]="form.issueDate"
+          [hint]="describeDate(form.issueDate().value(), dates().issueDate)"
+        />
+        <gen-input-field
+          important="documents"
+          kind="date"
+          [label]="labels.dueDate"
+          [field]="form.dueDate"
+          [hint]="describeDate(form.dueDate().value(), dates().dueDate)"
+        />
+        <gen-input-field
+          kind="date"
+          [label]="labels.supplyDate"
+          [field]="form.supplyDate"
+          [hint]="describeDate(form.supplyDate().value(), dates().supplyDate)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="carrier-heading">
+    <h2 id="carrier-heading" class="heading">Carrier</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="documents" [label]="labels.sellerName" [field]="form.sellerName" />
+        <gen-input-field kind="lines" [label]="labels.sellerAddress" [field]="form.sellerAddress" />
+        <gen-logo-field hint="Prints at the top right." name="logo" [field]="form.logo" />
+      </div>
+      <div class="column">
+        <gen-input-field [label]="labels.sellerTaxNumber" [field]="form.sellerTaxNumber" />
+        <gen-input-field kind="url" [label]="labels.sellerWebsite" [field]="form.sellerWebsite" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="consignee-heading">
+    <h2 id="consignee-heading" class="heading">Consignee</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field important="documents" [label]="labels.consigneeName" [field]="form.consigneeName" />
+        <gen-input-field
+          hint="Prints twice, at the top and in the shipment details"
+          kind="lines"
+          [label]="labels.consigneeAddress"
+          [field]="form.consigneeAddress"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field [label]="labels.consigneeTaxNumber" [field]="form.consigneeTaxNumber" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="shipment-heading">
+    <h2 id="shipment-heading" class="heading">Shipment</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field [label]="labels.senderIataCode" [field]="form.senderIataCode" />
+        <gen-input-field [label]="labels.consigneeIataCode" [field]="form.consigneeIataCode" />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="The number of the customs declaration. Also prints beside the public charges"
+          [label]="labels.customsNumber"
+          [field]="form.customsNumber"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="items-heading">
+    <h2 id="items-heading" class="heading">Services of the carrier</h2>
+    <p class="explanation">
+      Only what the carrier charges for its own work. These items make the total of the invoice. Duty and import VAT
+      belong to the public charges below.
+    </p>
+    <gen-items-list [items]="form.items" [currency]="form.currency().value()" />
+  </section>
+
+  <section class="section" aria-labelledby="charges-heading">
+    <h2 id="charges-heading" class="heading">Public charges</h2>
+    <p class="explanation">
+      What the carrier paid to the customs office for the consignee. These amounts are added to the amount to pay, but
+      not to the total of the invoice.
+    </p>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field
+          hint="0 if it is empty"
+          kind="number"
+          [label]="labels.customsDuty"
+          [field]="form.customsDuty"
+          [unit]="form.currency().value()"
+        />
+        <gen-input-field
+          hint="The VAT on the goods, not on the services. 0 if it is empty"
+          kind="number"
+          [label]="labels.importVat"
+          [field]="form.importVat"
+          [unit]="form.currency().value()"
+        />
+      </div>
+      <div class="column">
+        <gen-input-field
+          hint="Such as “P9”. For the row with the public charges"
+          [label]="labels.chargesVatCode"
+          [field]="form.chargesVatCode"
+        />
+        <gen-input-field [label]="labels.chargesVatCodeName" [field]="form.chargesVatCodeName" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading" class="heading">Totals</h2>
+    <gen-totals [lines]="totals()" [preliminary]="arePreliminary()" />
+    <p class="explanation">
+      The net amount and the VAT of each item and each public charge are rounded to the decimals of the currency, and
+      the totals add up these rounded amounts.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="closing-heading">
+    <h2 id="closing-heading" class="heading">Remarks and payment</h2>
+    <div class="fields">
+      <div class="column">
+        <gen-input-field kind="lines" [label]="labels.remarks" [field]="form.remarks" />
+      </div>
+      <div class="column">
+        <gen-input-field [label]="labels.paymentTerms" [field]="form.paymentTerms" />
+        <gen-input-field
+          hint="Prints at the bottom left, beside the amount to pay"
+          [label]="labels.issueNote"
+          [field]="form.issueNote"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-points-heading">
+    <h2 id="open-points-heading" class="heading">Before you send it</h2>
+    <gen-open-points documents="documents" [form]="form" [missing]="missing()" />
+  </section>
+</form>

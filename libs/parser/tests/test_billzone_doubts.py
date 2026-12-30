@@ -29,6 +29,8 @@ def make_free(quantity: str) -> MadeInvoice:
         ("vat_id", "EX90000009X"),
         ("code", "G-909PAID"),
         ("code", "G-909x"),
+        ("code", "5G-909"),
+        ("code", "G-X909"),
     ],
 )
 def test_unusual_number_of_the_customer_warns(name: str, number: str) -> None:
@@ -37,7 +39,9 @@ def test_unusual_number_of_the_customer_warns(name: str, number: str) -> None:
     assert list_warnings(changed) == [UNUSUAL]
 
 
-@pytest.mark.parametrize("number", ["GN-7Paid", "7PAID", "GN_7", "GN.7"])
+@pytest.mark.parametrize(
+    "number", ["GN-7Paid", "7PAID", "GN_7", "GN.7", "5GN-2031-07", "GN-2031PAID-07", "GN-2031-PAID07"]
+)
 def test_unusual_invoice_number_warns(number: str) -> None:
     changed = vary(details=(("number", number),))
 

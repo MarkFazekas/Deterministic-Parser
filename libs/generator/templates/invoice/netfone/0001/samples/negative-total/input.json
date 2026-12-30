@@ -1,0 +1,56 @@
+{
+  "template": "invoice/netfone/0001",
+  "currency": "HUF",
+  "settings": {
+    "resoldServices": false
+  },
+  "customerNumber": "700126",
+  "invoiceNumber": "LFI-27-0702",
+  "supplyDate": "2027-11-16",
+  "issueDate": "2027-11-25",
+  "dueDate": "2027-12-23",
+  "paymentMethod": "Standing order",
+  "barcode": "170012620271125",
+  "sellerName": "Lamplight Interpreters Ltd.",
+  "sellerAddress": "00014 Sample City, 14 Example Street",
+  "sellerBank": "Example Bank",
+  "sellerAccount": "00000000-00000014-00000000",
+  "sellerTaxNumber": "00000014-0-00",
+  "sellerPhone": "+000 000 0014",
+  "sellerEmail": "desk@example.com",
+  "sellerWebsite": "www.example.com",
+  "customerName": "Northfield Test Museum",
+  "customerAddress": "00200 Test Springs\n240 Sample Avenue",
+  "customerTaxNumber": "00000200-0-00",
+  "mailingAddress": "Northfield Test Museum\nTicket office\n240 Sample Avenue\nTest Springs 00200",
+  "sections": [
+    {
+      "contractNumber": "LF-305",
+      "contractName": "Garden tours",
+      "items": [
+        {
+          "description": "Parcel for the way back",
+          "vatRate": "20",
+          "quantity": "1",
+          "unit": "parcel",
+          "unitCost": "1240.75"
+        },
+        {
+          "description": "Rental of a headset for the whole season",
+          "vatRate": "20",
+          "quantity": "-1",
+          "unit": "season",
+          "unitCost": "9860"
+        },
+        {
+          "description": "Map of the garden, given back",
+          "vatRate": "8",
+          "quantity": "-2",
+          "unit": "pcs",
+          "unitCost": "735.3"
+        }
+      ]
+    }
+  ],
+  "legalNotes": "Lamplight Interpreters is a fictional company, and nobody has to pay this.\nPrinted by Example Ledger for a test."
+}

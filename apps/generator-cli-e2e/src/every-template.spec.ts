@@ -4,35 +4,8 @@ import { expect, test } from '@playwright/test';
 import { HtmlValidate } from 'html-validate/node';
 
 import { runCli } from './cli.ts';
+import { chooseDocuments, type FieldSchema, findChangedFields, makeHostileDocument } from './hostile-document.ts';
 import { findSamples } from './samples.ts';
-
-const hostileText = `<script>alert("1")</script><img src=x onerror='a()'>{{ template }}{% if %}</style>`;
-
-/** The document once for each of its texts, with that text replaced. Of a list, the first entry stands for all. */
-function replaceEachText(value: unknown): unknown[] {
-  if (typeof value === 'string') {
-    return [hostileText];
-  }
-  if (typeof value !== 'object' || value === null) {
-    return [];
-  }
-  if (Array.isArray(value)) {
-    return replaceEachText(value[0]).map((entry) => [entry]);
-  }
-  return Object.entries(value).flatMap(([key, entry]) =>
-    replaceEachText(entry).map((replacement) => ({ ...value, [key]: replacement })),
-  );
-}
-
-/** The HTML of a document, and nothing when a field takes only a number, a date or a choice. */
-function fillValid(document: unknown, file: string): string[] {
-  writeFileSync(file, JSON.stringify(document));
-  try {
-    return [runCli(['fill', file])];
-  } catch {
-    return [];
-  }
-}
 
 function readInput(file: string): object {
   return JSON.parse(readFileSync(file, 'utf8')) as object;
@@ -54,18 +27,20 @@ const templates = runCli(['list']).trimEnd().split('\n');
 for (const template of templates) {
   test(`hostile text in any field of ${template} stays plain text`, ({}, testInfo) => {
     const inputs = findSamples()
-      .filter(({ name }) => name.startsWith(template))
+      .filter(({ name }) => name.startsWith(`${template}/`))
       .map(({ input }) => readInput(input));
-    const mostFields = Math.max(...inputs.map((input) => Object.keys(input).length));
-    const fullest = inputs.find((input) => Object.keys(input).length === mostFields);
+    const schema = JSON.parse(runCli(['schema', template])) as FieldSchema;
+    const file = testInfo.outputPath('input.json');
 
-    const pages = replaceEachText(fullest).flatMap((document) =>
-      fillValid(document, testInfo.outputPath('input.json')),
-    );
+    for (const input of chooseDocuments(inputs, schema)) {
+      const { document, texts } = makeHostileDocument(input, schema);
+      writeFileSync(file, JSON.stringify(document));
+      const html = runCli(['fill', file]);
 
-    expect(pages.length).toBeGreaterThan(0);
-    expect(pages.filter((html) => /<script|<img src=x/.test(html))).toEqual([]);
-    expect(pages.filter((html) => !html.includes('{{ template }}{% if %}&lt;/style&gt;'))).toEqual([]);
+      expect(texts.size).toBeGreaterThan(0);
+      expect(findChangedFields(html, texts)).toEqual([]);
+      expect(html).not.toMatch(/<script|<img src=x/);
+    }
   });
 
   test(`${template} describes every field`, () => {

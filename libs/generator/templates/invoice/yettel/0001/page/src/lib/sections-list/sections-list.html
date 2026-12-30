@@ -1,0 +1,32 @@
+<ol class="sections">
+  @for (section of sections(); track section) {
+  <li>
+    <div class="section" role="group" [attr.aria-label]="`Section ${$index + 1}`">
+      <h3 class="heading">Section {{ $index + 1 }}</h3>
+      <div class="fields">
+        <gen-input-field
+          hint="Only in the first section of a phone number"
+          [label]="labels['sections[].phoneNumber']"
+          [field]="section.phoneNumber"
+        />
+        <gen-input-field
+          hint="Prints in bold above the items"
+          [label]="labels['sections[].name']"
+          [field]="section.name"
+        />
+      </div>
+      <gen-items-list [items]="section.items" [section]="$index + 1" [currency]="currency()" />
+      <button
+        matButton
+        class="remove"
+        type="button"
+        [attr.aria-label]="`Remove section ${$index + 1}`"
+        (click)="remove($index, lastButton)"
+      >
+        Remove section
+      </button>
+    </div>
+  </li>
+  }
+</ol>
+<button #lastButton="matButton" matButton="tonal" type="button" (click)="add()">Add section</button>

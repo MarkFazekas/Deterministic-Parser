@@ -1,0 +1,183 @@
+{
+  "status": "complete",
+  "schema_version": {
+    "document_type": "invoice",
+    "name": "innvoice",
+    "version": "0001"
+  },
+  "data": {
+    "title": "PROFORMA\nINVOICE",
+    "kind": "proforma",
+    "invoice_number": "630015366",
+    "seller_name": "High Wind Kite Loft Ltd.",
+    "seller_address": "Sample City\n14 Example Street\n00014",
+    "seller_tax_number": "00000014-0-00",
+    "seller_eu_tax_number": "XX00000014",
+    "bank_account": "XX00 00000000-00000014-00000000",
+    "buyer_name": "Northfield Test Museum",
+    "buyer_address": "Test Springs\n240 Sample Avenue, back entrance\n00200",
+    "buyer_tax_number": "00000200-0-00",
+    "payment_method": "bank transfer",
+    "issue_date": "2027-10-05",
+    "due_date": "2027-11-02",
+    "items": [
+      {
+        "name": "Box kite, with a long tail",
+        "note": "checked by hand",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "2980.00",
+        "net": "2980",
+        "vat_rate": "5",
+        "vat": "149",
+        "gross": "3129"
+      },
+      {
+        "name": "Bird kite, in blue silk",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "3395.00",
+        "net": "6790",
+        "vat_rate": "20",
+        "vat": "1358",
+        "gross": "8148"
+      },
+      {
+        "name": "Sled kite, for light wind",
+        "quantity": "3",
+        "unit": "sets",
+        "unit_price": "3810.00",
+        "net": "11430",
+        "vat_rate": "20",
+        "vat": "2286",
+        "gross": "13716"
+      },
+      {
+        "name": "Diamond kite, for strong wind",
+        "note": "checked by hand",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "4225.00",
+        "net": "16900",
+        "vat_rate": "20",
+        "vat": "3380",
+        "gross": "20280"
+      },
+      {
+        "name": "Stunt kite, with a bamboo frame",
+        "quantity": "1",
+        "unit": "pcs",
+        "unit_price": "4640.00",
+        "net": "4640",
+        "vat_rate": "20",
+        "vat": "928",
+        "gross": "5568"
+      },
+      {
+        "name": "Parafoil, with a long tail",
+        "quantity": "2",
+        "unit": "sets",
+        "unit_price": "5055.00",
+        "net": "10110",
+        "vat_rate": "20",
+        "vat": "2022",
+        "gross": "12132"
+      },
+      {
+        "name": "Hexagon kite, in blue silk",
+        "note": "checked by hand",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "5470.00",
+        "net": "16410",
+        "vat_rate": "5",
+        "vat": "821",
+        "gross": "17231"
+      },
+      {
+        "name": "Pocket kite, for light wind",
+        "quantity": "4",
+        "unit": "pcs",
+        "unit_price": "5885.00",
+        "net": "23540",
+        "vat_rate": "20",
+        "vat": "4708",
+        "gross": "28248"
+      },
+      {
+        "name": "Box kite, for strong wind",
+        "quantity": "1",
+        "unit": "sets",
+        "unit_price": "6300.00",
+        "net": "6300",
+        "vat_rate": "20",
+        "vat": "1260",
+        "gross": "7560"
+      },
+      {
+        "name": "Bird kite, with a bamboo frame",
+        "note": "checked by hand",
+        "quantity": "2",
+        "unit": "pcs",
+        "unit_price": "6715.00",
+        "net": "13430",
+        "vat_rate": "20",
+        "vat": "2686",
+        "gross": "16116"
+      },
+      {
+        "name": "Sled kite, with a long tail",
+        "quantity": "3",
+        "unit": "pcs",
+        "unit_price": "7130.00",
+        "net": "21390",
+        "vat_rate": "20",
+        "vat": "4278",
+        "gross": "25668"
+      },
+      {
+        "name": "Diamond kite, in blue silk",
+        "quantity": "4",
+        "unit": "sets",
+        "unit_price": "7545.00",
+        "net": "30180",
+        "vat_rate": "20",
+        "vat": "6036",
+        "gross": "36216"
+      }
+    ],
+    "vat_rates": [
+      {
+        "rate": "20",
+        "net": "144710",
+        "vat": "28942",
+        "gross": "173652"
+      },
+      {
+        "rate": "5",
+        "net": "19390",
+        "vat": "970",
+        "gross": "20360"
+      }
+    ],
+    "net_total": "164100",
+    "vat_total": "29912",
+    "gross_total": "194012",
+    "total": "194012",
+    "total_in_words": "one hundred ninety-four thousand twelve",
+    "currency": "HUF",
+    "currency_symbol": "Ft",
+    "notes": "Proforma: 630015366",
+    "proforma_number": "630015366"
+  },
+  "variable_texts": [
+    {
+      "name": "program",
+      "text": "billing.example.com prepared this document"
+    },
+    {
+      "name": "page_numbers",
+      "text": "1/2\n2/2"
+    }
+  ]
+}

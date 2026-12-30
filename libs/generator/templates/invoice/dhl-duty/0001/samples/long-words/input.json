@@ -1,0 +1,44 @@
+{
+  "template": "invoice/dhl-duty/0001",
+  "currency": "HUF",
+  "invoiceNumber": "LMP/27/0000000000412",
+  "waybillNumber": "00063412000634120006",
+  "partnerCode": "00630063006300630063006300630063006300630063006300630063",
+  "issueDate": "2027-10-11",
+  "dueDate": "2027-11-15",
+  "supplyDate": "2027-10-01",
+  "sellerName": "LanternUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+  "sellerTaxNumber": "0000000000000000000000000000000000000000000000000000000000000000000000",
+  "sellerAddress": "StreetUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+  "sellerWebsite": "www.example.com/0000000000000000000000000000000000000000000000000000000000000000000000",
+  "consigneeName": "NorthfieldUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+  "consigneeAddress": "AvenueUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable\n\n00200 Test Springs",
+  "consigneeTaxNumber": "XX000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "senderIataCode": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+  "consigneeIataCode": "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+  "customsNumber": "DECL000000000000000000000000000000000000000000000000000000000000",
+  "items": [
+    {
+      "description": "UnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+      "quantity": "9999",
+      "unitCost": "876543210.55",
+      "vatRate": "20",
+      "vatCode": "S1000000000000000000",
+      "vatCodeName": "UnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable"
+    },
+    {
+      "description": "Handling of a parcel that is longer than the scale and has to be weighed in two steps by two people",
+      "unitCost": "6480",
+      "vatRate": "5",
+      "vatCode": "R2",
+      "vatCodeName": "Reduced rate"
+    }
+  ],
+  "customsDuty": "123456789012",
+  "importVat": "987654321098",
+  "chargesVatCode": "P9",
+  "chargesVatCodeName": "UnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+  "remarks": "UnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+  "paymentTerms": "UnbreakableUnbreakableUnbreakableUnbreakableUnbreakable",
+  "issueNote": "UnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakableUnbreakable"
+}

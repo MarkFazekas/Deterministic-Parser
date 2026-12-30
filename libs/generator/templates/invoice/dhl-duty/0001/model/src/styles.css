@@ -1,0 +1,453 @@
+/* All lengths are in pt, measured in originals of 2025 and 2026. */
+
+/* Whole pixels, 0.75pt each. With fractions, pages can drift. */
+@page {
+  size: a4;
+  margin: 39.75pt 19.5pt 48.75pt;
+
+  @bottom-right {
+    padding: 10.2pt 10.2pt 0 0;
+    font:
+      7pt/10pt 'Arial Unicode MS',
+      Arimo,
+      sans-serif;
+    font-kerning: none;
+    vertical-align: top;
+    color: #000;
+    white-space: nowrap;
+    content: 'Page ' counter(page) ' of ' counter(pages);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* Only the regular weight of the font is bundled. Like the original, the browser makes the bold text from it, which
+   keeps the letter widths. */
+body {
+  font:
+    8pt/11pt 'Arial Unicode MS',
+    Arimo,
+    sans-serif;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  color: #000;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+
+p,
+td,
+dd {
+  white-space: pre-wrap;
+}
+
+h1,
+h2,
+th,
+.name,
+.waybill,
+.total,
+.payment,
+.amount p + p {
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 10pt;
+  line-height: 12pt;
+  text-align: center;
+}
+
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+}
+
+th,
+td {
+  vertical-align: top;
+  text-align: right;
+}
+
+/* No border is thinner than one pixel, which is 0.75pt, so backgrounds draw the lines of 0.5pt. Only the lower line is a
+   border, because Chromium leaves out such a background where a box goes on on the next page. */
+.box,
+.title {
+  --line: linear-gradient(#000, #000);
+  --sides: var(--line) 0 0 / 0.5pt 100% no-repeat, var(--line) 100% 0 / 0.5pt 100% no-repeat;
+
+  background:
+    var(--sides),
+    var(--line) 0 0 / 100% 0.5pt no-repeat;
+  box-decoration-break: clone;
+}
+
+.box {
+  border-bottom: 0.75pt solid #000;
+}
+
+/* The rules for page breaks (`break-*`) are explained under "Pages" in the README of the templates. */
+h2 {
+  break-after: avoid;
+}
+
+tr,
+.total,
+.charges,
+.closing {
+  break-inside: avoid;
+}
+
+main {
+  width: 555.5pt;
+  margin-left: 0.25pt;
+}
+
+/* Where two boxes meet, the upper line of the second lies on the lower one of the first. */
+header {
+  display: grid;
+  grid-template-rows: minmax(43.75pt, auto) minmax(20pt, auto);
+  grid-template-columns: 185pt 215.5pt 155pt;
+}
+
+.carrier {
+  grid-row: 1 / 3;
+  padding: 2.25pt 5pt 2pt 5.25pt;
+  margin-right: -0.5pt;
+  font-size: 7pt;
+  line-height: 10pt;
+}
+
+.name {
+  margin-bottom: 0.95pt;
+  font-size: 8pt;
+}
+
+.waybill {
+  padding: 4.25pt 2pt 0 10pt;
+  line-height: 10pt;
+  text-align: center;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.waybill svg {
+  height: 26pt;
+  margin-bottom: 2.4pt;
+}
+
+h1 {
+  grid-row: 2;
+  grid-column: 2;
+  padding-top: 4.3pt;
+  margin-top: -0.75pt;
+  font-size: 11pt;
+  line-height: 13pt;
+  text-align: center;
+}
+
+.logo {
+  grid-row: 1 / 3;
+  grid-column: 3;
+  padding: 0.25pt 0 0 7.75pt;
+}
+
+img {
+  display: block;
+  width: 147pt;
+  height: 40pt;
+  object-fit: contain;
+  object-position: right top;
+}
+
+.parties {
+  display: grid;
+  grid-template-columns: 321pt 1fr;
+  min-height: 72.75pt;
+  padding: 0.7pt 4pt 2pt 5.25pt;
+  margin: -0.75pt 0 14.25pt;
+}
+
+.contact {
+  padding: 1.95pt 10pt 0 0;
+  font-size: 7pt;
+  line-height: 10pt;
+}
+
+.label {
+  margin-bottom: 1.95pt;
+  font-size: 7.5pt;
+}
+
+.parties dl > div {
+  display: grid;
+  grid-template-columns: 82pt 1fr;
+  line-height: 13pt;
+}
+
+.parties dd {
+  padding-left: 11pt;
+}
+
+.parties span {
+  float: left;
+  margin-left: -11pt;
+}
+
+.shipment {
+  min-height: 99.75pt;
+  line-height: 12pt;
+}
+
+.shipment h2 {
+  height: 15pt;
+  padding-top: 2.3pt;
+}
+
+.route {
+  display: grid;
+  grid-template-columns: 300pt 1fr;
+  column-gap: 8pt;
+  padding: 0.7pt 4pt 0 5.25pt;
+  background: linear-gradient(#000, #000) 0 0 / 100% 0.5pt no-repeat;
+}
+
+.route dl > div {
+  display: grid;
+  grid-template-columns: 95pt 1fr;
+}
+
+.consignee {
+  display: grid;
+  grid-template-columns: 55pt 1fr;
+  padding-top: 12pt;
+}
+
+.title {
+  height: 18.75pt;
+  padding-top: 4.8pt;
+  margin-top: -0.75pt;
+}
+
+.items ~ .title {
+  height: 17.75pt;
+  padding-top: 3.8pt;
+}
+
+.rows {
+  padding-bottom: 3pt;
+}
+
+.items .rows {
+  min-height: 100.95pt;
+}
+
+.rows th {
+  padding: 3.6pt 10pt 2.5pt 0;
+}
+
+.items td {
+  padding-right: 10pt;
+}
+
+.items :is(th, td):first-child,
+.taxes :is(th, td):first-child {
+  padding-left: 5.25pt;
+  text-align: left;
+}
+
+.items th:first-child {
+  width: 165.25pt;
+}
+
+.items th:nth-child(2) {
+  width: 45pt;
+  padding-right: 11pt;
+}
+
+.items th:nth-child(3) {
+  width: 65pt;
+  padding-right: 11pt;
+}
+
+/* As in the original, this header ends further to the right than its amounts. */
+.items th:nth-child(4) {
+  padding-right: 0;
+}
+
+.total {
+  display: grid;
+  grid-template-columns: 100pt 235.25pt 140pt 69pt;
+  min-height: 12.3pt;
+  text-align: right;
+}
+
+.total p {
+  padding: 1pt 0 0 4pt;
+}
+
+.total p:first-child {
+  padding: 0 0 0 6.25pt;
+  text-align: left;
+}
+
+.taxes .rows {
+  min-height: 99.7pt;
+}
+
+.taxes th {
+  padding: 3.2pt 2pt 2.5pt 0;
+}
+
+.taxes td {
+  padding-right: 2pt;
+}
+
+.taxes :is(th, td):nth-child(2) {
+  text-align: left;
+}
+
+.taxes th:nth-child(1) {
+  width: 70.25pt;
+}
+
+.taxes th:nth-child(2) {
+  width: 213pt;
+  padding-left: 5pt;
+}
+
+.taxes th:nth-child(3),
+.taxes th:nth-child(4) {
+  width: 90pt;
+}
+
+.taxes :is(th, td):last-child {
+  padding-right: 4.25pt;
+}
+
+.taxes .total {
+  grid-template-columns: 400pt 151.25pt;
+}
+
+.taxes .total p:first-child {
+  padding-top: 1pt;
+}
+
+.taxes + .title {
+  height: 15.75pt;
+  padding-top: 2.85pt;
+  font-size: 11pt;
+  line-height: 13pt;
+}
+
+.charges {
+  min-height: 92.75pt;
+  padding: 0.2pt 7.25pt 5pt 5.25pt;
+  font-size: 8.5pt;
+  line-height: 12pt;
+}
+
+.charges th:last-child {
+  width: 110pt;
+}
+
+.charges :is(th, td):first-child {
+  text-align: left;
+}
+
+.charges th:first-child {
+  padding-top: 1pt;
+}
+
+.remarks {
+  min-height: 70.75pt;
+  padding: 6.7pt 7.25pt 5pt 5.25pt;
+  margin-top: -0.75pt;
+  font-size: 8.5pt;
+  line-height: 11.5pt;
+}
+
+.remarks h2 {
+  margin-bottom: 11.75pt;
+  font-size: 8.5pt;
+  font-weight: 400;
+  text-align: left;
+}
+
+.closing {
+  margin-top: -0.75pt;
+}
+
+.payment {
+  display: grid;
+  grid-template-columns: 139.25pt 170pt 155pt 91.25pt;
+  min-height: 42.75pt;
+  font-size: 6pt;
+  line-height: 8pt;
+  text-align: center;
+}
+
+.terms {
+  padding: 7.6pt 5pt 2pt 19.25pt;
+  font-size: 7pt;
+  line-height: 10pt;
+  text-align: left;
+}
+
+.terms p + p {
+  padding-top: 2.05pt;
+  font-size: 8pt;
+}
+
+.payable,
+.invoice {
+  padding: 2.25pt 2pt 0;
+}
+
+.payable {
+  background: linear-gradient(#000, #000) 0 0 / 0.5pt 100% no-repeat;
+}
+
+.invoice {
+  background: linear-gradient(#000, #000) 100% 0 / 0.5pt 100% no-repeat;
+}
+
+.payable svg {
+  height: 25pt;
+  margin-bottom: 2.8pt;
+}
+
+.invoice svg {
+  height: 21pt;
+  margin-bottom: 4.8pt;
+}
+
+.amount {
+  display: grid;
+  grid-template-columns: 330pt 140pt 85.5pt;
+  margin-top: -0.75pt;
+  text-align: right;
+}
+
+.amount p {
+  padding: 4.9pt 2.75pt 3.6pt;
+}
+
+.amount p:first-child {
+  padding: 0.75pt 5pt 0 0.25pt;
+  text-align: left;
+}
+
+.amount p:last-child {
+  padding-right: 5.25pt;
+  font-size: 9pt;
+}

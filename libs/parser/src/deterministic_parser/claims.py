@@ -47,6 +47,8 @@ class Progress:
         self.fields: dict[str, object] = {}
         self.variable_texts: list[VariableText] = []
         self.warnings: list[ParseWarning] = []
+        # The numbers of the pages whose invisible text the schema knows.
+        self.known_invisible: set[int] = set()
         # It stays even if the schema catches the error.
         self.double_claim: str | None = None
         self._document = document
