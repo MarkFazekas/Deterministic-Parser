@@ -7,6 +7,7 @@ import billsoft
 import innvoice
 import made_alza
 import made_billzone
+import made_dhl_duty
 import made_innvoice
 import made_szamlazz_hu
 import nav_online
@@ -50,8 +51,14 @@ def name_innvoice(*name: str) -> bytes:
     return made_innvoice.make_invoice(innvoice.with_last_item(innvoice.PLAIN, names=name))
 
 
+def name_dhl(name: str) -> bytes:
+    paperwork, _ = made_dhl_duty.MadeInvoice().items
+    named = f"{name}|1|600.00|600.00|0.00|0.00|600.00"
+    return made_dhl_duty.make_invoice(made_dhl_duty.MadeInvoice(items=(paperwork, named)))
+
+
 NAMING = pytest.mark.parametrize(
-    "make", [name_szamlazz, name_nav, name_billsoft, name_alza, name_billzone, name_innvoice]
+    "make", [name_szamlazz, name_nav, name_billsoft, name_alza, name_billzone, name_innvoice, name_dhl]
 )
 
 
