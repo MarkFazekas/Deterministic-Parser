@@ -21,7 +21,7 @@ it('makes a valid document of a new invoice, with the local date and without emp
 it('writes numbers in the format of the input document, also a part of a month', () => {
   const items = [
     { ...createItem(), quantity: ' 2. ', unitCost: '735,5', vatRate: '20,' },
-    { ...createItem(), quantity: '14/31' },
+    { ...createItem(), quantity: '9/30' },
   ];
   const document = toDocument({
     ...start,
@@ -31,7 +31,7 @@ it('writes numbers in the format of the input document, also a part of a month',
   });
 
   expect(document).toMatchObject({
-    sections: [{ name: 'Tales', items: [{ quantity: '2', unitCost: '735.5', vatRate: '20' }, { quantity: '14/31' }] }],
+    sections: [{ name: 'Tales', items: [{ quantity: '2', unitCost: '735.5', vatRate: '20' }, { quantity: '9/30' }] }],
     previousBalance: '48.5',
     payments: [{ amount: '48' }],
   });

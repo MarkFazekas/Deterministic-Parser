@@ -153,7 +153,8 @@ export const invoiceInputSchema = z
       .meta({
         description:
           'Name of the program that made the invoice, such as "Example Ledger", printed small at the bottom left of ' +
-          'every page. Without it nothing is printed there.',
+          'every page, but only on the first page and the first one of the appendix when the texts at the top of the ' +
+          'appendix need more than a quarter of the page. Without it nothing is printed there.',
       }),
     certificateLogo: logoSchema.optional().meta({
       description:
@@ -214,7 +215,8 @@ export const invoiceInputSchema = z
       'tax is calculated again from the net amounts, for each phone number, VAT rate and classification, and rounded ' +
       'half away from zero, so it can differ a little from the sum of the items. To get the amount to pay, the net ' +
       'amount and the tax are each rounded, in HUF to whole forints, and then added. Numbers are strings, so that they ' +
-      'stay exact. Also checked, but not expressed in this JSON Schema: no text contains control characters other than ' +
+      'stay exact. When the texts at the top of the appendix need more than a quarter of the page, that head is not ' +
+      'repeated on its later pages. Also checked, but not expressed in this JSON Schema: no text contains control characters other than ' +
       'tabs and line breaks, or broken Unicode (half of a surrogate pair). Not reported: of a key that is written twice ' +
       'in one object, only the last value counts.',
   });

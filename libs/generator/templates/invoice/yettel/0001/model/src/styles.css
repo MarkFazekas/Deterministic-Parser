@@ -213,9 +213,10 @@ dl > div {
   padding-left: 24.3pt;
 }
 
-/* No border is thinner than one pixel, which is 0.75pt, so a background draws these lines of 0.3pt. */
+/* The originals have lines of 0.3pt. These are one pixel, which is 0.75pt: Chromium leaves out a thinner background at
+   some places on the page. */
 .overview .part {
-  background: linear-gradient(#000, #000) 0 calc(100% - 0.6pt) / 422.8pt 0.3pt no-repeat;
+  background: linear-gradient(#000, #000) 0 calc(100% - 0.4pt) / 422.8pt 0.75pt no-repeat;
 }
 
 .sum td {
@@ -411,12 +412,12 @@ h5 {
 }
 
 .appendix table .sum {
-  background: linear-gradient(#000, #000) 0 0 / 530.3pt 0.3pt no-repeat;
+  background: linear-gradient(#000, #000) 0 0 / 530.3pt 0.75pt no-repeat;
   break-before: avoid;
 }
 
 .appendix table thead {
-  background: linear-gradient(#000, #000) 0 calc(100% - var(--below-line)) / 530.3pt 0.3pt no-repeat;
+  background: linear-gradient(#000, #000) 0 calc(100% - var(--below-line)) / 530.3pt 0.75pt no-repeat;
 }
 
 :where(.appendix table) [scope='col'] {

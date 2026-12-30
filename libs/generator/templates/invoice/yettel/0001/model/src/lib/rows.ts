@@ -31,14 +31,14 @@ const itemSchema = z.strictObject(
       }`,
     }),
     quantity: z
-      .string({ error: 'Must be a number in quotes, such as "2.50" or "14/31"' })
+      .string({ error: 'Must be a number in quotes, such as "2.50" or "9/30"' })
       .regex(/^(?:\d{1,6}(?:\.\d{1,6})?|\d{1,3}\/0{0,2}[1-9]\d{0,2})$/, {
-        error: 'Must be a number such as 2.50, or a part of a month such as 14/31',
+        error: 'Must be a number such as 2.50, or a part of a month such as 9/30',
       })
       .default('1')
       .meta({
         description:
-          'How much is charged, such as "2.50", or the part of a month as days and days of the month, such as "14/31". ' +
+          'How much is charged, such as "2.50", or the part of a month as days and days of the month, such as "9/30". ' +
           'Printed with all its digits and a decimal comma. Without it it is 1.',
       }),
     unit: textSchema.default('').meta({
@@ -70,7 +70,7 @@ export const sectionSchema = z.strictObject(
     }),
     name: textSchema.default('').meta({
       description:
-        'Name of the group of items, such as "Monthly fees", printed in bold above them. Without it the items follow ' +
+        'Name of the group of items, such as "Equipment", printed in bold above them. Without it the items follow ' +
         'directly.',
     }),
     items: z
@@ -82,7 +82,7 @@ export const sectionSchema = z.strictObject(
           'below its name.',
       }),
   },
-  { error: 'Must be a section in curly brackets, such as { "name": "Monthly fees", "items": [] }' },
+  { error: 'Must be a section in curly brackets, such as { "name": "Equipment", "items": [] }' },
 );
 
 /** A payment since the previous invoice. */

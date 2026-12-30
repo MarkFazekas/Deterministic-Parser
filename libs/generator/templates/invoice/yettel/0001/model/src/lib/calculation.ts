@@ -3,7 +3,7 @@ import Big from 'big.js';
 /** An item as far as the calculation reads it; every number is a decimal string. */
 export interface PricedItem {
   readonly unitCost: string;
-  /** A number, or a part of a month such as `14/31`. */
+  /** A number, or a part of a month such as `9/30`. */
   readonly quantity: string;
   readonly vatRate: string;
   readonly classification: string;

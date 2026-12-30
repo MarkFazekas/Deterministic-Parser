@@ -59,7 +59,7 @@ describe('input', () => {
 
   it.each(['', '-1', '1/0', '14/', '1.5/31', '2,5', 'x'])('refuses the quantity %j', (quantity) => {
     expect(problems({ sections: [{ items: [{ quantity }] }] })).toStrictEqual([
-      'sections.0.items.0.quantity: Must be a number such as 2.50, or a part of a month such as 14/31',
+      'sections.0.items.0.quantity: Must be a number such as 2.50, or a part of a month such as 9/30',
     ]);
   });
 });
@@ -109,7 +109,7 @@ describe('sections', () => {
 describe('an item', () => {
   it.each([
     { quantity: '2.50', printed: '2,50', gross: '330,00' },
-    { quantity: '02/30', printed: '02/30', gross: '8,80' },
+    { quantity: '03/30', printed: '03/30', gross: '13,20' },
     { quantity: undefined, printed: '1', gross: '132,00' },
   ])('with the quantity $quantity costs $gross', ({ quantity, printed, gross }) => {
     expect(presentItem({ quantity, unitCost: '110', vatRate: '20' })).toMatchObject({

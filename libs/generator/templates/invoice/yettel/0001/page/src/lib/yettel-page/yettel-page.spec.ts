@@ -115,7 +115,7 @@ it('fills in every field from a document', async () => {
     certificateLogo: `data:image/png;base64,${pixel}`,
     payerAddress: 'Casey\n35 Placeholder Lane',
     sections: [
-      { phoneNumber: '0063', name: 'Tales', items: [{ description: 'Owl', quantity: '14/31', unitCost: '9.35' }] },
+      { phoneNumber: '0063', name: 'Tales', items: [{ description: 'Owl', quantity: '9/30', unitCost: '9.35' }] },
       { name: 'Songs', items: [{ calls: '7', periodStart: '2027-02-06' }] },
     ],
     payments: [{ date: '2027-02-21', amount: '14' }],
