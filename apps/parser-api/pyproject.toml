@@ -3,7 +3,7 @@ name = "deterministic-parser-api"
 version = "0.0.0"
 description = "Serves the parser over HTTP"
 requires-python = ">=3.14"
-license = "LicenseRef-Proprietary"
+license = { text = "SEE LICENSE IN LICENSE" }
 classifiers = ["Private :: Do Not Upload"]
 dependencies = [
     "deterministic-parser",
