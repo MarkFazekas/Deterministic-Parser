@@ -1,0 +1,392 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Payslip",
+  "type": "object",
+  "description": "One payslip of one person for one month. Every field is always present. A value that the document does not print is null, and a list without rows is []. Nothing is calculated: a printed 0 is 0, and a missing total stays null. Amounts are in forints, as strings with the printed digits and no thousands separators.",
+  "additionalProperties": false,
+  "required": [
+    "period",
+    "issue_date",
+    "payment_date",
+    "employer",
+    "employee",
+    "employment",
+    "time",
+    "earnings",
+    "deductions",
+    "tax",
+    "totals",
+    "employer_contributions",
+    "year_to_date",
+    "leave_balances"
+  ],
+  "properties": {
+    "period": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}$",
+      "description": "The month that the payslip is for, as YYYY-MM."
+    },
+    "issue_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "The day on which the payroll program made the document. Not the date beside a signature, and not a separate print or save date."
+    },
+    "payment_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "The printed day of payment."
+    },
+    "employer": {
+      "type": "object",
+      "description": "The employer or payer. Never the accountant that the payroll program is registered to.",
+      "additionalProperties": false,
+      "required": ["name", "tax_number", "address"],
+      "properties": {
+        "name": {
+          "type": ["string", "null"],
+          "description": "Name."
+        },
+        "tax_number": {
+          "type": ["string", "null"],
+          "description": "Tax number as printed, with its dashes if it has any."
+        },
+        "address": {
+          "type": ["string", "null"],
+          "description": "Address on one line, as printed."
+        }
+      }
+    },
+    "employee": {
+      "type": "object",
+      "description": "The person who is paid.",
+      "additionalProperties": false,
+      "required": ["name", "tax_id", "address"],
+      "properties": {
+        "name": {
+          "type": ["string", "null"],
+          "description": "Full name with any title."
+        },
+        "tax_id": {
+          "type": ["string", "null"],
+          "description": "Personal tax identification number (10 digits)."
+        },
+        "address": {
+          "type": ["string", "null"],
+          "description": "Address. Lines are joined with one space."
+        }
+      }
+    },
+    "employment": {
+      "type": "object",
+      "description": "The employment.",
+      "additionalProperties": false,
+      "required": ["relationship", "start_date", "end_date", "base_salary"],
+      "properties": {
+        "relationship": {
+          "type": ["string", "null"],
+          "description": "The kind of legal relationship as printed, without a number such as \"1. jogv:\" before it."
+        },
+        "start_date": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "First day of the employment."
+        },
+        "end_date": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Last day of the employment."
+        },
+        "base_salary": {
+          "type": ["string", "null"],
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "description": "The contractual gross salary for a full month, not the part earned this month."
+        }
+      }
+    },
+    "time": {
+      "type": "object",
+      "description": "Time in this month.",
+      "additionalProperties": false,
+      "required": [
+        "worked_days",
+        "worked_hours",
+        "overtime_hours",
+        "public_holiday_days",
+        "paid_leave_days",
+        "sick_leave_days"
+      ],
+      "properties": {
+        "worked_days": {
+          "type": ["integer", "null"],
+          "description": "Working days worked."
+        },
+        "worked_hours": {
+          "type": ["string", "null"],
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "description": "Hours worked in total."
+        },
+        "overtime_hours": {
+          "type": ["string", "null"],
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "description": "Hours of overtime."
+        },
+        "public_holiday_days": {
+          "type": ["integer", "null"],
+          "description": "Public holidays."
+        },
+        "paid_leave_days": {
+          "type": ["integer", "null"],
+          "description": "Working days of paid leave."
+        },
+        "sick_leave_days": {
+          "type": ["integer", "null"],
+          "description": "Working days of sick leave."
+        }
+      }
+    },
+    "earnings": {
+      "type": "array",
+      "description": "What the person gets, in printed order. No subtotals, and no rows whose amount is 0 or empty.",
+      "items": {
+        "type": "object",
+        "description": "One row.",
+        "additionalProperties": false,
+        "required": ["name", "category", "amount"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The printed name on one line, without a leading dash and without the colon at its end."
+          },
+          "category": {
+            "enum": [
+              "base_salary",
+              "member_income",
+              "sick_pay",
+              "leave_pay",
+              "overtime_pay",
+              "bonus",
+              "cost_reimbursement",
+              "benefit_in_kind",
+              "other"
+            ],
+            "description": "base_salary: salary for time worked. member_income: income of a member of the company for personal work. sick_pay: pay for sick leave. leave_pay: pay for paid leave. overtime_pay: pay for overtime. bonus: bonus or reward. cost_reimbursement: tax-free repayment of costs, such as travel or remote work. benefit_in_kind: benefit that is not paid in money, such as a SZÉP card. other: anything else."
+          },
+          "amount": {
+            "type": "string",
+            "pattern": "^-?\\d+(\\.\\d+)?$",
+            "description": "The amount of this month in forints."
+          }
+        }
+      }
+    },
+    "deductions": {
+      "type": "array",
+      "description": "What is withheld from the person, in printed order. No subtotals, no calculated tax beside the withheld one, and no rows whose amount is 0 or empty.",
+      "items": {
+        "type": "object",
+        "description": "One row.",
+        "additionalProperties": false,
+        "required": ["name", "category", "amount"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The printed name on one line, without a leading dash and without the colon at its end."
+          },
+          "category": {
+            "enum": ["personal_income_tax", "social_security", "garnishment", "union_fee", "other"],
+            "description": "personal_income_tax: income tax (SZJA) or its advance, as withheld. social_security: social security contribution (TB). garnishment: court or other enforced deduction. union_fee: trade union fee. other: anything else."
+          },
+          "amount": {
+            "type": "string",
+            "pattern": "^-?\\d+(\\.\\d+)?$",
+            "description": "The amount of this month in forints."
+          }
+        }
+      }
+    },
+    "tax": {
+      "type": "object",
+      "description": "Income tax of this month.",
+      "additionalProperties": false,
+      "required": ["taxable_income", "tax_base", "allowances", "contribution_allowance"],
+      "properties": {
+        "taxable_income": {
+          "type": ["string", "null"],
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "description": "Taxable income before allowances."
+        },
+        "tax_base": {
+          "type": ["string", "null"],
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "description": "Base of the income tax after allowances."
+        },
+        "allowances": {
+          "type": "array",
+          "description": "Allowances that lower the tax base this month, in printed order, each with the amount by which it lowers the base. No rows whose amount is 0.",
+          "items": {
+            "type": "object",
+            "description": "One row.",
+            "additionalProperties": false,
+            "required": ["name", "category", "amount"],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "The printed name on one line, without a leading dash and without the colon at its end."
+              },
+              "category": {
+                "enum": [
+                  "family",
+                  "personal",
+                  "under_25",
+                  "mother_under_30",
+                  "mother_of_children",
+                  "first_marriage",
+                  "other"
+                ],
+                "description": "family: family allowance for children. personal: personal allowance for a severe disability. under_25: allowance of people under 25. mother_under_30: allowance of mothers under 30. mother_of_children: exemption of mothers by the number of their children. first_marriage: allowance of first-married couples. other: anything else."
+              },
+              "amount": {
+                "type": "string",
+                "pattern": "^-?\\d+(\\.\\d+)?$",
+                "description": "The amount of this month in forints."
+              }
+            }
+          }
+        },
+        "contribution_allowance": {
+          "type": ["string", "null"],
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "description": "The part of the family allowance that lowers the social security contribution instead of the income tax. The contribution in `deductions` is what is withheld after it."
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "description": "Totals of this month.",
+      "additionalProperties": false,
+      "required": [
+        "gross_earnings",
+        "total_deductions",
+        "net_pay",
+        "transferred_amount",
+        "cash_amount",
+        "rounding_difference"
+      ],
+      "properties": {
+        "gross_earnings": {
+          "type": ["string", "null"],
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "description": "All earnings paid in money, taxable or not. Benefits in kind are not in it."
+        },
+        "total_deductions": {
+          "type": ["string", "null"],
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "description": "All deductions."
+        },
+        "net_pay": {
+          "type": ["string", "null"],
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "description": "What is left after the deductions, before it is split into transfer and cash. Null if only the payments themselves are printed."
+        },
+        "transferred_amount": {
+          "type": ["string", "null"],
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "description": "Sent to a bank account at the end of the month."
+        },
+        "cash_amount": {
+          "type": ["string", "null"],
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "description": "Paid in cash at the end of the month, after rounding."
+        },
+        "rounding_difference": {
+          "type": ["string", "null"],
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "description": "What rounding the cash has added; negative if it has taken away."
+        }
+      }
+    },
+    "employer_contributions": {
+      "type": "array",
+      "description": "Taxes that the employer pays on top. No totals, and no rows whose amount is 0 or empty.",
+      "items": {
+        "type": "object",
+        "description": "One row.",
+        "additionalProperties": false,
+        "required": ["name", "category", "amount"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The printed name on one line, without a leading dash and without the colon at its end."
+          },
+          "category": {
+            "enum": ["social_contribution_tax", "small_business_tax", "other"],
+            "description": "social_contribution_tax: SZOCHO. small_business_tax: KIVA. other: anything else."
+          },
+          "amount": {
+            "type": "string",
+            "pattern": "^-?\\d+(\\.\\d+)?$",
+            "description": "The amount of this month in forints."
+          }
+        }
+      }
+    },
+    "year_to_date": {
+      "type": "object",
+      "description": "Sums of the year before this month. This month is not in them.",
+      "additionalProperties": false,
+      "required": ["tax_base", "withheld_tax"],
+      "properties": {
+        "tax_base": {
+          "type": ["string", "null"],
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "description": "Base of the income tax."
+        },
+        "withheld_tax": {
+          "type": ["string", "null"],
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "description": "Income tax withheld."
+        }
+      }
+    },
+    "leave_balances": {
+      "type": "array",
+      "description": "Leave of the year, in printed order, with every printed row.",
+      "items": {
+        "type": "object",
+        "description": "One row.",
+        "additionalProperties": false,
+        "required": ["name", "category", "entitled", "used", "remaining"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The printed name on one line, without a leading dash and without the colon at its end."
+          },
+          "category": {
+            "enum": [
+              "annual_total",
+              "annual_base",
+              "annual_age",
+              "annual_child",
+              "annual_other",
+              "sick_leave",
+              "other"
+            ],
+            "description": "annual_total: the whole annual leave in one row. annual_base: base part of the annual leave. annual_age: extra days for age. annual_child: extra days for children. annual_other: other extra days. sick_leave: sick leave. other: anything else."
+          },
+          "entitled": {
+            "type": ["integer", "null"],
+            "description": "Days of the year."
+          },
+          "used": {
+            "type": ["integer", "null"],
+            "description": "Days used."
+          },
+          "remaining": {
+            "type": ["integer", "null"],
+            "description": "Days that can still be used."
+          }
+        }
+      }
+    }
+  }
+}
