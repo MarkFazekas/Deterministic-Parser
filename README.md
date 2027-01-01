@@ -568,4 +568,4 @@ The rules are in `tools/src/projects.ts`, `eslint.config.mjs` and `stylelint.con
 
 ## Licence
 
-Proprietary, all rights reserved; see [LICENSE](LICENSE). No permission to reuse the code is given.
+MIT; see [LICENSE](LICENSE). Third-party components keep their own licences.
