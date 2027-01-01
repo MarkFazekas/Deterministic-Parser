@@ -59,6 +59,7 @@ glass
 Grand Total
 Gray
 Helvetica
+holiday
 HUF Ft
 Inc Invoice
 Interest Total
@@ -123,6 +124,7 @@ Subtotal Tax to be paid on reverse charge basis Total Amount Due
 Subtotal Total Amount Due Tax to be paid on reverse charge basis
 Subtotal Total Excluding Tax Tax On Total Amount Due USD
 Supplier
+szép
 Tax Amount
 Tax Invoice
 Tax Rate
@@ -292,3 +294,18 @@ file 235f651745194f2dca7dd2f3f5e3dce889b29ba49f3e54ba9992092cc998dbae hu.po of t
 file 5a5a8b659358bb6036ffc53cc5d653806291cfe7451be155e2d04aab8a7cf548 hu.po of the schema invoice/libristo/0001, titles, labels, fixed sentences of the program and general words such as void, each one read
 # A label of the schema invoice/libristo/0001
 Exchange Rate
+file a9c0110c5d87244463a09ec54a7e2edc0af45d73e885ceb45eec2b3974d44b37 generated payslip sample with invented data
+file d937774fef366d7ad16bc74f114fa1429747da2c0e3fd9b537909de61787dde6 generated payslip sample with invented data
+file 6cefecf39380847e04dba823342a5525f6592fcf12e02d03dfd6734433d1025a generated payslip sample with invented data
+file 2d739da26ce8c100b999e568f561ec6e82b26203ccea5c5e747e9af52ad40741 generated payslip sample with invented data
+file 76f3ccf9e04aa0f5ab3418517b748843fe8a8d095b230084e5b65dc1e452da45 generated payslip sample with invented data
+file 66d75130cd69b250219eecad8b4a3ac17c887efcee2edbae6ef6e22031ca25fe generated payslip sample with invented data
+file 7d9463856468db1a2eb4d236a0774573acfbe9feb6d67b1c7aa2aaffa7df30ae generated payslip sample with invented data
+file 7f49ac8d7853a8085a695f42b92df7ff5892a39079918db18369af4c277563da generated payslip sample with invented data
+file 58ebebcbf9e438c00a61e42759c1c523a3848803eeb412f2fbc29328db301f3c generated payslip sample with invented data
+file 88d047872158f93978fe549f8ab094eb38463688c9cf3a05700fad511c4b5c7c generated payslip sample with invented data
+file 766e74e76514322a3abf242d23540dfe56eca6e8561840620ea0d74a0491560c generated payslip sample with invented data
+file 5e43d5fe7b8bf394ff6ab71b40c1d9b7c71d16b2d3400606d4611b380c7604a1 generated payslip sample with invented data
+file 88ecba461c17f1110c200f655bdaad7507978d9320d500940a717c6ca7420adb generated payslip sample with invented data
+file 199daa0e3909510123ee92cbeb0eb50a67c99203d7cfc777e55dc6c22cf94f01 generated payslip sample with invented data
+file 812f5fb84799586b1b49eedb9ef2b49c6d7281c38b99e238c7fbe4c77c352d85 generated payslip sample with invented data
