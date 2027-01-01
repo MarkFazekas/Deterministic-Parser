@@ -3,7 +3,7 @@ name = "deterministic-parser"
 version = "0.0.0"
 description = "Turns born-digital PDFs into structured data with a library of versioned schemas"
 requires-python = ">=3.14"
-license = "LicenseRef-Proprietary"
+license = { text = "SEE LICENSE IN LICENSE" }
 classifiers = ["Private :: Do Not Upload"]
 dependencies = [
     "babel==2.19.0",
