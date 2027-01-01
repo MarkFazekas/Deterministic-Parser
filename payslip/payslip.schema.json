@@ -29,7 +29,7 @@
     "issue_date": {
       "type": ["string", "null"],
       "format": "date",
-      "description": "The day on which the payroll program made the document. Not the date beside a signature, and not a separate print or save date."
+      "description": "The day on which the payroll program made the document. Not the date beside a signature, and not a print or save date with a label of its own. A date without a label at the foot of the page, beside the name of the program, is this day."
     },
     "payment_date": {
       "type": ["string", "null"],
@@ -52,7 +52,7 @@
         },
         "address": {
           "type": ["string", "null"],
-          "description": "Address on one line, as printed."
+          "description": "Address on one line, as printed. A city alone, such as in the name of a place of payment, is no address."
         }
       }
     },
@@ -132,7 +132,7 @@
         },
         "public_holiday_days": {
           "type": ["integer", "null"],
-          "description": "Public holidays."
+          "description": "Public holidays as calendar days, also when the document counts them as 0 working days."
         },
         "paid_leave_days": {
           "type": ["integer", "null"],
@@ -350,7 +350,7 @@
     },
     "leave_balances": {
       "type": "array",
-      "description": "Leave of the year, in printed order, with every printed row.",
+      "description": "Leave of the year, in printed order, with every printed row. A balance without a name of its own has the heading above it as its name.",
       "items": {
         "type": "object",
         "description": "One row.",
@@ -379,7 +379,7 @@
           },
           "used": {
             "type": ["integer", "null"],
-            "description": "Days used."
+            "description": "Days used. A dot in place of a number is null."
           },
           "remaining": {
             "type": ["integer", "null"],
